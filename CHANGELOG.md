@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — Independent Solar Atlas and Victoria Epoch chronicle
+- Rebuilt `/universe/` as a bilingual space encyclopedia with planet profiles, launch vehicles, space exploration missions and carefully labeled future settlement scenarios, with dated primary source links.
+- Added `/epoch/`, a bilingual interactive historical atlas from 1789 to 1939, with eras, region/theme/search filters and cited archival materials. It is a narrative companion, not the implemented Victoria 3 mod.
+- Portal links and shared language preference updated; responsive interaction coverage added to browser CI.
+- Cloudflare single-provider DNS, strict TLS, HTTPS redirects, CDN proxy and DNSSEC have been verified; no DNS edits in this content PR.
+
 ## 2026-12-29 — Mobile navigation fix
 - Scoped the portal menu styles to its own masthead and restored blog header/previous-next navigation to document flow. Added viewport, scroll and overlap regression checks.
 

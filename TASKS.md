@@ -6,12 +6,13 @@
 - [x] Identify 18 HTML pages, scan static internal href/src references and note missing favicon.
 
 ## Next
-- [ ] Verify actual live root/www HTTP status, page content, TLS and canonical behavior; check existing routes on desktop and mobile.
+- [x] Verify live root/www HTTPS and canonical behavior, Cloudflare CDN and DNSSEC; maintain browser regression tests.
 - [ ] Verify if an existing Career workbench exists elsewhere before building; do not publish personal data.
 - [x] Replace Hexo theme references (including missing favicon), keep original article URLs and add a static link test.
-- [ ] Confirm deployment and Netlify project/repository linkage before disconnecting any legacy service.
+- [x] Confirm production GitHub Pages deployment independently of Netlify; owner removed legacy Netlify project.
 - [ ] Establish one shared navigation/design and accessible bilingual controls without breaking existing apps.
-- [ ] Confirm DNS/Pages configuration and token via a minimal read-only secret-backed check. Do not alter DNS until target services are provisioned and tested.
+- [x] Verify DNS/Pages configuration and token; Cloudflare-only authoritative DNS, strict TLS and DNSSEC confirmed.
+- [ ] Verify two new project routes and their alias subdomains after deployment; no dangling DNS records.
 - [ ] Build public Career and Learn route MVPs; choose safe state storage and test import/export or authentication before adding private functionality.
 - [ ] Continue with Blog/Wiki, then extend Lab.
 
