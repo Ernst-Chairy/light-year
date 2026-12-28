@@ -57,6 +57,150 @@
       "cover": "/home/art/terminal.webp",
       "summary_zh": "保留建站之初的示例文章，现已不再用于部署。",
       "summary_en": "The original starter post, retained as a historical artifact."
+    },
+    {
+      "title": "写代码之前，先学会使用工具",
+      "url": "/2024/06/27/the-tools-before-code/",
+      "source": "blog/content/editorial-the-tools-before-code.html",
+      "date": "2024-06-27",
+      "source_date": "2024-06-27",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Technology",
+        "Study"
+      ],
+      "cover": "/home/art/terminal.webp",
+      "summary_zh": "从早期计算机学习路线出发，理解命令行、Git 与可重复构建的价值。",
+      "summary_en": "A retrospective on learning the shell, Git and reproducible builds before writing larger projects."
+    },
+    {
+      "title": "一张跨学科的学习地图",
+      "url": "/2024/07/12/a-map-of-interdisciplinary-learning/",
+      "source": "blog/content/editorial-a-map-of-interdisciplinary-learning.html",
+      "date": "2024-07-12",
+      "source_date": "2024-07-12",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Study",
+        "Economics"
+      ],
+      "cover": "/home/art/study.webp",
+      "summary_zh": "数学、经济学、金融、精算与计算机并不是五座互不相干的岛屿。",
+      "summary_en": "How mathematics, economics, finance, actuarial science and computing form a connected learning map."
+    },
+    {
+      "title": "电影的世界，应当从细节中成立",
+      "url": "/2025/12/28/cinema-and-its-world/",
+      "source": "blog/content/editorial-cinema-and-its-world.html",
+      "date": "2025-12-28",
+      "source_date": "2025-12-28",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Culture",
+        "journal"
+      ],
+      "cover": "/home/art/dawn.webp",
+      "summary_zh": "由一次观影记录引出的思考：电影语言、场景设计与叙事可信度。",
+      "summary_en": "A reflection inspired by a viewing note: language, setting and consistency in cinema."
+    },
+    {
+      "title": "提问也是一项需要学习的能力",
+      "url": "/2026/04/20/asking-better-questions/",
+      "source": "blog/content/editorial-asking-better-questions.html",
+      "date": "2026-04-20",
+      "source_date": "2026-04-20",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Study",
+        "journal"
+      ],
+      "cover": "/home/art/train.webp",
+      "summary_zh": "区分事实查证、专业问题与开放讨论，给交流留出边界。",
+      "summary_en": "Distinguishing research questions, expert advice and open-ended conversation."
+    },
+    {
+      "title": "把学习计划写成一份时间预算",
+      "url": "/2026/09/07/time-budget-for-learning/",
+      "source": "blog/content/editorial-time-budget-for-learning.html",
+      "date": "2026-09-07",
+      "source_date": "2026-09-07",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Study",
+        "journal"
+      ],
+      "cover": "/home/art/study.webp",
+      "summary_zh": "从按小时估算课程负担的原始随笔，整理出更可执行的规划方法。",
+      "summary_en": "Turning a list of subjects into a realistic budget for study, practice and review."
+    },
+    {
+      "title": "英语与日语，不必使用相同的学习方法",
+      "url": "/2026/12/23/two-languages-two-methods/",
+      "source": "blog/content/editorial-two-languages-two-methods.html",
+      "date": "2026-12-23",
+      "source_date": "2026-12-23",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Study",
+        "Languages"
+      ],
+      "cover": "/home/art/train.webp",
+      "summary_zh": "不同起点需要不同训练：英语重表达，日语重基础与短句。",
+      "summary_en": "Different starting points call for different routines: active English, structured beginner Japanese."
+    },
+    {
+      "title": "Victoria Epoch：怎样在游戏里理解历史",
+      "url": "/2026/12/24/victoria-epoch-a-history-of-institutions/",
+      "source": "blog/content/editorial-victoria-epoch-a-history-of-institutions.html",
+      "date": "2026-12-24",
+      "source_date": "2026-12-24",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "History",
+        "Projects"
+      ],
+      "cover": "/home/art/dawn.webp",
+      "summary_zh": "从一个历史模拟构想到人物、制度、市场与有限的选择权。",
+      "summary_en": "A design note on characters, institutions, markets and limited agency in a historical simulation."
+    },
+    {
+      "title": "Light-Year：把个人网站变成长期空间",
+      "url": "/2026/12/29/light-year-a-home-on-the-web/",
+      "source": "blog/content/editorial-light-year-a-home-on-the-web.html",
+      "date": "2026-12-29",
+      "source_date": "2026-12-29",
+      "editorial": true,
+      "published": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T04:30:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Projects",
+        "Technology"
+      ],
+      "cover": "/home/art/dawn.webp",
+      "summary_zh": "从静态博客到可长期维护的门户，重新思考个人数字空间。",
+      "summary_en": "From a static blog to a maintainable personal portal for learning, projects and exploration."
     }
   ],
   "pages": [

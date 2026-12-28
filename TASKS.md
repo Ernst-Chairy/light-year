@@ -12,8 +12,13 @@
 - [x] Confirm production GitHub Pages deployment independently of Netlify; owner removed legacy Netlify project.
 - [ ] Establish one shared navigation/design and accessible bilingual controls without breaking existing apps.
 - [x] Verify DNS/Pages configuration and token; Cloudflare-only authoritative DNS, strict TLS and DNSSEC confirmed.
-- [ ] Verify two new project routes and their alias subdomains after deployment; no dangling DNS records.
-- [ ] Build public Career and Learn route MVPs; choose safe state storage and test import/export or authentication before adding private functionality.
+- [x] Verify both Solar Atlas and Victoria Epoch redirects and target pages.
+- [ ] Deploy true host-retaining journal/explore/projects/learn/universe/epoch and switch navigation only after real HTTPS verification; current Worker token access is blocked. See infra/SUBDOMAINS.md.
+- [x] Build Learn MVP: non-life actuarial science modules, formulas, calculator tools, reference index and local progress.
+- [ ] Build public Career MVP; private workflows require local-only or appropriate authentication.
+- [x] Combine duplicated journal/archive navigation; category/date/search above listing; preserve legacy URLs.
+- [x] Publish first eight non-sensitive edited retrospectives with historical source dates and explicit editorial labeling.
+- [ ] Select additional safe public blog themes; review with owner before publishing any sensitive material.
 - [ ] Continue with Blog/Wiki, then extend Lab.
 
 ## Coordination

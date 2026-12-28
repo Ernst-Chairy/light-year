@@ -52,7 +52,8 @@
     if (!header.contains(event.target)) menu(false);
   });
 
-  const sections = navLinks.map(a => $(a.hash));
+  const localLinks = navLinks.filter(a => a.getAttribute('href').startsWith('#'));
+  const sections = localLinks.map(a => $(a.hash));
   function updateNav() {
     header.classList.toggle('scrolled', window.scrollY > 32);
     let index = 0;
@@ -62,12 +63,12 @@
     });
     if (window.scrollY + innerHeight >= root.scrollHeight - 3) {
       // Two short sections can share the same end-of-page scroll position.
-      const destination = navLinks.findIndex(link => link.hash === location.hash);
+      const destination = localLinks.findIndex(link => link.hash === location.hash);
       const atTarget = destination >= 0 &&
         sections[destination].getBoundingClientRect().top >= header.offsetHeight - 3;
       index = atTarget ? destination : sections.length - 1;
     }
-    navLinks.forEach((a, i) => {
+    localLinks.forEach((a, i) => {
       if (i === index) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
@@ -119,6 +120,7 @@
     image: $('img', link).getAttribute('src'),
     external: link.target === '_blank'
   }));
+  projects.push({ path: '/learn/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'非寿险 精算 保险 概率 贝叶斯 统计 信度 actuarial non-life insurance probability credibility Bayesian', desc:{zh:'非寿险精算复习和原创练习',en:'Non-life actuarial study and practice'},image:'/home/art/study.webp' });
   let entries = original;
 
   function updateResults() {
@@ -257,18 +259,25 @@
         const published = Date.parse($('published', entry)?.textContent);
         if (!path || !title || !Number.isFinite(published)) continue;
         byTime.set(path, published);
-        const date = new Date(published + 8 * 3600000).toISOString().slice(0, 10);
+        const field = name => entry.getElementsByTagNameNS('https://light-year.space/ns/editorial',name)[0]?.textContent;
+        const sourceDate = field('sourceDate');
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(sourceDate || '') ? sourceDate : new Date(published + 8 * 3600000).toISOString().slice(0, 10);
         const tag = $('category', entry)?.getAttribute('term');
         const content = $('content,summary', entry)?.textContent || '';
         const terms = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
         const caption = terms.slice(0, 80).trim() + (terms.length > 80 ? '…' : '');
         const known = catalog.get(path);
+        const cover = field('cover');
+        const safeCover = /^\/home\/art\/[a-zA-Z0-9_-]+\.webp$/.test(cover || '') ? cover : null;
+        const tags = {Study:['学习方法','Learning'], Technology:['科技','Technology'], Economics:['经济','Economics'], Culture:['文化','Culture'], Languages:['语言','Languages'], History:['历史','History'], Projects:['项目','Projects'], journal:['生活随笔','Journal']};
+        const pair = tags[tag];
+        const tagText = pair ? {zh:pair[0], en:pair[1]} : {zh:tag || '随笔', en:tag || 'Journal'};
         const fallback = original[(catalog.size + 3) % original.length];
         catalog.set(path, {
           path, title:{zh: title, en: title}, date, terms,
-          image: known?.image || fallback.image,
-          tag: known?.tag || {zh: tag || '随笔', en: tag || 'Journal'},
-          desc: known?.desc || {zh: caption, en: caption}
+          image: known?.image || safeCover || fallback.image,
+          tag: known?.tag || (sourceDate ? {zh:tagText.zh+' · 回顾', en:tagText.en+' · Retrospective'} : tagText),
+          desc: known?.desc || {zh: field('summaryZh') || caption, en: $('summary', entry)?.textContent || caption}
         });
       }
       entries = Array.from(catalog.values()).sort((a,b) => b.date.localeCompare(a.date) || (byTime.get(b.path) || 0) - (byTime.get(a.path) || 0));

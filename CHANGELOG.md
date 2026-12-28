@@ -22,3 +22,11 @@
 ## Existing baseline
 - Bilingual illustrated portal and retained Hexo blog at `ba75f1dc`.
 - Orrery, Fogharbor and Star Mail with local travel passport at `5f92decf`.
+
+## 2026-12-29 — Visitor experience, editorial journal and learning
+
+- Separate Explore and Projects landing pages and visible Learn entry.
+- Single Journal destination; search, category and date filters above posts with shareable query parameters. Old archive/tag permalinks remain compatible.
+- Eight original editorial retrospectives with source chronology and actual release date; four prior original articles remain unmodified.
+- Original bilingual non-life actuarial study guide: 12 learning modules, 12 example problems, three calculators and local-only progress.
+- Prepared and locally tested a narrowly scoped subdomain route candidate; no live DNS or Worker changes in this release. Existing aliases remain redirects until independently verified host routing is ready.

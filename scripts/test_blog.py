@@ -33,6 +33,36 @@ def main():
         page=path.read_text(encoding="utf-8")
         assert source in page, f"Source body missing from {url}"
         assert 'name="generator" content="Hexo' not in page, f"Old theme still present at {url}"
+    # Generated static listings retain all metadata for combined filtering.
+    class Listing(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids = {}
+            self.cards = []
+        def handle_starttag(self, tag, attrs):
+            data = dict(attrs)
+            if data.get("id"):
+                self.ids[data["id"]] = data
+            if tag == "article" and data.get("class") == "journal-card":
+                self.cards.append(data)
+    listing=Listing()
+    listing.feed((ROOT/"blog/index.html").read_text(encoding="utf-8"))
+    assert {"blog-search","blog-topic","blog-date","blog-reset","blog-empty"} <= listing.ids.keys()
+    assert len(listing.cards)==len(catalogue["posts"])
+    assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
+    home=(ROOT/"index.html").read_text(encoding="utf-8")
+    assert 'href="/archives/"' not in home
+    assert 'href="/learn/"' in home and 'href="/blog/"' in home
+    for route in ("archives/index.html", "archives/2025/index.html", "archives/2025/03/index.html"):
+        if not (ROOT/route).exists(): continue
+        page=(ROOT/route).read_text(encoding="utf-8")
+        assert 'rel="canonical" href="https://www.light-year.space/blog/"' in page
+    for post in catalogue["posts"]:
+        if post.get("editorial"):
+            page=(ROOT/post["url"].lstrip("/")/"index.html").read_text(encoding="utf-8")
+            assert "AI-assisted public retrospective" in page
+            assert "Editorial publication date" in page and "Source note date" in page
+            assert post.get("source_date",post["date"]) in page and post["published"][:10] in page
     errors=[]
     for path in ROOT.rglob("*.html"):
         if path.is_relative_to(ROOT/"blog/content") or ".git" in path.parts:continue

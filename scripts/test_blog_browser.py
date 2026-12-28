@@ -4,6 +4,8 @@ from pathlib import Path
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import threading
+import os
+import json
 
 root=Path(__file__).resolve().parents[1]
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(root)))
@@ -11,18 +13,34 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f"http://127.0.0.1:{server.server_port}"
 try:
  with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True)
+    browser=p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None, args=["--no-sandbox"])
     ctx=browser.new_context(viewport={"width":1440,"height":900})
     page=ctx.new_page()
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
+    catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
+    routes=list(dict.fromkeys(routes+["/learn/","/explore/","/projects/"]+[x["url"] for x in catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
         assert page.locator("body").is_visible(),path
     page.goto(url+"/blog/")
-    assert page.locator(".journal-card").count()>=4
+    assert page.locator(".journal-card").count()==len(catalog)
+    page.locator("#blog-topic").select_option("journal")
+    page.locator("#blog-date").select_option("2025")
+    assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] and p["date"].startswith("2025") for p in catalog)
+    page.locator("#blog-reset").click()
+    assert page.locator(".journal-card:visible").count()==len(catalog)
+    page.goto(url+"/blog/?topic=Technology&date=2024")
+    assert page.locator("#blog-topic").input_value()=="Technology"
+    assert page.locator(".journal-card:visible").count()==sum("Technology" in p["tags"] and p["date"].startswith("2024") for p in catalog)
+    page.locator("#blog-reset").click()
+    page.goto(url+"/archives/2025/")
+    page.wait_for_url("**/blog/?date=2025")
+    assert page.locator("#blog-date").input_value()=="2025"
+    assert page.locator(".journal-card:visible").count()==sum(p["date"].startswith("2025") for p in catalog)
+    page.goto(url+"/blog/")
     page.locator("#blog-search").fill("no-such-post-test-987654")
     assert page.locator(".journal-card:visible").count()==0
     page.locator("#blog-search").fill("Sun Yat-sen")
@@ -41,10 +59,12 @@ try:
     assert page.locator('a[href="/blog/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/archives/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
+            if path == "/blog/":
+                assert page.locator(".filter-panel").bounding_box()["y"] < page.locator(".journal-list").bounding_box()["y"]
             navigation=page.evaluate("""() => {
                 const header=document.querySelector('.blog-header');
                 const nav=header.querySelector('nav');
@@ -78,7 +98,7 @@ try:
     # Project pages need actual interaction tests, not merely an HTTP 200.
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/universe/","/epoch/"]:
+        for path in ["/universe/","/epoch/","/learn/","/explore/","/projects/"]:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
@@ -125,8 +145,35 @@ try:
     page.goto(url+"/")
     assert page.locator('.project[href="/universe/"]').count()==1
     assert page.locator('.project[href="/epoch/"]').count()==1
+    assert page.locator('nav a[href="/learn/"]').count()==1
+    assert page.locator('a[href="/archives/"]').count()==0
+    page.goto(url+"/learn/")
+    assert page.locator(".course:visible").count()==12
+    page.locator("#search").fill("107")
+    assert page.locator(".course:visible").count()==1
+    assert "Bayesian" in page.locator(".course:visible").inner_text() or page.locator(".course:visible").get_attribute("id")=="bayes"
+    page.locator("#search").fill("")
+    page.locator(".done-check").first.check()
+    assert page.locator("#count").inner_text()=="1 / 12"
+    page.reload()
+    assert page.locator("#count").inner_text()=="1 / 12"
+    page.locator("#reset").click()
+    assert page.locator("#count").inner_text()=="0 / 12"
+    page.locator("#claim-calc button").click()
+    assert page.locator("#claim-out").inner_text()=="600.00"
+    page.locator("#beta-calc button").click()
+    assert "Beta(7, 13)" in page.locator("#beta-out").inner_text()
+    assert page.locator("#predict-out").inner_text()=="0.433333"
+    page.locator("#cred-calc button").click()
+    assert "384.16 (385)" in page.locator("#cred-out").inner_text()
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.reload()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.goto(url+"/")
+    assert page.locator("html").get_attribute("lang")=="en"
     assert not errors, errors
-    print("19 routes, project filters, shared language, search, preserved article anchor, bilingual preference and 9 viewport widths, non-overlapping navigation and mobile menu passed")
+    print(f"{len(routes)} routes, {len(catalog)} blog entries, filters, calculator results, progress persistence, bilingual preference and viewport/layout checks passed")
     browser.close()
 finally:
  server.shutdown()

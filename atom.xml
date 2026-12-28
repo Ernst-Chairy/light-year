@@ -1,21 +1,135 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom">
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:ly="https://light-year.space/ns/editorial">
   <title>Light-year Space</title>
   <subtitle>All in Universe</subtitle>
   <link href="https://www.light-year.space/atom.xml" rel="self" />
   <link href="https://www.light-year.space/" />
-  <updated>2025-03-26T07:22:19.710Z</updated>
+  <updated>2026-12-29T04:30:00+08:00</updated>
   <id>https://www.light-year.space/</id>
   <author>
     <name>Isaac Cheney</name>
   </author>
   <generator>Light-Year static blog</generator>
   <entry>
+    <title>Light-Year：把个人网站变成长期空间</title>
+    <link href="https://www.light-year.space/2026/12/29/light-year-a-home-on-the-web/" />
+    <id>https://www.light-year.space/2026/12/29/light-year-a-home-on-the-web/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>从静态博客到可长期维护的门户，重新思考个人数字空间。</ly:summaryZh>
+    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:sourceDate>2026-12-29</ly:sourceDate>
+    <content type="html">&lt;p&gt;Light-Year 最初是一座小小的博客，后来逐渐发展成承载学习、阅读和实验项目的个人站点。旧文章是网站的记忆，新的页面则让这份记忆与未来的计划之间产生联系。&lt;/p&gt;&lt;h2&gt;减少不必要的复杂度&lt;/h2&gt;&lt;p&gt;重新设计网站，并不意味着推倒过去。保留文章原文和历史链接，减少主题框架与重复页面，用一个稳定的源仓库、自动化检测及可回滚的部署流程维护网站。内容应该比实现方式活得更久。&lt;/p&gt;&lt;h2&gt;门户与领域&lt;/h2&gt;&lt;p&gt;主站承担导航功能，学习、日志、探索和个人项目各自组织内容。太阳系百科以事实与计划的区别为基础，历史图谱则尝试从制度、经济、社会与人的视角理解过去。它们不需要共享同一种视觉形式，却应该提供清晰一致的访问体验。&lt;/p&gt;&lt;p&gt;这仍是一项持续建设的工程。衡量进展的标准不是上线了多少个页面，而是读者是否能找到想要的内容，是否能在手机上读得舒服，以及网站是否能在几年后继续维护。&lt;/p&gt;</content>
+    <summary type="text">From a static blog to a maintainable personal portal for learning, projects and exploration.</summary>
+    <category term="Projects" scheme="https://www.light-year.space/tags/Projects/" />
+    <category term="Technology" scheme="https://www.light-year.space/tags/Technology/" />
+  </entry>
+  <entry>
+    <title>Victoria Epoch：怎样在游戏里理解历史</title>
+    <link href="https://www.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/" />
+    <id>https://www.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>从一个历史模拟构想到人物、制度、市场与有限的选择权。</ly:summaryZh>
+    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:sourceDate>2026-12-24</ly:sourceDate>
+    <content type="html">&lt;p&gt;历史策略游戏通常让玩家从国家的上帝视角进行决策：调整税收、建造工厂、修改法律、部署军队。Victoria Epoch 的构想却从另一个问题出发：如果玩家只是历史中的一个具体人物，会发生什么？&lt;/p&gt;&lt;h2&gt;人物不是国家&lt;/h2&gt;&lt;p&gt;政府首脑、议会派系、军队代表和地方管理者拥有不同的权限。他们并不能自由改变每一项政策，也不应当直接支配私人市场中的所有经济活动。制度和利益关系可以转化为玩法，而不仅是事件窗口里的背景文字。&lt;/p&gt;&lt;h2&gt;在真实历史的边界内&lt;/h2&gt;&lt;p&gt;项目以真实历史脉络为骨架，允许玩家在既定制度和资源约束中作出合理选择。模拟的难点在于呈现历史事件之前的压力、争议和信息局限，而不是让玩家凭借现代知识轻易重写世界。&lt;/p&gt;&lt;p&gt;先建立从法国大革命到 1939 年的历史阅读时间线，观察国家结构、经济生活与社会关系如何变化，再逐步研究游戏机制能够表达哪些内容。当前网页是项目的历史与设计导览，不代表 Mod 已完成。&lt;/p&gt;&lt;p&gt;&lt;a href="/epoch/"&gt;阅读 Victoria Epoch 历史图谱&lt;/a&gt;。&lt;/p&gt;</content>
+    <summary type="text">A design note on characters, institutions, markets and limited agency in a historical simulation.</summary>
+    <category term="History" scheme="https://www.light-year.space/tags/History/" />
+    <category term="Projects" scheme="https://www.light-year.space/tags/Projects/" />
+  </entry>
+  <entry>
+    <title>英语与日语，不必使用相同的学习方法</title>
+    <link href="https://www.light-year.space/2026/12/23/two-languages-two-methods/" />
+    <id>https://www.light-year.space/2026/12/23/two-languages-two-methods/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>不同起点需要不同训练：英语重表达，日语重基础与短句。</ly:summaryZh>
+    <ly:cover>/home/art/train.webp</ly:cover>
+    <ly:sourceDate>2026-12-23</ly:sourceDate>
+    <content type="html">&lt;p&gt;十二月的语言学习讨论关注了一个实际问题：与 AI 聊天、听音频、看课程，究竟应该如何搭配？答案取决于语言基础以及希望培养的能力。&lt;/p&gt;&lt;h2&gt;英语：从理解走向表达&lt;/h2&gt;&lt;p&gt;已经能阅读不少英文材料时，可以用自己熟悉的兴趣话题做口语输入和输出。听一段五分钟的音频，复述主要观点，再用几句话表达自己的判断，记录表达中不自然的词语。词汇学习也从真实表达里反向寻找需求。&lt;/p&gt;&lt;h2&gt;日语：从基本句型开始&lt;/h2&gt;&lt;p&gt;初学者更需要系统的语法和语音练习。选择一套连续的入门课程，先理解假名与基本句型，再跟读，最后用同一句型替换词汇造句。对话可以成为检验学习成果的练习，而不是课程的替代品。&lt;/p&gt;&lt;p&gt;两个语言可以共享同一个习惯：少量、规律、反复使用。考试可以校准方向，但真正的目标是独立地理解、表达和交流。&lt;/p&gt;</content>
+    <summary type="text">Different starting points call for different routines: active English, structured beginner Japanese.</summary>
+    <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
+    <category term="Languages" scheme="https://www.light-year.space/tags/Languages/" />
+  </entry>
+  <entry>
+    <title>把学习计划写成一份时间预算</title>
+    <link href="https://www.light-year.space/2026/09/07/time-budget-for-learning/" />
+    <id>https://www.light-year.space/2026/09/07/time-budget-for-learning/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>从按小时估算课程负担的原始随笔，整理出更可执行的规划方法。</ly:summaryZh>
+    <ly:cover>/home/art/study.webp</ly:cover>
+    <ly:sourceDate>2026-09-07</ly:sourceDate>
+    <content type="html">&lt;p&gt;学期初整理学习计划时，最容易犯的错误是只计算目标数量，不计算完成一个目标所需的时间。一份九月的学习笔记试着把课程基础、练习和总结分别换算为小时，这个思路值得进一步整理。&lt;/p&gt;&lt;h2&gt;时间如何分配&lt;/h2&gt;&lt;p&gt;首先列出必须掌握的概念和可以推迟的内容，而不是平均分配时间。其次给练习和错误修正预留独立时段；理解一个定义和能够独立应用它，是两个不同的阶段。最后留下缓冲，避免某一项超时就让整个日程失效。&lt;/p&gt;&lt;h2&gt;检验计划的方法&lt;/h2&gt;&lt;p&gt;每周选择一项可交付的成果，例如一份自己推导的公式笔记、几道独立完成的习题或一个可运行的程序。记录实际耗时，比事先设想每天能学习多久更有价值。&lt;/p&gt;&lt;p&gt;计划的作用是降低下一步的决策成本，而不是用想象中的完美时间表衡量现实。持续修正估计，也是一种学习成果。&lt;/p&gt;</content>
+    <summary type="text">Turning a list of subjects into a realistic budget for study, practice and review.</summary>
+    <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
+    <category term="journal" scheme="https://www.light-year.space/tags/journal/" />
+  </entry>
+  <entry>
+    <title>提问也是一项需要学习的能力</title>
+    <link href="https://www.light-year.space/2026/04/20/asking-better-questions/" />
+    <id>https://www.light-year.space/2026/04/20/asking-better-questions/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>区分事实查证、专业问题与开放讨论，给交流留出边界。</ly:summaryZh>
+    <ly:cover>/home/art/train.webp</ly:cover>
+    <ly:sourceDate>2026-04-20</ly:sourceDate>
+    <content type="html">&lt;p&gt;四月的一则生活随笔讨论了提问与交流的边界。这个问题看似普通，却与学习方法密切相关：并不是所有疑问都适合抛给身边的人，也不是所有疑问都值得直接交给搜索引擎。&lt;/p&gt;&lt;h2&gt;先识别问题&lt;/h2&gt;&lt;p&gt;事实问题可以先找原始资料，专业问题应该寻找可靠的教材、专家或文档。对于开放问题，不妨先说明自己已有的理解和尚未解决的矛盾，再邀请对方表达意见。&lt;/p&gt;&lt;p&gt;问 AI 也一样。只给一个模糊的大问题，容易得到貌似完整、实际无法验证的答案。把问题分成条件、目标与证据，再要求解释不确定性，会让回答更实用。&lt;/p&gt;&lt;h2&gt;交流不是考试&lt;/h2&gt;&lt;p&gt;日常讨论的价值并不在于每一次都得到正确答案。有时候对方更愿意讲自己的经验，有时候问题超出了彼此熟悉的领域。尊重这种差异，也意味着给自己保留独立查证和思考的空间。&lt;/p&gt;</content>
+    <summary type="text">Distinguishing research questions, expert advice and open-ended conversation.</summary>
+    <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
+    <category term="journal" scheme="https://www.light-year.space/tags/journal/" />
+  </entry>
+  <entry>
+    <title>电影的世界，应当从细节中成立</title>
+    <link href="https://www.light-year.space/2025/12/28/cinema-and-its-world/" />
+    <id>https://www.light-year.space/2025/12/28/cinema-and-its-world/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>由一次观影记录引出的思考：电影语言、场景设计与叙事可信度。</ly:summaryZh>
+    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:sourceDate>2025-12-28</ly:sourceDate>
+    <content type="html">&lt;p&gt;一次关于电影的年末观影笔记提出了很有意思的问题：如果一个虚构的城市使用多种语言，那么观众能否从招牌、人物口音和交流方式里看出它的历史和社会结构？&lt;/p&gt;&lt;p&gt;多语言本身并不是缺点。港口、跨国都市和移民社会都可以形成丰富的语言景观。问题在于，细节应该与影片设定中的世界相互支持，还是仅仅作为装饰。&lt;/p&gt;&lt;h2&gt;从场面回到叙事&lt;/h2&gt;&lt;p&gt;一部电影的真实感不一定依赖现实主义摄影。即使是一部彻底架空的作品，只要它的规则保持一致、人物的行动有合理动机，观众仍愿意相信它。反过来，情节越熟悉，场景与人物关系便越需要具体的细节，才能让故事拥有自己的面貌。&lt;/p&gt;&lt;p&gt;这种观察也适用于小说和游戏。好的世界观并不是大量设定的堆积，而是让观众自然发现：在这个世界里，人为什么会以这样的方式生活、说话和作出决定。&lt;/p&gt;</content>
+    <summary type="text">A reflection inspired by a viewing note: language, setting and consistency in cinema.</summary>
+    <category term="Culture" scheme="https://www.light-year.space/tags/Culture/" />
+    <category term="journal" scheme="https://www.light-year.space/tags/journal/" />
+  </entry>
+  <entry>
+    <title>一张跨学科的学习地图</title>
+    <link href="https://www.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/" />
+    <id>https://www.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>数学、经济学、金融、精算与计算机并不是五座互不相干的岛屿。</ly:summaryZh>
+    <ly:cover>/home/art/study.webp</ly:cover>
+    <ly:sourceDate>2024-07-12</ly:sourceDate>
+    <content type="html">&lt;p&gt;2024 年 7 月整理的学习路线横跨数学、经济学、金融、保险、精算和计算机。与其把它看成一张必须逐项打勾的清单，不如将它理解为知识之间的依赖关系。&lt;/p&gt;&lt;h2&gt;基础与应用&lt;/h2&gt;&lt;p&gt;微积分、线性代数、概率论、统计学提供描述变化、不确定性和数据结构的语言。经济学研究选择与制度；金融学将时间与风险纳入资源配置；精算学则将这些思想进一步用于保险损失与定价。&lt;/p&gt;&lt;p&gt;计算机是连接这些领域的实践工具。数据结构、操作系统和网络帮助理解程序运行的环境，Python 则可以把模型变成可复现的分析。编程不是额外增加的一门孤立科目，而是将知识落实为实验的方式。&lt;/p&gt;&lt;h2&gt;用问题串起知识&lt;/h2&gt;&lt;p&gt;例如，“某类风险该如何定价”可以依次引出概率模型、损失分布、抽样误差、成本与市场竞争，以及用程序估计和检验参数。围绕一个问题学习，比同时翻开六本教材更容易形成联系。&lt;/p&gt;&lt;p&gt;这是一张持续更新的地图，而不是对学习进度的承诺。知识可以反复回来重学，但每一次最好留下一个可运行的小成果。&lt;/p&gt;</content>
+    <summary type="text">How mathematics, economics, finance, actuarial science and computing form a connected learning map.</summary>
+    <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
+    <category term="Economics" scheme="https://www.light-year.space/tags/Economics/" />
+  </entry>
+  <entry>
+    <title>写代码之前，先学会使用工具</title>
+    <link href="https://www.light-year.space/2024/06/27/the-tools-before-code/" />
+    <id>https://www.light-year.space/2024/06/27/the-tools-before-code/</id>
+    <published>2026-12-29T04:30:00+08:00</published>
+    <updated>2026-12-29T04:30:00+08:00</updated>
+    <ly:summaryZh>从早期计算机学习路线出发，理解命令行、Git 与可重复构建的价值。</ly:summaryZh>
+    <ly:cover>/home/art/terminal.webp</ly:cover>
+    <ly:sourceDate>2024-06-27</ly:sourceDate>
+    <content type="html">&lt;p&gt;2024 年 6 月的计算机学习路线里，最先列出的不是某种编程语言，而是 IDE、Linux、命令行、编辑器和 Git。这份顺序很值得保留：编程不仅是让一段程序运行一次，更是能理解环境为什么这样工作，并让它稳定地再次运行。&lt;/p&gt;&lt;h2&gt;三个层次&lt;/h2&gt;&lt;p&gt;第一层是与计算机交互。终端只是入口，Shell 才是解释命令和组织程序的工具。尝试使用管道，把查找、过滤和统计串成一个小任务，会比背诵几十条命令更有帮助。&lt;/p&gt;&lt;p&gt;第二层是管理变化。Git 将一次大型工作拆成可以理解、检查和撤销的增量。好提交不一定大，但应当回答“改了什么”和“为什么改”。&lt;/p&gt;&lt;p&gt;第三层是可重复的环境。Make、CMake 与容器各自解决不同的问题：怎样构建、如何跨环境生成构建配置，以及如何封装运行依赖。LaTeX 等排版工具也属于相似的思维方式：将内容与呈现分开。&lt;/p&gt;&lt;h2&gt;一个很小的实践&lt;/h2&gt;&lt;p&gt;从一个文本文件开始，用 Shell 统计行数，写一段脚本生成报告，加入 Git，再把执行过程记录在 README。这个练习不需要复杂界面，却能覆盖输入、处理、输出、版本控制和文档五个基本动作。&lt;/p&gt;&lt;p&gt;参考学习资源：&lt;a href="https://missing.csail.mit.edu/"&gt;MIT The Missing Semester of Your CS Education&lt;/a&gt;，&lt;a href="https://git-scm.com/book/en/v2"&gt;Pro Git&lt;/a&gt;。&lt;/p&gt;</content>
+    <summary type="text">A retrospective on learning the shell, Git and reproducible builds before writing larger projects.</summary>
+    <category term="Technology" scheme="https://www.light-year.space/tags/Technology/" />
+    <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
+  </entry>
+  <entry>
     <title>Kaoyan Plan</title>
     <link href="https://www.light-year.space/2025/03/26/Kaoyan-Plan/" />
     <id>https://www.light-year.space/2025/03/26/Kaoyan-Plan/</id>
     <published>2025-03-26T05:43:12.000Z</published>
     <updated>2025-03-26T07:22:19.710Z</updated>
+    <ly:summaryZh>2025年的学习计划，记录当时的目标、课程与书单。</ly:summaryZh>
+    <ly:cover>/home/art/study.webp</ly:cover>
     <content type="html">&lt;h3 id="Overview"&gt;&lt;a href="#Overview" class="headerlink" title="Overview"&gt;&lt;/a&gt;Overview&lt;/h3&gt;&lt;p&gt;It’s March 26, 2025, and there are 269 days left before the preliminary exam. Deciding to take computer science was a tough call, especially after wasting three years of undergraduate time.&lt;/p&gt;
 &lt;p&gt;The three years in Nankai Finance were a total drag. I’m not into finance, and I’m not sold on the financial circle industry. On top of that, the epidemic and the school closure have made me hate Tianjin, and I’m even more disliked Beijing.&lt;/p&gt;
 &lt;p&gt;Freshman year, when I wasn’t out of school and there were a lot of reduced campus activities, it really ruined my college life and made me not think I could do a lot of things at university. I felt like I had no freedom, and I got really depressed. I had a hard time with work and rest, and I was really stressed about my life and studies.&lt;/p&gt;
@@ -96,6 +210,8 @@
     <id>https://www.light-year.space/2025/03/14/task2/</id>
     <published>2025-03-14T05:05:08.000Z</published>
     <updated>2025-03-17T03:18:52.957Z</updated>
+    <ly:summaryZh>第四周周末的课程、编程与任务清单。</ly:summaryZh>
+    <ly:cover>/home/art/train.webp</ly:cover>
     <content type="html">&lt;h3 id="Task-Catalog-4th-Weekend"&gt;&lt;a href="#Task-Catalog-4th-Weekend" class="headerlink" title="Task Catalog (4th Weekend)"&gt;&lt;/a&gt;Task Catalog (4th Weekend)&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;&lt;p&gt;&lt;strong&gt;Complete Week 4 assignment&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -139,6 +255,8 @@
     <id>https://www.light-year.space/2025/03/12/First-Day/</id>
     <published>2025-03-11T18:24:32.000Z</published>
     <updated>2025-03-12T04:56:29.772Z</updated>
+    <ly:summaryZh>关于第一份任务清单以及域名光年的由来。</ly:summaryZh>
+    <ly:cover>/home/art/dawn.webp</ly:cover>
     <content type="html">&lt;p&gt;Task:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;learn life-insurance actuarial science and finish homework&lt;/li&gt;
@@ -161,6 +279,8 @@
     <id>https://www.light-year.space/2025/03/12/hello-world/</id>
     <published>2025-03-11T17:03:57.574Z</published>
     <updated>2025-03-11T17:03:57.576Z</updated>
+    <ly:summaryZh>保留建站之初的示例文章，现已不再用于部署。</ly:summaryZh>
+    <ly:cover>/home/art/terminal.webp</ly:cover>
     <content type="html">&lt;p&gt;Welcome to &lt;a target="_blank" rel="noopener" href="https://hexo.io/"&gt;Hexo&lt;/a&gt;! This is your very first post. Check &lt;a target="_blank" rel="noopener" href="https://hexo.io/docs/"&gt;documentation&lt;/a&gt; for more info. If you get any problems when using Hexo, you can find the answer in &lt;a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html"&gt;troubleshooting&lt;/a&gt; or you can ask me on &lt;a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues"&gt;GitHub&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id="Quick-Start"&gt;&lt;a href="#Quick-Start" class="headerlink" title="Quick Start"&gt;&lt;/a&gt;Quick Start&lt;/h2&gt;&lt;h3 id="Create-a-new-post"&gt;&lt;a href="#Create-a-new-post" class="headerlink" title="Create a new post"&gt;&lt;/a&gt;Create a new post&lt;/h3&gt;&lt;figure class="highlight bash"&gt;&lt;table&gt;&lt;tr&gt;&lt;td class="gutter"&gt;&lt;pre&gt;&lt;span class="line"&gt;1&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class="code"&gt;&lt;pre&gt;&lt;span class="line"&gt;$ hexo new &lt;span class="string"&gt;&amp;quot;My New Post&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
 

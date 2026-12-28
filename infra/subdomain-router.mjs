@@ -1,0 +1,104 @@
+// Deployment candidate only. GitHub Pages remains the only origin.
+// A route must be configured for an exact host before this router is used.
+const DOMAIN = "light-year.space";
+const ORIGIN = "https://www." + DOMAIN;
+export const destinations = {
+  journal: "/blog/", explore: "/explore/", projects: "/projects/",
+  learn: "/learn/", universe: "/universe/", epoch: "/epoch/"
+};
+const shared = /^\/(?:home|lab|css|js|fancybox|favicon\.ico)\//;
+const journalPaths = /^\/(?:20\d\d\/|archives\/|tags\/|second-page\/)/;
+const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
+
+function hostKey(host) {
+  return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
+}
+function allowedPagePath(key, path) {
+  return path.startsWith(destinations[key]) ||
+    (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
+    (key === "explore" && explorePaths.test(path));
+}
+export function originPath(key, pathname) {
+  if (!Object.hasOwn(destinations,key)) return null;
+  if (/%(?:2e|2f|5c)/i.test(pathname)) return null;
+  if (pathname === "/") return destinations[key];
+  if (pathname === destinations[key].slice(0,-1)) return destinations[key];
+  if (shared.test(pathname)) return pathname;
+  if (allowedPagePath(key, pathname)) {
+    // Do not publish internal raw content source or metadata on journal host.
+    if (pathname.startsWith("/blog/content/") || pathname === "/blog/posts.json") return null;
+    return pathname;
+  }
+  // Relative references loaded from a subdomain's root (e.g. atlas.css).
+  // Limit to simple static filenames; no arbitrary repository-path proxying.
+  if (/^\/[a-zA-Z0-9_-]+\.(?:css|js|mjs|svg|png|webp|jpg|jpeg|woff2?|json)$/.test(pathname))
+    return destinations[key] + pathname.slice(1);
+  return null;
+}
+export function visitorUrl(value, originBase) {
+  if (!value || value.startsWith("#") || /^(?:mailto|tel|javascript|data):/i.test(value)) return null;
+  let link;
+  try { link = new URL(value, originBase); } catch { return null; }
+  if (![DOMAIN, "www." + DOMAIN].includes(link.hostname) || link.protocol !== "https:") return null;
+  const key = Object.keys(destinations).find(k => allowedPagePath(k, link.pathname));
+  if (key) {
+    link.hostname = key + "." + DOMAIN;
+    if (link.pathname === destinations[key]) link.pathname = "/";
+  } else link.hostname = "www." + DOMAIN;
+  return link.href;
+}
+function response(text, status) {
+  return new Response(text, {status, headers:{"content-type":"text/plain; charset=utf-8","cache-control":"no-store"}});
+}
+export default {
+  async fetch(request) {
+    const incoming = new URL(request.url);
+    const key = hostKey(incoming.hostname);
+    if (!key) return response("Not found",404);
+    if (!["GET","HEAD"].includes(request.method)) return response("Method not allowed",405);
+    if (incoming.protocol !== "https:") { incoming.protocol="https:"; return Response.redirect(incoming.href,308); }
+    const path = originPath(key,incoming.pathname);
+    if (!path) return response("Not found",404);
+    const target = new URL(ORIGIN);
+    target.pathname = path; target.search = incoming.search;
+    // Avoid forwarding credentials or user cookies; this is public static content.
+    const headers = new Headers();
+    for (const name of ["accept","accept-language","range","if-none-match","if-modified-since"]) {
+      const val = request.headers.get(name); if (val) headers.set(name,val);
+    }
+    const result = await fetch(target.href,{method:request.method,headers,redirect:"manual"});
+    if (result.status >= 300 && result.status < 400 && result.status !== 304) {
+      const location = result.headers.get("location");
+      if (!location) return response("Origin redirect without location",502);
+      const mapped = visitorUrl(location,target.href);
+      if (!mapped) return response("Unexpected origin redirect",502);
+      // A self redirect indicates an incorrect origin deployment, not a loop.
+      if (mapped === incoming.href) return response("Origin redirect loop",502);
+      return Response.redirect(mapped,result.status);
+    }
+    const safe = new Response(result.body,result);
+    safe.headers.delete("set-cookie");
+    safe.headers.set("X-Light-Year-Subdomain",key);
+    if (request.method==="HEAD" || result.status!==200 || !result.headers.get("content-type")?.includes("text/html")) return safe;
+    // Links to other collections move to their own verified domains; shared
+    // static assets keep same-origin paths and are served above.
+    const linkRewrite = { element(el) {
+      const href = el.getAttribute("href"); const next = visitorUrl(href,target.href);
+      if (next) el.setAttribute("href",next);
+    }};
+    const assetRewrite = attr => ({element(el) {
+      const src=el.getAttribute(attr);
+      if (!src || /^(#|data:|https?:|\/\/)/i.test(src)) return;
+      // Resolve page-relative files at the GitHub Pages path.
+      try { const u=new URL(src,target.href); el.setAttribute(attr,u.pathname+u.search+u.hash); } catch {}
+    }});
+    return new HTMLRewriter()
+      .on("a[href]",linkRewrite)
+      .on("link[rel=canonical]",linkRewrite)
+      .on("link[rel=alternate]",linkRewrite)
+      .on("link[rel=stylesheet]",assetRewrite("href"))
+      .on("script[src]",assetRewrite("src"))
+      .on("img[src]",assetRewrite("src"))
+      .transform(safe);
+  }
+};
