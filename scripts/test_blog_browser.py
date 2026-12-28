@@ -24,7 +24,9 @@ try:
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
-        assert page.locator("body").is_visible(),path
+        if path.startswith(("/archives/","/tags/")):
+            page.wait_for_url("**/blog/**")
+        page.locator("body").wait_for(state="visible")
     page.goto(url+"/blog/")
     assert page.locator(".journal-card").count()==len(catalog)
     page.locator("#blog-topic").select_option("journal")
