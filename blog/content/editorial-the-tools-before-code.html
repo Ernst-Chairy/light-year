@@ -1,1 +1,33 @@
-<p>2024 年 6 月的计算机学习路线里，最先列出的不是某种编程语言，而是 IDE、Linux、命令行、编辑器和 Git。这份顺序很值得保留：编程不仅是让一段程序运行一次，更是能理解环境为什么这样工作，并让它稳定地再次运行。</p><h2>三个层次</h2><p>第一层是与计算机交互。终端只是入口，Shell 才是解释命令和组织程序的工具。尝试使用管道，把查找、过滤和统计串成一个小任务，会比背诵几十条命令更有帮助。</p><p>第二层是管理变化。Git 将一次大型工作拆成可以理解、检查和撤销的增量。好提交不一定大，但应当回答“改了什么”和“为什么改”。</p><p>第三层是可重复的环境。Make、CMake 与容器各自解决不同的问题：怎样构建、如何跨环境生成构建配置，以及如何封装运行依赖。LaTeX 等排版工具也属于相似的思维方式：将内容与呈现分开。</p><h2>一个很小的实践</h2><p>从一个文本文件开始，用 Shell 统计行数，写一段脚本生成报告，加入 Git，再把执行过程记录在 README。这个练习不需要复杂界面，却能覆盖输入、处理、输出、版本控制和文档五个基本动作。</p><p>参考学习资源：<a href="https://missing.csail.mit.edu/">MIT The Missing Semester of Your CS Education</a>，<a href="https://git-scm.com/book/en/v2">Pro Git</a>。</p>
+<p>2024年6月的计算机学习路线将 IDE、Linux、命令行、编辑器和 Git 放在编程语言之前。这是一种很朴素、却容易被忽略的学习顺序。程序员写下的第一行代码未必构成真正的开始；或许更重要的时刻，是某一次程序突然不能运行，他终于知道该从哪里寻找原因。</p>
+<p>屏幕上的图标消失了，操作系统却仍在工作。安装一个软件、打开一个文件、启动另一个进程，在图形界面里都是极自然的动作。一旦来到终端，便需要重新认识这些习以为常的事物：文件有位置，程序有依赖，权限决定了谁能够修改什么，进程完成工作以后会留下退出状态。命令行不是另一套更隐秘的按钮，它使许多原本藏在界面背后的关系变得清晰。</p>
+<h2 id="shell">从发出命令，到组织工作</h2>
+<p>一个终端窗口并不等于 Shell；前者提供交互的界面，后者解释命令、配置环境并组织程序的运行。学习 Shell 最可贵的地方，在于让人理解工具如何组合。若只记得某条命令能找出含有某个单词的行，那么掌握的是一件工具；如果知道前一个程序的输出可以成为下一个程序的输入，便同时掌握了一种组织工作的方式。</p>
+<p>不妨从一个完全虚构的小型读书清单开始。文件每行放一个分类，恰好记录了五本书。将它的内容排序，再统计每一类出现的次数，最后把结果写入报告。这个任务并不宏大，但输入、转换、输出已经构成一个完整闭环。</p>
+<pre><code># categories.txt 示例内容：
+# History
+# Science
+# History
+# Literature
+# Science
+
+sort categories.txt | uniq -c &gt; report.txt
+cat report.txt</code></pre>
+<p>如果把真正的数据替换进来，工作流依然成立。在这个例子里，<code>sort</code> 将相同分类排列相邻，<code>uniq -c</code> 统计连续重复的行，重定向符号把输出送进报告文件。命令无须懂得什么是读书，也无须知道使用者的目的。程序之间建立约定以后，一个个简单部件就可以解决略复杂的问题。</p>
+<h2 id="version-control">让变化留在时间里</h2>
+<p>有了报告，下一步不是继续堆砌功能，而是把此刻的工作保存为可以追溯的状态。Git 的价值不只是备份。它使一项工作逐渐拥有自己的历史：第一次成功的结果、原本以为正确的方案和后来不得不修复的错误，都可能被放在同一条演变链上。好的提交应该回答改了什么、为什么改；好的版本历史使一个人几年后重返旧项目，仍能沿着当初的思路重新走一遍。</p>
+<figure>
+<svg viewBox="0 0 560 230" role="img" aria-labelledby="tool-chain-title tool-chain-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+<title id="tool-chain-title">一个小项目的工作循环</title><desc id="tool-chain-desc">整理输入，经脚本生成报告，测试后保存版本；下次修订从上一次可靠版本出发。</desc>
+<rect width="560" height="230" rx="18" fill="#101b2c"/>
+<g fill="#17263c" stroke="#56667c" stroke-width="1.5"><rect x="24" y="36" width="152" height="70" rx="12"/><rect x="204" y="36" width="152" height="70" rx="12"/><rect x="384" y="36" width="152" height="70" rx="12"/><rect x="204" y="147" width="152" height="54" rx="12" stroke="#c8a975"/></g>
+<g stroke="#c8a975" fill="none" stroke-width="2"><path d="M176 71h28m-8-5 8 5-8 5M356 71h28m-8-5 8 5-8 5M460 106v68H356m8-5-8 5 8 5M204 174H100v-68m-5 8 5-8 5 8"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e3e9f5" font-size="17"><text x="100" y="61">原始输入</text><text x="280" y="61">处理脚本</text><text x="460" y="61">验证输出</text><text x="280" y="179" fill="#eacb99">保存可靠版本</text></g>
+<g text-anchor="middle" font-family="monospace" font-size="13" fill="#aab7c9"><text x="100" y="84">text / csv</text><text x="280" y="84">shell / Python</text><text x="460" y="84">report / tests</text></g>
+</svg>
+<figcaption>图：一种可重复的小项目循环。版本控制保存的是可检查的进展，不是对程序正确性的担保。</figcaption>
+</figure>
+<h2 id="reproducibility">再次运行，才算真正留下成果</h2>
+<p>程序在自己的电脑上运行成功，只是第一道门槛。更换机器、更新依赖、调整工作目录之后，它能否继续工作？Make 和 CMake 分别以不同方式组织构建过程，容器可以用来描述可复用的运行环境，LaTeX 则把文本与排版规则组合成可重新生成的文档。它们不是每一个初学者都应立即掌握的工具，却共同提出一个问题：如何让一次性的劳动成为一种可以重复的过程。</p>
+<p>一个合适的小练习并不需要安装所有这些东西。先写好输入示例、处理命令、预期结果及说明文档，将这些内容放进版本控制；隔几天再从说明文档出发，尝试重新得到相同的结果。遇见错误时不要急于复制别人给出的最终命令，而要弄清失败发生在哪一层。这个过程看起来比做出复杂界面缓慢，实际上能使后面的大部分学习更轻松。</p>
+<p>工具不应成为一个只在收藏夹里不断增长的名词目录。它们的意义在于，一个原本只能使用计算机的人，逐渐能够解释自己与计算机之间发生了什么；一个原本只能跟随教程的人，逐渐可以在没有教程的地方继续工作。</p>
+<p><strong>延伸阅读：</strong><a href="https://missing.csail.mit.edu/2020/shell-tools/">MIT Missing Semester：Shell Tools and Scripting</a>；<a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Pro Git：记录仓库中的变化</a>。示例为本文独立构造。</p>

@@ -66,15 +66,15 @@
       "source_date": "2024-06-27",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Technology",
         "Study"
       ],
       "cover": "/home/art/terminal.webp",
-      "summary_zh": "从早期计算机学习路线出发，理解命令行、Git 与可重复构建的价值。",
-      "summary_en": "A retrospective on learning the shell, Git and reproducible builds before writing larger projects."
+      "summary_zh": "从命令行的输入、处理和输出，到 Git 记录的工作历史，理解为什么可重复性比一次运行成功更重要。",
+      "summary_en": "From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once."
     },
     {
       "title": "一张跨学科的学习地图",
@@ -84,15 +84,15 @@
       "source_date": "2024-07-12",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Study",
         "Economics"
       ],
       "cover": "/home/art/study.webp",
-      "summary_zh": "数学、经济学、金融、精算与计算机并不是五座互不相干的岛屿。",
-      "summary_en": "How mathematics, economics, finance, actuarial science and computing form a connected learning map."
+      "summary_zh": "以一份虚构保单的损失问题串联概率统计、经济金融、精算与计算，寻找真正能够走通的学习路径。",
+      "summary_en": "An illustrative insurance problem connects probability, statistics, finance, actuarial modeling and code into a practical learning map."
     },
     {
       "title": "电影的世界，应当从细节中成立",
@@ -102,15 +102,15 @@
       "source_date": "2025-12-28",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Culture",
         "journal"
       ],
       "cover": "/home/art/dawn.webp",
-      "summary_zh": "由一次观影记录引出的思考：电影语言、场景设计与叙事可信度。",
-      "summary_en": "A reflection inspired by a viewing note: language, setting and consistency in cinema."
+      "summary_zh": "从港口街道、移民语言与一张百年前的街市照片出发，追问细节怎样影响人物的选择与世界的可信度。",
+      "summary_en": "A fictional port city and a historic New York street photograph illuminate how design details influence character choices and make a world believable."
     },
     {
       "title": "提问也是一项需要学习的能力",
@@ -120,15 +120,15 @@
       "source_date": "2026-04-20",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Study",
         "journal"
       ],
       "cover": "/home/art/train.webp",
-      "summary_zh": "区分事实查证、专业问题与开放讨论，给交流留出边界。",
-      "summary_en": "Distinguishing research questions, expert advice and open-ended conversation."
+      "summary_zh": "将事实查证、因果解释和价值判断分开，让证据、假设与观点各自有清楚的位置。",
+      "summary_en": "Separate factual inquiry, causal explanation and normative judgment to give evidence, assumptions and values their proper place."
     },
     {
       "title": "把学习计划写成一份时间预算",
@@ -138,15 +138,15 @@
       "source_date": "2026-09-07",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Study",
         "journal"
       ],
       "cover": "/home/art/study.webp",
-      "summary_zh": "从按小时估算课程负担的原始随笔，整理出更可执行的规划方法。",
-      "summary_en": "Turning a list of subjects into a realistic budget for study, practice and review."
+      "summary_zh": "以20小时的示例预算讨论核心知识、独立练习、纠错和机动余量，让学习计划能够承受现实中的误差。",
+      "summary_en": "An illustrative twenty-hour budget balances knowledge, practice, error review and buffers so a study plan can withstand real-world uncertainty."
     },
     {
       "title": "英语与日语，不必使用相同的学习方法",
@@ -156,15 +156,15 @@
       "source_date": "2026-12-23",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Study",
         "Languages"
       ],
       "cover": "/home/art/train.webp",
-      "summary_zh": "不同起点需要不同训练：英语重表达，日语重基础与短句。",
-      "summary_en": "Different starting points call for different routines: active English, structured beginner Japanese."
+      "summary_zh": "英语从理解过渡到自然表达，日语从假名、听读和句型建立可重复的基础；两种语言共享独立交流的方向。",
+      "summary_en": "Active English output and structured Japanese fundamentals follow different paths toward the same goal: independent communication."
     },
     {
       "title": "Victoria Epoch：怎样在游戏里理解历史",
@@ -174,15 +174,15 @@
       "source_date": "2026-12-24",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
         "Projects"
       ],
       "cover": "/home/art/dawn.webp",
-      "summary_zh": "从一个历史模拟构想到人物、制度、市场与有限的选择权。",
-      "summary_en": "A design note on characters, institutions, markets and limited agency in a historical simulation."
+      "summary_zh": "从1832年英国议会改革切入，思考历史人物、制度权力、市场与有限选择如何成为 Victoria Epoch 的设计骨架。",
+      "summary_en": "The British Reform Act of 1832 illustrates how historical actors, institutional authority, markets and constrained choices can inform Victoria Epoch."
     },
     {
       "title": "Light-Year：把个人网站变成长期空间",
@@ -192,15 +192,15 @@
       "source_date": "2026-12-29",
       "editorial": true,
       "published": "2026-12-29T04:30:00+08:00",
-      "updated": "2026-12-29T04:30:00+08:00",
+      "updated": "2026-12-29T06:30:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Projects",
         "Technology"
       ],
       "cover": "/home/art/dawn.webp",
-      "summary_zh": "从静态博客到可长期维护的门户，重新思考个人数字空间。",
-      "summary_en": "From a static blog to a maintainable personal portal for learning, projects and exploration."
+      "summary_zh": "从一座博客到长期数字居所，保留真实时间、旧文、私人边界与可维护架构，让未来的探索拥有位置。",
+      "summary_en": "From a small blog to a long-lived digital home, preserving historical records, privacy boundaries and maintainable architecture for future exploration."
     },
     {
       "title": "浮生录 · 第一章｜十二条与一方御玺",
@@ -208,7 +208,7 @@
       "source": "blog/content/fusheng-1900-the-old-world.html",
       "date": "2026-12-29",
       "published": "2026-12-29T06:00:00+08:00",
-      "updated": "2026-12-29T06:22:29+08:00",
+      "updated": "2026-12-29T06:33:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -229,7 +229,7 @@
       "source": "blog/content/observations-the-city-and-fifteen-minutes.html",
       "date": "2026-12-29",
       "published": "2026-12-29T06:02:00+08:00",
-      "updated": "2026-12-29T06:02:00+08:00",
+      "updated": "2026-12-29T06:33:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "Society",
