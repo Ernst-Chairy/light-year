@@ -65,6 +65,10 @@ def main():
             assert "AI-assisted public retrospective" in page
             assert "Editorial publication date" in page and "Source note date" in page
             assert post.get("source_date",post["date"]) in page and post["published"][:10] in page
+    learning=(ROOT/"learn/index.html").read_text(encoding="utf-8")
+    assert 'href="https://learn.light-year.space/non-life/"' in learning and 'id="roadmap"' in learning
+    assert 'class="featured course-card" data-status="available"' in learning
+    assert (ROOT/"learn/non-life/index.html").exists()
     errors=[]
     for path in ROOT.rglob("*.html"):
         if path.is_relative_to(ROOT/"blog/content") or ".git" in path.parts:continue
@@ -77,6 +81,8 @@ def main():
             if url.netloc:
                 if url.hostname not in domains:continue
                 local_path=domains[url.hostname] if url.path=="/" else url.path
+                if url.hostname=="learn.light-year.space" and (url.path=="/non-life" or url.path.startswith("/non-life/")):
+                    local_path="/learn/non-life/" if url.path=="/non-life" else "/learn"+url.path
                 target=ROOT/unquote(local_path.lstrip("/"))
             elif url.scheme:continue
             else:target=(ROOT/unquote(url.path.lstrip("/"))) if url.path.startswith("/") else (path.parent/unquote(url.path))

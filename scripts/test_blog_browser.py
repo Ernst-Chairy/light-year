@@ -20,7 +20,7 @@ try:
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
     catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
-    routes=list(dict.fromkeys(routes+["/learn/","/explore/","/projects/","/about/"]+[x["url"] for x in catalog]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/"]+[x["url"] for x in catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -100,7 +100,7 @@ try:
     # Project pages need actual interaction tests, not merely an HTTP 200.
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/universe/","/epoch/","/learn/","/explore/","/projects/","/about/"]:
+        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/explore/","/projects/","/about/"]:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
@@ -157,7 +157,27 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
     page.goto(url+"/learn/")
+    assert page.locator(".course-card[data-status=available]").count()==1
+    assert page.locator(".course-card.planned").count()>=6
+    assert page.locator(".course-card.planned a").count()==0
+    assert page.locator("#roadmap").is_visible()
+    assert page.locator("#open-course").get_attribute("href")=="/learn/non-life/"
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.reload()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.locator("#language").click()
+    page.locator("#open-course").click()
+    page.wait_for_url("**/learn/non-life/")
     assert page.locator(".course:visible").count()==12
+    assert page.locator(".practice-card").count()>=36
+    assert page.locator(".visual-chart").count()>=5
+    before=page.locator("#chart-lambda-out").inner_text()
+    page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
+    assert page.locator("#chart-lambda-out").inner_text()!=before
+    page.goto(url+"/learn/#modules")
+    page.wait_for_url("**/learn/non-life/#modules")
+    assert page.locator("#modules").is_visible()
     page.locator("#search").fill("107")
     assert page.locator(".course:visible").count()==1
     assert "Bayesian" in page.locator(".course:visible").inner_text() or page.locator(".course:visible").get_attribute("id")=="bayes"

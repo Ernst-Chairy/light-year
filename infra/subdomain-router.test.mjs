@@ -16,6 +16,25 @@ for (const key of ['explore','projects']) {
 }
 assert.equal(originPath('journal','/blog/content/private.html'),null);
 assert.equal(originPath('learn','/2025/03/12/First-Day/'),null);
+assert.equal(originPath('learn','/non-life'),'/learn/non-life/');
+assert.equal(originPath('learn','/non-life/'),'/learn/non-life/');
+assert.equal(originPath('learn','/non-life/course.css'),'/learn/non-life/course.css');
+assert.equal(originPath('learn','/non-life/course.js'),'/learn/non-life/course.js');
+assert.equal(originPath('learn','/learn/non-life/course.js'),'/learn/non-life/course.js');
+assert.equal(originPath('learn','/learn/non-life/'),'/learn/non-life/');
+assert.equal(originPath('learn','/portal.css'),'/learn/portal.css');
+assert.equal(originPath('learn','/portal.js'),'/learn/portal.js');
+assert.equal(originPath('learn','/learn/portal.js'),'/learn/portal.js');
+for (const path of ['/english/','/learn/english/','/unknown.js','/learn/non-life/secret.json','/non-life/private.html','/non-life/%2e%2e/','/blog/','/learn/private/'])
+  assert.equal(originPath('learn',path),null,path);
+for (const key of ['journal','projects','explore','universe','epoch']) {
+  assert.equal(originPath(key,'/non-life/'),null);
+  assert.equal(originPath(key,'/learn/non-life/'),null);
+}
+assert.equal(visitorUrl('/learn/non-life/#modules','https://www.light-year.space/learn/'),'https://learn.light-year.space/non-life/#modules');
+assert.equal(visitorUrl('/learn/non-life?unit=3#modules','https://www.light-year.space/learn/'),'https://learn.light-year.space/non-life/?unit=3#modules');
+assert.equal(visitorUrl('/learn/non-life/index.html','https://www.light-year.space/'),'https://learn.light-year.space/non-life/');
+assert.equal(visitorUrl('/learn/non-life/course.js','https://www.light-year.space/'),'https://learn.light-year.space/non-life/course.js');
 assert.equal(originPath('universe','/atlas.css'),'/universe/atlas.css');
 assert.equal(originPath('epoch','/atlas.js'),'/epoch/atlas.js');
 assert.equal(originPath('universe','/../.github/workflows/pages.yml'),null);
