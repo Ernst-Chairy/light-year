@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>一张跨学科的学习地图 · Light-year Space</title>
-<meta name="description" content="How mathematics, economics, finance, actuarial science and computing form a connected learning map.">
+<meta name="description" content="An illustrative insurance problem connects probability, statistics, finance, actuarial modeling and code into a practical learning map.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="一张跨学科的学习地图">
 <meta property="og:site_name" content="Light-year Space">
@@ -13,32 +13,71 @@
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=4">
-<script src="/blog/blog.js?v=4" defer></script>
+<link rel="stylesheet" href="/blog/blog.css?v=6">
+<script src="/blog/blog.js?v=6" defer></script>
 </head>
 <body class="blog-page">
 <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
-  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home">首页</span></a><a href="https://journal.light-year.space/" aria-current="page"><span data-en="Blog">博客</span></a><a href="https://explore.light-year.space/"><span data-en="Explore">探索</span></a><a href="https://projects.light-year.space/"><span data-en="Projects">项目</span></a><a href="https://learn.light-year.space/"><span data-en="Learn">学习</span></a><a href="https://www.light-year.space/about/"><span data-en="About">关于</span></a><a href="/atom.xml">RSS</a></nav>
+  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home">主站</span></a><a href="/blog/" aria-current="page"><span data-en="Articles">博客文章</span></a><a href="/blog/observations/"><span data-en="Observations">社会观察</span></a><a href="/blog/fusheng/"><span data-en="Fusheng">浮生录</span></a></nav>
   <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
 </div></header>
 <main id="main" class="blog-wrap">
-<article class="journal-article" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="journal-article" data-article-theme="essay" itemscope itemtype="https://schema.org/BlogPosting">
   <a class="back-link" href="/blog/">← <span data-en="Back to blog">返回博客</span></a>
 
-  <header class="article-hero" style="--cover:url('/home/art/study.webp')">
-    <p class="eyebrow">LIGHT-YEAR / JOURNAL</p>
-    <h1 itemprop="headline" lang="zh-CN">一张跨学科的学习地图</h1>
-    <div class="micro"><span data-en="Source note date">原始记录日期</span>: <time datetime="2024-07-12">2024-07-12</time> · <span data-en="Editorial publication date">整理发布日期</span>: <time itemprop="datePublished" datetime="2026-12-29T04:30:00+08:00">2026-12-29</time> <span class="pill editorial"><span data-en="AI-assisted retrospective">AI 协助整理</span></span><a class="pill" href="/blog/?topic=Study"><span data-en="Learning">学习方法</span></a><a class="pill" href="/blog/?topic=Economics"><span data-en="Economics">经济</span></a></div>
-  </header>
-  <div class="reading">
-    <p class="original-note"><span data-en="This is an AI-assisted public retrospective based on earlier notes, not a verbatim original. Language switching changes the site interface only.">这是一篇 AI 协助整理的公开回顾，依据早期记录编写，并非逐字原文；语言切换仅影响站点界面。</span></p>
-
-    <div itemprop="articleBody" class="article-body" lang="zh-CN">
-<p>2024 年 7 月整理的学习路线横跨数学、经济学、金融、保险、精算和计算机。与其把它看成一张必须逐项打勾的清单，不如将它理解为知识之间的依赖关系。</p><h2>基础与应用</h2><p>微积分、线性代数、概率论、统计学提供描述变化、不确定性和数据结构的语言。经济学研究选择与制度；金融学将时间与风险纳入资源配置；精算学则将这些思想进一步用于保险损失与定价。</p><p>计算机是连接这些领域的实践工具。数据结构、操作系统和网络帮助理解程序运行的环境，Python 则可以把模型变成可复现的分析。编程不是额外增加的一门孤立科目，而是将知识落实为实验的方式。</p><h2>用问题串起知识</h2><p>例如，“某类风险该如何定价”可以依次引出概率模型、损失分布、抽样误差、成本与市场竞争，以及用程序估计和检验参数。围绕一个问题学习，比同时翻开六本教材更容易形成联系。</p><p>这是一张持续更新的地图，而不是对学习进度的承诺。知识可以反复回来重学，但每一次最好留下一个可运行的小成果。</p>
+  <header class="article-hero">
+    <div class="article-hero-copy">
+      <p class="eyebrow">LIGHT-YEAR / JOURNAL </p>
+      <h1 itemprop="headline" lang="zh-CN">一张跨学科的学习地图</h1>
+      <p class="article-deck"><span data-en="An illustrative insurance problem connects probability, statistics, finance, actuarial modeling and code into a practical learning map.">以一份虚构保单的损失问题串联概率统计、经济金融、精算与计算，寻找真正能够走通的学习路径。</span></p>
+      <div class="micro"><span data-en="Source note date">原始记录日期</span>: <time datetime="2024-07-12">2024-07-12</time> · <span data-en="Editorial publication date">整理发布日期</span>: <time itemprop="datePublished" datetime="2026-12-29T04:30:00+08:00">2026-12-29</time> <span class="pill editorial"><span data-en="AI-assisted retrospective">AI 协助整理</span></span><a class="pill" href="/blog/?topic=Study"><span data-en="Learning">学习方法</span></a><a class="pill" href="/blog/?topic=Economics"><span data-en="Economics">经济</span></a></div>
+      <p class="article-estimate"><span data-en="About 3 min read">约 3 分钟阅读</span></p>
     </div>
-    <nav class="article-adjacent" aria-label="Adjacent articles"><a href="/2025/03/12/hello-world/"><span data-en="Newer entry">上一篇（更新）</span><strong lang="en">Hello World</strong></a><a href="/2024/06/27/the-tools-before-code/"><span data-en="Older entry">下一篇（更早）</span><strong lang="zh-CN">写代码之前，先学会使用工具</strong></a></nav>
+    <figure class="article-cover"><img src="/home/art/study.webp" alt="" width="1400" height="788" fetchpriority="high"></figure>
+  </header>
+  <div class="reading-layout">
+    <aside class="reading-sidebar" hidden>
+      <section class="reading-tools" aria-label="Reading controls">
+        <div class="reading-tools-head"><p class="eyebrow"><span data-en="Reading progress">阅读进度</span></p><output id="reading-percent">0%</output></div>
+        <progress id="article-progress" max="100" value="0" aria-label="Reading progress"></progress>
+        <div class="reading-tools-head"><span><span data-en="Text size">字号</span></span>
+          <div class="reading-size" role="group" aria-label="Text size"><button type="button" data-reading-size="small" aria-label="Small text">A−</button><button type="button" data-reading-size="medium" aria-label="Normal text">A</button><button type="button" data-reading-size="large" aria-label="Large text">A+</button></div>
+        </div>
+        <details class="reading-outline" open hidden><summary><span data-en="Contents">本篇目录</span></summary><ol id="article-outline"></ol></details>
+        <button type="button" id="reading-top" class="read-link"><span data-en="Back to top ↑">返回篇首 ↑</span></button>
+      </section>
+    </aside>
+    <div class="reading">
+      <p class="original-note"><span data-en="This is an AI-assisted public retrospective based on earlier notes, not a verbatim original. Language switching changes the site interface only.">这是一篇 AI 协助整理的公开回顾，依据早期记录编写，并非逐字原文；语言切换仅影响站点界面。</span></p>
+
+      <div itemprop="articleBody" class="article-body" lang="zh-CN">
+<p>2024年7月整理的学习路线涉及数学、经济学、金融、保险、精算与计算机。如果把每门课程摆在书架上，它们看起来各是一堵尚未翻越的墙；如果从一个真实问题出发，它们却会变成彼此相通的道路。</p>
+<p>跨学科学习的诱惑，是可以同时拥有许多领域的名字；它的困难，是这些名字并不会自动相互联系。学过微积分的人未必能解释一份保险合同，能够调用机器学习库的人也未必理解数据背后的经济意义。知识真正发生联系的地方，往往不是课堂上的章节标题，而是同一个问题需要不同种类的答案。</p>
+<h2 id="structure">一次风险如何穿过几门学科</h2>
+<p>例如，想象一家新开业的小型保险机构，准备为一类性质相近的客户提供保障。为简化问题，假设一份保单每年有5%的概率发生一笔损失，损失一旦发生平均为2,000元。那么每份保单的年度期望损失为100元。这里所有数字均为演示假设，不是现实保险产品的统计数据。</p>
+<p>概率论使这个数字有意义：它解释长期平均数，而不是保证每份合同都只损失100元。统计学则承担另一项任务：如果只能观察一批历史记录，我们究竟能以多大的把握估计损失概率？客户结构、观察期、极端损失会不会使这个估计失真？在这个阶段，精算师必须认识到参数本身也存在不确定性。</p>
+<p>经济学和金融学又提出新的问题。平均赔付只是价格的一部分，机构还需要支付运营费用、承担不确定性的成本，并考虑市场竞争和政策约束。资金何时流出，资本能够承担多少风险，投保人的选择是否会改变总体风险结构，都是定价之外仍需回答的问题。</p>
+<figure>
+<svg viewBox="0 0 560 300" role="img" aria-labelledby="learning-map-title learning-map-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+<title id="learning-map-title">从风险问题出发的跨学科地图</title><desc id="learning-map-desc">中心是风险定价，一个问题同时连接概率统计、经济金融、精算模型以及计算实现，学习者需来回检验各个环节。</desc>
+<rect width="560" height="300" rx="18" fill="#101b2c"/>
+<g stroke="#8192a9" stroke-width="2" fill="none"><path d="M280 128V84M210 150H157M350 150h53M280 172v44"/></g>
+<g fill="#17263c" stroke="#56667c"><rect x="207" y="28" width="146" height="56" rx="12"/><rect x="12" y="122" width="145" height="56" rx="12"/><rect x="403" y="122" width="145" height="56" rx="12"/><rect x="207" y="216" width="146" height="56" rx="12"/></g>
+<rect x="210" y="122" width="140" height="56" rx="28" fill="#2b3545" stroke="#e0be84" stroke-width="2"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e3e9f5" font-size="16"><text x="280" y="62">概率与统计</text><text x="84" y="156">经济与金融</text><text x="476" y="156">精算模型</text><text x="280" y="250">计算与验证</text><text x="280" y="156" fill="#f1d39f" font-size="19">风险定价</text></g>
+</svg>
+<figcaption>图：以问题为中心，而不是以教材排列顺序为中心。四类知识没有固定的学习先后，常常需要相互往返。</figcaption>
+</figure>
+<p>最后，计算机让这些思考变成可以检查的分析。建立数据表、筛选样本、估计参数、模拟不同情形，再用图表呈现结果。代码能够快速运算大量数据，却不会替分析者作出正确的概念选择。如果把本来不可比较的两批客户直接混合，程序可以精确地产生一个错误的结果。</p>
+<h2 id="practice">从一份小成果反向学习</h2>
+<p>这张地图可以落实成一个小项目：先写清假设和问题，再建立包含虚构客户记录的表格，最后尝试改变损失概率、损失程度和费用参数，观察结果怎样变化。模型、图表和结论各自保留一份解释。完成以后，再回到课本查证假设何时成立、何时失效。</p>
+<p>这种方法并不是拒绝系统学习。相反，它帮助人认识到系统知识为何必要。只有真正遭遇估计问题时，才会知道置信区间不只是期末考试中的计算；只有程序出现无法解释的数据时，才会明白数据清洗不只是编程语言的语法。学习路径中最需要反复回到的地方，正是那些看似基础、实际却贯穿多个环节的概念。</p>
+<p>跨学科不是同时赶往许多终点，而是在不同的领域之间逐渐建立一张属于自己的地图。地图不必在一夜之间填满；有一条路能够独立走通，远胜于标出无数尚未抵达的地方。</p>
+      </div>
+      <nav class="article-adjacent" aria-label="Adjacent articles"><a href="/2025/03/12/hello-world/"><span data-en="Newer entry">上一篇（更新）</span><strong lang="en">Hello World</strong></a><a href="/2024/06/27/the-tools-before-code/"><span data-en="Older entry">下一篇（更早）</span><strong lang="zh-CN">写代码之前，先学会使用工具</strong></a></nav>
+    </div>
   </div>
 </article>
 </main>

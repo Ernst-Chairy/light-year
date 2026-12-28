@@ -32,13 +32,15 @@ try:
     for series in ("observations","fusheng"):
         path=f"/blog/{series}/"
         page.goto(url+"/blog/")
-        page.locator(f'.series-card[href="{path}"]').click()
+        page.locator(f'.blog-header nav a[href="{path}"]').click()
         page.wait_for_url("**"+path)
         posts=[p for p in catalog if p.get("series")==series]
         assert page.locator(".journal-card:visible").count()==len(posts)
+        assert page.locator(f'.blog-header nav a[href="{path}"]').get_attribute("aria-current")=="page"
         if not posts:
             assert page.locator(".series-pending").is_visible()
             continue
+        assert page.locator("#blog-sort").input_value()==("oldest" if series=="fusheng" else "latest")
         page.locator("#blog-search").fill("no-match-series-test")
         assert page.locator("#blog-empty").is_visible()
         assert page.url.startswith(url+path+"?")
@@ -55,19 +57,33 @@ try:
         assert page.locator("html").get_attribute("lang")=="en"
         page.locator("#blog-language").click()
     page.goto(url+"/blog/")
+    nav=page.locator(".blog-header nav a")
+    assert nav.count()==4
+    assert nav.evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==["https://www.light-year.space/","/blog/","/blog/observations/","/blog/fusheng/"]
+    assert page.locator("#blog-date").count()==0
+    assert page.locator(".search-combined #blog-topic").count()==1
+    initial=page.locator(".journal-card .journal-details h2 a").all_text_contents()
+    assert page.locator("#blog-sort").input_value()=="latest"
+    page.locator("#blog-sort").select_option("oldest")
+    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(initial))
+    assert "sort=oldest" in page.url
+    page.reload()
+    assert page.locator("#blog-sort").input_value()=="oldest"
+    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(initial))
     page.locator("#blog-topic").select_option("journal")
-    page.locator("#blog-date").select_option("2025")
-    assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] and p["date"].startswith("2025") for p in catalog)
+    assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] for p in catalog)
     page.locator("#blog-reset").click()
     assert page.locator(".journal-card:visible").count()==len(catalog)
+    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==initial
     page.goto(url+"/blog/?topic=Technology&date=2024")
     assert page.locator("#blog-topic").input_value()=="Technology"
-    assert page.locator(".journal-card:visible").count()==sum("Technology" in p["tags"] and p["date"].startswith("2024") for p in catalog)
+    assert "2024" in page.locator("#search-status").inner_text()
+    assert page.locator(".journal-card:visible").count()==sum("Technology" in p["tags"] and (p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2024") for p in catalog)
     page.locator("#blog-reset").click()
     page.goto(url+"/archives/2025/")
     page.wait_for_url("**/blog/?date=2025")
-    assert page.locator("#blog-date").input_value()=="2025"
-    assert page.locator(".journal-card:visible").count()==sum(p["date"].startswith("2025") for p in catalog)
+    assert "2025" in page.locator("#search-status").inner_text()
+    assert page.locator(".journal-card:visible").count()==sum((p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2025") for p in catalog)
     page.goto(url+"/blog/")
     page.locator("#blog-search").fill("no-such-post-test-987654")
     assert page.locator(".journal-card:visible").count()==0
@@ -82,6 +98,32 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".article-body").get_attribute("lang")=="en"
     assert page.locator("#Overview").is_visible()
+    page.goto(url+"/2026/12/29/the-city-and-fifteen-minutes/")
+    assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth>0")
+    assert page.locator(".reading-sidebar").is_visible()
+    assert page.locator("#article-outline a").count()>=4
+    page.locator('button[data-reading-size="large"]').click()
+    assert page.locator(".article-body").get_attribute("data-reading-size")=="large"
+    page.reload()
+    assert page.locator(".article-body").get_attribute("data-reading-size")=="large"
+    page.locator('button[data-reading-size="medium"]').click()
+    page.locator("#article-outline a").first.click()
+    page.wait_for_function("location.hash.length>1")
+    assert page.locator("#ride-demand").count()==1
+    page.locator("#ride-demand").fill("125")
+    page.locator("#ride-supply").fill("100")
+    assert page.locator("[data-backlog-one]").inner_text()=="25"
+    assert page.locator("[data-backlog-two]").inner_text()=="50"
+    page.locator("#ride-demand").fill("90")
+    assert page.locator("[data-backlog-one]").inner_text()=="0"
+    assert page.locator("[data-spare-capacity]").inner_text()=="10"
+    page.locator(".article-body").evaluate("(el)=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().bottom)")
+    page.wait_for_function("Number(document.querySelector('#article-progress').value)>90")
+    page.goto(url+"/2026/12/29/fusheng-1900-the-old-world/")
+    assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth>0")
+    assert page.locator(".reading-note summary").count()==1
+    page.locator(".reading-note summary").click()
+    assert page.locator(".reading-note").get_attribute("open") is not None
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2

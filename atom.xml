@@ -4,7 +4,7 @@
   <subtitle>All in Universe</subtitle>
   <link href="https://www.light-year.space/atom.xml" rel="self" />
   <link href="https://www.light-year.space/" />
-  <updated>2026-12-29T06:22:29+08:00</updated>
+  <updated>2026-12-29T06:33:00+08:00</updated>
   <id>https://www.light-year.space/</id>
   <author>
     <name>Isaac Cheney</name>
@@ -15,9 +15,9 @@
     <link href="https://journal.light-year.space/2026/12/29/the-city-and-fifteen-minutes/" />
     <id>https://www.light-year.space/2026/12/29/the-city-and-fifteen-minutes/</id>
     <published>2026-12-29T06:02:00+08:00</published>
-    <updated>2026-12-29T06:02:00+08:00</updated>
+    <updated>2026-12-29T06:33:00+08:00</updated>
     <ly:summaryZh>以上海出租汽车新规实施初期的公开数据为切口，观察城市运力、公共治理与普通人的真实等待。</ly:summaryZh>
-    <ly:cover>/home/art/train.webp</ly:cover>
+    <ly:cover>/blog/media/observations-city.webp</ly:cover>
     <ly:series>observations</ly:series>
     <ly:evidenceCutoff>2026-12-29</ly:evidenceCutoff>
     <author>
@@ -28,13 +28,37 @@
 &lt;p&gt;上海在 2026 年 12 月 20 日实施新修订的出租汽车条例，将传统巡游出租车与网约车纳入统一治理框架。近期关于出行体验的争论，提供了一个观察公共治理的窗口：当规则变严，如何让规则带来的长期收益不被短期损失掩盖？&lt;/p&gt;
 &lt;h2&gt;一、统计表上的充足，街头的等待&lt;/h2&gt;
 &lt;p&gt;上海市交通委员会在 12 月 24 日发布的通报显示，新规实施后的头三天，网约车在线车辆数量分别为 10.2 万、11.09 万、11.49 万，较上一周同期减少约 11.1%、14.4%、11.6%。与此同时，按平台抽样统计，订单应答率仍超过 97%，而平均接驾时长约为 15 分钟，比前一周同期增加 28%。特惠低价订单的数量较上一周同期减少约六成，不含专车的网约车每公里价格上涨约 0.2 元。这里的比较均是实施初期与上一周同期的对照，不是全年趋势，也不是每一个乘客实际支付的涨幅。&lt;sup&gt;&lt;a href="#source-1"&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
+&lt;figure class="data-figure" aria-labelledby="supply-figure-title"&gt;
+&lt;h3 id="supply-figure-title"&gt;运力变化的三个日截面&lt;/h3&gt;
+&lt;div class="graph-row"&gt;&lt;span&gt;12月20日&lt;/span&gt;&lt;div class="graph-track" aria-hidden="true"&gt;&lt;span style="--value:85%"&gt;&lt;/span&gt;&lt;/div&gt;&lt;strong&gt;10.20 万&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="graph-row"&gt;&lt;span&gt;12月21日&lt;/span&gt;&lt;div class="graph-track" aria-hidden="true"&gt;&lt;span style="--value:92.42%"&gt;&lt;/span&gt;&lt;/div&gt;&lt;strong&gt;11.09 万&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="graph-row"&gt;&lt;span&gt;12月22日&lt;/span&gt;&lt;div class="graph-track" aria-hidden="true"&gt;&lt;span style="--value:95.75%"&gt;&lt;/span&gt;&lt;/div&gt;&lt;strong&gt;11.49 万&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="metric-trio"&gt;&lt;div&gt;&lt;strong&gt;−11.1%&lt;/strong&gt;&lt;span&gt;20 日较上周同期&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;−14.4%&lt;/strong&gt;&lt;span&gt;21 日较上周同期&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;strong&gt;−11.6%&lt;/strong&gt;&lt;span&gt;22 日较上周同期&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;figcaption&gt;在线车辆数量，以 12 万辆为柱长标尺（从 0 起）。较上一周同期的变化列于下方；这些不是城市的全部注册车辆。数据：&lt;a href="#source-1"&gt;上海市交通委 12 月 24 日通报&lt;/a&gt;。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;figure class="data-figure" aria-label="接驾时间变化"&gt;
+&lt;h3&gt;等车的三分钟意味着什么？&lt;/h3&gt;
+&lt;div class="graph-row"&gt;&lt;span&gt;此前约&lt;/span&gt;&lt;div class="graph-track" aria-hidden="true"&gt;&lt;span style="--value:58.5%"&gt;&lt;/span&gt;&lt;/div&gt;&lt;strong&gt;11.7 分&lt;/strong&gt;&lt;/div&gt;
+&lt;div class="graph-row"&gt;&lt;span&gt;新规初期&lt;/span&gt;&lt;div class="graph-track" aria-hidden="true"&gt;&lt;span style="--value:75%"&gt;&lt;/span&gt;&lt;/div&gt;&lt;strong&gt;15 分&lt;/strong&gt;&lt;/div&gt;
+&lt;figcaption&gt;柱长以 20 分钟为标尺。前值是依据 15 分钟与增加 28% 倒推的近似值，并非官方另行公布；此图不代表个体等待时间分布。&lt;/figcaption&gt;
+&lt;/figure&gt;
 &lt;p&gt;这些数字其实解释了争论为什么出现。“应答率较高”并不代表接驾很快，也不等于每一笔订单最终完成。如果把平均十五分钟按 28% 的增长率倒算，上一周的均值约为十一点七分钟；这是根据公布的近似数字做的推算，而非新增的官方统计。对于日常出行者而言，每次多出的几分钟会积累成真实成本。对于急需出行的人而言，更重要的往往还是等待时间的上尾：最慢的那部分订单究竟需要等多久。&lt;/p&gt;
 &lt;table&gt;&lt;caption&gt;新规初期的三组指标（市交通委 12 月 24 日通报）&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;维度&lt;/th&gt;&lt;th&gt;观察结果&lt;/th&gt;&lt;th&gt;需要继续追问&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;供给&lt;/td&gt;&lt;td&gt;在线车辆较前周同期减少&lt;/td&gt;&lt;td&gt;车辆是否出现在需求最集中的地点与时段？&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;服务&lt;/td&gt;&lt;td&gt;应答率超过 97%；平均接驾约 15 分钟&lt;/td&gt;&lt;td&gt;取消率、完成率、等待时间分布如何？&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;价格&lt;/td&gt;&lt;td&gt;低价订单减少，每公里价格略升&lt;/td&gt;&lt;td&gt;不同乘客的账单、司机净收入分别怎样变化？&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
 &lt;p&gt;这些问题比追问某一个数字是否“真实”更有意义。即使数字完全准确，也未必回答了街头的人正在遭遇什么。&lt;/p&gt;
 &lt;h2&gt;二、为什么车辆总数不能解释每一次出行&lt;/h2&gt;
 &lt;p&gt;城市的运力不是一个静止的库存，而是一股随时间与地点移动的流量。某一刻的车站可能缺车，几公里之外的住宅区却有车辆等待派单；有司机愿意在早高峰工作，却不一定愿意在深夜前往远郊。车辆、司机的工作时间、平台分配机制和乘客愿意支付的价格共同决定一辆车是否真的能够接到一个人。&lt;/p&gt;
 &lt;p&gt;可以做一个简单的思想实验：某个车站一小时有一百个叫车需求，而当地车辆可以完成每小时一百零五次接驾。若需求因雨天上升到一百一十次，或供给减少到九十五次，即便全市还有大量闲置车辆，等待仍会在这个地点累积。这个数字只是说明机制的假设，并非上海的实测数据。它揭示了为什么相近的总量，可能带来截然不同的体验。&lt;/p&gt;
+&lt;figure class="data-figure queue-demo" data-queue-demo aria-labelledby="queue-figure-title"&gt;
+&lt;h3 id="queue-figure-title"&gt;交互思想实验 · 当一处车站的需求超过供给&lt;/h3&gt;
+&lt;p class="visual-note"&gt;调整每小时的叫车需求与接驾能力。假定需求、运力恒定、初始无积压，不考虑随机波动、取消订单、司机换区。这是原理论示意，非上海实测或等待时间预测。&lt;/p&gt;
+&lt;label for="ride-demand"&gt;每小时叫车需求 &lt;output for="ride-demand" data-demand-value&gt;100 次/小时&lt;/output&gt;&lt;/label&gt;&lt;input id="ride-demand" data-demand type="range" min="70" max="140" step="5" value="100"&gt;
+&lt;label for="ride-supply"&gt;每小时接驾能力 &lt;output for="ride-supply" data-supply-value&gt;105 次/小时&lt;/output&gt;&lt;/label&gt;&lt;input id="ride-supply" data-supply type="range" min="70" max="140" step="5" value="105"&gt;
+&lt;div class="queue-result" role="status" aria-live="polite"&gt;一小时后新增积压 &lt;strong data-backlog-one&gt;0&lt;/strong&gt; 单；两小时后 &lt;strong data-backlog-two&gt;0&lt;/strong&gt; 单。每小时未使用接驾能力 &lt;strong data-spare-capacity&gt;5&lt;/strong&gt; 次。&lt;/div&gt;
+&lt;figcaption&gt;供给能力与需求仅差 5 次时，稍微少一些车或多一些人，就会从有余量变成积压。排队人数与乘客实际等待分钟数不同。&lt;/figcaption&gt;
+&lt;/figure&gt;
 &lt;p&gt;澎湃新闻在条例实施当天的采访里，也记录了管理部门对特定时段、天气和区域运力波动的承认，以及出租车企业吸纳持有驾驶员资质但车辆不合规的司机的计划。&lt;sup&gt;&lt;a href="#source-2"&gt;[2]&lt;/a&gt;&lt;/sup&gt; 与其把治理的问题归结为“车到底够不够”，不如进一步询问：在政策发生变化的那几个星期里，有多少可用运力能及时接替退出的运力？&lt;/p&gt;
+&lt;p&gt;效率还取决于一个常被忽略的过程：乘客发出请求以后，系统是否找到了合适的司机。相距较远的车辆如果为了回应一个订单而空驶，既增加了接驾时间，也消耗了原本可用于别处的运力。此时，即便许可数量没有变化，仅仅因为司机分布与乘客分布错开，有效服务能力也可能下降。反过来，若运力更有针对性地分布于医院、铁路枢纽以及夜间交通薄弱的住宅区，同一批车辆可以带来更好的结果。这里的关键不是凭空增加总量，而是把空间配置纳入治理。&lt;/p&gt;
+&lt;p&gt;对评估还有一个容易被掩盖的问题：未使用网约车的人。若订单价格上涨，一些人可能转而选择公共交通，另一些人在天气恶劣时仍可负担更高费用。应答率的分母只包括进入平台的订单，并不包括那些看到价格后放弃的人；如果没有调查这些被价格或等待排除的需求，统计上更高的应答率也可能伴随实际可及性的下降。这样的变化需要额外数据检验，不能从已经公布的三个日截面直接推导其规模。&lt;/p&gt;
 &lt;h2&gt;三、合规并不是目标的全部&lt;/h2&gt;
 &lt;p&gt;规范经营有其正当性。乘客的安全、驾驶员的劳动保障、平台对价格和信息的责任，都需要清晰而可执行的标准。交通部门所公布的订单、车辆和人员合规指标在改革初期明显上升，这说明监管确实改变了市场行为。&lt;sup&gt;&lt;a href="#source-1"&gt;[1]&lt;/a&gt;&lt;/sup&gt; 但制度从来不仅产生一个结果。&lt;/p&gt;
 &lt;p&gt;对司机来说，获得资质、承担车辆成本与等待接单都是经济决策。合规可能改善行业秩序，但如果合规新增的固定成本高于可预期收入，一部分司机仍可能选择离开。对乘客来说，安全改善是收益，票价上涨、等待变长则是成本。对平台来说，把低成本运力排除在外，如何以更好的分配效率替代原先的数量优势，也是必须面对的经营问题。&lt;/p&gt;
@@ -42,6 +66,7 @@
 &lt;h2&gt;四、制度需要一套能听见日常生活的回路&lt;/h2&gt;
 &lt;p&gt;上海交通委已经提出春节前新增约一万辆出租汽车运力的计划，并将关注高峰、交通枢纽和商圈的供需，研究动态投放运输证、完善派单及就业帮扶措施。这些是已经公开的后续安排，不代表新增运力已经全部上线。&lt;sup&gt;&lt;a href="#source-1"&gt;[1]&lt;/a&gt;&lt;/sup&gt;&lt;/p&gt;
 &lt;p&gt;从观察的角度看，接下来的一个月乃至春节前，可以关注三项更具体的结果：第一，实际新增在线车辆有多少，而非仅看许可计划；第二，分时段与分区域的等待时间是否下降，特别是最慢的十分之一订单；第三，司机扣除租金、能源、平台费用之后的实际收入是否改善。还应同时观察取消订单和未能成功获得车辆的乘客，以免只统计已经进入服务环节的人。&lt;/p&gt;
+&lt;details&gt;&lt;summary&gt;如果只能选三项指标，如何读下一份监管报告？&lt;/summary&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;运力：&lt;/strong&gt;同时看在线车辆、分时段及区域分布；不要把许可数量当成实际在线车辆。&lt;/li&gt;&lt;li&gt;&lt;strong&gt;体验：&lt;/strong&gt;在平均时间之外，至少呈现中位数、较长等待的分位数与订单取消率；避免只观察已经完成出行的订单。&lt;/li&gt;&lt;li&gt;&lt;strong&gt;代价：&lt;/strong&gt;关注不同收入和需求群体的出行费用，并跟踪司机扣除固定与可变成本后的所得；注明实际取样范围和政策实施阶段。&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;这份框架不是新的实测报告。它使不同价值目标面对同一组可以核对的事实。&lt;/p&gt;&lt;/details&gt;
 &lt;p&gt;这些不是判定新规成功或失败的预先结论，而是让判断能够随着证据改变的坐标。如果后续安全投诉下降、司机收入改善、等待恢复合理水平，那么合规改革可能确实扩大了社会福利；反之，如果合规率持续改善，但普通人的出行成本居高不下，政策就还存在需要修补的地方。&lt;/p&gt;
 &lt;p&gt;一座城市的成熟，不只表现为规则更严密，也表现为它对规则施行之后的意外结果有多敏感。在报表结束的地方，人的生活才刚刚开始。能够让实际体验重新走进决策过程，是制度与社会之间最重要的联系之一。&lt;/p&gt;
 &lt;h2&gt;资料来源&lt;/h2&gt;
@@ -56,9 +81,9 @@
     <link href="https://journal.light-year.space/2026/12/29/fusheng-1900-the-old-world/" />
     <id>https://www.light-year.space/2026/12/29/fusheng-1900-the-old-world/</id>
     <published>2026-12-29T06:00:00+08:00</published>
-    <updated>2026-12-29T06:22:29+08:00</updated>
+    <updated>2026-12-29T06:33:00+08:00</updated>
     <ly:summaryZh>1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。</ly:summaryZh>
-    <ly:cover>/home/art/epoch.webp</ly:cover>
+    <ly:cover>/blog/media/fusheng-opening.webp</ly:cover>
     <ly:series>fusheng</ly:series>
     <ly:historicalPeriod>1900-12-24</ly:historicalPeriod>
     <author>
@@ -104,6 +129,9 @@
 &lt;p&gt;门外是冬天的北京。昔日各邦使臣所望的巍峨宫阙，此刻在夜色里隐去了轮廓；城外的道路通向遥远的行在，案上的电报则连接着一整个尚未答复的帝国。陆衡没有见过未来的中国，也不知道自己能否看到理想中的盛世。他所能做的，只有在长夜尚未过去的时候，为那个仍未可知的国家，留下几行未必有人读到的文字。&lt;/p&gt;
 &lt;p&gt;这一日，大清还在。它的臣子仍然以皇帝之名与万国通信，只是越来越难以回答一个古老而险峻的问题：国家的尊严，究竟应当由谁来守护？&lt;/p&gt;
 
+&lt;details class="reading-note"&gt;&lt;summary&gt;阅读札记 · 照会与和约有何不同？&lt;/summary&gt;
+&lt;p&gt;1900年12月24日递交的十二项条件，并不是1901年签署的最终条约。庆亲王当日的答复是将条件转呈清廷等待谕旨；十二项条件虽已由列强共同提出，赔款金额等具体事实仍待谈判落实。小说中的陆衡只接触到当日能够知道的内容。&lt;/p&gt;
+&lt;p&gt;1900年12月22日：联合照会签署；12月24日：向中方递交；12月27日：朝廷谕旨同意条件（次日收到）；12月30日：两位全权大臣复函通知列强。此处的时间线为文末档案辅助阅读，并非将小说时间延展为全年。&lt;a href="#sources"&gt;查看史料札记&lt;/a&gt;。&lt;/p&gt;&lt;/details&gt;
 &lt;h2 id="sources"&gt;史料札记&lt;/h2&gt;
 &lt;p&gt;本章的时间范围仅为1900年12月24日。故事叙事与架空人物不作为历史记录；亲王在使馆受照会及答辞的要旨采用当日记录转述，没有为奕劻、李鸿章虚构私下言论。&lt;/p&gt;
 &lt;ul&gt;
@@ -121,12 +149,36 @@
     <link href="https://journal.light-year.space/2026/12/29/light-year-a-home-on-the-web/" />
     <id>https://www.light-year.space/2026/12/29/light-year-a-home-on-the-web/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>从静态博客到可长期维护的门户，重新思考个人数字空间。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>从一座博客到长期数字居所，保留真实时间、旧文、私人边界与可维护架构，让未来的探索拥有位置。</ly:summaryZh>
     <ly:cover>/home/art/dawn.webp</ly:cover>
     <ly:sourceDate>2026-12-29</ly:sourceDate>
-    <content type="html">&lt;p&gt;Light-Year 最初是一座小小的博客，后来逐渐发展成承载学习、阅读和实验项目的个人站点。旧文章是网站的记忆，新的页面则让这份记忆与未来的计划之间产生联系。&lt;/p&gt;&lt;h2&gt;减少不必要的复杂度&lt;/h2&gt;&lt;p&gt;重新设计网站，并不意味着推倒过去。保留文章原文和历史链接，减少主题框架与重复页面，用一个稳定的源仓库、自动化检测及可回滚的部署流程维护网站。内容应该比实现方式活得更久。&lt;/p&gt;&lt;h2&gt;门户与领域&lt;/h2&gt;&lt;p&gt;主站承担导航功能，学习、日志、探索和个人项目各自组织内容。太阳系百科以事实与计划的区别为基础，历史图谱则尝试从制度、经济、社会与人的视角理解过去。它们不需要共享同一种视觉形式，却应该提供清晰一致的访问体验。&lt;/p&gt;&lt;p&gt;这仍是一项持续建设的工程。衡量进展的标准不是上线了多少个页面，而是读者是否能找到想要的内容，是否能在手机上读得舒服，以及网站是否能在几年后继续维护。&lt;/p&gt;</content>
-    <summary type="text">From a static blog to a maintainable personal portal for learning, projects and exploration.</summary>
+    <content type="html">&lt;p&gt;Light-Year 最初是一座小小的博客。许多个人站点的开始都是如此：一个域名，几段自我介绍，一些暂时不知道应该放在哪里的文字。那时候人们未必认真考虑过多年以后要如何维护它；也许仅仅想在广阔的互联网中拥有一处稳定的地址。社交平台上的帖子被新的信息淹没，聊天记录随着年月渐渐向下沉，而个人网站始终可以通过同一个名称被重新找到。&lt;/p&gt;
+&lt;p&gt;当生活中的学习、阅读、知识与实验积累得越来越多时，网站也需要面对一个新的问题，它究竟是一本不断更新的杂志、一个个人作品陈列室，还是通往多个独立空间的入口？现在的 Light-Year 不必在这些形态之间作出唯一选择。更合适的办法，也许是让它逐渐成为一座由许多房间组成的数字居所。&lt;/p&gt;
+&lt;h2 id="continuity"&gt;重建不意味着清除过去&lt;/h2&gt;
+&lt;p&gt;旧文章有的只是当时的课程规划，有的是第一次建立网站时的简单记录。并不是每一篇都具有能够被公开发表的文学价值，但应当保留其原文和时间坐标。一个十年后回望的人，从那些原本不起眼的文字里也许比从后来精美的总结中看得见更真实的过去。编辑性的回顾应注明它是在何时依据早期记录重新整理的，不能让现在的理解冒充当初已经拥有的认识。&lt;/p&gt;
+&lt;p&gt;网站的技术架构则可以改变。主题框架曾经提供便利，但如果内容已经能够通过静态页面和脚本构建，就没有必要让多年以后的维护者继续承担所有历史依赖。清晰的源文章、稳定的链接和可靠的部署过程，是比某个特定框架更值得长期保留的部分。&lt;a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"&gt;GitHub Pages 官方文档&lt;/a&gt;也允许直接发布静态文件或通过自定义构建工作流发布网站，提供了这种简化部署的技术途径。&lt;/p&gt;
+&lt;h2 id="rooms"&gt;一颗星辰，多种探索路径&lt;/h2&gt;
+&lt;p&gt;独立域名之所以值得维护，不是因为它能容纳更多页面，而是因为不同的内容需要不同的组织方式。日志要方便连续阅读，学习项目应当有课程层次、练习和逐步深入的路线，太阳系百科需要处理天体知识、任务进展和未来构想之间的区别，历史图谱则需要同时追踪年代、制度、文明与普通人的生活。这些内容不必使用同一种布局，却应该具有一致的导航和可理解的关系。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 316" role="img" aria-labelledby="lightyear-rooms-title lightyear-rooms-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="lightyear-rooms-title"&gt;Light-Year 数字居所的领域&lt;/title&gt;&lt;desc id="lightyear-rooms-desc"&gt;Light-Year 门户连接日志、学习、太阳系百科、Victoria Epoch，其他研究和实验可以从门户逐步扩展。图为当前概念导览而非全部功能保证。&lt;/desc&gt;
+&lt;rect width="560" height="316" rx="18" fill="#101b2c"/&gt;
+&lt;g fill="#c8d3e5" opacity=".5"&gt;&lt;circle cx="44" cy="38" r="1.5"/&gt;&lt;circle cx="110" cy="132" r="1"/&gt;&lt;circle cx="164" cy="31" r="1.5"/&gt;&lt;circle cx="404" cy="38" r="1"/&gt;&lt;circle cx="497" cy="131" r="2"/&gt;&lt;circle cx="48" cy="251" r="1"/&gt;&lt;circle cx="509" cy="275" r="1.5"/&gt;&lt;circle cx="273" cy="41" r="1.5"/&gt;&lt;/g&gt;
+&lt;g fill="none" stroke="#61758e" stroke-width="1.4"&gt;&lt;ellipse cx="280" cy="158" rx="208" ry="105"/&gt;&lt;path d="M240 132 160 80m160 52 80-52m-160 112-80 52m160-52 80 52"/&gt;&lt;/g&gt;
+&lt;g fill="#23354e" stroke="#7891aa" stroke-width="1.5"&gt;&lt;rect x="26" y="57" width="164" height="48" rx="12"/&gt;&lt;rect x="370" y="57" width="164" height="48" rx="12"/&gt;&lt;rect x="26" y="227" width="164" height="48" rx="12"/&gt;&lt;rect x="370" y="227" width="164" height="48" rx="12"/&gt;&lt;/g&gt;
+&lt;circle cx="280" cy="158" r="66" fill="#28374b" stroke="#ddc08e" stroke-width="2"/&gt;
+&lt;path d="M280 111l9 24 25 9-25 9-9 24-9-24-25-9 25-9Z" fill="#ebce9a"/&gt;
+&lt;g fill="#eff3fa" font-family="system-ui,sans-serif" text-anchor="middle" font-size="17"&gt;&lt;text x="108" y="87"&gt;日志 · Journal&lt;/text&gt;&lt;text x="452" y="87"&gt;学习 · Learn&lt;/text&gt;&lt;text x="108" y="257"&gt;太阳系 · Universe&lt;/text&gt;&lt;text x="452" y="257"&gt;Victoria Epoch&lt;/text&gt;&lt;text x="280" y="191" font-size="16"&gt;Light-Year&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：以门户为公共入口，而不是把所有内容塞进同一页面。各领域可以沿自己的方向成长。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;一个容易被忽略的地方，是公共网站与私人知识空间的区别。适合公开的研究笔记、文章和作品展示，可以在网站上成为持续可访问的资料；个人日记、联系方式和未公开记录却不应因为建立网站而自动失去原有的边界。不是越多信息上网就越接近「个人数字空间」的目标，清楚哪些材料不应该公开同样重要。&lt;/p&gt;
+&lt;h2 id="maintenance"&gt;让数字空间可以经受下一次变化&lt;/h2&gt;
+&lt;p&gt;网站维护最有价值的习惯之一，是把小改动留在版本历史里，在发布前验证旧链接、文章内容和移动端布局。自动化工作流可以帮助重复这些检查，但不能替代人在意的阅读体验。正如&lt;a href="https://docs.github.com/en/actions/get-started/understand-github-actions"&gt;GitHub Actions 官方文档&lt;/a&gt;所描述的那样，构建、测试与部署可以组成自动执行的流程；真正需要维护者决定的，是哪些检查能够说明这次改动不会破坏网站已经积累的价值。&lt;/p&gt;
+&lt;p&gt;在此基础上，实验项目可以采用适合自己的技术，不必总是把复杂工具直接搬进主站。如果一个实验决定改变方向，曾经写下的设计和经过验证的版本应当保留下来。网站的成长不以页面数量为计量标准，而在于它隔几年以后仍然能够打开，读者仍能舒服地阅读，新的内容仍然有合理的地方安放。&lt;/p&gt;
+&lt;p&gt;或许个人站点最浪漫的地方，并不是赛博空间的辉煌视觉效果，而是它与人的时间同在：曾经的小文章没有因为首页改版而消失，尚不存在的项目也不必为了美观提前宣告完成。域名只是宇宙中的一个坐标，真正使它与其他坐标产生差别的，是多年之间逐渐积累下来的文字和探索。&lt;/p&gt;</content>
+    <summary type="text">From a small blog to a long-lived digital home, preserving historical records, privacy boundaries and maintainable architecture for future exploration.</summary>
     <category term="Projects" scheme="https://www.light-year.space/tags/Projects/" />
     <category term="Technology" scheme="https://www.light-year.space/tags/Technology/" />
   </entry>
@@ -135,12 +187,34 @@
     <link href="https://journal.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/" />
     <id>https://www.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>从一个历史模拟构想到人物、制度、市场与有限的选择权。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>从1832年英国议会改革切入，思考历史人物、制度权力、市场与有限选择如何成为 Victoria Epoch 的设计骨架。</ly:summaryZh>
     <ly:cover>/home/art/dawn.webp</ly:cover>
     <ly:sourceDate>2026-12-24</ly:sourceDate>
-    <content type="html">&lt;p&gt;历史策略游戏通常让玩家从国家的上帝视角进行决策：调整税收、建造工厂、修改法律、部署军队。Victoria Epoch 的构想却从另一个问题出发：如果玩家只是历史中的一个具体人物，会发生什么？&lt;/p&gt;&lt;h2&gt;人物不是国家&lt;/h2&gt;&lt;p&gt;政府首脑、议会派系、军队代表和地方管理者拥有不同的权限。他们并不能自由改变每一项政策，也不应当直接支配私人市场中的所有经济活动。制度和利益关系可以转化为玩法，而不仅是事件窗口里的背景文字。&lt;/p&gt;&lt;h2&gt;在真实历史的边界内&lt;/h2&gt;&lt;p&gt;项目以真实历史脉络为骨架，允许玩家在既定制度和资源约束中作出合理选择。模拟的难点在于呈现历史事件之前的压力、争议和信息局限，而不是让玩家凭借现代知识轻易重写世界。&lt;/p&gt;&lt;p&gt;先建立从法国大革命到 1939 年的历史阅读时间线，观察国家结构、经济生活与社会关系如何变化，再逐步研究游戏机制能够表达哪些内容。当前网页是项目的历史与设计导览，不代表 Mod 已完成。&lt;/p&gt;&lt;p&gt;&lt;a href="/epoch/"&gt;阅读 Victoria Epoch 历史图谱&lt;/a&gt;。&lt;/p&gt;</content>
-    <summary type="text">A design note on characters, institutions, markets and limited agency in a historical simulation.</summary>
+    <content type="html">&lt;p&gt;历史策略游戏有一种迷人的假设：即使疆域辽阔、人口众多、各种利益集团彼此冲突，玩家仍然可以从一张地图上俯视一切。他能够随时研究新的科技、建设工厂、调整全国税率，甚至更改政府的基本制度。在游戏中，这种视角构造了强大的自由；在真实历史中，却几乎没有一个人曾拥有如此完整的权力和信息。&lt;/p&gt;
+&lt;p&gt;Victoria Epoch 的思想实验从这里开始：假如玩家不再扮演一个抽象的国家，而是生活在历史中的人物，那么理解政治、经营经济和推动社会改变的过程，会不会变得更加接近历史本身？&lt;/p&gt;
+&lt;h2 id="power"&gt;权力不在地图的颜色里，而在制度之中&lt;/h2&gt;
+&lt;p&gt;一个国家在地图上被涂成同一种颜色，不意味着其中所有人遵循同一个意志。国家的统治者、议会中的党派、地方行政机构、企业所有者和普通居民拥有不同的利益、资源和权利。即使一位政治家提出了足以改变时代的政策，也需要考虑法律允许他做什么、财政能承担什么、其他政治力量是否同意，以及纸面上的决定能否最终实行。&lt;/p&gt;
+&lt;p&gt;十九世纪英国的政治改革提供了一个具体的历史窗口。根据&lt;a href="https://www.parliament.uk/about/living-heritage/evolutionofparliament/houseofcommons/reformacts/overview/reformact1832/"&gt;英国议会对1832年改革法的历史整理&lt;/a&gt;，法案经历了反复争论与议会程序，改变了部分选区的代表权并扩大了一部分男性选民的资格，却没有建立普遍选举权。重要的并不是把这项法律转化为某个全国性的「民主值 +10」，而是理解改革会令哪些人获得新的政治权利，哪些人仍被排除，以及制度的变化如何改变后来政治竞争的可能性。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 268" role="img" aria-labelledby="epoch-power-title epoch-power-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="epoch-power-title"&gt;政治行动如何通过制度约束&lt;/title&gt;&lt;desc id="epoch-power-desc"&gt;人物能够提出政策，但须经法律和政治联盟、财政与行政执行环节，最终实际效果又改变社会利益格局。这是项目构想而非当前Mod实装。&lt;/desc&gt;
+&lt;rect width="560" height="268" rx="18" fill="#101b2c"/&gt;
+&lt;g fill="#17263c" stroke="#66758c" stroke-width="1.5"&gt;&lt;rect x="20" y="30" width="164" height="74" rx="12"/&gt;&lt;rect x="198" y="30" width="164" height="74" rx="12"/&gt;&lt;rect x="376" y="30" width="164" height="74" rx="12"/&gt;&lt;rect x="198" y="158" width="164" height="74" rx="12" stroke="#dfbd88"/&gt;&lt;/g&gt;
+&lt;g fill="none" stroke="#cdac76" stroke-width="2"&gt;&lt;path d="M184 67h14m-7-4 7 4-7 4M362 67h14m-7-4 7 4-7 4M458 104v91h-96m8-5-8 5 8 5M198 195h-96v-91m-5 8 5-8 5 8"/&gt;&lt;/g&gt;
+&lt;g font-family="system-ui,sans-serif" font-size="16" fill="#e4eaf5" text-anchor="middle"&gt;&lt;text x="102" y="60"&gt;人物与职位&lt;/text&gt;&lt;text x="280" y="60"&gt;许可与政治联盟&lt;/text&gt;&lt;text x="458" y="60"&gt;财政与行政&lt;/text&gt;&lt;text x="280" y="187" fill="#f0ca91"&gt;现实结果&lt;/text&gt;&lt;/g&gt;&lt;g fill="#aab7c9" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12"&gt;&lt;text x="102" y="82"&gt;可主张什么？&lt;/text&gt;&lt;text x="280" y="82"&gt;谁能同意或阻止？&lt;/text&gt;&lt;text x="458" y="82"&gt;能否真正实行？&lt;/text&gt;&lt;text x="280" y="209"&gt;利益格局重新分配&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;构想图：制度不仅许可行动，也给行动设置约束。实际结果反过来改变下一轮政治选择。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="markets"&gt;经济不是一个可以无限点击的建筑列表&lt;/h2&gt;
+&lt;p&gt;相同的思路也适用于经济系统。一座工厂不仅意味着一定数量的资源和一个产能指标，还意味着有人拥有它、有人承担投资风险、有人出卖劳动、有人获得收益。国家可以通过一定的制度工具影响经济，但不必直接决定每一座工厂的生产和日常经营；不同的经济制度更不应只有数值修正的区别。&lt;/p&gt;
+&lt;p&gt;因此，一个具有私人投资机制的市场社会，与一个国家能够广泛控制资本配置的经济制度，在玩家可采取的行动上就应有显著差异。玩家的挑战不是用一个熟练的全知视角把所有资源分配到数字最优的位置，而是在信息、权力和利益的限制中思考某项政策如何真正传导到社会。一个财政部长可能十分了解国家收入，却无法准确知道每一个企业对新税制的反应。&lt;/p&gt;
+&lt;h2 id="history"&gt;真实历史并不是一条毫无选择的轨道&lt;/h2&gt;
+&lt;p&gt;历史模拟项目还面临另一个矛盾：若所有事情皆可因玩家的几个操作而发生根本变化，历史的独特条件便容易沦为游戏开始时的一组装饰性数据；但若任何行为都无法影响世界，玩家又只剩下旁观。Victoria Epoch 可以在这里建立明确的层次：以真实历史的重大转折为稳定骨架，让人物在当时确实拥有选择余地的领域中作出决定，例如政府预算的分配、法律讨论中的立场、合作对象以及经济政策的具体安排。&lt;/p&gt;
+&lt;p&gt;这种取舍首先需要认真的历史研究。不能因为后人已经知道某种思想或制度战胜了它的竞争者，就默认当时的人也知道结果。信息的限制、受教育的机会、法律赋予的权力和社会环境，都应该影响每一个历史人物可见的选项。这样呈现历史，一部分乐趣来自操作游戏本身，另一部分乐趣则来自逐渐认识过去。&lt;/p&gt;
+&lt;p&gt;项目的历史图谱从1789年法国大革命开始，延伸至1939年欧洲战争全面爆发前后的历史转折。阅读导览和机制想象是独立而互补的两件事：前者梳理真实历史，后者研究在游戏机制中怎样表达它。当前网页仍是阅读与设计项目，不是已经完成的同名 Mod。&lt;a href="https://epoch.light-year.space/"&gt;进入 Victoria Epoch 历史图谱&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;一种真正有深度的历史游戏，或许不会让玩家觉得过去的人竟然如此缺乏远见，而会使他惊讶地发现：原来一个人拥有的权力和能够看见的世界，早已决定了许多看似自由的选择。&lt;/p&gt;</content>
+    <summary type="text">The British Reform Act of 1832 illustrates how historical actors, institutional authority, markets and constrained choices can inform Victoria Epoch.</summary>
     <category term="History" scheme="https://www.light-year.space/tags/History/" />
     <category term="Projects" scheme="https://www.light-year.space/tags/Projects/" />
   </entry>
@@ -149,12 +223,37 @@
     <link href="https://journal.light-year.space/2026/12/23/two-languages-two-methods/" />
     <id>https://www.light-year.space/2026/12/23/two-languages-two-methods/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>不同起点需要不同训练：英语重表达，日语重基础与短句。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>英语从理解过渡到自然表达，日语从假名、听读和句型建立可重复的基础；两种语言共享独立交流的方向。</ly:summaryZh>
     <ly:cover>/home/art/train.webp</ly:cover>
     <ly:sourceDate>2026-12-23</ly:sourceDate>
-    <content type="html">&lt;p&gt;十二月的语言学习讨论关注了一个实际问题：与 AI 聊天、听音频、看课程，究竟应该如何搭配？答案取决于语言基础以及希望培养的能力。&lt;/p&gt;&lt;h2&gt;英语：从理解走向表达&lt;/h2&gt;&lt;p&gt;已经能阅读不少英文材料时，可以用自己熟悉的兴趣话题做口语输入和输出。听一段五分钟的音频，复述主要观点，再用几句话表达自己的判断，记录表达中不自然的词语。词汇学习也从真实表达里反向寻找需求。&lt;/p&gt;&lt;h2&gt;日语：从基本句型开始&lt;/h2&gt;&lt;p&gt;初学者更需要系统的语法和语音练习。选择一套连续的入门课程，先理解假名与基本句型，再跟读，最后用同一句型替换词汇造句。对话可以成为检验学习成果的练习，而不是课程的替代品。&lt;/p&gt;&lt;p&gt;两个语言可以共享同一个习惯：少量、规律、反复使用。考试可以校准方向，但真正的目标是独立地理解、表达和交流。&lt;/p&gt;</content>
-    <summary type="text">Different starting points call for different routines: active English, structured beginner Japanese.</summary>
+    <content type="html">&lt;p&gt;十二月的一次语言学习讨论提出了一个实际问题：与 AI 聊天，听音频，看课程，究竟应该如何选择？人们往往根据哪一种方法更方便，或者哪一种工具更有趣，来决定自己每天投入的时间。但是如果同时学习英语和日语，便会发现，同一种工具在两种语言上的价值可能完全不同。&lt;/p&gt;
+&lt;p&gt;一个已经可以阅读许多英文文章、却很难流利复述内容的人，与一个刚刚熟悉日语假名、还不知道如何组织基本句子的人，面对的是截然不同的问题。前者缺少的可能不是更多的语法知识，而是检索、组织和输出已有知识的能力；后者则仍需要获得能够重复应用的基础语言结构。&lt;/p&gt;
+&lt;h2 id="english"&gt;英语：让认识的世界变成能够表达的世界&lt;/h2&gt;
+&lt;p&gt;英语学习中常见一种不对称：阅读一则新闻时，大体上可以理解意思；如果要求关掉文章，立刻用自己的话向别人介绍内容，便会发现词语似乎全都躲在了记忆深处。阅读时是识别已有信息，交流时却需要选择语言、安排句子和观察对方是否理解。&lt;/p&gt;
+&lt;p&gt;最合适的练习可以从有真实兴趣的话题开始。比如读完一则体育新闻，用两分钟解释事情发生的经过，再用一句话表达自己的观点。如果对话对象提出追问，不妨在能够理解的范围内继续回答。工具在这里的作用不是代写一篇完美的英文演讲词，而是帮助学习者发现自己原本无法自然表达的地方。&lt;/p&gt;
+&lt;p&gt;一个常见场景是表达推迟安排。英语中的 &lt;em&gt;postpone&lt;/em&gt;、&lt;em&gt;reschedule&lt;/em&gt; 和 &lt;em&gt;put off&lt;/em&gt; 都可能在这里出现，却并不完全等价：&lt;span lang="en"&gt;Let's postpone the meeting.&lt;/span&gt; 侧重把会议推迟；&lt;span lang="en"&gt;Let's reschedule it for Friday.&lt;/span&gt; 侧重重新安排具体时间；&lt;span lang="en"&gt;We can put it off until next week.&lt;/span&gt; 是较自然的日常说法。不要只记中文释义，而要将这些词放进自己真的可能说出口的句子里。能在恰当的背景下重新用出来，比收藏十几个近义词更加有用。&lt;/p&gt;
+&lt;h2 id="japanese"&gt;日语：先获得一套可以生成新句子的结构&lt;/h2&gt;
+&lt;p&gt;初学日语时，自由对话可能迅速遇到瓶颈。仅靠认识假名和几个单词，无法可靠地构造形容词变化、助词或敬体句。此时应当以教材、短音频和反复造句为中心，再把学过的结构带进对话。在每次学习中留下一点「自己能说」的成果，而非只追求又看完一课。&lt;/p&gt;
+&lt;p&gt;例如，先练习 &lt;span lang="ja"&gt;わたしは 中国から 来ました。&lt;/span&gt;（我来自中国），听清楚音节和节奏；再练习 &lt;span lang="ja"&gt;日本語を 勉強します。&lt;/span&gt;（学习日语），观察助词「は」和「を」在各自的句子里承担何种角色。在掌握更多词汇之后，可以保留句子框架、更换所学词语。当这些基本结构逐渐稳定，才适合进行更自由的表达。这里的两个句子是教学示例，不是从私人的对话中逐字摘录。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 300" role="img" aria-labelledby="languages-title languages-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="languages-title"&gt;两个不同起点的语言练习循环&lt;/title&gt;&lt;desc id="languages-desc"&gt;英语有阅读基础时，从听读、复述、对话和反馈回到表达。日语初学时，从系统课程、模仿、替换造句和短对话逐步建立结构。&lt;/desc&gt;
+&lt;rect width="560" height="300" rx="18" fill="#101b2c"/&gt;
+&lt;g font-family="system-ui,sans-serif" text-anchor="middle"&gt;&lt;text x="140" y="39" font-size="20" fill="#e8c78f"&gt;英语 · 输出&lt;/text&gt;&lt;text x="420" y="39" font-size="20" fill="#a6c9d7"&gt;日语 · 基础&lt;/text&gt;&lt;/g&gt;
+&lt;g fill="#17263c" stroke="#65788f"&gt;&lt;rect x="34" y="58" width="212" height="42" rx="12"/&gt;&lt;rect x="34" y="110" width="212" height="42" rx="12"/&gt;&lt;rect x="34" y="162" width="212" height="42" rx="12"/&gt;&lt;rect x="34" y="214" width="212" height="42" rx="12"/&gt;&lt;rect x="314" y="58" width="212" height="42" rx="12"/&gt;&lt;rect x="314" y="110" width="212" height="42" rx="12"/&gt;&lt;rect x="314" y="162" width="212" height="42" rx="12"/&gt;&lt;rect x="314" y="214" width="212" height="42" rx="12"/&gt;&lt;/g&gt;
+&lt;g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle" fill="#e3e9f5"&gt;&lt;text x="140" y="84"&gt;短材料听读&lt;/text&gt;&lt;text x="140" y="136"&gt;脱离文本复述&lt;/text&gt;&lt;text x="140" y="188"&gt;就主题对话&lt;/text&gt;&lt;text x="140" y="240"&gt;校正表达&lt;/text&gt;&lt;text x="420" y="84"&gt;教材与句型&lt;/text&gt;&lt;text x="420" y="136"&gt;听音并模仿&lt;/text&gt;&lt;text x="420" y="188"&gt;替换词语造句&lt;/text&gt;&lt;text x="420" y="240"&gt;基本情景对话&lt;/text&gt;&lt;/g&gt;
+&lt;g fill="none" stroke="#c6a878" stroke-width="1.5"&gt;&lt;path d="M140 100v10m-4-5 4 5 4-5M140 152v10m-4-5 4 5 4-5M140 204v10m-4-5 4 5 4-5"/&gt;&lt;/g&gt;
+&lt;g fill="none" stroke="#86afc1" stroke-width="1.5"&gt;&lt;path d="M420 100v10m-4-5 4 5 4-5M420 152v10m-4-5 4 5 4-5M420 204v10m-4-5 4 5 4-5"/&gt;&lt;/g&gt;
+&lt;text x="280" y="283" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#aab7c9"&gt;共同目标：能独立理解与表达&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：两种练习循环示意。实际路径随掌握程度调整，不要求永远使用同一套办法。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="assessment"&gt;让考试成为校准，而不是语言的全部目的&lt;/h2&gt;
+&lt;p&gt;考试有其明确的测评目标，也可以帮助学习者判断进展。但如果只追逐分数，很容易把语言变成一串需要解码的题目。相反，如果完全没有检查方法，又容易误以为只要长期接触外语就必然形成输出能力。因此可以把每日语言任务设计为平时能够持续使用的小练习，再定期通过适合自身目标的正式考试材料检查阅读、听力、写作或口语中需要改善的部分。&lt;/p&gt;
+&lt;p&gt;语言是抵达世界的方式。读新闻并不只是为了记词，讨论足球也不只是为了练语法，认识日语的句型最终是为了理解另一个社会中具体的人正在说什么。只要有一种学习成果真正进入了日常生活，语言就不再只是教材中的抽象符号。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;可复用的学习资源：&lt;/strong&gt;&lt;a href="https://learnenglish.britishcouncil.org/free-resources/speaking"&gt;英国文化教育协会 LearnEnglish 分级口语练习&lt;/a&gt;；&lt;a href="https://www.irodori.jpf.go.jp/en/starter/pdf.html"&gt;日本国际交流基金《いろどり》Starter 教材及音频&lt;/a&gt;。后者以生活和工作沟通基础为目标，并非单独足以覆盖高级考试全部内容。&lt;/p&gt;</content>
+    <summary type="text">Active English output and structured Japanese fundamentals follow different paths toward the same goal: independent communication.</summary>
     <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
     <category term="Languages" scheme="https://www.light-year.space/tags/Languages/" />
   </entry>
@@ -163,12 +262,36 @@
     <link href="https://journal.light-year.space/2026/09/07/time-budget-for-learning/" />
     <id>https://www.light-year.space/2026/09/07/time-budget-for-learning/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>从按小时估算课程负担的原始随笔，整理出更可执行的规划方法。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>以20小时的示例预算讨论核心知识、独立练习、纠错和机动余量，让学习计划能够承受现实中的误差。</ly:summaryZh>
     <ly:cover>/home/art/study.webp</ly:cover>
     <ly:sourceDate>2026-09-07</ly:sourceDate>
-    <content type="html">&lt;p&gt;学期初整理学习计划时，最容易犯的错误是只计算目标数量，不计算完成一个目标所需的时间。一份九月的学习笔记试着把课程基础、练习和总结分别换算为小时，这个思路值得进一步整理。&lt;/p&gt;&lt;h2&gt;时间如何分配&lt;/h2&gt;&lt;p&gt;首先列出必须掌握的概念和可以推迟的内容，而不是平均分配时间。其次给练习和错误修正预留独立时段；理解一个定义和能够独立应用它，是两个不同的阶段。最后留下缓冲，避免某一项超时就让整个日程失效。&lt;/p&gt;&lt;h2&gt;检验计划的方法&lt;/h2&gt;&lt;p&gt;每周选择一项可交付的成果，例如一份自己推导的公式笔记、几道独立完成的习题或一个可运行的程序。记录实际耗时，比事先设想每天能学习多久更有价值。&lt;/p&gt;&lt;p&gt;计划的作用是降低下一步的决策成本，而不是用想象中的完美时间表衡量现实。持续修正估计，也是一种学习成果。&lt;/p&gt;</content>
-    <summary type="text">Turning a list of subjects into a realistic budget for study, practice and review.</summary>
+    <content type="html">&lt;p&gt;学期初的学习计划往往令人心情振奋。还没有翻开教材时，几门课程、许多书和一个清晰的时间表似乎可以同时存在；真正开始学习以后，才发现最难安排的并不是课程名称，而是一个人到底拥有多少时间、注意力和可以持续使用的精力。&lt;/p&gt;
+&lt;p&gt;一份九月的学习笔记试着将课程基础、练习和总结分别换算成小时。这种方法值得发展，因为它承认时间与金钱一样，需要预算。计划书上的一小时与实际上能够用于分析、阅读和思考的一小时，并不总是同一回事。&lt;/p&gt;
+&lt;h2 id="budget"&gt;不是每天都拥有完整的学习时间&lt;/h2&gt;
+&lt;p&gt;想象某一周可以自由安排约二十小时。这并不意味着能够将二十小时全部用于阅读新知识。若计划没有给练习、纠错和缓冲留下位置，就等于假设学习者总能准时理解每一个困难，也假设课程、生活及意外事件都不会造成干扰。这样的时间表相当漂亮，却缺乏最重要的功能：在现实变得不如预期时仍然可以运行。&lt;/p&gt;
+&lt;p&gt;一个更有余地的示例方案，是用八小时学习核心知识、六小时独立练习、三小时重新检查错误，剩余三小时保留为机动时间。这只是演示预算，具体比例当然要随任务、个人状态和课程难度改变。已经熟悉课本而无法解决题目的人，可以把时间更多交给练习；完全不明白基本概念的人，则需要先解决理解问题。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 264" role="img" aria-labelledby="budget-title budget-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="budget-title"&gt;虚构的二十小时学习预算&lt;/title&gt;&lt;desc id="budget-desc"&gt;核心知识8小时，独立练习6小时，复习纠错3小时，机动3小时。只是示例，不是实际记录。&lt;/desc&gt;
+&lt;rect width="560" height="264" rx="18" fill="#101b2c"/&gt;
+&lt;g font-family="system-ui,sans-serif" font-size="15" fill="#dce4f1"&gt;&lt;text x="24" y="49"&gt;核心知识 · 8 小时&lt;/text&gt;&lt;text x="24" y="100"&gt;独立练习 · 6 小时&lt;/text&gt;&lt;text x="24" y="151"&gt;复习纠错 · 3 小时&lt;/text&gt;&lt;text x="24" y="202"&gt;机动余量 · 3 小时&lt;/text&gt;&lt;/g&gt;
+&lt;g transform="translate(24 59)"&gt;&lt;rect width="512" height="13" rx="6" fill="#26374d"/&gt;&lt;rect width="204.8" height="13" rx="6" fill="#83a6c8"/&gt;&lt;/g&gt;
+&lt;g transform="translate(24 110)"&gt;&lt;rect width="512" height="13" rx="6" fill="#26374d"/&gt;&lt;rect width="153.6" height="13" rx="6" fill="#c9ab78"/&gt;&lt;/g&gt;
+&lt;g transform="translate(24 161)"&gt;&lt;rect width="512" height="13" rx="6" fill="#26374d"/&gt;&lt;rect width="76.8" height="13" rx="6" fill="#9cbbc2"/&gt;&lt;/g&gt;
+&lt;g transform="translate(24 212)"&gt;&lt;rect width="512" height="13" rx="6" fill="#26374d"/&gt;&lt;rect width="76.8" height="13" rx="6" fill="#8f91af"/&gt;&lt;/g&gt;
+&lt;text x="536" y="248" text-anchor="end" font-size="12" fill="#aab7c9" font-family="system-ui,sans-serif"&gt;示例总量：20 小时&lt;/text&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：20小时的示例预算。机动时间不是等待被填满的空白，而是抵御计划误差的余量。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="deliverable"&gt;决定完成标准，而不只计算坐在桌前的时间&lt;/h2&gt;
+&lt;p&gt;学习活动的名称往往会掩盖目标是否完成。譬如「复习概率论两小时」可以意味着阅读一章教材、听完一段讲解，也可以意味着终于独立解决一个以前不会的题目。这三种活动可能都值得做，但它们的结果无法相互替代。&lt;/p&gt;
+&lt;p&gt;一个较为清晰的完成标准是：先不看答案解释一个核心定义，写出公式适用的条件，再解决一道未经提示的例题，最后记录还存在哪些错误。结果可以不漂亮，但必须能被未来的自己重新检查。这使时间预算与实际产出发生联系，也让下一轮复习更有针对性。&lt;/p&gt;
+&lt;h2 id="review"&gt;每周结账，不为昨天的误差惩罚今天&lt;/h2&gt;
+&lt;p&gt;在一个周末，人可以对照预算与实际时间，问三个问题：哪些任务比预想耗时？哪些投入没有带来相应的理解？哪些可以在不损害核心目的的前提下放到下周？如果一道题用了一个半小时而不是原计划的二十分钟，这也是有价值的信息。它揭示的是先前估计偏差，或需要补充的基础知识，不是一个人永远学不会这门课的证明。&lt;/p&gt;
+&lt;p&gt;当目标过多时，更应该选择，而非通过不断延长工作时段来弥补。即将到来的考试、已经确定的交付以及长期基础建设，其紧迫性与价值通常不同。把必须完成的事与可以延后的事分开，是对未来生活的一种保护。&lt;/p&gt;
+&lt;p&gt;学习计划真正的意义，是在清晰知道下一步要做什么之后，把其余复杂的选择暂时交给计划。它应当成为减轻负担的工具，而非制造新的负担。每次更新预算时，都可以为不可预见的时间、休息的必要性，以及下一次从容回到书桌的机会，保留一点位置。&lt;/p&gt;</content>
+    <summary type="text">An illustrative twenty-hour budget balances knowledge, practice, error review and buffers so a study plan can withstand real-world uncertainty.</summary>
     <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
     <category term="journal" scheme="https://www.light-year.space/tags/journal/" />
   </entry>
@@ -177,12 +300,34 @@
     <link href="https://journal.light-year.space/2026/04/20/asking-better-questions/" />
     <id>https://www.light-year.space/2026/04/20/asking-better-questions/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>区分事实查证、专业问题与开放讨论，给交流留出边界。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>将事实查证、因果解释和价值判断分开，让证据、假设与观点各自有清楚的位置。</ly:summaryZh>
     <ly:cover>/home/art/train.webp</ly:cover>
     <ly:sourceDate>2026-04-20</ly:sourceDate>
-    <content type="html">&lt;p&gt;四月的一则生活随笔讨论了提问与交流的边界。这个问题看似普通，却与学习方法密切相关：并不是所有疑问都适合抛给身边的人，也不是所有疑问都值得直接交给搜索引擎。&lt;/p&gt;&lt;h2&gt;先识别问题&lt;/h2&gt;&lt;p&gt;事实问题可以先找原始资料，专业问题应该寻找可靠的教材、专家或文档。对于开放问题，不妨先说明自己已有的理解和尚未解决的矛盾，再邀请对方表达意见。&lt;/p&gt;&lt;p&gt;问 AI 也一样。只给一个模糊的大问题，容易得到貌似完整、实际无法验证的答案。把问题分成条件、目标与证据，再要求解释不确定性，会让回答更实用。&lt;/p&gt;&lt;h2&gt;交流不是考试&lt;/h2&gt;&lt;p&gt;日常讨论的价值并不在于每一次都得到正确答案。有时候对方更愿意讲自己的经验，有时候问题超出了彼此熟悉的领域。尊重这种差异，也意味着给自己保留独立查证和思考的空间。&lt;/p&gt;</content>
-    <summary type="text">Distinguishing research questions, expert advice and open-ended conversation.</summary>
+    <content type="html">&lt;p&gt;四月的一则生活随笔讨论了提问与交流的边界。为什么有时认真提出的问题反而得不到令人满意的答案？这或许并不是因为别人不够真诚，也未必说明自己缺乏理解力。一段对话中最容易被忽略的事情，是双方以为自己正在讨论同一个问题，其实各自想解决的并不是同一件事。&lt;/p&gt;
+&lt;h2 id="types"&gt;首先要知道自己希望得到什么&lt;/h2&gt;
+&lt;p&gt;比如一个人问：「这项政策为什么会这样设计？」这个句子至少包含三种可能的含义。第一种是事实：政策所依据的文件写了什么，官方如何解释；第二种是因果判断：不同利益和制度条件可能如何塑造决策；第三种是价值讨论：这样的制度安排究竟是否合理。三种问题可以同时存在，却不应以同一类证据回答。&lt;/p&gt;
+&lt;p&gt;一份公开文件可以用来核实第一项，却不一定直接解释决策者未经公开的动机。一个令人信服的模型可以帮助理解第二项，却不能证明某个具体人物的内心想法。第三项往往不只需要数据，还需要说清评价标准：公平、效率、自由与风险究竟各自占多大的权重。如果不先加以区分，讨论便容易退化为两个人分别捍卫自己的结论。&lt;/p&gt;
+&lt;h2 id="evidence"&gt;把问题拆成可以查证的形状&lt;/h2&gt;
+&lt;p&gt;以「这座城市的交通越来越拥堵」为例。在评价之前，可以先问观察发生于哪个时段、哪个区域、哪一种交通方式；比较的是昨天、去年还是政策改变之前？已有的数据能回答其中哪些问题，不能回答哪些？如果只看到全市的平均通行时间，就不应据此断言每个居民的实际体验完全一致。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 550 235" role="img" aria-labelledby="question-method-title question-method-desc" style="display:block;width:100%;height:auto;max-width:550px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="question-method-title"&gt;把一个大问题拆成三种回答&lt;/title&gt;&lt;desc id="question-method-desc"&gt;同一个疑问分为事实、解释、评价。事实使用可核实来源，解释比较证据与假设，评价明确价值和取舍。&lt;/desc&gt;
+&lt;rect width="550" height="235" rx="18" fill="#101b2c"/&gt;
+&lt;rect x="175" y="22" width="200" height="54" rx="12" fill="#25354d" stroke="#c8a975"/&gt;
+&lt;g stroke="#c8a975" stroke-width="2" fill="none"&gt;&lt;path d="M275 76v25H90v18M275 101h185v18M275 101v18"/&gt;&lt;/g&gt;
+&lt;g fill="#17263c" stroke="#56667c"&gt;&lt;rect x="15" y="119" width="150" height="90" rx="12"/&gt;&lt;rect x="200" y="119" width="150" height="90" rx="12"/&gt;&lt;rect x="385" y="119" width="150" height="90" rx="12"/&gt;&lt;/g&gt;
+&lt;g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e5ecf8" font-size="18"&gt;&lt;text x="275" y="56"&gt;我究竟在问什么？&lt;/text&gt;&lt;text x="90" y="150" fill="#e5c58d"&gt;事实&lt;/text&gt;&lt;text x="275" y="150" fill="#e5c58d"&gt;解释&lt;/text&gt;&lt;text x="460" y="150" fill="#e5c58d"&gt;评价&lt;/text&gt;&lt;/g&gt;
+&lt;g font-family="system-ui,sans-serif" font-size="14" text-anchor="middle" fill="#aab9cc"&gt;&lt;text x="90" y="178"&gt;来源与范围&lt;/text&gt;&lt;text x="275" y="178"&gt;假设与证据&lt;/text&gt;&lt;text x="460" y="178"&gt;价值与取舍&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：不同的问题需要不同的证据。理解事实不意味着必然认同同一种价值判断。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;问 AI 也是如此。「告诉我这个领域的所有知识」容易得到宽广却难以落实的答复；更好的问题是把自己已有的认识、希望解决的具体矛盾与能接受的证据说清楚。不要把答案的流畅程度误认为证据的强弱。尤其重要的是追问：有没有一种相反的解释同样符合这些材料？如果有，什么新增证据能区分两者？&lt;/p&gt;
+&lt;p&gt;这不意味着每次聊天都要像研究报告一样严谨。问题有时只是一个人寻找陪伴、分享经验或表达身处困境的方式。把亲友当作搜索引擎，反而会使交流失去自然的意义。如果对方只能分享亲身见闻，那就将这些见闻当成他的经验，而不是要求它必然具有普遍性。&lt;/p&gt;
+&lt;h2 id="humility"&gt;给未知留下真正的位置&lt;/h2&gt;
+&lt;p&gt;提问的价值也在于使人有机会修正自己。讨论之前坚信某种解释，讨论之后发现材料不足，并不是失败。甚至比原先掌握多一个确定结论更可贵的，可能是终于认清了某条自己从未怀疑过的界限。&lt;/p&gt;
+&lt;p&gt;一个好的问题不是通往别人答案的捷径，而是对自己的思考提出更高的要求：什么已经知道，什么尚不清楚，什么可以通过新的证据改变认识。不把所有对话变成考试，也不把所有问题交给别人代为判断，才能在交流之中保留独立的思想空间。&lt;/p&gt;</content>
+    <summary type="text">Separate factual inquiry, causal explanation and normative judgment to give evidence, assumptions and values their proper place.</summary>
     <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
     <category term="journal" scheme="https://www.light-year.space/tags/journal/" />
   </entry>
@@ -191,12 +336,33 @@
     <link href="https://journal.light-year.space/2025/12/28/cinema-and-its-world/" />
     <id>https://www.light-year.space/2025/12/28/cinema-and-its-world/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>由一次观影记录引出的思考：电影语言、场景设计与叙事可信度。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>从港口街道、移民语言与一张百年前的街市照片出发，追问细节怎样影响人物的选择与世界的可信度。</ly:summaryZh>
     <ly:cover>/home/art/dawn.webp</ly:cover>
     <ly:sourceDate>2025-12-28</ly:sourceDate>
-    <content type="html">&lt;p&gt;一次关于电影的年末观影笔记提出了很有意思的问题：如果一个虚构的城市使用多种语言，那么观众能否从招牌、人物口音和交流方式里看出它的历史和社会结构？&lt;/p&gt;&lt;p&gt;多语言本身并不是缺点。港口、跨国都市和移民社会都可以形成丰富的语言景观。问题在于，细节应该与影片设定中的世界相互支持，还是仅仅作为装饰。&lt;/p&gt;&lt;h2&gt;从场面回到叙事&lt;/h2&gt;&lt;p&gt;一部电影的真实感不一定依赖现实主义摄影。即使是一部彻底架空的作品，只要它的规则保持一致、人物的行动有合理动机，观众仍愿意相信它。反过来，情节越熟悉，场景与人物关系便越需要具体的细节，才能让故事拥有自己的面貌。&lt;/p&gt;&lt;p&gt;这种观察也适用于小说和游戏。好的世界观并不是大量设定的堆积，而是让观众自然发现：在这个世界里，人为什么会以这样的方式生活、说话和作出决定。&lt;/p&gt;</content>
-    <summary type="text">A reflection inspired by a viewing note: language, setting and consistency in cinema.</summary>
+    <content type="html">&lt;p&gt;2025年末的一则观影回顾提出了一个有趣的问题：一座虚构城市如果拥有多种语言，观众应当从哪些细节理解这种现象？影片里偶然出现的一块异域文字招牌，究竟意味着移民、贸易与历史积累，还是仅仅为了让画面显得陌生？&lt;/p&gt;
+&lt;p&gt;电影中的细节不是越多越好。布景、语言、服饰和建筑都需要回答这样一个问题：这些东西为什么会出现在此处？当每件事物都能与其他事物发生合理联系时，即使整个故事从未在现实中发生，世界也可能拥有真实的重量。&lt;/p&gt;
+&lt;h2 id="city"&gt;试着从一条街读懂一座城&lt;/h2&gt;
+&lt;p&gt;想象一座并不存在的港口城市。老街的名字来自最初的居民，银行采用商业世界常见的另一种语言，码头商贩则在几种语言之间切换。移民家庭可能用家乡话与长辈交谈，孩子却更习惯学校里的通用语。字幕当然可以翻译他们在谈论什么，但语言的选择还透露出他们与这座城市的关系：谁掌握资源，谁需要适应外来的规则，谁已经生活了数代却仍被视作外人。&lt;/p&gt;
+&lt;p&gt;真实的城市也可以提供观察的方法。美国国会图书馆保存的二十世纪初纽约 Mulberry Street 摄影资料，呈现了意大利移民社区街市的生活景象。从&lt;a href="https://www.loc.gov/item/2016817802/"&gt;一张标注为1900至1910年间的街市照片&lt;/a&gt;出发，可以观察建筑尺度、货摊如何占用街道、步行者和运输工具如何共存。然而单张照片不能证明当时所有居民的语言习惯与社会地位，那需要进一步的史料支持。如此区分「看得见的细节」与「对细节的解释」，同样适用于电影的世界建构。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 260" role="img" aria-labelledby="cinema-street-title cinema-street-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="cinema-street-title"&gt;虚构港城街景中的叙事线索&lt;/title&gt;&lt;desc id="cinema-street-desc"&gt;码头商铺、移民住宅、公会与银行的不同功能决定它们可能出现的语言、建筑和活动差异。这是构思示意，并非真实地理图。&lt;/desc&gt;
+&lt;rect width="560" height="260" rx="18" fill="#101b2c"/&gt;
+&lt;path d="M0 195H560V260H0Z" fill="#193447"/&gt;&lt;g stroke="#47758c" stroke-width="1.5"&gt;&lt;path d="M10 220h95m58 0h70m28 17h110m56-10h105"/&gt;&lt;/g&gt;
+&lt;g stroke="#718297" stroke-width="2" fill="#233247"&gt;&lt;path d="M30 180V80l70-28 70 28v100Z"/&gt;&lt;path d="M195 180V52h150v128Z"/&gt;&lt;path d="M370 180V86l80-42 80 42v94Z"/&gt;&lt;/g&gt;
+&lt;g fill="#c7a977"&gt;&lt;path d="M49 107h34v38H49zm68 0h34v38h-34zm95-27h32v44h-32zm48 0h32v44h-32zm48 0h20v44h-20zm83 31h27v32h-27zm64 0h27v32h-27z"/&gt;&lt;/g&gt;
+&lt;g font-size="16" font-family="system-ui,sans-serif" text-anchor="middle" fill="#e6ecf7"&gt;&lt;text x="100" y="171"&gt;移民住宅&lt;/text&gt;&lt;text x="270" y="171"&gt;工商业街区&lt;/text&gt;&lt;text x="450" y="171"&gt;会馆 / 银行&lt;/text&gt;&lt;text x="280" y="244" fill="#acdbe9"&gt;码头 · 人与商品的流动&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：虚构城市的街道构思示意。空间用途是叙事的一部分，不是背景装饰。历史参考照片另见美国国会图书馆链接。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="choices"&gt;真正的世界观会改变人物的选择&lt;/h2&gt;
+&lt;p&gt;倘若港口城市的银行采用外来语言，影片便可以提出一个比异域招牌更值得讨论的情境：一个只懂本地话的工匠想扩大店铺，却不知道贷款契约写着什么。一个精通两种语言的译员可能成为沟通的桥梁，也可能借信息差获取利益。此刻，语言不再是美术部门贴在墙上的花纹，而是影响人物行动的条件。&lt;/p&gt;
+&lt;p&gt;同样的原则可以用在建筑上。宫殿的巨大尺度或许意味着财富和权力，也意味着维持这座建筑的劳动、税收、土地占用和礼仪。如果故事只让人物在金碧辉煌的大殿里说几段慷慨激昂的台词，却不让读者感觉到殿堂之外居民的生活，那么壮观的场景也会显得轻飘。所谓世界观，并非详尽介绍的设定全集，而是环境如何进入人物的现实。&lt;/p&gt;
+&lt;h2 id="style"&gt;可信并不等于现实主义&lt;/h2&gt;
+&lt;p&gt;这不是说电影必须服从现实历史，也不意味着导演应当为每件道具写出长篇解释。奇幻世界可以有现实中并不存在的建筑、制度甚至物理法则，只要这些规律对于人物而言有相对稳定的后果。荒诞作品可以故意打破规则，但这种破坏也应服务于作品自身的表达，而非无意间造成的断裂。&lt;/p&gt;
+&lt;p&gt;电影、小说和游戏在这里相遇。最值得回味的作品，常常并不是把太多知识直接展示给观众，而是让观众在故事结束以后回忆起曾经掠过眼前的某个细节，突然意识到：原来它早已暗示一个完整的世界。这个世界不一定真实存在，却值得人相信它并不是为了主角才在此刻被临时建造出来的。&lt;/p&gt;</content>
+    <summary type="text">A fictional port city and a historic New York street photograph illuminate how design details influence character choices and make a world believable.</summary>
     <category term="Culture" scheme="https://www.light-year.space/tags/Culture/" />
     <category term="journal" scheme="https://www.light-year.space/tags/journal/" />
   </entry>
@@ -205,12 +371,33 @@
     <link href="https://journal.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/" />
     <id>https://www.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>数学、经济学、金融、精算与计算机并不是五座互不相干的岛屿。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>以一份虚构保单的损失问题串联概率统计、经济金融、精算与计算，寻找真正能够走通的学习路径。</ly:summaryZh>
     <ly:cover>/home/art/study.webp</ly:cover>
     <ly:sourceDate>2024-07-12</ly:sourceDate>
-    <content type="html">&lt;p&gt;2024 年 7 月整理的学习路线横跨数学、经济学、金融、保险、精算和计算机。与其把它看成一张必须逐项打勾的清单，不如将它理解为知识之间的依赖关系。&lt;/p&gt;&lt;h2&gt;基础与应用&lt;/h2&gt;&lt;p&gt;微积分、线性代数、概率论、统计学提供描述变化、不确定性和数据结构的语言。经济学研究选择与制度；金融学将时间与风险纳入资源配置；精算学则将这些思想进一步用于保险损失与定价。&lt;/p&gt;&lt;p&gt;计算机是连接这些领域的实践工具。数据结构、操作系统和网络帮助理解程序运行的环境，Python 则可以把模型变成可复现的分析。编程不是额外增加的一门孤立科目，而是将知识落实为实验的方式。&lt;/p&gt;&lt;h2&gt;用问题串起知识&lt;/h2&gt;&lt;p&gt;例如，“某类风险该如何定价”可以依次引出概率模型、损失分布、抽样误差、成本与市场竞争，以及用程序估计和检验参数。围绕一个问题学习，比同时翻开六本教材更容易形成联系。&lt;/p&gt;&lt;p&gt;这是一张持续更新的地图，而不是对学习进度的承诺。知识可以反复回来重学，但每一次最好留下一个可运行的小成果。&lt;/p&gt;</content>
-    <summary type="text">How mathematics, economics, finance, actuarial science and computing form a connected learning map.</summary>
+    <content type="html">&lt;p&gt;2024年7月整理的学习路线涉及数学、经济学、金融、保险、精算与计算机。如果把每门课程摆在书架上，它们看起来各是一堵尚未翻越的墙；如果从一个真实问题出发，它们却会变成彼此相通的道路。&lt;/p&gt;
+&lt;p&gt;跨学科学习的诱惑，是可以同时拥有许多领域的名字；它的困难，是这些名字并不会自动相互联系。学过微积分的人未必能解释一份保险合同，能够调用机器学习库的人也未必理解数据背后的经济意义。知识真正发生联系的地方，往往不是课堂上的章节标题，而是同一个问题需要不同种类的答案。&lt;/p&gt;
+&lt;h2 id="structure"&gt;一次风险如何穿过几门学科&lt;/h2&gt;
+&lt;p&gt;例如，想象一家新开业的小型保险机构，准备为一类性质相近的客户提供保障。为简化问题，假设一份保单每年有5%的概率发生一笔损失，损失一旦发生平均为2,000元。那么每份保单的年度期望损失为100元。这里所有数字均为演示假设，不是现实保险产品的统计数据。&lt;/p&gt;
+&lt;p&gt;概率论使这个数字有意义：它解释长期平均数，而不是保证每份合同都只损失100元。统计学则承担另一项任务：如果只能观察一批历史记录，我们究竟能以多大的把握估计损失概率？客户结构、观察期、极端损失会不会使这个估计失真？在这个阶段，精算师必须认识到参数本身也存在不确定性。&lt;/p&gt;
+&lt;p&gt;经济学和金融学又提出新的问题。平均赔付只是价格的一部分，机构还需要支付运营费用、承担不确定性的成本，并考虑市场竞争和政策约束。资金何时流出，资本能够承担多少风险，投保人的选择是否会改变总体风险结构，都是定价之外仍需回答的问题。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 300" role="img" aria-labelledby="learning-map-title learning-map-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="learning-map-title"&gt;从风险问题出发的跨学科地图&lt;/title&gt;&lt;desc id="learning-map-desc"&gt;中心是风险定价，一个问题同时连接概率统计、经济金融、精算模型以及计算实现，学习者需来回检验各个环节。&lt;/desc&gt;
+&lt;rect width="560" height="300" rx="18" fill="#101b2c"/&gt;
+&lt;g stroke="#8192a9" stroke-width="2" fill="none"&gt;&lt;path d="M280 128V84M210 150H157M350 150h53M280 172v44"/&gt;&lt;/g&gt;
+&lt;g fill="#17263c" stroke="#56667c"&gt;&lt;rect x="207" y="28" width="146" height="56" rx="12"/&gt;&lt;rect x="12" y="122" width="145" height="56" rx="12"/&gt;&lt;rect x="403" y="122" width="145" height="56" rx="12"/&gt;&lt;rect x="207" y="216" width="146" height="56" rx="12"/&gt;&lt;/g&gt;
+&lt;rect x="210" y="122" width="140" height="56" rx="28" fill="#2b3545" stroke="#e0be84" stroke-width="2"/&gt;
+&lt;g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e3e9f5" font-size="16"&gt;&lt;text x="280" y="62"&gt;概率与统计&lt;/text&gt;&lt;text x="84" y="156"&gt;经济与金融&lt;/text&gt;&lt;text x="476" y="156"&gt;精算模型&lt;/text&gt;&lt;text x="280" y="250"&gt;计算与验证&lt;/text&gt;&lt;text x="280" y="156" fill="#f1d39f" font-size="19"&gt;风险定价&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：以问题为中心，而不是以教材排列顺序为中心。四类知识没有固定的学习先后，常常需要相互往返。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;最后，计算机让这些思考变成可以检查的分析。建立数据表、筛选样本、估计参数、模拟不同情形，再用图表呈现结果。代码能够快速运算大量数据，却不会替分析者作出正确的概念选择。如果把本来不可比较的两批客户直接混合，程序可以精确地产生一个错误的结果。&lt;/p&gt;
+&lt;h2 id="practice"&gt;从一份小成果反向学习&lt;/h2&gt;
+&lt;p&gt;这张地图可以落实成一个小项目：先写清假设和问题，再建立包含虚构客户记录的表格，最后尝试改变损失概率、损失程度和费用参数，观察结果怎样变化。模型、图表和结论各自保留一份解释。完成以后，再回到课本查证假设何时成立、何时失效。&lt;/p&gt;
+&lt;p&gt;这种方法并不是拒绝系统学习。相反，它帮助人认识到系统知识为何必要。只有真正遭遇估计问题时，才会知道置信区间不只是期末考试中的计算；只有程序出现无法解释的数据时，才会明白数据清洗不只是编程语言的语法。学习路径中最需要反复回到的地方，正是那些看似基础、实际却贯穿多个环节的概念。&lt;/p&gt;
+&lt;p&gt;跨学科不是同时赶往许多终点，而是在不同的领域之间逐渐建立一张属于自己的地图。地图不必在一夜之间填满；有一条路能够独立走通，远胜于标出无数尚未抵达的地方。&lt;/p&gt;</content>
+    <summary type="text">An illustrative insurance problem connects probability, statistics, finance, actuarial modeling and code into a practical learning map.</summary>
     <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
     <category term="Economics" scheme="https://www.light-year.space/tags/Economics/" />
   </entry>
@@ -219,12 +406,44 @@
     <link href="https://journal.light-year.space/2024/06/27/the-tools-before-code/" />
     <id>https://www.light-year.space/2024/06/27/the-tools-before-code/</id>
     <published>2026-12-29T04:30:00+08:00</published>
-    <updated>2026-12-29T04:30:00+08:00</updated>
-    <ly:summaryZh>从早期计算机学习路线出发，理解命令行、Git 与可重复构建的价值。</ly:summaryZh>
+    <updated>2026-12-29T06:30:00+08:00</updated>
+    <ly:summaryZh>从命令行的输入、处理和输出，到 Git 记录的工作历史，理解为什么可重复性比一次运行成功更重要。</ly:summaryZh>
     <ly:cover>/home/art/terminal.webp</ly:cover>
     <ly:sourceDate>2024-06-27</ly:sourceDate>
-    <content type="html">&lt;p&gt;2024 年 6 月的计算机学习路线里，最先列出的不是某种编程语言，而是 IDE、Linux、命令行、编辑器和 Git。这份顺序很值得保留：编程不仅是让一段程序运行一次，更是能理解环境为什么这样工作，并让它稳定地再次运行。&lt;/p&gt;&lt;h2&gt;三个层次&lt;/h2&gt;&lt;p&gt;第一层是与计算机交互。终端只是入口，Shell 才是解释命令和组织程序的工具。尝试使用管道，把查找、过滤和统计串成一个小任务，会比背诵几十条命令更有帮助。&lt;/p&gt;&lt;p&gt;第二层是管理变化。Git 将一次大型工作拆成可以理解、检查和撤销的增量。好提交不一定大，但应当回答“改了什么”和“为什么改”。&lt;/p&gt;&lt;p&gt;第三层是可重复的环境。Make、CMake 与容器各自解决不同的问题：怎样构建、如何跨环境生成构建配置，以及如何封装运行依赖。LaTeX 等排版工具也属于相似的思维方式：将内容与呈现分开。&lt;/p&gt;&lt;h2&gt;一个很小的实践&lt;/h2&gt;&lt;p&gt;从一个文本文件开始，用 Shell 统计行数，写一段脚本生成报告，加入 Git，再把执行过程记录在 README。这个练习不需要复杂界面，却能覆盖输入、处理、输出、版本控制和文档五个基本动作。&lt;/p&gt;&lt;p&gt;参考学习资源：&lt;a href="https://missing.csail.mit.edu/"&gt;MIT The Missing Semester of Your CS Education&lt;/a&gt;，&lt;a href="https://git-scm.com/book/en/v2"&gt;Pro Git&lt;/a&gt;。&lt;/p&gt;</content>
-    <summary type="text">A retrospective on learning the shell, Git and reproducible builds before writing larger projects.</summary>
+    <content type="html">&lt;p&gt;2024年6月的计算机学习路线将 IDE、Linux、命令行、编辑器和 Git 放在编程语言之前。这是一种很朴素、却容易被忽略的学习顺序。程序员写下的第一行代码未必构成真正的开始；或许更重要的时刻，是某一次程序突然不能运行，他终于知道该从哪里寻找原因。&lt;/p&gt;
+&lt;p&gt;屏幕上的图标消失了，操作系统却仍在工作。安装一个软件、打开一个文件、启动另一个进程，在图形界面里都是极自然的动作。一旦来到终端，便需要重新认识这些习以为常的事物：文件有位置，程序有依赖，权限决定了谁能够修改什么，进程完成工作以后会留下退出状态。命令行不是另一套更隐秘的按钮，它使许多原本藏在界面背后的关系变得清晰。&lt;/p&gt;
+&lt;h2 id="shell"&gt;从发出命令，到组织工作&lt;/h2&gt;
+&lt;p&gt;一个终端窗口并不等于 Shell；前者提供交互的界面，后者解释命令、配置环境并组织程序的运行。学习 Shell 最可贵的地方，在于让人理解工具如何组合。若只记得某条命令能找出含有某个单词的行，那么掌握的是一件工具；如果知道前一个程序的输出可以成为下一个程序的输入，便同时掌握了一种组织工作的方式。&lt;/p&gt;
+&lt;p&gt;不妨从一个完全虚构的小型读书清单开始。文件每行放一个分类，恰好记录了五本书。将它的内容排序，再统计每一类出现的次数，最后把结果写入报告。这个任务并不宏大，但输入、转换、输出已经构成一个完整闭环。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;# categories.txt 示例内容：
+# History
+# Science
+# History
+# Literature
+# Science
+
+sort categories.txt | uniq -c &amp;gt; report.txt
+cat report.txt&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;如果把真正的数据替换进来，工作流依然成立。在这个例子里，&lt;code&gt;sort&lt;/code&gt; 将相同分类排列相邻，&lt;code&gt;uniq -c&lt;/code&gt; 统计连续重复的行，重定向符号把输出送进报告文件。命令无须懂得什么是读书，也无须知道使用者的目的。程序之间建立约定以后，一个个简单部件就可以解决略复杂的问题。&lt;/p&gt;
+&lt;h2 id="version-control"&gt;让变化留在时间里&lt;/h2&gt;
+&lt;p&gt;有了报告，下一步不是继续堆砌功能，而是把此刻的工作保存为可以追溯的状态。Git 的价值不只是备份。它使一项工作逐渐拥有自己的历史：第一次成功的结果、原本以为正确的方案和后来不得不修复的错误，都可能被放在同一条演变链上。好的提交应该回答改了什么、为什么改；好的版本历史使一个人几年后重返旧项目，仍能沿着当初的思路重新走一遍。&lt;/p&gt;
+&lt;figure&gt;
+&lt;svg viewBox="0 0 560 230" role="img" aria-labelledby="tool-chain-title tool-chain-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg"&gt;
+&lt;title id="tool-chain-title"&gt;一个小项目的工作循环&lt;/title&gt;&lt;desc id="tool-chain-desc"&gt;整理输入，经脚本生成报告，测试后保存版本；下次修订从上一次可靠版本出发。&lt;/desc&gt;
+&lt;rect width="560" height="230" rx="18" fill="#101b2c"/&gt;
+&lt;g fill="#17263c" stroke="#56667c" stroke-width="1.5"&gt;&lt;rect x="24" y="36" width="152" height="70" rx="12"/&gt;&lt;rect x="204" y="36" width="152" height="70" rx="12"/&gt;&lt;rect x="384" y="36" width="152" height="70" rx="12"/&gt;&lt;rect x="204" y="147" width="152" height="54" rx="12" stroke="#c8a975"/&gt;&lt;/g&gt;
+&lt;g stroke="#c8a975" fill="none" stroke-width="2"&gt;&lt;path d="M176 71h28m-8-5 8 5-8 5M356 71h28m-8-5 8 5-8 5M460 106v68H356m8-5-8 5 8 5M204 174H100v-68m-5 8 5-8 5 8"/&gt;&lt;/g&gt;
+&lt;g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e3e9f5" font-size="17"&gt;&lt;text x="100" y="61"&gt;原始输入&lt;/text&gt;&lt;text x="280" y="61"&gt;处理脚本&lt;/text&gt;&lt;text x="460" y="61"&gt;验证输出&lt;/text&gt;&lt;text x="280" y="179" fill="#eacb99"&gt;保存可靠版本&lt;/text&gt;&lt;/g&gt;
+&lt;g text-anchor="middle" font-family="monospace" font-size="13" fill="#aab7c9"&gt;&lt;text x="100" y="84"&gt;text / csv&lt;/text&gt;&lt;text x="280" y="84"&gt;shell / Python&lt;/text&gt;&lt;text x="460" y="84"&gt;report / tests&lt;/text&gt;&lt;/g&gt;
+&lt;/svg&gt;
+&lt;figcaption&gt;图：一种可重复的小项目循环。版本控制保存的是可检查的进展，不是对程序正确性的担保。&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h2 id="reproducibility"&gt;再次运行，才算真正留下成果&lt;/h2&gt;
+&lt;p&gt;程序在自己的电脑上运行成功，只是第一道门槛。更换机器、更新依赖、调整工作目录之后，它能否继续工作？Make 和 CMake 分别以不同方式组织构建过程，容器可以用来描述可复用的运行环境，LaTeX 则把文本与排版规则组合成可重新生成的文档。它们不是每一个初学者都应立即掌握的工具，却共同提出一个问题：如何让一次性的劳动成为一种可以重复的过程。&lt;/p&gt;
+&lt;p&gt;一个合适的小练习并不需要安装所有这些东西。先写好输入示例、处理命令、预期结果及说明文档，将这些内容放进版本控制；隔几天再从说明文档出发，尝试重新得到相同的结果。遇见错误时不要急于复制别人给出的最终命令，而要弄清失败发生在哪一层。这个过程看起来比做出复杂界面缓慢，实际上能使后面的大部分学习更轻松。&lt;/p&gt;
+&lt;p&gt;工具不应成为一个只在收藏夹里不断增长的名词目录。它们的意义在于，一个原本只能使用计算机的人，逐渐能够解释自己与计算机之间发生了什么；一个原本只能跟随教程的人，逐渐可以在没有教程的地方继续工作。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;延伸阅读：&lt;/strong&gt;&lt;a href="https://missing.csail.mit.edu/2020/shell-tools/"&gt;MIT Missing Semester：Shell Tools and Scripting&lt;/a&gt;；&lt;a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"&gt;Pro Git：记录仓库中的变化&lt;/a&gt;。示例为本文独立构造。&lt;/p&gt;</content>
+    <summary type="text">From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once.</summary>
     <category term="Technology" scheme="https://www.light-year.space/tags/Technology/" />
     <category term="Study" scheme="https://www.light-year.space/tags/Study/" />
   </entry>

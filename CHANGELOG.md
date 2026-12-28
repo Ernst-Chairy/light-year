@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — Journal reading room
+
+- Journal navigation is now Home, Articles, Observations and Fusheng. The article search integrates a tag selector and a reversible reading order; the historical series defaults to chapter order. Legacy archive links still resolve without a visible date-archive control.
+- Distinct editorial article covers now use actual images, including two original AI illustrations for the two series. Added automatic contents, on-device text-size preference, reading progress, expandable reading notes, prominent summaries and series-specific visual accents.
+- The Shanghai observation includes source-labelled charts and an adjustable clearly hypothetical supply/demand demonstration, with expanded analysis of spatial mismatch and excluded demand.
+- Deepened the eight editorial retrospectives to long-form essays (with source links and concrete examples), each with an original accessible topic-specific vector diagram. Original titles, dates, permanent URLs and prior four personal posts remain intact.
+
 ## 2026-12-29 — A new opening for 《浮生录》
 
 - Rewrote the first chapter as a historical novel set on 24 December 1900, anchored in the delivery of the twelve diplomatic demands. Fictional viewpoints and dialogue are distinguished from the diplomatic record; sources accompany the text. Kept the original permalink, first publication date and Atom entry ID.

@@ -13,29 +13,46 @@
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=4">
-<script src="/blog/blog.js?v=4" defer></script>
+<link rel="stylesheet" href="/blog/blog.css?v=6">
+<script src="/blog/blog.js?v=6" defer></script>
 </head>
 <body class="blog-page">
 <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
-  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home">首页</span></a><a href="https://journal.light-year.space/" aria-current="page"><span data-en="Blog">博客</span></a><a href="https://explore.light-year.space/"><span data-en="Explore">探索</span></a><a href="https://projects.light-year.space/"><span data-en="Projects">项目</span></a><a href="https://learn.light-year.space/"><span data-en="Learn">学习</span></a><a href="https://www.light-year.space/about/"><span data-en="About">关于</span></a><a href="/atom.xml">RSS</a></nav>
+  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home">主站</span></a><a href="/blog/"><span data-en="Articles">博客文章</span></a><a href="/blog/observations/"><span data-en="Observations">社会观察</span></a><a href="/blog/fusheng/" aria-current="page"><span data-en="Fusheng">浮生录</span></a></nav>
   <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
 </div></header>
 <main id="main" class="blog-wrap">
-<article class="journal-article" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="journal-article" data-article-theme="fusheng" itemscope itemtype="https://schema.org/BlogPosting">
   <a class="back-link" href="/blog/">← <span data-en="Back to blog">返回博客</span></a>
 <a class="back-link series-back" href="/blog/fusheng/">← <span data-en="Chronicle of Mortal Lives">浮生录——盛世长歌</span></a>
-  <header class="article-hero" style="--cover:url('/home/art/epoch.webp')">
-    <p class="eyebrow">LIGHT-YEAR / JOURNAL</p>
-    <h1 itemprop="headline" lang="zh-CN">浮生录 · 第一章｜十二条与一方御玺</h1>
-    <div class="micro"><span data-en="Publication date">发布日期</span>: <time itemprop="datePublished" datetime="2026-12-29T06:00:00+08:00">2026-12-29</time> · <span data-en="Historical period">历史时间</span>: 1900-12-24<a class="pill series-pill" href="/blog/fusheng/"><span data-en="Chronicle of Mortal Lives">浮生录——盛世长歌</span></a><a class="pill" href="/blog/?topic=History"><span data-en="History">历史</span></a><a class="pill" href="/blog/?topic=Culture"><span data-en="Culture">文化</span></a></div>
+  <header class="article-hero">
+    <div class="article-hero-copy">
+      <p class="eyebrow">LIGHT-YEAR / JOURNAL  / CHRONICLE OF MORTAL LIVES</p>
+      <h1 itemprop="headline" lang="zh-CN">浮生录 · 第一章｜十二条与一方御玺</h1>
+      <p class="article-deck"><span data-en="On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform.">1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。</span></p>
+      <div class="micro"><span data-en="Publication date">发布日期</span>: <time itemprop="datePublished" datetime="2026-12-29T06:00:00+08:00">2026-12-29</time> · <span data-en="Historical period">历史时间</span>: 1900-12-24<a class="pill series-pill" href="/blog/fusheng/"><span data-en="Chronicle of Mortal Lives">浮生录——盛世长歌</span></a><a class="pill" href="/blog/?topic=History"><span data-en="History">历史</span></a><a class="pill" href="/blog/?topic=Culture"><span data-en="Culture">文化</span></a></div>
+      <p class="article-estimate"><span data-en="About 7 min read">约 7 分钟阅读</span></p>
+    </div>
+    <figure class="article-cover"><img src="/blog/media/fusheng-opening.webp" alt="" width="1400" height="788" fetchpriority="high"><figcaption><span data-en="The Long Night · Original AI historical-fiction illustration, not an archival photograph.">《长夜未央》 · 原创 AI 历史文学插画，非历史照片。</span></figcaption></figure>
   </header>
-  <div class="reading">
-    <p class="original-note"><span data-en="A historical-literary series developed with AI assistance. Historical facts, interpretation and fictional scenes are labelled in the text; language switching changes the interface only.">AI 协助创作与编辑的历史文学专题。史实、分析与文学虚构按正文标注；语言切换仅影响界面。</span></p>
+  <div class="reading-layout">
+    <aside class="reading-sidebar" hidden>
+      <section class="reading-tools" aria-label="Reading controls">
+        <div class="reading-tools-head"><p class="eyebrow"><span data-en="Reading progress">阅读进度</span></p><output id="reading-percent">0%</output></div>
+        <progress id="article-progress" max="100" value="0" aria-label="Reading progress"></progress>
+        <div class="reading-tools-head"><span><span data-en="Text size">字号</span></span>
+          <div class="reading-size" role="group" aria-label="Text size"><button type="button" data-reading-size="small" aria-label="Small text">A−</button><button type="button" data-reading-size="medium" aria-label="Normal text">A</button><button type="button" data-reading-size="large" aria-label="Large text">A+</button></div>
+        </div>
+        <details class="reading-outline" open hidden><summary><span data-en="Contents">本篇目录</span></summary><ol id="article-outline"></ol></details>
+        <button type="button" id="reading-top" class="read-link"><span data-en="Back to top ↑">返回篇首 ↑</span></button>
+      </section>
+    </aside>
+    <div class="reading">
+      <p class="original-note"><span data-en="A historical-literary series developed with AI assistance. Historical facts, interpretation and fictional scenes are labelled in the text; language switching changes the interface only.">AI 协助创作与编辑的历史文学专题。史实、分析与文学虚构按正文标注；语言切换仅影响界面。</span></p>
 
-    <div itemprop="articleBody" class="article-body" lang="zh-CN">
+      <div itemprop="articleBody" class="article-body" lang="zh-CN">
 <p class="chapter-marker">卷一 · 山河未定 / 第一章 · 十二条与一方御玺</p>
 <p class="chapter-marker">一九〇〇年十二月二十四日 · 北京</p>
 <p><em>历史小说。庆亲王奕劻、李鸿章及当日外交交涉见于史料；陆衡、许惟清为虚构人物，私下对话、心理与场景为文学创作。文末附史料札记。</em></p>
@@ -76,6 +93,9 @@
 <p>门外是冬天的北京。昔日各邦使臣所望的巍峨宫阙，此刻在夜色里隐去了轮廓；城外的道路通向遥远的行在，案上的电报则连接着一整个尚未答复的帝国。陆衡没有见过未来的中国，也不知道自己能否看到理想中的盛世。他所能做的，只有在长夜尚未过去的时候，为那个仍未可知的国家，留下几行未必有人读到的文字。</p>
 <p>这一日，大清还在。它的臣子仍然以皇帝之名与万国通信，只是越来越难以回答一个古老而险峻的问题：国家的尊严，究竟应当由谁来守护？</p>
 
+<details class="reading-note"><summary>阅读札记 · 照会与和约有何不同？</summary>
+<p>1900年12月24日递交的十二项条件，并不是1901年签署的最终条约。庆亲王当日的答复是将条件转呈清廷等待谕旨；十二项条件虽已由列强共同提出，赔款金额等具体事实仍待谈判落实。小说中的陆衡只接触到当日能够知道的内容。</p>
+<p>1900年12月22日：联合照会签署；12月24日：向中方递交；12月27日：朝廷谕旨同意条件（次日收到）；12月30日：两位全权大臣复函通知列强。此处的时间线为文末档案辅助阅读，并非将小说时间延展为全年。<a href="#sources">查看史料札记</a>。</p></details>
 <h2 id="sources">史料札记</h2>
 <p>本章的时间范围仅为1900年12月24日。故事叙事与架空人物不作为历史记录；亲王在使馆受照会及答辞的要旨采用当日记录转述，没有为奕劻、李鸿章虚构私下言论。</p>
 <ul>
@@ -84,8 +104,9 @@
 <li><a href="https://history.state.gov/historicaldocuments/frus1901China/d65">1900年12月30日奕劻、李鸿章复函（收录于FRUS 1901, China, 第65号文书）</a>：确认24日受领照会、将中文全文电奏朝廷，并记录此后朝廷谕旨；与翌年正式条约属于不同阶段。</li>
 </ul>
 <p>上述外交档案呈现特定国家的官方视角，并不等同于交涉各方完整历史。本章不将列强照会所陈述的战争责任直接视为独立结论。虚构人物对改制、国家与政治伦理的思考，是历史小说的想象，并非当日实录。</p>
+      </div>
+      <nav class="article-adjacent" aria-label="Adjacent articles"><a href="/blog/fusheng/"><span data-en="Series index">专题目录</span><strong><span data-en="Chronicle of Mortal Lives">浮生录——盛世长歌</span></strong></a></nav>
     </div>
-    <nav class="article-adjacent" aria-label="Adjacent articles"><a href="/blog/fusheng/"><span data-en="Series index">专题目录</span><strong><span data-en="Chronicle of Mortal Lives">浮生录——盛世长歌</span></strong></a></nav>
   </div>
 </article>
 </main>

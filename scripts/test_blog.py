@@ -54,7 +54,8 @@ def main():
                 self.cards.append(data)
     listing=Listing()
     listing.feed((ROOT/"blog/index.html").read_text(encoding="utf-8"))
-    assert {"blog-search","blog-topic","blog-date","blog-reset","blog-empty"} <= listing.ids.keys()
+    assert {"blog-search","blog-topic","blog-sort","blog-reset","blog-empty"} <= listing.ids.keys()
+    assert "blog-date" not in listing.ids
     assert len(listing.cards)==len(catalogue["posts"])
     assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
     journal=(ROOT/"blog/index.html").read_text(encoding="utf-8")
