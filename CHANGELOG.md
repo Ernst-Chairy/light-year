@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — About portrait
+
+- Added Isaac’s newly supplied avatar as a responsive, uncropped WebP portrait. Preserved the existing introduction and quote, with a dedicated frame fitting the starry aesthetic.
+
 ## 2026-12-29 — Journal reading room
 
 - Journal navigation is now Home, Articles, Observations and Fusheng. The article search integrates a tag selector and a reversible reading order; the historical series defaults to chapter order. Legacy archive links still resolve without a visible date-archive control.

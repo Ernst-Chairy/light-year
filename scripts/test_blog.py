@@ -82,7 +82,9 @@ def main():
     assert 'href="/archives/"' not in home
     assert 'href="https://learn.light-year.space/"' in home and 'href="https://journal.light-year.space/"' in home
     assert 'href="/about/"' in home and 'id="about-heading"' not in home
-    assert (ROOT/"about/index.html").exists()
+    about=(ROOT/"about/index.html").read_text(encoding="utf-8")
+    assert 'class="about-portrait"' in about and 'src="isaac-avatar.webp"' in about
+    assert (ROOT/"about/isaac-avatar.webp").is_file()
     for route in ("archives/index.html", "archives/2025/index.html", "archives/2025/03/index.html"):
         if not (ROOT/route).exists(): continue
         page=(ROOT/route).read_text(encoding="utf-8")
