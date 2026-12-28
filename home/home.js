@@ -52,7 +52,8 @@
     if (!header.contains(event.target)) menu(false);
   });
 
-  const sections = navLinks.map(a => $(a.hash));
+  const localLinks = navLinks.filter(a => a.getAttribute('href').startsWith('#'));
+  const sections = localLinks.map(a => $(a.hash));
   function updateNav() {
     header.classList.toggle('scrolled', window.scrollY > 32);
     let index = 0;
@@ -62,12 +63,12 @@
     });
     if (window.scrollY + innerHeight >= root.scrollHeight - 3) {
       // Two short sections can share the same end-of-page scroll position.
-      const destination = navLinks.findIndex(link => link.hash === location.hash);
+      const destination = localLinks.findIndex(link => link.hash === location.hash);
       const atTarget = destination >= 0 &&
         sections[destination].getBoundingClientRect().top >= header.offsetHeight - 3;
       index = atTarget ? destination : sections.length - 1;
     }
-    navLinks.forEach((a, i) => {
+    localLinks.forEach((a, i) => {
       if (i === index) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
@@ -119,6 +120,7 @@
     image: $('img', link).getAttribute('src'),
     external: link.target === '_blank'
   }));
+  projects.push({ path: '/learn/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'英语 日语 Python SQL English Japanese', desc:{zh:'语言与技术学习路线',en:'Language and technical learning paths'},image:'/home/art/study.webp' });
   let entries = original;
 
   function updateResults() {
@@ -257,7 +259,8 @@
         const published = Date.parse($('published', entry)?.textContent);
         if (!path || !title || !Number.isFinite(published)) continue;
         byTime.set(path, published);
-        const date = new Date(published + 8 * 3600000).toISOString().slice(0, 10);
+        const sourceDate = entry.getElementsByTagNameNS('https://light-year.space/ns/editorial','sourceDate')[0]?.textContent;
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(sourceDate || '') ? sourceDate : new Date(published + 8 * 3600000).toISOString().slice(0, 10);
         const tag = $('category', entry)?.getAttribute('term');
         const content = $('content,summary', entry)?.textContent || '';
         const terms = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();

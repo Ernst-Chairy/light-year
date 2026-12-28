@@ -16,7 +16,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.light-year.space"
 CATALOG = json.loads((ROOT / "blog/posts.json").read_text(encoding="utf-8"))
-POSTS = sorted(CATALOG["posts"], key=lambda p: p["published"], reverse=True)
+POSTS = sorted(CATALOG["posts"], key=lambda p: (p.get("source_date", p["date"]), p["published"]), reverse=True)
 PAGES = CATALOG["pages"]
 TAGS = sorted({tag for p in POSTS for tag in p["tags"]}, key=str.casefold)
 TAG_NAMES = {"Kaoyan": ("学习计划", "Study"), "task": ("任务清单", "Tasks"),
@@ -57,7 +57,7 @@ def plain(markup):
 
 def layout(title, description, url, content, *, section="blog", article=False):
     nav = [("/", "首页", "Home", "home"), ("/blog/", "博客", "Blog", "blog"),
-           ("/archives/", "归档", "Archive", "archives"), ("/#projects", "项目", "Projects", "projects")]
+           ("/explore/", "探索", "Explore", "explore"), ("/projects/", "项目", "Projects", "projects"), ("/learn/", "学习", "Learn", "learn"), ("/#about", "关于", "About", "about")]
     links = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if active == section else '') +
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
@@ -76,9 +76,9 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <link rel="canonical" href="{SITE}{esc(url)}">
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
-<link rel="stylesheet" href="/home/home.css?v=2">
-<link rel="stylesheet" href="/blog/blog.css?v=2">
-<script src="/blog/blog.js" defer></script>
+<link rel="stylesheet" href="/home/home.css?v=3">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script src="/blog/blog.js?v=3" defer></script>
 </head>
 <body class="blog-page">
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
@@ -98,12 +98,21 @@ def layout(title, description, url, content, *, section="blog", article=False):
 </body></html>
 '''
 
-def card(p):
-    terms = " ".join([p["title"], p["date"], p["summary_zh"], p["summary_en"], " ".join(p["tags"]), plain(body(p))])
-    return f'''<article class="journal-card" data-search="{esc(terms)}">
+def chronology_date(p):
+    return p.get("source_date", p["date"])
+
+def editorial_label(p):
+    if not p.get("editorial"):
+        return ""
+    return f'<span class="pill editorial">{i18n("AI 协助整理","AI-assisted retrospective")}</span>'
+
+def card(p, hidden=False):
+    date = chronology_date(p)
+    terms = " ".join([p["title"], date, p["published"][:10], p["summary_zh"], p["summary_en"], " ".join(p["tags"]), plain(body(p))])
+    return f'''<article class="journal-card" data-search="{esc(terms)}" data-topics="{esc(" ".join(p["tags"]) or "__untagged")}" data-date="{esc(date)}"{" hidden" if hidden else ""}>
   <a class="journal-picture" href="{esc(p['url'])}" tabindex="-1" aria-hidden="true"><img src="{esc(p['cover'])}" alt="" loading="lazy" width="718" height="356"></a>
   <div class="journal-details">
-    <div class="micro"><time datetime="{esc(p['date'])}">{esc(p['date'])}</time>{tag_links(p['tags'])}</div>
+    <div class="micro"><time datetime="{esc(date)}">{esc(date)}</time>{editorial_label(p)}{tag_links(p['tags'])}</div>
     <h2><a href="{esc(p['url'])}" lang="{esc(p['lang'])}">{esc(p['title'])}</a></h2>
     <p>{i18n(p['summary_zh'],p['summary_en'])}</p>
     <a class="read-link" href="{esc(p['url'])}">{i18n('阅读原文','Read article')} <span aria-hidden="true">↗</span></a>
@@ -112,31 +121,40 @@ def card(p):
 
 def listing(entries, zh, en, url, section="blog", subtitle=None):
     subtitle = subtitle or ("从过去的计划与日常，走向更远的地方。", "Notes from the journey, preserved as originally written.")
-    tag_glyphs = "".join(f'<a href="{tag_url(t)}" class="pill"' + (' aria-current="page"' if tag_url(t)==url else '') + f'>{tag_label(t)}</a>' for t in TAGS)
-    periods = sorted({p["date"][:4] for p in POSTS} | {p["date"][:7] for p in POSTS}, reverse=True)
-    dates = "".join(f'<a href="/archives/{period.replace("-","/")}/" class="pill">{period}</a>' for period in periods)
-    content = f'''<section class="journal-intro">
-  <div><p class="eyebrow">LIGHT-YEAR / JOURNAL</p><h1>{i18n(zh,en)}</h1>
+    selected_topic = next((tag for tag in TAGS if tag_url(tag) == url), "")
+    selected_date = next((period for period in sorted({chronology_date(p)[:4] for p in POSTS} | {chronology_date(p)[:7] for p in POSTS}) if "/archives/" + period.replace("-", "/") + "/" == url), "")
+    periods = sorted({chronology_date(p)[:4] for p in POSTS} | {chronology_date(p)[:7] for p in POSTS}, reverse=True)
+    def option(value, zh, en, selected):
+        return f'<option value="{esc(value)}" data-en="{esc(en)}"{" selected" if selected == value else ""}>{esc(zh)}</option>'
+    topics = option("", "全部分类", "All topics", selected_topic)
+    topics += "".join(option(tag, *TAG_NAMES.get(tag, (tag, tag)), selected_topic) for tag in TAGS)
+    if any(not p["tags"] for p in POSTS):
+        topics += option("__untagged", "其他记录", "Other entries", selected_topic)
+    dates = option("", "全部日期", "All dates", selected_date)
+    dates += "".join(option(period, period, period, selected_date) for period in periods)
+    selected_urls = {p["url"] for p in entries}
+    content = f"""<section class="journal-intro">
+  <div><p class="eyebrow">LIGHT-YEAR / JOURNAL</p><h1>{i18n("光年日志","Light-Year Journal")}</h1>
   <p class="lead">{i18n(*subtitle)}</p></div>
-  <div class="journal-count"><strong>{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
+  <div class="journal-count"><strong id="journal-total">{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
 </section>
-<div class="journal-layout">
-  <section aria-label="Posts">
-    <div class="search-panel">
-      <label for="blog-search">{i18n('搜索文章','Search articles')}</label>
-      <input id="blog-search" type="search" autocomplete="off" placeholder="标题、日期、正文关键词" data-placeholder-en="Title, date or article text">
-      <p id="search-status" class="micro" role="status"></p>
+<section aria-label="Posts" class="journal-listing">
+  <div class="search-panel filter-panel" data-default-topic="{esc(selected_topic)}" data-default-date="{esc(selected_date)}">
+    <div class="filter-grid">
+      <div class="search-field"><label for="blog-search">{i18n('搜索文章','Search articles')}</label>
+      <input id="blog-search" type="search" autocomplete="off" placeholder="标题、日期、正文关键词" data-placeholder-en="Title, date or article text"></div>
+      <div><label for="blog-topic">{i18n('文章分类','Topic')}</label><select id="blog-topic">{topics}</select></div>
+      <div><label for="blog-date">{i18n('按日期归档','By date')}</label><select id="blog-date">{dates}</select></div>
+      <button id="blog-reset" type="button">{i18n('清除筛选','Reset filters')}</button>
     </div>
-    <div class="journal-list">{''.join(card(p) for p in entries)}</div>
-  </section>
-  <aside class="journal-sidebar">
-    <h2>{i18n('分类','Topics')}</h2>
-    <div class="pills"><a href="/blog/" class="pill">{i18n('全部','All')}</a>{tag_glyphs}</div>
-    <h2>{i18n('按日期归档','By date')}</h2><div class="pills"><a href="/archives/" class="pill">{i18n('全部年份','All dates')}</a>{dates}</div>
-    <h2>{i18n('订阅','Subscribe')}</h2><p><a href="/atom.xml">Atom / RSS ↗</a></p>
-  </aside>
-</div>'''
-    return layout(zh + " / " + en, subtitle[1], url, content, section=section)
+    <div class="filter-status"><p id="search-status" class="micro" role="status">{i18n(f"共 {len(entries)} 篇文章",f"{len(entries)} articles")}</p><a href="/atom.xml" class="read-link">Atom / RSS ↗</a></div>
+    <noscript><p class="micro">{i18n("筛选需要 JavaScript；仍可打开全部文章或旧版分类、日期页面。","Filters require JavaScript; all articles and legacy category/date pages remain accessible.")}</p><p class="pills"><a class="pill" href="/blog/">{i18n("全部文章","All articles")}</a>{tag_links(TAGS)}{"".join(f'<a class="pill" href="/archives/{period.replace("-","/")}/">{period}</a>' for period in periods)}</p></noscript>
+  </div>
+  <p id="blog-empty" role="status" hidden>{i18n("没有符合条件的文章，请调整筛选。","No articles match. Try adjusting the filters.")}</p>
+  <div class="journal-list">{''.join(card(p, p["url"] not in selected_urls) for p in POSTS)}</div>
+</section>"""
+    # Legacy filtered listings retain the same URL and static fallback; the blog is the canonical collection.
+    return layout("光年日志 / Light-Year Journal", subtitle[1], "/blog/", content, section="blog")
 
 def article(p, index=None):
     other = ""
@@ -154,15 +172,21 @@ def article(p, index=None):
     legacy_note = ""
     if p["title"] == "Hello World":
         legacy_note = f'<p class="legacy-note">{i18n("这篇建站示例保留原文；现有网站已迁移至独立静态博客，无需 Hexo。","Archived starter post, preserved as originally published. The active site no longer requires Hexo.")}</p>'
+    if p.get("editorial"):
+        dates = f'{i18n("原始记录日期","Source note date")}: <time datetime="{esc(chronology_date(p))}">{esc(chronology_date(p))}</time> · {i18n("整理发布日期","Editorial publication date")}: <time itemprop="datePublished" datetime="{esc(p["published"])}">{esc(p["published"][:10])}</time> {editorial_label(p)}'
+        note = i18n("这是一篇 AI 协助整理的公开回顾，依据早期记录编写，并非逐字原文；语言切换仅影响站点界面。","This is an AI-assisted public retrospective based on earlier notes, not a verbatim original. Language switching changes the site interface only.")
+    else:
+        dates = f'<time itemprop="datePublished" datetime="{esc(p["date"])}">{esc(p["date"])}</time>'
+        note = i18n("以下为原文，语言切换仅影响站点界面。","Original article. Language switching changes the interface only.")
     content = f'''<article class="journal-article" itemscope itemtype="https://schema.org/BlogPosting">
   <a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>
   <header class="article-hero" style="--cover:url('{esc(p["cover"])}')">
     <p class="eyebrow">LIGHT-YEAR / JOURNAL</p>
     <h1 itemprop="headline" lang="{esc(p["lang"])}">{esc(p["title"])}</h1>
-    <div class="micro"><time itemprop="datePublished" datetime="{esc(p["date"])}">{esc(p["date"])}</time>{tag_links(p["tags"])}</div>
+    <div class="micro">{dates}{tag_links(p["tags"])}</div>
   </header>
   <div class="reading">
-    <p class="original-note">{i18n("以下为原文，语言切换仅影响站点界面。","Original article. Language switching changes the interface only.")}</p>
+    <p class="original-note">{note}</p>
 {legacy_note}
     <div itemprop="articleBody" class="article-body" lang="{esc(p["lang"])}">
 {body(p)}
@@ -188,13 +212,17 @@ def atom():
     node(r,"id",SITE+"/")
     node(node(r,"author"),"name","Isaac Cheney")
     node(r,"generator","Light-Year static blog")
-    for p in POSTS:
+    for p in sorted(POSTS,key=lambda p:p["published"],reverse=True):
         e=node(r,"entry")
         node(e,"title",p["title"])
         node(e,"link",href=SITE+p["url"])
         node(e,"id",SITE+p["url"])
         node(e,"published",p["published"])
         node(e,"updated",p["updated"])
+        if p.get("editorial"):
+            source_ns="https://light-year.space/ns/editorial"
+            ET.register_namespace("ly", source_ns)
+            ET.SubElement(e,f"{{{source_ns}}}sourceDate").text=chronology_date(p)
         node(e,"content",body(p),type="html")
         node(e,"summary",p["summary_en"],type="text")
         for tag in p["tags"]:
@@ -215,9 +243,9 @@ def main():
     opts=parser.parse_args()
     routes = {"/blog/":listing(POSTS,"光年日志","Light-Year Journal","/blog/"),
               "/archives/":listing(POSTS,"文章归档","Archive","/archives/",section="archives")}
-    for date in sorted({p["date"][:4] for p in POSTS} | {p["date"][:7] for p in POSTS}):
+    for date in sorted({chronology_date(p)[:4] for p in POSTS} | {chronology_date(p)[:7] for p in POSTS}):
         url="/archives/"+date.replace("-","/")+"/"
-        routes[url]=listing([p for p in POSTS if p["date"].startswith(date)],date+" 归档",date+" Archive",url,section="archives")
+        routes[url]=listing([p for p in POSTS if chronology_date(p).startswith(date)],date+" 归档",date+" Archive",url,section="archives")
     for tag in TAGS:
         zh,en=TAG_NAMES.get(tag,(tag,tag))
         routes[tag_url(tag)]=listing([p for p in POSTS if tag in p["tags"]],zh,en,tag_url(tag),section="archives")
