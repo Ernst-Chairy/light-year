@@ -6,6 +6,7 @@ import json
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import build_blog as builder
 
 ROOT = Path(__file__).resolve().parents[1]
 class Links(HTMLParser):
@@ -30,7 +31,15 @@ def main():
         entry=next(e for e in entries if e.findtext("a:id",namespaces=ns)==key)
         assert entry.find("a:link",ns).attrib["href"]=="https://journal.light-year.space"+post["url"]
         assert entry.findtext("a:published",namespaces=ns)==post["published"]
-        assert entry.findtext("a:content",namespaces=ns)==(ROOT/post["source"]).read_text(encoding="utf-8").strip()
+        source=(ROOT/post["source"]).read_text(encoding="utf-8").strip()
+        content=entry.findtext("a:content",namespaces=ns)
+        if post.get("volume_index"):
+            assert content.startswith(source)
+            assert 'class="volume-directory"' in content
+            assert entry.findtext("a:updated",namespaces=ns)==builder.effective_updated(post)
+        else:
+            assert content==source
+            assert entry.findtext("a:updated",namespaces=ns)==post["updated"]
 
     for post in all_pages:
         url=post["url"]
@@ -78,6 +87,51 @@ def main():
                 assert "Historical period" in page and post["historical_period"] in page
             if post.get("evidence_cutoff"):
                 assert "Evidence through" in page and post["evidence_cutoff"] in page
+    # Directory content is a post, not a chapter, with one source of truth.
+    fusheng=[p for p in catalogue["posts"] if p.get("series")=="fusheng"]
+    chapters=sorted((p for p in fusheng if not p.get("volume_index")),key=lambda p:(p["volume"],p["chapter"]))
+    indexes=sorted((p for p in fusheng if p.get("volume_index")),key=lambda p:p["volume"])
+    fusheng_html=(ROOT/"blog/fusheng/index.html").read_text(encoding="utf-8")
+    for directory in indexes:
+        url=directory["url"]
+        page=(ROOT/url.lstrip("/")/"index.html").read_text(encoding="utf-8")
+        index_entry=next(e for e in entries if e.findtext("a:id",namespaces=ns)=="https://www.light-year.space"+url)
+        feed_content=index_entry.findtext("a:content",namespaces=ns)
+        expected=[p for p in chapters if p["volume"]==directory["volume"]]
+        parser=Links()
+        # Restrict to generated contents (excludes top/bottom general navigation).
+        directory_html=page.split('<section class="volume-directory"',1)[1].split("</section>",1)[0]
+        parser.feed('<section class="volume-directory"'+directory_html)
+        assert parser.paths==[p["url"] for p in expected]
+        for chapter in expected:
+            assert builder.esc(chapter["title"]) in directory_html and builder.esc(chapter["historical_period"]) in directory_html
+            assert builder.esc(chapter["summary_zh"]) in directory_html and builder.esc(chapter["summary_en"]) in directory_html
+            assert f'href="{chapter["url"]}"' in feed_content
+        assert f'class="volume-shelf-card" href="{url}"' in fusheng_html
+        assert "Contents updated" in page and "not a narrative chapter" in page
+        assert "Previous chapter" not in page and "Next chapter" not in page
+    for n, chapter in enumerate(chapters):
+        page=(ROOT/chapter["url"].lstrip("/")/"index.html").read_text(encoding="utf-8")
+        directory=next(d for d in indexes if d["volume"]==chapter["volume"])
+        assert f'class="back-link series-back volume-back" href="{directory["url"]}"' in page
+        adjacent=page.split('<nav class="article-adjacent"',1)[1].split("</nav>",1)[0]
+        parser=Links();parser.feed('<nav class="article-adjacent"'+adjacent)
+        assert parser.paths==([chapters[n-1]["url"]] if n>0 else [])+([chapters[n+1]["url"]] if n+1<len(chapters) else [])+[directory["url"],"/blog/fusheng/"]
+    # Exercise two future volumes and out-of-order publication without writing fixtures to disk.
+    synthetic=[
+      {"series":"fusheng","volume":2,"chapter":1,"historical_period":"1910","url":"/chapter-b/","updated":"2030-02-01T08:00:00+08:00","published":"2030-02-01T08:00:00+08:00"},
+      {"series":"fusheng","volume":1,"chapter":2,"historical_period":"1909","url":"/chapter-a2/","updated":"2030-02-03T09:00:00+08:00","published":"2030-02-03T09:00:00+08:00"},
+      {"series":"fusheng","volume":1,"chapter":1,"historical_period":"1900","url":"/chapter-a1/","updated":"2030-02-02T09:00:00+08:00","published":"2030-02-02T09:00:00+08:00"},
+      {"series":"fusheng","volume":2,"volume_index":True,"volume_title":"B","url":"/volume-b/","updated":"2030-01-01T00:00:00Z","published":"2030-01-01T00:00:00Z"},
+      {"series":"fusheng","volume":1,"volume_index":True,"volume_title":"A","url":"/volume-a/","updated":"2030-01-01T00:00:00Z","published":"2030-01-01T00:00:00Z"}
+    ]
+    builder.validate_fusheng(synthetic)
+    assert [p["url"] for p in builder.fusheng_chapters(posts=synthetic)]==["/chapter-a1/","/chapter-a2/","/chapter-b/"]
+    assert builder.effective_updated(synthetic[-1],synthetic)==synthetic[1]["updated"]
+    for invalid in (synthetic+[synthetic[0]],synthetic[:-1],synthetic+[synthetic[-1]],synthetic+[{**synthetic[0],"chapter":0}]):
+        try:builder.validate_fusheng(invalid)
+        except ValueError:pass
+        else:raise AssertionError("Invalid Fusheng catalog accepted")
     home=(ROOT/"index.html").read_text(encoding="utf-8")
     assert 'href="/archives/"' not in home
     assert 'href="https://learn.light-year.space/"' in home and 'href="https://journal.light-year.space/"' in home

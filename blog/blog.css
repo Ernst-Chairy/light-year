@@ -218,3 +218,25 @@
   .metric-trio { grid-template-columns:1fr; }
   .graph-row { grid-template-columns:3.5em minmax(0,1fr) 4em;gap:6px; }
 }
+
+/* Fusheng volume directories are ordinary posts, with a separate prominent shelf
+   and machine-generated chapter list. No runtime or private reading data. */
+.volume-shelf { max-width:1050px; margin:0 auto 34px; }
+.volume-shelf h2 { margin:0 0 14px; font:500 clamp(1.25rem,3vw,1.7rem)/1.3 var(--reading); }
+.volume-shelf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:14px; }
+.volume-shelf-card { display:grid; gap:10px; min-width:0; padding:clamp(18px,4vw,28px); background:linear-gradient(120deg,#293449,#142136); border:1px solid #ad936174; border-radius:12px; transition:border-color .18s,background .18s; }
+.volume-shelf-card:hover,.volume-shelf-card:focus-visible { border-color:var(--gold); background:linear-gradient(120deg,#344256,#17283f); }
+.volume-shelf-card strong { color:#f4dfba; font:500 clamp(1.45rem,4vw,2.25rem)/1.3 var(--reading); overflow-wrap:anywhere; }
+.volume-shelf-count { font-size:.85rem; color:#c7ccd8; line-height:1.6; }
+.volume-pill { border-color:#ad936174;color:#e6cea7; }
+.volume-directory { margin-top:2em; }
+.volume-directory-count { color:var(--muted);font-size:.9em; }
+.article-body .volume-chapters { list-style:none;padding:0;display:grid;gap:14px; }
+.article-body .volume-chapter { list-style:none;min-width:0;padding:clamp(14px,3vw,20px);border:1px solid var(--line);border-left:3px solid #c8a975;border-radius:12px;background:#121e30;margin:0; }
+.volume-entry-meta { display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;color:var(--muted);font-size:.81em; }
+.volume-chapter-n { color:var(--gold);font-weight:600; }
+.article-body .volume-chapter-link { display:block;margin:.4em 0;text-decoration:none;font-weight:600;font-size:1.12em;line-height:1.5; }
+.article-body .volume-chapter-link:hover { text-decoration:underline; }
+.article-body .volume-chapter p { margin:0;color:#c5cedc;font-size:.94em; }
+@media (max-width:400px){ .volume-shelf {margin-bottom:24px}.volume-back {margin-left:8px} }
+@media (prefers-reduced-motion:reduce){.volume-shelf-card{transition:none}}

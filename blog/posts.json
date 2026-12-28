@@ -221,7 +221,8 @@
       "summary_zh": "1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。",
       "summary_en": "On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform.",
       "cover_caption_zh": "《长夜未央》 · 原创 AI 历史文学插画，非历史照片。",
-      "cover_caption_en": "The Long Night · Original AI historical-fiction illustration, not an archival photograph."
+      "cover_caption_en": "The Long Night · Original AI historical-fiction illustration, not an archival photograph.",
+      "volume": 1
     },
     {
       "title": "城市的平均值，等车人的十五分钟",
@@ -242,6 +243,26 @@
       "evidence_cutoff": "2026-12-29",
       "cover_caption_zh": "《等车的人》 · 原创 AI 城市生活插画，非现场新闻照片。",
       "cover_caption_en": "The Waiting Commuter · Original AI editorial illustration, not a news photograph."
+    },
+    {
+      "title": "浮生录 · 第一卷｜山河未定（目录）",
+      "url": "/2026/12/29/fusheng-volume-01/",
+      "source": "blog/content/fusheng-volume-01.html",
+      "date": "2026-12-29",
+      "published": "2026-12-29T07:03:00+08:00",
+      "updated": "2026-12-29T07:03:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "History",
+        "Culture"
+      ],
+      "series": "fusheng",
+      "volume": 1,
+      "volume_index": true,
+      "volume_title": "山河未定",
+      "cover": "/home/art/epoch.webp",
+      "summary_zh": "《浮生录——盛世长歌》卷一目录。按故事顺序阅读已刊出的章节，目录随新章更新。",
+      "summary_en": "The contents of Volume I, Mountain and River Undecided. Read the published chapters in narrative order; this directory grows with the story."
     }
   ],
   "pages": [

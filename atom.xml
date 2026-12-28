@@ -4,12 +4,38 @@
   <subtitle>All in Universe</subtitle>
   <link href="https://www.light-year.space/atom.xml" rel="self" />
   <link href="https://www.light-year.space/" />
-  <updated>2026-12-29T06:33:00+08:00</updated>
+  <updated>2026-12-29T07:03:00+08:00</updated>
   <id>https://www.light-year.space/</id>
   <author>
     <name>Isaac Cheney</name>
   </author>
   <generator>Light-Year static blog</generator>
+  <entry>
+    <title>浮生录 · 第一卷｜山河未定（目录）</title>
+    <link href="https://journal.light-year.space/2026/12/29/fusheng-volume-01/" />
+    <id>https://www.light-year.space/2026/12/29/fusheng-volume-01/</id>
+    <published>2026-12-29T07:03:00+08:00</published>
+    <updated>2026-12-29T07:03:00+08:00</updated>
+    <ly:summaryZh>《浮生录——盛世长歌》卷一目录。按故事顺序阅读已刊出的章节，目录随新章更新。</ly:summaryZh>
+    <ly:cover>/home/art/epoch.webp</ly:cover>
+    <ly:series>fusheng</ly:series>
+    <ly:volume>1</ly:volume>
+    <ly:volumeIndex>true</ly:volumeIndex>
+    <author>
+      <name>Light-Year Editorial (AI-assisted)</name>
+    </author>
+    <content type="html">&lt;p class="chapter-marker"&gt;《浮生录——盛世长歌》 · 卷一&lt;/p&gt;
+&lt;p&gt;山河未定。故事从庚子岁末的一纸文书开始，望向一个王朝的尽头。一个人所能看见的，只是眼前的局势与身边的世界；后人才知道那些看似微小的抉择汇入了怎样的时代。我们愿意把从前的人放回他们自己的年月，听他们如何理解国家，如何谋求改变，又如何在动荡的日子里安放一生。&lt;/p&gt;
+&lt;p&gt;本卷将沿着人物、制度与时代的交织逐步展开。下列目录只收录已经刊出的章节，历史时间是故事背景，不是文章发布日期；摘要提示情境而不透露结局。阅读顺序以卷、章编号为准。&lt;/p&gt;
+&lt;section class="volume-directory" aria-labelledby="volume-chapters-heading"&gt;&lt;h2 id="volume-chapters-heading"&gt;&lt;span data-en="Chapters in this volume"&gt;本卷目录&lt;/span&gt;&lt;/h2&gt;&lt;p class="volume-directory-count"&gt;&lt;span data-en="1 published chapters, in narrative order."&gt;已刊 1 章，按故事顺序排列。&lt;/span&gt;&lt;/p&gt;&lt;ol class="volume-chapters"&gt;&lt;li class="volume-chapter" value="1"&gt;
+  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 1"&gt;第 1 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: 1900-12-24&lt;/span&gt;&lt;/div&gt;
+  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1900-the-old-world/" lang="zh-CN"&gt;浮生录 · 第一章｜十二条与一方御玺&lt;/a&gt;
+  &lt;p&gt;&lt;span data-en="On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform."&gt;1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。&lt;/span&gt;&lt;/p&gt;
+&lt;/li&gt;&lt;/ol&gt;&lt;/section&gt;</content>
+    <summary type="text">The contents of Volume I, Mountain and River Undecided. Read the published chapters in narrative order; this directory grows with the story.</summary>
+    <category term="History" scheme="https://www.light-year.space/tags/History/" />
+    <category term="Culture" scheme="https://www.light-year.space/tags/Culture/" />
+  </entry>
   <entry>
     <title>城市的平均值，等车人的十五分钟</title>
     <link href="https://journal.light-year.space/2026/12/29/the-city-and-fifteen-minutes/" />
@@ -85,6 +111,8 @@
     <ly:summaryZh>1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。</ly:summaryZh>
     <ly:cover>/blog/media/fusheng-opening.webp</ly:cover>
     <ly:series>fusheng</ly:series>
+    <ly:volume>1</ly:volume>
+    <ly:chapter>1</ly:chapter>
     <ly:historicalPeriod>1900-12-24</ly:historicalPeriod>
     <author>
       <name>Light-Year Editorial (AI-assisted)</name>
