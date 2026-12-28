@@ -29,7 +29,7 @@ SERIES = {
     "fusheng": {
         "title": ("浮生录——盛世长歌", "Chronicle of Mortal Lives"),
         "kicker": ("1900 年迄今 · 国 / 世 / 人", "1900 onward · State / Society / Lives"),
-        "description": ("从庚子年起步，以制度的变迁、时代的潮汐与普通人的一生交织成叙事。历史有出处，文学有边界；不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical-literary chronicle intertwines institutions, social change, and ordinary lives. Evidence and imagination are kept distinct."),
+        "description": ("从庚子年起步，在一日、一席谈、一项制度的变迁中写时代的潮汐与人物的命运。以历史的真实为骨、文学的想象为血肉，不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical novel explores the people who seek to shape their era, one day, conversation or institution at a time. History grounds the literary imagination."),
         "cover": "/home/art/epoch.webp",
     },
 }

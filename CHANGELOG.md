@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — A new opening for 《浮生录》
+
+- Rewrote the first chapter as a historical novel set on 24 December 1900, anchored in the delivery of the twelve diplomatic demands. Fictional viewpoints and dialogue are distinguished from the diplomatic record; sources accompany the text. Kept the original permalink, first publication date and Atom entry ID.
+- Future chapters focus on a particular day, encounter, choice or institution rather than summarising whole years.
+
 ## 2026-12-29 — Content-rich atlas and journal series
 
 - Solar Atlas expands to 13 moon profiles, 14 civilian launchers, 15 mission entries, planetary comparison, 11 history milestones, seven recent verified updates and settlement evidence; sources checked 2026-12-29.
