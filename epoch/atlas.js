@@ -1,0 +1,47 @@
+(() => {
+"use strict";
+const $=(q,root=document)=>root.querySelector(q);
+const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+const entries=$$(".entry"), sections=$$(".era"), buttons=$$(".era-btn");
+const input=$("#search"), region=$("#region"), theme=$("#theme"), result=$("#result"), empty=$("#empty"), language=$("#language");
+const trans=$$("[data-en]");
+const key="light-year.language";
+const initialHash=location.hash;
+let era="all", english=false;
+trans.forEach(el=>{el.dataset.zh=el.textContent;});
+entries.forEach(el=>{el.dataset.search=(el.textContent+" "+$$("[data-en]",el).map(n=>n.dataset.en).join(" ")).toLowerCase();});
+function refresh(){
+  const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count=0;
+  entries.forEach(el=>{
+    const matchEra=era==="all"||el.dataset.era===era;
+    const matchRegion=region.value==="all"||el.dataset.regions.split(" ").includes(region.value);
+    const matchTheme=theme.value==="all"||el.dataset.theme===theme.value;
+    const matchWords=words.every(word=>el.dataset.search.includes(word));
+    el.hidden=!(matchEra&&matchRegion&&matchTheme&&matchWords);
+    if(!el.hidden)count++;
+  });
+  sections.forEach(sec=>{sec.hidden=!$$(".entry",sec).some(el=>!el.hidden);});
+  buttons.forEach(btn=>{const selected=btn.dataset.era===era;btn.classList.toggle("active",selected);btn.setAttribute("aria-pressed",String(selected));});
+  empty.hidden=count!==0;
+  result.textContent=english?count+" historical "+(count===1?"entry":"entries"):count+" 条历史记录";
+}
+function setLang(value){
+  english=value;
+  document.documentElement.lang=english?"en":"zh-CN";
+  trans.forEach(el=>{el.textContent=english?el.dataset.en:el.dataset.zh;});
+  input.placeholder=english?"People, dates, events…":"人物、年份、事件…";
+  language.textContent=english?"中":"EN";
+  language.setAttribute("aria-label",english?"切换为中文":"Switch to English");
+  refresh();
+}
+buttons.forEach(btn=>btn.addEventListener("click",()=>{era=btn.dataset.era;refresh();}));
+region.addEventListener("change",refresh);theme.addEventListener("change",refresh);input.addEventListener("input",refresh);
+function reset(){era="all";region.value="all";theme.value="all";input.value="";refresh();}
+$("#reset").addEventListener("click",reset);
+language.addEventListener("click",()=>{setLang(!english);try{localStorage.setItem(key,document.documentElement.lang);}catch{}});
+window.addEventListener("hashchange",()=>{if(/^#e\d+$/.test(location.hash)){reset();const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}});
+try{english=localStorage.getItem(key)==="en";}catch{}
+setLang(english);
+if(/^#e\d+$/.test(initialHash)){const el=document.getElementById(initialHash.slice(1));if(el)el.scrollIntoView();}
+})();

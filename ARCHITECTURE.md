@@ -6,7 +6,8 @@ Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee
 |---|---|
 | / | Bilingual HTML portal; `home/home.css`, `home/home.js`, illustrated sections, feed/search |
 | /blog/, /archives/, /tags/, /2025/... | Independent static blog; four original articles, two legacy pages; retained tag/archive URLs and Atom feed |
-| /universe/ | Existing solar-system encyclopedia |
+| /universe/ | Independent bilingual Solar Atlas: solar system, civil launch vehicles, exploration missions and future settlement scenarios; static HTML/CSS/JS |
+| /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; era/region/theme/search filters; separate from the actual Victoria 3 mod |
 | /orrery/, /harbor/, /postcards/ | Three native HTML/CSS/JS interactive apps |
 | /second-page/, /second-page/daily-routine.html | Existing legacy pages, retained |
 | /lab/ | Shared assets, navigation and orbital code; no index page yet |

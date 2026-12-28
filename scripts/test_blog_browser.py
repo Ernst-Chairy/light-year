@@ -16,7 +16,7 @@ try:
     page=ctx.new_page()
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/"]
+    routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -75,8 +75,58 @@ try:
     assert page.locator("#navigation").is_visible()
     page.locator("#menu-toggle").click()
     assert not page.locator("#navigation").is_visible()
+    # Project pages need actual interaction tests, not merely an HTTP 200.
+    for width in [320,390,768,1024,1440]:
+        page.set_viewport_size({"width":width,"height":900})
+        for path in ["/universe/","/epoch/"]:
+            page.goto(url+path)
+            dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
+            assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
+    page.set_viewport_size({"width":390,"height":844})
+    page.goto(url+"/universe/")
+    page.evaluate("localStorage.setItem('light-year.language','zh-CN')")
+    page.reload()
+    assert page.locator(".world-card:visible").count()==8
+    page.locator('.planet-filter[data-filter="gas"]').click()
+    assert page.locator(".world-card:visible").count()==2
+    page.locator("#planet-search").fill("Saturn")
+    assert page.locator(".world-card:visible").count()==1
+    page.locator("#planet-search").fill("does-not-exist-987654")
+    assert page.locator(".world-card:visible").count()==0
+    assert page.locator("#planet-empty").is_visible()
+    page.locator('a[href="#earth"]').first.click()
+    page.wait_for_function("document.querySelectorAll('.world-card:not([hidden])').length===8")
+    assert page.locator(".world-card:visible").count()==8
+    page.locator('.rocket-filter[data-filter="test"]').click()
+    assert page.locator(".rocket:visible").count()==4
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.reload()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.goto(url+"/epoch/")
+    assert page.locator("html").get_attribute("lang")=="en"
+    assert page.locator(".entry:not([hidden])").count()==35
+    page.locator('.era-btn[data-era="0"]').click()
+    assert page.locator(".entry:not([hidden])").count()==3
+    page.locator("#region").select_option("britain")
+    assert page.locator(".entry:not([hidden])").count()==1
+    page.locator("#theme").select_option("economy")
+    assert page.locator(".entry:not([hidden])").count()==0
+    assert page.locator("#empty").is_visible()
+    page.locator("#reset").click()
+    assert page.locator(".entry:not([hidden])").count()==35
+    page.locator("#search").fill("Meiji")
+    count=page.locator(".entry:not([hidden])").count()
+    assert 0<count<35
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
+    page.reload()
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
+    page.goto(url+"/")
+    assert page.locator('.project[href="/universe/"]').count()==1
+    assert page.locator('.project[href="/epoch/"]').count()==1
     assert not errors, errors
-    print("18 routes, search, preserved article anchor, bilingual preference and 9 viewport widths, non-overlapping navigation and mobile menu passed")
+    print("19 routes, project filters, shared language, search, preserved article anchor, bilingual preference and 9 viewport widths, non-overlapping navigation and mobile menu passed")
     browser.close()
 finally:
  server.shutdown()
