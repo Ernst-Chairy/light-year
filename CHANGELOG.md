@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-29 — Mobile navigation fix
+- Scoped the portal menu styles to its own masthead and restored blog header/previous-next navigation to document flow. Added viewport, scroll and overlap regression checks.
+
 ## 2026-12-29 — Static blog migration
 - Migrated four original posts and two legacy pages to a responsive independent blog, with original text, dates, anchors and URLs retained, plus local full-text search, bilingual interface, tags/archive and feed.
 - Added editable HTML bodies, JSON catalog, dependency-free static generator and automated tests. Old theme assets are not loaded; public asset paths are retained for compatibility.
