@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — Verified subdomain cutover and About page
+
+- All six collection hosts passed public HTTPS verification (HTTP 200, matching routing header, final hostname retained). The existing exact host routes serve the GitHub Pages collections without redirects; earlier universe/epoch redirects are disabled, not deleted. DNSSEC and root/www settings are unchanged.
+- Corrected Explore/Projects shared UI asset whitelist; [audit 52385818069](https://github.com/Ernst-Chairy/light-year/actions/runs/52385818069) confirmed exact assets 200 and restricted paths 404.
+- Switched portal destinations and dynamic journal links to verified hosts; kept legacy paths and Atom entry IDs.
+- Moved the public introduction to /about/ and redesigned the README around the Light-Year theme. Cross-host browser preference and progress remain origin-local. Source changes are pending normal review/deployment.
+
 ## 2026-12-29 — Independent Solar Atlas and Victoria Epoch chronicle
 - Rebuilt `/universe/` as a bilingual space encyclopedia with planet profiles, launch vehicles, space exploration missions and carefully labeled future settlement scenarios, with dated primary source links.
 - Added `/epoch/`, a bilingual interactive historical atlas from 1789 to 1939, with eras, region/theme/search filters and cited archival materials. It is a narrative companion, not the implemented Victoria 3 mod.
@@ -12,7 +19,7 @@
 ## 2026-12-29 — Static blog migration
 - Migrated four original posts and two legacy pages to a responsive independent blog, with original text, dates, anchors and URLs retained, plus local full-text search, bilingual interface, tags/archive and feed.
 - Added editable HTML bodies, JSON catalog, dependency-free static generator and automated tests. Old theme assets are not loaded; public asset paths are retained for compatibility.
-- Pages serves the site directly; Netlify account linkage has not been changed.
+- Pages serves the site directly; Pages is now the confirmed deployment service; the owner removed the legacy Netlify project.
 
 ## 2026-12-29 — Foundation audit and planning
 - Documented the current static Pages architecture, route inventory, preservation requirements and phased roadmap.

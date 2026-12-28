@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.light-year.space"
+JOURNAL = "https://journal.light-year.space"
 CATALOG = json.loads((ROOT / "blog/posts.json").read_text(encoding="utf-8"))
 POSTS = sorted(CATALOG["posts"], key=lambda p: (p.get("source_date", p["date"]), p["published"]), reverse=True)
 PAGES = CATALOG["pages"]
@@ -60,8 +61,9 @@ def plain(markup):
     return " ".join(" ".join(reader.parts).split())
 
 def layout(title, description, url, content, *, section="blog", article=False):
-    nav = [("/", "首页", "Home", "home"), ("/blog/", "博客", "Blog", "blog"),
-           ("/explore/", "探索", "Explore", "explore"), ("/projects/", "项目", "Projects", "projects"), ("/learn/", "学习", "Learn", "learn"), ("/#about", "关于", "About", "about")]
+    canonical = JOURNAL + ("/" if url == "/blog/" else url)
+    nav = [(SITE + "/", "首页", "Home", "home"), (JOURNAL + "/", "博客", "Blog", "blog"),
+           ("https://explore.light-year.space/", "探索", "Explore", "explore"), ("https://projects.light-year.space/", "项目", "Projects", "projects"), ("https://learn.light-year.space/", "学习", "Learn", "learn"), (SITE + "/about/", "关于", "About", "about")]
     links = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if active == section else '') +
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
@@ -76,8 +78,8 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <meta property="og:type" content="{'article' if article else 'website'}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:site_name" content="Light-year Space">
-<meta property="og:url" content="{SITE}{esc(url)}">
-<link rel="canonical" href="{SITE}{esc(url)}">
+<meta property="og:url" content="{esc(canonical)}">
+<link rel="canonical" href="{esc(canonical)}">
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
@@ -87,7 +89,7 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <body class="blog-page">
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
-  <a class="blog-brand" href="/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
+  <a class="blog-brand" href="{SITE}/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
   <nav aria-label="Navigation">{links}<a href="/atom.xml">RSS</a></nav>
   <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
 </div></header>
@@ -96,7 +98,7 @@ def layout(title, description, url, content, *, section="blog", article=False):
 </main>
 <footer class="blog-footer"><div class="blog-wrap">
   <span>Light-year Space · Isaac Cheney</span>
-  <a href="/">{i18n('返回首页','Home')}</a><a href="/atom.xml">RSS</a>
+  <a href="{SITE}/">{i18n('返回首页','Home')}</a><a href="/atom.xml">RSS</a>
   <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>
 </div></footer>
 </body></html>
@@ -219,7 +221,7 @@ def atom():
     for p in sorted(POSTS,key=lambda p:p["published"],reverse=True):
         e=node(r,"entry")
         node(e,"title",p["title"])
-        node(e,"link",href=SITE+p["url"])
+        node(e,"link",href=JOURNAL+p["url"])
         node(e,"id",SITE+p["url"])
         node(e,"published",p["published"])
         node(e,"updated",p["updated"])
@@ -250,7 +252,7 @@ def legacy_listing(target):
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>光年日志 / Light-Year Journal</title>
-<link rel="canonical" href="{SITE}/blog/">
+<link rel="canonical" href="{JOURNAL}/">
 <meta http-equiv="refresh" content="0; url={esc(target)}">
 </head><body><main><h1>归档与分类已合并到博客</h1>
 <p>Archives and categories are now part of Journal.</p>

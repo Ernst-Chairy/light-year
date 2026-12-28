@@ -52,11 +52,13 @@ def main():
     assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
     home=(ROOT/"index.html").read_text(encoding="utf-8")
     assert 'href="/archives/"' not in home
-    assert 'href="/learn/"' in home and 'href="/blog/"' in home
+    assert 'href="https://learn.light-year.space/"' in home and 'href="https://journal.light-year.space/"' in home
+    assert 'href="/about/"' in home and 'id="about-heading"' not in home
+    assert (ROOT/"about/index.html").exists()
     for route in ("archives/index.html", "archives/2025/index.html", "archives/2025/03/index.html"):
         if not (ROOT/route).exists(): continue
         page=(ROOT/route).read_text(encoding="utf-8")
-        assert 'rel="canonical" href="https://www.light-year.space/blog/"' in page
+        assert 'rel="canonical" href="https://journal.light-year.space/"' in page
     for post in catalogue["posts"]:
         if post.get("editorial"):
             page=(ROOT/post["url"].lstrip("/")/"index.html").read_text(encoding="utf-8")
@@ -70,8 +72,14 @@ def main():
         parser.feed(path.read_text(encoding="utf-8"))
         for ref in parser.paths:
             url=urlsplit(ref)
-            if url.netloc or url.scheme or not url.path:continue
-            target=(ROOT/unquote(url.path.lstrip("/"))) if url.path.startswith("/") else (path.parent/unquote(url.path))
+            if not url.path:continue
+            domains={"journal.light-year.space":"/blog/","explore.light-year.space":"/explore/","projects.light-year.space":"/projects/","learn.light-year.space":"/learn/","universe.light-year.space":"/universe/","epoch.light-year.space":"/epoch/","www.light-year.space":"/","light-year.space":"/"}
+            if url.netloc:
+                if url.hostname not in domains:continue
+                local_path=domains[url.hostname] if url.path=="/" else url.path
+                target=ROOT/unquote(local_path.lstrip("/"))
+            elif url.scheme:continue
+            else:target=(ROOT/unquote(url.path.lstrip("/"))) if url.path.startswith("/") else (path.parent/unquote(url.path))
             if target.is_dir():target=target/"index.html"
             if not target.exists():
                 errors.append(f"{path.relative_to(ROOT)} -> {ref}")

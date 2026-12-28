@@ -20,7 +20,7 @@ try:
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
     catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
-    routes=list(dict.fromkeys(routes+["/learn/","/explore/","/projects/"]+[x["url"] for x in catalog]))
+    routes=list(dict.fromkeys(routes+["/learn/","/explore/","/projects/","/about/"]+[x["url"] for x in catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -58,7 +58,7 @@ try:
     assert page.locator("#Overview").is_visible()
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
-    assert page.locator('a[href="/blog/"]').count()>=2
+    assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
         for path in ["/blog/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
@@ -100,7 +100,7 @@ try:
     # Project pages need actual interaction tests, not merely an HTTP 200.
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/universe/","/epoch/","/learn/","/explore/","/projects/"]:
+        for path in ["/universe/","/epoch/","/learn/","/explore/","/projects/","/about/"]:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
@@ -145,10 +145,17 @@ try:
     page.reload()
     assert page.locator("html").get_attribute("lang")=="zh-CN"
     page.goto(url+"/")
-    assert page.locator('.project[href="/universe/"]').count()==1
-    assert page.locator('.project[href="/epoch/"]').count()==1
-    assert page.locator('nav a[href="/learn/"]').count()==1
+    assert page.locator('.project[href="https://universe.light-year.space/"]').count()==1
+    assert page.locator('.project[href="https://epoch.light-year.space/"]').count()==1
+    assert page.locator('nav a[href="https://learn.light-year.space/"]').count()==1
     assert page.locator('a[href="/archives/"]').count()==0
+    assert page.locator('nav a[href="/about/"]').count()==1
+    assert page.locator("#about-heading").count()==0
+    page.goto(url+"/about/")
+    assert page.locator("#about-title").is_visible()
+    page.locator("#blog-language").click()
+    assert page.locator("html").get_attribute("lang")=="en"
+    page.locator("#blog-language").click()
     page.goto(url+"/learn/")
     assert page.locator(".course:visible").count()==12
     page.locator("#search").fill("107")

@@ -7,6 +7,13 @@ for (const [key, path] of Object.entries(destinations)) {
 }
 assert.equal(originPath('journal','/2024/06/27/the-tools-before-code/'),'/2024/06/27/the-tools-before-code/');
 assert.equal(originPath('journal','/blog/posts.json'),null);
+for (const key of ['explore','projects']) {
+  assert.equal(originPath(key,'/blog/blog.css'),'/blog/blog.css');
+  assert.equal(originPath(key,'/blog/blog.js'),'/blog/blog.js');
+  assert.equal(originPath(key,'/blog/posts.json'),null);
+  assert.equal(originPath(key,'/blog/content/private.html'),null);
+  assert.equal(originPath(key,'/blog/'),null);
+}
 assert.equal(originPath('journal','/blog/content/private.html'),null);
 assert.equal(originPath('learn','/2025/03/12/First-Day/'),null);
 assert.equal(originPath('universe','/atlas.css'),'/universe/atlas.css');
