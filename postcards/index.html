@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e1d">
+  <title>星际明信片 · Light-year Space</title>
+  <meta name="description" content="从地球出发，给远方的星球留一句话。盖上邮戳，就能把明信片保存为图片。 Write to a distant world from Earth. Stamp your postcard and save it as an image.">
+  <meta property="og:title" content="星际明信片 · Star mail">
+  <meta property="og:image" content="https://www.light-year.space/lab/art/postcards.webp">
+  <link rel="canonical" href="https://www.light-year.space/postcards/">
+  <link rel="icon" href="/home/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/home/home.css">
+  <link rel="stylesheet" href="/lab/shared.css">
+  <link rel="stylesheet" href="/postcards/style.css">
+  <script defer src="/lab/shared.js"></script>
+  <script defer src="/lab/orbits.js"></script>
+  <script defer src="/postcards/app.js"></script>
+</head>
+<body data-lab="postcards">
+  <a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+  <header class="lab-head">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
+      <div class="lab-links" role="navigation" aria-label="主导航" data-label-en="Navigation">
+        <a href="/" data-en="Home">首页</a>
+        <a href="/orrery/" data-en="Orrery">轨道仪</a>
+        <a href="/harbor/" data-en="Fogharbor">雾港纪事</a>
+        <a href="/postcards/" aria-current="page" data-en="Star mail">明信片</a>
+      </div>
+      <div class="lab-actions">
+        <button type="button" data-passport aria-haspopup="dialog"></button>
+        <button type="button" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <noscript>请启用 JavaScript 使用交互功能。Please enable JavaScript for this activity.</noscript>
+    <div class="lab-title"><h1 data-en="Star mail">星际明信片</h1><p data-en="Write to a distant world from Earth. Stamp your postcard and save it as an image.">从地球出发，给远方的星球留一句话。盖上邮戳，就能把明信片保存为图片。</p></div>
+    <div class="mail-grid">
+      <section class="studio" aria-label="明信片预览" data-label-en="Postcard preview">
+        <div class="paper"><canvas id="letter" width="1500" height="1120" role="img" aria-label="明信片预览" data-label-en="Postcard preview"></canvas></div>
+        <div class="split transit"><span id="duration"></span><a class="text-link" id="orbitLink" href="/orrery/" data-en="View orbit →">查看轨道 →</a></div>
+        <div class="split"><p class="dim" id="hint" role="status"></p><button class="text-link" id="quickSave" hidden data-en="Save PNG ↓">下载 PNG ↓</button></div>
+      </section>
+      <section class="panel pad stationery" aria-label="制作明信片" data-label-en="Compose a postcard">
+        <div class="split"><h2 data-en="Artwork">选择卡面</h2><span class="dim" id="sceneName"></span></div>
+        <div id="scenes" role="group" aria-label="卡面" data-label-en="Artwork"></div>
+        <div class="address">
+          <label><span data-en="Destination">目的地</span><select id="to"></select></label>
+          <label><span data-en="Date · UTC">日期 · UTC</span><input type="date" id="date" min="1800-01-01" max="2050-12-31"></label>
+        </div>
+        <div class="split"><label for="message" data-en="Message">想说的话</label><button class="text-link" id="inspire" data-en="Another line ↻">换一句 ↻</button></div>
+        <textarea id="message" rows="3" maxlength="80"></textarea>
+        <div class="lower"><span id="counter"></span> / 80</div>
+        <label for="from" data-en="Signature (optional)">署名（选填）</label>
+        <input id="from" type="text" maxlength="22" autocomplete="off">
+        <div class="actions">
+          <button class="button primary" id="seal"></button>
+          <button class="button secondary" id="download" data-en="Save PNG" disabled>下载 PNG</button>
+        </div>
+        <p class="dim" data-en="Created on your device. Nothing is uploaded or sent. Editing a stamped card removes the stamp from the image.">仅在本机制作，不上传或寄送。修改卡片后需重新盖章。</p>
+      </section>
+    </div>
+    <details class="note">
+      <summary data-en="How long would light take?">光要走多久？</summary>
+      <p data-en="We use the straight-line distance between Earth and your destination at 12:00 UTC on the selected day. The estimate ignores motion during transit. The orrery explains the model.">根据所选日期 UTC 正午地球和目标天体的直线距离估算单程光行时，忽略传播期间的位移。轨道仪中有完整的模型说明。</p>
+      <a href="/orrery/" data-en="Model and data →">查看模型与数据 →</a>
+    </details>
+  </main>
+  <footer class="wrap">
+    <a href="/#explore" data-en="← Explore more">← 返回互动探索</a>
+    <a href="/">Light-year Space</a>
+  </footer>
+</body>
+</html>

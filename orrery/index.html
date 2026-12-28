@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e1d">
+  <title>太阳系轨道仪 · Light-year Space</title>
+  <meta name="description" content="拖动星图旋转视角，点选行星。找到三颗不同的行星，就能收集轨道印章。 Drag the sky to rotate it. Select three different planets to earn your orbital stamp.">
+  <meta property="og:title" content="太阳系轨道仪 · Solar orrery">
+  <meta property="og:image" content="https://www.light-year.space/lab/art/orrery.webp">
+  <link rel="canonical" href="https://www.light-year.space/orrery/">
+  <link rel="icon" href="/home/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/home/home.css">
+  <link rel="stylesheet" href="/lab/shared.css">
+  <link rel="stylesheet" href="/orrery/style.css">
+  <script defer src="/lab/shared.js"></script>
+  <script defer src="/lab/orbits.js"></script>
+  <script defer src="/orrery/app.js"></script>
+</head>
+<body data-lab="orrery">
+  <a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+  <header class="lab-head">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
+      <div class="lab-links" role="navigation" aria-label="主导航" data-label-en="Navigation">
+        <a href="/" data-en="Home">首页</a>
+        <a href="/orrery/" aria-current="page" data-en="Orrery">轨道仪</a>
+        <a href="/harbor/" data-en="Fogharbor">雾港纪事</a>
+        <a href="/postcards/" data-en="Star mail">明信片</a>
+      </div>
+      <div class="lab-actions">
+        <button type="button" data-passport aria-haspopup="dialog"></button>
+        <button type="button" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <noscript>请启用 JavaScript 使用交互功能。Please enable JavaScript for this activity.</noscript>
+    <div class="lab-title"><h1 data-en="Solar orrery">太阳系轨道仪</h1><p data-en="Drag the sky to rotate it. Select three different planets to earn your orbital stamp.">拖动星图旋转视角，点选行星。找到三颗不同的行星，就能收集轨道印章。</p></div>
+    <div class="orbit-grid">
+      <section class="panel sky-panel" aria-label="太阳系模拟" data-label-en="Solar system simulation">
+        <div class="viewport">
+          <canvas id="space" role="img" aria-label="行星位置示意图，可用下方按钮选择行星" data-label-en="Planetary positions. Choose a planet using the buttons below."></canvas>
+          <div class="view-tools">
+            <button id="tilt"></button>
+            <button id="scale"></button>
+          </div>
+          <span class="scale-label" id="legend"></span>
+        </div>
+        <div id="planets" role="group" aria-label="选择行星" data-label-en="Choose a planet"></div>
+        <div class="time-controls">
+          <button class="button primary" id="run"></button>
+          <select id="speed" aria-label="模拟速度" data-label-en="Simulation speed">
+            <option value="1" data-en="1 day/s">1 天/秒</option>
+            <option value="10" selected data-en="10 days/s">10 天/秒</option>
+            <option value="60" data-en="60 days/s">60 天/秒</option>
+            <option value="365" data-en="365 days/s">365 天/秒</option>
+          </select>
+          <input id="date" type="date" min="1800-01-01" max="2050-12-31" aria-label="模拟日期 UTC" data-label-en="Date in UTC">
+          <button id="today" class="text-link" data-en="Today">今天</button>
+        </div>
+      </section>
+      <section class="panel pad planet-info">
+        <div class="split">
+          <div><p class="small-caps" id="position"></p><h2 id="name"></h2></div>
+          <canvas id="portrait" width="208" height="168" aria-hidden="true"></canvas>
+        </div>
+        <p id="insight"></p>
+        <dl>
+          <div><dt data-en="Orbit period">公转周期</dt><dd id="period"></dd></div>
+          <div><dt data-en="From the Sun">距太阳</dt><dd id="solar"></dd></div>
+          <div><dt id="origin"></dt><dd id="distance"></dd></div>
+          <div><dt data-en="Light travel time">单程光行时</dt><dd id="delay"></dd></div>
+        </dl>
+        <a class="button primary" id="mail" href="/postcards/"></a>
+        <div class="split end"><span id="progress" class="dim"></span><a class="text-link" href="/universe/" data-en="Atlas (中文) ↗">太阳系百科 ↗</a></div>
+      </section>
+    </div>
+    <details class="note">
+      <summary data-en="How the model works · 1800–2050">模型与数据来源 · 1800–2050</summary>
+      <p data-en="Positions use approximate Keplerian elements with UTC in place of ephemeris time and the Earth–Moon barycenter for Earth. The display enlarges the planets. Spaced mode scales each orbit separately. Proportional mode uses one scale for all orbits, so the inner planets can overlap.">位置采用近似开普勒轨道根数，以 UTC 近似星历时间，地球用地月质心代替。星体均放大显示。等距模式单独缩放每条轨道，等比例模式使用统一距离比例，内行星可能重叠。</p>
+      <p data-en="1 AU is about 150 million km. Light time uses straight-line separation at the displayed instant, ignoring motion during transit. Postcards use noon UTC for the selected date. For illustration only.">1 AU 约为 1.5 亿千米。光行时按同一时刻的直线距离估算，未计入传播期间的位移。明信片以所选日期的 UTC 正午计算。仅作观赏和学习用途。</p>
+      <p>NASA / JPL &nbsp; <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" data-en="Planetary positions">行星位置近似算法</a> · <a href="https://ssd.jpl.nasa.gov/astro_par.html" data-en="Astrodynamic constants">天文常数</a></p>
+    </details>
+  </main>
+  <footer class="wrap">
+    <a href="/#explore" data-en="← Explore more">← 返回互动探索</a>
+    <a href="/">Light-year Space</a>
+  </footer>
+</body>
+</html>

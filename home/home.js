@@ -30,6 +30,7 @@
     });
     input.placeholder = english ? 'Try “light” or “Victoria”' : '输入关键词，例如「光年」';
     if (dialog.open) updateResults();
+    document.dispatchEvent(new Event('lylanguage'));
   }
 
   $('#language').addEventListener('click', () => {
@@ -109,10 +110,11 @@
     tag: {zh: '建站', en: 'Hexo'},
     desc: {zh: 'Hexo 博客的第一篇示例文章。', en: 'The starter post and quick guide to Hexo.'}
   });
-  const projects = $$('.project').map(link => ({
+  const projects = $$('.project, .destination').map(link => ({
     path: link.getAttribute('href'),
     title: copy($('h3', link)),
-    tag: {zh:'个人项目',en:'Project'},
+    tag: link.dataset.destination ? {zh:'互动探索',en:'Explore'} : {zh:'个人项目',en:'Project'},
+    terms: ({harbor:'游戏 模拟 经营 game strategy',postcards:'照片 邮戳 postcard photo',orrery:'天文 宇宙 太空 planets astronomy'})[link.dataset.destination],
     desc: copy($('p', link)),
     image: $('img', link).getAttribute('src'),
     external: link.target === '_blank'
@@ -190,7 +192,7 @@
         e.clientY < bounds.top || e.clientY > bounds.bottom) dialog.close();
   });
   document.addEventListener('keydown', e => {
-    if (dialog.open || e.isComposing || e.defaultPrevented) return;
+    if ($('dialog[open]') || e.isComposing || e.defaultPrevented) return;
     if (e.key === 'Escape' && header.classList.contains('nav-open')) {
       menu(false);
       toggle.focus();
@@ -288,6 +290,12 @@
 
   try { english = localStorage.getItem(langKey) === 'en'; } catch {}
   setLanguage(english);
+  addEventListener('pageshow', event => {
+    if (event.persisted) {
+      try { setLanguage(localStorage.getItem(langKey) === 'en'); } catch {}
+      scheduleNav();
+    }
+  });
   $('#year').textContent = new Date().getFullYear();
   root.classList.add('enhanced');
   updateNav();

@@ -1,0 +1,115 @@
+/* Home gallery */
+#explore { padding-top: clamp(20px, 2.1vw, 42px) }
+#journal { padding-top: clamp(58px, 5.1vw, 84px) }
+.destination {
+  position: relative; display: flex; align-items: flex-end; isolation: isolate;
+  overflow: hidden; min-height: clamp(240px, 19.5vw, 300px);
+  border-radius: 16px; color: white; background: #101d35;
+}
+.destination img, .destination::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s }
+.destination[data-destination=orrery] img { object-position: 90% 50% }
+.destination[data-destination=postcards] img { object-position: 77% 50% }
+.destination::before { content: ""; z-index: -1; background: linear-gradient(0deg,#030918f5 0%,#030918b5 25%,#03091800 69%); box-shadow: inset 0 0 0 1px #d5e1ff20; border-radius: inherit }
+.destination > div { width: 100%; padding: clamp(18px,1.65vw,26px) }
+.destination h3 { display: flex; justify-content: space-between; align-items: center; font-size: clamp(1.28rem,1.6vw,1.52rem); text-shadow: 0 1px 8px #0006 }
+.destination h3::after { content: "↗"; font: 400 1.4rem/1 var(--reading); color: var(--gold); transition: transform .3s }
+.destination p { margin-top: .42em; font-size: .92rem; color: #e2e8fa; text-wrap: pretty }
+.destination:is(:hover,:focus-visible) img { transform: scale(1.055) }
+.destination:is(:hover,:focus-visible) h3::after { transform: translate(3px,-3px) }
+.destination.visited::after { content: "✓"; position: absolute; top: 15px; right: 15px; background: #08152cd6; color: var(--gold); border-radius: 50%; font-weight: 700; border: 1px solid; width: 26px; height: 26px; text-align: center; line-height: 25px }
+/* Passport */
+[data-passport], .lab-actions button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; font-size: .91rem }
+[data-passport] { color: var(--gold) }
+[data-passport] b { font-size: .8rem; font-variant-numeric: tabular-nums; border-radius: 20px; background: #f8deb214; padding: 1px 9px; letter-spacing: .05em }
+[data-passport]:hover b { background: #f8deb22e }
+.passport-dialog { width: min(460px,92vw); background: radial-gradient(ellipse at 94% 0%,#19325c,#0c172c 70%); padding: clamp(20px,3vw,32px) }
+.pass-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px }
+.pass-head .icon { font-size: 1.75rem; margin: -9px -9px 0 0 }
+.small-caps { color: var(--gold); font-size: .69rem; letter-spacing: .2em; margin-bottom: 7px }
+.passport-dialog > p, .seal-row div span, .passport-dialog small { color: var(--muted); font-size: .875rem; display: block }
+.pass-pages { margin: 22px 0 16px }
+.seal-row { padding: 14px 0; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 17px }
+.seal-row:last-child { border-bottom: 1px solid var(--line) }
+.seal-row .seal { color: #92a4bf; border: 1px dashed; border-radius: 50%; width: 53px; height: 53px; display: grid; place-items: center; flex: none }
+.seal svg { width: 34px; height: 34px; stroke-width: 2.3 }
+.earned .seal { color: var(--gold); border: 3px double; transform: rotate(-10deg); background: #f8deb20b }
+.seal-row:hover, .reward { color: var(--gold) }
+.seal-row div { flex: 1 }
+.seal-row::after { content: "→" }
+.reward { display: block; margin-bottom: 12px; text-decoration: underline; text-underline-offset: 4px }
+.stamp-toast { position: fixed; z-index: 99; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; padding: 12px 24px; color: var(--night); font-weight: 550; background: #fae4bd; border-radius: 18px; box-shadow: 0 6px 24px #01071955; width: max-content; max-width: 92vw; pointer-events: none; transform: translate(-50%,15px); opacity: 0; transition: .25s }
+.stamp-toast.visible { opacity: 1; transform: translate(-50%,0) }
+
+/* Interactive pages */
+[data-lab] { background: radial-gradient(ellipse at 72% -5%, #162849, transparent 55%),var(--night); min-height: 100vh; --panel: #101b30; --soft: #c5cee1; --bar: 20px; --gutter: max(5vw, (100vw - 1216px) / 2) }
+.lab-head { border-bottom: 1px solid var(--line) }
+.lab-head .wrap, .lab-links, .lab-actions { display: flex; align-items: center; justify-content: space-between }
+.lab-head .wrap { min-height: 78px; gap: 16px }
+.lab-actions { gap: 24px }
+.lab-actions svg { width: 19px }
+.lab-links { gap: clamp(20px,3vw,44px); font-size: .97rem; color: var(--soft) }
+.lab-links a { padding: 10px 0; position: relative }
+.lab-links a:hover, .lab-actions button:hover, .lab-links [aria-current] { color: var(--gold) }
+.lab-links [aria-current]::after { content:""; background: var(--gold); position: absolute; height: 2px; width: 18px; left: calc(50% - 9px); bottom: 2px }
+[data-lab] main { padding-block: clamp(23px, 3vw, 44px) clamp(40px,5vw,78px) }
+.lab-title { margin-bottom: clamp(20px,2vw,30px) }
+[data-lab] h1 { font: 600 clamp(1.85rem,3vw,2.65rem)/1.2 var(--reading); letter-spacing: .045em; margin: 0 }
+[data-lab] h1:lang(en) { font: 400 clamp(2.4rem,4.25vw,4rem)/1.05 var(--display); letter-spacing: -.022em }
+.lab-title p { margin-top: .65em; font-size: 1rem; color: var(--soft); text-wrap: pretty }
+[data-lab] h2 { font-size: 1.22rem; letter-spacing: .02em }
+[data-lab] button:disabled { opacity: .48; cursor: default; transform: none }
+[data-lab] .button { padding-inline: 20px; min-height: 44px; font-size: .94rem; white-space: normal }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; min-width: 0 }
+.pad { padding: clamp(18px,2vw,28px) }
+.split { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+[data-lab] :is(input,select,textarea) { box-sizing: border-box; min-width: 0; max-width: 100%; min-height: 43px; padding: 8px 11px; margin: 0; color: var(--white); background-color: #091326; border: 1px solid #34435e; border-radius: 9px; font: 1rem/1.45 var(--reading) }
+[data-lab] select { cursor: pointer }
+[data-lab] input[type=date] { color-scheme: dark; font-variant-numeric: tabular-nums }
+[data-lab] :is(input,select,textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 1px }
+.dim { color: var(--muted); font-size: .89rem }
+.text-link, .note a { color: var(--gold); font-size: .92rem; text-underline-offset: .25em; padding: 5px 0 }
+.text-link:hover, .note a { text-decoration: underline }
+.note { color: var(--soft); line-height: 1.85; font-size: .925rem; margin-top: 24px }
+.note summary { cursor: pointer; color: var(--soft); width: fit-content }
+.note p { margin-top: .75em; max-width: 82ch }
+[data-lab] [hidden] { display: none }
+@media (min-width: 761px) and (max-width: 1050px) {
+  #navigation { gap: 1.85vw }
+  #navigation a { font-size: .9rem }
+  .destination > div { padding: 15px }
+}
+@media (max-width: 920px) {
+  .lab-head .wrap { flex-wrap: wrap; padding: 10px 0 7px; gap: 4px }
+  .lab-links { order: 3; width: 100%; justify-content: center; gap: 7vw }
+}
+@media (max-width: 760px) {
+  #navigation { gap: 3.6vw }
+  #navigation a { font-size: clamp(.8rem,3.5vw,.95rem) }
+  #explore { padding-top: 18px }
+  #journal { padding-top: 46px }
+  #explore .posts { gap: 16px }
+  .destination { min-height: clamp(216px,58vw,330px) }
+  .destination p { font-size: .88rem }
+  [data-lab] .wrap { width: 91% }
+  .lab-head .brand { font-size: 1.65rem; gap: 5px }
+  .lab-head .brand img { width: 32px }
+  .lab-actions { gap: 15px }
+  .lab-links { justify-content: space-between; font-size: .92rem; gap: 5px }
+  .lab-title p { font-size: .91rem }
+}
+@media (max-width: 460px) {
+  .lab-actions [data-passport] span { display: none }
+  .lab-actions [data-passport] { gap: 4px }
+  [data-passport] { font-size: .85rem; gap: 5px }
+  .seal-row { gap: 10px }
+  .seal-row .seal { width: 43px; height: 43px }
+  .seal svg { width: 27px; height: 27px }
+}
+@media (max-width: 355px) {
+  #navigation { gap: 2.8vw }
+  #navigation a { font-size: .74rem }
+  .lab-links { font-size: .84rem }
+  .lab-actions #language svg { display: none }
+  .lab-head .brand { font-size: 1.5rem }
+  .lab-actions { gap: 10px }
+}

@@ -17,7 +17,9 @@
   <link rel="icon" href="/home/star.svg" type="image/svg+xml">
   <link rel="preload" href="/home/type/cormorant.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/home/home.css">
-  <script defer src="/home/home.js"></script>
+  <link rel="stylesheet" href="/lab/shared.css">
+  <script defer src="/home/home.js?v=2"></script>
+  <script defer src="/lab/shared.js"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -59,12 +61,13 @@
       </a>
       <nav id="navigation" aria-label="主导航" data-label-en="Main navigation">
         <a href="#top" aria-current="location" data-en="Home">首页</a>
+        <a href="#explore" data-en="Explore">探索</a>
         <a href="#journal" data-en="Journal">文章</a>
         <a href="#projects" data-en="Projects">项目</a>
         <a href="#about" data-en="About">关于</a>
       </nav>
       <div class="tools">
-        <button class="icon js-only" id="open-search" aria-haspopup="dialog" aria-label="搜索文章和项目" data-label-en="Search posts and projects" aria-keyshortcuts="/">
+        <button class="icon js-only" id="open-search" aria-haspopup="dialog" aria-label="站内搜索" data-label-en="Search the site" aria-keyshortcuts="/">
           <svg aria-hidden="true"><use href="#search"/></svg>
         </button>
         <a class="icon" href="https://github.com/Ernst-Chairy" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
@@ -92,10 +95,40 @@
           <a class="button primary" href="#journal">
             <svg aria-hidden="true"><use href="#book"/></svg><span data-en="Read journal">阅读文章</span>
           </a>
-          <a class="button secondary" href="/universe/">
-            <svg aria-hidden="true"><use href="#planet"/></svg><span data-en="Explore space">探索宇宙</span>
+          <a class="button secondary" href="#explore">
+            <svg aria-hidden="true"><use href="#planet"/></svg><span data-en="Explore">互动探索</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section id="explore" class="section wrap" aria-labelledby="explore-heading">
+      <div class="section-head">
+        <h2 id="explore-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Explore">互动探索</span></h2>
+        <button type="button" data-passport aria-haspopup="dialog"></button>
+      </div>
+      <div class="posts">
+        <a class="destination" data-destination="orrery" href="/orrery/">
+          <img src="/lab/art/orrery.webp" width="830" height="464" alt="">
+          <div>
+            <h3 data-en="Solar orrery">太阳系轨道仪</h3>
+            <p data-en="Watch eight planets move through time.">选一个日子，看八颗行星如何相遇。</p>
+          </div>
+        </a>
+        <a class="destination" data-destination="harbor" href="/harbor/">
+          <img src="/lab/art/harbor.webp" width="830" height="464" alt="">
+          <div>
+            <h3 data-en="Fogharbor">雾港纪事</h3>
+            <p data-en="Steer a 19th-century port through 12 years.">用十二年，决定一座十九世纪港城的命运。</p>
+          </div>
+        </a>
+        <a class="destination" data-destination="postcards" href="/postcards/">
+          <img src="/lab/art/postcards.webp" width="830" height="464" alt="">
+          <div>
+            <h3 data-en="Star mail">星际明信片</h3>
+            <p data-en="Write and stamp a postcard to another world.">写一张明信片，算算光要走多久。</p>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -177,7 +210,7 @@
 
   <dialog id="finder" aria-labelledby="find-title">
     <div class="find-head">
-      <h2 id="find-title" data-en="Search posts and projects">搜索文章和项目</h2>
+      <h2 id="find-title" data-en="Search the site">站内搜索</h2>
       <button class="icon" id="dismiss" aria-label="关闭搜索" data-label-en="Close search">
         <svg aria-hidden="true"><use href="#close"/></svg>
       </button>

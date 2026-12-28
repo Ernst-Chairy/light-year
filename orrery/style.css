@@ -1,0 +1,52 @@
+.orbit-grid { display: grid; grid-template-columns: minmax(0,1fr) clamp(324px,29vw,372px); gap: 22px }
+.sky-panel { overflow: hidden; display: flex; flex-direction: column; background: #070f21 }
+.viewport { position: relative; min-height: clamp(360px,34vw,495px); flex: 1; background: radial-gradient(ellipse at 50% 50%,#18294e66,transparent 70%),linear-gradient(153deg,#03091b,#0e1b35 47%,#030a1d 90%) }
+#space { display: block; position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y }
+#space:active { cursor: grabbing }
+.view-tools { position: absolute; top: 12px; right: 14px; display: flex; gap: 6px }
+.view-tools button { border: 1px solid var(--line); border-radius: 16px; font-size: .8rem; padding: 5px 12px; background: #101b30c7 }
+.view-tools button:hover { color: var(--gold); border-color: var(--gold) }
+.scale-label { position: absolute; bottom: 10px; left: 16px; font-size: .74rem; color: var(--muted); pointer-events: none }
+#planets { padding: 8px 10px; display: grid; grid-template-columns: repeat(8,1fr); border-block: 1px solid var(--line) }
+#planets button { font-size: .84rem; color: var(--soft); padding: 9px 1px; border-radius: 7px; display: flex; align-items: center; justify-content: center; gap: 6px }
+#planets button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 7px color-mix(in srgb,var(--tint) 55%,transparent) }
+#planets button:is(:hover,[aria-pressed=true]) { background: #20314b; color: var(--white) }
+.time-controls { padding: 15px 18px; display: flex; align-items: center; gap: 10px 13px; flex-wrap: wrap }
+.time-controls #run { min-width: 98px; padding-inline: 12px }
+.time-controls #date { margin-left: auto; width: 175px }
+.planet-info { display: flex; flex-direction: column; background: linear-gradient(160deg,#192a46,#101a2e 53%) }
+#name { font-size: clamp(1.78rem,2.4vw,2.24rem); font-weight: 550 }
+#name:lang(en) { font: 400 2.6rem/1.05 var(--display) }
+#insight { color: var(--soft); font-size: .95rem; line-height: 1.8; margin-top: 15px; min-height: 5.4em }
+#portrait { width: 104px; height: 84px }
+dl { margin: auto 0 28px; padding-top: 18px }
+dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 13px 0; font-variant-numeric: tabular-nums }
+dt { font-size: .875rem; color: var(--muted) }
+dd { margin: 0; text-align: right; font-size: .96rem }
+.end { margin-top: 14px }
+@media(max-width: 1160px){
+  #planets { grid-template-columns: repeat(4,1fr) }
+  .time-controls { display: grid; grid-template-columns: auto auto 1fr auto; gap: 8px; padding: 12px }
+  .time-controls #date { width: 100%; max-width: 175px }
+}
+@media(max-width: 970px){
+  .orbit-grid { grid-template-columns: minmax(0,1fr) }
+  #insight { min-height: 0 }
+  .viewport { min-height: clamp(320px,62vw,490px) }
+  #planets { grid-template-columns: repeat(8,1fr) }
+}
+@media(max-width: 735px){
+  #planets { grid-template-columns: repeat(4,1fr) }
+  .scale-label { font-size: .7rem }
+  .view-tools { top: 9px; right: 9px }
+  .time-controls { grid-template-columns: minmax(0,1fr) minmax(0,1.22fr); gap: 10px }
+  .time-controls #date { max-width: none; padding-inline: 4px; font-size: .9rem; grid-column: 1/2; grid-row: 2 }
+  .time-controls #today { border: 1px solid var(--line); border-radius: 9px; height: 43px }
+}
+@media (max-width: 450px) {
+  .time-controls { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
+  .time-controls #speed { padding-inline: 3px; font-size: .89rem }
+  #planets button { font-size: .77rem; gap: 4px }
+  #planets button::before { width: 6px; height: 6px }
+  #portrait { width: 86px; height: auto }
+}

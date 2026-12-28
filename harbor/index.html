@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080e1d">
+  <title>雾港纪事 · Light-year Space</title>
+  <meta name="description" content="1840 年的虚构港城，在十二年里平衡贸易、民生和财政。 Run a fictional 19th-century port. Balance trade, welfare and the treasury over twelve years.">
+  <meta property="og:title" content="雾港纪事 · Fogharbor">
+  <meta property="og:image" content="https://www.light-year.space/lab/art/harbor.webp">
+  <link rel="canonical" href="https://www.light-year.space/harbor/">
+  <link rel="icon" href="/home/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/home/home.css">
+  <link rel="stylesheet" href="/lab/shared.css">
+  <link rel="stylesheet" href="/harbor/style.css">
+  <script defer src="/lab/shared.js"></script>
+  <script defer src="/harbor/game.js"></script>
+  <script defer src="/harbor/app.js"></script>
+</head>
+<body data-lab="harbor">
+  <a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
+  <header class="lab-head">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
+      <div class="lab-links" role="navigation" aria-label="主导航" data-label-en="Navigation">
+        <a href="/" data-en="Home">首页</a>
+        <a href="/orrery/" data-en="Orrery">轨道仪</a>
+        <a href="/harbor/" aria-current="page" data-en="Fogharbor">雾港纪事</a>
+        <a href="/postcards/" data-en="Star mail">明信片</a>
+      </div>
+      <div class="lab-actions">
+        <button type="button" data-passport aria-haspopup="dialog"></button>
+        <button type="button" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <noscript>请启用 JavaScript 使用交互功能。Please enable JavaScript for this activity.</noscript>
+    
+    <section class="port-scene panel">
+      <div class="scene-copy">
+        <p class="small-caps" id="year"></p>
+        <h1 data-en="Fogharbor">雾港纪事</h1>
+        <p id="goal" data-en="By the end of 1851, reach 30k residents, 60 morale and 15 in the treasury.">到 1851 年末，让港城容纳 3 万人，民心至少 60，国库至少 15。</p>
+      </div>
+      <div id="timeline" aria-hidden="true"></div>
+    </section>
+    <div class="meters" aria-live="polite">
+      <div><span data-en="Treasury">国库</span><strong id="coins"></strong><small id="coinsD"></small></div>
+      <div><span data-en="Residents">人口</span><strong id="people"></strong><small id="peopleD"></small></div>
+      <div><span data-en="Morale">民心</span><strong id="mood"></strong><small id="moodD"></small></div>
+    </div>
+    <div class="game-grid" id="table">
+      <section class="panel pad">
+        <div class="split"><h2 data-en="City works">港城建设</h2><span class="dim" data-en="Choose one">每年选一项</span></div>
+        <div class="works" role="group" aria-label="建设方案" data-label-en="Public works"></div>
+        <h2 data-en="Customs duty">关税政策</h2>
+        <div class="rates" role="group" aria-label="关税政策" data-label-en="Customs duty"></div>
+        <p id="rateNote" class="dim"></p>
+      </section>
+      <section class="panel pad forecast">
+        <p class="small-caps" data-en="PORT DISPATCH">港口快报</p>
+        <h2 id="event"></h2>
+        <p id="news"></p>
+        <div id="prediction" aria-live="polite"></div>
+        <button id="advance" class="button primary"></button>
+      </section>
+    </div>
+    <section class="panel pad" id="result" hidden tabindex="-1">
+      <h2></h2><p></p>
+      <a class="button primary" href="/postcards/?scene=harbor" data-en="Make a harbor postcard →">制作雾港明信片 →</a>
+    </section>
+    <div class="split ledger"><h2 data-en="Harbor ledger">港城年鉴</h2><button class="text-link" id="reset" data-en="Start over">重新开局</button></div>
+    <div id="history"></div>
+    <p class="dim" data-en="This fictional game saves automatically in this browser. One currency unit represents a thousand crowns.">本游戏为虚构模拟，进度自动保存在当前浏览器。每单位资金代表一千克朗。</p>
+    <details class="note">
+      <summary data-en="Rules and strategy">玩法与经营提示</summary>
+      <p data-en="Choose a project and a duty each year. All changes take effect immediately. The preview includes the current event. Debt ends the game, as does zero morale. Complete three years to earn the harbor stamp.">每年选择一项建设和一种关税，当年生效。预估已计入当年事件。国库跌到负数或民心降至零时提前结束。完成三年可得到港口印章。</p>
+      <p data-en="Ships create jobs and bring grain. Fewer than 0.72 arrivals per thousand people costs morale. Each missing thousand rations costs 3 morale. Berths and granaries cost 1 a year to maintain, water mains cost 2.">商船带来工作和粮食。每千人对应的到港船只少于 0.72 艘时，就业不足会降低民心。每缺一千人的口粮，民心下降 3 点。每个泊位和粮仓每年维护费为 1，每组水管为 2。</p>
+      <p data-en="With no shortages and at least 52 morale the city grows. High morale and plentiful work attract even more people. If morale falls below 35 or the food shortfall reaches 4k, residents leave. Future events change with every new game.">粮食充足且民心达到 52 时，人口增长。民心高、岗位充裕还能吸引更多人。若民心不足 35，或缺粮达四千人，就会有人迁出。每次开局，后续事件顺序都会变化。</p>
+    </details>
+    <dialog id="confirm">
+      <h2 data-en="Start a new game?">重新开局？</h2>
+      <p data-en="This replaces the current ledger. Passport stamps are kept.">会清空本局年鉴，保留已经获得的护照印章。</p>
+      <form method="dialog" class="split"><button class="button secondary" value="no" autofocus data-en="Cancel">取消</button><button class="button primary" value="yes" data-en="Start over">重新开局</button></form>
+    </dialog>
+  </main>
+  <footer class="wrap">
+    <a href="/#explore" data-en="← Explore more">← 返回互动探索</a>
+    <a href="/">Light-year Space</a>
+  </footer>
+</body>
+</html>
