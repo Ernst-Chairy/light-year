@@ -6,13 +6,14 @@ Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee
 |---|---|
 | / | Bilingual HTML portal; `home/home.css`, `home/home.js`, illustrated sections, feed/search |
 | /about/ | Standalone bilingual public introduction on the main site |
-| /blog/, /2024/…, /2025/…, /2026/… | Static journal: four preserved original posts, eight publicly suitable AI-assisted retrospectives and two legacy pages; search, category and chronology controls precede all entries |
+| /blog/, /2024/…, /2025/…, /2026/… | Static journal: four preserved original posts, eight AI-assisted retrospectives, two new series entries and two legacy pages; search, category and chronology controls precede all entries |
+| /blog/observations/, /blog/fusheng/ | Dedicated journal series; actual publication dates and separate subject chronology; filters scoped to each series, original post and Atom IDs preserved |
 | /archives/, /tags/ | Legacy URL compatibility only; lightweight redirects to filtered journal views canonical to /blog/, not duplicate navigation destinations |
 | /explore/, /projects/ | Dedicated bilingual collection landing pages; home navigation and cards link to them |
 | /learn/ | Bilingual course catalogue and general learning roadmap; one available course, explicitly planned future learning areas |
 | /learn/non-life/ | Independent non-life actuarial study, canonical public host path /non-life/; formula library, exercises, visuals, calculators and local progress |
-| /universe/ | Independent bilingual Solar Atlas: solar system, civil launch vehicles, exploration missions and future settlement scenarios; static HTML/CSS/JS |
-| /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; era/region/theme/search filters; separate from the actual Victoria 3 mod |
+| /universe/ | Independent bilingual Solar Atlas: solar system, civil launch vehicles, exploration missions, 13 moon profiles, 14 civilian launchers, planetary comparison, 15 mission entries, science history and settlement evidence; static HTML/CSS/JS |
+| /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; 55 entries, six deep dossiers, era/region/theme/search filters; separate from the actual Victoria 3 mod |
 | /orrery/, /harbor/, /postcards/ | Three native HTML/CSS/JS interactive apps |
 | /second-page/, /second-page/daily-routine.html | Existing legacy pages, retained |
 | /lab/ | Shared assets, navigation and orbital code; no index page yet |

@@ -2,7 +2,7 @@
   'use strict';
   const key='light-year.language';
   const button=document.getElementById('language');
-  const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent,el.dataset.en]);
+  const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.dataset.zh||el.textContent,el.dataset.en]);
   const host=location.hostname;
   const isPublic=host==='learn.light-year.space'||host==='www.light-year.space'||host==='light-year.space';
   const course=isPublic?'https://learn.light-year.space/non-life/':'/learn/non-life/';

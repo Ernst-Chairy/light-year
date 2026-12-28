@@ -27,3 +27,9 @@
 
 ## Coordination
 At the start of each session read the latest main HEAD, PRs, Actions and these files; if another worker is writing, wait. Keep one feature branch per stage; verify the exact head, review the patch, test, merge, verify deployed URLs and update CHANGELOG/TASKS. Never create a second copy of an existing feature just because it is not yet documented.
+
+## Continuing content and exploration
+- [x] Solar Atlas v2: planetary comparison, satellite atlas, mission status and verified source notes.
+- [x] Victoria Epoch v2: expanded institutional chronology and thematic dossiers.
+- [x] Journal series: observations and the historical-literary 《浮生录——盛世长歌》 opened with original, sourced entries.
+- [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.

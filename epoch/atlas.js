@@ -6,7 +6,6 @@ const entries=$$(".entry"), sections=$$(".era"), buttons=$$(".era-btn");
 const input=$("#search"), region=$("#region"), theme=$("#theme"), result=$("#result"), empty=$("#empty"), language=$("#language");
 const trans=$$("[data-en]");
 const key="light-year.language";
-const initialHash=location.hash;
 let era="all", english=false;
 trans.forEach(el=>{el.dataset.zh=el.textContent;});
 entries.forEach(el=>{el.dataset.search=(el.textContent+" "+$$("[data-en]",el).map(n=>n.dataset.en).join(" ")).toLowerCase();});
@@ -40,8 +39,17 @@ region.addEventListener("change",refresh);theme.addEventListener("change",refres
 function reset(){era="all";region.value="all";theme.value="all";input.value="";refresh();}
 $("#reset").addEventListener("click",reset);
 language.addEventListener("click",()=>{setLang(!english);try{localStorage.setItem(key,document.documentElement.lang);}catch{}});
-window.addEventListener("hashchange",()=>{if(/^#e\d+$/.test(location.hash)){reset();const el=document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView();}});
+function revealHash(){
+  if(!/^#[ed]\d+$/.test(location.hash))return;
+  const el=document.getElementById(location.hash.slice(1));if(!el)return;
+  if(location.hash.startsWith("#e"))reset();
+  else if(el.tagName==="DETAILS")el.open=true;
+  el.scrollIntoView();
+}
+window.addEventListener("hashchange",revealHash);
 try{english=localStorage.getItem(key)==="en";}catch{}
 setLang(english);
-if(/^#e\d+$/.test(initialHash)){const el=document.getElementById(initialHash.slice(1));if(el)el.scrollIntoView();}
+window.addEventListener("pageshow",()=>{try{setLang(localStorage.getItem(key)==="en");}catch{}});
+window.addEventListener("storage",event=>{if(event.key===key)try{setLang(localStorage.getItem(key)==="en");}catch{}});
+revealHash();
 })();

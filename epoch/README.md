@@ -1,13 +1,31 @@
 # Victoria Epoch · Historical atlas
 
-A static, bilingual historical atlas (1789–1939) separate from the playable Victoria 3 mod project. The atlas focuses on institutional authority, political economy, international relations, and human consequences. No game mechanics are implemented here.
+A static, bilingual historical atlas (1789–1939), separate from the playable Victoria 3 mod project. Explore institutional authority, political economy, international relations, and human consequences. No game mechanics are implemented here.
 
-- `index.html`: self-contained chronicle and source catalogue; full Chinese chronicle remains available without JavaScript.
-- `atlas.css`: responsive independent layout; no external fonts or dependencies.
-- `atlas.js`: era, region, theme and bilingual keyword filtering; stores language preference using `light-year.language`.
+## Second edition · December 2026
 
-Preview with `python -m http.server 8000` at repository root and browse `/epoch/`. To deploy independently to a future subdomain, publish this directory as the document root (relative assets are used). No DNS configuration is required by the atlas itself.
+The chronicle now includes 55 source-linked historical records across six eras, with six long-form dossiers connecting finance and representation, citizenship, labor and insurance, infrastructure and empire, East Asian state-building, and the institutions of peace. The expanded record includes Haiti, Ireland, Ottoman reform, Egypt, Ethiopia, Australia, Mexico, and the social history of industrial society. Facts and institutional interpretations are labeled separately.
 
-Historical entries are original summaries and analytic interpretations, with archival or institutional links for further reading. Review and expand the source catalogue as entries grow. The content does not present political repression or aggression as player objectives.
+- `index.html`: full Chinese chronicle and dossiers, bilingual text via `data-en`, no JS required to read or open dossier disclosures.
+- `atlas.css`: responsive independent layout; system fonts and no third-party assets.
+- `atlas.js`: era, region, theme and bilingual keyword filtering, dossier deep links and language preference using `light-year.language`.
+- `test_atlas.py`: validates all IDs, references, region/theme metadata, chronology, dossier links and assets.
+- `test_atlas.mjs`: exercises filter, language and dossier-link JS behavior using a local DOM fixture.
+
+Preview from repository root:
+```sh
+python -m http.server 8000
+python epoch/test_atlas.py
+node epoch/test_atlas.mjs
+```
+
+Browse `/epoch/` locally; the public host is [epoch.light-year.space](https://epoch.light-year.space/). The existing exact subdomain route serves this collection. No DNS changes are needed for ordinary content updates.
+
+## Editorial convention
+
+- Keep stable `eNN` and `dNN` identifiers; order the entries by starting date within the existing six periods, retaining broader events across overlapping years. Explicitly label analytical interpretations and avoid implying that a historical ending was inevitable.
+- Add new factual summaries only with directly relevant credible sources, favoring digitized documents, legislation, treaties, archives and established institutions. Link to the sources next to entries and add new references to the bibliography. Quote only where essential and properly attributed; write summaries in original language.
+- Dossiers should connect evidence and questions, giving particular attention to institutions, political authority, economic constraints, and civilians' experience. Do not invent historical dialogue, claim unimplemented simulation mechanics, or present persecution and aggression as player goals.
+- Maintain bilingual parity, accessibility, responsive layout and filter coverage. Run both tests and the repository browser CI after changes. Keep the static entry count and dossier count on the cover consistent. No unsupported statistics or generated historical imagery presented as evidence.
 
 Separate mod source: https://github.com/Ernst-Chairy/victoria-epoch
