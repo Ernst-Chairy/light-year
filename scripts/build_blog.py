@@ -76,8 +76,8 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <link rel="canonical" href="{SITE}{esc(url)}">
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
-<link rel="stylesheet" href="/home/home.css">
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/home/home.css?v=2">
+<link rel="stylesheet" href="/blog/blog.css?v=2">
 <script src="/blog/blog.js" defer></script>
 </head>
 <body class="blog-page">

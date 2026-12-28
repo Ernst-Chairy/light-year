@@ -48,11 +48,11 @@ svg { display: block; width: 21px; height: 21px; flex: none; stroke: currentColo
 .brand { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font: 400 1.94rem/1 var(--display); letter-spacing: -.045em; -webkit-text-stroke: .35px }
 .brand img { width: 39px; margin-left: -3px; transition: transform .55s ease }
 .brand:hover img { transform: rotate(20deg) }
-nav { display: flex; align-items: center; gap: clamp(30px, 3.45vw, 62px) }
-nav a { position: relative; padding: 10px 1px; color: #d5dff3; font-size: .965rem; font-weight: 500; letter-spacing: .04em; transition: color .2s }
-nav a::after { content: ""; position: absolute; width: 18px; height: 2px; background: var(--gold); border-radius: 8px; bottom: 1px; left: calc(50% - 9px); transform: scaleX(0); transition: transform .22s }
-nav a[aria-current] { color: var(--gold) }
-nav a[aria-current]::after { transform: scaleX(1) }
+.masthead nav { display: flex; align-items: center; gap: clamp(30px, 3.45vw, 62px) }
+.masthead nav a { position: relative; padding: 10px 1px; color: #d5dff3; font-size: .965rem; font-weight: 500; letter-spacing: .04em; transition: color .2s }
+.masthead nav a::after { content: ""; position: absolute; width: 18px; height: 2px; background: var(--gold); border-radius: 8px; bottom: 1px; left: calc(50% - 9px); transform: scaleX(0); transition: transform .22s }
+.masthead nav a[aria-current] { color: var(--gold) }
+.masthead nav a[aria-current]::after { transform: scaleX(1) }
 .tools, .icon, .language { align-items: center; justify-content: center; color: #f0f4ff }
 .tools { display: flex; justify-self: end; gap: 6px; margin-right: -7px }
 .icon { width: 42px; height: 42px; display: inline-flex; border-radius: 50% }
@@ -61,7 +61,7 @@ nav a[aria-current]::after { transform: scaleX(1) }
 .language svg { width: 19px; height: 19px }
 .language span { min-width: 1.4em }
 .tools > *, footer a, .archive, .icon { transition: color .25s, background-color .25s }
-nav a:hover, .tools > *:hover, footer a:hover, .archive:hover, .icon:hover { color: var(--gold) }
+.masthead nav a:hover, .tools > *:hover, footer a:hover, .archive:hover, .icon:hover { color: var(--gold) }
 
 /* Preserve the position of the traveler on the right of the frame. */
 .hero {
@@ -138,7 +138,7 @@ h3 { font-weight: 550; font-size: 1.53rem; line-height: 1.4; transition: color .
 .origin span + span { font: 400 2.2rem/1.4 var(--display); color: var(--gold) }
 footer { color: var(--muted); border-top: 1px solid var(--line); padding: 30px 0 max(36px, env(safe-area-inset-bottom)); font-size: .895rem }
 footer > div { display: flex; flex-wrap: wrap; gap: 26px }
-:lang(en):is(nav a, .button, h2, .wish, .meta) { letter-spacing: .005em }
+:lang(en):is(.masthead nav a, .button, h2, .wish, .meta) { letter-spacing: .005em }
 .wish:lang(en) { font-size: clamp(1.14rem, 1.45vw, 1.5rem) }
 h2:lang(en) { font: 400 2.15rem/1.2 var(--display); -webkit-text-stroke: .4px; letter-spacing: -.02em }
 
@@ -162,14 +162,14 @@ input::placeholder { color: #8b97af }
   :root { --gutter: 6vw; --bar: 74px }
   .hero { min-height: 526px }
   .landscape { object-position: 65% 50% }
-  nav { gap: 28px }
+  .masthead nav { gap: 28px }
   .post p { font-size: .95rem }
 }
 @media (max-width: 850px) {
   :root { --gutter: 5vw }
   .brand { font-size: 1.65rem; gap: 6px }
   .brand img { width: 34px }
-  nav { gap: 20px }
+  .masthead nav { gap: 20px }
   .tools { gap: 1px }
   .hero { min-height: 500px }
   .intro { padding-block: 110px 78px }
@@ -184,9 +184,9 @@ input::placeholder { color: #8b97af }
   :root { --bar: 66px; --gutter: 5.6vw }
   .bar { display: flex; justify-content: space-between }
   .enhanced #menu-toggle { display: inline-flex }
-  nav { position: absolute; right: 0; left: 0; top: 100%; justify-content: center; background: #070e20f5; border-bottom: 1px solid var(--line); gap: 6vw; padding: 8px 0 15px }
-  .enhanced nav { display: none }
-  .enhanced .nav-open nav { display: flex }
+  .masthead nav { position: absolute; right: 0; left: 0; top: 100%; justify-content: center; background: #070e20f5; border-bottom: 1px solid var(--line); gap: 6vw; padding: 8px 0 15px }
+  .enhanced .masthead nav { display: none }
+  .enhanced .masthead.nav-open nav { display: flex }
   .tools { margin-right: -8px }
   .tools .icon { width: 37px }
   .tools svg { width: 19px; height: 19px }
@@ -247,7 +247,7 @@ input::placeholder { color: #8b97af }
   .tools .language svg { display: none }
   .button, .button:lang(en) { padding-inline: 11px; font-size: .875rem; gap: 6px }
   .paths { gap: 8px }
-  nav { gap: 4vw }
+  .masthead nav { gap: 4vw }
 }
 @media (max-width: 355px) {
   .button:lang(en) svg { display: none }
