@@ -26,7 +26,7 @@
     if(total) total.textContent = String(count).padStart(2,'0');
     if(empty) empty.hidden = count !== 0;
     if(sync) {
-      const url = new URL(location.hostname === 'journal.light-year.space' ? '/' : '/blog/',location.origin);
+      const url = new URL(panel.dataset.route || (location.hostname === 'journal.light-year.space' ? '/' : '/blog/'),location.origin);
       if(topic.value) url.searchParams.set('topic',topic.value);
       if(date.value) url.searchParams.set('date',date.value);
       if(input.value.trim()) url.searchParams.set('q',input.value.trim());

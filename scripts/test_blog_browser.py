@@ -20,7 +20,7 @@ try:
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
     catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/"]+[x["url"] for x in catalog]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -29,6 +29,32 @@ try:
         page.locator("body").wait_for(state="visible")
     page.goto(url+"/blog/")
     assert page.locator(".journal-card").count()==len(catalog)
+    for series in ("observations","fusheng"):
+        path=f"/blog/{series}/"
+        page.goto(url+"/blog/")
+        page.locator(f'.series-card[href="{path}"]').click()
+        page.wait_for_url("**"+path)
+        posts=[p for p in catalog if p.get("series")==series]
+        assert page.locator(".journal-card:visible").count()==len(posts)
+        if not posts:
+            assert page.locator(".series-pending").is_visible()
+            continue
+        page.locator("#blog-search").fill("no-match-series-test")
+        assert page.locator("#blog-empty").is_visible()
+        assert page.url.startswith(url+path+"?")
+        page.locator("#blog-reset").click()
+        assert page.url==url+path
+        assert page.locator(".journal-card:visible").count()==len(posts)
+        page.locator("#blog-language").click()
+        assert page.locator("html").get_attribute("lang")=="en"
+        page.locator(".journal-details h2 a").first.click()
+        assert page.locator(".series-back").is_visible()
+        assert page.locator(".original-note").inner_text().startswith(("A historical-literary series","An AI-assisted"))
+        page.locator(".series-back").click()
+        page.wait_for_url("**"+path)
+        assert page.locator("html").get_attribute("lang")=="en"
+        page.locator("#blog-language").click()
+    page.goto(url+"/blog/")
     page.locator("#blog-topic").select_option("journal")
     page.locator("#blog-date").select_option("2025")
     assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] and p["date"].startswith("2025") for p in catalog)
@@ -61,7 +87,7 @@ try:
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
