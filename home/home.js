@@ -1,0 +1,295 @@
+(() => {
+  'use strict';
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const root = document.documentElement;
+  const header = $('.masthead');
+  const nav = $('nav');
+  const navLinks = $$('a', nav);
+  const toggle = $('#menu-toggle');
+  const dialog = $('#finder');
+  const input = $('#query');
+  const results = $('#matches');
+  const langKey = 'light-year.language';
+  let english = false;
+
+  // Keep the text in the document readable even when scripts or storage are unavailable.
+  function rememberText(element) {
+    element.dataset.zh = element.textContent;
+  }
+  $$('[data-en]').forEach(rememberText);
+  $$('[data-label-en]').forEach(el => { el.dataset.labelZh = el.getAttribute('aria-label'); });
+
+  function setLanguage(useEnglish) {
+    english = useEnglish;
+    root.lang = english ? 'en' : 'zh-CN';
+    $$('[data-en]').forEach(el => { el.textContent = english ? el.dataset.en : el.dataset.zh; });
+    $$('[data-label-en]').forEach(el => {
+      el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelZh);
+    });
+    input.placeholder = english ? 'Try “light” or “Victoria”' : '输入关键词，例如「光年」';
+    if (dialog.open) updateResults();
+  }
+
+  $('#language').addEventListener('click', () => {
+    setLanguage(!english);
+    try { localStorage.setItem(langKey, root.lang); } catch { /* Private browsing */ }
+  });
+
+  function menu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    $('use', toggle).setAttribute('href', open ? '#close' : '#menu');
+    header.classList.toggle('nav-open', open);
+  }
+
+  toggle.addEventListener('click', () => menu(!header.classList.contains('nav-open')));
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target)) menu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!header.contains(event.target)) menu(false);
+  });
+
+  const sections = navLinks.map(a => $(a.hash));
+  function updateNav() {
+    header.classList.toggle('scrolled', window.scrollY > 32);
+    let index = 0;
+    const currentLine = header.offsetHeight + Math.min(145, innerHeight * .21);
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= currentLine) index = i;
+    });
+    if (window.scrollY + innerHeight >= root.scrollHeight - 3) {
+      // Two short sections can share the same end-of-page scroll position.
+      const destination = navLinks.findIndex(link => link.hash === location.hash);
+      const atTarget = destination >= 0 &&
+        sections[destination].getBoundingClientRect().top >= header.offsetHeight - 3;
+      index = atTarget ? destination : sections.length - 1;
+    }
+    navLinks.forEach((a, i) => {
+      if (i === index) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  let pending = false;
+  function scheduleNav() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; updateNav(); });
+  }
+  addEventListener('scroll', scheduleNav, {passive:true});
+  addEventListener('hashchange', scheduleNav);
+  addEventListener('resize', () => {
+    if (innerWidth > 760) menu(false);
+    scheduleNav();
+  });
+
+  function copy(el) {
+    return {zh: el.dataset.zh || el.textContent, en: el.dataset.en || el.textContent};
+  }
+  function localized(pair) {
+    return english ? pair.en : pair.zh;
+  }
+
+  // Preserve the curated artwork and translations when newer entries arrive via Hexo.
+  const original = $$('.post').map(link => ({
+    path: link.pathname,
+    title: copy($('h3', link)),
+    date: $('time', link).dateTime,
+    tag: copy($('.meta span', link)),
+    desc: copy($('p', link)),
+    image: $('img', link).getAttribute('src')
+  }));
+  original.push({
+    path: '/2025/03/12/hello-world/',
+    title: {zh: 'Hello World', en: 'Hello World'},
+    date: '2025-03-12',
+    image: '/home/art/terminal.webp',
+    tag: {zh: '建站', en: 'Hexo'},
+    desc: {zh: 'Hexo 博客的第一篇示例文章。', en: 'The starter post and quick guide to Hexo.'}
+  });
+  const projects = $$('.project').map(link => ({
+    path: link.getAttribute('href'),
+    title: copy($('h3', link)),
+    tag: {zh:'个人项目',en:'Project'},
+    desc: copy($('p', link)),
+    image: $('img', link).getAttribute('src'),
+    external: link.target === '_blank'
+  }));
+  let entries = original;
+
+  function updateResults() {
+    const query = input.value.toLowerCase().trim().split(/\s+/);
+    const filtered = [...entries, ...projects].filter(item => {
+      const haystack = [
+        item.title.zh, item.title.en, item.desc.zh, item.desc.en, item.tag.zh,
+        item.tag.en, item.date, item.path, item.terms
+      ].join(' ').toLowerCase();
+      return query.every(token => haystack.includes(token));
+    });
+    $('#summary').textContent = filtered.length
+      ? (english ? filtered.length + (filtered.length === 1 ? ' result' : ' results') : '共 ' + filtered.length + ' 项')
+      : (english ? 'No results. Try a different word.' : '没有匹配内容，试试其他关键词。');
+    const matches = document.createDocumentFragment();
+    for (const item of filtered) {
+      const link = document.createElement('a');
+      link.href = item.path;
+      if (item.external) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = '';
+      const name = document.createElement('span');
+      name.textContent = localized(item.title);
+      const meta = document.createElement('small');
+      meta.textContent = [localized(item.tag), item.date].filter(Boolean).join(' · ');
+      name.append(meta);
+      link.append(img, name);
+      matches.append(link);
+    }
+    results.replaceChildren(matches);
+    results.scrollTop = 0;
+  }
+
+  function find() {
+    menu(false);
+    input.value = '';
+    updateResults();
+    dialog.showModal();
+    input.focus();
+  }
+
+  $('#open-search').addEventListener('click', find);
+  $('#dismiss').addEventListener('click', () => dialog.close());
+  input.addEventListener('input', updateResults);
+  input.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter') $('a', results)?.click();
+    if (e.key === 'ArrowDown' && results.firstElementChild) {
+      e.preventDefault();
+      results.firstElementChild.focus();
+    }
+  });
+  results.addEventListener('click', e => {
+    if (e.target.closest('a')) dialog.close();
+  });
+  results.addEventListener('keydown', e => {
+    const selected = e.target.closest('a');
+    if (!selected || !['ArrowDown','ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === 'ArrowDown' ? selected.nextElementSibling : selected.previousElementSibling;
+    (next || input).focus();
+  });
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (e.clientX < bounds.left || e.clientX > bounds.right ||
+        e.clientY < bounds.top || e.clientY > bounds.bottom) dialog.close();
+  });
+  document.addEventListener('keydown', e => {
+    if (dialog.open || e.isComposing || e.defaultPrevented) return;
+    if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+      menu(false);
+      toggle.focus();
+    }
+    if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      find();
+    }
+  });
+
+  function translated(element, pair) {
+    element.dataset.zh = pair.zh;
+    element.dataset.en = pair.en;
+    element.textContent = localized(pair);
+  }
+
+  function refreshCards() {
+    const list = $('#posts');
+    const firstThree = entries.slice(0, 3);
+    if (firstThree.every((item,i) => item.path === original[i].path &&
+        item.title.en === original[i].title.en && item.date === original[i].date)) return;
+    const cards = firstThree.map(item => {
+      const card = list.firstElementChild.cloneNode(true);
+      card.href = item.path;
+      $('img', card).src = item.image;
+      $('time', card).dateTime = item.date;
+      $('time', card).textContent = item.date.replaceAll('-', '.');
+      translated($('.meta span', card), item.tag);
+      const h3 = $('h3', card);
+      h3.removeAttribute('lang');
+      translated(h3, item.title);
+      translated($('p', card), item.desc);
+      return card;
+    });
+    list.replaceChildren(...cards);
+  }
+
+  // Never inject feed HTML. Only permit site-local links, including in local previews.
+  function localPath(raw) {
+    if (!raw) return null;
+    const url = new URL(raw, location.href);
+    if (!['http:', 'https:'].includes(url.protocol)) return null;
+    if (url.origin !== location.origin &&
+        !['www.light-year.space', 'light-year.space'].includes(url.hostname)) return null;
+    if (url.pathname.startsWith('//')) return null;
+    return url.pathname;
+  }
+
+  async function readFeed() {
+    if (!['http:', 'https:'].includes(location.protocol)) return;
+    try {
+      const response = await fetch('/atom.xml');
+      if (!response.ok) return;
+      const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+      if ($('parsererror', xml)) return;
+      const catalog = new Map(original.map(item => [item.path, item]));
+      const byTime = new Map();
+      for (const entry of $$('entry', xml)) {
+        const raw = $('link[rel="alternate"],link:not([rel])', entry)?.getAttribute('href');
+        const path = localPath(raw);
+        const title = $('title', entry)?.textContent?.trim();
+        const published = Date.parse($('published', entry)?.textContent);
+        if (!path || !title || !Number.isFinite(published)) continue;
+        byTime.set(path, published);
+        const date = new Date(published + 8 * 3600000).toISOString().slice(0, 10);
+        const tag = $('category', entry)?.getAttribute('term');
+        const content = $('content,summary', entry)?.textContent || '';
+        const terms = content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const caption = terms.slice(0, 80).trim() + (terms.length > 80 ? '…' : '');
+        const known = catalog.get(path);
+        const fallback = original[(catalog.size + 3) % original.length];
+        catalog.set(path, {
+          path, title:{zh: title, en: title}, date, terms,
+          image: known?.image || fallback.image,
+          tag: known?.tag || {zh: tag || '随笔', en: tag || 'Journal'},
+          desc: known?.desc || {zh: caption, en: caption}
+        });
+      }
+      entries = Array.from(catalog.values()).sort((a,b) => b.date.localeCompare(a.date) || (byTime.get(b.path) || 0) - (byTime.get(a.path) || 0));
+      refreshCards();
+      if (dialog.open) updateResults();
+    } catch { /* The pre-rendered links remain usable while offline. */ }
+  }
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const sky = $('.sky');
+    for (let i = 0; i < 35; i++) {
+      const star = document.createElement('i');
+      star.style.left = (i * 37.178 % 100) + '%';
+      star.style.top = (i * 7.337 % 49) + '%';
+      star.style.animationDelay = -(i * 5.831 % 12) + 's';
+      sky.append(star);
+    }
+  }
+
+  try { english = localStorage.getItem(langKey) === 'en'; } catch {}
+  setLanguage(english);
+  $('#year').textContent = new Date().getFullYear();
+  root.classList.add('enhanced');
+  updateNav();
+  readFeed();
+})();
