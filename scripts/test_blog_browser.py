@@ -20,7 +20,7 @@ try:
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
     catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/"]+[x["url"] for x in catalog]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -29,6 +29,32 @@ try:
         page.locator("body").wait_for(state="visible")
     page.goto(url+"/blog/")
     assert page.locator(".journal-card").count()==len(catalog)
+    for series in ("observations","fusheng"):
+        path=f"/blog/{series}/"
+        page.goto(url+"/blog/")
+        page.locator(f'.series-card[href="{path}"]').click()
+        page.wait_for_url("**"+path)
+        posts=[p for p in catalog if p.get("series")==series]
+        assert page.locator(".journal-card:visible").count()==len(posts)
+        if not posts:
+            assert page.locator(".series-pending").is_visible()
+            continue
+        page.locator("#blog-search").fill("no-match-series-test")
+        assert page.locator("#blog-empty").is_visible()
+        assert page.url.startswith(url+path+"?")
+        page.locator("#blog-reset").click()
+        assert page.url==url+path
+        assert page.locator(".journal-card:visible").count()==len(posts)
+        page.locator("#blog-language").click()
+        assert page.locator("html").get_attribute("lang")=="en"
+        page.locator(".journal-details h2 a").first.click()
+        assert page.locator(".series-back").is_visible()
+        assert page.locator(".original-note").inner_text().startswith(("A historical-literary series","An AI-assisted"))
+        page.locator(".series-back").click()
+        page.wait_for_url("**"+path)
+        assert page.locator("html").get_attribute("lang")=="en"
+        page.locator("#blog-language").click()
+    page.goto(url+"/blog/")
     page.locator("#blog-topic").select_option("journal")
     page.locator("#blog-date").select_option("2025")
     assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] and p["date"].startswith("2025") for p in catalog)
@@ -61,7 +87,7 @@ try:
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
@@ -108,38 +134,51 @@ try:
     page.goto(url+"/universe/")
     page.evaluate("localStorage.setItem('light-year.language','zh-CN')")
     page.reload()
-    assert page.locator(".world-card:visible").count()==8
+    worlds=page.locator(".world-card").count()
+    assert worlds>=8 and page.locator(".world-card:visible").count()==worlds
     page.locator('.planet-filter[data-filter="gas"]').click()
-    assert page.locator(".world-card:visible").count()==2
+    gas=page.locator('.world-card[data-group="gas"]').count()
+    assert gas>=2 and page.locator(".world-card:visible").count()==gas
     page.locator("#planet-search").fill("Saturn")
     assert page.locator(".world-card:visible").count()==1
     page.locator("#planet-search").fill("does-not-exist-987654")
     assert page.locator(".world-card:visible").count()==0
     assert page.locator("#planet-empty").is_visible()
     page.locator('a[href="#earth"]').first.click()
-    page.wait_for_function("document.querySelectorAll('.world-card:not([hidden])').length===8")
-    assert page.locator(".world-card:visible").count()==8
+    page.wait_for_function("(n) => document.querySelectorAll('.world-card:not([hidden])').length===n",arg=worlds)
+    assert page.locator(".world-card:visible").count()==worlds
     page.locator('.rocket-filter[data-filter="test"]').click()
-    assert page.locator(".rocket:visible").count()==4
+    test_rockets=page.locator('.rocket[data-status="test"]').count()
+    assert test_rockets>=1 and page.locator(".rocket:visible").count()==test_rockets
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="en"
     page.reload()
     assert page.locator("html").get_attribute("lang")=="en"
     page.goto(url+"/epoch/")
     assert page.locator("html").get_attribute("lang")=="en"
-    assert page.locator(".entry:not([hidden])").count()==35
+    total_entries=page.locator(".entry").count()
+    assert total_entries>=35 and page.locator(".entry:not([hidden])").count()==total_entries
     page.locator('.era-btn[data-era="0"]').click()
-    assert page.locator(".entry:not([hidden])").count()==3
+    era0=page.locator('.entry[data-era="0"]').count()
+    assert 0<era0<total_entries and page.locator(".entry:not([hidden])").count()==era0
     page.locator("#region").select_option("britain")
-    assert page.locator(".entry:not([hidden])").count()==1
+    expected=page.locator('.entry[data-era="0"][data-regions~="britain"]').count()
+    assert expected>0 and page.locator(".entry:not([hidden])").count()==expected
     page.locator("#theme").select_option("economy")
+    expected=page.locator('.entry[data-era="0"][data-regions~="britain"][data-theme="economy"]').count()
+    assert page.locator(".entry:not([hidden])").count()==expected
+    page.locator("#search").fill("no-such-event-987654")
     assert page.locator(".entry:not([hidden])").count()==0
     assert page.locator("#empty").is_visible()
     page.locator("#reset").click()
-    assert page.locator(".entry:not([hidden])").count()==35
+    assert page.locator(".entry:not([hidden])").count()==total_entries
     page.locator("#search").fill("Meiji")
     count=page.locator(".entry:not([hidden])").count()
-    assert 0<count<35
+    assert 0<count<total_entries
+    page.locator("#reset").click()
+    assert page.locator("details.dossier").count()>=6
+    page.locator('a[href="#d03"]').first.click()
+    page.locator("#d03[open]").wait_for(state="visible")
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="zh-CN"
     page.reload()

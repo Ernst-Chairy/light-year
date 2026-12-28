@@ -20,6 +20,10 @@ jobs:
           python-version: '3.12'
       - name: Check generated files and links
         run: python scripts/test_blog.py
+      - name: Check historical atlas structure and filters
+        run: |
+          python epoch/test_atlas.py
+          node epoch/test_atlas.mjs
       - name: Check edge router mapping
         run: node infra/subdomain-router.test.mjs
       - name: Install browser test dependency
@@ -27,4 +31,6 @@ jobs:
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
       - name: Browser smoke test
-        run: python scripts/test_blog_browser.py
+        run: |
+          python scripts/test_blog_browser.py
+          python universe/test_atlas_browser.py

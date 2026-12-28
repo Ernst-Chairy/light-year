@@ -123,6 +123,8 @@
   projects.push({ path: 'https://learn.light-year.space/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'课程 学习路线 英语 日语 数据技能 programming SQL language courses roadmap', desc:{zh:'课程展馆与学习路线',en:'Course collection and learning pathways'},image:'/home/art/study.webp' });
   projects.push({ path:'https://learn.light-year.space/non-life/', title:{zh:'非寿险精算',en:'Non-life actuarial science'}, tag:{zh:'课程',en:'Course'}, terms:'精算 保险 损失模型 概率 贝叶斯 免赔额 统计 信度 actuarial insurance probability credibility Bayesian', desc:{zh:'图解、公式与逐步习题',en:'Visual explanations, formulas and worked exercises'},image:'/home/art/study.webp' });
   projects.push({path:'/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
+  projects.push({path:'https://journal.light-year.space/blog/observations/', title:{zh:'社会观察',en:'Social observations'},tag:{zh:'专栏',en:'Series'},terms:'时事 新闻 社会 经济 制度 城市 governance society news',desc:{zh:'对当代社会与制度的观察',en:'Reflections on contemporary society and institutions'},image:'/home/art/train.webp'});
+  projects.push({path:'https://journal.light-year.space/blog/fusheng/',title:{zh:'浮生录——盛世长歌',en:'Chronicle of Mortal Lives'},tag:{zh:'专栏',en:'Series'},terms:'中国 历史 1900 普通人 文学 China history literature',desc:{zh:'自1900年开始的中国历史长歌',en:'A historical and literary chronicle of China since 1900'},image:'/home/art/dawn.webp'});
   let entries = original;
 
   function articleHref(path) {
@@ -276,7 +278,7 @@
         const known = catalog.get(path);
         const cover = field('cover');
         const safeCover = /^\/home\/art\/[a-zA-Z0-9_-]+\.webp$/.test(cover || '') ? cover : null;
-        const tags = {Study:['学习方法','Learning'], Technology:['科技','Technology'], Economics:['经济','Economics'], Culture:['文化','Culture'], Languages:['语言','Languages'], History:['历史','History'], Projects:['项目','Projects'], journal:['生活随笔','Journal']};
+        const tags = {Study:['学习方法','Learning'], Technology:['科技','Technology'], Economics:['经济','Economics'], Culture:['文化','Culture'], Society:['社会','Society'], Languages:['语言','Languages'], History:['历史','History'], Projects:['项目','Projects'], journal:['生活随笔','Journal']};
         const pair = tags[tag];
         const tagText = pair ? {zh:pair[0], en:pair[1]} : {zh:tag || '随笔', en:tag || 'Journal'};
         const fallback = original[(catalog.size + 3) % original.length];

@@ -23,6 +23,8 @@ A small corner of the universe for learning, writing, and building things out of
 | Space | What you'll find |
 | --- | --- |
 | [光年日志 · Journal](https://journal.light-year.space/) | 保留原文的博客、公开回顾文章、关键词与时间分类筛选 |
+| [社会观察](https://journal.light-year.space/blog/observations/) | 在具体社会事件之中寻找事实、矛盾与值得追问的问题 |
+| [浮生录——盛世长歌](https://journal.light-year.space/blog/fusheng/) | 1900年起的中国历史文学系列：国、世与人 |
 | [互动探索 · Explore](https://explore.light-year.space/) | 太阳系轨道仪、雾港纪事、星际明信片 |
 | [个人项目 · Projects](https://projects.light-year.space/) | 科学和历史主题的长期创作 |
 | [学习空间 · Learn](https://learn.light-year.space/) | 课程展馆与学习路线；[非寿险精算](https://learn.light-year.space/non-life/) 图解、原创练习与计算工具 |

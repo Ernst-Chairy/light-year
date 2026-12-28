@@ -25,6 +25,13 @@ def main():
     ns={"a":"http://www.w3.org/2005/Atom"}
     entries=ET.parse(ROOT/"atom.xml").getroot().findall("a:entry",ns)
     assert len(entries)==len(catalogue["posts"])
+    for post in catalogue["posts"]:
+        key="https://www.light-year.space"+post["url"]
+        entry=next(e for e in entries if e.findtext("a:id",namespaces=ns)==key)
+        assert entry.find("a:link",ns).attrib["href"]=="https://journal.light-year.space"+post["url"]
+        assert entry.findtext("a:published",namespaces=ns)==post["published"]
+        assert entry.findtext("a:content",namespaces=ns)==(ROOT/post["source"]).read_text(encoding="utf-8").strip()
+
     for post in all_pages:
         url=post["url"]
         path=ROOT/url.lstrip("/")
@@ -50,6 +57,26 @@ def main():
     assert {"blog-search","blog-topic","blog-date","blog-reset","blog-empty"} <= listing.ids.keys()
     assert len(listing.cards)==len(catalogue["posts"])
     assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
+    journal=(ROOT/"blog/index.html").read_text(encoding="utf-8")
+    for series in ("observations","fusheng"):
+        route=f"/blog/{series}/"
+        assert f'href="{route}"' in journal
+        html=(ROOT/route.lstrip("/")/"index.html").read_text(encoding="utf-8")
+        assert f'rel="canonical" href="https://journal.light-year.space{route}"' in html
+        posts=[post for post in catalogue["posts"] if post.get("series")==series]
+        parser=Listing()
+        parser.feed(html)
+        assert len(parser.cards)==len(posts)
+        if not posts: assert "series-pending" in html
+        else: assert parser.ids.get("blog-search")
+        for post in posts:
+            page=(ROOT/post["url"].lstrip("/")/"index.html").read_text(encoding="utf-8")
+            assert f'href="{route}"' in page and "Publication date" in page
+            assert "Original article." not in page and "Source note date" not in page
+            if post.get("historical_period"):
+                assert "Historical period" in page and post["historical_period"] in page
+            if post.get("evidence_cutoff"):
+                assert "Evidence through" in page and post["evidence_cutoff"] in page
     home=(ROOT/"index.html").read_text(encoding="utf-8")
     assert 'href="/archives/"' not in home
     assert 'href="https://learn.light-year.space/"' in home and 'href="https://journal.light-year.space/"' in home
@@ -60,7 +87,7 @@ def main():
         page=(ROOT/route).read_text(encoding="utf-8")
         assert 'rel="canonical" href="https://journal.light-year.space/"' in page
     for post in catalogue["posts"]:
-        if post.get("editorial"):
+        if post.get("editorial") and not post.get("series"):
             page=(ROOT/post["url"].lstrip("/")/"index.html").read_text(encoding="utf-8")
             assert "AI-assisted public retrospective" in page
             assert "Editorial publication date" in page and "Source note date" in page

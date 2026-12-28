@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — Content-rich atlas and journal series
+
+- Solar Atlas expands to 13 moon profiles, 14 civilian launchers, 15 mission entries, planetary comparison, 11 history milestones, seven recent verified updates and settlement evidence; sources checked 2026-12-29.
+- Victoria Epoch expands to 55 history entries, six thematic dossiers and added non-European perspectives; historical sources and web atlas remain separate from the unimplemented Mod.
+- Journal has two dedicated ongoing series: social observations and 《浮生录——盛世长歌》, starting with a sourced Shanghai governance observation and a historically grounded, explicitly fictionalised 1900 opening chapter. Four originals and eight earlier retrospectives, old URLs and Atom IDs remain.
+- New writing is inspired by research, not publication targets; future exploration wakes are opportunities, not deadlines.
+- Minor typography polish on Learn hero.
+
 ## 2026-12-29 — Learning catalogue and course routes
 
 - Replaced the Learn landing page with a bilingual course catalogue, realistic learning roadmap and small-session study routine; planned language, technical and research topics are labeled as plans, not published courses.

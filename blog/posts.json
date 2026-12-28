@@ -201,6 +201,43 @@
       "cover": "/home/art/dawn.webp",
       "summary_zh": "从静态博客到可长期维护的门户，重新思考个人数字空间。",
       "summary_en": "From a static blog to a maintainable personal portal for learning, projects and exploration."
+    },
+    {
+      "title": "浮生录 · 第一章｜未写完的家书（1900）",
+      "url": "/2026/12/29/fusheng-1900-the-old-world/",
+      "source": "blog/content/fusheng-1900-the-old-world.html",
+      "date": "2026-12-29",
+      "published": "2026-12-29T06:00:00+08:00",
+      "updated": "2026-12-29T06:00:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "History",
+        "Culture"
+      ],
+      "series": "fusheng",
+      "historical_period": "1900",
+      "chapter": 1,
+      "cover": "/home/art/epoch.webp",
+      "summary_zh": "从庚子年华北的旱荒、地方社会与赔款财权，写到一封未写完的家书；以史实与明确标注的文学虚构开启中国百年叙事。",
+      "summary_en": "The first chapter opens in 1900 with drought, fractured communities, imperial finances and an unfinished family letter, weaving documented history with explicitly labelled fiction."
+    },
+    {
+      "title": "城市的平均值，等车人的十五分钟",
+      "url": "/2026/12/29/the-city-and-fifteen-minutes/",
+      "source": "blog/content/observations-the-city-and-fifteen-minutes.html",
+      "date": "2026-12-29",
+      "published": "2026-12-29T06:02:00+08:00",
+      "updated": "2026-12-29T06:02:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Society",
+        "Economics"
+      ],
+      "cover": "/home/art/train.webp",
+      "summary_zh": "以上海出租汽车新规实施初期的公开数据为切口，观察城市运力、公共治理与普通人的真实等待。",
+      "summary_en": "Shanghai’s taxi reform offers a lens on the difference between system-wide supply, local waiting times and public governance.",
+      "series": "observations",
+      "evidence_cutoff": "2026-12-29"
     }
   ],
   "pages": [
