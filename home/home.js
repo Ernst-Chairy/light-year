@@ -93,7 +93,7 @@
     return english ? pair.en : pair.zh;
   }
 
-  // Preserve the curated artwork and translations when newer entries arrive via Hexo.
+  // Preserve the curated artwork and translations when newer entries arrive via the Atom feed.
   const original = $$('.post').map(link => ({
     path: link.pathname,
     title: copy($('h3', link)),
@@ -107,8 +107,8 @@
     title: {zh: 'Hello World', en: 'Hello World'},
     date: '2025-03-12',
     image: '/home/art/terminal.webp',
-    tag: {zh: '建站', en: 'Hexo'},
-    desc: {zh: 'Hexo 博客的第一篇示例文章。', en: 'The starter post and quick guide to Hexo.'}
+    tag: {zh: '建站历史', en: 'Site history'},
+    desc: {zh: '保留原建站示例，现已迁移为静态博客。', en: 'The historical starter post; the blog now uses static pages.'}
   });
   const projects = $$('.project, .destination').map(link => ({
     path: link.getAttribute('href'),

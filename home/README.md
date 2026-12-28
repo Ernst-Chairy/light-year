@@ -1,6 +1,6 @@
 # Light-year Space 首页维护
 
-这个仓库存放 GitHub Pages 直接发布的静态文件。根目录的 `index.html` 是双语主页，`blog/index.html` 是保留的 Hexo 文章列表。原来的文章、标签、归档、订阅和太阳系百科继续使用原路径。
+这个仓库存放 GitHub Pages 直接发布的静态文件。根目录的 `index.html` 是双语主页，`blog/index.html` 是统一风格的独立静态博客列表。原来的文章、标签、归档、订阅和太阳系百科继续使用原路径。
 
 ## 修改文案与图片
 
@@ -17,14 +17,11 @@
 - `/postcards/` 可生成 1500 × 1120 的 PNG。盖章即可获得印章。集齐三枚可解锁天文台卡面。明信片正文和署名只在当前页面处理，不发送或保存到服务器。
 - 站点使用浏览器的本地存储，键名为 `light-year.language`、`light-year.passport.v1`、`light-year.orrery.v1` 和 `light-year.harbor.v1`。不会在不同浏览器或设备间同步。清除站点数据会重置进度。
 
-## 继续用 Hexo 写文章
+## 维护博客（不再依赖 Hexo）
 
-直接从另一个 Hexo 源目录执行整站部署，可能会把自定义首页覆盖掉。更新时可采用以下流程。
+文章的正文存放在 `blog/content/`，元数据、日期、原始 URL 与双语摘要存放在 `blog/posts.json`。编辑这两处后运行 `python scripts/build_blog.py`，将新生成的 HTML、归档、标签及 Atom feed 与源文件一起提交。运行 `python scripts/test_blog.py` 和本地浏览器检查。不要用旧 Hexo 项目整站覆盖 main。
 
-1. 在本地 Hexo 源目录生成静态文件，通常运行 `npx hexo generate`，得到 `public/`。
-2. 在单独的发布仓库副本中，先拉取 `main` 的最新提交。把更新的文章目录、资源、`archives/`、`tags/` 和 `atom.xml` 从生成目录同步到发布仓库。保留仓库根目录的 `index.html`、`home/`、`lab/`、`orrery/`、`harbor/`、`postcards/`、`universe/` 和 `CNAME`。如果删除过文章，一并检查归档、订阅和主页预设的文章链接。
-3. 需要更新旧博客列表时，把生成的 `public/index.html` 复制到发布仓库的 `blog/index.html`，检查页面中的分享地址、分页与站内链接。网站使用根路径，`CNAME` 保持为 `www.light-year.space`。
-4. 从发布仓库根目录运行 `python -m http.server 8000`，打开 [本地首页](http://localhost:8000/) 预览。检查两种语言、站内搜索、最新文章、旧博客和项目链接。确认 Git 差异后再提交更新。
+详细说明见 [博客维护指南](../blog/README.md)。
 
 ## 恢复旧首页
 

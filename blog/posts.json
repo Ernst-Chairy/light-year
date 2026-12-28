@@ -1,0 +1,86 @@
+{
+  "posts": [
+    {
+      "title": "Kaoyan Plan",
+      "url": "/2025/03/26/Kaoyan-Plan/",
+      "source": "blog/content/kaoyan-plan.html",
+      "date": "2025-03-26",
+      "published": "2025-03-26T05:43:12.000Z",
+      "updated": "2025-03-26T07:22:19.710Z",
+      "lang": "en",
+      "tags": [
+        "Kaoyan"
+      ],
+      "cover": "/home/art/study.webp",
+      "summary_zh": "2025年的学习计划，记录当时的目标、课程与书单。",
+      "summary_en": "A 2025 study plan with goals, courses and reading lists."
+    },
+    {
+      "title": "Task2",
+      "url": "/2025/03/14/task2/",
+      "source": "blog/content/task2.html",
+      "date": "2025-03-14",
+      "published": "2025-03-14T05:05:08.000Z",
+      "updated": "2025-03-17T03:18:52.957Z",
+      "lang": "en",
+      "tags": [
+        "task"
+      ],
+      "cover": "/home/art/train.webp",
+      "summary_zh": "第四周周末的课程、编程与任务清单。",
+      "summary_en": "The fourth weekend’s coursework, programming and tasks."
+    },
+    {
+      "title": "First Day",
+      "url": "/2025/03/12/First-Day/",
+      "source": "blog/content/first-day.html",
+      "date": "2025-03-12",
+      "published": "2025-03-11T18:24:32.000Z",
+      "updated": "2025-03-12T04:56:29.772Z",
+      "lang": "en",
+      "tags": [
+        "journal"
+      ],
+      "cover": "/home/art/dawn.webp",
+      "summary_zh": "关于第一份任务清单以及域名光年的由来。",
+      "summary_en": "The first task list and the story of the Light-Year domain."
+    },
+    {
+      "title": "Hello World",
+      "url": "/2025/03/12/hello-world/",
+      "source": "blog/content/hello-world.html",
+      "date": "2025-03-12",
+      "published": "2025-03-11T17:03:57.574Z",
+      "updated": "2025-03-11T17:03:57.576Z",
+      "lang": "en",
+      "tags": [],
+      "cover": "/home/art/terminal.webp",
+      "summary_zh": "保留建站之初的示例文章，现已不再用于部署。",
+      "summary_en": "The original starter post, retained as a historical artifact."
+    }
+  ],
+  "pages": [
+    {
+      "title": "second page",
+      "url": "/second-page/index.html",
+      "source": "blog/content/legacy-second-page.html",
+      "date": "2025-04-01",
+      "lang": "en",
+      "tags": [],
+      "cover": "/home/art/dawn.webp",
+      "summary_zh": "历史页面，保留原内容。",
+      "summary_en": "An archived page with its original content."
+    },
+    {
+      "title": "daily routine",
+      "url": "/second-page/daily-routine.html",
+      "source": "blog/content/legacy-daily-routine.html",
+      "date": "2025-04-01",
+      "lang": "en",
+      "tags": [],
+      "cover": "/home/art/dawn.webp",
+      "summary_zh": "历史页面，保留原内容。",
+      "summary_en": "An archived page with its original content."
+    }
+  ]
+}

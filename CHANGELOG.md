@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Static blog migration
+- Migrated four original posts and two legacy pages to a responsive independent blog, with original text, dates, anchors and URLs retained, plus local full-text search, bilingual interface, tags/archive and feed.
+- Added editable HTML bodies, JSON catalog, dependency-free static generator and automated tests. Old theme assets are not loaded; public asset paths are retained for compatibility.
+- Pages serves the site directly; Netlify account linkage has not been changed.
+
 ## 2026-12-29 — Foundation audit and planning
 - Documented the current static Pages architecture, route inventory, preservation requirements and phased roadmap.
 - Audited 18 HTML files at `5f92decf`, including a static link-path scan; identified missing legacy favicon. No application code, DNS record or production domain settings were changed by this documentation update.
