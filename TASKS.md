@@ -8,7 +8,8 @@
 ## Next
 - [ ] Verify actual live root/www HTTP status, page content, TLS and canonical behavior; check existing routes on desktop and mobile.
 - [ ] Verify if an existing Career workbench exists elsewhere before building; do not publish personal data.
-- [ ] Fix legacy favicon references and add an automated static link test; test all existing entry pages and keep redirects/post URLs.
+- [x] Replace Hexo theme references (including missing favicon), keep original article URLs and add a static link test.
+- [ ] Confirm deployment and Netlify project/repository linkage before disconnecting any legacy service.
 - [ ] Establish one shared navigation/design and accessible bilingual controls without breaking existing apps.
 - [ ] Confirm DNS/Pages configuration and token via a minimal read-only secret-backed check. Do not alter DNS until target services are provisioned and tested.
 - [ ] Build public Career and Learn route MVPs; choose safe state storage and test import/export or authentication before adding private functionality.
