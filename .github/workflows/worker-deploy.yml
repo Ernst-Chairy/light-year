@@ -1,0 +1,26 @@
+name: Update Light-Year public edge router
+on:
+  push:
+    branches: [main]
+    paths:
+      - infra/subdomain-router.mjs
+permissions:
+  contents: read
+concurrency:
+  group: light-year-edge-router
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Guard exact existing routes and deploy tested router code
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN_SCRIPTS: ${{ secrets.CLOUDFLARE_API_TOKEN_SCRIPTS }}
+          PREVIOUS_MAIN_SHA: ${{ github.event.before }}
+        run: python infra/deploy_subdomain_router.py

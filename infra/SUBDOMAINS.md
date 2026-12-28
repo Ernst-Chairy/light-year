@@ -7,7 +7,7 @@ The previous `universe` and `epoch` entries were HTTP redirects. A narrowly rout
 | journal.light-year.space | /blog/ and dated articles |
 | explore.light-year.space | /explore/ and interaction pages |
 | projects.light-year.space | /projects/ |
-| learn.light-year.space | /learn/ |
+| learn.light-year.space | /learn/ catalogue; /non-life/ maps to /learn/non-life/ |
 | universe.light-year.space | /universe/ |
 | epoch.light-year.space | /epoch/ |
 
@@ -18,6 +18,10 @@ The previous `universe` and `epoch` entries were HTTP redirects. A narrowly rout
 - All six exact host routes are active. Previous universe/epoch Single Redirect rules are disabled, not deleted, to retain rollback options. Root/www DNS, DNSSEC and billing were unchanged. No wildcard route was configured.
 - Deployment uses the separately scoped GitHub Actions secret `CLOUDFLARE_API_TOKEN_SCRIPTS`. Never expose credentials in logs or source. Existing DNS token is separate. See [Cloudflare Workers authorization](https://developers.cloudflare.com/workers/authorization/workers/) and [route configuration](https://developers.cloudflare.com/workers/configuration/routing/routes/).
 - Browser localStorage is scoped per hostname. Language preference, passport stamps and other progress are not automatically migrated or synchronized. Visitors retain access to the legacy Pages paths if they need previous local state.
+
+## Learn route cutover
+
+The portal branch adds exact public course path `/non-life/`, mapping to `/learn/non-life/`, plus the two course UI assets and their legacy origin paths. Other unpublished course routes and unrelated repository paths remain blocked. Publish the catalogue and course branch together, then deploy code-only router update to the already configured Worker; keep all six host routes unchanged. Verify `/non-life/`, `/non-life/course.css`, `/non-life/course.js`, and negative paths using `node infra/subdomain-router.test.mjs` and `python scripts/test_subdomains_live.py --browser` after deployment. Existing portal fragments like `#modules` and `#sprint` redirect into the course in browser JavaScript. No DNS changes are needed.
 
 ## Review and rollback sequence for future changes
 

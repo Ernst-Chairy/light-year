@@ -8,7 +8,7 @@ HOSTS = {
     "journal": ("/?topic=journal&date=2025", "blog-topic", "/blog/blog.js"),
     "explore": ("/", "data-passport", "/lab/shared.js"),
     "projects": ("/", "Victoria Epoch", "/home/home.css"),
-    "learn": ("/", "claim-calc", "/learn/learn.js"),
+    "learn": ("/", "open-course", "/learn/portal.js"),
     "universe": ("/", "planet-search", "/universe/atlas.js"),
     "epoch": ("/", "era-btn", "/epoch/atlas.js"),
 }
@@ -44,6 +44,10 @@ def main():
         if chosen is None: chosen=next(iter(assets.assets),fallback)
         fetch(host,chosen)
         print(f"{host}: retained hostname, 200, routing header and public asset OK")
+    fetch("learn","/non-life/",marker="claim-calc",expected_type="text/html")
+    fetch("learn","/non-life/course.css")
+    fetch("learn","/non-life/course.js")
+    print("learn: pretty course path and both exact child assets OK")
     if options.browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
@@ -59,7 +63,17 @@ def main():
             assert page.locator(".journal-card:visible").count()>1
             assert urlsplit(page.url).hostname=="journal.light-year.space"
             page.goto("https://learn.light-year.space/")
+            assert page.locator(".course-card[data-status=available]").count()==1
+            assert page.locator(".course-card.planned").count()>=6
+            assert page.locator(".course-card.planned a").count()==0
+            page.locator("#open-course").click()
+            page.wait_for_url("https://learn.light-year.space/non-life/")
             assert page.locator(".course:visible").count()==12
+            assert page.locator(".practice-card").count()>=36
+            assert page.locator(".visual-chart").count()>=5
+            before=page.locator("#chart-lambda-out").inner_text()
+            page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
+            assert page.locator("#chart-lambda-out").inner_text()!=before
             page.locator("#claim-calc button").click()
             assert page.locator("#claim-out").inner_text()=="600.00"
             assert urlsplit(page.url).hostname=="learn.light-year.space"

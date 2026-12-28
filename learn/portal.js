@@ -1,0 +1,21 @@
+(() => {
+  'use strict';
+  const key='light-year.language';
+  const button=document.getElementById('language');
+  const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent,el.dataset.en]);
+  const host=location.hostname;
+  const isPublic=host==='learn.light-year.space'||host==='www.light-year.space'||host==='light-year.space';
+  const course=isPublic?'https://learn.light-year.space/non-life/':'/learn/non-life/';
+  document.querySelectorAll('[data-course-link]').forEach(a=>{a.href=course});
+  const legacy=new Set(['#overview','#modules','#normal','#lab','#practice','#sprint']);
+  function legacyRoute(){if(legacy.has(location.hash))location.replace(course+location.hash);}
+  window.addEventListener('hashchange',legacyRoute);
+  legacyRoute();
+  let english=false;
+  function useLanguage(value){english=value;document.documentElement.lang=value?'en':'zh-CN';for(const [el,zh,en] of labels)el.textContent=value?en:zh;button.textContent=value?'中':'EN';button.setAttribute('aria-label',value?'切换为中文':'Switch to English');}
+  function readLanguage(){try{return localStorage.getItem(key)==='en';}catch{return false;}}
+  button.addEventListener('click',()=>{useLanguage(!english);try{localStorage.setItem(key,document.documentElement.lang);}catch{}});
+  window.addEventListener('pageshow',()=>useLanguage(readLanguage()));
+  window.addEventListener('storage',e=>{if(e.key===key)useLanguage(readLanguage());});
+  useLanguage(readLanguage());
+})();

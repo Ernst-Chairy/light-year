@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - name: Check generated files and links
         run: python scripts/test_blog.py
+      - name: Check edge router mapping
+        run: node infra/subdomain-router.test.mjs
       - name: Install browser test dependency
         run: |
           python -m pip install playwright==1.51.0

@@ -9,11 +9,14 @@ export const destinations = {
 const shared = /^\/(?:home|lab|css|js|fancybox|favicon\.ico)\//;
 const journalPaths = /^\/(?:20\d\d\/|archives\/|tags\/|second-page\/)/;
 const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
+const learnOriginPaths = /^\/learn\/(?:index\.html|portal\.css|portal\.js|learn\.css|learn\.js|non-life(?:\/(?:index\.html|course\.css|course\.js)?)?)?$/;
+const learnCoursePaths = /^\/non-life(?:\/(?:index\.html|course\.css|course\.js)?)?$/;
 
 function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
+  if (key === "learn") return learnOriginPaths.test(path);
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
     (key === "explore" && explorePaths.test(path));
@@ -24,6 +27,14 @@ export function originPath(key, pathname) {
   if (pathname === "/") return destinations[key];
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
   if (shared.test(pathname)) return pathname;
+  if (key === "learn") {
+    // Only the published portal and the exact non-life course assets are routed.
+    // Existing /learn/ paths remain valid; the public pretty path is /non-life/.
+    if (learnCoursePaths.test(pathname)) return "/learn" + (pathname === "/non-life" ? "/non-life/" : pathname);
+    if (learnOriginPaths.test(pathname)) return pathname === "/learn/non-life" ? pathname + "/" : pathname;
+    if (["/portal.css","/portal.js","/learn.css","/learn.js"].includes(pathname)) return "/learn" + pathname;
+    return null;
+  }
   // Collection landing pages share exactly these two public UI assets.
   if ((key === "explore" || key === "projects") && ["/blog/blog.css","/blog/blog.js"].includes(pathname)) return pathname;
   if (allowedPagePath(key, pathname)) {
@@ -45,7 +56,11 @@ export function visitorUrl(value, originBase) {
   const key = Object.keys(destinations).find(k => allowedPagePath(k, link.pathname));
   if (key) {
     link.hostname = key + "." + DOMAIN;
-    if (link.pathname === destinations[key]) link.pathname = "/";
+    if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html")) link.pathname = "/";
+    else if (key === "learn" && link.pathname.startsWith("/learn/non-life")) {
+      link.pathname = link.pathname.slice("/learn".length);
+      if (["/non-life","/non-life/index.html"].includes(link.pathname)) link.pathname = "/non-life/";
+    }
   } else link.hostname = "www." + DOMAIN;
   return link.href;
 }
