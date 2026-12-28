@@ -172,6 +172,9 @@ try:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
+            if path=="/about/":
+                image=page.locator(".about-portrait img")
+                assert image.is_visible() and image.evaluate("(img)=>img.complete && img.naturalWidth===960 && img.naturalHeight===960")
     page.set_viewport_size({"width":390,"height":844})
     page.goto(url+"/universe/")
     page.evaluate("localStorage.setItem('light-year.language','zh-CN')")

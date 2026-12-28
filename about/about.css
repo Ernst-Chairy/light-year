@@ -1,7 +1,10 @@
 .about-main{padding-top:0!important}
-.about-cover{min-height:clamp(320px,50vh,470px);display:flex;align-items:end;background:linear-gradient(90deg,#080e1de9 0%,#080e1d91 60%,#080e1d3b),url("/home/art/light-year.webp") center 43%/cover;border-bottom:1px solid var(--line)}
-.about-cover-inner{width:min(1120px,calc(100% - 48px));margin-inline:auto;padding:clamp(30px,6vw,72px) 0}
-.about-cover .back-link{margin:0 0 30px}
+.about-cover{min-height:clamp(390px,57vh,560px);display:flex;align-items:center;background:linear-gradient(90deg,#080e1de9 0%,#080e1d91 60%,#080e1d3b),url("/home/art/light-year.webp") center 43%/cover;border-bottom:1px solid var(--line)}
+.about-cover-inner{width:min(1120px,calc(100% - 48px));margin-inline:auto;padding:clamp(26px,4.5vw,58px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,360px);grid-template-areas:"back back" "intro portrait";gap:clamp(20px,4vw,48px);align-items:center}
+.about-cover .back-link{grid-area:back;margin:0;justify-self:start}
+.about-intro{grid-area:intro;min-width:0}
+.about-portrait{grid-area:portrait;width:100%;max-width:360px;margin:0;justify-self:end;padding:7px;border:1px solid #dfbf8277;border-radius:20px;background:linear-gradient(135deg,#c7a5632a,#0b1429b0);box-shadow:0 22px 65px #0008}
+.about-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:13px}
 .about-cover h1{font:400 clamp(2.4rem,7vw,5.8rem)/1.1 var(--display);margin:14px 0;max-width:17ch;text-wrap:balance}
 .about-cover h1:lang(zh-CN){font:500 clamp(2rem,6vw,4rem)/1.23 var(--reading)}
 .about-cover blockquote{margin:15px 0 0;color:var(--gold);font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;max-width:42ch}
@@ -13,4 +16,4 @@
 .about-first:hover{border-color:var(--gold)}
 .about-first small{display:block;color:var(--muted);font-size:.82rem}
 .about-first strong{display:block;font:400 2rem var(--display)}
-@media(max-width:760px){.about-cover-inner{width:calc(100% - 32px)}.about-cover{min-height:300px}}
+@media(max-width:760px){.about-cover-inner{width:calc(100% - 32px);grid-template-columns:minmax(0,1fr);grid-template-areas:"back" "portrait" "intro";gap:24px;padding-block:24px 38px}.about-cover{min-height:0}.about-portrait{justify-self:center;max-width:min(76vw,310px)}.about-intro{text-align:center}.about-cover h1,.about-cover blockquote{margin-inline:auto}}
