@@ -1,4 +1,4 @@
-// Deployment candidate only. GitHub Pages remains the only origin.
+// Active host-retaining static router. GitHub Pages remains the only origin.
 // A route must be configured for an exact host before this router is used.
 const DOMAIN = "light-year.space";
 const ORIGIN = "https://www." + DOMAIN;
@@ -24,6 +24,8 @@ export function originPath(key, pathname) {
   if (pathname === "/") return destinations[key];
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
   if (shared.test(pathname)) return pathname;
+  // Collection landing pages share exactly these two public UI assets.
+  if ((key === "explore" || key === "projects") && ["/blog/blog.css","/blog/blog.js"].includes(pathname)) return pathname;
   if (allowedPagePath(key, pathname)) {
     // Do not publish internal raw content source or metadata on journal host.
     if (pathname.startsWith("/blog/content/") || pathname === "/blog/posts.json") return null;

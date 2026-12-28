@@ -120,8 +120,14 @@
     image: $('img', link).getAttribute('src'),
     external: link.target === '_blank'
   }));
-  projects.push({ path: '/learn/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'非寿险 精算 保险 概率 贝叶斯 统计 信度 actuarial non-life insurance probability credibility Bayesian', desc:{zh:'非寿险精算复习和原创练习',en:'Non-life actuarial study and practice'},image:'/home/art/study.webp' });
+  projects.push({ path: 'https://learn.light-year.space/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'非寿险 精算 保险 概率 贝叶斯 统计 信度 actuarial non-life insurance probability credibility Bayesian', desc:{zh:'非寿险精算复习和原创练习',en:'Non-life actuarial study and practice'},image:'/home/art/study.webp' });
+  projects.push({path:'/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
   let entries = original;
+
+  function articleHref(path) {
+    return ['light-year.space','www.light-year.space'].includes(location.hostname) && /^\/(20\d\d\/|second-page\/)/.test(path)
+      ? 'https://journal.light-year.space' + path : path;
+  }
 
   function updateResults() {
     const query = input.value.toLowerCase().trim().split(/\s+/);
@@ -138,7 +144,7 @@
     const matches = document.createDocumentFragment();
     for (const item of filtered) {
       const link = document.createElement('a');
-      link.href = item.path;
+      link.href = articleHref(item.path);
       if (item.external) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -218,7 +224,7 @@
         item.title.en === original[i].title.en && item.date === original[i].date)) return;
     const cards = firstThree.map(item => {
       const card = list.firstElementChild.cloneNode(true);
-      card.href = item.path;
+      card.href = articleHref(item.path);
       $('img', card).src = item.image;
       $('time', card).dateTime = item.date;
       $('time', card).textContent = item.date.replaceAll('-', '.');
@@ -238,7 +244,7 @@
     const url = new URL(raw, location.href);
     if (!['http:', 'https:'].includes(url.protocol)) return null;
     if (url.origin !== location.origin &&
-        !['www.light-year.space', 'light-year.space'].includes(url.hostname)) return null;
+        !['www.light-year.space', 'light-year.space', 'journal.light-year.space'].includes(url.hostname)) return null;
     if (url.pathname.startsWith('//')) return null;
     return url.pathname;
   }
