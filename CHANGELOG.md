@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — Learning catalogue and course routes
+
+- Replaced the Learn landing page with a bilingual course catalogue, realistic learning roadmap and small-session study routine; planned language, technical and research topics are labeled as plans, not published courses.
+- Moved non-life actuarial study to the independent `/learn/non-life/` route, with pretty public `/non-life/` path and compatibility for legacy course fragments.
+- Added a narrow allowlist for Learn portal and course resources plus offline and optional live browser regression checks. Deploy and verify the router with the course files before reporting the public course route live.
+
 ## 2026-12-29 — Verified subdomain cutover and About page
 
 - All six collection hosts passed public HTTPS verification (HTTP 200, matching routing header, final hostname retained). The existing exact host routes serve the GitHub Pages collections without redirects; earlier universe/epoch redirects are disabled, not deleted. DNSSEC and root/www settings are unchanged.

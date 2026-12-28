@@ -9,7 +9,8 @@ Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee
 | /blog/, /2024/…, /2025/…, /2026/… | Static journal: four preserved original posts, eight publicly suitable AI-assisted retrospectives and two legacy pages; search, category and chronology controls precede all entries |
 | /archives/, /tags/ | Legacy URL compatibility only; lightweight redirects to filtered journal views canonical to /blog/, not duplicate navigation destinations |
 | /explore/, /projects/ | Dedicated bilingual collection landing pages; home navigation and cards link to them |
-| /learn/ | Bilingual non-life actuarial study: 12 modules, reference index, original practice questions, three calculators, local progress |
+| /learn/ | Bilingual course catalogue and general learning roadmap; one available course, explicitly planned future learning areas |
+| /learn/non-life/ | Independent non-life actuarial study, canonical public host path /non-life/; formula library, exercises, visuals, calculators and local progress |
 | /universe/ | Independent bilingual Solar Atlas: solar system, civil launch vehicles, exploration missions and future settlement scenarios; static HTML/CSS/JS |
 | /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; era/region/theme/search filters; separate from the actual Victoria 3 mod |
 | /orrery/, /harbor/, /postcards/ | Three native HTML/CSS/JS interactive apps |
