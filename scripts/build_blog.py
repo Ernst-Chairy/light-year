@@ -6,6 +6,7 @@ Use --check in CI to verify that the committed pages match the sources.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import html
 from html.parser import HTMLParser
 import json
@@ -31,7 +32,7 @@ SERIES = {
     "fusheng": {
         "title": ("浮生录——盛世长歌", "Chronicle of Mortal Lives"),
         "kicker": ("1900 年迄今 · 国 / 世 / 人", "1900 onward · State / Society / Lives"),
-        "description": ("从庚子年起步，在一日、一席谈、一项制度的变迁中写时代的潮汐与人物的命运。以历史的真实为骨、文学的想象为血肉，不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical novel explores the people who seek to shape their era, one day, conversation or institution at a time. History grounds the literary imagination."),
+        "description": ("从庚子年起步，以卷与章展开历史小说：一席谈可以写成一章，一段长久的时代变迁也可以成为一章。历史为骨、文学为血肉，不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical novel unfolds in volumes and chapters, across moments or decades as the story demands. History grounds the literary imagination."),
         "cover": "/home/art/epoch.webp",
     },
 }
@@ -58,11 +59,75 @@ def tag_label(tag):
 def tag_links(tags):
     return "".join(f'<a class="pill" href="/blog/?topic={quote(tag, safe='')}">{tag_label(tag)}</a>' for tag in tags)
 
-def body(p):
+def source_body(p):
     source = (ROOT / p["source"]).resolve()
     if not source.is_relative_to(ROOT / "blog/content"):
         raise ValueError(f"Invalid content path: {p['source']}")
     return source.read_text(encoding="utf-8").strip()
+
+def volume_indexes(posts=None):
+    posts = POSTS if posts is None else posts
+    return sorted((p for p in posts if p.get("series") == "fusheng" and p.get("volume_index")), key=lambda p:p["volume"])
+
+def fusheng_chapters(volume=None, posts=None):
+    posts = POSTS if posts is None else posts
+    return sorted((p for p in posts if p.get("series") == "fusheng" and not p.get("volume_index")
+                   and (volume is None or p["volume"] == volume)),
+                  key=lambda p:(p["volume"],p["chapter"]))
+
+def validate_fusheng(posts):
+    """A well-defined numeric reading sequence and exactly one directory per volume."""
+    indexes, chapters = {}, set()
+    for p in posts:
+        if p.get("series") != "fusheng":
+            if any(k in p for k in ("volume", "volume_index", "volume_title", "chapter")):
+                raise ValueError(f"Volume metadata outside Fusheng: {p['url']}")
+            continue
+        volume = p.get("volume")
+        if type(volume) is not int or volume < 1:
+            raise ValueError(f"Fusheng volume must be a positive integer: {p['url']}")
+        if p.get("volume_index"):
+            if "chapter" in p or not p.get("volume_title") or volume in indexes:
+                raise ValueError(f"Invalid or duplicate volume index: {p['url']}")
+            indexes[volume] = p
+        else:
+            chapter = p.get("chapter")
+            if type(chapter) is not int or chapter < 1 or (volume, chapter) in chapters or not p.get("historical_period"):
+                raise ValueError(f"Invalid or duplicate chapter: {p['url']}")
+            chapters.add((volume,chapter))
+    if any(volume not in indexes for volume, _ in chapters):
+        raise ValueError("Each Fusheng chapter requires a volume index")
+
+def volume_index_for(p):
+    return next(q for q in volume_indexes() if q["volume"] == p["volume"])
+
+def timestamp(value):
+    return datetime.fromisoformat(value.replace("Z","+00:00"))
+
+def effective_updated(p, posts=None):
+    """Directory revision changes with the newest actual date of any included chapter."""
+    times = [p["updated"], p["published"]]
+    if p.get("volume_index"):
+        for chapter in fusheng_chapters(p["volume"], posts):
+            times.extend((chapter["updated"],chapter["published"]))
+    return max(times,key=timestamp)
+
+def volume_directory(p):
+    chapters = fusheng_chapters(p["volume"])
+    heading = i18n("本卷目录","Chapters in this volume")
+    rows = []
+    for c in chapters:
+        rows.append(f"""<li class="volume-chapter" value="{c['chapter']}">
+  <div class="volume-entry-meta"><span class="volume-chapter-n">{i18n(f"第 {c['chapter']} 章",f"Chapter {c['chapter']}")}</span><span>{i18n("历史时间","Historical period")}: {esc(c["historical_period"])}</span></div>
+  <a class="volume-chapter-link" href="{esc(c['url'])}" lang="{esc(c['lang'])}">{esc(c['title'])}</a>
+  <p>{i18n(c["summary_zh"], c["summary_en"])}</p>
+</li>""")
+    listing = f'<ol class="volume-chapters">{"".join(rows)}</ol>' if rows else f'<p>{i18n("本卷的首章尚未刊出。","The first chapter has not yet appeared.")}</p>'
+    return f'<section class="volume-directory" aria-labelledby="volume-chapters-heading"><h2 id="volume-chapters-heading">{heading}</h2><p class="volume-directory-count">{i18n(f"已刊 {len(chapters)} 章，按故事顺序排列。",f"{len(chapters)} published chapters, in narrative order.")}</p>{listing}</section>'
+
+def body(p):
+    markup = source_body(p)
+    return markup + "\n" + volume_directory(p) if p.get("volume_index") else markup
 
 class TextReader(HTMLParser):
     def __init__(self):
@@ -99,7 +164,7 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=6">
+<link rel="stylesheet" href="/blog/blog.css?v=7">
 <script src="/blog/blog.js?v=6" defer></script>
 </head>
 <body class="blog-page">
@@ -136,8 +201,29 @@ def series_url(key):
 def series_entries(key):
     entries = [p for p in POSTS if p.get("series") == key]
     if key == "fusheng":
-        entries.sort(key=lambda p: (p.get("chapter", 999999), p["date"]))
+        entries.sort(key=lambda p: (p["volume"], 0 if p.get("volume_index") else p["chapter"]))
     return entries
+
+def volume_label(p):
+    if p.get("series") != "fusheng":
+        return ""
+    index = volume_index_for(p)
+    if p.get("volume_index"):
+        return f'<span class="pill volume-pill">{i18n(f"卷 {p["volume"]} · 目录",f"Volume {p["volume"]} · Contents")}</span>'
+    return f'<a class="pill volume-pill" href="{esc(index["url"])}">{i18n(f"卷 {p["volume"]} · {index["volume_title"]}",f"Volume {p["volume"]}")}</a>'
+
+def volume_shelf():
+    indexes = volume_indexes()
+    if not indexes: return ""
+    cards = []
+    for index in indexes:
+        n = len(fusheng_chapters(index["volume"]))
+        cards.append(f"""<a class="volume-shelf-card" href="{esc(index['url'])}">
+  <span class="eyebrow">{i18n(f"卷 {index['volume']} · 目录", f"VOLUME {index['volume']} · CONTENTS")}</span>
+  <strong lang="zh-CN">{esc(index['volume_title'])}</strong>
+  <span class="volume-shelf-count">{i18n(f"已刊 {n} 章",f"{n} published chapters")} · {i18n("阅读目录","Open contents")} ↗</span>
+</a>""")
+    return f'<section class="volume-shelf" aria-labelledby="volume-shelf-heading"><h2 id="volume-shelf-heading">{i18n("按卷阅读","Read by volume")}</h2><div class="volume-shelf-grid">{"".join(cards)}</div></section>'
 
 def series_label(p):
     key = p.get("series")
@@ -168,14 +254,14 @@ def card(p, hidden=False):
         context = f'<span>{i18n("历史时间","Historical period")}: {esc(p["historical_period"])}</span>'
     if p.get("evidence_cutoff"):
         context = f'<span>{i18n("资料截至","Evidence through")}: {esc(p["evidence_cutoff"])}</span>'
-    terms = " ".join([p["title"], date, p["published"][:10], p.get("historical_period", ""), p["summary_zh"], p["summary_en"], " ".join(p["tags"]), plain(body(p))])
+    terms = " ".join([p["title"], date, p["published"][:10], p.get("historical_period", ""), p.get("volume_title",""), p["summary_zh"], p["summary_en"], " ".join(p["tags"]), plain(body(p))])
     return f'''<article class="journal-card" data-search="{esc(terms)}" data-topics="{esc(" ".join(p["tags"]) or "__untagged")}" data-date="{esc(date)}"{" hidden" if hidden else ""}>
   <a class="journal-picture" href="{esc(p['url'])}" tabindex="-1" aria-hidden="true"><img src="{esc(p['cover'])}" alt="" loading="lazy" width="718" height="356"></a>
   <div class="journal-details">
-    <div class="micro"><time datetime="{esc(date)}">{esc(date)}</time>{context}{editorial_label(p)}{series_label(p)}{tag_links(p['tags'])}</div>
+    <div class="micro"><time datetime="{esc(date)}">{esc(date)}</time>{context}{editorial_label(p)}{series_label(p)}{volume_label(p)}{tag_links(p['tags'])}</div>
     <h2><a href="{esc(p['url'])}" lang="{esc(p['lang'])}">{esc(p['title'])}</a></h2>
     <p>{i18n(p['summary_zh'],p['summary_en'])}</p>
-    <a class="read-link" href="{esc(p['url'])}">{i18n('阅读全文','Read article')} <span aria-hidden="true">↗</span></a>
+    <a class="read-link" href="{esc(p['url'])}">{i18n("阅读目录","Open contents") if p.get("volume_index") else i18n("阅读全文","Read article")} <span aria-hidden="true">↗</span></a>
   </div>
 </article>'''
 
@@ -192,8 +278,12 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     if any(not p["tags"] for p in scoped_posts):
         topics += option("__untagged", "其他记录", "Other entries", selected_topic)
     default_order = "oldest" if series == "fusheng" else "latest"
-    sorts = option("latest", "最新 → 最早", "Latest → Oldest", default_order)
-    sorts += option("oldest", "最早 → 最新", "Oldest → Latest", default_order)
+    if series == "fusheng":
+        sorts = option("oldest", "卷章正序", "Narrative order", default_order)
+        sorts += option("latest", "卷章倒序", "Reverse narrative order", default_order)
+    else:
+        sorts = option("latest", "最新 → 最早", "Latest → Oldest", default_order)
+        sorts += option("oldest", "最早 → 最新", "Oldest → Latest", default_order)
     selected_urls = {p["url"] for p in entries}
     back = f'<a class="back-link" href="/blog/">← {i18n("全部日志","All journal entries")}</a>' if series else ''
     route = series_url(series) if series else ""
@@ -203,11 +293,13 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
         return layout(f"{zh} / {en}", subtitle[1], url,
             f'<section class="series-heading">{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1><p class="lead">{i18n(*subtitle)}</p></section>{pending}{series_nav(series)}', section=series)
 
+    shelf = volume_shelf() if series == "fusheng" else ""
     content = f"""<section class="journal-intro">
   <div>{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1>
   <p class="lead">{i18n(*subtitle)}</p></div>
   <div class="journal-count"><strong id="journal-total">{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
 </section>
+{shelf}
 <section aria-label="Posts" class="journal-listing">
   <div class="search-panel filter-panel" data-default-topic="{esc(selected_topic)}" data-default-date="{esc(selected_date)}" data-default-order="{default_order}" data-route="{esc(route)}">
     <div class="filter-grid">
@@ -231,17 +323,20 @@ def article(p, index=None):
     other = ""
     if index is not None:
         adjacent = []
-        collection = series_entries(p["series"]) if p.get("series") else POSTS
-        index = collection.index(p)
+        collection = fusheng_chapters() if p.get("series") == "fusheng" else (series_entries(p["series"]) if p.get("series") else POSTS)
+        index = collection.index(p) if not p.get("volume_index") else None
         if p.get("series") == "fusheng":
             labels = [(-1, ("上一章", "Previous chapter")), (1, ("下一章", "Next chapter"))]
         else:
             labels = [(-1, ("上一篇（更新）", "Newer entry")), (1, ("下一篇（更早）", "Older entry"))]
-        for offset, label in labels:
+        for offset, label in labels if index is not None else []:
             n = index+offset
             if 0<=n<len(collection):
                 q=collection[n]
                 adjacent.append(f'<a href="{esc(q["url"])}">{i18n(*label)}<strong lang="{esc(q["lang"])}">{esc(q["title"])}</strong></a>')
+        if p.get("series") == "fusheng" and not p.get("volume_index"):
+            directory = volume_index_for(p)
+            adjacent.append(f'<a class="article-volume-index" href="{esc(directory["url"])}">{i18n("本卷目录","Volume contents")}<strong lang="zh-CN">{esc(directory["volume_title"])}</strong></a>')
         if p.get("series"):
             adjacent.append(f'<a href="{series_url(p["series"])}">{i18n("专题目录","Series index")}<strong>{i18n(*SERIES[p["series"]]["title"])}</strong></a>')
         other = '<nav class="article-adjacent" aria-label="Adjacent articles">'+"".join(adjacent)+"</nav>"
@@ -254,7 +349,12 @@ def article(p, index=None):
     if p.get("series"):
         dates = f'{i18n("发布日期","Publication date")}: <time itemprop="datePublished" datetime="{esc(p["published"])}">{esc(p["date"])}</time>'
         if p["series"] == "fusheng":
-            note = i18n("AI 协助创作与编辑的历史文学专题。史实、分析与文学虚构按正文标注；语言切换仅影响界面。","A historical-literary series developed with AI assistance. Historical facts, interpretation and fictional scenes are labelled in the text; language switching changes the interface only.")
+            if p.get("volume_index"):
+                update = effective_updated(p)
+                dates += f' · {i18n("目录更新","Contents updated")}: <time itemprop="dateModified" datetime="{esc(update)}">{esc(update[:16].replace("T"," "))}</time>'
+                note = i18n("本篇是卷目录，不是故事章节。目录随本卷实际刊发的章节自动更新，语言切换仅影响界面与双语摘要。","A volume directory, not a narrative chapter. It updates from the chapters actually published; language switching changes the interface and bilingual summaries.")
+            else:
+                note = i18n("AI 协助创作与编辑的历史文学专题。史实、分析与文学虚构按正文标注；语言切换仅影响界面。","A historical-literary series developed with AI assistance. Historical facts, interpretation and fictional scenes are labelled in the text; language switching changes the interface only.")
             if p.get("historical_period"):
                 dates += f' · {i18n("历史时间","Historical period")}: {esc(p["historical_period"])}'
         else:
@@ -277,12 +377,13 @@ def article(p, index=None):
     content = f'''<article class="journal-article" data-article-theme="{esc(theme)}" itemscope itemtype="https://schema.org/BlogPosting">
   <a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>
 {f'<a class="back-link series-back" href="{series_url(p["series"])}">← {i18n(*SERIES[p["series"]]["title"])}</a>' if p.get("series") else ""}
+{f'<a class="back-link series-back volume-back" href="{esc(volume_index_for(p)["url"])}">← {i18n("本卷目录","Volume contents")}</a>' if p.get("series") == "fusheng" and not p.get("volume_index") else ""}
   <header class="article-hero">
     <div class="article-hero-copy">
       <p class="eyebrow">LIGHT-YEAR / JOURNAL {f" / {esc(SERIES[p['series']]['title'][1].upper())}" if p.get("series") else ""}</p>
       <h1 itemprop="headline" lang="{esc(p["lang"])}">{esc(p["title"])}</h1>
       <p class="article-deck">{i18n(p["summary_zh"],p["summary_en"])}</p>
-      <div class="micro">{dates}{series_label(p)}{tag_links(p["tags"])}</div>
+      <div class="micro">{dates}{series_label(p)}{volume_label(p)}{tag_links(p["tags"])}</div>
       <p class="article-estimate">{i18n(f"约 {minutes} 分钟阅读", f"About {minutes} min read")}</p>
     </div>
     <figure class="article-cover"><img src="{esc(p["cover"])}" alt="" width="1400" height="788" fetchpriority="high">{f"<figcaption>{art_caption}</figcaption>" if art_caption else ""}</figure>
@@ -323,7 +424,7 @@ def atom():
     node(r,"subtitle","All in Universe")
     node(r,"link",href=SITE+"/atom.xml",rel="self")
     node(r,"link",href=SITE+"/")
-    node(r,"updated",max(p["updated"] for p in POSTS))
+    node(r,"updated",max((effective_updated(p) for p in POSTS),key=timestamp))
     node(r,"id",SITE+"/")
     node(node(r,"author"),"name","Isaac Cheney")
     node(r,"generator","Light-Year static blog")
@@ -333,13 +434,19 @@ def atom():
         node(e,"link",href=JOURNAL+p["url"])
         node(e,"id",SITE+p["url"])
         node(e,"published",p["published"])
-        node(e,"updated",p["updated"])
+        node(e,"updated",effective_updated(p))
         source_ns="https://light-year.space/ns/editorial"
         ET.register_namespace("ly", source_ns)
         ET.SubElement(e,f"{{{source_ns}}}summaryZh").text=p["summary_zh"]
         ET.SubElement(e,f"{{{source_ns}}}cover").text=p["cover"]
         if p.get("series"):
             ET.SubElement(e,f"{{{source_ns}}}series").text=p["series"]
+            if p.get("series") == "fusheng":
+                ET.SubElement(e,f"{{{source_ns}}}volume").text=str(p["volume"])
+                if p.get("volume_index"):
+                    ET.SubElement(e,f"{{{source_ns}}}volumeIndex").text="true"
+                else:
+                    ET.SubElement(e,f"{{{source_ns}}}chapter").text=str(p["chapter"])
             if p.get("historical_period"):
                 ET.SubElement(e,f"{{{source_ns}}}historicalPeriod").text=p["historical_period"]
             if p.get("evidence_cutoff"):
@@ -379,6 +486,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
     opts=parser.parse_args()
+    validate_fusheng(POSTS)
     routes = {"/blog/":listing(POSTS,"光年日志","Light-Year Journal","/blog/"),
               "/archives/":legacy_listing("/blog/")}
     for key, series in SERIES.items():

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Seventeen years of possibility
+
+- Fusheng chapter 2, 《十七年之约》, follows the 1901 reform edict and Jiang-Chu education memorial across Beijing and Jiangning; new original artwork and source notes distinguish history from fictional characters.
+- Added a public continuity index of established characters and historical chronology for future chapters.
+
 ## 2026-12-29 — About portrait
 
 - Added Isaac’s newly supplied avatar as a responsive, uncropped WebP portrait. Preserved the existing introduction and quote, with a dedicated frame fitting the starry aesthetic.

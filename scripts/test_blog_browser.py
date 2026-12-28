@@ -51,11 +51,40 @@ try:
         assert page.locator("html").get_attribute("lang")=="en"
         page.locator(".journal-details h2 a").first.click()
         assert page.locator(".series-back").is_visible()
-        assert page.locator(".original-note").inner_text().startswith(("A historical-literary series","An AI-assisted"))
+        assert page.locator(".original-note").inner_text().startswith(("A historical-literary series","An AI-assisted","A volume directory"))
         page.locator(".series-back").click()
         page.wait_for_url("**"+path)
         assert page.locator("html").get_attribute("lang")=="en"
         page.locator("#blog-language").click()
+    page.goto(url+"/blog/fusheng/")
+    volumes=sorted((p for p in catalog if p.get("volume_index")),key=lambda p:p["volume"])
+    chapters=sorted((p for p in catalog if p.get("series")=="fusheng" and not p.get("volume_index")),key=lambda p:(p["volume"],p["chapter"]))
+    assert page.locator(".volume-shelf-card").count()==len(volumes)
+    narrative=sorted([p for p in catalog if p.get("series")=="fusheng"],key=lambda p:(p["volume"],0 if p.get("volume_index") else p["chapter"]))
+    expected_order=[p["url"] for p in narrative]
+    assert page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")==expected_order
+    page.locator("#blog-sort").select_option("latest")
+    assert page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")==list(reversed(expected_order))
+    page.locator("#blog-reset").click()
+    for index in volumes:
+        page.goto(url+"/blog/fusheng/")
+        shelf=page.locator(f'.volume-shelf-card[href="{index["url"]}"]')
+        assert shelf.is_visible()
+        shelf.click()
+        page.wait_for_url("**"+index["url"])
+        expected=[p for p in chapters if p["volume"]==index["volume"]]
+        assert page.locator(".volume-chapter-link").evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==[p["url"] for p in expected]
+        assert "目录更新" in page.locator(".article-hero .micro").inner_text()
+        page.locator("#blog-language").click()
+        assert "Contents updated" in page.locator(".article-hero .micro").inner_text()
+        assert "not a narrative chapter" in page.locator(".original-note").inner_text()
+        page.locator("#blog-language").click()
+        if expected:
+            page.locator(".volume-chapter-link").first.click()
+            page.wait_for_url("**"+expected[0]["url"])
+            assert page.locator(".volume-back").get_attribute("href")==index["url"]
+            page.locator(".volume-back").click()
+            page.wait_for_url("**"+index["url"])
     page.goto(url+"/blog/")
     nav=page.locator(".blog-header nav a")
     assert nav.count()==4
@@ -129,7 +158,7 @@ try:
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
