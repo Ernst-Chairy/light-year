@@ -9,6 +9,8 @@ import argparse
 import html
 from html.parser import HTMLParser
 import json
+import math
+import re
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
@@ -76,8 +78,8 @@ def plain(markup):
 
 def layout(title, description, url, content, *, section="blog", article=False):
     canonical = JOURNAL + ("/" if url == "/blog/" else url)
-    nav = [(SITE + "/", "首页", "Home", "home"), (JOURNAL + "/", "博客", "Blog", "blog"),
-           ("https://explore.light-year.space/", "探索", "Explore", "explore"), ("https://projects.light-year.space/", "项目", "Projects", "projects"), ("https://learn.light-year.space/", "学习", "Learn", "learn"), (SITE + "/about/", "关于", "About", "about")]
+    nav = [(SITE + "/", "主站", "Home", "home"), ("/blog/", "博客文章", "Articles", "blog"),
+           ("/blog/observations/", "社会观察", "Observations", "observations"), ("/blog/fusheng/", "浮生录", "Fusheng", "fusheng")]
     links = "".join(
         f'<a href="{href}"' + (' aria-current="page"' if active == section else '') +
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
@@ -97,14 +99,14 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=4">
-<script src="/blog/blog.js?v=4" defer></script>
+<link rel="stylesheet" href="/blog/blog.css?v=6">
+<script src="/blog/blog.js?v=6" defer></script>
 </head>
 <body class="blog-page">
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="{SITE}/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
-  <nav aria-label="Navigation">{links}<a href="/atom.xml">RSS</a></nav>
+  <nav aria-label="Navigation">{links}</nav>
   <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
 </div></header>
 <main id="main" class="blog-wrap">
@@ -183,48 +185,47 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     selected_date = next((period for period in sorted({chronology_date(p)[:4] for p in POSTS} | {chronology_date(p)[:7] for p in POSTS}) if "/archives/" + period.replace("-", "/") + "/" == url), "")
     scoped_posts = entries if series else POSTS
     scoped_tags = sorted({tag for p in scoped_posts for tag in p["tags"]}, key=str.casefold)
-    periods = sorted({chronology_date(p)[:4] for p in scoped_posts} | {chronology_date(p)[:7] for p in scoped_posts}, reverse=True)
     def option(value, zh, en, selected):
         return f'<option value="{esc(value)}" data-en="{esc(en)}"{" selected" if selected == value else ""}>{esc(zh)}</option>'
-    topics = option("", "全部分类", "All topics", selected_topic)
+    topics = option("", "所有标签", "All tags", selected_topic)
     topics += "".join(option(tag, *TAG_NAMES.get(tag, (tag, tag)), selected_topic) for tag in scoped_tags)
     if any(not p["tags"] for p in scoped_posts):
         topics += option("__untagged", "其他记录", "Other entries", selected_topic)
-    dates = option("", "全部日期", "All dates", selected_date)
-    dates += "".join(option(period, period, period, selected_date) for period in periods)
+    default_order = "oldest" if series == "fusheng" else "latest"
+    sorts = option("latest", "最新 → 最早", "Latest → Oldest", default_order)
+    sorts += option("oldest", "最早 → 最新", "Oldest → Latest", default_order)
     selected_urls = {p["url"] for p in entries}
     back = f'<a class="back-link" href="/blog/">← {i18n("全部日志","All journal entries")}</a>' if series else ''
     route = series_url(series) if series else ""
     pending = f'<p class="series-pending" role="status">{i18n("首篇正在筹备；待查证与编辑完成后再刊出。","The first entry is pending research and editorial review.")}</p>' if series and not entries else ""
     series_intro = f'<p class="eyebrow">{i18n(*SERIES[series]["kicker"])}</p>' if series else ""
-    nav = series_nav(series) if not series else ""
     if series and not entries:
         return layout(f"{zh} / {en}", subtitle[1], url,
-            f'<section class="series-heading">{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1><p class="lead">{i18n(*subtitle)}</p></section>{pending}{series_nav(series)}')
+            f'<section class="series-heading">{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1><p class="lead">{i18n(*subtitle)}</p></section>{pending}{series_nav(series)}', section=series)
 
     content = f"""<section class="journal-intro">
   <div>{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1>
   <p class="lead">{i18n(*subtitle)}</p></div>
   <div class="journal-count"><strong id="journal-total">{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
 </section>
-{nav}
 <section aria-label="Posts" class="journal-listing">
-  <div class="search-panel filter-panel" data-default-topic="{esc(selected_topic)}" data-default-date="{esc(selected_date)}" data-route="{esc(route)}">
+  <div class="search-panel filter-panel" data-default-topic="{esc(selected_topic)}" data-default-date="{esc(selected_date)}" data-default-order="{default_order}" data-route="{esc(route)}">
     <div class="filter-grid">
       <div class="search-field"><label for="blog-search">{i18n('搜索文章','Search articles')}</label>
-      <input id="blog-search" type="search" autocomplete="off" placeholder="标题、日期、正文关键词" data-placeholder-en="Title, date or article text"></div>
-      <div><label for="blog-topic">{i18n('文章分类','Topic')}</label><select id="blog-topic">{topics}</select></div>
-      <div><label for="blog-date">{i18n('按日期归档','By date')}</label><select id="blog-date">{dates}</select></div>
-      <button id="blog-reset" type="button">{i18n('清除筛选','Reset filters')}</button>
+        <div class="search-combined"><input id="blog-search" type="search" autocomplete="off" placeholder="标题、正文、日期…" data-placeholder-en="Title, text, date…">
+          <label class="visually-hidden" for="blog-topic">{i18n('筛选标签','Filter by tag')}</label><select id="blog-topic">{topics}</select>
+        </div>
+      </div>
+      <div class="sort-field"><label for="blog-sort">{i18n('阅读顺序','Reading order')}</label><select id="blog-sort">{sorts}</select></div>
     </div>
-    <div class="filter-status"><p id="search-status" class="micro" role="status">{i18n(f"共 {len(entries)} 篇文章",f"{len(entries)} articles")}</p><a href="/atom.xml" class="read-link">Atom / RSS ↗</a></div>
-    <noscript><p class="micro">{i18n("筛选需要 JavaScript；你仍可直接浏览下方全部文章。","Filters require JavaScript; you can still browse every article below.")}</p><p class="pills"><a class="pill" href="/blog/">{i18n("全部文章","All articles")}</a>{tag_links(TAGS)}{"".join(f'<a class="pill" href="/archives/{period.replace("-","/")}/">{period}</a>' for period in periods)}</p></noscript>
+    <div class="filter-status"><p id="search-status" class="micro" role="status">{i18n(f"共 {len(entries)} 篇文章",f"{len(entries)} articles")}</p><button id="blog-reset" type="button">{i18n('重置','Reset')}</button></div>
+    <noscript><p class="micro">{i18n("搜索与排序需要 JavaScript；你仍可直接阅读下方文章。","Search and sorting require JavaScript; every article remains available below.")}</p></noscript>
   </div>
   <p id="blog-empty" role="status" hidden>{i18n("没有符合条件的文章，请调整筛选。","No articles match. Try adjusting the filters.")}</p>
   <div class="journal-list">{''.join(card(p, p["url"] not in selected_urls) for p in scoped_posts)}</div>
 </section>"""
     # Legacy filtered listings retain the same URL and static fallback; the blog is the canonical collection.
-    return layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section="blog")
+    return layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
 
 def article(p, index=None):
     other = ""
@@ -266,24 +267,49 @@ def article(p, index=None):
     else:
         dates = f'<time itemprop="datePublished" datetime="{esc(p["date"])}">{esc(p["date"])}</time>'
         note = i18n("以下为原文，语言切换仅影响站点界面。","Original article. Language switching changes the interface only.")
-    content = f'''<article class="journal-article" itemscope itemtype="https://schema.org/BlogPosting">
+    markup = body(p)
+    words = plain(markup)
+    chinese = len(re.findall(r"[\u3400-\u9fff]", words))
+    english_words = len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", words))
+    minutes = max(1, math.ceil(chinese/420 + english_words/220))
+    theme = p.get("series") or ("essay" if p.get("editorial") else "original")
+    art_caption = i18n(p["cover_caption_zh"], p["cover_caption_en"]) if p.get("cover_caption_zh") and p.get("cover_caption_en") else ""
+    content = f'''<article class="journal-article" data-article-theme="{esc(theme)}" itemscope itemtype="https://schema.org/BlogPosting">
   <a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>
 {f'<a class="back-link series-back" href="{series_url(p["series"])}">← {i18n(*SERIES[p["series"]]["title"])}</a>' if p.get("series") else ""}
-  <header class="article-hero" style="--cover:url('{esc(p["cover"])}')">
-    <p class="eyebrow">LIGHT-YEAR / JOURNAL</p>
-    <h1 itemprop="headline" lang="{esc(p["lang"])}">{esc(p["title"])}</h1>
-    <div class="micro">{dates}{series_label(p)}{tag_links(p["tags"])}</div>
-  </header>
-  <div class="reading">
-    <p class="original-note">{note}</p>
-{legacy_note}
-    <div itemprop="articleBody" class="article-body" lang="{esc(p["lang"])}">
-{body(p)}
+  <header class="article-hero">
+    <div class="article-hero-copy">
+      <p class="eyebrow">LIGHT-YEAR / JOURNAL {f" / {esc(SERIES[p['series']]['title'][1].upper())}" if p.get("series") else ""}</p>
+      <h1 itemprop="headline" lang="{esc(p["lang"])}">{esc(p["title"])}</h1>
+      <p class="article-deck">{i18n(p["summary_zh"],p["summary_en"])}</p>
+      <div class="micro">{dates}{series_label(p)}{tag_links(p["tags"])}</div>
+      <p class="article-estimate">{i18n(f"约 {minutes} 分钟阅读", f"About {minutes} min read")}</p>
     </div>
-    {other}
+    <figure class="article-cover"><img src="{esc(p["cover"])}" alt="" width="1400" height="788" fetchpriority="high">{f"<figcaption>{art_caption}</figcaption>" if art_caption else ""}</figure>
+  </header>
+  <div class="reading-layout">
+    <aside class="reading-sidebar" hidden>
+      <section class="reading-tools" aria-label="Reading controls">
+        <div class="reading-tools-head"><p class="eyebrow">{i18n("阅读进度","Reading progress")}</p><output id="reading-percent">0%</output></div>
+        <progress id="article-progress" max="100" value="0" aria-label="Reading progress"></progress>
+        <div class="reading-tools-head"><span>{i18n("字号","Text size")}</span>
+          <div class="reading-size" role="group" aria-label="Text size"><button type="button" data-reading-size="small" aria-label="Small text">A−</button><button type="button" data-reading-size="medium" aria-label="Normal text">A</button><button type="button" data-reading-size="large" aria-label="Large text">A+</button></div>
+        </div>
+        <details class="reading-outline" open hidden><summary>{i18n("本篇目录","Contents")}</summary><ol id="article-outline"></ol></details>
+        <button type="button" id="reading-top" class="read-link">{i18n("返回篇首 ↑","Back to top ↑")}</button>
+      </section>
+    </aside>
+    <div class="reading">
+      <p class="original-note">{note}</p>
+{legacy_note}
+      <div itemprop="articleBody" class="article-body" lang="{esc(p["lang"])}">
+{markup}
+      </div>
+      {other}
+    </div>
   </div>
 </article>'''
-    return layout(p["title"], p["summary_en"], p["url"], content, article=True)
+    return layout(p["title"], p["summary_en"], p["url"], content, section=p.get("series") or "blog", article=True)
 
 def atom():
     ns="http://www.w3.org/2005/Atom"
