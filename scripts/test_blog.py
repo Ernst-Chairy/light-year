@@ -65,10 +65,11 @@ def main():
     listing.feed((ROOT/"blog/index.html").read_text(encoding="utf-8"))
     assert {"blog-search","blog-topic","blog-sort","blog-reset","blog-empty"} <= listing.ids.keys()
     assert "blog-date" not in listing.ids
-    assert len(listing.cards)==len(catalogue["posts"])
+    assert len(listing.cards)==sum(not p.get("series") for p in catalogue["posts"])
     assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
     journal=(ROOT/"blog/index.html").read_text(encoding="utf-8")
     for series in ("observations","fusheng"):
+        assert all(p["url"] not in journal for p in catalogue["posts"] if p.get("series")==series)
         route=f"/blog/{series}/"
         assert f'href="{route}"' in journal
         html=(ROOT/route.lstrip("/")/"index.html").read_text(encoding="utf-8")
@@ -103,6 +104,10 @@ def main():
         directory_html=page.split('<section class="volume-directory"',1)[1].split("</section>",1)[0]
         parser.feed('<section class="volume-directory"'+directory_html)
         assert parser.paths==[p["url"] for p in expected]
+        if any(p.get("prologue") for p in expected):
+            assert expected[0]["prologue"] is True and expected[0]["chapter"] == 0
+            assert 'data-en="Prologue">楔子<' in directory_html
+            assert f"楔子及 {sum(not p.get('prologue') for p in expected)} 章" in directory_html
         for chapter in expected:
             assert builder.esc(chapter["title"]) in directory_html and builder.esc(chapter["historical_period"]) in directory_html
             assert builder.esc(chapter["summary_zh"]) in directory_html and builder.esc(chapter["summary_en"]) in directory_html
@@ -126,9 +131,12 @@ def main():
       {"series":"fusheng","volume":1,"volume_index":True,"volume_title":"A","url":"/volume-a/","updated":"2030-01-01T00:00:00Z","published":"2030-01-01T00:00:00Z"}
     ]
     builder.validate_fusheng(synthetic)
+    prologue={**synthetic[2],"chapter":0,"prologue":True,"url":"/prologue/"}
+    builder.validate_fusheng(synthetic+[prologue])
+    assert builder.fusheng_chapters(posts=synthetic+[prologue])[0]["url"]=="/prologue/"
     assert [p["url"] for p in builder.fusheng_chapters(posts=synthetic)]==["/chapter-a1/","/chapter-a2/","/chapter-b/"]
     assert builder.effective_updated(synthetic[-1],synthetic)==synthetic[1]["updated"]
-    for invalid in (synthetic+[synthetic[0]],synthetic[:-1],synthetic+[synthetic[-1]],synthetic+[{**synthetic[0],"chapter":0}]):
+    for invalid in (synthetic+[synthetic[0]],synthetic[:-1],synthetic+[synthetic[-1]],synthetic+[{**synthetic[0],"chapter":0}],synthetic+[{**synthetic[0],"chapter":3,"prologue":True}]):
         try:builder.validate_fusheng(invalid)
         except ValueError:pass
         else:raise AssertionError("Invalid Fusheng catalog accepted")

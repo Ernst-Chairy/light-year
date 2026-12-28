@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — Stars before the first chapter
+
+- Added the original literary prologue 《尚有山河可读》 with its own cover, a permanent article route, and an explicit fiction note. The volume directory and reading sequence place it before chapter 1 without renumbering or counting it as a chapter.
+- Added regression coverage for prologue metadata, directory counts and mobile reading.
+- Renamed the navigation item to Blog / 博客 and kept the three collections independent: lists, searches, tag filters and adjacent article links no longer mix special-series posts with ordinary blog articles. The site-wide Atom feed retains all entries.
+- All three listing pages use a compact header and horizontal filter bar at desktop widths; ordinary blog uses a two-column reading grid on wider screens, retaining a touch-friendly stacked layout on mobile.
+
 ## 2026-12-29 — Seventeen years of possibility
 
 - Fusheng chapter 2, 《十七年之约》, follows the 1901 reform edict and Jiang-Chu education memorial across Beijing and Jiangning; new original artwork and source notes distinguish history from fictional characters.

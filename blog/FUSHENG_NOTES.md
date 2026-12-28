@@ -6,6 +6,7 @@
 
 | 章 | 叙事时间 | 重点空间与问题 |
 | --- | --- | --- |
+| [楔子 · 尚有山河可读](https://journal.light-year.space/2026/12/29/fusheng-prologue/) | 1899 年岁末至 1900 年初 | 虚构海上归乡场景；全书序曲，不指定青年身份，不计入正式章数。 |
 | [第一章 · 十二条与一方御玺](https://journal.light-year.space/2026/12/29/fusheng-1900-the-old-world/) | 1900-12-24 | 北京；递交列强联合照会、外交主体与国家尊严，陆衡的四项关切。 |
 | [第二章 · 十七年之约](https://journal.light-year.space/2026/12/29/fusheng-1901-seventeen-years/) | 1901 年初至夏末 | 北京、江宁；变法上谕、江楚会奏、取士与育才，人才培养需要的时间、经费及机会。 |
 
