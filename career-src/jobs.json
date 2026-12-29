@@ -715,5 +715,59 @@
     "Excel / Office",
     "Business reporting"
   ]
+},
+{
+  "id": "faw-vw-technical-cost-2027",
+  "company": [
+    "一汽-大众",
+    "FAW-Volkswagen"
+  ],
+  "title": [
+    "技术成本类（财务管理）",
+    "Technical cost analysis – financial management"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T01:46:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "location": [
+    "长春；国内岗位，未说明海外派驻",
+    "Changchun; domestic role, no overseas assignment stated"
+  ],
+  "degree": [
+    "国内统招本科及以上2026/2027届；材料、机械、计算机等理工专业优先，另列财务管理、会计",
+    "Mainland full-time bachelor’s degree or higher, 2026 or 2027 graduates; engineering/materials/computing disciplines preferred, with financial management and accounting also listed"
+  ],
+  "work": [
+    "评估新车型材料成本与风险，滚动更新预算预测、成本差异与目标价；分析制造工艺成本及零件对标，支持项目节点、研发费用审核和降本决策。",
+    "Assess new-vehicle material costs and risks, update rolling cost forecasts and budgets, benchmark component costs and target prices, and support project decisions, R&D cost review and cost reduction."
+  ],
+  "requirements": [
+    "国内毕业生CET-6至少425分，熟练英语或德语，具备财务和汽车产品知识，成绩优秀；Office及Tableau、Python等数据工具熟练者优先。",
+    "Mainland graduates require CET-6 of at least 425, strong English or German, finance and vehicle-product knowledge, and a strong academic record. Office and tools such as Tableau or Python are preferred."
+  ],
+  "caveat": [
+    "技术成本属于业财结合，需理解制造工艺与物料；应确认金融精算等专业能否通过筛选、成绩要求与具体毕业/到岗时间。集团外资背景不等于外派。",
+    "Combines finance with technical costs, requiring knowledge of manufacturing processes and materials. Confirm eligibility of finance/actuarial studies, academic screening and graduation/start timing. A joint venture is not an overseas posting."
+  ],
+  "url": "https://faw-zhaopin.hotjob.cn/SU603374380dcad4635b836531/pb/posDetail.html?orgCode=0%2F258&postId=6a968601829af219b7d640c9&postType=campus",
+  "evidence": "https://faw-zhaopin.hotjob.cn/SU603374380dcad4635b836531/pb/posDetail.html?orgCode=0%2F258&postId=6a968601829af219b7d640c9&postType=campus",
+  "evidence_note": [
+    "中国一汽招聘具体岗位实际显示一汽-大众、长春、2027校园招聘、2026年9月1日更新及立即投递。",
+    "FAW’s employer detail showed FAW-Volkswagen, Changchun, 2027 graduate recruitment, a 1 September 2026 update and Apply."
+  ],
+  "skills": [
+    "Cost analysis",
+    "Budget forecasting",
+    "Financial analysis",
+    "CET-6",
+    "Excel / Office",
+    "Tableau / Python",
+    "Project cost control"
+  ]
 }
 ]
