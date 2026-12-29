@@ -9,6 +9,11 @@ def width_audit(page, width, name):
     result=page.evaluate("""() => ({
        viewport:innerWidth, scroll:document.documentElement.scrollWidth,
        lang:document.documentElement.lang, fonts:document.fonts.status,
+       code:[...document.querySelectorAll('pre.formula,pre.formula code,.table-wrap')].slice(0,10).map(el=>{
+         const r=el.getBoundingClientRect(), c=getComputedStyle(el);
+         return {tag:el.tagName,width:Math.round(r.width),right:Math.round(r.right),
+           scroll:el.scrollWidth,whiteSpace:c.whiteSpace,overflowX:c.overflowX,overflowWrap:c.overflowWrap};
+       }),
        offenders:[...document.querySelectorAll('body *')].filter(el=>{
          const r=el.getBoundingClientRect();
          if(!r.width || !r.height || r.right<=innerWidth+1) return false;
@@ -46,6 +51,25 @@ def check_narrow_overview(browser, origin):
                     assert box and box['x']>=-1 and box['x']+box['width']<=width+1,(width,lang,box)
                 assert page.locator('.download-pair>a[download]').is_visible()
             page.close()
+
+def check_critical_code_fallback(browser, origin):
+    # A cold or failed stylesheet load must not turn an unwrapped shell command
+    # into document-wide horizontal overflow. Test the inline layout rule
+    # without relying on the external course styles or any font.
+    for width in (320,390):
+        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page.route('**/*.css',lambda route:route.abort())
+        page.goto(origin+'/learn/python/',wait_until='domcontentloaded')
+        for lang in ('zh-CN','en'):
+            assert page.locator('html').get_attribute('lang')==lang
+            width_audit(page,width,'critical-code/no-external-css/'+lang)
+            pre=page.locator('pre.formula').first
+            assert pre.evaluate("e=>getComputedStyle(e).whiteSpace")== 'pre-wrap'
+            assert pre.evaluate("e=>getComputedStyle(e).overflowX")== 'auto'
+            assert pre.evaluate("e=>e.getBoundingClientRect().right") <= width+1
+            assert 'python.exe -m pip install -r requirements.txt' in pre.inner_text()
+            page.locator('#language').click()
+        page.close()
 
 def check(browser,origin,out):
     for width in (320,390,820,1440):
@@ -106,5 +130,5 @@ if __name__=='__main__':
     if shots:shots.mkdir(parents=True,exist_ok=True)
     with serve(ROOT) as origin,sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
-        check(browser,origin,shots);check_narrow_overview(browser,origin);browser.close()
+        check(browser,origin,shots);check_narrow_overview(browser,origin);check_critical_code_fallback(browser,origin);browser.close()
     print('Python course browser navigation, download, reveal, copy, chart and language and narrow overview with loaded/blocked fonts passed.')

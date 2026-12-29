@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Python reading-room resilience
+
+- Constrain code, tables and charts with a small critical layout rule before external stylesheets, retaining full copyable commands and local table scrolling. Keep the exact viewport assertion; add a blocked-stylesheet test and richer code-overflow diagnostics.
+
 ## 2026-12-30 — Japanese daily schedules
 
 - Add sixth independent starter lesson on clock-time readings, に versus から…まで, visual schedule, six original time-recognition drills with optional browser Japanese speech, manual reading fallback, and official Irodori listening. Retain existing separate quiz scores and routes.
