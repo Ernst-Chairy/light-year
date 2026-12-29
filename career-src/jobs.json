@@ -1252,5 +1252,59 @@
     "English",
     "Leadership"
   ]
+},
+{
+  "id": "tuhu-business-development-strategy-2027",
+  "company": [
+    "途虎养车",
+    "TUHU"
+  ],
+  "title": [
+    "发展策略运营（2027届校招）",
+    "Business development strategy operations (2027 graduate recruitment)"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T07:48:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "岗位未注明截止；雇主页面显示三个月内最多投递两个职位",
+    "No individual closing date shown; employer portal limits applications to two positions within three months"
+  ],
+  "location": [
+    "上海；国内业务政策与分析，未承诺海外派驻",
+    "Shanghai; domestic business policy and analysis, no overseas assignment stated"
+  ],
+  "degree": [
+    "全职2027届校招，全日制本科及以上，岗位未注明专业限制；雇主校招首页列2026年11月至2027年10月毕业",
+    "Full-time 2027 graduate role; full-time university bachelor’s degree or above, no separate major specified. Employer’s campus homepage gives a November 2026–October 2027 graduation window."
+  ],
+  "work": [
+    "分析招商数据、设计与优化招商政策及相关文档；与产品、销售运营和一线团队解释、审批、推进政策执行；结合市场调研与反馈识别业务问题及增长机会，提出优化措施。",
+    "Analyse franchise-development data and help design and refine commercial policies; work with product, sales operations and frontline teams to explain, approve and implement policies; use market research and feedback to identify business problems and growth opportunities and recommend improvements."
+  ],
+  "requirements": [
+    "熟练Excel、数据分析、业务理解、逻辑、学习和跨团队协作能力；SQL以及策略分析、咨询或项目管理经历为优先项，未列独立实习或英语证书硬门槛。",
+    "Proficient Excel, data analysis, commercial understanding, logical thinking, adaptability and cross-team coordination. SQL and experience in strategy analysis, consulting or project management are preferred; no separate internship or language-certificate requirement stated."
+  ],
+  "caveat": [
+    "岗位属于招商政策支持与分析，涉及审批、执行而非纯研究；需核真实分析工作占比、是否承担个人招商或销售指标、办公地点及到岗安排。无海外承诺，具体截止与剩余名额未披露。",
+    "This supports commercial policy through analytics, approvals and implementation rather than pure research. Confirm analytical work share, individual franchise-development or sales targets, location and onboarding. No overseas promise; deadline and headcount undisclosed."
+  ],
+  "url": "https://app.mokahr.com/campus-recruitment/tuhu/28398#/job/76eee444-1473-48e3-b58b-6589b91bb0a7",
+  "evidence": "https://app.mokahr.com/campus-recruitment/tuhu/28398#/",
+  "evidence_note": [
+    "雇主21条实际列表显示上海全职、2026-09-02发布；具体详情显示申请职位及三个月限投2岗位。雇主首页列毕业窗口，校招流程含必经测评、部分笔试、通常一轮AI面试和一轮业务面试、可能加面。未提交申请。",
+    "Employer’s live list (21 openings) shows Shanghai, full-time and publication on 2 September 2026; exact detail shows Apply and the two-position limit within three months. The employer’s homepage states the graduation window and general selection process: mandatory assessment, some written tests, usually an AI interview and a business interview, with further interviews possible. No application submitted."
+  ],
+  "skills": [
+    "Excel",
+    "SQL (preferred)",
+    "Business analysis",
+    "Policy design",
+    "Market research",
+    "Project coordination",
+    "Process improvement"
+  ]
 }
 ]
