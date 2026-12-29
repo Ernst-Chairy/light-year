@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Japanese foundations
+
+- Added a real beginner course with a complete 46-symbol kana review in both scripts, three original dialogue-based lessons and twelve interactive questions with bilingual explanations and local-only progress. Linked official Japan Foundation audio and JLPT descriptors; this is not a complete N5 course.
+- The Learn catalogue distinguishes two actual courses from five planned areas. The existing Worker now accepts only the exact public Japanese course routes and two child assets, preserving all previous routes and privacy restrictions.
+
 ## 2026-12-29 — Insertions, not deletions
 
 - Restored the original December 1900 and 1901 chapters to the active reading order, preserving original prose, publication dates, permalinks and feed IDs. New January chapter comes first; historical story_order and a resequencing command allow later insertions without changing any existing URL. Refined artwork for both retained chapters.

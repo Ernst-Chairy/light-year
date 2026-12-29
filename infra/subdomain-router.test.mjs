@@ -43,4 +43,15 @@ assert.equal(visitorUrl('/blog/?topic=History#main','https://www.light-year.spac
 assert.equal(visitorUrl('/#about','https://www.light-year.space/blog/'),'https://www.light-year.space/#about');
 assert.equal(visitorUrl('#main','https://www.light-year.space/blog/'),null);
 assert.equal(visitorUrl('https://github.com/Ernst-Chairy','https://www.light-year.space/blog/'),null);
+for (const path of ['/japanese/','/japanese/course.css','/japanese/course.js','/japanese/index.html']) {
+  assert.equal(originPath('learn',path),'/learn'+path);
+  assert.equal(originPath('learn','/learn'+path),'/learn'+path);
+}
+assert.equal(originPath('learn','/japanese'),'/learn/japanese/');
+assert.equal(originPath('learn','/learn/japanese'),'/learn/japanese/');
+assert.equal(visitorUrl('/learn/japanese/index.html','https://www.light-year.space/'),'https://learn.light-year.space/japanese/');
+assert.equal(visitorUrl('/learn/japanese/#practice','https://www.light-year.space/'),'https://learn.light-year.space/japanese/#practice');
+assert.equal(originPath('learn','/japanese/private.json'),null);
+assert.equal(originPath('learn','/japanese/%2e%2e/'),null);
+for (const key of ['journal','projects','explore','universe','epoch']) assert.equal(originPath(key,'/japanese/'),null);
 console.log('All subdomain routing, path restrictions and cross-collection link tests passed.');
