@@ -107,3 +107,41 @@ html[lang="zh-CN"] :is(.atlas-gateway,.atlas-page-heading,.atlas-reading .sectio
  .atlas-home #topics .section-head{margin-bottom:.65rem}
  .atlas-home #topics .section-head p{margin:.3rem 0}
 }
+
+/* Ocean worlds: categorical interior diagrams, deliberately without a depth scale. */
+.ocean-guide{margin:1rem 0 1.2rem}
+.ocean-guide h3,.ocean-titan-note h3,.ocean-conclusion h3{margin-top:0}
+.ocean-legend{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem;color:var(--muted);margin:.9rem 0 0;font-size:.8rem}
+.ocean-legend>span{display:inline-flex;gap:.35rem;align-items:center}
+.ocean-swatch{display:inline-block;width:13px;height:13px;border-radius:3px;border:1px solid #c1d6eb44;flex:none}
+.ocean-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
+.ocean-card{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.ocean-card header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.ocean-card header h3{margin:0;color:var(--text);font-size:1.35rem}
+.ocean-evidence{display:inline-block;border:1px solid #6f9eaa70;border-radius:5px;padding:.32rem .62rem;font-size:.78rem;color:#b7e0e1}
+.ocean-evidence.sample{border-color:#6aa89870;color:#b4e5d0}
+.ocean-evidence.contested{border-color:#baac855f;color:#e5cfaa}
+.ocean-profile{margin:1rem 0;border-radius:9px;padding:.85rem;background:#0b1526;border:1px solid var(--line)}
+.ocean-model-title{margin:0 0 .65rem!important;font-size:.84rem;color:var(--muted)}
+.ocean-column{border:1px solid #95a8bc53;border-radius:8px;overflow:hidden}
+.ocean-layer{min-height:2.55rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.55rem .65rem;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;border-bottom:1px solid #0b15265c;color:#f0f5f8}
+.ocean-layer:last-child{border-bottom:0}
+.ocean-layer.ice,.ocean-swatch.ice{background:#8db1ce;color:#102033}
+.ocean-layer.water,.ocean-swatch.water{background:#266d91}
+.ocean-layer.rock,.ocean-swatch.rock{background:#65574d}
+.ocean-layer.deepice,.ocean-swatch.deepice{background:#546d97}
+.ocean-layer.slush,.ocean-swatch.slush{background:repeating-linear-gradient(135deg,#456e84 0 12px,#31596d 12px 24px)}
+.ocean-layer.hydro,.ocean-swatch.hydro{background:#754e82}
+.ocean-card h4{margin:.55rem 0 .1rem;font-size:.92rem;color:#c8dbea;font-weight:650}
+.ocean-card p{font-size:.92rem;line-height:1.65;margin:.35rem 0 .8rem}
+.ocean-references{margin-top:auto;display:flex;flex-wrap:wrap;gap:.35rem .65rem;padding-top:.6rem;border-top:1px solid var(--line)}
+.ocean-references a{line-height:1.55;overflow-wrap:anywhere}
+.ocean-titan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding:.5rem 0}
+.ocean-titan-facts>div{background:#15273b;border:1px solid #95a8bc45;border-radius:8px;padding:.8rem;display:flex;flex-direction:column;gap:.4rem;color:var(--muted);font-size:.82rem}
+.ocean-titan-facts strong{font-size:clamp(1.35rem,3vw,1.85rem);font-variant-numeric:tabular-nums;color:#d9e9f8;line-height:1.2}
+.ocean-missions{margin:1.6rem 0}
+.ocean-mission small{display:block;margin-bottom:.55rem}
+.ocean-mission h3{margin:0 0 .5rem}
+.ocean-status{font-size:.82rem;color:#b4e5d0!important;margin:.45rem 0!important}
+.ocean-conclusion{margin:1.2rem 0}
+@media(max-width:720px){.ocean-grid{grid-template-columns:1fr}.ocean-card header h3{font-size:1.2rem}.ocean-titan-facts{gap:.4rem}.ocean-titan-facts>div{padding:.65rem}}

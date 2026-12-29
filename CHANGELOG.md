@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Solar Atlas: evidence for hidden oceans
+
+- Add a standalone bilingual ocean-worlds chapter: Europa, Enceladus, Ganymede and the competing 2025 Titan interior interpretation. Conceptual, unscaled material-layer diagrams distinguish evidence from inference. Cite NASA, ESA and the Titan paper abstract; add linked mission milestones with plans labelled. Preserve the existing moon atlas and legacy anchors.
+
 ## 2026-12-30 — Haiti: independence, debt and sovereignty
 
 - Add two historical records (1825 and 1838), one independent bilingual dossier, and an evidence visualization of the 1838 *agreed* six-band instalment schedule. Distinguish original independence, recognition, indemnity, and financing; cite the primary texts and BnF research. Preserve and cross-link existing content and bookmarks.
