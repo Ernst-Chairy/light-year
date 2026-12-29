@@ -136,5 +136,106 @@
     "Financial analysis",
     "Overseas rotation"
   ]
+},
+{
+  "id": "xiaomi-international-business-development-2027",
+  "company": [
+    "小米",
+    "Xiaomi"
+  ],
+  "title": [
+    "商务拓展经理（国际部）",
+    "Business development manager – International Division"
+  ],
+  "category": "international",
+  "status": "open",
+  "checked": "2026-12-29T22:21:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "location": [
+    "北京；海外战略合作业务，无明确常驻海外安排",
+    "Beijing; international strategic partnerships, no overseas posting specified"
+  ],
+  "degree": [
+    "2027届正式岗位，本科及以上；集团校招公告毕业区间2026.09–2027.08",
+    "Permanent 2027 graduate role, bachelor’s degree or higher; campaign covers Sep 2026–Aug 2027"
+  ],
+  "work": [
+    "维护海外战略合作伙伴，参与商务谈判、合同与风险管理，统筹核心项目的规划、资源、执行和复盘，进行市场与行业研究。",
+    "Manage overseas strategic partnerships, support commercial negotiations, contracts and risk management, coordinate project planning, resources, delivery and review, and research markets and industries."
+  ],
+  "requirements": [
+    "英语可作为工作语言；消费电子或互联网相关实习优先，商务拓展、销售、项目管理或战略分析的实习和实践经验有帮助。",
+    "Working English; consumer electronics or internet internships preferred, with practical experience in business development, sales, project management or strategy analysis an advantage."
+  ],
+  "caveat": [
+    "涉及商业增长与合作伙伴拓展；先确认项目管理职责占比、个人销售指标和驻外可能性，不等同于纯分析岗位。",
+    "The role involves commercial growth and partner development. Confirm project ownership, individual sales targets and overseas mobility; it is not a pure analysis role."
+  ],
+  "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7701601530402720050/detail",
+  "evidence": "https://hr.xiaomi.com/website/campus.html",
+  "evidence_note": [
+    "雇主职位详情显示北京、2027届正式及投递按钮。",
+    "Employer detail showed Beijing, permanent 2027 graduate recruitment and Apply."
+  ],
+  "skills": [
+    "English",
+    "Negotiation",
+    "Project coordination",
+    "Market research",
+    "Contract management"
+  ]
+},
+{
+  "id": "camce-overseas-business-development-2027",
+  "company": [
+    "中工国际",
+    "CAMCE"
+  ],
+  "title": [
+    "海外市场开发业务员（职责待核）",
+    "Overseas market development (duties to confirm)"
+  ],
+  "category": "overseas",
+  "status": "verify",
+  "checked": "2026-12-29T22:22:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未列截止日，仍需雇主确认名额",
+    "No closing date stated; confirm active vacancy with employer"
+  ],
+  "location": [
+    "正文称海外；平台地点字段为北京，实际派驻地待核",
+    "Posting text states overseas; platform location field says Beijing. Confirm assignment."
+  ],
+  "degree": [
+    "国内2027届本科及以上，2027年7月31日前取得学历学位；本岗位限经济金融、工程管理及工科等公告所列专业",
+    "Domestic 2027 graduates, bachelor’s degree or above, degree obtained by 31 Jul 2027; this role lists economics/finance, engineering management and engineering-related majors"
+  ],
+  "work": [
+    "公告列名为海外市场开发；未公开具体职责、项目交付或个人销售考核。另一同批海外项目执行岗具有不同的工科专业要求。",
+    "The announcement lists overseas market development but gives no detailed duties, delivery responsibilities or individual sales targets. The separate project execution opening has different engineering-degree requirements."
+  ],
+  "requirements": [
+    "核实个人专业是否在经济金融范围内、英语要求及招聘批次；公告未单列市场开发岗语言成绩或实习门槛。",
+    "Confirm accepted major classification, language requirements and recruitment round. The notice does not give a separate language-test or internship threshold for this role."
+  ],
+  "caveat": [
+    "仅作为待核线索：可能偏销售，只有确认非纯销售、正式合同和外派安排后才值得投递。公告合列两类岗位，不把执行岗计作本条。",
+    "A conditional lead only; may be sales-heavy. Consider applying only after confirming it is not pure sales, the contract is direct, and the overseas assignment is genuine. The combined announcement is counted here only for market development."
+  ],
+  "url": "https://www.ncss.cn/student/jobs/FTgUPB3tzq18rDsSRuq8ps/detail.html",
+  "evidence": "https://www.ncss.cn/student/jobs/FTgUPB3tzq18rDsSRuq8ps/detail.html",
+  "evidence_note": [
+    "国家大学生就业服务平台12月16日更新的高校招聘公告，平台显示投递入口；雇主单岗位开放和具体职责未独立核实。",
+    "University notice on the national graduate employment platform updated Dec 16, with a platform application control. Employer-specific availability and duties are not independently confirmed."
+  ],
+  "skills": [
+    "International business",
+    "Market development"
+  ]
 }
 ]
