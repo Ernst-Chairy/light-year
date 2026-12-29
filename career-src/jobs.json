@@ -290,5 +290,112 @@
     "Project coordination",
     "Business analysis"
   ]
+},
+{
+  "id": "sinotrans-dubai-contract-logistics-2027",
+  "company": [
+    "中国外运",
+    "Sinotrans"
+  ],
+  "title": [
+    "中东合同物流事业部培训生（J32683）",
+    "Middle East contract logistics trainee (J32683)"
+  ],
+  "category": "overseas",
+  "status": "open",
+  "checked": "2026-12-29T23:17:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "location": [
+    "阿联酋迪拜；岗位明确长期海外工作",
+    "Dubai, United Arab Emirates; long-term overseas work explicitly required"
+  ],
+  "degree": [
+    "2027届秋季全职校招；本职位未单列学历、专业及具体毕业区间，需确认接受境内本科",
+    "Full-time 2027 graduate recruitment; this listing does not specify degree, major or exact graduation window. Confirm mainland bachelor eligibility."
+  ],
+  "work": [
+    "管理物流项目账单与项目收支明细，核对供应商报价、应收应付，协调采购和项目日常执行、节点跟踪，参与客户对接。",
+    "Reconcile logistics project bills and spending, compare supplier quotes, track receivables and payables, coordinate procurement, daily project delivery and milestones, and liaise with customers."
+  ],
+  "requirements": [
+    "英语口语流利、可以长期驻外；熟练Word、Excel、PPT，沟通、组织协调和抗压能力。集团校招宣讲面向经济贸易、财务会计等方向，但不等于本岗位专业要求。",
+    "Fluent spoken English and willingness to work abroad long-term; Word, Excel, PowerPoint, communication and coordination. The group campaign includes economics/trade and accounting, but does not establish role-level discipline criteria."
+  ],
+  "caveat": [
+    "迪拜为明确工作地点，不是保证录取；应确认本科和毕业日期、直接合同、签证与住宿安排、客户工作及个人销售考核占比。",
+    "Dubai is the stated work location, not a guarantee of selection. Confirm degree/cohort, direct contract, visa and accommodation arrangements, and the scope of customer work and sales targets."
+  ],
+  "url": "https://sinotrans.zhiye.com/campus/detail?jobAdId=b68e74bd-138e-46f6-bf57-0ab66ce31051",
+  "evidence": "https://job.tju.edu.cn/recruitment/content/type/2/id/6342.html",
+  "evidence_note": [
+    "雇主详细页面显示2027校招、全职、迪拜、9月1日发布及立即投递；天津大学9月21日集团校园宣讲列国别与专业类型。",
+    "The employer detail showed full-time 2027 campus recruitment, Dubai, Sep 1 publication and Apply. The Sep 21 Tianjin University campaign notice gives geographic and discipline context."
+  ],
+  "skills": [
+    "English",
+    "Excel",
+    "Project coordination",
+    "Accounts reconciliation",
+    "Cost analysis",
+    "Supplier quotations"
+  ]
+},
+{
+  "id": "nio-digital-product-operations-2027",
+  "company": [
+    "蔚来",
+    "NIO"
+  ],
+  "title": [
+    "数字化产品运营（业务运营管理）",
+    "Digital product operations – business operations management"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-29T23:17:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "location": [
+    "上海；国内业务岗位，无明确驻外安排",
+    "Shanghai; domestic position, no overseas posting specified"
+  ],
+  "degree": [
+    "2027届校园招聘正式批，本科及以上；职位未注明具体专业与毕业月份",
+    "Formal 2027 graduate campaign, bachelor’s degree or higher; specific majors and graduation months not stated"
+  ],
+  "work": [
+    "梳理业务需求并输出BRD/PRD，推进研发、UAT测试、上线检查与一线培训，利用SQL与BI跟踪产品使用和业务指标，协调AI功能落地和系统规则。",
+    "Translate business needs into BRD/PRD, coordinate development, UAT and release checks, train frontline users, use SQL and BI to monitor product adoption and operating metrics, and support AI rollout and system rules."
+  ],
+  "requirements": [
+    "能够独立完成SQL数据提取分析、熟练Excel，有AI Agent搭建与落地相关经验；可独立输出需求文档并跟进研发测试上线；结构化表达、跨部门协调和主动执行。",
+    "Independently extract and analyse data with SQL, proficient Excel, experience building and deploying AI agents; ability to produce requirements documents and coordinate development, testing and rollout; structured communication and cross-functional execution."
+  ],
+  "caveat": [
+    "聚焦数字化交付与数据运营，并非纯商业分析；工具和项目能力为明确要求，不能以计划学习代替实际技能。没有外派承诺，具体毕业窗口需确认。",
+    "Centred on digital delivery and data operations rather than pure commercial analysis. Tools and project skills are explicit requirements, not satisfied by a study plan alone. No overseas commitment; verify the exact graduation window."
+  ],
+  "url": "https://nio.jobs.feishu.cn/campus/position/7707568917389510955/detail",
+  "evidence": "https://intern.nio.com/",
+  "evidence_note": [
+    "雇主详情显示上海、正式2027校招、本科及以上、推荐投递及投递按钮，职位编号A165077。",
+    "Employer detail showed Shanghai, permanent 2027 campus recruitment, bachelor’s or higher, recommended application and Apply, job ID A165077."
+  ],
+  "skills": [
+    "SQL",
+    "Excel",
+    "BI tools",
+    "UAT",
+    "Project coordination",
+    "Requirements documentation",
+    "AI implementation"
+  ]
 }
 ]
