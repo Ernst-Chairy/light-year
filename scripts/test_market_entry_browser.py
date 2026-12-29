@@ -47,6 +47,9 @@ def run(browser,origin,out):
         assert page.locator('#fin-receivables').inner_text()=='54,000'
         assert page.locator('#fin-rows tr').count()==6
         check('financial')
+        if out and width in (390,1440):
+            page.locator('#fin-bars').scroll_into_view_if_needed()
+            page.screenshot(path=str(out/f'market-entry-financial-chart-{width}.png'),animations='disabled')
         page.locator('#fin-case').select_option('lag-only')
         assert page.locator('#fin-funding_gap').inner_text()=='78,500'
         assert page.locator('#fin-operating_profit').inner_text()=='34,000'
