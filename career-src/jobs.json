@@ -929,5 +929,59 @@
     "Workflow automation",
     "English"
   ]
+},
+{
+  "id": "bakertilly-china-management-consultant-2027",
+  "company": [
+    "天职国际",
+    "Baker Tilly China"
+  ],
+  "title": [
+    "管理咨询顾问（北京）",
+    "Management consulting associate – Beijing"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T03:46:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "具体雇主岗位未披露；旧高校公告期限不等于现岗位截止",
+    "Employer listing gives no deadline; older university notice expiry is not the current role deadline"
+  ],
+  "location": [
+    "北京，需适应出差；不承诺海外派驻",
+    "Beijing, business travel required; no overseas placement stated"
+  ],
+  "degree": [
+    "2027届秋招，全职本科及以上，财务、商科或数据类专业优先；具体毕业月份未列",
+    "Full-time 2027 graduate campaign; bachelor’s or higher; finance, business or data disciplines preferred; exact graduation months unlisted"
+  ],
+  "work": [
+    "通过访谈、政策研究和数据分析开展经营问题诊断，参与战略、组织、数字化或内控方案设计，制作报告与项目交付材料并跟踪质量、风险及进度。入职后再分配财务、内控、大数据、数字化、战略或财政咨询培养方向。",
+    "Diagnose management problems through interviews, policy research and data analysis; support strategy, organisation, digital-transformation or internal-control solutions; deliver reports, track quality, risks and progress. The specific practice area is assigned after joining."
+  ],
+  "requirements": [
+    "商业认知、Office办公软件、基础AI工具与数据处理能力、独立思考、团队沟通、适应出差和工作压力。并非承诺特定咨询方向。",
+    "Commercial understanding, Office proficiency, basic AI and data-processing skills, independent thinking, stakeholder communication and willingness to travel and manage workload pressure. No particular consulting practice is guaranteed."
+  ],
+  "caveat": [
+    "高校发布的2027招聘公告说明每人只能投一个分所的一个岗位，流程包含测评、面试、offer后实习考核；需确认当前申请限制、具体毕业/正式入职月份与实习日期。未承诺外派、薪酬、工时；不定向培养需询问实际分配。",
+    "The 2027 campus notice says only one role at one office may be selected; assessment, interviews and an internship assessment after the offer precede onboarding. Reconfirm application limits, graduation and start dates and internship timing. Assignment, remuneration, hours and overseas mobility are not guaranteed."
+  ],
+  "url": "https://tzcpa.zhiye.com/campus/detail?jobAdId=72852954-e34d-44bd-9277-8b4db737b6f5",
+  "evidence": "https://jobs.blcu.edu.cn/front/zpxx.jspa?tid=2095349926408658945",
+  "evidence_note": [
+    "雇主J11632详情实见2027、全职北京、2026-08-13发布、立即投递；北京语言大学2026-09-03招聘说明补充申请限制和实习考核流程。",
+    "The employer’s J11632 detail displayed the 2027 full-time Beijing role, publication on 13 August 2026 and Apply. Beijing Language and Culture University’s 3 September 2026 campaign notice documents application limits and internship assessment."
+  ],
+  "skills": [
+    "Management consulting",
+    "Business diagnosis",
+    "Data analysis",
+    "Office",
+    "AI tools",
+    "Project delivery",
+    "Internal controls"
+  ]
 }
 ]
