@@ -37,3 +37,22 @@
 .python-main .cost-chart .actual{color:#85d3c6}.python-main .cost-chart .remaining{color:#9ab9d9}.python-main .cost-chart .baseline{color:#e0e8f0}
 .python-main .cost-chart figcaption p{flex-basis:100%;margin:0}
 @media(max-width:700px){.python-main .sheet .sql-scroll-hint{display:block;color:#a9bdd2;font-size:.76rem}}
+
+/* Constrain intrinsic flex/grid sizes instead of clipping page-wide overflow.
+   On narrow screens the download buttons are full-width: their inherited
+   right margin must not be added to that width. Keep wrapping even if the
+   display font has not loaded yet or the reader changes languages. */
+.python-main .download-pair,
+.python-main .excel-pager,
+.python-main .sql-lessons,
+.python-main .sheet{min-width:0;max-width:100%}
+.python-main .download-pair>a,
+.python-main .excel-pager>a,
+.python-main .route-card>a{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){
+  .python-main .download-pair>a{flex:0 1 100%;width:100%;margin-inline-end:0;justify-content:center}
+  .python-main .excel-pager>a,.python-main .route-card>a{margin-inline-end:0}
+  .python-main .formula,.python-main .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
+  body[data-section=python] .ly-mast nav{min-width:0;max-width:100%;gap:0 .85rem}
+  body[data-section=python] .ly-mast nav a{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
