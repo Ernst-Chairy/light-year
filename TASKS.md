@@ -32,6 +32,7 @@ At the start of each session read the latest main HEAD, PRs, Actions and these f
 
 ## Continuing content and exploration
 - [x] Solar Atlas v2: planetary comparison, satellite atlas, mission status and verified source notes.
+- [x] Solar Atlas v2.1: five-world environmental explorer with scientific source definitions and interactive bilingual graphs.
 - [x] Victoria Epoch v2: expanded institutional chronology and thematic dossiers.
 - [x] Journal series: observations and the historical-literary 《浮生录——盛世长歌》 opened with original, sourced entries.
 - [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.

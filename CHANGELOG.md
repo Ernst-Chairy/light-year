@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Five worlds, five environmental limits
+
+- Added the Solar Atlas surface-environment explorer for Earth, Moon, Mars, Venus and Titan, with switchable pressure (logarithmic), gravity and temperature axes, a world detail selector, a source-labelled reference table and original bilingual explanations. The lunar exosphere is not plotted as an invented pressure; temperature definitions and settlement limits are explicit. All earlier science and exploration entries are preserved.
+
 ## 2026-12-29 — The Year That Kept Its Name
 
 - Inserted chapter 2 《未更之年》 in both Chinese and English, following 23–24 January 1900 through the succession edict, the interpreter’s difficult choices and Xu Weiqing’s industrial accounts. Includes archival sources and an original literary illustration. The later two chapters retain their prose, URLs and original publication identities; numbering and the bilingual volume directory follow historical order.

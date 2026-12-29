@@ -13,7 +13,7 @@ Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee
 | /learn/ | Bilingual course catalogue and general learning roadmap; non-life actuarial science and Japanese starter, explicitly planned future learning areas |
 | /learn/non-life/ | Independent non-life actuarial study, canonical public host path /non-life/; formula library, exercises, visuals, calculators and local progress |
 | /learn/japanese/ | Independent Japanese starter course, canonical public path /japanese/; kana chart, three original mini-lessons, twelve bilingual interactive questions; local-only progress |
-| /universe/ | Independent bilingual Solar Atlas: solar system, civil launch vehicles, exploration missions, 13 moon profiles, 14 civilian launchers, planetary comparison, 15 mission entries, science history and settlement evidence; static HTML/CSS/JS |
+| /universe/ | Independent bilingual Solar Atlas: solar system, civil launch vehicles, exploration missions, 13 moon profiles, 14 civilian launchers, planetary comparison, 15 mission entries, science history, settlement evidence, and five-world environmental comparison; static HTML/CSS/JS |
 | /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; 55 entries, six deep dossiers, era/region/theme/search filters; separate from the actual Victoria 3 mod |
 | /orrery/, /harbor/, /postcards/ | Three native HTML/CSS/JS interactive apps |
 | /second-page/, /second-page/daily-routine.html | Existing legacy pages, retained |

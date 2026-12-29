@@ -56,6 +56,36 @@ try:
         page.locator('.history-filter[data-history="small"]').click()
         expected = page.locator('.history-entry[data-destination="small"]').count()
         assert expected >= 1 and page.locator(".history-entry:visible").count() == expected
+        # Environment lesson: use the public reference table, not invented values.
+        assert page.locator("#habitat-data tbody tr").count()==5
+        assert page.locator("#habitat-graph .habitat-row").count()==5
+        assert page.locator("#habitat-graph .habitat-point").count()==4
+        assert page.locator('.habitat-row[data-world="moon"] .no-data').count()==1
+        assert page.locator('.habitat-row[data-world="mars"] .habitat-measure').inner_text()=="0.636"
+        moon=page.locator('.habitat-row[data-world="moon"] .habitat-world')
+        moon.click()
+        assert page.locator('.habitat-detail[data-world="moon"]').is_visible()
+        assert page.locator('.habitat-detail:visible').count()==1
+        assert moon.get_attribute("aria-pressed")=="true"
+        page.locator('.habitat-metric[data-metric="gravity"]').click()
+        assert page.locator("#habitat-graph .habitat-point").count()==5
+        assert page.locator('.habitat-row[data-world="earth"] .habitat-measure').inner_text()=="1.00"
+        assert page.locator('.habitat-row[data-world="titan"] .habitat-measure').inner_text()=="0.14"
+        page.locator('.habitat-metric[data-metric="temperature"]').click()
+        assert page.locator('.habitat-row[data-world="moon"] .habitat-range').count()==1
+        assert page.locator('.habitat-row[data-world="moon"] .habitat-measure').inner_text()=="−173 / 127"
+        assert "Temperature" in page.locator("#habitat-metric-title").inner_text().title()
+        page.locator('.habitat-row[data-world="titan"] .habitat-world').click()
+        assert "Titan" in page.locator('.habitat-detail:visible h3').inner_text()
+        page.locator("#language").click()
+        assert "土卫六" in page.locator('.habitat-detail:visible h3').inner_text()
+        assert "温度" in page.locator("#habitat-metric-title").inner_text()
+        for w in [320,390,768,1024,1440]:
+            page.set_viewport_size({"width":w,"height":850})
+            for metric in ("temperature","gravity","pressure"):
+                page.locator(f'.habitat-metric[data-metric="{metric}"]').click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(w,metric)
+                assert page.locator("#habitat-graph .habitat-row").count()==5
         assert not errors, errors
         browser.close()
         print("Solar Atlas v2: responsive sizes, comparisons, language and filters passed")

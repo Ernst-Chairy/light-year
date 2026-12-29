@@ -50,3 +50,80 @@ bindFilter(".moon-filter",".satellite-card",["moon","primary"]);
 bindFilter(".mission-filter","#missions .mission",["mission","missionStatus"]);
 bindFilter(".history-filter",".history-entry",["history","destination"]);
 })();
+
+// Surface-environment graphic. Values are read from the source-labelled table,
+// so the graph and accessible reference cannot silently diverge.
+(() => {
+  "use strict";
+  const panel = document.getElementById("environments");
+  if (!panel) return;
+  const get = id => document.getElementById(id);
+  const modes = [...panel.querySelectorAll(".habitat-metric")];
+  const rows = [...get("habitat-data").querySelectorAll("tbody tr")];
+  const details = [...panel.querySelectorAll(".habitat-detail")];
+  const lang = () => document.documentElement.lang === "en" ? "en" : "zh-CN";
+  const t = (zh,en) => lang() === "en" ? en : zh;
+  const human = n => (n < 0 ? "−" : "") + Math.abs(n).toLocaleString("en-US", {maximumFractionDigits:3});
+  const charts = {
+    pressure: {ticks:[0.1,1,10,100,1000,10000], coords:n => (Math.log10(n)+1)*20,
+      title:["表面气压 · kPa · 对数刻度","Surface pressure · kPa · logarithmic scale"],
+      note:["每一等距刻度线对应十倍压力。月球外逸层不能用零值或假定的气压标点。地球标准海平面约 101.3 kPa；实际气压随地点而变。","Equal spacing represents a tenfold pressure change. The lunar exosphere is not plotted as zero or as an assumed pressure. Earth’s standard sea-level pressure is about 101.3 kPa; actual pressure varies by location."]},
+    gravity:{ticks:[0,0.25,0.5,0.75,1],coords:n=>n*100,
+      title:["表面重力 · 地球 = 1 g","Surface gravity · Earth = 1 g"],
+      note:["线性坐标：质量相同的物体在不同天体受到不同重力。多年部分重力环境下的人体健康仍缺乏充分实证。","Linear scale: equal masses experience different gravitational forces on different worlds. The effects of years of partial gravity on human health remain uncertain."]},
+    temperature:{ticks:[-200,0,200,400,500],coords:n=>(n+200)/700*100,
+      title:["地表温度 · °C","Surface temperature · °C"],
+      note:["线性温度坐标。月球两端为黑暗及直射日照参考值；其他点为资料所载均值、中位数或地表代表值，并非完全相同的统计口径。","Linear temperature scale. The lunar endpoints illustrate darkness and full sunlight; other points are means, a median or surface reference values as noted—not identical statistical quantities."]}
+  };
+  const colors={earth:"#91cfff",moon:"#c7c9d0",mars:"#e89a76",venus:"#dfbc74",titan:"#c68ac7"};
+  let selected="mars", metric="pressure";
+  function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+  function choose(id){selected=id;
+    panel.querySelectorAll(".habitat-row").forEach(row=>{
+      const active=row.dataset.world===id;row.classList.toggle("chosen",active);
+      row.querySelector("button").setAttribute("aria-pressed",String(active));
+    });
+    details.forEach(detail=>detail.hidden=detail.dataset.world!==id);
+  }
+  function labels(value){
+    if(metric==="pressure"){if(value>=1000)return human(value/1000)+"k";return human(value);}
+    return human(value);
+  }
+  function graph(){
+    const config=charts[metric]; const target=get("habitat-graph");target.replaceChildren();
+    get("habitat-metric-title").textContent=t(...config.title);
+    get("habitat-scale-note").textContent=t(...config.note);
+    const axis=el("div","habitat-axis");const tickTrack=el("div","habitat-axis-track");
+    const unit=metric==="pressure"?"kPa":metric==="gravity"?"g":"°C";
+    axis.append(el("span","habitat-axis-name",t("天体","World")),tickTrack,el("span","habitat-axis-value",unit));
+    config.ticks.forEach((v,i)=>{const tick=el("span","habitat-tick",labels(v));tick.style.left=config.coords(v)+"%";if(i===0)tick.classList.add("first");if(i===config.ticks.length-1)tick.classList.add("last");tickTrack.append(tick);});
+    target.append(axis);
+    rows.forEach(row=>{
+      const id=row.dataset.world;
+      const wrapper=el("div","habitat-row");wrapper.dataset.world=id;wrapper.style.setProperty("--world",colors[id]);
+      const name=row.querySelector('th [lang="'+lang()+'"]').textContent;
+      const btn=el("button","habitat-world",name);btn.type="button";btn.addEventListener("click",()=>choose(id));wrapper.append(btn);
+      const track=el("div","habitat-track");track.setAttribute("aria-hidden","true");
+      config.ticks.forEach(v=>{const line=el("i","habitat-gridline");line.style.left=config.coords(v)+"%";track.append(line);});
+      const raw=row.dataset[metric];
+      let value;
+      if(!raw){
+        track.classList.add("no-data");value=t("近真空","Near vacuum");
+      }else{
+        const values=raw.split(",").map(Number);
+        if(values.length===2){
+          const band=el("span","habitat-range");band.style.left=config.coords(values[0])+"%";band.style.width=(config.coords(values[1])-config.coords(values[0]))+"%";track.append(band);value=values.map(human).join(" / ");
+        }else{
+          const point=el("span","habitat-point");point.style.left=config.coords(values[0])+"%";track.append(point);
+          value=metric==="gravity"?values[0].toFixed(2):human(values[0]);if(((id==="venus"||id==="titan")&&metric==="pressure")||(id==="titan"&&metric==="temperature"))value="≈"+value;
+        }
+      }
+      wrapper.append(track,el("span","habitat-measure",value));target.append(wrapper);
+    });
+    modes.forEach(button=>{const active=button.dataset.metric===metric;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});
+    choose(selected);
+  }
+  modes.forEach(button=>button.addEventListener("click",()=>{metric=button.dataset.metric;graph();}));
+  get("language").addEventListener("click",graph);
+  graph();
+})();
