@@ -71,6 +71,8 @@ for (const key of ['journal','projects','explore','universe','epoch']) assert.eq
 for (const path of ['/career/','/career/index.html','/career/career.css','/career/career.js'])
   assert.equal(originPath('career',path),path);
 assert.equal(originPath('career','/career'),'/career/');
+for (const asset of ['/home/design.css','/home/type/cormorant.woff']) assert.equal(originPath('career',asset),asset);
+assert.equal(originPath('career','/home/type/private.woff'),null);
 assert.equal(originPath('career','/career.css'),'/career/career.css');
 assert.equal(originPath('career','/career.js'),'/career/career.js');
 assert.equal(originPath('career','/index.html'),'/career/index.html');

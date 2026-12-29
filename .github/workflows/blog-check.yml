@@ -46,3 +46,23 @@ jobs:
           path: /tmp/nonlife-screenshots/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Get the PR baseline for visual comparison
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .visual-baseline
+          persist-credentials: false
+      - name: Audit section gateways on phone, tablet and desktop
+        env:
+          DESIGN_SHOTS: ${{ runner.temp }}/site-design
+        run: |
+          if test -d .visual-baseline; then export DESIGN_BASE=.visual-baseline; fi
+          python scripts/test_design.py
+      - name: Site design comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-design-audit
+          path: ${{ runner.temp }}/site-design/
+          retention-days: 7

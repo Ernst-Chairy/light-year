@@ -240,3 +240,9 @@
 .article-body .volume-chapter p { margin:0;color:#c5cedc;font-size:.94em; }
 @media (max-width:400px){ .volume-shelf {margin-bottom:24px}.volume-back {margin-left:8px} }
 @media (prefers-reduced-motion:reduce){.volume-shelf-card{transition:none}}
+
+/* Collection gateways use the same quiet mast and put their actual shelves first.
+   Journal listings, original covers and the long-form reading sheets are separate. */
+.blog-page:has(.landing) main.landing{padding-top:var(--ly-section)}
+.landing .journal-intro{padding-bottom:1rem;margin-bottom:1.35rem}
+.landing .journal-intro h1{font-size:clamp(1.9rem,3.5vw,3rem);margin:.3em 0}

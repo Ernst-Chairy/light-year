@@ -1,3 +1,4 @@
+@import url("/home/design.css");
 @font-face {
   font-family: Cormorant;
   src: url("./type/cormorant.woff") format("woff");
@@ -7,10 +8,10 @@
 
 :root {
   color-scheme: dark;
-  --night: #080e1d;
+  --night: var(--ly-night);
   --white: #f4f6ff;
-  --muted: #adb8ce;
-  --gold: #f8deb2;
+  --muted: var(--ly-secondary);
+  --gold: var(--ly-brand);
   --line: rgba(193, 210, 255, .16);
   --display: Cormorant, Georgia, "Times New Roman", serif;
   --reading: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
