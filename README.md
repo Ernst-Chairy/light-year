@@ -28,6 +28,7 @@ A small corner of the universe for learning, writing, and building things out of
 | [互动探索 · Explore](https://explore.light-year.space/) | 太阳系轨道仪、雾港纪事、星际明信片 |
 | [个人项目 · Projects](https://projects.light-year.space/) | 科学和历史主题的长期创作 |
 | [学习空间 · Learn](https://learn.light-year.space/) | 课程展馆与学习路线；[非寿险精算](https://learn.light-year.space/non-life/) 图解、原创练习与计算工具 |
+| [远航 · Career Compass](https://career.light-year.space/) | 四种职业方向、可验证的实践项目与成果清单；公开指南不存放私人记录 |
 | [太阳系与航天百科 · Solar Atlas](https://universe.light-year.space/) | 行星、民用运载火箭、探测任务和未来定居设想 |
 | [Victoria Epoch](https://epoch.light-year.space/) | 1789–1939 双语历史纪事与制度分析；独立于可玩的 Mod |
 

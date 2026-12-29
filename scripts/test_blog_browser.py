@@ -419,8 +419,8 @@ try:
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     page.set_viewport_size({"width":1440,"height":900})
-    page.locator('nav a[href="/career/"]').click()
-    page.wait_for_url("**/career/")
+    assert page.locator('nav a[href="https://career.light-year.space/"]').is_visible()
+    page.goto(url+"/career/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".path").count()==4
     assert page.locator(".path .source").count()==4
