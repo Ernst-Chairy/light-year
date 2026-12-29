@@ -557,7 +557,8 @@ try:
             if path.startswith("lessons/") and path!="lessons/":
                 assert page.locator(".lesson-head .step-no").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"lesson number must not wrap")
             if path in ("practice/","practice/grammar/"):
-                assert page.locator("#answers button").first.bounding_box()["y"]<700,(width,path,"first answer should be in view")
+                answer_box=page.locator("#answers button").first.bounding_box()
+                assert answer_box["y"]+answer_box["height"]<=844,(width,path,"first answer should be fully visible",answer_box)
             if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440) and path in ("","kana/","lessons/particles/","lessons/verbs/","practice/grammar/"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=path.strip("/").replace("/","-") or "home"

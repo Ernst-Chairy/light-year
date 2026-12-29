@@ -70,8 +70,8 @@ def quiz_fragment(grammar=False):
  if grammar:
   source=source.replace('max="12"','max="8"').replace('id="quiz"','id="quiz" data-quiz="grammar"')
  return source
-quizZh='逐题作答并阅读解析。两个小测分别在本机保存进度，不属于官方 JLPT 成绩。'
-quizEn='Answer one at a time and read the feedback. The two quizzes save separate local progress; neither is an official JLPT result.'
+quizZh='作答后看解析。两个小测各自保存本机进度，不是官方 JLPT 测试。'
+quizEn='Answer, then review. Each quiz saves its own local progress. Not an official JLPT test.'
 pages['practice']=('入门复习','Starter review',crumb('','练习室','Practice rooms')+heading('入门复习 · 12题','Starter review · 12 questions',quizZh,quizEn)+'<nav class="jp-pager jp-quiz-nav" aria-label="Practice rooms">'+link('practice/grammar/','语法训练 · 8题 →','Grammar · 8 questions →','secondary')+'</nav>'+quiz_fragment())
 pages['practice/grammar']=('语法训练','Grammar practice',crumb('','语法训练','Grammar practice')+heading('语法训练 · 8题','Grammar · 8 questions',quizZh,quizEn)+'<nav class="jp-pager jp-quiz-nav" aria-label="Prerequisites">'+link('lessons/particles/','回顾助词','Review particles','secondary')+link('lessons/verbs/','回顾动词','Review verbs','secondary')+link('practice/','原12题小测','Starter quiz','secondary')+'</nav>'+quiz_fragment(True))
 pages['roadmap']=('学习路线','Learning roadmap',crumb('','学习路线','Learning roadmap')+heading('循序走向 N1','A steady road to N1','不以考试替代语言，更不要求一天学完。','Build a language, not just examination habits.')+fragment('roadmap'))

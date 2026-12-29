@@ -98,3 +98,15 @@ body[data-section=japanese] #practice.section{padding-block:.5rem 1.6rem;border-
 body[data-jp-page=kana] #kana.section{padding-top:1rem}
 body[data-section=japanese] .primary:hover,body[data-section=japanese] .primary:focus-visible{background:#fae4bd;color:#141e2c}
 @media(max-width:670px){.jp-main>.lesson{margin-top:.8rem}.lesson-head .step-no{font-size:1.8rem}.jp-quiz-nav{gap:.4rem}.jp-quiz-nav>a{padding:.45rem .75rem;font-size:.85rem}.jp-page-head{padding-top:.9rem}.jp-page-head .intro{font-size:.9rem}.jp-crumb{margin-top:.65rem}}
+@media(max-width:420px){
+ body[data-jp-page^=practice] .jp-page-head{padding:.55rem 0 .2rem}
+ body[data-jp-page^=practice] .jp-page-head h1{font-size:clamp(1.55rem,6vw,1.9rem);margin:.25rem 0;line-height:1.2}
+ body[data-jp-page^=practice] .jp-page-head .intro{font-size:.88rem;line-height:1.5;margin:.45rem 0}
+ body[data-jp-page^=practice] .jp-page-head .kicker{margin:.2rem 0;font-size:.68rem}
+ body[data-jp-page^=practice] .jp-quiz-nav{margin:.15rem 0 .35rem}
+ body[data-jp-page^=practice] .jp-quiz-nav>a{font-size:.8rem;padding:.35rem .6rem}
+ body[data-jp-page^=practice] .quiz{padding:12px}
+ body[data-jp-page^=practice] .quiz h3{font-size:1.06rem;margin:8px 0;line-height:1.35}
+ body[data-jp-page^=practice] .quiz progress{margin:6px 0}
+ body[data-jp-page^=practice] .quiz-top{font-size:.77rem}
+}
