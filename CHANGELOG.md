@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — When the press starts again
+
+- Insert an original bilingual Volume I chapter set in Jiangning on the last day before the 1900 lunar New Year. Contemporary Shanghai newspaper advertisements, publication notice and calendar evidence ground Cheng Lingyi and Gu Huaibi’s fictional reading and bookselling scenes. Include a labelled original illustration, preserve earlier text and permalinks, and resequence the two later chapters and directory automatically.
+
 ## 2026-12-29 — A library of historical eras
 
 - Give Victoria Epoch a compact illustrated deep-blue portal, independent chronology search, six era pages, thematic directory and seven long-form dossier pages, and separate methods and bibliography. All 59 canonical record texts, seven dossier bodies and 67 distinct source URLs verified unchanged and accessible. The search index uses bilingual original text, but opens complete records in their respective era. Old root eNN and dNN anchors redirect to the corresponding real page; preserve source notes and cross-links. Keep midnight surfaces with a restrained warm accent and readable neutral archival text instead of switching abruptly to an entirely paper-white site.
