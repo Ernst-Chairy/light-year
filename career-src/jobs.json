@@ -983,5 +983,59 @@
     "Project delivery",
     "Internal controls"
   ]
+},
+{
+  "id": "newland-npt-overseas-finance-2027",
+  "company": [
+    "新大陆支付技术",
+    "Newland NPT"
+  ],
+  "title": [
+    "海外财务专员（2027届校招）",
+    "Overseas finance associate – 2027 graduates"
+  ],
+  "category": "overseas",
+  "status": "open",
+  "checked": "2026-12-30T04:17:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "具体岗位未披露截止时间",
+    "No deadline shown on the individual listing"
+  ],
+  "location": [
+    "官方职位福州；南开招聘公告为福州／海外，派驻地点与期限需确认",
+    "Employer listing: Fuzhou; Nankai campus notice: Fuzhou or overseas. Confirm assignment and duration."
+  ],
+  "degree": [
+    "全职2027校招，本科及以上，会计、财务管理、税务等相关专业；校园招聘面向2026年9月至2027年8月海内外毕业生",
+    "Full-time 2027 graduate role; bachelor’s or above in accounting, financial management, taxation or related disciplines. Campaign accepts domestic and overseas graduates from September 2026 through August 2027."
+  ],
+  "work": [
+    "协助海外子公司建立本地会计制度，协调外部记账、税务和银行账户工作；制作财务报表、预算执行与经营预测报告，为海外业务进展提供财务支持。",
+    "Establish local accounting procedures, coordinate outsourced bookkeeping, tax and banking matters, and prepare financial statements, budget monitoring and forecasts to support overseas subsidiaries."
+  ],
+  "requirements": [
+    "CET-6及以上，英语书面及口语流利；财会基础、数据分析、归纳表达与协调能力。熟悉IFRS、海外交换经历及CPA、ACCA等资格属于优先项。",
+    "CET-6 or above and fluent spoken and written English; sound accounting knowledge, analytical ability and coordination. IFRS knowledge, overseas study or exchange and credentials such as CPA or ACCA are preferred."
+  ],
+  "caveat": [
+    "岗位专业更偏财会税务，金融或精算等相关专业是否认可须问HR；福州岗位是否直接外派、派驻国别和国内培养时长未承诺。公告双导师及表现优异者跨国轮岗为公司培养安排，并非个人保证；薪酬、具体到岗及截止需另核。",
+    "The role favours accounting, finance operations and taxation; confirm whether finance or actuarial science is considered related. The Fuzhou listing does not guarantee an initial overseas assignment, country or training duration. Dual mentoring and possible cross-border rotations are campaign-level arrangements, not individual guarantees. Confirm compensation, start and closing dates."
+  ],
+  "url": "https://newlandpayment.zhiye.com/campus/detail?jobAdId=9b5ee51c-e195-4df9-ad2d-859e00360b43",
+  "evidence": "https://career.nankai.edu.cn/correcruit/content/id/118182.html",
+  "evidence_note": [
+    "雇主当前校招7个职位中实见该职位与立即投递，福州全职、2026-08-30发布；南开2026-09-08企业公告列福州／海外2名、届别、双导师及网申—筛选—笔试—专业面试—HR终面—offer—三方—入职流程，非当前剩余名额。",
+    "The employer’s current seven-posting campus list and individual role show Apply, full-time Fuzhou and publication on 30 August 2026. The 8 September 2026 Nankai company notice originally listed two Fuzhou/overseas openings, cohort, mentoring and selection steps: online application, screening, written test, technical interview, HR final interview, offer, agreement and onboarding. Original headcount is not the number of vacancies remaining."
+  ],
+  "skills": [
+    "Financial reporting",
+    "Accounting",
+    "Tax compliance",
+    "IFRS",
+    "Forecasting",
+    "Data analysis",
+    "Business English"
+  ]
 }
 ]
