@@ -132,7 +132,7 @@ assert.equal(originPath("universe","/light-time/unknown.txt"),null);
 for(const host of ["journal","explore","projects","learn","epoch","career"]) assert.equal(originPath(host,"/light-time/"),null);
 
 // Explicit pretty paths, legacy origin paths and deny examples for the atlas.
-for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/sources/", "/light-time/"]) {
+for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/sources/", "/light-time/"]) {
   assert.equal(originPath('universe',route),'/universe'+route,route);
   assert.equal(originPath('universe','/universe'+route),'/universe'+route);
   assert.equal(originPath('universe',route+'index.html'),'/universe'+route);

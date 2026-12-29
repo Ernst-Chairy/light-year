@@ -63,6 +63,17 @@ assert all(id in audits["worlds/ocean-worlds"].ids for id in ("ocean-europa","oc
 assert "https://pubmed.ncbi.nlm.nih.gov/41407902/" in audits["worlds/ocean-worlds"].hrefs
 assert "/universe/worlds/ocean-worlds/" in audits["worlds"].hrefs
 assert "/universe/worlds/ocean-worlds/#ocean-titan" in audits["worlds/moons"].hrefs
+assert "/universe/planets/energy-balance/" in audits["planets"].hrefs
+assert "/universe/planets/energy-balance/" in audits["planets/compare"].hrefs
+assert audits["planets/energy-balance"].classes["energy-pair"]==4
+assert "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/" in audits["planets/energy-balance"].hrefs
+# The static table is also usable without JavaScript; independently calculate both output columns.
+rows=re.findall(r'data-planet="(\w+)" data-s="([\d.]+)" data-a="([\d.]+)".*?</th><td>[\d.]+</td><td>[\d.]+</td><td>([\d.]+)</td><td>([\d.]+)</td>', (ROOT/"universe-src/planets-energy-balance.fragment").read_text())
+assert len(rows)==4,rows
+for key,irradiance,albedo,absorption,temperature in rows:
+    absorbed=float(irradiance)*(1-float(albedo))/4
+    assert abs(absorbed-float(absorption))<0.051,key
+    assert abs((absorbed/5.670374419e-8)**.25-float(temperature))<0.051,key
 all_links=set(href for a in audits.values() for href in a.hrefs if href.startswith("https://") and "light-year.space" not in href)
 assert len(all_links)>=92,len(all_links)
 print(f"Solar Atlas: {len(pages)+1} independently addressable pages including light-time, {len(old_anchors)} bookmark IDs, all preserved feature counts, {len(all_links)} external references.")
