@@ -22,7 +22,7 @@
 .light-essay a{color:var(--blue);overflow-wrap:anywhere}.light-reader :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(max-width:550px){.light-result{grid-template-columns:1fr 1fr}.light-result>div:first-child{grid-column:1/-1}.light-reader .card{padding:14px}.light-reader .atlas-section{padding-block:24px}}
 .light-axis{position:relative;display:block;height:1.3em;margin-inline:10px}
-.light-axis span{position:absolute;left:0;transform:translateX(-50%)}
+.light-axis span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
 .light-axis span:first-child{transform:none}
 .light-axis span:nth-child(2){left:24.39024%}
 .light-axis span:nth-child(3){left:48.78049%}
