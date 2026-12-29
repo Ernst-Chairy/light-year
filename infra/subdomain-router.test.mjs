@@ -130,3 +130,15 @@ for (const path of ["/light-time","/light-time/","/light-time/index.html","/univ
 for(const path of ["/light-time/light-time.css","/light-time/light-time.js"]) assert.equal(originPath("universe",path),"/universe"+path);
 assert.equal(originPath("universe","/light-time/unknown.txt"),null);
 for(const host of ["journal","explore","projects","learn","epoch","career"]) assert.equal(originPath(host,"/light-time/"),null);
+
+// Explicit pretty paths, legacy origin paths and deny examples for the atlas.
+for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/worlds/", "/worlds/moons/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/sources/", "/light-time/"]) {
+  assert.equal(originPath('universe',route),'/universe'+route,route);
+  assert.equal(originPath('universe','/universe'+route),'/universe'+route);
+  assert.equal(originPath('universe',route+'index.html'),'/universe'+route);
+  assert.equal(visitorUrl('/universe'+route+'?lang=en#main','https://www.light-year.space/'),'https://universe.light-year.space'+route+'?lang=en#main');
+}
+for (const path of ['/universe-src/manifest.json','/universe/test_atlas_browser.py','/universe/content/private.txt','/planets/unknown/','/spaceflight/secret.js','/universe/atlas-private.js'])
+  assert.equal(originPath('universe',path),null,path);
+for (const key of ['journal','explore','projects','learn','epoch','career']) assert.equal(originPath(key,'/planets/mars/'),null);
+console.log('Solar Atlas independent chapter routes and restrictions passed.');

@@ -1,0 +1,241 @@
+{
+  "pages": [
+    {
+      "slug": "",
+      "zh": "太阳系百科",
+      "en": "Solar Atlas",
+      "parent": null,
+      "source": "home.fragment"
+    },
+    {
+      "slug": "scale",
+      "zh": "宇宙尺度",
+      "en": "The cosmic scale",
+      "parent": "",
+      "source": "scale.fragment"
+    },
+    {
+      "slug": "planets",
+      "zh": "八大行星",
+      "en": "Eight planets",
+      "parent": "",
+      "source": "planets.fragment"
+    },
+    {
+      "slug": "planets/mercury",
+      "zh": "水星",
+      "en": "Mercury",
+      "parent": "planets",
+      "source": "planets-mercury.fragment"
+    },
+    {
+      "slug": "planets/venus",
+      "zh": "金星",
+      "en": "Venus",
+      "parent": "planets",
+      "source": "planets-venus.fragment"
+    },
+    {
+      "slug": "planets/earth",
+      "zh": "地球",
+      "en": "Earth",
+      "parent": "planets",
+      "source": "planets-earth.fragment"
+    },
+    {
+      "slug": "planets/mars",
+      "zh": "火星",
+      "en": "Mars",
+      "parent": "planets",
+      "source": "planets-mars.fragment"
+    },
+    {
+      "slug": "planets/jupiter",
+      "zh": "木星",
+      "en": "Jupiter",
+      "parent": "planets",
+      "source": "planets-jupiter.fragment"
+    },
+    {
+      "slug": "planets/saturn",
+      "zh": "土星",
+      "en": "Saturn",
+      "parent": "planets",
+      "source": "planets-saturn.fragment"
+    },
+    {
+      "slug": "planets/uranus",
+      "zh": "天王星",
+      "en": "Uranus",
+      "parent": "planets",
+      "source": "planets-uranus.fragment"
+    },
+    {
+      "slug": "planets/neptune",
+      "zh": "海王星",
+      "en": "Neptune",
+      "parent": "planets",
+      "source": "planets-neptune.fragment"
+    },
+    {
+      "slug": "planets/compare",
+      "zh": "行星对比",
+      "en": "Compare the planets",
+      "parent": "planets",
+      "source": "planets-compare.fragment"
+    },
+    {
+      "slug": "worlds",
+      "zh": "太阳与其他天体",
+      "en": "Sun and other worlds",
+      "parent": "",
+      "source": "worlds.fragment"
+    },
+    {
+      "slug": "worlds/moons",
+      "zh": "卫星图谱",
+      "en": "Moon atlas",
+      "parent": "worlds",
+      "source": "worlds-moons.fragment"
+    },
+    {
+      "slug": "spaceflight",
+      "zh": "航天与探索",
+      "en": "Spaceflight & exploration",
+      "parent": "",
+      "source": "spaceflight.fragment",
+      "intro": {
+        "zh": "从过去到未来，区分已发生的里程碑、当前任务与暂定目标。",
+        "en": "From the past to the future: distinguish observed milestones, active missions and provisional targets."
+      }
+    },
+    {
+      "slug": "spaceflight/updates",
+      "zh": "近期航天进展",
+      "en": "Recent mission updates",
+      "parent": "spaceflight",
+      "source": "spaceflight-updates.fragment"
+    },
+    {
+      "slug": "spaceflight/launchers",
+      "zh": "民用运载器",
+      "en": "Civil launch systems",
+      "parent": "spaceflight",
+      "source": "spaceflight-launchers.fragment"
+    },
+    {
+      "slug": "spaceflight/missions",
+      "zh": "探索任务",
+      "en": "Exploration missions",
+      "parent": "spaceflight",
+      "source": "spaceflight-missions.fragment"
+    },
+    {
+      "slug": "spaceflight/history",
+      "zh": "太阳系探索史",
+      "en": "History of exploration",
+      "parent": "spaceflight",
+      "source": "spaceflight-history.fragment"
+    },
+    {
+      "slug": "settlement",
+      "zh": "未来的家园",
+      "en": "Future settlement",
+      "parent": "",
+      "source": "settlement.fragment"
+    },
+    {
+      "slug": "settlement/environments",
+      "zh": "五个世界的环境",
+      "en": "Five worlds, five environments",
+      "parent": "settlement",
+      "source": "settlement-environments.fragment"
+    },
+    {
+      "slug": "sources",
+      "zh": "资料与编辑说明",
+      "en": "Sources and editorial notes",
+      "parent": "",
+      "source": "sources.fragment"
+    }
+  ],
+  "anchors": {
+    "scale": "scale",
+    "planets": "planets",
+    "planet-search": "planets",
+    "planet-empty": "planets",
+    "planets-grid": "planets",
+    "mercury": "planets/mercury",
+    "venus": "planets/venus",
+    "earth": "planets/earth",
+    "mars": "planets/mars",
+    "jupiter": "planets/jupiter",
+    "saturn": "planets/saturn",
+    "uranus": "planets/uranus",
+    "neptune": "planets/neptune",
+    "comparison": "planets/compare",
+    "compare-lab": "planets/compare",
+    "compare-a": "planets/compare",
+    "compare-b": "planets/compare",
+    "compare-visual": "planets/compare",
+    "compare-disk-a": "planets/compare",
+    "compare-name-a": "planets/compare",
+    "compare-disk-label-a": "planets/compare",
+    "compare-disk-b": "planets/compare",
+    "compare-name-b": "planets/compare",
+    "compare-disk-label-b": "planets/compare",
+    "compare-head-a": "planets/compare",
+    "compare-head-b": "planets/compare",
+    "compare-diameter-a": "planets/compare",
+    "compare-diameter-b": "planets/compare",
+    "compare-au-a": "planets/compare",
+    "compare-au-b": "planets/compare",
+    "compare-year-a": "planets/compare",
+    "compare-year-b": "planets/compare",
+    "compare-gravity-a": "planets/compare",
+    "compare-gravity-b": "planets/compare",
+    "compare-light-a": "planets/compare",
+    "compare-light-b": "planets/compare",
+    "compare-flux-a": "planets/compare",
+    "compare-flux-b": "planets/compare",
+    "worlds": "worlds",
+    "sun": "worlds",
+    "moon": "worlds",
+    "ceres": "worlds",
+    "pluto": "worlds",
+    "haumea": "worlds",
+    "makemake": "worlds",
+    "eris": "worlds",
+    "belt": "worlds",
+    "kuiper": "worlds",
+    "oort": "worlds",
+    "satellites": "worlds/moons",
+    "moon-luna": "worlds/moons",
+    "moon-phobos": "worlds/moons",
+    "moon-deimos": "worlds/moons",
+    "moon-io": "worlds/moons",
+    "moon-europa": "worlds/moons",
+    "moon-ganymede": "worlds/moons",
+    "moon-callisto": "worlds/moons",
+    "moon-enceladus": "worlds/moons",
+    "moon-titan": "worlds/moons",
+    "moon-titania": "worlds/moons",
+    "moon-miranda": "worlds/moons",
+    "moon-triton": "worlds/moons",
+    "moon-charon": "worlds/moons",
+    "updates": "spaceflight/updates",
+    "launch": "spaceflight/launchers",
+    "rocket-search": "spaceflight/launchers",
+    "rocket-empty": "spaceflight/launchers",
+    "missions": "spaceflight/missions",
+    "history": "spaceflight/history",
+    "future": "settlement",
+    "environments": "settlement/environments",
+    "habitat-metric-title": "settlement/environments",
+    "habitat-graph": "settlement/environments",
+    "habitat-scale-note": "settlement/environments",
+    "habitat-inspector": "settlement/environments",
+    "habitat-data": "settlement/environments",
+    "sources": "sources"
+  }
+}

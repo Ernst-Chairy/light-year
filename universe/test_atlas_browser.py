@@ -21,13 +21,24 @@ try:
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.goto(f"http://127.0.0.1:{server.server_port}/universe/")
-        assert page.locator(".world-card").count() == 8
-        assert page.locator(".deep-profile").count() >= 8
-        assert page.locator(".satellite-card").count() >= 13
-        assert page.locator(".rocket").count() >= 14
-        assert page.locator(".mission").count() >= 15
-        assert page.locator(".history-entry").count() >= 11
-        assert page.locator(".update-card").count() >= 1
+        root_url=f"http://127.0.0.1:{server.server_port}/universe/"
+        assert page.locator(".atlas-tile").count()==6
+        assert page.locator(".world-card,.rocket,.mission,.history-entry").count()==0
+        assert page.locator(".atlas-cover img").evaluate("(img)=>img.complete && img.naturalWidth===718")
+        page.locator('a.atlas-tile[href="/universe/planets/"]').click()
+        assert page.url==root_url+"planets/"
+        assert page.locator(".world-card").count()==8
+        assert page.locator(".profile-link").count()==8
+        assert page.locator(".deep-profile").count()==0
+        planets=["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"]
+        for planet in planets:
+            page.locator(f'.profile-link[href="/universe/planets/{planet}/"]').click()
+            assert page.url==root_url+f"planets/{planet}/"
+            assert page.locator(f"article#{planet}").count()==1
+            assert page.locator(".deep-profile[open]").count()==1
+            assert page.locator(".facts").count()==1
+            page.locator('.atlas-crumb a[href="/universe/planets/"]').click()
+        page.goto(root_url+"planets/compare/")
         for w in [320, 390, 768, 1024, 1440]:
             page.set_viewport_size({"width": w, "height": 850})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), w
@@ -39,6 +50,8 @@ try:
         assert page.locator("#compare-flux-a").inner_text() == "1"
         page.locator("#language").click()
         assert page.locator("#compare-name-b").inner_text() == "Jupiter"
+        page.goto(root_url+"spaceflight/launchers/")
+        assert page.locator(".rocket").count()==14
         page.locator('.rocket-filter[data-filter="test"]').click()
         expected = page.locator('.rocket[data-status="test"]').count()
         assert expected > 0 and page.locator(".rocket:visible").count() == expected
@@ -47,16 +60,26 @@ try:
         assert page.locator(".rocket:visible").count() == 1
         page.locator("#rocket-search").fill("unmatchable-phrase")
         assert page.locator("#rocket-empty").is_visible()
+        page.goto(root_url+"worlds/moons/")
+        assert page.locator(".satellite-card").count()==13
         page.locator('.moon-filter[data-moon="neptune"]').click()
         expected = page.locator('.satellite-card[data-primary="neptune"]').count()
         assert expected >= 1 and page.locator(".satellite-card:visible").count() == expected
         assert page.locator("#moon-triton").is_visible()
+        page.goto(root_url+"spaceflight/missions/")
+        assert page.locator(".mission").count()==15
         page.locator('.mission-filter[data-mission="plan"]').click()
         expected = page.locator('.mission[data-mission-status="plan"]').count()
         assert expected >= 1 and page.locator(".mission:visible").count() == expected
+        page.goto(root_url+"spaceflight/history/")
+        assert page.locator(".history-entry").count()==11
         page.locator('.history-filter[data-history="small"]').click()
         expected = page.locator('.history-entry[data-destination="small"]').count()
         assert expected >= 1 and page.locator(".history-entry:visible").count() == expected
+        page.goto(root_url+"spaceflight/updates/")
+        assert page.locator(".update-card").count()==7
+        page.goto(root_url+"#environments")
+        page.wait_for_url("**/universe/settlement/environments/#environments")
         # Environment lesson: use the public reference table, not invented values.
         assert page.locator("#habitat-data tbody tr").count()==5
         assert page.locator("#habitat-graph .habitat-row").count()==5
@@ -87,7 +110,29 @@ try:
                 page.locator(f'.habitat-metric[data-metric="{metric}"]').click()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(w,metric)
                 assert page.locator("#habitat-graph .habitat-row").count()==5
-        page.goto(f"http://127.0.0.1:{server.server_port}/universe/light-time/")
+        # Every true page is independently reachable. The old root has no long catalogue.
+        import json
+        manifest=json.loads((ROOT/"universe-src/manifest.json").read_text())
+        for w in (390,1440):
+            page.set_viewport_size({"width":w,"height":844 if w==390 else 900})
+            for row in manifest["pages"]:
+                path=row["slug"]+"/" if row["slug"] else ""
+                assert page.goto(root_url+path).ok,path
+                assert page.locator("h1").count()==1,path
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(w,path)
+                if not path:
+                    assert page.locator(".atlas-tile").first.bounding_box()["y"]<844,(w,path)
+                if os.environ.get("NONLIFE_SCREENSHOTS") and path in ("","planets/","planets/earth/","spaceflight/","settlement/environments/"):
+                    out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                    label=path.strip("/").replace("/","-") or "home"
+                    page.screenshot(path=str(out/f"solar-{label}-{w}.png"),animations="disabled")
+        page.goto(root_url+"#compare-lab")
+        page.wait_for_url("**/universe/planets/compare/#compare-lab")
+        assert page.locator("#compare-lab").is_visible()
+        page.goto(root_url+"#moon-triton")
+        page.wait_for_url("**/universe/worlds/moons/#moon-triton")
+        assert page.locator("#moon-triton").is_visible()
+        page.goto(root_url+"light-time/")
         assert page.locator(".light-row").count()==6
         assert page.locator("#one-way").inner_text()=="1.28 s"
         assert page.locator("#round-trip").inner_text()=="2.56 s"

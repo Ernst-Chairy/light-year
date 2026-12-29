@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — A Solar Atlas in chapters
+
+- Replace the enormous single-page encyclopedia with a compact illustrated portal and 22 real generated chapter/profile pages, plus the existing light-time feature. Preserve all 70 original articles, 92 external reference URLs, comparison parameters, 13 moon profiles, 14 civil launchers, 15 missions, 11 historical milestones, seven updates and settlement/environment experiments. Use the root portal’s Saturn artwork, midnight palette, readable layouts and contextual links. Legacy hash bookmarks route to the correct real chapter; only exact public routes and assets are accepted by the edge mapper. Editorial source fragments and deterministic generator keep the hierarchy maintainable.
+
 ## 2026-12-29 — The reading room
 
 - Reworked Learn’s catalogue after the owner noted the visual mismatch: reuse the portal’s original night-study artwork, midnight and warm brand accents, compact illustrated header, consistent reading hierarchy and quieter course, future-area and roadmap cards. Both language views retain all three course links and content, including the independent non-life mathematics pages. Mobile and desktop checked without new external assets or routing changes.

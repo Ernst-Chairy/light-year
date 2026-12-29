@@ -19,12 +19,12 @@
     setState(".planet-filter",planetFilter);
   };
   document.querySelectorAll(".planet-filter").forEach(b => b.addEventListener("click", () => {planetFilter=b.dataset.filter; showPlanets();}));
-  query.addEventListener("input",showPlanets);
+  if(query)query.addEventListener("input",showPlanets);
   const rocketQuery=document.getElementById("rocket-search");
   const showRockets=()=>{const term=rocketQuery.value.trim().toLowerCase();let n=0;rocketCards.forEach(card=>{const match=(rocketFilter==="all"||card.dataset.status===rocketFilter)&&card.textContent.toLowerCase().includes(term);card.hidden=!match;if(match)n++;});setState(".rocket-filter",rocketFilter);document.getElementById("rocket-empty").hidden=n>0;};
   document.querySelectorAll(".rocket-filter").forEach(b=>b.addEventListener("click",()=>{rocketFilter=b.dataset.filter;showRockets();}));
-  rocketQuery.addEventListener("input",showRockets);
-  function revealHash() { const target = worldCards.find(c => "#" + c.id === location.hash); if (target && target.hidden) { planetFilter="all";query.value="";showPlanets(); target.scrollIntoView(); } }
+  if(rocketQuery)rocketQuery.addEventListener("input",showRockets);
+  function revealHash() { const target = worldCards.find(c => "#" + c.id === location.hash); if (query && target && target.hidden) { planetFilter="all";query.value="";showPlanets(); target.scrollIntoView(); } }
   window.addEventListener("hashchange", revealHash);
 })();
 (() => {
@@ -43,7 +43,7 @@ function compare(){const worlds=selects.map(s=>byId[s.value]);const max=Math.max
  });$("#compare-visual").setAttribute("aria-label",labels.join(" / "));
  selects.forEach(s=>Array.from(s.options).forEach(o=>{o.textContent=document.documentElement.lang==="en"?o.dataset.en:o.dataset.zh;}));
 }
-selects.forEach(s=>s.addEventListener("change",compare));$("#language").addEventListener("click",compare);compare();
+if(selects.every(Boolean)){selects.forEach(s=>s.addEventListener("change",compare));$("#language").addEventListener("click",compare);compare();}
 function bindFilter(buttons,cards,key){const bs=[...document.querySelectorAll(buttons)],cs=[...document.querySelectorAll(cards)];
 bs.forEach(b=>b.addEventListener("click",()=>{const active=b.dataset[key[0]];bs.forEach(x=>{const on=x===b;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on));});cs.forEach(c=>{c.hidden=active!=="all"&&c.dataset[key[1]]!==active;});}));}
 bindFilter(".moon-filter",".satellite-card",["moon","primary"]);
