@@ -544,13 +544,36 @@ try:
     page.locator("#open-japanese").click()
     page.wait_for_url("**/learn/japanese/")
     assert page.locator("html").get_attribute("lang")=="en"
-    assert page.locator(".lesson").count()==3
+    assert page.locator(".jp-directory-card").count()==4
+    assert page.locator(".lesson").count()==0
+    for width in [320,390,820,1440]:
+        page.set_viewport_size({"width":width,"height":844 if width<=390 else 900})
+        for path in ["","kana/","lessons/","lessons/greetings/","lessons/introductions/","lessons/clarification/","lessons/particles/","lessons/verbs/","practice/","practice/grammar/","roadmap/"]:
+            assert page.goto(url+"/learn/japanese/"+path).ok,path
+            assert page.locator("h1").count()==1,path
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
+            assert page.locator("html").get_attribute("lang")=="en"
+            if not path:assert page.locator(".jp-directory-card").first.bounding_box()["y"]<700
+            if path.startswith("lessons/") and path!="lessons/":
+                assert page.locator(".lesson-head .step-no").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"lesson number must not wrap")
+            if path in ("practice/","practice/grammar/"):
+                answer_box=page.locator("#answers button").first.bounding_box()
+                assert answer_box["y"]+answer_box["height"]<=844,(width,path,"first answer should be fully visible",answer_box)
+            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440) and path in ("","kana/","lessons/particles/","lessons/verbs/","practice/grammar/"):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                label=path.strip("/").replace("/","-") or "home"
+                page.screenshot(path=str(out/f"japanese-{label}-{width}.png"),animations="disabled")
+    page.goto(url+"/learn/japanese/#kana")
+    page.wait_for_url("**/learn/japanese/kana/#kana")
     assert page.locator(".kana-cell:not(.empty)").count()==46
+    assert page.locator(".sound-cards>div").count()==4
     assert page.locator(".kana-cell b").first.inner_text()=="あ"
     page.locator("#kana-kata").click()
     assert page.locator(".kana-cell b").first.inner_text()=="ア"
     page.locator("#kana-romaji").click()
     assert page.locator("#kana-grid").evaluate("el=>getComputedStyle(el.querySelector('small')).visibility")=="hidden"
+    page.goto(url+"/learn/japanese/#practice")
+    page.wait_for_url("**/learn/japanese/practice/#practice")
     answers=page.locator("#answers button")
     answers.nth(0).click() # intentionally wrong
     assert "Not quite" in page.locator("#feedback").inner_text()
@@ -569,9 +592,30 @@ try:
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="zh-CN"
     assert page.locator("#quiz-score").inner_text()=="答对 11 题"
+    # Grammar answers use the separate local state; existing 12-question progress stays intact.
+    page.goto(url+"/learn/japanese/lessons/particles/")
+    assert page.locator(".sentence-map>div").count()==4
+    page.locator(".reveal summary").first.click()
+    assert page.locator(".reveal[open]").count()==1
+    page.locator('a[href="/learn/japanese/lessons/verbs/"]').first.click()
+    assert page.locator(".verb-matrix>section").count()==4
+    page.locator('a[href="/learn/japanese/practice/grammar/"]').click()
+    assert page.locator("#quiz-progress").get_attribute("max")=="8"
+    grammar_buttons=page.locator("#answers button")
+    for right in [2,0,1,3,1,2,3,0]:
+        grammar_buttons.nth(right).click()
+        assert "回答正确" in page.locator("#feedback").inner_text()
+        if page.locator("#quiz-next").is_enabled():page.locator("#quiz-next").click()
+    assert page.locator("#quiz-progress").get_attribute("value")=="8"
+    page.reload()
+    assert page.locator("#quiz-score").inner_text()=="答对 8 题"
+    page.goto(url+"/learn/japanese/practice/")
+    assert page.locator("#quiz-score").inner_text()=="答对 11 题"
     page.locator("#quiz-restart").click()
     assert page.locator("#quiz-progress").get_attribute("value")=="0"
     assert page.locator("#quiz-next").is_disabled()
+    page.goto(url+"/learn/japanese/practice/grammar/")
+    assert page.locator("#quiz-progress").get_attribute("value")=="8"
     page.goto(url+"/learn/")
     assert page.locator("#open-english").get_attribute("href")=="/learn/english/"
     page.locator("#open-english").click()

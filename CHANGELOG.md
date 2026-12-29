@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — A Japanese reading room
+
+- Split Japanese foundations into a concise gateway, ten real chapter/practice/roadmap routes, five independent lessons and two separately persistent original quizzes. Keep the previous 46-kana chart, three original dialogue lessons and 12-question quiz, expand sound timing and introduce particles and polite verb conjugation with eight new original questions. Verified official Japan Foundation listening links, precise edge routes and backwards-compatible bookmarks.
+
 ## 2026-12-29 — When the press starts again
 
 - Insert an original bilingual Volume I chapter set in Jiangning on the last day before the 1900 lunar New Year. Contemporary Shanghai newspaper advertisements, publication notice and calendar evidence ground Cheng Lingyi and Gu Huaibi’s fictional reading and bookselling scenes. Include a labelled original illustration, preserve earlier text and permalinks, and resequence the two later chapters and directory automatically.

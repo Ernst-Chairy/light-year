@@ -1,6 +1,14 @@
 (() => {
  'use strict';
- const $=id=>document.getElementById(id), storage='light-year.japanese.v1';
+ const $=id=>document.getElementById(id);
+ const quiz=$('quiz'), hasKana=Boolean($('kana-grid')), grammar=quiz?.dataset.quiz==='grammar';
+ const storage=grammar?'light-year.japanese.grammar.v1':'light-year.japanese.v1';
+ // Preserve the original root bookmarks at their new independent pages.
+ if(document.body.dataset.jpPage==='home'){
+  const bookmarks={'#kana':['kana/','#kana'],'#kana-grid':['kana/','#kana-grid'],'#kana-hira':['kana/','#kana-hira'],'#kana-kata':['kana/','#kana-kata'],'#kana-romaji':['kana/','#kana-romaji'],'#lessons':['lessons/',''],'#practice':['practice/','#practice'],'#quiz':['practice/','#quiz'],'#path':['roadmap/','#path']};
+  const target=bookmarks[location.hash];
+  if(target){const prefix=location.hostname==='learn.light-year.space'?'/japanese/':'/learn/japanese/';location.replace(prefix+target[0]+target[1]);return}
+ }
  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
  let english=false;try{english=localStorage.getItem('light-year.language')==='en'}catch{}
@@ -12,9 +20,9 @@
  let script='hira',showRoma=true;
  function kana(){const grid=$('kana-grid');grid.replaceChildren();grid.classList.toggle('hide-romaji',!showRoma); const rows=script==='hira'?hira:kata;
  rows.forEach((row,i)=>[...row].forEach((char,j)=>{const cell=document.createElement('div');cell.className='kana-cell'+(char===' '?' empty':'');if(char===' '){cell.setAttribute('aria-hidden','true')}else{const b=document.createElement('b');b.lang='ja';b.textContent=char;const small=document.createElement('small');small.textContent=roma[i].split(' ')[j];cell.append(b,small)}grid.append(cell)}));$('kana-hira').setAttribute('aria-pressed',script==='hira');$('kana-kata').setAttribute('aria-pressed',script==='kata');$('kana-romaji').setAttribute('aria-pressed',showRoma);}
- $('kana-hira').onclick=()=>{script='hira';kana()};$('kana-kata').onclick=()=>{script='kata';kana()};$('kana-romaji').onclick=()=>{showRoma=!showRoma;kana()};
+ if(hasKana){$('kana-hira').onclick=()=>{script='hira';kana()};$('kana-kata').onclick=()=>{script='kata';kana()};$('kana-romaji').onclick=()=>{showRoma=!showRoma;kana()};}
  // Original questions, each choice is Japanese or romanisation; all explanations are bilingual.
- const q=[
+ const starterQuestions=[
  ['哪一个假名读 shi？','Which kana is read shi?',['さ','し','す','せ'],1,'し 对应 shi，而 さ、す、せ 分别为 sa、su、se。','し is shi; さ, す and せ are sa, su and se.'],
  ['哪一个是平假名「つ」的片假名？','Which katakana corresponds to つ?',['テ','チ','ツ','ト'],2,'つ 与 ツ 对应同一音拍 tsu。','つ and ツ represent the same mora, tsu.'],
  ['片假名「フ」的惯用罗马字是什么？','What is the conventional romanisation of フ?',['fu','ho','ha','he'],0,'フ 与 ふ 对应 fu，不要按英文 f 的发音直接套用。','フ corresponds to ふ, conventionally written fu; its pronunciation differs from English f.'],
@@ -28,13 +36,24 @@
  ['你希望对方重复一次，哪句最适合？','You want someone to repeat what they said. Which request fits?',['わたしもです。','本が好きです。','もう一度、お願いします。','はじめまして。'],2,'もう一度 表示再一次，お願いします 是礼貌请求。','もう一度 means “once more”; お願いします makes it a polite request.'],
  ['对方语速太快，你希望对方慢点说。哪句最合适？','The speaker is too fast. Which phrase asks them to slow down?',['おはようございます。','ありがとうございます。','もう一度、お願いします。','ゆっくり話してください。'],3,'ゆっくり 表示慢慢地，話してください 请求对方讲话。','ゆっくり means “slowly”, and 話してください asks someone to speak.']
  ];
+ const grammarQuestions=[
+ ['选出表示「在咖啡店喝茶」的动作地点助词：カフェ＿お茶を飲みます。','Which particle marks the location of the action? カフェ＿お茶を飲みます。',['を','に','で','が'],2,'喝茶这个动作发生在咖啡店，所以用 で。','The cafe is where the drinking takes place, so use で.'],
+ ['说「买一本书」时，动作对象「本」后面接：本＿買います。','Which particle marks the thing being bought? 本＿買います。',['を','で','へ','から'],0,'本是「买」的直接对象，用 を。','The book is the direct object of buying, so use を.'],
+ ['「七点起床」的具体钟点后，选择最合适的助词：7時＿起きます。','Choose the particle for a specific clock time: 7時＿起きます。',['を','に','で','が'],1,'具体时点常用 に。这里七点是起床的时点。','に marks the specific time at which you get up.'],
+ ['「去车站」时，在以下四个选项中选择目的地助词：駅＿行きます。','Of these four choices, which marks the destination? 駅＿行きます。',['が','を','で','に'],3,'駅 是移动目的地，选择 に；へ 也可用，但不在选项中。','駅 is the destination; select に. へ is also possible, but is not one of the choices.'],
+ ['「昨天去了公司」应怎样说？','Which means “I went to the office yesterday”?',['昨日、会社に行きます。','昨日、会社に行きました。','昨日、会社に行きません。','昨日、会社に行きませんでした。'],1,'昨天发生且肯定，使用 行き + ました。','The action happened yesterday: 行き + ました.'],
+ ['「明天不喝咖啡」应怎样说？','Which means “I will not drink coffee tomorrow”?',['明日、コーヒーを飲みました。','明日、コーヒーを飲みます。','明日、コーヒーを飲みません。','明日、コーヒーを飲みませんでした。'],2,'明日 表示将来，否定用 ません。日语无需独立将来词尾。','明日 gives the future context; ません is the non-past negative.'],
+ ['把「勉強します」变成过去否定。','Change 勉強します to its polite past negative.',['勉強しました','勉強しません','勉強する','勉強しませんでした'],3,'する 的礼貌形词干是 し；过去否定接 ませんでした。','The polite stem of する is し; add ませんでした for the past negative.'],
+ ['哪一个是 来る（くる）的正确礼貌非过去肯定形和读音？','Which is the correct polite non-past affirmative of 来る（くる）, including its reading?',['来ます（きます）','来ります（くります）','来ます（くます）','来ました（きました）'],0,'来る 为不规则动词：来ます 读 きます。来ました 是过去形。','来る is irregular: 来ます is read きます. 来ました is past.']
+ ];
+ const q=grammar?grammarQuestions:starterQuestions;
  // State is validated before using data restored from storage.
  const old=read(storage,{});let selected=Array(q.length).fill(null);if(Array.isArray(old?.answers)&&old.answers.length===q.length){selected=old.answers.map(v=>Number.isInteger(v)&&v>=0&&v<4?v:null)}let index=Number.isInteger(old?.index)&&old.index>=0&&old.index<q.length?old.index:0;
  function persist(){save(storage,{answers:selected,index})}
  function render(){const [zh,en,opts,right,whyZh,whyEn]=q[index];const answered=selected[index]!==null;const done=selected.filter(v=>v!==null).length;const score=selected.filter((v,i)=>v===q[i][3]).length;
  $('quiz-count').textContent=tr(`第 ${index+1} / ${q.length} 题 · 已答 ${done}`,`Question ${index+1} / ${q.length} · ${done} answered`);$('quiz-score').textContent=tr(`答对 ${score} 题`,`Correct: ${score}`);$('quiz-progress').value=done;$('question').textContent=tr(zh,en);$('answers').replaceChildren();opts.forEach((option,i)=>{let b=document.createElement('button');b.type='button';const meanings=option.split(' / ');b.textContent=meanings.length===2?tr(meanings[1],meanings[0]):option;if(meanings.length===1&&/[\u3040-\u30ff\u3400-\u9fff]/.test(option))b.lang='ja';b.disabled=answered;if(answered&&i===right)b.classList.add('correct');if(answered&&i===selected[index]&&i!==right)b.classList.add('incorrect');b.onclick=()=>{selected[index]=i;persist();render()};$('answers').append(b)});
  $('feedback').textContent=answered?tr(selected[index]===right?'回答正确。':'还差一点。',selected[index]===right?'Correct. ':'Not quite. ')+tr(whyZh,whyEn):tr('先尝试作答，再查看解析。','Try an answer to reveal its explanation.');$('quiz-prev').disabled=index===0;$('quiz-next').disabled=index===q.length-1||!answered;}
- $('quiz-prev').onclick=()=>{index--;persist();render()};$('quiz-next').onclick=()=>{index++;persist();render()};$('quiz-restart').onclick=()=>{selected=Array(q.length).fill(null);index=0;persist();render()};
- function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));render();}
- $('language').onclick=()=>{english=!english;try{localStorage.setItem('light-year.language',document.documentElement.lang=tr('zh-CN','en'))}catch{}lang()};kana();lang();
+ if(quiz){$('quiz-progress').max=q.length;$('quiz-prev').onclick=()=>{index--;persist();render()};$('quiz-next').onclick=()=>{index++;persist();render()};$('quiz-restart').onclick=()=>{selected=Array(q.length).fill(null);index=0;persist();render()};}
+ function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));if(quiz)render(); document.title=tr(document.body.dataset.titleZh,document.body.dataset.titleEn)+' · Light-Year Learn';}
+ $('language').onclick=()=>{english=!english;try{localStorage.setItem('light-year.language',document.documentElement.lang=tr('zh-CN','en'))}catch{}lang()};if(hasKana)kana();lang();
 })();

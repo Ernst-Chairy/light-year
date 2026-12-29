@@ -74,7 +74,9 @@ def main():
     fetch("learn","/non-life/course.css")
     fetch("learn","/non-life/course.js")
     print("learn: all 54 reading/course routes and representative local KaTeX assets OK")
-    fetch("learn","/japanese/",marker="kana-grid",expected_type="text/html")
+    fetch("learn","/japanese/",marker="jp-home-directory",expected_type="text/html")
+    for sub,marker in (("kana","kana-grid"),("lessons","jp-directory"),("lessons/greetings","MEETING SOMEONE"),("lessons/introductions","INTRODUCING YOURSELF"),("lessons/clarification","WHEN WORDS MOVE TOO FAST"),("lessons/particles","sentence-map"),("lessons/verbs","verb-matrix"),("practice","quiz-progress"),("practice/grammar",'data-quiz="grammar"'),("roadmap","A LONGER JOURNEY")):
+        fetch("learn","/japanese/"+sub+"/",marker=marker,expected_type="text/html")
     fetch("learn","/japanese/course.css")
     fetch("learn","/japanese/course.js")
     fetch("learn","/english/",marker="quiz-progress",expected_type="text/html")
@@ -143,9 +145,14 @@ def main():
             page.goto("https://learn.light-year.space/")
             page.locator("#open-japanese").click()
             page.wait_for_url("https://learn.light-year.space/japanese/")
+            assert page.locator(".jp-directory-card").count()==4
+            page.goto("https://learn.light-year.space/japanese/#kana")
+            page.wait_for_url("https://learn.light-year.space/japanese/kana/#kana")
             assert page.locator(".kana-cell:not(.empty)").count()==46
             page.locator("#kana-kata").click()
             assert page.locator(".kana-cell b").first.inner_text()=="ア"
+            page.goto("https://learn.light-year.space/japanese/#practice")
+            page.wait_for_url("https://learn.light-year.space/japanese/practice/#practice")
             page.locator("#answers button").nth(1).click()
             assert page.locator("#answers .correct").count()==1
             page.goto("https://learn.light-year.space/")
