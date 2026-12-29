@@ -769,5 +769,58 @@
     "Tableau / Python",
     "Project cost control"
   ]
+},
+{
+  "id": "crcci-chile-investment-financing-2027",
+  "company": [
+    "中国铁建国际集团",
+    "CRCC International"
+  ],
+  "title": [
+    "海外投融资管理岗（美洲区域公司）",
+    "Overseas investment and financing management – Americas"
+  ],
+  "category": "overseas",
+  "status": "open",
+  "checked": "2026-12-30T02:16:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露；请以雇主实际招聘为准",
+    "Not disclosed; verify with employer"
+  ],
+  "location": [
+    "智利，国外；岗位要求有长期驻外意愿",
+    "Chile, overseas; requires willingness to work abroad long-term"
+  ],
+  "degree": [
+    "全职校招，本科及以上，金融学、经济学等相关专业；2027届招聘活动有高校记录，具体岗位毕业月份及届别须确认",
+    "Full-time campus recruitment, bachelor’s or higher in finance, economics or a related discipline; employer participation in a 2027 graduate fair is documented, but confirm the role-specific cohort and graduation window"
+  ],
+  "work": [
+    "筛选投融资项目、参与投资立项及可行性研究，谈判与草拟投资合作协议、管理专项融资与融资交割。",
+    "Screen investment and financing projects, develop investment proposals and feasibility studies, negotiate and draft investment agreements, and manage dedicated financing through financial close."
+  ],
+  "requirements": [
+    "可使用外语书面及口头沟通；非语言类专业须达到大学英语六级或等同水平，语言类专业须专业八级或等同水平；留学经历优先而非必需。跨文化沟通、适应能力和协调能力。",
+    "Written and spoken working foreign-language communication; CET-6-equivalent English for non-language degrees, TEM-8 or equivalent for language graduates. Overseas study is preferred, not mandatory; adaptability and coordination are important."
+  ],
+  "caveat": [
+    "明确国外岗位，具体签约主体、派驻时间、项目、签证与轮休、实际工作语种（含西语要求）、2027年7月毕业及专业归类需确认。未核实名额或截止，官网显示投递不保证录用。",
+    "The overseas location is explicit. Verify direct employer, posting and project details, visa and leave, actual working languages (including Spanish), eligibility for July 2027 graduation and major classification. Apply was displayed; vacancy count, deadline and selection are not guaranteed."
+  ],
+  "url": "https://crcci.zhiye.com/campus/detail?jobAdId=a88c1d40-878f-46aa-9239-fd2087270ea7",
+  "evidence": "https://career.hebut.edu.cn/company/index/id/12601.html",
+  "evidence_note": [
+    "铁建国际官网详情实见智利、全职校招、2026-12-02发布和立即投递；河北工业大学记录其参与2027届10月16日双选会，仅作为招聘批次背景。",
+    "CRCC International’s official detail displayed Chile, full-time campus recruitment, publication on 2 December 2026 and Apply. Hebei University of Technology records its 16 October 2027-graduate fair participation as campaign context, not a role-specific eligibility rule."
+  ],
+  "skills": [
+    "Project feasibility",
+    "Investment analysis",
+    "Project finance",
+    "Business English",
+    "Contract negotiation",
+    "Project coordination"
+  ]
 }
 ]
