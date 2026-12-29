@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Project delivery practical lessons
+
+- Extend the fictional Career rollout into two independent bilingual lessons: scope and acceptance, deliverable-based WBS, RACI, forward/backward pass, Gantt, budget/expense reconciliation, risk register and an interactive recovery comparison. Four original CSV inputs, exact public paths, and links from the catalogue and week-one pathway. Clearly distinguish the already-completed training counterfactual from an actionable recovery option.
+
 ## 2026-12-29 — Four-week career study pathway
 
 - Add five independent bilingual pages covering a 24-session sequence in Excel and project management, SQL, Python/pandas, Power BI and financial modelling, with four flexible buffer days. Two self-directed projects have daily learning tasks and specific independent evidence requirements, source-backed learning resources, existing Learn/Career links and optional browser-local completion. No individual calendar, application data or résumé is published.

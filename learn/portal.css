@@ -139,3 +139,10 @@ body[data-section=catalogue] {
 .career-route-banner,.career-route-banner>div,.career-route-banner .primary{min-width:0;max-width:100%}
 .career-route-banner .primary{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:650px){.career-route-banner{grid-template-columns:minmax(0,1fr)}.career-route-banner .primary{margin-right:0}}
+
+.available-courses .pm-visual{--course-ink:#d8c6ef;--course-shade:#423b62}
+/* When the available catalog has an odd count, use a compact full-width last course. */
+@media(min-width:761px){
+  .available-courses .featured:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(9rem,27%) minmax(0,1fr)}
+  .available-courses .featured:last-child:nth-child(odd) .course-visual{height:100%;min-height:9rem;padding:0;justify-items:center}
+}

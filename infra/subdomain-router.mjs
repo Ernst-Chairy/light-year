@@ -122,6 +122,15 @@ function excelPath(pathname){
   const page=publicPath.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
   return excelPages.has(page)?page:null;
 }
+// Exact public project management lessons and fictional practice data.
+const pmPages=new Set(["/project-management/","/project-management/planning/","/project-management/control/"]);
+const pmAssets=new Set(["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv"]);
+function pmPath(pathname){
+  const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
+  if(pmAssets.has(publicPath))return publicPath;
+  const page=publicPath.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
+  return pmPages.has(page)?page:null;
+}
 // Independent, read-only career skill roadmap (not a calendar or applicant tracker).
 const roadmapPages=new Set(["/career-roadmap/","/career-roadmap/week-1/","/career-roadmap/week-2/","/career-roadmap/week-3/","/career-roadmap/week-4/"]);
 const roadmapAssets=new Set(["/career-roadmap/roadmap.css","/career-roadmap/roadmap.js"]);
@@ -163,7 +172,7 @@ function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
-  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null || excelPath(path)!==null || roadmapPath(path)!==null));
+  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null || excelPath(path)!==null || pmPath(path)!==null || roadmapPath(path)!==null));
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
   if (key === "epoch") return path.startsWith("/epoch/") && epochResource(path)!==null;
@@ -207,6 +216,8 @@ export function originPath(key, pathname) {
     if (english) return "/learn"+english;
     const excel=excelPath(pathname);
     if (excel) return "/learn"+excel;
+    const pm=pmPath(pathname);
+    if (pm) return "/learn"+pm;
     const roadmap=roadmapPath(pathname);
     if (roadmap) return "/learn"+roadmap;
     if (learnCoursePaths.test(pathname)) return "/learn" + (["/non-life","/japanese","/english"].includes(pathname) ? pathname+"/" : pathname);
@@ -239,8 +250,8 @@ export function visitorUrl(value, originBase) {
     else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
     else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
     else if (key === "epoch" && epochResource(link.pathname)) link.pathname = epochResource(link.pathname);
-    else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english|excel|career-roadmap)(?:\/|$)/.test(link.pathname)) {
-      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || englishPath(link.pathname) || excelPath(link.pathname) || roadmapPath(link.pathname) || link.pathname.slice("/learn".length);
+    else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english|excel|project-management|career-roadmap)(?:\/|$)/.test(link.pathname)) {
+      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || englishPath(link.pathname) || excelPath(link.pathname) || pmPath(link.pathname) || roadmapPath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
     }
   } else link.hostname = "www." + DOMAIN;

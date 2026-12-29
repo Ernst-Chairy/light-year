@@ -203,3 +203,13 @@ for(const route of ["/career-roadmap/","/career-roadmap/week-1/","/career-roadma
 for(const asset of ["/career-roadmap/roadmap.css","/career-roadmap/roadmap.js"])assert.equal(originPath("learn",asset),"/learn"+asset);
 for(const path of ["/career-roadmap/week-5/","/career-roadmap/private.json","/roadmap-src/career.py","/career-roadmap/week-1/calendar.ics"])assert.equal(originPath("learn",path),null);
 console.log("Four-week learning roadmap: exact aliases and rejected private paths passed.");
+
+// Project delivery rooms preserve old aliases; do not route arbitrary files.
+for(const route of ["/project-management/","/project-management/planning/","/project-management/control/"]){
+ assert.equal(originPath("learn",route),"/learn"+route);
+ assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
+ assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
+}
+for(const path of ["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/project-management/files/private.csv","/pm-src/tasks.csv","/project-management/unknown/","/learn/project-management/private.json","/project-management/files/"])assert.equal(originPath("learn",path),null);
+console.log("Project delivery rooms, assets, exact aliases and denied private paths passed.");

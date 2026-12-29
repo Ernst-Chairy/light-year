@@ -1,0 +1,6 @@
+expense_id,task_id,posted_day,description,amount_cny
+X01,A,1,site survey,3000
+X02,A,2,site preparation,2000
+X03,B,2,supplier deposit,20000
+X04,C,4,trainer fee,4000
+X05,C,5,training materials,2000

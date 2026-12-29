@@ -122,7 +122,7 @@ def main():
             assert page.locator(".journal-card:visible").count()>1
             assert urlsplit(page.url).hostname=="journal.light-year.space"
             page.goto("https://learn.light-year.space/")
-            assert page.locator(".course-card[data-status=available]").count()==4
+            assert page.locator(".course-card[data-status=available]").count()==5
             assert page.locator(".course-card.planned").count()>=4
             assert page.locator(".course-card.planned a").count()==0
             page.locator("#open-course").click()
