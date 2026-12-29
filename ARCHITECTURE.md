@@ -19,7 +19,8 @@ Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee
 | /orrery/, /harbor/, /postcards/ | Three native HTML/CSS/JS interactive apps |
 | /second-page/, /second-page/daily-routine.html | Existing legacy pages, retained |
 | /lab/ | Shared assets, navigation and orbital code; no index page yet |
-| /career/, /wiki/ | No dedicated entry pages in the current tree; check for existing work outside this repository before rebuilding |
+| /career/ | Public bilingual career exploration; occupational references, four project practice paths and temporary in-memory evidence checklist. No personal data or authenticated tracking |
+| /wiki/ | No dedicated entry page yet |
 
 `CNAME` is `www.light-year.space`, and the repository has GitHub's dynamic Pages build/deployment runs; repo-owned static blog checks and Cloudflare infrastructure workflows; no Hexo source project (package manifest/config) in the historical audited tree. Existing generated pages should not be overwritten by a full Hexo deploy. The blog now generates from `blog/posts.json` and `blog/content/` using the standard-library-only `scripts/build_blog.py`; it is published as ordinary static HTML, with no Hexo runtime or build step on Pages.
 

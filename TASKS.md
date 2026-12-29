@@ -7,7 +7,7 @@
 
 ## Next
 - [x] Verify live root/www HTTPS and canonical behavior, Cloudflare CDN and DNSSEC; maintain browser regression tests.
-- [ ] Verify if an existing Career workbench exists elsewhere before building; do not publish personal data.
+- [x] Check for an existing private Career workspace before public development; retain private workflows without migrating records to the public repository.
 - [x] Replace Hexo theme references (including missing favicon), keep original article URLs and add a static link test.
 - [x] Confirm production GitHub Pages deployment independently of Netlify; owner removed legacy Netlify project.
 - [ ] Establish one shared navigation/design and accessible bilingual controls without breaking existing apps.
@@ -22,7 +22,8 @@
 - [x] Add original Japanese starter lessons and an interactive kana/quiz workspace; include browser and route tests.
 - [x] Add original intermediate English communication practice with 3 lessons and 12 contextual questions.
 - [ ] Add further Japanese grammar, listening and conversation practice when substantive; avoid claiming full JLPT courses.
-- [ ] Build public Career MVP; private workflows require local-only or appropriate authentication.
+- [x] Add a public Career Compass: four sourced career paths and an in-memory practice checklist on /career/.
+- [ ] Provision a dedicated Career host only after the public path is verified; retain the legacy route. Private workbench migration requires separate authentication, data isolation and an export/restore plan.
 - [x] Combine duplicated journal/archive navigation; category/date/search above listing; preserve legacy URLs.
 - [x] Publish first eight non-sensitive edited retrospectives with historical source dates and explicit editorial labeling.
 - [ ] Select additional safe public blog themes; review with owner before publishing any sensitive material.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Career Compass
+
+- Opened a public, bilingual career exploration guide for project management, business analysis, business intelligence and financial analysis, with O*NET occupational references and original portfolio practice ideas. The interactive evidence checklist runs entirely in page memory; no personal records, uploads, vacancy claims or hiring score. An existing private workbench is separate; no migration or changes to it. Root navigation and search now link to the public guide; dedicated hosting is a later verified step.
+
 ## 2026-12-29 — English in practice
 
 - Opened a bilingual English communication course: introductions and interests, evidence and opinions, and project updates; three original speaking prompts with expandable sample responses and 12 context-driven questions with bilingual feedback. Progress stays in the browser; no speech recording or official exam scoring. Added current official British Council, TOEIC, IELTS and TOEFL study links.
