@@ -15,6 +15,7 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
+from resequence_fusheng import ordered_numbered
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.light-year.space"
@@ -84,7 +85,7 @@ def validate_fusheng(posts):
     indexes, chapters = {}, set()
     for p in posts:
         if p.get("series") != "fusheng":
-            if any(k in p for k in ("volume", "volume_index", "volume_title", "chapter", "prologue")):
+            if any(k in p for k in ("volume", "volume_index", "volume_title", "chapter", "prologue", "story_order")):
                 raise ValueError(f"Volume metadata outside Fusheng: {p['url']}")
             continue
         volume = p.get("volume")
@@ -99,6 +100,10 @@ def validate_fusheng(posts):
             if type(chapter) is not int or chapter < 0 or (chapter == 0) != (p.get("prologue") is True) or (volume, chapter) in chapters or not p.get("historical_period"):
                 raise ValueError(f"Invalid or duplicate chapter: {p['url']}")
             chapters.add((volume,chapter))
+    if any(p.get("story_order") for p in posts):
+        for p,n in ordered_numbered(posts):
+            if p["chapter"] != n:
+                raise ValueError(f"Historical chapter sequence stale; run resequence_fusheng.py: {p['url']}")
     if any(volume not in indexes for volume, _ in chapters):
         raise ValueError("Each Fusheng chapter requires a volume index")
 
