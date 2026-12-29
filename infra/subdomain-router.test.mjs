@@ -222,3 +222,12 @@ for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/"]){
 for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py"])assert.equal(originPath("learn",path),"/learn"+path);
 for(const path of ["/sql/files/private.sql","/sql-src/queries.py","/sql/unknown/","/learn/sql/private.csv","/sql/files/"])assert.equal(originPath("learn",path),null);
 console.log("SQL course, local practice downloads, exact aliases and denied private paths passed.");
+
+for(const route of ["/python/","/python/basics/","/python/quality/","/python/report/"]){
+ assert.equal(originPath("learn",route),"/learn"+route);
+ assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
+ assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
+}
+for(const path of ["/python/course.css","/python/course.js","/python/files/python-practice.zip"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/python/files/private.csv","/python-src/solution.py","/python/unknown/","/learn/python/private.json","/python/files/"])assert.equal(originPath("learn",path),null);
+console.log("Python course rooms and practice archive exact paths and deny paths passed.");

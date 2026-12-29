@@ -26,7 +26,9 @@
 - [x] Japanese: 11 independently addressable pages, two additional grammar lessons, expanded sound patterns and eight new original questions with separate local progress; preserve the three original conversation lessons, 12-question quiz and bookmark routes.
 - [x] Add the business Excel course: two independent worked lessons, two fictional CSV files, reconciliation, lookup, SUMIFS, PivotTable and one-page briefing.
 - [x] Publish four-week career skill roadmap with 24 daily outputs, two practice projects, bilingual resource links and independent weekly pages.
-- [ ] Extend the same ledger into a hands-on SQL course with independent query practice.
+- [x] Extend the fictional project delivery case into a hands-on SQL course with independent query practice (PR #54).
+- [x] Add Python/pandas lessons and reproducible local practice pack; verify the same project costs against SQLite.
+- [ ] Extend the Python practice to a source-backed Southeast Asian market comparison with transparent data gaps.
 - [ ] Add further Japanese listening, grammar and cross-skill practice when substantive; avoid claiming a complete JLPT course.
 - [x] Add and expand Career Compass: four independent paths, two interactive worked cases, six downloadable synthetic practice resources and in-memory evidence checklist (PRs #34–35).
 - [x] Provision and verify the dedicated Career host; retain the legacy route.

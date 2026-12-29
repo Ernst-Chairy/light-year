@@ -148,3 +148,5 @@ body[data-section=catalogue] {
 }
 
 .available-courses .sql-visual{--course-ink:#b6d4f0;--course-shade:#253856}.available-courses .sql-visual .visual-mark{font-size:clamp(1.8rem,3.2vw,3rem);letter-spacing:-.04em}
+
+.python-visual{background:radial-gradient(ellipse at 75% 25%,#35635d50,transparent 65%),linear-gradient(135deg,#112738,#1a343e)}.python-visual .visual-mark{font-size:clamp(2.8rem,7vw,5.5rem);color:#b5d9cb}
