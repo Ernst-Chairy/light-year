@@ -2,7 +2,10 @@
   'use strict';
   const key = 'light-year.language';
   const button = document.querySelector('#blog-language');
-  const labels = Array.from(document.querySelectorAll('[data-en]'), el => [el, el.textContent, el.dataset.en]);
+  const articleLocale = document.body.dataset.articleLocale;
+  const alternate = document.body.dataset.altUrl;
+  const editionLinks = Array.from(document.querySelectorAll('[data-zh-href][data-en-href]'));
+  const labels = Array.from(document.querySelectorAll('[data-en]'), el => [el, el.dataset.zh ?? el.textContent, el.dataset.en]);
   const input = document.querySelector('#blog-search');
   const status = document.querySelector('#search-status');
   const topic = document.querySelector('#blog-topic');
@@ -58,7 +61,8 @@
   function setLanguage(en) {
     english = en;
     document.documentElement.lang = en ? 'en' : 'zh-CN';
-    for (const [el,zh,other] of labels) el.textContent = en ? other : zh;
+    for (const [el,zh,other] of labels) {el.textContent = en ? other : zh; if(el.hasAttribute('data-translation-title')) el.lang=en?'en':'zh-CN';}
+    for (const link of editionLinks) link.setAttribute('href',en?link.dataset.enHref:link.dataset.zhHref);
     if(button) {
       button.textContent = en ? '中' : 'EN';
       button.setAttribute('aria-label', en ? '切换为中文' : 'Switch to English');
@@ -68,9 +72,11 @@
     document.dispatchEvent(new Event('lylanguage'));
   }
   function readLanguage() {
+    if (articleLocale) return articleLocale === 'en';
     try { return localStorage.getItem(key) === 'en'; } catch { return false; }
   }
   button?.addEventListener('click', () => {
+    if (alternate) {try{localStorage.setItem(key,english?'zh-CN':'en');}catch{} location.href=alternate+location.hash;return;}
     setLanguage(!english);
     try { localStorage.setItem(key, document.documentElement.lang); } catch {}
   });
@@ -166,8 +172,8 @@
     const outSlack=demo.querySelector('[data-spare-capacity]');
     function updateQueue() {
       const d=Number(demand.value), c=Number(supply.value);
-      outDemand.value=d+' 次/小时';
-      outSupply.value=c+' 次/小时';
+      outDemand.value=d+(articleLocale==='en'?' rides/hour':' 次/小时');
+      outSupply.value=c+(articleLocale==='en'?' rides/hour':' 次/小时');
       outOne.textContent=String(Math.max(0,d-c));
       outTwo.textContent=String(2*Math.max(0,d-c));
       outSlack.textContent=String(Math.max(0,c-d));
@@ -176,6 +182,7 @@
     supply.addEventListener('input',updateQueue);
     updateQueue();
   }
+  if(articleLocale) {try{localStorage.setItem(key,articleLocale);}catch{}}
   readFilters();
   setLanguage(readLanguage());
 })();

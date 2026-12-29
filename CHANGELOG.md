@@ -96,3 +96,9 @@
 - Eight original editorial retrospectives with source chronology and actual release date; four prior original articles remain unmodified.
 - Original bilingual non-life actuarial study guide: 12 learning modules, 12 example problems, three calculators and local-only progress.
 - Prepared and locally tested a narrowly scoped subdomain route candidate; no live DNS or Worker changes in this release. Existing aliases remain redirects until independently verified host routing is ready.
+
+## 2026-12-29 — Bilingual Journal editions
+
+- Added complete, independently edited English text for fourteen AI-assisted posts: eight editorial retrospectives, the current Observations article, the Fusheng volume directory, prologue and three chapters.
+- Stable English permalinks, language-specific reading and navigation, two-language full-text search, alternate links, and bilingual chapter resequencing; existing author's text, source chronology and Atom IDs preserved.
+- Japanese is planned as a later reading edition, not a placeholder translation.
