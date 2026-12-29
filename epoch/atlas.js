@@ -8,8 +8,9 @@ const trans=$$("[data-en]");
 const key="light-year.language";
 let era="all", english=false;
 trans.forEach(el=>{el.dataset.zh=el.textContent;});
-entries.forEach(el=>{el.dataset.search=(el.textContent+" "+$$("[data-en]",el).map(n=>n.dataset.en).join(" ")).toLowerCase();});
+entries.forEach(el=>{el.dataset.search=(el.dataset.search||el.textContent+" "+$$("[data-en]",el).map(n=>n.dataset.en).join(" ")).toLowerCase();});
 function refresh(){
+  if(!input||!region||!theme||!result||!empty)return;
   const words=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count=0;
   entries.forEach(el=>{
@@ -29,15 +30,15 @@ function setLang(value){
   english=value;
   document.documentElement.lang=english?"en":"zh-CN";
   trans.forEach(el=>{el.textContent=english?el.dataset.en:el.dataset.zh;});
-  input.placeholder=english?"People, dates, events…":"人物、年份、事件…";
+  if(input)input.placeholder=english?"People, dates, events…":"人物、年份、事件…";
   language.textContent=english?"中":"EN";
   language.setAttribute("aria-label",english?"切换为中文":"Switch to English");
   refresh();
 }
 buttons.forEach(btn=>btn.addEventListener("click",()=>{era=btn.dataset.era;refresh();}));
-region.addEventListener("change",refresh);theme.addEventListener("change",refresh);input.addEventListener("input",refresh);
-function reset(){era="all";region.value="all";theme.value="all";input.value="";refresh();}
-$("#reset").addEventListener("click",reset);
+if(region)region.addEventListener("change",refresh);if(theme)theme.addEventListener("change",refresh);if(input)input.addEventListener("input",refresh);
+function reset(){if(!region||!theme||!input)return;era="all";region.value="all";theme.value="all";input.value="";refresh();}
+if($("#reset"))$("#reset").addEventListener("click",reset);
 language.addEventListener("click",()=>{setLang(!english);try{localStorage.setItem(key,document.documentElement.lang);}catch{}});
 function revealHash(){
   if(!/^#[ed]\d+$/.test(location.hash))return;

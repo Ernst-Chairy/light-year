@@ -270,8 +270,30 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.reload()
     assert page.locator("html").get_attribute("lang")=="en"
+    historical_manifest=json.loads((root/"epoch-src/manifest.json").read_text())
+    for width in (390,1440):
+        page.set_viewport_size({"width":width,"height":844 if width==390 else 900})
+        for row in historical_manifest["pages"]:
+            path="/epoch/"+(row["slug"]+"/" if row["slug"] else "")
+            assert page.goto(url+path).ok,path
+            assert page.locator("h1").count()==1,path
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
+            if not row["slug"]:
+                assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
+            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power"):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                label=row["slug"].replace("/","-") or "home"
+                page.screenshot(path=str(out/f"epoch-{label}-{width}.png"),animations="disabled")
     page.goto(url+"/epoch/")
     assert page.locator("html").get_attribute("lang")=="en"
+    assert page.locator(".epoch-era-tile").count()==6
+    assert page.locator(".entry").count()==0
+    cover=page.locator(".epoch-cover-image img")
+    assert cover.evaluate("(img)=>img.complete && img.naturalWidth===718")
+    page.locator('a.epoch-era-tile[href="/epoch/chronicle/restoration/"]').click()
+    assert page.url.endswith("/epoch/chronicle/restoration/")
+    assert page.locator(".entry").count()==10
+    page.goto(url+"/epoch/chronicle/")
     total_entries=page.locator(".entry").count()
     assert total_entries>=35 and page.locator(".entry:not([hidden])").count()==total_entries
     page.locator('.era-btn[data-era="0"]').click()
@@ -292,14 +314,18 @@ try:
     count=page.locator(".entry:not([hidden])").count()
     assert 0<count<total_entries
     page.locator("#reset").click()
-    assert page.locator("details.dossier").count()>=6
-    page.locator('a[href="#d03"]').first.click()
-    page.locator("#d03[open]").wait_for(state="visible")
-    page.locator('a[href="#d07"]').first.click()
-    page.locator("#d07[open]").wait_for(state="visible")
-    assert "Who has the last word" in page.locator("#d07 summary").inner_text()
-    page.locator('#d07 a[href="#e59"]').click()
-    assert page.locator("#e59").is_visible()
+    page.goto(url+"/epoch/dossiers/")
+    assert page.locator(".epoch-era-tile").count()==7
+    page.goto(url+"/epoch/#d03")
+    page.wait_for_url("**/epoch/dossiers/labor-and-insurance/#d03")
+    assert page.locator("#d03.dossier-article").is_visible()
+    page.goto(url+"/epoch/#d07")
+    page.wait_for_url("**/epoch/dossiers/parliamentary-power/#d07")
+    assert "Who has the last word" in page.locator("#d07 h1").inner_text()
+    page.locator('#d07 a[href$="#e59"]').click()
+    page.wait_for_url("**/#e59")
+    assert page.locator("#e59 .lens").is_visible()
+    page.goto(url+"/epoch/chronicle/")
     page.locator("#search").fill("People’s Budget")
     assert page.locator(".entry:visible").count()==1
     assert page.locator("#e58").is_visible()

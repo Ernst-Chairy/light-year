@@ -1,0 +1,11 @@
+<section class="method" id="method"><div class="wrap">
+<p class="eyebrow">III. / INSTITUTIONS &amp; AGENCY</p><h1><span data-en="People within history, not an omniscient state">历史中的人物，而不是全知的国家</span></h1>
+<p class="lead"><span data-en="Victoria Epoch is a historical simulation concept. This site presents a chronicle and design philosophy, not a playable mod. Its aim is to understand offices, institutions and constraints rather than rewrite the major historical turning points.">Victoria Epoch 是一个历史模拟构想。这里展示的是历史纪事与设计理念，不是可玩的 Mod。目标是让玩家理解职务权限、行政体系和时代约束，而非改写真实历史的主要转折。</span></p>
+<div class="principles">
+<article><b>01</b><h3><span data-en="Office and authority">职位与权限</span></h3><p><span data-en="Prime ministers, legislators, governors and finance ministers exercise different powers and depend on cabinets, parliaments, local actors and civil society.">首相、议员、地方官员、财政部长等拥有不同权限，需争取内阁、议会、地方与社会组织的支持。</span></p></article>
+<article><b>02</b><h3><span data-en="Limited economic control">有限的经济控制</span></h3><p><span data-en="Investment, household consumption, credit, market prices and labor relations are not arbitrary player choices; policy changes incentives and public resources within institutional authority.">企业投资、家庭消费、信用、市场价格和劳工关系不能由玩家任意操控；政策只能在制度权限内改变激励与公共资源。</span></p></article>
+<article><b>03</b><h3><span data-en="Information and uncertainty">信息与不确定性</span></h3><p><span data-en="Historical actors cannot see the complete archives of later generations. Statistics, diplomatic reports, opinion and administrative records can be delayed or distorted.">历史人物看不到后人的完整资料。统计、外交报告、舆论和行政记录均可能延迟或失真。</span></p></article>
+<article><b>04</b><h3><span data-en="Fixed chronology and human consequences">固定主线与人类代价</span></h3><p><span data-en="Major historical outcomes are not counterfactual game objectives. Explore budgets, political negotiation, rights, governance and the consequences of institutional choices.">重大历史走向不作为替代历史目标；探索的是预算、政治协商、权利、治理，以及制度选择给社会带来的后果。</span></p></article>
+</div>
+<a class="action secondary" href="https://github.com/Ernst-Chairy/victoria-epoch" target="_blank" rel="noopener noreferrer"><span data-en="View the separate mod development repository">查看独立 Mod 开发仓库</span> ↗</a>
+</div></section>

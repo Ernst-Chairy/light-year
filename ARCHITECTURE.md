@@ -17,7 +17,7 @@ Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee
 | /learn/japanese/ | Independent Japanese starter course, canonical public path /japanese/; kana chart, three original mini-lessons, twelve bilingual interactive questions; local-only progress |
 | /learn/english/ | Bilingual English communication lessons, canonical public path /english/; independent speaking prompts, 12 original quiz questions, local-only quiz progress and official resource links |
 | /universe/ | Independent bilingual Solar Atlas gateway and 22 generated pages plus /light-time/. Eight planetary profiles and comparison lab, scale, other worlds and 13 moons, exploration gateway with four independent collections (14 civilian launchers, 15 mission entries, history and updates), settlement/environment comparison, sources; generated from universe-src, exact routes and legacy bookmark mapping; self-hosted HTML/CSS/JS |
-| /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; 59 entries, seven deep dossiers, era/region/theme/search filters; separate from the actual Victoria 3 mod |
+| /epoch/ | Bilingual Victoria Epoch historical chronicle, 1789–1939; 18 independently generated pages; 59 canonical records across six era pages, independent bilingual search index, seven individual deep dossiers, separate guides and sources; exact routes and legacy anchors, separate from the actual Victoria 3 mod |
 | /orrery/, /harbor/, /postcards/ | Three native HTML/CSS/JS interactive apps |
 | /second-page/, /second-page/daily-routine.html | Existing legacy pages, retained |
 | /lab/ | Shared assets, navigation and orbital code; no index page yet |

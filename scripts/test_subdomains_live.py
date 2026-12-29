@@ -10,7 +10,7 @@ HOSTS = {
     "projects": ("/", "Victoria Epoch", "/home/home.css"),
     "learn": ("/", "open-course", "/learn/portal.js"),
     "universe": ("/", "atlas-directory", "/universe/atlas.js"),
-    "epoch": ("/", "era-btn", "/epoch/atlas.js"),
+    "epoch": ("/", "epoch-era-tile", "/epoch/atlas.js"),
     "career": ("/", "CAREER COMPASS", "/career/career.js"),
 }
 
@@ -47,6 +47,8 @@ def main():
         print(f"{host}: retained hostname, 200, routing header and public asset OK")
     for route,marker in (("/planets/","planet-search"),("/planets/earth/","atlas-planet-detail"),("/planets/compare/","compare-lab"),("/worlds/moons/","satellite-card"),("/spaceflight/launchers/","rocket-search"),("/settlement/environments/","habitat-data"),("/light-time/","light-rows")):
         fetch("universe",route,marker=marker,expected_type="text/html")
+    for route,marker in (("/chronicle/","era-btn"),("/chronicle/revolution/","e01"),("/dossiers/","dossier-directory"),("/dossiers/parliamentary-power/","d07"),("/sources/","source-list")):
+        fetch("epoch",route,marker=marker,expected_type="text/html")
     fetch("learn","/non-life/",marker="unit-card",expected_type="text/html")
     groups={"models":["frequency","severity","contract","aggregate","simulation"],"inference":["mle","fit","bayes"],"ratemaking":["utility","rating"],"credibility":["limited","buhlmann"]}
     labs={"frequency","severity","contract","fit","bayes","limited"}

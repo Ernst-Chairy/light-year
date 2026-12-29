@@ -2,19 +2,20 @@
 
 A static, bilingual historical atlas (1789–1939), separate from the playable Victoria 3 mod project. Explore institutional authority, political economy, international relations, and human consequences. No game mechanics are implemented here.
 
-## Second edition · December 2026
+## Third edition · December 2026
 
 The chronicle now includes 59 source-linked historical records across six eras, with seven long-form dossiers connecting finance and representation, citizenship, labor and insurance, infrastructure and empire, East Asian state-building, the institutions of peace, and the British struggle over representation and fiscal authority (1832–1928). The expanded record includes Haiti, Ireland, Ottoman reform, Egypt, Ethiopia, Australia, Mexico, and the social history of industrial society. Facts and institutional interpretations are labeled separately.
 
-- `index.html`: full Chinese chronicle and dossiers, bilingual text via `data-en`, no JS required to read or open dossier disclosures.
-- `atlas.css`: responsive independent layout; system fonts and no third-party assets.
-- `atlas.js`: era, region, theme and bilingual keyword filtering, dossier deep links and language preference using `light-year.language`.
+- `index.html`: compact illustrated gateway; `/chronicle/` searchable catalogue; six real era pages; `/dossiers/` directory and seven independent full-text dossiers; separate sources and method. Bilingual text via `data-en`; Chinese full text readable without JS. The editable source fragments and manifest live in `epoch-src/`; build with `python scripts/build_epoch.py`, check with `--check`. The earlier root hash URLs redirect to the appropriate actual era or dossier page.
+- `atlas.css`: responsive independent layout; system fonts and only the portal’s existing illustration and shared local font.
+- `atlas.js`: era, region, theme and bilingual keyword filtering, cross-chapter links and language preference using `light-year.language`.
 - `test_atlas.py`: validates all IDs, references, region/theme metadata, chronology, dossier links and assets.
-- `test_atlas.mjs`: exercises filter, language and dossier-link JS behavior using a local DOM fixture.
+- `test_atlas.mjs`: exercises filter, language and bookmark JS behavior using a local DOM fixture.
 
 Preview from repository root:
 ```sh
 python -m http.server 8000
+python scripts/build_epoch.py --check
 python epoch/test_atlas.py
 node epoch/test_atlas.mjs
 ```

@@ -142,3 +142,12 @@ for (const path of ['/universe-src/manifest.json','/universe/test_atlas_browser.
   assert.equal(originPath('universe',path),null,path);
 for (const key of ['journal','explore','projects','learn','epoch','career']) assert.equal(originPath(key,'/planets/mars/'),null);
 console.log('Solar Atlas independent chapter routes and restrictions passed.');
+
+for (const route of ["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicle/global-capital/", "/chronicle/great-war/", "/chronicle/nations/", "/chronicle/restoration/", "/chronicle/revolution/", "/dossiers/", "/dossiers/citizenship/", "/dossiers/east-asia/", "/dossiers/fiscal-power/", "/dossiers/infrastructure-and-empire/", "/dossiers/institutions-of-peace/", "/dossiers/labor-and-insurance/", "/dossiers/parliamentary-power/", "/method/", "/sources/"]) {
+ assert.equal(originPath('epoch',route),'/epoch'+route);
+ assert.equal(originPath('epoch','/epoch'+route),'/epoch'+route);
+ assert.equal(originPath('epoch',route+'index.html'),'/epoch'+route);
+ assert.equal(visitorUrl('/epoch'+route+'#main','https://www.light-year.space/'),'https://epoch.light-year.space'+route+'#main');
+}
+for (const path of ['/epoch-src/manifest.json','/epoch/test_atlas.py','/chronicle/unknown/','/dossiers/private/']) assert.equal(originPath('epoch',path),null,path);
+for (const host of ['journal','explore','projects','learn','universe','career']) assert.equal(originPath(host,'/chronicle/revolution/'),null);

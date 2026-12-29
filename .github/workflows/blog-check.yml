@@ -25,6 +25,7 @@ jobs:
           python scripts/test_blog.py
       - name: Check historical atlas structure and filters
         run: |
+          python scripts/build_epoch.py --check
           python epoch/test_atlas.py
           node epoch/test_atlas.mjs
       - name: Check edge router mapping and guarded host addition

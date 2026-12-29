@@ -215,6 +215,8 @@ def main():
                     local_path="/learn"+url.path+("/" if url.path in ("/non-life","/japanese","/english") else "")
                 if url.hostname=="universe.light-year.space" and url.path!="/" and not url.path.startswith(("/universe/","/home/")):
                     local_path="/universe"+url.path
+                if url.hostname=="epoch.light-year.space" and url.path!="/" and not url.path.startswith(("/epoch/","/home/")):
+                    local_path="/epoch"+url.path
                 target=ROOT/unquote(local_path.lstrip("/"))
             elif url.scheme:continue
             else:target=(ROOT/unquote(url.path.lstrip("/"))) if url.path.startswith("/") else (path.parent/unquote(url.path))
