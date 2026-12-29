@@ -38,13 +38,13 @@ for slug,p in pages.items():
     if slug:assert p["parent"] in pages and a.classes["epoch-crumb"]==1
 assert audits[""].classes["epoch-era-tile"]==6
 assert not audits[""].entries
-assert len(audits["chronicle"].entries)==61
+assert len(audits["chronicle"].entries)==63
 assert all(x.get("data-search") for x in audits["chronicle"].entries)
-assert audits["dossiers"].classes["epoch-era-tile"]==8
+assert audits["dossiers"].classes["epoch-era-tile"]==9
 canonical=[x for slug,a in audits.items() if slug.startswith("chronicle/") for x in a.entries]
 dossiers=[x for slug,a in audits.items() if slug.startswith("dossiers/") for x in a.dossiers]
 assert len(canonical)==len(audits["chronicle"].entries)
-assert len(dossiers)==8
+assert len(dossiers)==9
 assert {x["id"] for x in canonical}=={x["id"] for x in audits["chronicle"].entries}
 assert {int(x["data-era"]) for x in canonical}==set(range(6))
 index=audits["chronicle"]
@@ -85,4 +85,13 @@ schedule=re.findall(r'data-annual="([0-9.]+)" data-years="(\d+)"',ledger)
 assert len(schedule)==6 and sum(Decimal(amount)*int(years) for amount,years in schedule)==Decimal("60")
 assert "24" in ledger and "6" in ledger and "30" in ledger
 assert haiti.classes["epoch-debt-bar"]==6
+zoll=audits["dossiers/zollverein"]
+assert all(any(ref.endswith("#"+i) for ref in zoll.refs) for i in ("e62","e63","e14"))
+raw=(PUBLIC/"dossiers/zollverein/index.html").read_text()
+assert list(map(int,re.findall(r'data-area="(\d+)"',raw)))==[420301,447507,492621,510628]
+assert sum(map(int,re.findall(r'data-votes="(\d+)"',raw)))==58
+settle=[tuple(map(int,row)) for row in re.findall(r'data-collected="(\d+)" data-share="(\d+)" data-settlement="(-?\d+)"',raw)]
+assert settle==[(70,54,-16),(20,27,7),(0,9,9)]
+assert sum(x[0] for x in settle)==sum(x[1] for x in settle)==90 and sum(x[2] for x in settle)==0
+assert all(c+s==v for c,v,s in settle)
 print(f"{len(pages)} independent pages, {len(canonical)} canonical records, {len(dossiers)} dossiers, {len(manifest['anchors'])} bookmarks, chronology and source links passed.")

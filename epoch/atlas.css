@@ -167,3 +167,22 @@ body.epoch-hierarchy{
 .epoch-debt-track i{height:100%;display:block;border-radius:5px;background:linear-gradient(90deg,#497976,#91c9c4)}
 .epoch-debt-bar strong{text-align:right;color:#dce8f3}
 @media(max-width:500px){.epoch-debt-bar{grid-template-columns:5.1rem minmax(0,1fr) 2rem;gap:.4rem;font-size:.74rem}.epoch-debt-equation{gap:.2rem}.epoch-debt-equation>div{padding:.45rem .1rem;font-size:.68rem}.epoch-debt-ledger,.epoch-debt-schedule{padding:.75rem}}
+
+/* Dossier 09: documentary scales and an expressly illustrative settlement. */
+.zoll-area .epoch-debt-bar{grid-template-columns:3rem minmax(0,1fr) 4.6rem}
+.zoll-votes .epoch-debt-bar{grid-template-columns:minmax(5.3rem,7rem) minmax(0,1fr) 2rem}
+.zoll-area .epoch-debt-track i,.zoll-votes .epoch-debt-track i{background:#83bcae}
+.zoll-table{overflow-x:auto;max-width:100%;border-radius:8px}
+.zoll-table table{min-width:340px;width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+.zoll-table th,.zoll-table td{padding:.55rem .45rem;text-align:right;white-space:nowrap;border-bottom:1px solid #99b8d32b}
+.zoll-table th:first-child{text-align:left}
+.zoll-table thead{background:#21354a;color:#e1eaf2}
+.zoll-table tbody tr:last-child{font-weight:700;color:#e2f0ef}
+.zoll-table td:last-child{color:#a8d8ca}
+@media(max-width:500px){.zoll-area .epoch-debt-bar{grid-template-columns:2.3rem minmax(0,1fr) 3.7rem}.zoll-votes .epoch-debt-bar{grid-template-columns:minmax(4.4rem,6rem) minmax(0,1fr) 1.6rem}.zoll-table{margin-inline:0}.zoll-table th,.zoll-table td{font-size:.72rem;padding:.4rem .3rem}}
+/* Keep the transfer amounts visible on phones, not hidden to the right. */
+@media(max-width:500px){
+ .zoll-table table{min-width:0;max-width:100%;table-layout:fixed}
+ .zoll-table th,.zoll-table td{white-space:normal;overflow-wrap:anywhere;padding:.35rem .2rem}
+ .zoll-table th:first-child{width:14%}
+}

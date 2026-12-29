@@ -53,4 +53,5 @@ At the start of each session read the latest main HEAD, PRs, Actions and these f
 - [x] Journal series: observations and the historical-literary 《浮生录——盛世长歌》 opened with original, sourced entries.
 - [x] Solar Atlas: evidence-led ocean worlds feature with a revised Titan model and source-linked mission milestones.
 - [x] Victoria Epoch: Haitian sovereignty and independence debt dossier with original documentary schedule and two new chronicle entries.
+- [x] Victoria Epoch: Zollverein treaty dossier, historical GIS expansion, illustrative accounting reconciliation, 1867 voting allocation and two canonical events.
 - [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.
