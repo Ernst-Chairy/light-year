@@ -260,13 +260,13 @@
         "Society",
         "Economics"
       ],
-      "cover": "/blog/media/observations-city.webp",
+      "cover": "/blog/media/observations-waiting-v2.webp",
       "summary_zh": "以上海出租汽车新规实施初期的公开数据为切口，观察城市运力、公共治理与普通人的真实等待。",
       "summary_en": "Shanghai’s taxi reform offers a lens on the difference between system-wide supply, local waiting times and public governance.",
       "series": "observations",
       "evidence_cutoff": "2026-12-29",
-      "cover_caption_zh": "《等车的人》 · 原创 AI 城市生活插画，非现场新闻照片。",
-      "cover_caption_en": "The Waiting Commuter · Original AI editorial illustration, not a news photograph."
+      "cover_caption_zh": "《车流与等待》 · 原创 AI 纪实风格插画，非现场照片；不对应特定地点、时刻或人物。",
+      "cover_caption_en": "Traffic and Waiting · Original AI documentary-style editorial illustration, not a news photograph or a depiction of a specific location, time or person."
     },
     {
       "title": "浮生录 · 第一卷｜山河未定（目录）",
