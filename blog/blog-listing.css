@@ -14,10 +14,13 @@
 .volume-shelf-card { padding:14px 18px; gap:4px; }
 .volume-shelf-card strong { font-size:1.35rem; }
 @media (min-width:761px) {
-  .blog-page main:has(.journal-intro) { padding-block:24px 40px; }
-  .journal-intro { padding-bottom:12px; margin-bottom:12px; }
-  .journal-intro .eyebrow { font-size:.65rem; }
-  .filter-panel { display:flex; align-items:end; gap:14px; }
+  .blog-page main:has(.journal-intro) { padding-block:18px 40px; }
+  .journal-intro { padding-bottom:10px; margin-bottom:10px; }
+  .journal-intro > div:first-child { display:flex; align-items:baseline; gap:8px 16px; flex-wrap:wrap; min-width:0; }
+  .journal-intro .eyebrow { display:none; }
+  .journal-intro h1,.journal-intro h1:lang(zh-CN) { font-size:2.1rem; margin:0; }
+  .journal-intro .lead { max-width:none; }
+  .filter-panel { display:flex; align-items:end; gap:12px; padding-block:9px; margin-bottom:8px; }
   .filter-grid { flex:1; min-width:0; grid-template-columns:minmax(0,1fr) minmax(140px,190px); gap:10px; }
   .filter-panel label { margin-bottom:4px; font-size:.76rem; }
   .search-combined,.filter-grid select { min-height:42px; }
