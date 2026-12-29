@@ -153,3 +153,17 @@ body.epoch-hierarchy{
  .epoch-hierarchy .dossier-body{padding:1rem}.epoch-hierarchy .dossier-page-header{padding:1rem}
 }
 @media(max-width:345px){.epoch-cover-image figcaption{display:none}.epoch-gateway .lead{font-size:.87rem}.epoch-directory{gap:.5rem}}
+
+/* Historical financial evidence: readable independently of the colour of the bars. */
+.epoch-debt-ledger,.epoch-debt-schedule{max-width:70ch;margin:1.5rem auto;padding:clamp(.9rem,2.6vw,1.5rem);border:1px solid #8da9c248;border-radius:12px;background:#142236}
+.epoch-debt-ledger h3,.epoch-debt-schedule h3{font-size:1.1rem;margin:0 0 .85rem;color:var(--ink);font-weight:600}
+.epoch-debt-ledger p,.epoch-debt-schedule>p,.epoch-debt-schedule figcaption{margin:.75rem 0 0;font-size:.84rem;line-height:1.65;color:var(--muted)}
+.epoch-debt-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:.5rem;align-items:center;text-align:center}
+.epoch-debt-equation>div{display:flex;flex-direction:column;gap:.3rem;min-width:0;padding:.65rem .25rem;border:1px solid #8da9c235;border-radius:8px;background:#0e1b2c;font-size:.78rem;overflow-wrap:anywhere;color:var(--muted)}
+.epoch-debt-equation strong{font-size:clamp(1.35rem,4vw,2.1rem);line-height:1.2;color:#dce8f3;font-variant-numeric:tabular-nums}
+.epoch-debt-bars{display:grid;gap:.75rem;margin:1.1rem 0}
+.epoch-debt-bar{display:grid;grid-template-columns:5.9rem minmax(0,1fr) 2.5rem;gap:.55rem;align-items:center;font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.epoch-debt-track{height:14px;border-radius:5px;background:#293b51;overflow:hidden}
+.epoch-debt-track i{height:100%;display:block;border-radius:5px;background:linear-gradient(90deg,#497976,#91c9c4)}
+.epoch-debt-bar strong{text-align:right;color:#dce8f3}
+@media(max-width:500px){.epoch-debt-bar{grid-template-columns:5.1rem minmax(0,1fr) 2rem;gap:.4rem;font-size:.74rem}.epoch-debt-equation{gap:.2rem}.epoch-debt-equation>div{padding:.45rem .1rem;font-size:.68rem}.epoch-debt-ledger,.epoch-debt-schedule{padding:.75rem}}

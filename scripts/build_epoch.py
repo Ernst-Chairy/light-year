@@ -54,7 +54,7 @@ def chronology_index():
             summary=re.sub(r'<aside class="lens">.*?</aside>|<p class="(?:references|dossier-link)">.*?</p>',"",content,flags=re.S)
             summary=re.sub(r'(</div>\s*)$',lambda m:'<p class="entry-open"><a href="'+route(era["slug"])+'#'+ident+'">'+bi("阅读全文与史料 →","Read the record & sources →")+'</a></p>'+m.group(),summary,count=1)
             assert "entry-open" in summary,ident
-            output.append(tag[:-1]+' data-search="'+escape(" ".join(keys.terms),quote=True)+'">'+summary+'</article>')
+            output.append(tag[:-1]+' data-search="'+escape(" ".join(" ".join(keys.terms).split()),quote=True)+'">'+summary+'</article>')
         output.append("</section>")
     output.append('<p class="empty" id="empty" hidden>'+bi("找不到符合条件的历史记录。","No historical records match these filters.")+'</p></div>')
     return "\n".join(output)

@@ -38,13 +38,13 @@ for slug,p in pages.items():
     if slug:assert p["parent"] in pages and a.classes["epoch-crumb"]==1
 assert audits[""].classes["epoch-era-tile"]==6
 assert not audits[""].entries
-assert len(audits["chronicle"].entries)>=59
+assert len(audits["chronicle"].entries)==61
 assert all(x.get("data-search") for x in audits["chronicle"].entries)
-assert audits["dossiers"].classes["epoch-era-tile"]==7
+assert audits["dossiers"].classes["epoch-era-tile"]==8
 canonical=[x for slug,a in audits.items() if slug.startswith("chronicle/") for x in a.entries]
 dossiers=[x for slug,a in audits.items() if slug.startswith("dossiers/") for x in a.dossiers]
 assert len(canonical)==len(audits["chronicle"].entries)
-assert len(dossiers)>=7
+assert len(dossiers)==8
 assert {x["id"] for x in canonical}=={x["id"] for x in audits["chronicle"].entries}
 assert {int(x["data-era"]) for x in canonical}==set(range(6))
 index=audits["chronicle"]
@@ -76,4 +76,13 @@ for slug in [p for p in pages if p.startswith("chronicle/")]:
     assert all('class="references"' in block and 'https://' in block for block in re.findall(r'<article class="entry"[\s\S]*?</article>',text))
 assert all(any(ref.endswith("#"+i) for ref in audits["dossiers/parliamentary-power"].refs) for i in ("e56","e57","e58","e59"))
 assert "https://www.legislation.gov.uk/ukpga/Geo5/1-2/13/enacted?timeline=false" in audits["dossiers/parliamentary-power"].refs
+haiti=audits["dossiers/haiti-sovereignty"]
+assert all(any(ref.endswith("#"+i) for ref in haiti.refs) for i in ("e36","e60","e61","e38"))
+assert len([ref for ref in haiti.refs if ref.startswith("https://mjp.univ-perp.fr/constit/")])==4
+from decimal import Decimal
+ledger=(PUBLIC/"dossiers/haiti-sovereignty/index.html").read_text()
+schedule=re.findall(r'data-annual="([0-9.]+)" data-years="(\d+)"',ledger)
+assert len(schedule)==6 and sum(Decimal(amount)*int(years) for amount,years in schedule)==Decimal("60")
+assert "24" in ledger and "6" in ledger and "30" in ledger
+assert haiti.classes["epoch-debt-bar"]==6
 print(f"{len(pages)} independent pages, {len(canonical)} canonical records, {len(dossiers)} dossiers, {len(manifest['anchors'])} bookmarks, chronology and source links passed.")

@@ -143,7 +143,7 @@ for (const path of ['/universe-src/manifest.json','/universe/test_atlas_browser.
 for (const key of ['journal','explore','projects','learn','epoch','career']) assert.equal(originPath(key,'/planets/mars/'),null);
 console.log('Solar Atlas independent chapter routes and restrictions passed.');
 
-for (const route of ["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicle/global-capital/", "/chronicle/great-war/", "/chronicle/nations/", "/chronicle/restoration/", "/chronicle/revolution/", "/dossiers/", "/dossiers/citizenship/", "/dossiers/east-asia/", "/dossiers/fiscal-power/", "/dossiers/infrastructure-and-empire/", "/dossiers/institutions-of-peace/", "/dossiers/labor-and-insurance/", "/dossiers/parliamentary-power/", "/method/", "/sources/"]) {
+for (const route of ["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicle/global-capital/", "/chronicle/great-war/", "/chronicle/nations/", "/chronicle/restoration/", "/chronicle/revolution/", "/dossiers/", "/dossiers/citizenship/", "/dossiers/east-asia/", "/dossiers/fiscal-power/", "/dossiers/infrastructure-and-empire/", "/dossiers/institutions-of-peace/", "/dossiers/labor-and-insurance/", "/dossiers/parliamentary-power/", "/dossiers/haiti-sovereignty/", "/method/", "/sources/"]) {
  assert.equal(originPath('epoch',route),'/epoch'+route);
  assert.equal(originPath('epoch','/epoch'+route),'/epoch'+route);
  assert.equal(originPath('epoch',route+'index.html'),'/epoch'+route);

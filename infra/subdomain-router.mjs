@@ -187,7 +187,7 @@ function universeResource(path) {
   const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
   return universePages.has(normalized) ? normalized : null;
 }
-const epochPages = new Set(["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicle/global-capital/", "/chronicle/great-war/", "/chronicle/nations/", "/chronicle/restoration/", "/chronicle/revolution/", "/dossiers/", "/dossiers/citizenship/", "/dossiers/east-asia/", "/dossiers/fiscal-power/", "/dossiers/infrastructure-and-empire/", "/dossiers/institutions-of-peace/", "/dossiers/labor-and-insurance/", "/dossiers/parliamentary-power/", "/method/", "/sources/"]);
+const epochPages = new Set(["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicle/global-capital/", "/chronicle/great-war/", "/chronicle/nations/", "/chronicle/restoration/", "/chronicle/revolution/", "/dossiers/", "/dossiers/citizenship/", "/dossiers/east-asia/", "/dossiers/fiscal-power/", "/dossiers/infrastructure-and-empire/", "/dossiers/institutions-of-peace/", "/dossiers/labor-and-insurance/", "/dossiers/parliamentary-power/", "/dossiers/haiti-sovereignty/", "/method/", "/sources/"]);
 const epochAssets = new Set(["/atlas.css","/atlas.js","/atlas-legacy.js"]);
 function epochResource(path) {
   const part=path.startsWith("/epoch/")?path.slice("/epoch".length):path;

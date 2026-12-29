@@ -50,4 +50,5 @@ At the start of each session read the latest main HEAD, PRs, Actions and these f
 - [x] Victoria Epoch v2: expanded institutional chronology and thematic dossiers.
 - [x] Victoria Epoch: independent era pages, searchable record index, seven detailed dossiers, sources and methods; source preservation and consistent dark reading design.
 - [x] Journal series: observations and the historical-literary 《浮生录——盛世长歌》 opened with original, sourced entries.
+- [x] Victoria Epoch: Haitian sovereignty and independence debt dossier with original documentary schedule and two new chronicle entries.
 - [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.
