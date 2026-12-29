@@ -121,4 +121,14 @@ body[data-section=catalogue] {
   [data-section=catalogue] .count-label strong{font-size:1.95rem}
 }
 @media(max-width:410px){[data-section=catalogue] .planned-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.planned p{font-size:.8rem}.planned .status{position:static;padding:3px 6px}.planned .plan-icon{height:1.7rem;margin:0}.planned h3{font-size:1rem}}
-@media(max-width:345px){[data-section=catalogue] .planned-grid{grid-template-columns:1fr}.hero .secondary{margin-top:.35rem}}
+@media(max-width:345px){
+  [data-section=catalogue] .hero{gap:.65rem;padding:.75rem 0 1rem}
+  [data-section=catalogue] .hero h1{font-size:1.9rem;margin:.15em 0}
+  [data-section=catalogue] .hero h1:lang(zh-CN){font-size:1.95rem}
+  [data-section=catalogue] .hero .intro{font-size:.9rem;line-height:1.55;margin:.35rem 0 .6rem}
+  [data-section=catalogue] .hero .secondary{display:none}
+  [data-section=catalogue] .study-cover img{height:72px}
+  [data-section=catalogue] .study-cover figcaption{display:none}
+  [data-section=catalogue] #courses .section-head{margin-bottom:.8rem}
+  [data-section=catalogue] .planned-grid{grid-template-columns:1fr}
+}
