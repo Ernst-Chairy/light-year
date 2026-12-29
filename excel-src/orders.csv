@@ -1,0 +1,14 @@
+order_id,month,region,sku,units,unit_price_usd,status
+O-001,2026-11,SEA,P1,10,100,posted
+O-002,2026-11,SEA,P2,5,120,posted
+O-003,2026-11,Europe,P1,8,110,posted
+O-004,2026-11,Europe,P2,4,130,posted
+O-005,2026-11,LatAm,P2,4,120,posted
+O-006,2026-12,SEA,P1,12,95,posted
+O-007,2026-12,SEA,P2,8,115,posted
+O-008,2026-12,Europe,P1,6,105,posted
+O-009,2026-12,Europe,P2,7,120,posted
+O-010,2026-12,LatAm,P2,10,105,posted
+O-007,2026-12,SEA,P2,8,115,posted
+O-011,2026-12,LatAm,P9,3,100,posted
+O-012,2026-12,SEA,P1,2,95,cancelled

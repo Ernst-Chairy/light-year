@@ -8,7 +8,7 @@
 
 ## P1 — Core applications
 - Career: public portfolio and skills/resources first; job/company exploration, application tracking, resume/version and interview workflows only with appropriate local or authenticated storage. No real private records in Git history.
-- Learn: staged Python/SQL/analytics and English/Japanese learning roadmaps, curated resources, practice and progress. Clearly distinguish local-only from authenticated sync.
+- Learn: practical Excel and staged SQL/Python/analytics, English/Japanese learning roadmaps, curated resources, practice and progress. Clearly distinguish local-only from authenticated sync.
 
 ## P2 — Content
 - Blog: retain Hexo URLs, feed, tags/archive and existing articles, improve reading/search and bilingual navigation.

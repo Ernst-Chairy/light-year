@@ -18,7 +18,7 @@ body[data-section]{--bg:var(--ly-night);--surface:var(--ly-surface);--surface2:v
 [data-section=catalogue] .hero h1{max-width:none;font-size:clamp(2.15rem,4.5vw,3.9rem);margin:.2em 0;white-space:normal}
 
 
-.available-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.3rem)}
+.available-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.3rem)}
 .available-courses .featured{display:flex;flex-direction:column;margin:0;min-width:0;border-radius:var(--ly-radius)}
 .available-courses .course-visual{min-height:5rem;height:clamp(5rem,8.5vw,8rem);align-content:center;justify-items:end;padding-right:1.2rem}
 .available-courses .course-visual .status{inset:.7rem auto auto .85rem}
@@ -132,3 +132,5 @@ body[data-section=catalogue] {
   [data-section=catalogue] #courses .section-head{margin-bottom:.8rem}
   [data-section=catalogue] .planned-grid{grid-template-columns:1fr}
 }
+
+.available-courses .excel-visual{--course-ink:#c6e1d6;--course-shade:#29443f}

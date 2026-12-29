@@ -84,7 +84,13 @@ def main():
         fetch("learn","/english/"+sub+"/",marker=marker,expected_type="text/html")
     fetch("learn","/english/course.css")
     fetch("learn","/english/course.js")
-    print("learn: three pretty course paths and exact child assets OK")
+    for route,marker in (("/excel/","BUSINESS EXCEL / FIELD GUIDE"),("/excel/cleaning/","COUNTIF"),("/excel/analysis/","SUMIFS")):
+        fetch("learn",route,marker=marker,expected_type="text/html")
+    fetch("learn","/excel/course.css")
+    fetch("learn","/excel/course.js")
+    fetch("learn","/excel/files/orders.csv",marker="O-011")
+    fetch("learn","/excel/files/products.csv",marker="unit_cost_usd")
+    print("learn: four pretty course paths, exact child assets and Excel CSV downloads OK")
     fetch("career","/career/career.css")
     fetch("career","/career/career.js")
     for route in ("paths/project","paths/management","paths/bi","paths/finance","cases/rollout","cases/margin","evidence"):
@@ -112,7 +118,7 @@ def main():
             assert page.locator(".journal-card:visible").count()>1
             assert urlsplit(page.url).hostname=="journal.light-year.space"
             page.goto("https://learn.light-year.space/")
-            assert page.locator(".course-card[data-status=available]").count()==3
+            assert page.locator(".course-card[data-status=available]").count()==4
             assert page.locator(".course-card.planned").count()>=4
             assert page.locator(".course-card.planned a").count()==0
             page.locator("#open-course").click()
