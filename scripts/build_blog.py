@@ -168,7 +168,7 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=1">' if not article else ""}
+<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=2">' if not article else ""}
 <script src="/blog/blog.js?v=6" defer></script>
 </head>
 <body class="blog-page">
@@ -306,7 +306,7 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
   <div class="journal-count"><strong id="journal-total">{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
 </section>
 {shelf}
-<section aria-label="Posts" class="journal-listing">
+<section aria-label="Posts" class="journal-listing" data-collection="{esc(series or 'blog')}">
   <div class="search-panel filter-panel" data-default-topic="{esc(selected_topic)}" data-default-date="{esc(selected_date)}" data-default-order="{default_order}" data-route="{esc(route)}">
     <div class="filter-grid">
       <div class="search-field"><label for="blog-search">{i18n('搜索文章','Search articles')}</label>
