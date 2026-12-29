@@ -123,6 +123,12 @@ export function originPath(key, pathname) {
     if (["/index.html","/career.css","/career.js"].includes(pathname)) return "/career" + pathname;
     return null;
   }
+  if (key === "universe") {
+    const feature = pathname.startsWith("/universe/") ? pathname.slice("/universe".length) : pathname;
+    if (["/light-time","/light-time/","/light-time/index.html"].includes(feature)) return "/universe/light-time/";
+    if (["/light-time/light-time.css","/light-time/light-time.js"].includes(feature)) return "/universe"+feature;
+    if (feature.startsWith("/light-time/")) return null;
+  }
   if (shared.test(pathname)) return pathname;
   if (key === "learn") {
     // Only the published portal and exact public course assets are routed.

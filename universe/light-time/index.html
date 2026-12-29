@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
+<title>光的旅行 · The journey of light | Solar Atlas</title>
+<link rel="canonical" href="https://universe.light-year.space/light-time/">
+<link rel="stylesheet" href="/universe/atlas.css"><link rel="stylesheet" href="/universe/light-time/light-time.css">
+<script defer src="/universe/light-time/light-time.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="zh-CN">跳转到正文</span><span lang="en">Skip to content</span></a>
+<header class="shell site-header"><a class="brand" href="https://light-year.space/"><span class="mark" aria-hidden="true">✦</span> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="English / 中文">English</button></header>
+<nav class="shell site-nav" aria-label="Atlas navigation"><a href="https://universe.light-year.space/"><span lang="zh-CN">← 太阳系百科</span><span lang="en">← Solar Atlas</span></a><a href="#distances"><span lang="zh-CN">距离刻度</span><span lang="en">Distance scale</span></a><a href="#mars"><span lang="zh-CN">火星通信</span><span lang="en">Mars and delay</span></a><a href="#sources"><span lang="zh-CN">资料来源</span><span lang="en">Sources</span></a></nav>
+<main id="main" class="shell light-reader">
+<section class="light-intro">
+<p class="eyebrow">OBSERVATORY / THE DISTANCE BETWEEN WORLDS</p>
+<h1><span lang="zh-CN">光的旅行</span><span lang="en">The journey of light</span></h1>
+<p class="lede"><span lang="zh-CN">星空不仅是一幅距离图，也是一部尚未翻完的历史。从太阳到达地球的光，出发于约八分钟前；望向比邻星，光已经走过四年多。为什么跨越这些距离，连一句问候都需要等待？</span><span lang="en">The sky is a map of distances and an unfinished history. Sunlight reaches us about eight minutes after leaving our star. Light from the nearest stellar neighbour has travelled for more than four years. Across those distances, even a greeting must wait.</span></p>
+<div class="light-equation"><span class="equation" aria-label="Time equals distance divided by speed of light"><i>t</i> = <i>d</i> / <i>c</i></span><span lang="zh-CN">真空光速 c = 299,792,458 m/s（精确值）</span><span lang="en">Speed of light in vacuum, c = 299,792,458 m/s (exact)</span></div>
+</section>
+<section id="distances" class="atlas-section">
+<div class="section-head"><p class="eyebrow">01 / LOGARITHMIC SCALE</p><h2><span lang="zh-CN">从一秒到四年</span><span lang="en">From seconds to years</span></h2><p><span lang="zh-CN">横轴相邻标注刻度之间代表一百倍光行时，而不是等量相加。选择一段距离，观察信息往返至少需要多久。地月取平均距离，日地取一个天文单位，地火与地海王星取示例距离；并非此刻的位置。</span><span lang="en">Each labelled step on the axis represents a hundredfold increase in light travel time, not another fixed interval. Select a reference distance to see the minimum time for a message and reply. The Moon uses its mean distance from Earth, the Sun one astronomical unit, and Mars and Neptune illustrative separations rather than live positions.</span></p></div>
+<div class="card light-chart">
+<div class="light-axis" aria-hidden="true"><span>1 s</span><span>100 s</span><span>10,000 s</span><span>10⁶ s</span><span>10⁸ s</span></div>
+<div id="light-rows"></div>
+<noscript><p><span lang="zh-CN">开启 JavaScript 可使用交互图。月球约1.28秒、太阳约8分19秒、火星约3至22分钟、海王星约4小时10分钟、比邻星约4.24年。</span><span lang="en">Enable JavaScript for the interactive chart. The Moon is about 1.28 seconds away, the Sun 8 minutes 19 seconds, Mars about 3–22 minutes, Neptune 4 hours 10 minutes and Proxima Centauri 4.24 years.</span></p></noscript>
+<div class="light-result" aria-live="polite"><div><small><span lang="zh-CN">参考距离</span><span lang="en">Reference distance</span></small><strong id="distance-value">384,400 km</strong></div><div><small><span lang="zh-CN">单程</span><span lang="en">One way</span></small><strong id="one-way">1.28 s</strong></div><div><small><span lang="zh-CN">即时答复往返下限</span><span lang="en">Immediate reply, minimum round trip</span></small><strong id="round-trip">2.56 s</strong></div></div>
+<p class="note"><span lang="zh-CN">往返为理想化的 2d/c：假设目标立即答复、距离不变、信号沿真空直线路径传播。不表示实际任务通信时延，更不是太空船旅行时间。</span><span lang="en">The ideal round-trip time is 2d/c: an instant reply, fixed distance and a direct vacuum path. Actual communication takes longer; these are not spacecraft travel times.</span></p>
+</div>
+</section>
+<section id="mars" class="atlas-section">
+<div class="section-head"><p class="eyebrow">02 / THE WAIT FOR A REPLY</p><h2><span lang="zh-CN">远在火星的一声问候</span><span lang="en">A hello from Mars</span></h2><p><span lang="zh-CN">两颗行星都在运动：NASA 给出的地火距离参考范围为5,460万至4.002亿千米。移动下方滑块模拟这个范围内的一种距离，看看什么时候才可能收到回信。这是距离示例，不是轨道位置预测。</span><span lang="en">Both planets move. NASA gives a reference range of 54.6 to 400.2 million kilometres between Earth and Mars. Slide through that range to see how long you might wait for a reply. This illustrates distance; it does not predict orbital positions.</span></p></div>
+<div class="card light-mars">
+<label for="mars-distance"><span lang="zh-CN">地火距离（百万千米）</span><span lang="en">Earth–Mars separation (million km)</span> <output id="mars-value">54.6</output></label>
+<input type="range" id="mars-distance" min="54.6" max="400.2" step="0.1" value="54.6">
+<div class="light-endpoints"><span>54.6</span><span>400.2</span></div>
+<ol class="light-messages">
+<li><div class="message-icon">✦</div><div><strong><span lang="zh-CN">地球发出问候</span><span lang="en">Earth sends a greeting</span></strong><small>0 s</small></div></li>
+<li><div class="message-icon">●</div><div><strong><span lang="zh-CN">火星收到并立即回答</span><span lang="en">Mars receives and replies instantly</span></strong><small id="mars-one">—</small></div></li>
+<li><div class="message-icon">✦</div><div><strong><span lang="zh-CN">地球最早收到回信</span><span lang="en">Earth receives the earliest reply</span></strong><small id="mars-two">—</small></div></li>
+</ol>
+<p class="note"><span lang="zh-CN">真实探测器通常不能像视频通话那样交流。天线安排、遮挡、地面与中继网络、处理和接收时间还会增加延迟；自主探测因此非常重要。参见 NASA 火星中继网。</span><span lang="en">Real probes cannot converse like a video call. Antenna schedules, obstructions, relay networks and processing add delays. This is one reason autonomous exploration matters. See NASA’s Mars Relay Network.</span></p>
+</div>
+</section>
+<section class="atlas-section light-essay">
+<h2><span lang="zh-CN">看得更远，就是看得更早</span><span lang="en">To see farther is to see earlier</span></h2>
+<p><span lang="zh-CN">天文观测的时间差不是光速变慢了，而是距离变大了。太阳表面今天的一次变化，几分钟后才会出现在地球的观测中；来自比邻星的光，展示的是四年多以前发出的信息。光年这一长度单位把和时间有关的直觉带进了空间尺度，但不能把光年当成年数。</span><span lang="en">The lookback time of astronomy is not a consequence of light slowing down. It is the consequence of distance. A change on the Sun appears in observations from Earth several minutes later; the light we receive from Proxima carries information emitted more than four years ago. A light-year uses time to express a length, but it is not a duration.</span></p>
+<p><span lang="zh-CN">若有一天，人类的活动范围真正跨越星际空间，延迟也不仅是工程问题，更是社会问题：知识可以相传，决定却往往必须在当地作出。这是一种远未来的思想实验，而不是已获批准的殖民计划。</span><span lang="en">If human activity ever extends between stars, the delay would be more than an engineering challenge. It would become a social one: knowledge could travel between communities, but many decisions would have to be made locally. That is a thought experiment about a distant future, not an approved settlement plan.</span></p>
+</section>
+<section id="sources" class="atlas-section light-essay"><h2><span lang="zh-CN">资料与计算说明</span><span lang="en">Sources and calculation notes</span></h2>
+<ul>
+<li><a href="https://www.bipm.org/en/measurement-units/si-defining-constants">BIPM · SI defining constants</a> — <span lang="zh-CN">真空光速的精确定义。</span><span lang="en">Exact definition of the vacuum speed of light.</span></li>
+<li><a href="https://www.iau.org/static/resolutions/IAU2012_English.pdf#page=3">IAU · 2012 Resolution B2</a> — <span lang="zh-CN">天文单位精确定义。</span><span lang="en">Exact definition of the astronomical unit.</span></li>
+<li><a href="https://science.nasa.gov/moon/facts/">NASA · Moon Facts</a> — <span lang="zh-CN">地月平均距离 384,400 km。</span><span lang="en">Mean Earth–Moon distance of 384,400 km.</span></li>
+<li><a href="https://science.nasa.gov/mars/mars-relay-network/">NASA · Mars Relay Network</a> — <span lang="zh-CN">地火距离示例范围以及实际通信局限。</span><span lang="en">Reference Earth–Mars distances and real communication constraints.</span></li>
+<li><a href="https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/">NASA · What Is a Light-Day?</a> — <span lang="zh-CN">日地、地海王星（约45亿千米）及比邻星（约4.24光年）尺度。</span><span lang="en">Sun–Earth, Earth–Neptune (about 4.5 billion km) and Proxima Centauri (about 4.24 light-years) scales.</span></li>
+</ul>
+<p class="note"><span lang="zh-CN">采用 1 AU = 149,597,870.7 km、1 儒略年 = 365.25 天；4.24 光年的输入仍是近似值。程序用未舍入数值计算并显示适当有效位数。资料核查 2026-12-29。</span><span lang="en">Calculations use 1 AU = 149,597,870.7 km and a Julian year of 365.25 days. The 4.24 light-year input remains approximate. Values are computed before rounding for display. Research checked 29 Dec 2026.</span></p>
+<a class="outline" href="https://universe.light-year.space/"><span lang="zh-CN">返回太阳系百科 →</span><span lang="en">Return to Solar Atlas →</span></a></section>
+</main>
+<footer class="shell"><p>✦ Light-Year / Solar Atlas</p></footer>
+</body></html>

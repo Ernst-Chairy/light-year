@@ -10,12 +10,12 @@
 - [x] Check for an existing private Career workspace before public development; retain private workflows without migrating records to the public repository.
 - [x] Replace Hexo theme references (including missing favicon), keep original article URLs and add a static link test.
 - [x] Confirm production GitHub Pages deployment independently of Netlify; owner removed legacy Netlify project.
-- [ ] Establish one shared navigation/design and accessible bilingual controls without breaking existing apps.
+- [x] Establish shared navigation/design conventions; see DESIGN.md and PR #33.
 - [x] Verify DNS/Pages configuration and token; Cloudflare-only authoritative DNS, strict TLS and DNSSEC confirmed.
 - [x] Verify both Solar Atlas and Victoria Epoch redirects and target pages.
 - [x] Deploy true host-retaining journal/explore/projects/learn/universe/epoch; read-only public HTTPS verification passed (audit 52385136118), and navigation cutover prepared. See infra/SUBDOMAINS.md.
 - [x] Move the existing public introduction to /about/ and refresh repository README.
-- [ ] Recheck production frontend interactions after navigation/About merge; preserve rollback.
+- [x] Recheck production frontend interactions after navigation/About merge; PRs #32–35 verified seven hosts and key interactions.
 - [x] Build Learn MVP: non-life actuarial science modules, formulas, calculator tools, reference index and local progress.
 - [x] Add visual K–S goodness-of-fit walkthrough, two empirical jump differences, exact fixed-example p-values and significance decisions.
 - [x] Separate Learn course catalogue/roadmap from non-life course; label planned areas without fake courses.
@@ -23,7 +23,7 @@
 - [x] Add original Japanese starter lessons and an interactive kana/quiz workspace; include browser and route tests.
 - [x] Add original intermediate English communication practice with 3 lessons and 12 contextual questions.
 - [ ] Add further Japanese grammar, listening and conversation practice when substantive; avoid claiming full JLPT courses.
-- [x] Add a public Career Compass: four sourced career paths and an in-memory practice checklist on /career/.
+- [x] Add and expand Career Compass: four independent paths, two interactive worked cases, six downloadable synthetic practice resources and in-memory evidence checklist (PRs #34–35).
 - [x] Provision and verify the dedicated Career host; retain the legacy route.
 - [ ] Investigate safe private workbench migration independently, with authentication, data isolation and an export/restore plan.
 - [x] Combine duplicated journal/archive navigation; category/date/search above listing; preserve legacy URLs.
@@ -37,6 +37,7 @@ At the start of each session read the latest main HEAD, PRs, Actions and these f
 ## Continuing content and exploration
 - [x] Solar Atlas v2: planetary comparison, satellite atlas, mission status and verified source notes.
 - [x] Solar Atlas v2.1: five-world environmental explorer with scientific source definitions and interactive bilingual graphs.
+- [x] Solar Atlas: independent bilingual light-time feature, logarithmic reference scale and illustrative Earth–Mars delay.
 - [x] Victoria Epoch v2: expanded institutional chronology and thematic dossiers.
 - [x] Journal series: observations and the historical-literary 《浮生录——盛世长歌》 opened with original, sourced entries.
 - [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.

@@ -1,0 +1,31 @@
+.light-reader{max-width:960px}
+.light-intro{padding:clamp(28px,5vw,64px) 0 18px;max-width:760px}
+.light-intro h1{font:400 clamp(2.25rem,6vw,4.25rem)/1.12 Georgia,"Songti SC",serif;letter-spacing:-.035em;margin:.35em 0}
+.light-equation{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap;color:var(--muted);font-size:.91rem;padding-top:16px}
+.light-equation .equation{font:1.65rem Georgia,serif;color:var(--text)}
+.light-reader .atlas-section{padding-block:32px}
+.light-axis{display:flex;justify-content:space-between;font-size:clamp(.61rem,2.2vw,.78rem);color:var(--muted);margin:4px 0 18px}
+.light-row{border:1px solid transparent;border-radius:10px;background:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 10px;margin:3px 0;text-align:start;width:100%;color:var(--text);cursor:pointer;font:inherit}
+.light-row:hover,.light-row[aria-pressed="true"]{border-color:#537697;background:#182840}
+.light-row .time{font-variant-numeric:tabular-nums;color:#c7e7fc;text-align:right}
+.light-track{grid-column:1/-1;height:12px;background:repeating-linear-gradient(to right,#26364c 0,#26364c 1px,transparent 1px,transparent 25%);position:relative;border-bottom:1px solid #49627f}
+.light-track::after{content:"";position:absolute;left:var(--position);top:50%;height:9px;width:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 9px #9fcee966;transform:translate(-50%,-50%)}
+.light-result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;border-top:1px solid var(--line);margin-top:22px;padding-top:17px}
+.light-result strong,.light-result small{display:block}.light-result strong{margin-top:5px;font-size:clamp(1.05rem,3vw,1.42rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.light-mars label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}.light-mars output{color:var(--blue);font-variant-numeric:tabular-nums}
+.light-mars input{width:100%;accent-color:var(--blue);margin:20px 0 2px}
+.light-endpoints{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.light-messages{list-style:none;padding:0;margin:24px 0;display:grid;gap:16px}
+.light-messages li{display:flex;gap:15px;align-items:center;position:relative}.light-messages li:not(:last-child)::after{content:"";position:absolute;left:19px;top:36px;height:25px;width:1px;background:#486581}
+.message-icon{width:39px;height:39px;flex:0 0 39px;border:1px solid #5a7591;background:#142a42;border-radius:50%;display:grid;place-items:center;color:var(--blue)}
+.light-messages small{display:block;font-variant-numeric:tabular-nums}.light-essay{max-width:75ch}.light-essay li{margin:10px 0}.light-essay h2{font-size:1.45rem}
+.light-essay a{color:var(--blue);overflow-wrap:anywhere}.light-reader :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:550px){.light-result{grid-template-columns:1fr 1fr}.light-result>div:first-child{grid-column:1/-1}.light-reader .card{padding:14px}.light-reader .atlas-section{padding-block:24px}}
+.light-axis{position:relative;display:block;height:1.3em;margin-inline:10px}
+.light-axis span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+.light-axis span:first-child{transform:none}
+.light-axis span:nth-child(2){left:24.39024%}
+.light-axis span:nth-child(3){left:48.78049%}
+.light-axis span:nth-child(4){left:73.17073%}
+.light-axis span:nth-child(5){left:97.56098%;transform:translateX(-100%)}
+.light-track{background:repeating-linear-gradient(to right,#26364c 0,#26364c 1px,transparent 1px,transparent 24.39024%)}
