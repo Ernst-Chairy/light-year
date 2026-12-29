@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape as e
 import argparse
-import json
+import re
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'japanese-src'
 OUT=ROOT/'learn/japanese'
@@ -20,6 +20,10 @@ def tr(tag, zh,en,attrs=''):
 def link(path,zh,en,cls=''):
  return tr('a',zh,en,f'href="{BASE+path}" class="{cls}"')
 def fragment(name):return (SRC/(name+'.html')).read_text()
+def lesson_fragment(name):
+ # The original lesson title becomes this standalone page's h1.
+ return re.sub(r'<h([23])([^>]*)>(.*?)</h\1>',r'<h1\2>\3</h1>',fragment(name),count=1,flags=re.S)
+
 def heading(zh,en,subzh=None,suben=None,kicker='JAPANESE FOUNDATIONS'):
  return f'<section class="jp-page-head"><p class="kicker">{e(kicker)}</p>{tr("h1",zh,en)}'+(tr('p',subzh,suben,'class="intro"') if subzh else '')+'</section>'
 def card(path,num,zh,en,desc_zh,desc_en,jp=''):
@@ -46,10 +50,10 @@ pages={}
 home='''<section class="jp-hero jp-home-hero"><div><p class="kicker">02 / JAPANESE FOUNDATIONS</p><h1 lang="ja">はじめの一歩。</h1><p class="lead" data-en="A little Japanese, every day.">每天一点，走向真正的日语表达。</p><p class="intro" data-en="Know some kana? Review the sounds, then take one short lesson. Five original lessons and two practice rooms are available. This is a growing beginner course, not a complete JLPT N5 syllabus.">已经认识一些五十音？先巩固读音，再选一节小课。现有五节原创课程和两个练习室；这是逐步建设的入门课程，不等同于完整 JLPT N5 大纲。</p>'''+link('lessons/','查看课程 →','Browse lessons →','primary')+' '+link('practice/','先做练习','Try a quiz','secondary')+'''</div><div class="jp-art" aria-hidden="true"><span>あ</span><i>ア</i><b>一歩 · IPPO</b><small>LISTEN / NOTICE / SPEAK</small></div></section>'''
 home+='<section class="section jp-home-directory" id="study"><p class="kicker">YOUR READING ROOM</p>'+tr('h2','从哪里开始？','Choose your next step')+'<div class="jp-directory jp-home-cards">'+card('kana/','01','假名与音拍','Kana and sound patterns','46基础假名、浊音、拗音、促音与长音','46 basic kana, sound marks and timing','あ・ア・きゃ')+card('lessons/','02','五节独立小课','Five short lessons','由生活句型进入助词与动词','From conversations to grammar','日本語を勉強します。')+card('practice/','03','练习室','Practice rooms','原12题小测；另有8题语法训练','12 original review questions plus eight grammar questions')+card('roadmap/','04','从入门到 N1','Road to N1','逐步积累；官方听力与每日节奏','Staged goals and official listening')+'</div></section>'
 pages['']=('日语入门','Japanese foundations',home)
-pages['kana']=('假名与音拍','Kana and sound patterns',crumb('','假名与音拍','Kana and sound patterns')+heading('假名与音拍','Kana and sound patterns','先读、再听、遮住罗马字。','Read, listen, and recall without romanisation.')+fragment('kana')+fragment('kana-sounds')+'<div class="jp-pager">'+link('lessons/greetings/','开始第一课 →','Start lesson 1 →','primary')+'</div>')
+pages['kana']=('假名与音拍','Kana and sound patterns',crumb('','假名与音拍','Kana and sound patterns')+heading('假名与音拍','Kana and sound patterns')+fragment('kana')+fragment('kana-sounds')+'<div class="jp-pager">'+link('lessons/greetings/','开始第一课 →','Start lesson 1 →','primary')+'</div>')
 pages['lessons']=('小课目录','Lesson catalogue',crumb('','小课目录','Lesson catalogue')+heading('一次学好一句话','One small lesson at a time','从问候到完整动作句。每节约10–15分钟；一节不需要一次学完。','From greetings to everyday actions. Allow 10–15 minutes per lesson, or take it at your own pace.')+cards())
 for i,(slug,zh,en,jp,dz,de) in enumerate(LESSONS):
- content=crumb('lesson',zh,en)+heading(zh,en,dz,de,f'LESSON {i+1:02d} / JAPANESE FOUNDATIONS')+fragment(slug)
+ content=crumb('lesson',zh,en)+lesson_fragment(slug)
  content+='<nav class="jp-pager" aria-label="Lesson navigation">'
  if i:content+=link('lessons/'+LESSONS[i-1][0]+'/','← 上一课','← Previous lesson','secondary')
  content+=link('lessons/','课程目录','All lessons','secondary')
@@ -57,9 +61,19 @@ for i,(slug,zh,en,jp,dz,de) in enumerate(LESSONS):
  else:content+=link('practice/grammar/','语法小测 →','Grammar quiz →','primary')
  content+='</nav>'
  pages['lessons/'+slug]=(zh,en,content)
-pages['practice']=('入门复习','Starter review',crumb('','练习室','Practice rooms')+heading('练习室','Practice rooms','每次只做几道即可。入门与语法小测的记录独立保存在本机。','Do a few questions at a time. Starter and grammar quizzes keep separate local progress.')+'<div class="jp-directory jp-practice-directory">'+card('practice/','A','入门复习 · 12题','Starter review · 12 questions','假名、问候、自我介绍、沟通','Kana and first conversations')+card('practice/grammar/','B','语法训练 · 8题','Grammar · 8 questions','助词及动词时间','Particles and verb time')+'</div>'+fragment('practice'))
-g=fragment('practice').replace('03 / ACTIVE RECALL','04 / GRAMMAR DRILL').replace('Twelve short questions','Eight grammar questions').replace('12 道小练习','8 道语法练习').replace('max="12"','max="8"').replace('id="quiz"','id="quiz" data-quiz="grammar"')
-pages['practice/grammar']=('语法训练','Grammar practice',crumb('','语法训练','Grammar practice')+heading('把句子读明白','Make sense of the sentence','先学助词和动词变化，再合上例句作答。','Study particles and verb forms, then answer from memory.')+'<nav class="jp-pager" aria-label="Prerequisites">'+link('lessons/particles/','回顾助词','Review particles','secondary')+link('lessons/verbs/','回顾动词','Review verbs','secondary')+link('practice/','原12题小测','Starter quiz','secondary')+'</nav>'+g)
+def quiz_fragment(grammar=False):
+ # Keep the original instructions in the standalone heading, not a second hero.
+ source=fragment('practice')
+ start=source.index('<div class="section-head">')
+ end=source.index('<div class="quiz"')
+ source=source[:start]+source[end:]
+ if grammar:
+  source=source.replace('max="12"','max="8"').replace('id="quiz"','id="quiz" data-quiz="grammar"')
+ return source
+quizZh='逐题作答并阅读解析。两个小测分别在本机保存进度，不属于官方 JLPT 成绩。'
+quizEn='Answer one at a time and read the feedback. The two quizzes save separate local progress; neither is an official JLPT result.'
+pages['practice']=('入门复习','Starter review',crumb('','练习室','Practice rooms')+heading('入门复习 · 12题','Starter review · 12 questions',quizZh,quizEn)+'<nav class="jp-pager jp-quiz-nav" aria-label="Practice rooms">'+link('practice/grammar/','语法训练 · 8题 →','Grammar · 8 questions →','secondary')+'</nav>'+quiz_fragment())
+pages['practice/grammar']=('语法训练','Grammar practice',crumb('','语法训练','Grammar practice')+heading('语法训练 · 8题','Grammar · 8 questions',quizZh,quizEn)+'<nav class="jp-pager jp-quiz-nav" aria-label="Prerequisites">'+link('lessons/particles/','回顾助词','Review particles','secondary')+link('lessons/verbs/','回顾动词','Review verbs','secondary')+link('practice/','原12题小测','Starter quiz','secondary')+'</nav>'+quiz_fragment(True))
 pages['roadmap']=('学习路线','Learning roadmap',crumb('','学习路线','Learning roadmap')+heading('循序走向 N1','A steady road to N1','不以考试替代语言，更不要求一天学完。','Build a language, not just examination habits.')+fragment('roadmap'))
 def write(check=False):
  bad=[]

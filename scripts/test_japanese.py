@@ -1,7 +1,7 @@
 """Static independent-page, authored content and route checks (standard library only)."""
 from pathlib import Path
 from html.parser import HTMLParser
-from build_japanese import pages,fragment,ROOT,OUT,LESSONS
+from build_japanese import pages,fragment,lesson_fragment,ROOT,OUT,LESSONS
 
 class Inspect(HTMLParser):
  def __init__(self):
@@ -28,7 +28,7 @@ for slug,(zh,en,body) in pages.items():
  assert (i.quiz==['grammar'])==(slug=='practice/grammar')
  if slug.startswith('lessons/'):
   assert i.lang,slug
-  assert fragment(slug.split('/')[1]) in t,slug
+  assert lesson_fragment(slug.split('/')[1]) in t,slug
  assert '<meta name="viewport"' in t
 root=(OUT/'index.html').read_text()
 assert 'id="kana-grid"' not in root and 'id="quiz"' not in root and 'class="lesson"' not in root
