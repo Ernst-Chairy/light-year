@@ -11,6 +11,7 @@ HOSTS = {
     "learn": ("/", "open-course", "/learn/portal.js"),
     "universe": ("/", "planet-search", "/universe/atlas.js"),
     "epoch": ("/", "era-btn", "/epoch/atlas.js"),
+    "career": ("/", "CAREER COMPASS", "/career/career.js"),
 }
 
 def fetch(host, path, *, marker=None, expected_type=None):
@@ -54,6 +55,9 @@ def main():
     fetch("learn","/english/course.css")
     fetch("learn","/english/course.js")
     print("learn: three pretty course paths and exact child assets OK")
+    fetch("career","/career/career.css")
+    fetch("career","/career/career.js")
+    print("career: exact public guide files OK")
     if options.browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
