@@ -1037,5 +1037,58 @@
     "Data analysis",
     "Business English"
   ]
+},
+{
+  "id": "changan-kaicheng-market-research-j28470",
+  "company": [
+    "长安凯程（长安汽车）",
+    "Changan Kaicheng (Changan Automobile)"
+  ],
+  "title": [
+    "市场信息研究（J28470）",
+    "Market intelligence research (J28470)"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T05:50:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "岗位未披露具体截止时间",
+    "No individual closing date shown"
+  ],
+  "location": [
+    "重庆市，国内岗位；未承诺海外派驻",
+    "Chongqing, China; no overseas assignment promised"
+  ],
+  "degree": [
+    "全职2027届本科及以上；统计、经济、市场营销、工商管理、车辆工程等相关专业优先",
+    "Full-time graduate hiring for the 2027 cohort, bachelor’s or above; statistics, economics, marketing, business administration, automotive engineering and related disciplines preferred"
+  ],
+  "work": [
+    "维护商用车行业数据，持续研究市场趋势与竞品；运用AI和数据工具收集、清洗、分析信息，建设市场情报数据基础，提炼用户需求与竞争机会。",
+    "Maintain commercial-vehicle industry data, monitor trends and competitors, and use AI and analytical tools to collect, clean and analyse evidence. Maintain market intelligence and identify customer needs and competitive opportunities."
+  ],
+  "requirements": [
+    "英语CET-4；具备表达、组织沟通、数据研究与协作能力，愿意改进分析方法；职位明确要求使用AI与大数据工具，未指定某种软件。",
+    "CET-4; effective communication, analytical and teamwork skills, and an ability to improve analytical methods. The job explicitly uses AI and big-data tools but does not name specific software."
+  ],
+  "caveat": [
+    "相关专业优先不等同保证精算、金融专业通过筛选；毕业具体月份、到岗、薪酬及名额未注明。国内商业分析与行业研究方向，不是确定驻外岗位。",
+    "Related degrees are preferred; confirm whether actuarial science or finance is accepted and the precise graduation and start dates, remuneration and remaining headcount. This is domestic commercial research, not a confirmed expatriate role."
+  ],
+  "url": "https://changan.zhiye.com/campus/detail?jobAdId=1df77d35-bc74-4475-b16a-23d498f3e0fe",
+  "evidence": "https://changan.zhiye.com/campus/jobs?3=%5B%7B%22id%22%3A%228%22%2C%22label%22%3A%22%E8%81%8C%E8%83%BD%E7%AE%A1%E7%90%86%22%7D%5D",
+  "evidence_note": [
+    "雇主职能管理校招列表实见30个职位；J28470详情确认2026-08-31发布、重庆全职、2027届本科及以上并显示立即投递。未提交个人资料，开放状态仅指实见投递入口。",
+    "The employer’s campus functional-management list showed 30 roles. The specific J28470 listing showed publication on 31 August 2026, full-time in Chongqing, bachelor’s or above for 2027 graduates and an Apply control. No application was submitted; open denotes the observed application entry."
+  ],
+  "skills": [
+    "Market research",
+    "Competitive intelligence",
+    "Data cleaning",
+    "Business analysis",
+    "AI-assisted analysis",
+    "Industry reporting"
+  ]
 }
 ]
