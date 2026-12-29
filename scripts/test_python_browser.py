@@ -3,12 +3,58 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from test_design import serve, ROOT
+def width_audit(page, width, name):
+    # Keep the original 1px document-wide limit. Report which visible box
+    # exceeds the viewport, rather than silently hiding overflow.
+    result=page.evaluate("""() => ({
+       viewport:innerWidth, scroll:document.documentElement.scrollWidth,
+       lang:document.documentElement.lang, fonts:document.fonts.status,
+       offenders:[...document.querySelectorAll('body *')].filter(el=>{
+         const r=el.getBoundingClientRect();
+         if(!r.width || !r.height || r.right<=innerWidth+1) return false;
+         return !el.closest('.table-wrap, .formula');
+       }).slice(0,12).map(el=>({
+         tag:el.tagName, cls:String(el.className).slice(0,100),
+         text:(el.innerText||'').slice(0,55),
+         right:Math.round(el.getBoundingClientRect().right),
+         width:Math.round(el.getBoundingClientRect().width)
+       }))
+    })""")
+    assert result['scroll']<=result['viewport']+1,(width,name,result)
+
+def check_narrow_overview(browser, origin):
+    # Test both a fresh and a blocked display-font path; text must fit in both
+    # languages even when users have a font-loading failure. Main checks still
+    # exercise the click path and the original width assertion.
+    for width in (320, 360, 390):
+        for fallback in (False, True):
+            page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+            if fallback:
+                page.route('**/home/type/cormorant.woff', lambda route: route.abort())
+            page.goto(origin+'/learn/python/',wait_until='domcontentloaded')
+            width_audit(page,width,f'overview/initial fallback={fallback}')
+            page.evaluate('document.fonts.ready')
+            width_audit(page,width,f'overview/ready fallback={fallback}')
+            for lang,title in [('en','Python for business analysis'),('zh-CN','Python 经营分析实战')]:
+                page.locator('#language').click()
+                assert page.locator('h1').inner_text()==title
+                width_audit(page,width,f'overview/{lang}/initial fallback={fallback}')
+                page.evaluate('document.fonts.ready')
+                width_audit(page,width,f'overview/{lang}/ready fallback={fallback}')
+                for link in page.locator('.download-pair>a').all():
+                    box=link.bounding_box()
+                    assert box and box['x']>=-1 and box['x']+box['width']<=width+1,(width,lang,box)
+                assert page.locator('.download-pair>a[download]').is_visible()
+            page.close()
+
 def check(browser,origin,out):
     for width in (320,390,820,1440):
         page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         def audit(name):
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)
+            width_audit(page,width,name+'/initial')
+            page.evaluate('document.fonts.ready')
+            width_audit(page,width,name+'/ready')
             assert page.locator('h1').count()==1
             if out and width in (390,1440):page.screenshot(path=str(out/f'python-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/')
@@ -60,5 +106,5 @@ if __name__=='__main__':
     if shots:shots.mkdir(parents=True,exist_ok=True)
     with serve(ROOT) as origin,sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
-        check(browser,origin,shots);browser.close()
-    print('Python course browser navigation, download, reveal, copy, chart and language passed.')
+        check(browser,origin,shots);check_narrow_overview(browser,origin);browser.close()
+    print('Python course browser navigation, download, reveal, copy, chart and language and narrow overview with loaded/blocked fonts passed.')
