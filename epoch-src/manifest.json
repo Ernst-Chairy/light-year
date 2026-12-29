@@ -1,0 +1,209 @@
+{
+  "pages": [
+    {
+      "slug": "",
+      "zh": "Victoria Epoch",
+      "en": "Victoria Epoch",
+      "parent": null,
+      "source": "home.fragment"
+    },
+    {
+      "slug": "chronicle",
+      "zh": "全部历史纪事",
+      "en": "Historical chronicle",
+      "parent": "",
+      "source": "chronicle.fragment"
+    },
+    {
+      "slug": "chronicle/fragile-peace",
+      "zh": "脆弱的和平",
+      "en": "The fragile peace",
+      "parent": "chronicle",
+      "source": "chronicle-fragile-peace.fragment"
+    },
+    {
+      "slug": "chronicle/global-capital",
+      "zh": "帝国与全球资本",
+      "en": "Empire and global capital",
+      "parent": "chronicle",
+      "source": "chronicle-global-capital.fragment"
+    },
+    {
+      "slug": "chronicle/great-war",
+      "zh": "大战与旧帝国终结",
+      "en": "World war and imperial collapse",
+      "parent": "chronicle",
+      "source": "chronicle-great-war.fragment"
+    },
+    {
+      "slug": "chronicle/nations",
+      "zh": "民族、宪法与公民",
+      "en": "Nations, constitutions and citizens",
+      "parent": "chronicle",
+      "source": "chronicle-nations.fragment"
+    },
+    {
+      "slug": "chronicle/restoration",
+      "zh": "复辟秩序与工业黎明",
+      "en": "Restoration and industrial dawn",
+      "parent": "chronicle",
+      "source": "chronicle-restoration.fragment"
+    },
+    {
+      "slug": "chronicle/revolution",
+      "zh": "革命、帝国与国家",
+      "en": "Revolution, empire and the state",
+      "parent": "chronicle",
+      "source": "chronicle-revolution.fragment"
+    },
+    {
+      "slug": "dossiers",
+      "zh": "专题档案",
+      "en": "Thematic dossiers",
+      "parent": "",
+      "source": "dossiers.fragment"
+    },
+    {
+      "slug": "dossiers/citizenship",
+      "zh": "自由的边界：谁被承认为公民？",
+      "en": "The boundaries of freedom: who is recognized as a citizen?",
+      "parent": "dossiers",
+      "source": "dossiers-citizenship.fragment"
+    },
+    {
+      "slug": "dossiers/east-asia",
+      "zh": "东亚国家转型：制宪、行政能力和社会力量",
+      "en": "East Asian state transformation: constitutions, administrative capacity and society",
+      "parent": "dossiers",
+      "source": "dossiers-east-asia.fragment"
+    },
+    {
+      "slug": "dossiers/fiscal-power",
+      "zh": "财政危机之后：谁有权收税、谁有权代表？",
+      "en": "After fiscal crisis: who may tax, and who may represent?",
+      "parent": "dossiers",
+      "source": "dossiers-fiscal-power.fragment"
+    },
+    {
+      "slug": "dossiers/infrastructure-and-empire",
+      "zh": "连接世界的代价：基础设施、帝国与地方政治",
+      "en": "The cost of connecting the world: infrastructure, empire and local politics",
+      "parent": "dossiers",
+      "source": "dossiers-infrastructure-and-empire.fragment"
+    },
+    {
+      "slug": "dossiers/institutions-of-peace",
+      "zh": "和平的制度为何会失灵？",
+      "en": "Why do institutions of peace fail?",
+      "parent": "dossiers",
+      "source": "dossiers-institutions-of-peace.fragment"
+    },
+    {
+      "slug": "dossiers/labor-and-insurance",
+      "zh": "把不确定性纳入制度：工厂、保险与福利国家萌芽",
+      "en": "Institutionalizing uncertainty: factories, insurance and the emerging welfare state",
+      "parent": "dossiers",
+      "source": "dossiers-labor-and-insurance.fragment"
+    },
+    {
+      "slug": "dossiers/parliamentary-power",
+      "zh": "议会里谁有最后决定权？英国的选票、税收与两院冲突",
+      "en": "Who has the last word? Votes, taxes and the two Houses",
+      "parent": "dossiers",
+      "source": "dossiers-parliamentary-power.fragment"
+    },
+    {
+      "slug": "method",
+      "zh": "阅读方法",
+      "en": "Approach",
+      "parent": "",
+      "source": "method.fragment"
+    },
+    {
+      "slug": "sources",
+      "zh": "原始资料",
+      "en": "Sources",
+      "parent": "",
+      "source": "sources.fragment"
+    }
+  ],
+  "anchors": {
+    "chronicle": "chronicle",
+    "search": "chronicle",
+    "region": "chronicle",
+    "theme": "chronicle",
+    "result": "chronicle",
+    "empty": "chronicle",
+    "reset": "chronicle",
+    "dossiers": "dossiers",
+    "dossiers-title": "dossiers",
+    "method": "method",
+    "sources": "sources",
+    "e01": "chronicle/revolution",
+    "e36": "chronicle/revolution",
+    "e02": "chronicle/revolution",
+    "e03": "chronicle/revolution",
+    "e04": "chronicle/restoration",
+    "e05": "chronicle/restoration",
+    "e06": "chronicle/restoration",
+    "e37": "chronicle/restoration",
+    "e38": "chronicle/restoration",
+    "e32": "chronicle/restoration",
+    "e39": "chronicle/restoration",
+    "e07": "chronicle/restoration",
+    "e40": "chronicle/restoration",
+    "e08": "chronicle/restoration",
+    "e09": "chronicle/nations",
+    "e41": "chronicle/nations",
+    "e10": "chronicle/nations",
+    "e11": "chronicle/nations",
+    "e33": "chronicle/nations",
+    "e12": "chronicle/nations",
+    "e34": "chronicle/nations",
+    "e42": "chronicle/nations",
+    "e43": "chronicle/nations",
+    "e56": "chronicle/nations",
+    "e44": "chronicle/nations",
+    "e13": "chronicle/nations",
+    "e45": "chronicle/nations",
+    "e14": "chronicle/nations",
+    "e15": "chronicle/global-capital",
+    "e16": "chronicle/global-capital",
+    "e46": "chronicle/global-capital",
+    "e47": "chronicle/global-capital",
+    "e57": "chronicle/global-capital",
+    "e48": "chronicle/global-capital",
+    "e49": "chronicle/global-capital",
+    "e17": "chronicle/global-capital",
+    "e50": "chronicle/global-capital",
+    "e18": "chronicle/global-capital",
+    "e51": "chronicle/global-capital",
+    "e19": "chronicle/global-capital",
+    "e58": "chronicle/global-capital",
+    "e59": "chronicle/global-capital",
+    "e20": "chronicle/global-capital",
+    "e21": "chronicle/great-war",
+    "e22": "chronicle/great-war",
+    "e52": "chronicle/great-war",
+    "e23": "chronicle/great-war",
+    "e24": "chronicle/fragile-peace",
+    "e53": "chronicle/fragile-peace",
+    "e25": "chronicle/fragile-peace",
+    "e26": "chronicle/fragile-peace",
+    "e35": "chronicle/fragile-peace",
+    "e27": "chronicle/fragile-peace",
+    "e28": "chronicle/fragile-peace",
+    "e54": "chronicle/fragile-peace",
+    "e29": "chronicle/fragile-peace",
+    "e55": "chronicle/fragile-peace",
+    "e30": "chronicle/fragile-peace",
+    "e31": "chronicle/fragile-peace",
+    "d01": "dossiers/fiscal-power",
+    "d02": "dossiers/citizenship",
+    "d03": "dossiers/labor-and-insurance",
+    "d04": "dossiers/infrastructure-and-empire",
+    "d05": "dossiers/east-asia",
+    "d06": "dossiers/institutions-of-peace",
+    "d07": "dossiers/parliamentary-power"
+  }
+}

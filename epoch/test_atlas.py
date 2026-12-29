@@ -1,69 +1,79 @@
-"""Offline structural integrity checks for the bilingual static atlas."""
+"""Offline integrity checks: independent era and dossier pages, search index and bookmarks."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-import re
+from collections import Counter
+import json,re
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
+PUBLIC=ROOT/"epoch"
+manifest=json.loads((ROOT/"epoch-src/manifest.json").read_text())
+pages={p["slug"]:p for p in manifest["pages"]}
 class Atlas(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids=set()
-        self.entries=[]
-        self.dossiers=[]
-        self.refs=[]
-        self.options={}
-        self.select=None
-        self.current=None
-    def handle_starttag(self, tag, attrs):
-        a=dict(attrs)
-        if 'id' in a:
-            assert a['id'] not in self.ids, a['id']
-            self.ids.add(a['id'])
-        if tag=='article' and a.get('class')=='entry':
-            self.entries.append(a)
-        if tag=='details' and a.get('class')=='dossier':
-            self.dossiers.append(a)
-        if tag=='select':
-            self.select=a.get('id')
-        if tag=='option' and self.select:
-            self.options.setdefault(self.select,set()).add(a.get('value'))
-        if 'data-en' in a:
-            assert a['data-en'].strip(), f"Empty translation: {tag}"
-        for attr in ('href','src'):
-            if attr in a: self.refs.append(a[attr])
-    def handle_endtag(self, tag):
-        if tag=='select': self.select=None
-p=Atlas()
-html=(ROOT/'index.html').read_text(encoding='utf-8')
-p.feed(html)
-assert len(p.entries)>=59
-assert len(p.dossiers)>=7
-assert {'e01','e31','e36','e55','e56','e57','e58','e59','d01','d06','d07'}<=p.ids
-assert {int(x['data-era']) for x in p.entries}==set(range(6))
-assert {'institutions','economy','order','society'}<=p.options['theme']
-assert all(x['data-theme'] in p.options['theme'] for x in p.entries)
-assert all(set(x['data-regions'].split())<=p.options['region'] for x in p.entries)
-assert all(re.fullmatch(r'e\d+',x['id']) for x in p.entries)
-assert all(re.fullmatch(r'd\d+',x['id']) for x in p.dossiers)
-for ref in p.refs:
-    u=urlsplit(ref)
-    if u.scheme:
-        assert u.scheme=='https', ref
-    elif u.fragment and not u.path:
-        assert u.fragment in p.ids, ref
-    elif u.path:
-        target=ROOT.parent/u.path.lstrip('/') if u.path.startswith('/') else ROOT/u.path
-        assert target.is_file(), ref
-chronology=re.findall(r'<article class="entry" id="(e\d+)" data-era="(\d+)"[^>]*>\s*<div class="date"><a[^>]*>(\d{4})',html)
-assert len(chronology)==len(p.entries)
-for era in range(6):
-    dates=[int(y) for _,e,y in chronology if int(e)==era]
-    assert dates==sorted(dates), (era,dates)
-assert re.search(r'<strong>'+str(len(p.entries))+r'</strong><span data-en="entries">',html)
-assert re.search(r'<strong>'+str(len(p.dossiers))+r'</strong><span data-en="dossiers">',html)
-assert len(re.findall(r'class="dossier-lens"',html))==len(p.dossiers)
-assert all('class="references"' in block and 'https://' in block for block in re.findall(r'<article class="entry"[\s\S]*?</article>',html))
-assert all(f'href="#{id}"' in html[html.index('id="d07"'):] for id in ("e56","e57","e58","e59"))
-assert "https://www.legislation.gov.uk/ukpga/Geo5/1-2/13/enacted?timeline=false" in p.refs
-print(f"{len(p.entries)} historical entries, {len(p.dossiers)} dossiers, stable IDs, chronology, local assets, metadata and source links passed.")
+        self.ids=set();self.entries=[];self.dossiers=[];self.refs=[];self.options={};self.select=None;self.h1=0;self.classes=Counter()
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);self.classes.update(a.get("class","").split())
+        if "id" in a:
+            assert a["id"] not in self.ids,a["id"]
+            self.ids.add(a["id"])
+        if tag=="h1":self.h1+=1
+        if tag=="article" and a.get("class")=="entry":self.entries.append(a)
+        if tag=="article" and "dossier-article" in a.get("class","").split():self.dossiers.append(a)
+        if tag=="select":self.select=a.get("id")
+        if tag=="option" and self.select:self.options.setdefault(self.select,set()).add(a.get("value"))
+        if "data-en" in a:assert a["data-en"].strip(),f"Empty translation: {tag}"
+        for attr in ("href","src"):
+            if attr in a:self.refs.append(a[attr])
+    def handle_startendtag(self,tag,attrs):self.handle_starttag(tag,attrs)
+    def handle_endtag(self,tag):
+        if tag=="select":self.select=None
+audits={}
+for slug,p in pages.items():
+    a=Atlas();content=(PUBLIC/slug/"index.html").read_text()
+    a.feed(content);audits[slug]=a
+    assert a.h1==1,(slug,a.h1)
+    assert "https://epoch.light-year.space/"+(slug+"/" if slug else "") in a.refs
+    if slug:assert p["parent"] in pages and a.classes["epoch-crumb"]==1
+assert audits[""].classes["epoch-era-tile"]==6
+assert not audits[""].entries
+assert len(audits["chronicle"].entries)>=59
+assert all(x.get("data-search") for x in audits["chronicle"].entries)
+assert audits["dossiers"].classes["epoch-era-tile"]==7
+canonical=[x for slug,a in audits.items() if slug.startswith("chronicle/") for x in a.entries]
+dossiers=[x for slug,a in audits.items() if slug.startswith("dossiers/") for x in a.dossiers]
+assert len(canonical)==len(audits["chronicle"].entries)
+assert len(dossiers)>=7
+assert {x["id"] for x in canonical}=={x["id"] for x in audits["chronicle"].entries}
+assert {int(x["data-era"]) for x in canonical}==set(range(6))
+index=audits["chronicle"]
+assert all(x["data-theme"] in index.options["theme"] for x in canonical)
+assert all(set(x["data-regions"].split())<=index.options["region"] for x in canonical)
+assert all(re.fullmatch(r"e\d+",x["id"]) for x in canonical)
+assert all(re.fullmatch(r"d\d+",x["id"]) for x in dossiers)
+for anchor,slug in manifest["anchors"].items():
+    assert slug in audits and anchor in audits[slug].ids,(anchor,slug)
+for slug,a in audits.items():
+    for ref in a.refs:
+        u=urlsplit(ref)
+        if u.scheme:
+            assert u.scheme=="https",ref
+        elif u.fragment and not u.path:
+            assert u.fragment in a.ids,(slug,ref)
+        elif u.path:
+            target=ROOT/u.path.lstrip("/") if u.path.startswith("/") else PUBLIC/slug/u.path
+            if target.is_dir():target=target/"index.html"
+            assert target.is_file(),(slug,ref)
+            if u.path.startswith("/epoch/") and u.fragment:
+                other=u.path[len("/epoch/"):].strip("/")
+                assert u.fragment in audits[other].ids,(slug,ref)
+for slug in [p for p in pages if p.startswith("chronicle/")]:
+    text=(PUBLIC/slug/"index.html").read_text()
+    dates=[int(y) for y in re.findall(r'<article class="entry"[^>]+>\s*<div class="date"><a[^>]*>(\d{4})',text)]
+    assert len(dates)==len(audits[slug].entries)
+    assert dates==sorted(dates),(slug,dates)
+    assert all('class="references"' in block and 'https://' in block for block in re.findall(r'<article class="entry"[\s\S]*?</article>',text))
+assert all(any(ref.endswith("#"+i) for ref in audits["dossiers/parliamentary-power"].refs) for i in ("e56","e57","e58","e59"))
+assert "https://www.legislation.gov.uk/ukpga/Geo5/1-2/13/enacted?timeline=false" in audits["dossiers/parliamentary-power"].refs
+print(f"{len(pages)} independent pages, {len(canonical)} canonical records, {len(dossiers)} dossiers, {len(manifest['anchors'])} bookmarks, chronology and source links passed.")

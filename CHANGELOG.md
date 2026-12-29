@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — A library of historical eras
+
+- Give Victoria Epoch a compact illustrated deep-blue portal, independent chronology search, six era pages, thematic directory and seven long-form dossier pages, and separate methods and bibliography. All 59 canonical record texts, seven dossier bodies and 67 distinct source URLs verified unchanged and accessible. The search index uses bilingual original text, but opens complete records in their respective era. Old root eNN and dNN anchors redirect to the corresponding real page; preserve source notes and cross-links. Keep midnight surfaces with a restrained warm accent and readable neutral archival text instead of switching abruptly to an entirely paper-white site.
+
 ## 2026-12-29 — A Solar Atlas in chapters
 
 - Replace the enormous single-page encyclopedia with a compact illustrated portal and 22 real generated chapter/profile pages, plus the existing light-time feature. Preserve all 70 original articles, 92 external reference URLs, comparison parameters, 13 moon profiles, 14 civil launchers, 15 missions, 11 historical milestones, seven updates and settlement/environment experiments. Use the root portal’s Saturn artwork, midnight palette, readable layouts and contextual links. Legacy hash bookmarks route to the correct real chapter; only exact public routes and assets are accepted by the edge mapper. Editorial source fragments and deterministic generator keep the hierarchy maintainable.

@@ -40,5 +40,6 @@ At the start of each session read the latest main HEAD, PRs, Actions and these f
 - [x] Solar Atlas: independent bilingual light-time feature, logarithmic reference scale and illustrative Earth–Mars delay.
 - [x] Solar Atlas: split the long single page into a compact portal and real chapter/profile hierarchy with preserved data, old hash bookmarks and shared portal visual identity.
 - [x] Victoria Epoch v2: expanded institutional chronology and thematic dossiers.
+- [x] Victoria Epoch: independent era pages, searchable record index, seven detailed dossiers, sources and methods; source preservation and consistent dark reading design.
 - [x] Journal series: observations and the historical-literary 《浮生录——盛世长歌》 opened with original, sourced entries.
 - [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.

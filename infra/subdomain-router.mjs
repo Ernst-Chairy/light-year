@@ -108,6 +108,14 @@ function universeResource(path) {
   const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
   return universePages.has(normalized) ? normalized : null;
 }
+const epochPages = new Set(["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicle/global-capital/", "/chronicle/great-war/", "/chronicle/nations/", "/chronicle/restoration/", "/chronicle/revolution/", "/dossiers/", "/dossiers/citizenship/", "/dossiers/east-asia/", "/dossiers/fiscal-power/", "/dossiers/infrastructure-and-empire/", "/dossiers/institutions-of-peace/", "/dossiers/labor-and-insurance/", "/dossiers/parliamentary-power/", "/method/", "/sources/"]);
+const epochAssets = new Set(["/atlas.css","/atlas.js","/atlas-legacy.js"]);
+function epochResource(path) {
+  const part=path.startsWith("/epoch/")?path.slice("/epoch".length):path;
+  if (epochAssets.has(part)) return part;
+  const normalized=part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+  return epochPages.has(normalized)?normalized:null;
+}
 function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
@@ -115,6 +123,7 @@ function allowedPagePath(key, path) {
   if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && nonLifePath(path)!==null);
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
+  if (key === "epoch") return path.startsWith("/epoch/") && epochResource(path)!==null;
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
     (key === "explore" && explorePaths.test(path));
@@ -137,6 +146,11 @@ export function originPath(key, pathname) {
     if (shared.test(pathname)) return pathname;
     const resource=universeResource(pathname);
     return resource ? "/universe"+resource : null;
+  }
+  if (key === "epoch") {
+    if (shared.test(pathname)) return pathname;
+    const resource=epochResource(pathname);
+    return resource?"/epoch"+resource:null;
   }
   if (shared.test(pathname)) return pathname;
   if (key === "learn") {
@@ -173,6 +187,7 @@ export function visitorUrl(value, originBase) {
     if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
     else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
     else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
+    else if (key === "epoch" && epochResource(link.pathname)) link.pathname = epochResource(link.pathname);
     else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
       link.pathname = nonLifePath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
