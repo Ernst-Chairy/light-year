@@ -37,9 +37,9 @@ class Atlas(HTMLParser):
 p=Atlas()
 html=(ROOT/'index.html').read_text(encoding='utf-8')
 p.feed(html)
-assert len(p.entries)>=55
-assert len(p.dossiers)>=6
-assert {'e01','e31','e36','e55','d01','d06'}<=p.ids
+assert len(p.entries)>=59
+assert len(p.dossiers)>=7
+assert {'e01','e31','e36','e55','e56','e57','e58','e59','d01','d06','d07'}<=p.ids
 assert {int(x['data-era']) for x in p.entries}==set(range(6))
 assert {'institutions','economy','order','society'}<=p.options['theme']
 assert all(x['data-theme'] in p.options['theme'] for x in p.entries)
@@ -63,4 +63,6 @@ assert re.search(r'<strong>'+str(len(p.entries))+r'</strong><span data-en="entri
 assert re.search(r'<strong>'+str(len(p.dossiers))+r'</strong><span data-en="dossiers">',html)
 assert len(re.findall(r'class="dossier-lens"',html))==len(p.dossiers)
 assert all('class="references"' in block and 'https://' in block for block in re.findall(r'<article class="entry"[\s\S]*?</article>',html))
+assert all(f'href="#{id}"' in html[html.index('id="d07"'):] for id in ("e56","e57","e58","e59"))
+assert "https://www.legislation.gov.uk/ukpga/Geo5/1-2/13/enacted?timeline=false" in p.refs
 print(f"{len(p.entries)} historical entries, {len(p.dossiers)} dossiers, stable IDs, chronology, local assets, metadata and source links passed.")

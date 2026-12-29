@@ -289,6 +289,15 @@ try:
     assert page.locator("details.dossier").count()>=6
     page.locator('a[href="#d03"]').first.click()
     page.locator("#d03[open]").wait_for(state="visible")
+    page.locator('a[href="#d07"]').first.click()
+    page.locator("#d07[open]").wait_for(state="visible")
+    assert "Who has the last word" in page.locator("#d07 summary").inner_text()
+    page.locator('#d07 a[href="#e59"]').click()
+    assert page.locator("#e59").is_visible()
+    page.locator("#search").fill("People’s Budget")
+    assert page.locator(".entry:visible").count()==1
+    assert page.locator("#e58").is_visible()
+    page.locator("#reset").click()
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="zh-CN"
     page.reload()
