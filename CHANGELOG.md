@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — The Year That Kept Its Name
+
+- Inserted chapter 2 《未更之年》 in both Chinese and English, following 23–24 January 1900 through the succession edict, the interpreter’s difficult choices and Xu Weiqing’s industrial accounts. Includes archival sources and an original literary illustration. The later two chapters retain their prose, URLs and original publication identities; numbering and the bilingual volume directory follow historical order.
+
 ## 2026-12-29 — Japanese foundations
 
 - Added a real beginner course with a complete 46-symbol kana review in both scripts, three original dialogue-based lessons and twelve interactive questions with bilingual explanations and local-only progress. Linked official Japan Foundation audio and JLPT descriptors; this is not a complete N5 course.
