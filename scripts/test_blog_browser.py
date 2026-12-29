@@ -328,37 +328,112 @@ try:
     page.locator("#open-course").click()
     page.wait_for_url("**/learn/non-life/")
     assert page.locator(".course:visible").count()==12
-    assert page.locator(".practice-card").count()>=36
-    assert page.locator(".visual-chart").count()>=6
-    before=page.locator("#chart-lambda-out").inner_text()
-    page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
-    assert page.locator("#chart-lambda-out").inner_text()!=before
+    assert page.locator(".unit-card").count()==4
+    assert page.locator(".practice-card,.visual-chart").count()==0 # compact overview, no monolith
     page.goto(url+"/learn/#modules")
     page.wait_for_url("**/learn/non-life/#modules")
     assert page.locator("#modules").is_visible()
     page.locator("#search").fill("107")
     assert page.locator(".course:visible").count()==1
-    assert "Bayesian" in page.locator(".course:visible").inner_text() or page.locator(".course:visible").get_attribute("id")=="bayes"
+    assert page.locator(".course:visible").get_attribute("id")=="bayes"
     page.locator("#search").fill("")
-    page.locator(".done-check").first.check()
+    page.locator("#frequency .done-check").check()
     assert page.locator("#count").inner_text()=="1 / 12"
-    page.reload()
-    assert page.locator("#count").inner_text()=="1 / 12"
-    page.locator("#reset").click()
-    assert page.locator("#count").inner_text()=="0 / 12"
-    page.locator("#claim-calc button").click()
-    assert page.locator("#claim-out").inner_text()=="600.00"
+    # Real navigation, including category → chapter.
+    page.locator('.unit-card a[href="models/"]').click()
+    page.wait_for_url("**/learn/non-life/models/")
+    assert page.locator(".category-card").count()==5
+    page.locator('.category-card a[href="frequency/"]').click()
+    page.wait_for_url("**/learn/non-life/models/frequency/")
+    assert page.locator(".done-check").is_checked()
+    assert page.locator(".practice-card").count()==3
+    before=page.locator("#chart-lambda-out").inner_text()
+    page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
+    assert page.locator("#chart-lambda-out").inner_text()!=before
+    # A chapter review must not erase other chapters' persisted progress.
+    page.goto(url+"/learn/non-life/inference/bayes/")
+    page.locator(".done-check").check()
+    assert page.locator("#prediction math mfrac").count()>4
+    assert page.locator("#prediction .teaching-steps>li").count()==7
+    assert page.locator("#work-bayes-1 .teaching-steps>li").count()>=4
+    page.locator("#work-bayes-1 summary").click()
+    assert page.locator("#work-bayes-1 math mfrac:visible").count()>1
     page.locator("#beta-calc button").click()
     assert "Beta(7, 13)" in page.locator("#beta-out").inner_text()
     assert page.locator("#predict-out").inner_text()=="0.433333"
+    page.goto(url+"/learn/non-life/")
+    assert page.locator("#count").inner_text()=="2 / 12"
+    page.reload()
+    assert page.locator("#count").inner_text()=="2 / 12"
+    page.locator("#reset").click()
+    assert page.locator("#count").inner_text()=="0 / 12"
+    page.goto(url+"/learn/non-life/models/frequency/")
+    assert not page.locator(".done-check").is_checked()
+    page.goto(url+"/learn/non-life/models/contract/#calculator")
+    page.locator("#claim-calc button").click()
+    assert page.locator("#claim-out").inner_text()=="600.00"
+    page.goto(url+"/learn/non-life/credibility/limited/")
     page.locator("#cred-calc button").click()
     assert "384.16 (385)" in page.locator("#cred-out").inner_text()
+    # Every chapter is an independent page with native static MathML and three
+    # original worked examples. Open solutions at 320/390/1440, then ensure a
+    # long equation can scroll locally instead of widening the whole viewport.
+    groups={"models":["frequency","severity","contract","aggregate","simulation"],"inference":["mle","fit","bayes"],"ratemaking":["utility","rating"],"credibility":["limited","buhlmann"]}
+    modules=[f"/learn/non-life/{group}/{lesson}/" for group,lessons in groups.items() for lesson in lessons]
+    page.set_viewport_size({"width":390,"height":844})
+    num_exercises=num_diagrams=num_calcs=0
+    for target in modules:
+        page.goto(url+target)
+        assert page.locator("body").get_attribute("data-page")=="chapter"
+        assert page.locator(".chapter-toc").is_visible()
+        assert page.locator("#concept p").count()>=3
+        assert page.locator("#formulas math").count()>=3
+        assert page.locator(".practice-card").count()==3
+        assert page.locator(".done-check").count()==1
+        assert page.locator("code").count()==0
+        for solution in page.locator(".practice-card summary").all(): solution.click()
+        assert page.locator(".practice-card details[open]").count()==3
+        for card in page.locator(".practice-card").all():
+            assert card.locator(".teaching-steps>li").count()>=4
+            assert card.locator(".teaching-steps math").count()>=3
+        page.evaluate("document.fonts.ready")
+        dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
+        assert dims["width"]<=dims["viewport"]+1,(target,dims)
+        num_exercises+=page.locator(".practice-card").count()
+        num_diagrams+=page.locator(".visual-chart").count()
+        num_calcs+=page.locator(".calc").count()
+    assert (num_exercises,num_diagrams,num_calcs)==(36,6,3),(num_exercises,num_diagrams,num_calcs)
+    for width in (320,390,820,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        for target in ("/learn/non-life/inference/bayes/","/learn/non-life/models/severity/","/learn/non-life/inference/fit/"):
+            page.goto(url+target)
+            page.evaluate("document.fonts.ready")
+            for solution in page.locator(".practice-card summary").all(): solution.click()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,target)
+            assert page.evaluate("[...document.fonts].some(f=>f.family.includes('LightYearMath')&&f.status==='loaded')"),(width,target)
+            # Browser layout must put numerator above denominator, not text
+            # with slash glyphs; confirm native MathML rendered.
+            assert page.locator("math mfrac").first.evaluate("""e=>{const a=e.children[0].getBoundingClientRect(), b=e.children[1].getBoundingClientRect();return a.top<b.top && a.height>0 && b.height>0}"""),(width,target)
+    page.set_viewport_size({"width":390,"height":844})
+    # Overview tools/practice indexes have exact deep links. Legacy deep URLs
+    # are redirected to the corresponding new lesson (with fragment).
+    page.goto(url+"/learn/non-life/practice/")
+    assert page.locator(".link-list a").count()==36
+    page.goto(url+"/learn/non-life/tools/")
+    assert page.locator(".resource-grid .card").count()==9
+    for legacy,expected in [("normal","models/severity/#normal"),("p-bayes","inference/bayes/#p-bayes"),("work-mle-1","inference/mle/#work-mle-1"),("lab","tools/"),("sprint","revision/#sprint")]:
+        page.goto(url+"/learn/non-life/#"+legacy)
+        page.wait_for_url("**/learn/non-life/"+expected)
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="en"
+    page.goto(url+"/learn/non-life/inference/bayes/")
+    assert page.locator("html").get_attribute("lang")=="en"
+    assert "Deep walkthrough" in page.locator("#prediction h2").inner_text()
     page.reload()
     assert page.locator("html").get_attribute("lang")=="en"
     # New K–S lab: three fixed null samples, directional maxima and p decisions.
     page.goto(url+"/learn/non-life/#fit-lab")
+    page.wait_for_url("**/learn/non-life/inference/fit/#fit-lab")
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="zh-CN"
     assert page.locator("#ks-rows tr").count()==5

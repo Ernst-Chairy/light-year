@@ -221,4 +221,6 @@ def main():
                 errors.append(f"{path.relative_to(ROOT)} -> {ref}")
     assert not errors, "\n".join(errors)
     print(f"{len(all_pages)} original bodies, {len(entries)} Atom entries and static internal links passed")
+    from test_nonlife import run as test_nonlife
+    test_nonlife()
 if __name__=="__main__":main()

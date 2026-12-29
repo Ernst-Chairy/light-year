@@ -1,32 +1,43 @@
-(() => {"use strict";
+(() => {
+"use strict";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch(_){return fallback;}};
 const put=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}};
+const weights={"frequency":10,"severity":10,"contract":10,"aggregate":10,"simulation":5,"mle":10,"fit":5,"bayes":10,"utility":5,"rating":10,"limited":5,"buhlmann":10};
+const modulePaths={frequency:'models/frequency/',severity:'models/severity/',contract:'models/contract/',aggregate:'models/aggregate/',simulation:'models/simulation/',mle:'inference/mle/',fit:'inference/fit/',bayes:'inference/bayes/',utility:'ratemaking/utility/',rating:'ratemaking/rating/',limited:'credibility/limited/',buhlmann:'credibility/buhlmann/'};
+const anchors={normal:modulePaths.severity+'#normal','fit-lab':modulePaths.fit+'#fit-lab',lab:'tools/',visuals:'tools/',practice:'practice/',sprint:'revision/#sprint',references:'revision/#references',...Object.fromEntries(Object.keys(modulePaths).flatMap(key=>[[key,modulePaths[key]],['p-'+key,modulePaths[key]+'#p-'+key],...[1,2,3].map(i=>['work-'+key+'-'+i,modulePaths[key]+'#work-'+key+'-'+i])])), 'claim-calc':modulePaths.contract+'#claim-calc','beta-calc':modulePaths.bayes+'#beta-calc','cred-calc':modulePaths.limited+'#cred-calc','chart-lambda':modulePaths.frequency+'#chart-lambda','chart-deductible':modulePaths.contract+'#chart-deductible','chart-normal-z':modulePaths.severity+'#chart-normal-z','chart-successes':modulePaths.bayes+'#chart-successes','chart-cred-k':modulePaths.limited+'#chart-cred-k'};
+function oldAnchor(){if(document.body.dataset.page!=='landing')return;const hash=location.hash.slice(1);if(Object.hasOwn(anchors,hash))location.replace(new URL(anchors[hash],new URL(location.hostname==="learn.light-year.space"?"/non-life/":"/learn/non-life/",location.origin)));}
+oldAnchor();
+window.addEventListener("hashchange",oldAnchor);
 const lang=$("#language");
-function setLanguage(next){document.documentElement.lang=next;lang.textContent=next==="en"?"中文":"English";lang.setAttribute("aria-label",next==="en"?"Switch to Chinese":"切换英文");put("light-year-learn-language",next);try{localStorage.setItem("light-year.language",next);}catch(_){}}
+function setLanguage(next){document.documentElement.lang=next;lang.textContent=next==="en"?"中文":"English";lang.setAttribute("aria-label",next==="en"?"Switch to Chinese":"切换英文");put("light-year-learn-language",next);try{localStorage.setItem("light-year.language",next);}catch(_){}document.dispatchEvent(new Event("course-language-change"));}
 let savedLanguage;try{savedLanguage=localStorage.getItem("light-year.language");}catch(_){}setLanguage((savedLanguage||get("light-year-learn-language","zh-CN"))==="en"?"en":"zh-CN");lang.addEventListener("click",()=>setLanguage(document.documentElement.lang==="en"?"zh-CN":"en"));
-const checks=all(".done-check"),stored=get("light-year-learn-reviewed",[]), reviewed=new Set(Array.isArray(stored)?stored:[]);
-function progress(){let selected=checks.filter(c=>c.checked), pct=selected.reduce((sum,c)=>sum+Number(c.dataset.weight),0);$("#count").textContent=selected.length+" / "+checks.length;$("#percent").textContent=pct+"%";$("#progress").value=pct;put("light-year-learn-reviewed",selected.map(c=>c.dataset.id));}
-checks.forEach(c=>{c.checked=reviewed.has(c.dataset.id);c.addEventListener("change",progress);});progress();
-$("#reset").addEventListener("click",()=>{checks.forEach(c=>{c.checked=false;});progress();});
+const checks=all(".done-check"),stored=get("light-year-learn-reviewed",[]),reviewed=new Set((Array.isArray(stored)?stored:[]).filter(id=>Object.hasOwn(weights,id)));
+function reconcileReviewed(){const latest=get("light-year-learn-reviewed",null);if(Array.isArray(latest)){reviewed.clear();latest.filter(id=>Object.hasOwn(weights,id)).forEach(id=>reviewed.add(id));}}
+function progress(){const pct=[...reviewed].reduce((sum,id)=>sum+weights[id],0);if($("#count"))$("#count").textContent=reviewed.size+" / "+Object.keys(weights).length;if($("#percent"))$("#percent").textContent=pct+"%";if($("#progress"))$("#progress").value=pct;checks.forEach(c=>c.checked=reviewed.has(c.dataset.id));}
+checks.forEach(c=>{c.addEventListener("change",()=>{const done=c.checked;reconcileReviewed();done?reviewed.add(c.dataset.id):reviewed.delete(c.dataset.id);put("light-year-learn-reviewed",[...reviewed]);progress();});});progress();
+window.addEventListener("storage",e=>{if(e.key==="light-year-learn-reviewed"){reconcileReviewed();progress();}});
+$("#reset")?.addEventListener("click",()=>{reviewed.clear();put("light-year-learn-reviewed",[]);progress();});
 const topics=all(".course"), search=$("#search");let active="all";
-function apply(){let term=search.value.trim().toLowerCase(), num=/^\d{1,3}$/.test(term)?Number(term):null, visible=0;
-topics.forEach(t=>{const match=t.querySelector("small").textContent.match(/(\d{3})[–-](\d{3})|(\d{3})$/);let rangeMatch=false;if(num!==null&&match){rangeMatch=match[3]?num===Number(match[3]):num>=Number(match[1])&&num<=Number(match[2]);}let show=(active==="all"||active===t.dataset.group)&&(rangeMatch||t.dataset.search.includes(term));t.hidden=!show;if(show)visible++;});$("#empty").hidden=visible>0;all(".filter").forEach(b=>{const selected=b.dataset.filter===active;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));});}
-all(".filter").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;apply();}));all("[data-group-link]").forEach(a=>a.addEventListener("click",()=>{active=a.dataset.groupLink;search.value="";apply();}));search.addEventListener("input",apply);
-window.addEventListener("hashchange",()=>{const t=topics.find(c=>"#"+c.id===location.hash);if(t&&t.hidden){active="all";search.value="";apply();t.scrollIntoView();}});
+function apply(){if(!search)return;let term=search.value.trim().toLowerCase(),num=/^\d{1,3}$/.test(term)?Number(term):null,visible=0;
+topics.forEach(t=>{let match=t.dataset.range?.match(/(\d{3})[–-](\d{3})|(\d{3})$/);let rangeMatch=false;if(num!==null&&match){rangeMatch=match[3]?num===Number(match[3]):num>=Number(match[1])&&num<=Number(match[2]);}let show=(active==="all"||active===t.dataset.group)&&(rangeMatch||t.dataset.search.includes(term));t.hidden=!show;if(show)visible++;});$("#empty").hidden=visible>0;all(".filter").forEach(b=>{const selected=b.dataset.filter===active;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));});}
+all(".filter").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;apply();}));search?.addEventListener("input",apply);
 function values(form, keys){return keys.map(key=>Number(form.elements.namedItem(key).value));}
-function bind(form,handler){form.addEventListener("submit",e=>{e.preventDefault();if(form.reportValidity())handler(form);});}
+function bind(form,handler){if(!form)return;form.addEventListener("submit",e=>{e.preventDefault();if(form.reportValidity())handler(form);});}
 bind($("#claim-calc"),f=>{const [x,d,c,u]=values(f,["x","d","c","u"]);$("#claim-out").textContent=Math.min(c/100*Math.max(0,x-d),u).toFixed(2);});
-const beta=$("#beta-calc"), ss=beta.elements.namedItem("s"), nn=beta.elements.namedItem("n");
+const beta=$("#beta-calc");
+if(beta){const ss=beta.elements.namedItem("s"), nn=beta.elements.namedItem("n");
 function validateBeta(){const invalid=Number(ss.value)>Number(nn.value);ss.setCustomValidity(invalid?(document.documentElement.lang==="en"?"Claims must not exceed trials.":"出险数不能大于样本数。"):"");}
 ss.addEventListener("input",validateBeta);nn.addEventListener("input",validateBeta);
 bind(beta,f=>{validateBeta();if(!f.reportValidity())return;const [a,b,n,s]=values(f,["a","b","n","s"]);const ap=a+s,bp=b+n-s;$("#beta-out").textContent="Beta("+Number(ap.toFixed(6))+", "+Number(bp.toFixed(6))+") · "+(ap/(ap+bp)).toFixed(6);$("#predict-out").textContent=(bp*(bp+1)/((ap+bp)*(ap+bp+1))).toFixed(6);});
+}
 bind($("#cred-calc"),f=>{const [z,k,n,cv]=values(f,["z","k","n","cv"]);const n0=(z/(k/100))**2*(1+cv**2);$("#cred-out").textContent=n0.toFixed(2)+" ("+Math.ceil(n0)+") · "+Math.min(1,Math.sqrt(n/n0)).toFixed(6);});
 })();
 
 (() => {
 "use strict";
 const $=s=>document.querySelector(s), W=480,H=260,L=54,R=16,T=25,B=50, PW=W-L-R,PH=H-T-B;
+const tr=(zh,en)=>document.documentElement.lang==="en"?en:zh;
 const palette={gold:"#edc68c",blue:"#a4d5ed",grid:"#2a3951",muted:"#b5c5d9",shade:"#467a99"};
 const safe=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 const fmt=(x,d=3)=>Number(x.toFixed(d)).toString();
@@ -47,15 +58,16 @@ function normalCDF(z){const a=Math.abs(z),t=1/(1+.2316419*a),p=1-normalPDF(a)*t*
 function betaPDF(p,a,b){let denom=1;for(let i=1;i<a;i++)denom*=i;for(let i=1;i<b;i++)denom*=i;for(let i=1;i<a+b;i++)denom/=i;return p**(a-1)*(1-p)**(b-1)/denom;}
 const plots={
 "lambda":v=>{let p=Math.exp(-v), probs=[p];for(let k=1;k<=24;k++)probs.push(probs[k-1]*v/k);const ymax=Math.max(...probs)*1.15;
-return [graph({x0:-.5,x1:24.5,y1:ymax,xLabel:"k · claim count",yLabel:"P(N=k)",xTicks:[0,4,8,12,16,20,24],draw:(x,y)=>probs.map((p,k)=>'<rect x="'+x(k-.36)+'" y="'+y(p)+'" width="'+(x(k+.36)-x(k-.36))+'" height="'+Math.max(0,y(0)-y(p))+'" fill="'+palette.blue+'" rx="1"/>').join("")+line(x(v),y(0),x(v),y(ymax),palette.gold)}),"E[N] = Var(N) = "+fmt(v)+" · P(N=0) = "+probs[0].toFixed(5)+" · Σ P(k=0…24) = "+probs.reduce((a,b)=>a+b,0).toFixed(5)];},
-"deductible":d=>{const f=v=>Math.min(.8*Math.max(0,v-d),600), xp=Math.min(2000,d+750);return [graph({x0:0,x1:2000,y1:700,xLabel:"X · loss",yLabel:"Y · payment",xTicks:[0,500,1000,1500,2000],yTicks:[0,200,400,600],draw:(x,y)=>trace([[0,0],[d,0],[xp,f(xp)],[2000,f(2000)]],x,y,palette.gold)+line(x(d),y(0),x(d),y(700),palette.blue)+line(x(0),y(600),x(2000),y(600),palette.muted)+marker(x(1200),y(f(1200))) }),"d = "+d+" · c = 80% · u = 600 · Y(1200) = "+f(1200).toFixed(2)];},
-"normal-z":z=>{const pts=ticks(-4,4,160).map(t=>[t,normalPDF(t)]),tail=[[z,0],[z,normalPDF(z)],...pts.filter(p=>p[0]>z),[4,0]];return [graph({x0:-4,x1:4,y1:.45,xLabel:"z",yLabel:"φ(z) · density",xTicks:[-4,-2,0,2,4],yTicks:[0,.1,.2,.3,.4],draw:(x,y)=>'<path d="'+path(tail,x,y)+' Z" fill="'+palette.shade+'" opacity=".65"/>'+trace(pts,x,y,palette.gold)+line(x(z),y(0),x(z),y(normalPDF(z)),palette.blue)+marker(x(z),y(normalPDF(z)))} ),"z = "+fmt(z,1)+" · Φ(z) ≈ "+normalCDF(z).toFixed(5)+" · P(Z>z) ≈ "+(1-normalCDF(z)).toFixed(5)];},
-"successes":s=>{const a=4+s,b=16-s,p=ticks(0,1,100),prior=p.map(x=>[x,betaPDF(x,4,6)]),post=p.map(x=>[x,betaPDF(x,a,b)]), ymax=Math.max(...prior.map(p=>p[1]),...post.map(p=>p[1]))*1.2;return [graph({x0:0,x1:1,y1:ymax,xLabel:"p · claim probability",yLabel:"density",xTicks:[0,.25,.5,.75,1],draw:(x,y)=>trace(prior,x,y,palette.blue)+trace(post,x,y,palette.gold)+label(L+8,T+15,"Prior: Beta(4,6)",palette.blue)+label(L+8,T+30,"Posterior",palette.gold)+line(x(a/(a+b)),y(0),x(a/(a+b)),y(ymax),palette.gold)}),"Prior mean = .4000 · Posterior Beta("+a+","+b+") · E[p|x] = "+(a/(a+b)).toFixed(4)+" · P(0 of 2) = "+(b*(b+1)/((a+b)*(a+b+1))).toFixed(5)];},
-"cred-k":n0=>{const f=n=>Math.min(1,Math.sqrt(n/n0)),pts=ticks(0,1200,120).map(n=>[n,f(n)]);return [graph({x0:0,x1:1200,y1:1.1,xLabel:"n · claim count",yLabel:"Z · credibility",xTicks:[0,300,600,900,1200],yTicks:[0,.25,.5,.75,1],draw:(x,y)=>trace(pts,x,y,palette.gold)+line(x(n0),y(0),x(n0),y(1),palette.blue)+line(x(200),y(0),x(200),y(f(200)),palette.muted)+marker(x(200),y(f(200)))}),"n₀ = "+n0+" · Z(n=200) = "+f(200).toFixed(5)+" · Z(n≥n₀) = 1"];}
+return [graph({x0:-.5,x1:24.5,y1:ymax,xLabel:tr("k · 事故次数","k · claim count"),yLabel:"P(N=k)",xTicks:[0,4,8,12,16,20,24],draw:(x,y)=>probs.map((p,k)=>'<rect x="'+x(k-.36)+'" y="'+y(p)+'" width="'+(x(k+.36)-x(k-.36))+'" height="'+Math.max(0,y(0)-y(p))+'" fill="'+palette.blue+'" rx="1"/>').join("")+line(x(v),y(0),x(v),y(ymax),palette.gold)}),"E[N] = Var(N) = "+fmt(v)+" · P(N=0) = "+probs[0].toFixed(5)+" · Σ P(k=0…24) = "+probs.reduce((a,b)=>a+b,0).toFixed(5)];},
+"deductible":d=>{const f=v=>Math.min(.8*Math.max(0,v-d),600), xp=Math.min(2000,d+750);return [graph({x0:0,x1:2000,y1:700,xLabel:tr("X · 原始损失","X · loss"),yLabel:tr("Y · 赔款","Y · payment"),xTicks:[0,500,1000,1500,2000],yTicks:[0,200,400,600],draw:(x,y)=>trace([[0,0],[d,0],[xp,f(xp)],[2000,f(2000)]],x,y,palette.gold)+line(x(d),y(0),x(d),y(700),palette.blue)+line(x(0),y(600),x(2000),y(600),palette.muted)+marker(x(1200),y(f(1200))) }),"d = "+d+" · c = 80% · u = 600 · Y(1200) = "+f(1200).toFixed(2)];},
+"normal-z":z=>{const pts=ticks(-4,4,160).map(t=>[t,normalPDF(t)]),tail=[[z,0],[z,normalPDF(z)],...pts.filter(p=>p[0]>z),[4,0]];return [graph({x0:-4,x1:4,y1:.45,xLabel:"z",yLabel:tr("φ(z) · 密度","φ(z) · density"),xTicks:[-4,-2,0,2,4],yTicks:[0,.1,.2,.3,.4],draw:(x,y)=>'<path d="'+path(tail,x,y)+' Z" fill="'+palette.shade+'" opacity=".65"/>'+trace(pts,x,y,palette.gold)+line(x(z),y(0),x(z),y(normalPDF(z)),palette.blue)+marker(x(z),y(normalPDF(z)))} ),"z = "+fmt(z,1)+" · Φ(z) ≈ "+normalCDF(z).toFixed(5)+" · P(Z>z) ≈ "+(1-normalCDF(z)).toFixed(5)];},
+"successes":s=>{const a=4+s,b=16-s,p=ticks(0,1,100),prior=p.map(x=>[x,betaPDF(x,4,6)]),post=p.map(x=>[x,betaPDF(x,a,b)]), ymax=Math.max(...prior.map(p=>p[1]),...post.map(p=>p[1]))*1.2;return [graph({x0:0,x1:1,y1:ymax,xLabel:tr("p · 出险概率","p · claim probability"),yLabel:tr("概率密度","density"),xTicks:[0,.25,.5,.75,1],draw:(x,y)=>trace(prior,x,y,palette.blue)+trace(post,x,y,palette.gold)+label(L+8,T+15,tr("先验 Beta(4,6)","Prior: Beta(4,6)"),palette.blue)+label(L+8,T+30,tr("后验","Posterior"),palette.gold)+line(x(a/(a+b)),y(0),x(a/(a+b)),y(ymax),palette.gold)}),tr("先验均值","Prior mean")+" = .4000 · "+tr("后验","Posterior")+" Beta("+a+","+b+") · E[p|x] = "+(a/(a+b)).toFixed(4)+" · P(0 of 2) = "+(b*(b+1)/((a+b)*(a+b+1))).toFixed(5)];},
+"cred-k":n0=>{const f=n=>Math.min(1,Math.sqrt(n/n0)),pts=ticks(0,1200,120).map(n=>[n,f(n)]);return [graph({x0:0,x1:1200,y1:1.1,xLabel:tr("n · 事故次数","n · claim count"),yLabel:tr("Z · 信度","Z · credibility"),xTicks:[0,300,600,900,1200],yTicks:[0,.25,.5,.75,1],draw:(x,y)=>trace(pts,x,y,palette.gold)+line(x(n0),y(0),x(n0),y(1),palette.blue)+line(x(200),y(0),x(200),y(f(200)),palette.muted)+marker(x(200),y(f(200)))}),"n₀ = "+n0+" · Z(n=200) = "+f(200).toFixed(5)+" · Z(n≥n₀) = 1"];}
 };
 Object.keys(plots).forEach(id=>{const input=$("#chart-"+id), graphEl=$("#graph-"+id),stats=$("#chart-"+id+"-out"), value=$("#chart-"+id+"-value");
+if(!input)return;
 function update(){const v=Number(input.value),[svg,summary]=plots[id](v);value.textContent=fmt(v,1);graphEl.innerHTML=svg;stats.textContent=summary;graphEl.setAttribute("aria-label",summary);}
-input.addEventListener("input",update);update();});
+input.addEventListener("input",update);document.addEventListener("course-language-change",update);update();});
 // Original illustrative samples. Exact two-sided p-values were independently
 // checked with scipy.stats.kstest(values, 'uniform', method='exact').
 const ksExamples={
@@ -64,6 +76,7 @@ const ksExamples={
   c:{values:[.04,.08,.14,.29,.50],p:.0993329588,point:4}
 };
 const ksSample=$("#ks-sample"),ksPoint=$("#ks-point"),ksAlpha=$("#ks-alpha");
+if(ksSample){
 function updateKS(){
  const example=ksExamples[ksSample.value],v=example.values,n=v.length,i=Number(ksPoint.value),alpha=Number(ksAlpha.value);
  const rows=v.map((t,j)=>({i:j+1,t,left:j/n,right:(j+1)/n,plus:(j+1)/n-t,minus:t-j/n}));
@@ -82,7 +95,7 @@ function updateKS(){
  }));
  const stairs=[[0,0]];
  rows.forEach(row=>stairs.push([row.t,row.left],[row.t,row.right]));stairs.push([1,1]);
- const diagram=graph({x0:0,x1:1,y1:1,xLabel:"x",yLabel:"CDF",xTicks:[0,.2,.4,.6,.8,1],yTicks:[0,.2,.4,.6,.8,1],draw:(x,y)=>
+ const diagram=graph({x0:0,x1:1,y1:1,xLabel:"x",yLabel:tr("CDF · 分布函数","CDF"),xTicks:[0,.2,.4,.6,.8,1],yTicks:[0,.2,.4,.6,.8,1],draw:(x,y)=>
    trace([[0,0],[1,1]],x,y,"#a4d5ed")+trace(stairs,x,y,"#f1e9dc")+
    line(x(r.t),y(0),x(r.t),y(1),palette.muted)+
    '<line x1="'+(x(r.t)+3)+'" x2="'+(x(r.t)+3)+'" y1="'+y(r.t)+'" y2="'+y(r.right)+'" stroke="#eaa8ac" stroke-width="4"/>'+
@@ -102,6 +115,8 @@ function updateKS(){
  $("#ks-decision-en").textContent=reject?"p ≤ α: reject H₀.":"p > α: fail to reject H₀.";
 }
 ksSample.addEventListener("change",()=>{ksPoint.value=String(ksExamples[ksSample.value].point);updateKS();});
-ksPoint.addEventListener("input",updateKS);ksAlpha.addEventListener("change",updateKS);updateKS();
-document.querySelectorAll("[data-learn-home]").forEach(a=>{if(location.hostname!=="learn.light-year.space")a.setAttribute("href","/learn/");});
+ksPoint.addEventListener("input",updateKS);ksAlpha.addEventListener("change",updateKS);document.addEventListener("course-language-change",updateKS);updateKS();
+}
+// Keep explicit legacy anchor targets visible after relocation.
+document.querySelectorAll("[data-learn-home]").forEach(a=>a.setAttribute("href",location.hostname==="learn.light-year.space"?"/":"/learn/"));
 })();

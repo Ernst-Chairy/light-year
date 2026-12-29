@@ -12,13 +12,31 @@ const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
 const learnOriginPaths = /^\/learn\/(?:index\.html|portal\.css|portal\.js|learn\.css|learn\.js|(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?)?$/;
 const learnCoursePaths = /^\/(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?$/;
 
+// The non-life course is now a fixed hierarchy, not an open directory proxy.
+// Exact published pages only, including their slashless and index aliases.
+const nonLifePages = new Set([
+  "/non-life/models/", "/non-life/models/frequency/", "/non-life/models/severity/",
+  "/non-life/models/contract/", "/non-life/models/aggregate/", "/non-life/models/simulation/",
+  "/non-life/inference/", "/non-life/inference/mle/", "/non-life/inference/fit/",
+  "/non-life/inference/bayes/", "/non-life/ratemaking/", "/non-life/ratemaking/utility/",
+  "/non-life/ratemaking/rating/", "/non-life/credibility/", "/non-life/credibility/limited/",
+  "/non-life/credibility/buhlmann/", "/non-life/practice/", "/non-life/tools/", "/non-life/revision/"
+]);
+const nonLifeAssets = new Set(["/non-life/math.woff2", "/non-life/math-font-LICENSE.txt"]);
+function nonLifePath(pathname) {
+  const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
+  if (nonLifeAssets.has(publicPath)) return publicPath;
+  const page=publicPath.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+  return nonLifePages.has(page)?page:null;
+}
+
 const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
 
 function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
-  if (key === "learn") return learnOriginPaths.test(path);
+  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && nonLifePath(path)!==null);
   if (key === "career") return careerOriginPaths.has(path);
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
@@ -40,6 +58,8 @@ export function originPath(key, pathname) {
   if (key === "learn") {
     // Only the published portal and exact public course assets are routed.
     // Existing /learn/ paths remain valid; public pretty paths are /non-life/, /japanese/ and /english/.
+    const nonLife=nonLifePath(pathname);
+    if (nonLife) return "/learn"+nonLife;
     if (learnCoursePaths.test(pathname)) return "/learn" + (["/non-life","/japanese","/english"].includes(pathname) ? pathname+"/" : pathname);
     if (learnOriginPaths.test(pathname)) return ["/learn/non-life","/learn/japanese","/learn/english"].includes(pathname) ? pathname+"/" : pathname;
     if (["/portal.css","/portal.js","/learn.css","/learn.js"].includes(pathname)) return "/learn" + pathname;
@@ -68,7 +88,7 @@ export function visitorUrl(value, originBase) {
     link.hostname = key + "." + DOMAIN;
     if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
     else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
-      link.pathname = link.pathname.slice("/learn".length);
+      link.pathname = nonLifePath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
     }
   } else link.hostname = "www." + DOMAIN;
