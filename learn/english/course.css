@@ -24,3 +24,9 @@ progress{display:block;accent-color:var(--mint);width:100%;height:12px;margin:14
 .quiz-actions{display:flex;flex-wrap:wrap;gap:9px}.quiz-actions button:disabled{opacity:.4;cursor:default}
 .route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route h3{margin:0;font:1.5rem var(--display);color:var(--white)}.route p{color:var(--muted);font-size:.95rem}.route a{display:block;color:var(--mint);font-size:.9rem;text-decoration:underline;text-underline-offset:.2em;padding:4px 0;min-height:44px}
 @media(max-width:720px){.english-hero{grid-template-columns:1fr}.hero-notes{max-width:460px}.phrase-grid{grid-template-columns:1fr}.route-grid{grid-template-columns:1fr}.lesson-head{gap:12px}}
+
+[data-section=english] .english-hero{grid-template-columns:minmax(0,1.6fr) minmax(12rem,.7fr);gap:clamp(1rem,4vw,3.5rem);padding:var(--ly-section) 0}
+.english-hero h1{font:400 clamp(2.55rem,5vw,4.75rem)/.99 var(--ly-display);margin:.18em 0}
+.hero-notes{padding:1.25rem;border-radius:var(--ly-radius);background:linear-gradient(140deg,#172d35,var(--ly-surface))}.hero-notes .note-mark{font-size:2.4rem}
+.lesson>p,.route p{max-width:var(--ly-measure)}
+@media(max-width:700px){[data-section=english] .english-hero{grid-template-columns:minmax(0,1fr)}.hero-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%;gap:.3rem .6rem;padding:.65rem .85rem}.hero-notes .note-mark{display:none}.hero-notes .note-number{display:grid;gap:0;font-size:1.45rem}.note-number small{font-size:.82rem}.hero-notes .quiet{grid-column:1/-1}}

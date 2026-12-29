@@ -107,7 +107,7 @@ export function originPath(key, pathname) {
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
   if (key === "career") {
     // The new subdomain is an exact public guide, never a private workbench.
-    if (pathname === "/home/star.svg") return pathname;
+    if (["/home/star.svg","/home/design.css","/home/type/cormorant.woff"].includes(pathname)) return pathname;
     if (careerOriginPaths.has(pathname)) return pathname;
     if (["/index.html","/career.css","/career.js"].includes(pathname)) return "/career" + pathname;
     return null;

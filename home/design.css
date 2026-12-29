@@ -1,0 +1,28 @@
+/* Light-Year / shared reading and navigation vocabulary. No global reset.
+   The .ly-* classes opt in; canvas tools, literary text and maths stay isolated. */
+@font-face{font-family:LY Display;src:url('/home/type/cormorant.woff') format('woff');font-weight:400;font-display:swap}
+:root{
+  --ly-night:#080e1d; --ly-surface:#111b2d; --ly-surface-raised:#18253a;
+  --ly-ink:#eff2f8; --ly-secondary:#b7c3d6; --ly-line:#33435a; --ly-brand:#ecd1a5;
+  --ly-focus:#b5dcff; --ly-accent:#adcce6; --ly-paper:#f4f1eb; --ly-print:#28302f;
+  --ly-display:"LY Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --ly-sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --ly-width:74rem; --ly-inset:clamp(1.1rem,4.6vw,4.5rem); --ly-measure:65ch;
+  --ly-section:clamp(1.65rem,3.8vw,3.2rem); --ly-radius:.875rem; --ly-control:.65rem;
+}
+.ly-shell{width:min(var(--ly-width),calc(100% - 2 * var(--ly-inset)));margin-inline:auto}
+.ly-mast{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;min-height:4.25rem;padding-block:.45rem;border-bottom:1px solid var(--ly-line);color:var(--ly-ink)}
+.ly-mast .ly-brand{display:inline-flex;align-items:center;gap:.48rem;flex:none;font:400 1.75rem/1 var(--ly-display);letter-spacing:-.025em;color:var(--ly-ink);text-decoration:none;white-space:nowrap}
+.ly-mast .ly-brand img{width:1.9rem;height:1.9rem;object-fit:contain}
+.ly-mast .ly-brand small,.ly-mast .brand-sub{font:600 .65rem/1.35 var(--ly-sans);color:var(--ly-secondary);letter-spacing:.1em}
+.ly-mast nav{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem clamp(.65rem,2vw,1.7rem)}
+.ly-mast nav a{display:inline-flex;align-items:center;min-height:2.75rem;font:500 .875rem/1.35 var(--ly-sans);color:var(--ly-secondary)}
+.ly-mast nav a:hover,.ly-mast nav a:focus-visible{color:var(--ly-ink);text-decoration:underline;text-underline-offset:.3em}
+.ly-mast #language{min-height:2.75rem;min-width:2.75rem;padding:.25rem .63rem;border:1px solid var(--ly-line);border-radius:var(--ly-control);color:var(--ly-ink);background:var(--ly-surface);font:600 .82rem/1.2 var(--ly-sans)}
+.ly-mast a:focus-visible,.ly-mast button:focus-visible{outline:2px solid var(--ly-focus);outline-offset:3px}
+@media(max-width:660px){
+ .ly-mast{min-height:3.7rem;flex-wrap:wrap;gap:0 .6rem;padding-block:.45rem}
+ .ly-mast nav{order:3;width:100%;justify-content:start;gap:0 1.05rem}
+ .ly-mast nav a{padding-block:.3rem}
+ .ly-mast .ly-brand{font-size:1.55rem}
+}

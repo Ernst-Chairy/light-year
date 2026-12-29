@@ -53,7 +53,8 @@ for ref in p.refs:
     elif u.fragment and not u.path:
         assert u.fragment in p.ids, ref
     elif u.path:
-        assert (ROOT/u.path).exists(), ref
+        target=ROOT.parent/u.path.lstrip('/') if u.path.startswith('/') else ROOT/u.path
+        assert target.is_file(), ref
 chronology=re.findall(r'<article class="entry" id="(e\d+)" data-era="(\d+)"[^>]*>\s*<div class="date"><a[^>]*>(\d{4})',html)
 assert len(chronology)==len(p.entries)
 for era in range(6):

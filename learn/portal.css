@@ -6,3 +6,27 @@
 .japanese-feature{margin-top:18px}.japanese-visual{background:linear-gradient(135deg,#254d4b,#233a60 65%,#13243f)}.japanese-visual .visual-mark{color:#dceee5;text-shadow:0 0 30px #acd9c230}
 
 .english-feature{margin-top:18px}.english-visual{background:linear-gradient(135deg,#273b52,#2b4f59 70%,#233140)}.english-visual .visual-mark{color:#def2f5;text-shadow:0 0 30px #a3d5df45}
+
+/* A course library, not three promotional landing pages. */
+body[data-section]{--bg:var(--ly-night);--surface:var(--ly-surface);--surface2:var(--ly-surface-raised);--white:var(--ly-ink);--muted:var(--ly-secondary);--line:var(--ly-line);--mint:#add8cc;--display:var(--ly-display);--sans:var(--ly-sans);background:radial-gradient(ellipse at 88% 0,#142a3e,transparent 35rem),var(--bg)}
+[data-section] .shell{width:min(var(--ly-width),calc(100% - 2 * var(--ly-inset)))}
+[data-section] .section{padding-block:var(--ly-section)}
+[data-section] .section-head{margin-bottom:1.05rem}
+[data-section] .section h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+[data-section] .primary,[data-section] .secondary{border-radius:var(--ly-control);min-height:44px}
+[data-section=catalogue] .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);padding:clamp(1.5rem,3.9vw,3rem) 0;gap:1rem}
+[data-section=catalogue] .hero h1{max-width:none;font-size:clamp(2.15rem,4.5vw,3.9rem);margin:.2em 0;white-space:normal}
+[data-section=catalogue] .hero-art{height:clamp(7rem,13vw,12rem);width:min(100%,15rem);justify-self:center;aspect-ratio:auto}
+[data-section=catalogue] .hero-label{font-size:.55rem;bottom:-.55rem}
+.available-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.75rem,1.6vw,1.3rem)}
+.available-courses .featured{display:flex;flex-direction:column;margin:0;min-width:0;border-radius:var(--ly-radius)}
+.available-courses .course-visual{min-height:5rem;height:clamp(5rem,8.5vw,8rem);align-content:center;justify-items:end;padding-right:1.2rem}
+.available-courses .course-visual .status{inset:.7rem auto auto .85rem}
+.available-courses .visual-mark{font-size:clamp(2.8rem,5vw,4.2rem);line-height:1}
+.available-courses .visual-caption{left:.9rem;bottom:.5rem;font-size:.59rem}
+.available-courses .course-main{display:flex;flex:1;align-items:start;flex-direction:column;padding:clamp(1rem,2vw,1.5rem)}
+.available-courses h3{font-size:clamp(1.3rem,2.5vw,1.85rem);margin:.3rem 0 .7rem}
+.available-courses .meta-list{margin:.3rem 0 1rem}
+.available-courses .course-link{margin-top:auto}
+@media(max-width:760px){.available-courses{grid-template-columns:1fr}.available-courses .featured{display:grid;grid-template-columns:minmax(8rem,29%) minmax(0,1fr)}.available-courses .course-visual{height:100%;justify-items:center;padding:0}}
+@media(max-width:590px){[data-section=catalogue] .hero{display:block;position:relative}.hero-copy{position:relative;z-index:1}[data-section=catalogue] .hero-art{position:absolute;inset:1rem 0 auto auto;width:4.5rem;height:4.5rem;opacity:.45;pointer-events:none}[data-section=catalogue] .hero-label{display:none}[data-section=catalogue] .kicker{max-width:70%}[data-section=catalogue] .hero h1{max-width:84%}.available-courses .featured{display:flex}.available-courses .course-visual{height:4.4rem;min-height:4.4rem;padding-right:1.1rem;justify-items:end}.available-courses .course-main{padding:.9rem 1rem}.available-courses .meta-list{margin:.2rem 0 .65rem}}

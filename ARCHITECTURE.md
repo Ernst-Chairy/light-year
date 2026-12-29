@@ -1,5 +1,7 @@
 # Architecture and baseline audit
 
+界面布局与共享设计标记 / Public interface conventions: [DESIGN.md](DESIGN.md).
+
 Baseline: 2026-12-29 Beijing time, main commit `5f92decf74071846a3cbaefd8118ffee9452bc4c`. [Latest successful Pages run for this commit](https://github.com/Ernst-Chairy/light-year/actions/runs/52353840585).
 
 | Route / path | Current implementation |
