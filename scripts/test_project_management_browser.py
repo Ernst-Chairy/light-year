@@ -28,6 +28,16 @@ def check(browser,origin,out):
         assert page.locator('.gantt-cell.critical').count()==9
         assert page.locator('.gantt-cell.scheduled').count()==3
         assert page.locator('[data-interval="B"]').inner_text()=='2–6'
+        if width<=390:
+            chart=page.locator('.gantt-wrap')
+            assert page.locator('.gantt-scroll-hint').is_visible()
+            assert chart.evaluate('e=>e.scrollWidth>e.clientWidth')
+            chart.focus()
+            chart.evaluate('e=>e.scrollLeft=e.scrollWidth')
+            assert chart.evaluate('e=>e.scrollLeft+e.clientWidth>=e.scrollWidth-1')
+            assert page.evaluate('window.scrollX===0')
+            chart.evaluate('e=>e.scrollLeft=0')
+
         if out and width==1440:page.locator('.gantt-wrap').screenshot(path=str(out/'pm-baseline-gantt.png'))
         assert not page.locator('details').first.locator('p').is_visible()
         page.locator('details summary').first.click()
