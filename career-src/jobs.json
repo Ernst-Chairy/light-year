@@ -1145,5 +1145,58 @@
     "Stakeholder coordination",
     "English"
   ]
+},
+{
+  "id": "imile-pmo-english-2027",
+  "company": [
+    "艾麦供应链（iMile）",
+    "iMile"
+  ],
+  "title": [
+    "PMO（深圳，英语）",
+    "PMO – Shenzhen, English"
+  ],
+  "category": "international",
+  "status": "open",
+  "checked": "2026-12-30T06:45:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "岗位未披露截止；高校公告有效期不等于当前职位截止",
+    "No individual closing date shown; university posting expiry is not the role-specific closing date"
+  ],
+  "location": [
+    "深圳；海外团队协同，未承诺派驻海外",
+    "Shenzhen; work with overseas teams, no overseas placement promised"
+  ],
+  "degree": [
+    "正式2027届校招，本科及以上，无单独列明专业限制；四川大学企业公告涵盖海内外2026年11月至2027年7月毕业生",
+    "Permanent 2027 campus role; bachelor’s or above, no separate discipline restriction stated. Employer’s Sichuan University announcement covers domestic and overseas graduates from November 2026 through July 2027."
+  ],
+  "work": [
+    "协助CTO推进核心项目全生命周期，收集项目数据并进行基本分析和效能度量，运用AI提升效率；视业务需要阅读英文技术文档、处理海外团队邮件和会议协调。",
+    "Support the CTO in managing core projects through their lifecycle, collect project data, analyse performance, and use AI to improve productivity. Read English technical documentation or assist communications and meetings with overseas teams as needed."
+  ],
+  "requirements": [
+    "CET-6及以上或同等英语水平，能阅读英文专业文档；快速学习、逻辑思考、应变、协作和执行力。AI实践、海外交换／国际项目经历、熟练口语，以及毕业前每周至少三天实习均是优先项。",
+    "CET-6 or equivalent and ability to read English technical documentation; fast learning, logical thinking, adaptability, coordination and follow-through. AI experience, overseas exchange or international projects, fluent spoken English, and pre-graduation availability for at least three internship days per week are preferences."
+  ],
+  "caveat": [
+    "非纯销售；角色为技术团队项目管理与效能分析，而非必然国际外派。需核实际工作范围、英语沟通标准、毕业前实习时间、到岗和截止。校招项目有训练营与双导师是批次安排，不保证个人外派或指定轮岗。",
+    "Not a sales listing; it centres on technology-team project governance and efficiency, not guaranteed expatriate placement. Confirm actual scope, spoken English standard, internship availability, start and closing dates. Campaign training camp and dual mentorship do not guarantee an individual overseas posting."
+  ],
+  "url": "https://j1szxceol43.jobs.feishu.cn/652950/position/7694623972789881126/detail",
+  "evidence": "https://jy.scu.edu.cn/index/index/newsdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtMegpt-K0NTSyGHRp7ugzc-GnZ2skMx9ZMN4gtKLipCwxKF0lZC5sq-0gqJv",
+  "evidence_note": [
+    "雇主精确职位实见深圳、正式、27届校招项目、投递按钮；四川大学2026-09-01企业公告列毕业窗口与简历投递—岗位面试—offer流程。具体岗位无截止、未提交申请。",
+    "Employer’s exact posting shows Shenzhen, permanent 2027 campus project and Apply. The employer’s 1 September 2026 Sichuan University notice gives the graduation window and résumé submission → role interview → offer sequence. No individual deadline disclosed; no application submitted."
+  ],
+  "skills": [
+    "Project management",
+    "Project metrics",
+    "Data analysis",
+    "AI-assisted workflow",
+    "Business English",
+    "Cross-team coordination"
+  ]
 }
 ]
