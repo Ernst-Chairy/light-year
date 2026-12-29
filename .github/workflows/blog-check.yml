@@ -33,6 +33,16 @@ jobs:
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
       - name: Browser smoke test
+        env:
+          NONLIFE_SCREENSHOTS: /tmp/nonlife-screenshots
         run: |
           python scripts/test_blog_browser.py
           python universe/test_atlas_browser.py
+      - name: Course visual regression screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: course-visual-audit
+          path: /tmp/nonlife-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7

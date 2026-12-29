@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Non-life reading-first hierarchy
+
+- Responded to the owner’s feedback: 54 actual independent course routes, with separate concept lessons, formulas, worked exercises, six lab pages, three extended walkthroughs and an independent directory. Compact four-unit entry, contextual prerequisite links, local progress and old bookmarks preserved.
+- Re-typeset all 309 expressions at authoring time using pinned local KaTeX (visual HTML plus accessible MathML), licensed WOFF2 fonts and white-space-first textbook composition. Kept 36 original exercises, six diagrams and three calculators; expanded only exact Learn route assets, with mobile/desktop screenshot and browser regression checks.
+
 ## 2026-12-29 — Non-life course reader and resources
 
 - Replaced the long course page with a compact overview, four unit directories, twelve independently addressable lessons, and practice, calculators/labs and revision indexes. Remapped legacy bookmarks, preserved all 36 original exercises (now with detailed independently authored bilingual steps), six visual experiments, three calculators and course-wide local review progress.

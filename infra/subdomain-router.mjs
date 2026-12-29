@@ -22,7 +22,65 @@ const nonLifePages = new Set([
   "/non-life/ratemaking/rating/", "/non-life/credibility/", "/non-life/credibility/limited/",
   "/non-life/credibility/buhlmann/", "/non-life/practice/", "/non-life/tools/", "/non-life/revision/"
 ]);
-const nonLifeAssets = new Set(["/non-life/math.woff2", "/non-life/math-font-LICENSE.txt"]);
+nonLifePages.add("/non-life/chapters/");
+nonLifePages.add("/non-life/credibility/buhlmann/formulas/");
+nonLifePages.add("/non-life/credibility/buhlmann/practice/");
+nonLifePages.add("/non-life/credibility/limited/formulas/");
+nonLifePages.add("/non-life/credibility/limited/lab/");
+nonLifePages.add("/non-life/credibility/limited/practice/");
+nonLifePages.add("/non-life/inference/bayes/formulas/");
+nonLifePages.add("/non-life/inference/bayes/lab/");
+nonLifePages.add("/non-life/inference/bayes/practice/");
+nonLifePages.add("/non-life/inference/bayes/prediction/");
+nonLifePages.add("/non-life/inference/fit/formulas/");
+nonLifePages.add("/non-life/inference/fit/lab/");
+nonLifePages.add("/non-life/inference/fit/practice/");
+nonLifePages.add("/non-life/inference/mle/formulas/");
+nonLifePages.add("/non-life/inference/mle/practice/");
+nonLifePages.add("/non-life/models/aggregate/formulas/");
+nonLifePages.add("/non-life/models/aggregate/practice/");
+nonLifePages.add("/non-life/models/contract/formulas/");
+nonLifePages.add("/non-life/models/contract/lab/");
+nonLifePages.add("/non-life/models/contract/practice/");
+nonLifePages.add("/non-life/models/frequency/formulas/");
+nonLifePages.add("/non-life/models/frequency/lab/");
+nonLifePages.add("/non-life/models/frequency/practice/");
+nonLifePages.add("/non-life/models/severity/formulas/");
+nonLifePages.add("/non-life/models/severity/lab/");
+nonLifePages.add("/non-life/models/severity/normal/");
+nonLifePages.add("/non-life/models/severity/practice/");
+nonLifePages.add("/non-life/models/simulation/formulas/");
+nonLifePages.add("/non-life/models/simulation/practice/");
+nonLifePages.add("/non-life/ratemaking/rating/formulas/");
+nonLifePages.add("/non-life/ratemaking/rating/practice/");
+nonLifePages.add("/non-life/ratemaking/rating/rate-level/");
+nonLifePages.add("/non-life/ratemaking/utility/formulas/");
+nonLifePages.add("/non-life/ratemaking/utility/practice/");
+const nonLifeAssets = new Set(["/non-life/math.woff2", "/non-life/math-font-LICENSE.txt",
+  "/non-life/katex/LICENSE.txt",
+  "/non-life/katex/FONT-LICENSE.txt",
+  "/non-life/katex/fonts/KaTeX_AMS-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+  "/non-life/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+  "/non-life/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Main-Bold.woff2",
+  "/non-life/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+  "/non-life/katex/fonts/KaTeX_Main-Italic.woff2",
+  "/non-life/katex/fonts/KaTeX_Main-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+  "/non-life/katex/fonts/KaTeX_Math-Italic.woff2",
+  "/non-life/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+  "/non-life/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+  "/non-life/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Script-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Size1-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Size2-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Size3-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Size4-Regular.woff2",
+  "/non-life/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+  "/non-life/katex/katex.min.css"
+]);
 function nonLifePath(pathname) {
   const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
   if (nonLifeAssets.has(publicPath)) return publicPath;

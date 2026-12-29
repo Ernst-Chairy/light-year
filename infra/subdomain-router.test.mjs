@@ -89,7 +89,9 @@ const courseGroups = {
   ratemaking:["utility","rating"],
   credibility:["limited","buhlmann"]
 };
-const pages=["practice","tools","revision",...Object.keys(courseGroups),...Object.entries(courseGroups).flatMap(([group,lessons])=>lessons.map(lesson=>group+"/"+lesson))];
+const bases=Object.entries(courseGroups).flatMap(([group,lessons])=>lessons.map(lesson=>group+"/"+lesson));
+const pages=["chapters","practice","tools","revision",...Object.keys(courseGroups),...bases.flatMap(b=>[b,b+"/formulas",b+"/practice"]),...["models/frequency","models/severity","models/contract","inference/fit","inference/bayes","credibility/limited"].map(b=>b+"/lab"),"models/severity/normal","inference/bayes/prediction","ratemaking/rating/rate-level"];
+assert.equal(pages.length,53);
 for(const page of pages){
   const route="/non-life/"+page+"/";
   for(const base of ["","/learn"]) {
@@ -98,12 +100,12 @@ for(const page of pages){
   assert.equal(visitorUrl("/learn"+route+"index.html#practice","https://www.light-year.space/"),"https://learn.light-year.space"+route+"#practice");
   for (const key of ["journal","projects","explore","universe","epoch","career"]) assert.equal(originPath(key,route),null);
 }
-for(const asset of ["math.woff2","math-font-LICENSE.txt"]) {
+for(const asset of ["math.woff2","math-font-LICENSE.txt","katex/LICENSE.txt","katex/FONT-LICENSE.txt","katex/katex.min.css","katex/fonts/KaTeX_Main-Regular.woff2","katex/fonts/KaTeX_Math-Italic.woff2"]) {
  const path="/non-life/"+asset;
  assert.equal(originPath("learn",path),"/learn"+path);
  assert.equal(originPath("learn","/learn"+path),"/learn"+path);
 }
-for(const path of ["/non-life/inference/private/","/non-life/models/severity/private.json","/non-life/inference/bayes/data.js","/non-life/models/bayes/","/non-life/models/%2e%2e/","/non-life/math-private.woff2","/learn/non-life/secret.txt","/non-life/inference/index.html/"]) {
+for(const path of ["/non-life/inference/bayes/lab/private/","/non-life/katex/fonts/private.woff2","/non-life/inference/private/","/non-life/models/severity/private.json","/non-life/inference/bayes/data.js","/non-life/models/bayes/","/non-life/models/%2e%2e/","/non-life/math-private.woff2","/learn/non-life/secret.txt","/non-life/inference/index.html/"]) {
  assert.equal(originPath("learn",path),null,path);
 }
-console.log("All 19 explicit non-life page paths, aliases, math assets and deny paths passed.");
+console.log("All 53 explicit non-life page paths, aliases, math assets and deny paths passed.");
