@@ -1090,5 +1090,60 @@
     "AI-assisted analysis",
     "Industry reporting"
   ]
+},
+{
+  "id": "sifang-project-management-engineer-j14001",
+  "company": [
+    "四方股份（四方继保）",
+    "Sifang Automation"
+  ],
+  "title": [
+    "项目管理工程师（J14001）",
+    "Project management engineer (J14001)"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T06:21:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "具体岗位未披露截止；通用校招页面时间表不代表本岗位截止",
+    "No individual deadline shown; the generic campus schedule is not a role-specific deadline"
+  ],
+  "location": [
+    "雇主详情：北京、南京、保定、全国；高校批次公告项目管理为全国／海外，具体派驻未承诺",
+    "Employer detail: Beijing, Nanjing, Baoding and nationwide. Campus campaign lists domestic/overseas project-management work; individual overseas assignment is not confirmed."
+  ],
+  "degree": [
+    "全职校招，本科及以上；工商管理、工程管理、电气自动化、电力、计算机、物联网等相关专业。高校公告为2027年1–12月海内外毕业生。",
+    "Full-time campus role; bachelor’s or above in business administration, engineering management, electrical/power/automation, computing, IoT or related disciplines. Campus campaign covers domestic and overseas graduates from January through December 2027."
+  ],
+  "work": [
+    "贯穿项目策划、计划、资源与风险协调、交付；编制预算和财务模型、跟踪收益和利润；参与合同投标、交付风险审查、工程变更、发货结算和管理平台建设。",
+    "Coordinate the project lifecycle, from planning and resources to delivery and risk control; prepare budgets and financial models, track profitability, review bids and contracts, manage changes and shipment settlement, and help improve project-management platforms."
+  ],
+  "requirements": [
+    "逻辑分析、沟通协调、自驱力、成本与风险意识，适应出差及压力；英语能力好优先。未指定工具、英语证书分数或实习为硬性要求。",
+    "Logical analysis, stakeholder and resource coordination, initiative, cost and risk awareness, and readiness for travel and pressure. Good English is preferred; no named software, certificate threshold or internship condition is stated."
+  ],
+  "caveat": [
+    "岗位偏电力工程交付，工商管理亦明确列出；精算、金融是否算相关专业，以及技术基础门槛需向HR确认。高校批次的海外方向不等于此岗位外派承诺；需核工作地、出差与驻外安排、届别、薪酬及截止。",
+    "The role focuses on electrical-engineering project delivery but explicitly includes business administration. Confirm whether actuarial science or finance qualifies and what technical foundation is required. Campaign-level overseas opportunities do not guarantee an overseas posting for J14001. Confirm location, travel, rotation, graduation rules, compensation and deadline."
+  ],
+  "url": "https://sf-auto.zhiye.com/campus/detail?jobAdId=e956322e-bd3e-448b-a993-241ffb4d43f0",
+  "evidence": "https://career.hebut.edu.cn/recruitment/content/type/2/id/5230.html",
+  "evidence_note": [
+    "雇主校招搜索与精确J14001详情实见本科、全职、多地、2026-08-26发布及立即投递。河北工业大学企业公告列2027年1–12月毕业、项目管理方向全国／海外；公告原计划人数不等于剩余名额。其他当前核算、资金岗位明确硕士，不混为本科机会。",
+    "Current employer campus search and exact J14001 detail show bachelor’s eligibility, full-time multi-location recruitment, 26 August 2026 publication and Apply. Hebei University of Technology’s campaign notice states January–December 2027 graduation and domestic/overseas project-management opportunities; original headcounts are not remaining vacancies. The separate accounting and treasury vacancies require a master’s degree."
+  ],
+  "skills": [
+    "Project delivery",
+    "Budgeting",
+    "Financial modelling",
+    "Cost control",
+    "Risk management",
+    "Contract review",
+    "Stakeholder coordination",
+    "English"
+  ]
 }
 ]
