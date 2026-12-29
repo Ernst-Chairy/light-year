@@ -556,5 +556,110 @@
     "English",
     "AI tools"
   ]
+},
+{
+  "id": "hongwang-tanzania-finance-2027",
+  "company": [
+    "宏旺控股集团",
+    "Hongwang Holding Group"
+  ],
+  "title": [
+    "海外财务专员（坦桑尼亚）",
+    "Overseas finance specialist (Tanzania)"
+  ],
+  "category": "overseas",
+  "status": "verify",
+  "checked": "2026-12-30T00:46:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "公告未披露关闭日期；雇主实时名额待确认",
+    "No closing date in announcement; confirm current employer availability"
+  ],
+  "location": [
+    "坦桑尼亚；明确长期驻外，阶段性回国按公司制度",
+    "Tanzania; long-term overseas work specified, periodic home leave subject to policy"
+  ],
+  "degree": [
+    "2027届本科及以上，财务管理、会计、审计、税务等财会相关专业；未列具体毕业月份",
+    "2027 graduates, bachelor’s or higher in accounting, financial management, audit, tax or related fields; exact graduation months unlisted"
+  ],
+  "work": [
+    "审核凭证单据、费用分摊及明细，参与收入成本、库存、现金及往来款项核算与对账；协助当地税务申报、财务报表、分析及审计对接。",
+    "Review supporting records and vouchers, allocate and reconcile expenses, revenue, costs, inventory, cash and balances; support local tax filings, statements, analysis and audit liaison."
+  ],
+  "requirements": [
+    "会计基础及报表逻辑扎实，能够读英文单据并日常英语交流；财务实习、CET-4及以上、斯瓦希里语优先；愿意从基础核算做起并接受长期外派。",
+    "Accounting fundamentals and statement logic, English for documents and everyday communication; finance internships, CET-4 or above and Swahili preferred. Willingness to start in accounting and work overseas long-term."
+  ],
+  "caveat": [
+    "高校雇主公告，不等于雇主当前有名额；需核实专业归类、直接劳动合同、签证、安全保障、住宿、探亲假和实际薪酬。不可因高薪宣传先付费用或盲目出境。",
+    "University-hosted employer notice, not confirmed employer availability. Verify major eligibility, direct contract, visa, safety, housing, home leave and actual compensation. Do not pay upfront or travel solely on advertised compensation."
+  ],
+  "url": "https://career.gdufs.edu.cn/web/Index/job-detail?id=11418",
+  "evidence": "https://jy.hnie.edu.cn/detail/online?id=3647738&menu_id=510",
+  "evidence_note": [
+    "广外就业平台实见完整岗位与投递控件；12月8日湖南工程学院公告互证坦桑尼亚财务岗位，雇主官网实时未确认。",
+    "GDUFS university page displayed the full posting and application control; Hunan Institute of Engineering’s Dec 8 notice corroborates the Tanzania role. Employer portal availability unconfirmed."
+  ],
+  "skills": [
+    "Financial accounting",
+    "Financial reporting",
+    "Reconciliation",
+    "English",
+    "Local tax compliance"
+  ]
+},
+{
+  "id": "xiaomi-international-auto-logistics-2027",
+  "company": [
+    "小米",
+    "Xiaomi"
+  ],
+  "title": [
+    "物流运营专员—汽车国际业务",
+    "Logistics operations specialist – international automotive business"
+  ],
+  "category": "international",
+  "status": "open",
+  "checked": "2026-12-30T00:46:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "location": [
+    "北京；海外整车业务，未承诺长期驻外",
+    "Beijing; international vehicle logistics, permanent overseas assignment not stated"
+  ],
+  "degree": [
+    "2027届正式校招，本科及以上；国际贸易、进出口管理、物流管理等相关专业；集团毕业区间2026.09–2027.08",
+    "Permanent 2027 graduate recruitment, bachelor’s or higher in international trade, import/export management, logistics or a related field; campaign Sep 2026–Aug 2027"
+  ],
+  "work": [
+    "支持海外整车物流仓储规划、数据统计、流程改善方案与追踪，编制运营报告、管理文件及物流供应商费用结算。",
+    "Support overseas vehicle logistics and warehouse planning, operational statistics, process improvement and tracking, contractor settlement, records and operating reports."
+  ],
+  "requirements": [
+    "英文作为工作语言且口语流利，了解国际贸易及进出口物流；熟练Office、沟通与逻辑分析，认可汽车行业。",
+    "Fluent spoken English as a working language; familiarity with trade and import/export logistics; Office, communication and logical analysis; interest in the automotive sector."
+  ],
+  "caveat": [
+    "国内国际业务岗位，非已经确认的海外派驻；需核实金融精算等专业是否属于相关方向，以及实际驻外或轮岗安排。",
+    "Domestic international-business role, not confirmed expat placement. Verify whether finance/actuarial studies are considered related and ask about rotations or international assignments."
+  ],
+  "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7714883358778951978/detail",
+  "evidence": "https://hr.xiaomi.com/website/campus.html",
+  "evidence_note": [
+    "雇主具体页实见北京、校招正式、2027计划及投递按钮。",
+    "Employer detail displayed Beijing, permanent 2027 graduate recruitment and Apply."
+  ],
+  "skills": [
+    "English",
+    "Excel / Office",
+    "Logistics",
+    "Supplier settlement",
+    "Operational reporting",
+    "Project coordination"
+  ]
 }
 ]
