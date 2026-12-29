@@ -1,0 +1,87 @@
+"""Public Career resources. Test the entrance first, then both languages and actual downloads."""
+import csv, io, os, sqlite3
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from test_design import serve, ROOT
+
+PATHS=('project','management','bi','finance')
+CASES=('rollout','margin')
+FILES=('channel-ledger.csv','rollout-tasks.csv','reconcile.sql','decision-note.md','analysis-brief.md','evidence-brief.md')
+
+def figures():
+    f=ROOT/'career/files'
+    with (f/'channel-ledger.csv').open() as source:
+        rows=list(csv.DictReader(source))
+    db=sqlite3.connect(':memory:')
+    db.execute('CREATE TABLE channel_ledger(month TEXT,channel TEXT,units INT,unit_price_cny INT,unit_procurement_cny INT,total_freight_cny INT)')
+    db.executemany('INSERT INTO channel_ledger VALUES(?,?,?,?,?,?)',[tuple(r.values()) for r in rows])
+    queries=[s.strip() for s in '\n'.join(l for l in (f/'reconcile.sql').read_text().splitlines() if not l.startswith('--')).split(';') if s.strip()]
+    assert [db.execute(q).fetchall() for q in queries]==[[],[(0,)],[('M1',18000,5500,30.56),('M2',21000,5100,24.29)]]
+    db.execute('INSERT INTO channel_ledger SELECT * FROM channel_ledger LIMIT 1')
+    assert db.execute(queries[0]).fetchall()==[('M1','A',2)]
+    with (f/'rollout-tasks.csv').open() as source:
+        tasks=list(csv.DictReader(source))
+    for vendor,train,exp in [(3,0,12),(1,0,10),(3,-2,12)]:
+        ends={}
+        for r in tasks:
+            key=r['task']; ends[key]=max([ends[k] for k in r['predecessors'].split('|') if k] or [0])+int(r['baseline_workdays'])+({'B':vendor,'C':train}.get(key,0))
+        assert ends['E']==exp
+
+def check(browser,base,live=False,out=None):
+    for width in (390,820,1440):
+        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        errors=[];page.on('pageerror',lambda err: errors.append(str(err)))
+        def capture(label):
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(label,width)
+            if out:page.screenshot(path=str(out/f'career-{label}-{width}.png'),animations='disabled')
+        page.goto(base);page.locator('#paths-heading').wait_for();capture('home')
+        page.locator('#language').click();assert page.locator('html').get_attribute('lang')=='en'
+        for key in PATHS:
+            page.locator('#path-'+key+' .source').click()
+            assert page.url.rstrip('/').endswith('/paths/'+key)
+            assert page.locator('html').get_attribute('lang')=='en'
+            assert page.locator('main .lesson').count()>=3
+            assert page.locator('h1').inner_text().isascii()
+            capture(key)
+            page.locator('footer a').first.click()
+        for key in CASES:
+            page.locator(f'#cases a[href*="/{key}/"]').click()
+            assert page.url.rstrip('/').endswith('/cases/'+key)
+            capture(key)
+            if key=='rollout':
+                s=page.locator('#recovery');result=page.locator('#rollout-result')
+                for val,finish,cost in [('vendor',10,'54,000'),('training',12,'58,000'),('hold',12,'56,000')]:
+                    s.select_option(val);v=result.inner_text();assert f'day {finish}.' in v and cost in v,v
+                s.select_option('vendor')
+            else:
+                s=page.locator('#price');result=page.locator('#margin-result')
+                for val,expected in [('98','5,460'),('100','5,700'),('95','5,100')]:
+                    s.select_option(val);assert expected in result.inner_text()
+                s.select_option('98')
+            page.locator('#language').click();assert page.locator('html').get_attribute('lang')=='zh-CN'
+            assert any('\u4e00'<=c<='\u9fff' for c in result.inner_text());assert s.input_value() in ('vendor','98')
+            page.locator('button[type=reset]').click()
+            assert s.input_value() in ('hold','95')
+            page.locator('#language').click()
+            with page.expect_download() as file:page.locator('a[download]').first.click()
+            name=file.value.suggested_filename
+            assert file.value.path().read_bytes()==(ROOT/'career/files'/name).read_bytes()
+            page.locator('footer a').first.click()
+        page.locator('#evidence .step-link').click();page.locator('#track').select_option('bi');page.locator('.check input').first.check()
+        assert page.locator('#count').inner_text()=='1 / 4'
+        page.reload();assert page.locator('#count').inner_text()=='0 / 4'
+        assert not errors,errors
+        assert page.evaluate('Object.keys(localStorage)')==['light-year.language']
+        page.close()
+
+if __name__=='__main__':
+    figures()
+    out=Path(os.environ['CAREER_SHOTS']) if os.environ.get('CAREER_SHOTS') else None
+    if out:out.mkdir(parents=True,exist_ok=True)
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.environ.get('DESIGN_CHROME') or None)
+        if os.environ.get('CAREER_LIVE'):check(browser,'https://career.light-year.space/',True,out)
+        else:
+            with serve(ROOT) as server:check(browser,server+'/career/',False,out)
+        browser.close()
+    print('Career: four public paths, two interactive case files, download bytes, 3 viewports, bilingual controls, checklist reset, SQL and schedule arithmetic passed.')

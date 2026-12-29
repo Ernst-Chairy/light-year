@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e1d"><title>多卖了，为什么反而少赚？ · Light-Year</title>
+<link rel="canonical" href="https://career.light-year.space/cases/margin/">
+<link rel="icon" href="/home/star.svg">
+<link rel="stylesheet" href="/career/career.css">
+<link rel="stylesheet" href="/home/design.css">
+<script defer src="/career/career.js"></script></head><body data-section="career"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a>
+<header class="shell header ly-mast"><a class="brand ly-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="34" height="34" alt="">Light-Year <small>/ CAREER</small></a>
+<nav aria-label="Career"><a href="/career/" class="" data-en="Career resources">职业资源</a><a href="/career/#paths" class="" data-en="Pathways">四个方向</a><a href="/career/#evidence" class="" data-en="Evidence checklist">成果清单</a></nav><button type="button" id="language" aria-label="Switch to English">EN</button>
+</header>
+<main class="shell reader" id="main">
+<p class="crumb"><a href="/career/" class="" data-en="Career">远航</a> / FIELD CASE / 02</p>
+<header class="intro">
+<h1  data-en="More sales, less contribution">多卖了，为什么反而少赚？</h1>
+<p  data-en="Trading lab · Synthetic data. The channel team sees growth; procurement sees a margin problem. You have two months of ledger data and no ready-made explanation.">经营分析演练 · 原创合成数据。渠道团队拿来了增长数字，采购部门却在问，利润去哪儿了。你有两个月的台账，而不是一个现成答案。</p>
+</header>
+<section class="lesson">
+<h2  data-en="Define the measure before comparing rates">先定口径，再算同比例</h2>
+<p  data-en="One row is one month and channel. M1 and M2 are consecutive fictional months. Prices and procurement costs are per unit sold in CNY; freight is a row total. Assume no returns, taxes, inventory changes or fixed costs. Contribution is not net income.">一行是一个月 × 渠道；M1、M2 是连续两个虚构月份。货币均为元，同一币种。售价与采购价都是售出单位的平均值，运费是一行的合计，不是每件费用。没有退货、税费、库存变化或固定费用。这里的贡献不是企业净利润。</p>
+<div class="sheet" tabindex="0">
+<table><thead>
+<tr><th scope="col" data-en="Month">月份</th><th scope="col" data-en="Channel">渠道</th><th scope="col" data-en="Units">销量</th><th scope="col" data-en="Price">单价</th><th scope="col" data-en="Unit cost">单位采购</th><th scope="col" data-en="Freight">总运费</th></tr></thead><tbody>
+<tr><td>M1</td><td>A</td><td>100</td><td>100</td><td>60</td><td>1000</td></tr>
+<tr><td>M1</td><td>B</td><td>50</td><td>160</td><td>100</td><td>500</td></tr>
+<tr><td>M2</td><td>A</td><td>120</td><td>95</td><td>65</td><td>1200</td></tr>
+<tr><td>M2</td><td>B</td><td>60</td><td>160</td><td>100</td><td>900</td></tr></tbody>
+</table></div><a class="download" href="/career/files/channel-ledger.csv" download data-en="Download the trading ledger · CSV">下载经营明细 · CSV</a>
+<p class="callout" data-en="Revenue = units × price. Contribution = units × (price − unit procurement cost) − total freight. The overall rate is total contribution divided by total revenue.">收入 = 销量 × 单价。贡献 = 销量 ×（单价 − 单位采购价）− 总运费。整体贡献率 = 总贡献 ÷ 总收入。</p>
+</section>
+<section class="lesson">
+<h2  data-en="Scenario desk: what if the discount went away?">情景台：折扣若撤回，会怎样？</h2>
+<p  data-en="Change only A’s M2 price. Hold all 120 units and all costs fixed. Predict the effect of one additional yuan before reading the result. This counterfactual does not estimate demand response.">仅改变 M2 渠道 A 的单价，保持 A 的 120 件销量及所有成本不变。先算出每加价一元的影响，再看结果。这个反事实没有估计需求对价格的反应。</p>
+<form id="margin-lab" class="lab-form"><label for="price"><span  data-en="M2 price for channel A">M2 渠道 A 单价</span><select id="price"><option value="95" data-en="95 · observed">95 元 · 实际</option><option value="98" data-en="98 · partial recovery">98 元 · 部分恢复</option><option value="100" data-en="100 · old price">100 元 · 恢复至原价</option></select></label><output class="decision" aria-live="polite" id="margin-result"></output><button type="reset" class="reset" data-en="Reset scenario">还原情景</button>
+</form>
+</section>
+<section class="lesson">
+<h2  data-en="A four-part bridge for the missing 400">四步解释这 400 元差额</h2>
+<ol>
+<li  data-en="M1 contributes 3,000 from A and 2,500 from B: 5,500 / 18,000 = 30.56%. In M2 the figures are 2,400 and 2,700: 5,100 / 21,000 = 24.29%. Revenue rose by 3,000, but contribution fell by 400.">M1：A 贡献 3,000，B 贡献 2,500，合计 5,500 / 18,000 = 30.56%。M2：A 2,400，B 2,700，合计 5,100 / 21,000 = 24.29%。收入多 3,000，贡献反少 400。</li>
+<li  data-en="Change volume first at M1 unit contributions of 30 and 50. Twenty more units of A and ten more of B add 600 + 500 = 1,100. This channel-level bridge already captures changes in the mix; do not add a second mix term.">先换销量：按 M1 单位贡献（A 30，B 50），A 多卖 20 件，B 多卖 10 件，增加 600 + 500 = 1,100。这个分解已按渠道分别计算，不再额外叠加“结构”项。</li>
+<li  data-en="At M2 volumes, A’s price cut costs 5 × 120 = 600 and its higher procurement price costs another 600. B’s freight per unit rises from 500 / 50 = 10 to 900 / 60 = 15, subtracting 300.">接着用 M2 销量换价格和成本：A 降价 5 元 × 120 件，减少 600；A 采购价上升 5 元 × 120 件，再减 600。B 单位运费从 500 / 50 = 10 涨到 900 / 60 = 15，再减 300。</li>
+<li  data-en="Reconcile: 5,500 + 1,100 − 600 − 600 − 300 = 5,100. A different bridge order can redistribute effects without changing the endpoints. Freight also varies with volume: do not subtract both total freight growth and the 300 unit-rate effect.">复核：5,500 + 1,100 − 600 − 600 − 300 = 5,100。顺序不同会改变各因素分摊，不应改变端点。总运费也随销量变化，不可既扣总运费差额又扣这 300。</li>
+</ol>
+</section>
+<section class="lesson">
+<h2  data-en="Recommend a test, not a story">决定下一步，不编造原因</h2>
+<p class="callout" data-en="Inspect B’s freight invoices by lane, weight and surcharge. Test A’s discount on a limited set of comparable orders and monitor units as well as total contribution. The ledger proves higher freight per unit, not a carrier rate hike or longer route. It cannot tell us that sales would survive a price increase.">建议先抽查 B 渠道运单，区分线路、重量与加急附加费；同时以小范围同类订单测试 A 的折扣，监控销量和贡献总额。数据证明单位运费上涨，但不能证明供应商涨价或路线变远；没有成交机会数据，也不能断言撤回折扣仍能保持销量。</p><a class="download" href="/career/files/analysis-brief.md" download data-en="Download the analyst’s worksheet · MD">下载分析工作底稿 · MD</a><a href="/career/paths/management/" class="step-link" data-en="Business and operations analysis">返回经营与商业分析</a>
+</section>
+</main>
+<footer class="shell footer"><a href="/career/" class="" data-en="← Career resources">← 返回职业资源</a><a href="#main" class="" data-en="Back to top ↑">返回顶部 ↑</a></footer></body></html>

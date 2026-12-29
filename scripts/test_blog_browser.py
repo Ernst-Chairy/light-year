@@ -557,6 +557,7 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".path").count()==4
     assert page.locator(".path .source").count()==4
+    page.locator("#evidence .step-link").click()
     page.locator("#track").select_option("bi")
     assert "Business intelligence" in page.locator("#track-title").inner_text()
     assert page.locator("#progress").get_attribute("value")=="0"
@@ -579,6 +580,13 @@ try:
     assert page.locator("#count").inner_text()=="0 / 4"
     assert not errors, errors
     print(f"{len(routes)} routes, {len(catalog)} blog entries, filters, calculator results, progress persistence, bilingual preference and viewport/layout checks passed")
+    # Exercise Career from its public landing page, not isolated widget calls.
+    from test_career import check as check_career, figures as check_career_figures
+    import os
+    from pathlib import Path
+    career_out=Path(os.environ["NONLIFE_SCREENSHOTS"])/"career" if os.environ.get("NONLIFE_SCREENSHOTS") else None
+    if career_out: career_out.mkdir(parents=True,exist_ok=True)
+    check_career_figures();check_career(browser,url+"/career/",out=career_out)
     browser.close()
 finally:
  server.shutdown()

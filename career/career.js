@@ -59,6 +59,7 @@ function update(){
  next.textContent=first===-1?tr(['四项成果都已勾选。任选一项，向别人解释你的方法、证据与局限，再回头复核。','All four deliverables checked. Choose one, explain your method, evidence and limitations to another person, then review it.']):tr(tracks[track.value].next[first]);
 }
 function render(){
+ if(!track)return;
  const id=track.value,data=tracks[id];document.getElementById('track-title').textContent=tr(data.title);
  checks.replaceChildren(...data.checks.map((pair,i)=>{
    const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span');
@@ -67,15 +68,38 @@ function render(){
  }));update();
 }
 function useLanguage(val){
- english=val;document.documentElement.lang=val?'en':'zh-CN';document.title=val?'Career Compass · Light-Year':'远航 · Career Compass | Light-Year';
+ english=val;document.documentElement.lang=val?'en':'zh-CN';
  for(const [el,zh,en] of labels)el.textContent=val?en:zh;
  for(const el of document.querySelectorAll('[data-label-en]'))el.setAttribute('aria-label',val?el.dataset.labelEn:el.dataset.labelZh);
+ document.title=document.querySelector('h1').textContent+' · Light-Year'; scenario();
  language.textContent=val?'中':'EN';language.setAttribute('aria-label',val?'切换为中文':'Switch to English');render();
+}
+function scenario(){
+ const el=id=>document.getElementById(id),fmt=n=>new Intl.NumberFormat(english?'en-US':'zh-CN').format(n);
+ if(el('recovery')){
+  const choice=el('recovery').value, vendor=choice==='vendor', train=choice==='training';
+  const finish=2+Math.max(7-(vendor?2:0),3-(train?2:0))+2+1;
+  const spend=48000+(vendor?6000:train?2000:0),loss=Math.max(0,finish-10)*4000;
+  el('rollout-result').textContent=english?
+   'Finish: day '+finish+'. Spend: CNY '+fmt(spend)+'. Budget left: '+fmt(55000-spend)+'. Delay loss: '+fmt(loss)+'. Comparison cost: '+fmt(spend+loss)+'.':
+   '第 '+finish+' 天完工；执行费用 '+fmt(spend)+' 元，预算余 '+fmt(55000-spend)+' 元；迟交损失 '+fmt(loss)+' 元，比较总成本 '+fmt(spend+loss)+' 元。';
+ }
+ if(el('price')){
+  const price=Number(el('price').value), revenue=120*price+60*160, cm=revenue-120*65-60*100-1200-900;
+  const rate=(100*cm/revenue).toFixed(2),delta=cm-5100;
+  el('margin-result').textContent=english?
+   'M2 revenue: CNY '+fmt(revenue)+'. Contribution: '+fmt(cm)+' ('+rate+'%). Change from observed M2: '+fmt(delta)+'.':
+   'M2 收入 '+fmt(revenue)+' 元；贡献 '+fmt(cm)+' 元（'+rate+'%）；较 M2 实际贡献变化 '+fmt(delta)+' 元。';
+ }
+}
+for(const form of document.querySelectorAll('.lab-form')){
+ form.addEventListener('change',scenario);
+ form.addEventListener('reset',()=>setTimeout(scenario,0));
 }
 function read(){try{return localStorage.getItem(key)==='en';}catch{return false;}}
 language.addEventListener('click',()=>{useLanguage(!english);try{localStorage.setItem(key,document.documentElement.lang);}catch{}});
-track.addEventListener('change',render);
-document.getElementById('clear').addEventListener('click',()=>{Object.values(state).forEach(a=>a.fill(false));render();});
+track?.addEventListener('change',render);
+document.getElementById('clear')?.addEventListener('click',()=>{Object.values(state).forEach(a=>a.fill(false));render();});
 window.addEventListener('pageshow',()=>useLanguage(read()));
 window.addEventListener('storage',e=>{if(e.key===key)useLanguage(read());});
 useLanguage(read());

@@ -79,7 +79,16 @@ def main():
     print("learn: three pretty course paths and exact child assets OK")
     fetch("career","/career/career.css")
     fetch("career","/career/career.js")
-    print("career: exact public guide files OK")
+    for route in ("paths/project","paths/management","paths/bi","paths/finance","cases/rollout","cases/margin","evidence"):
+        fetch("career","/"+route+"/",marker='id="language"',expected_type="text/html")
+    for file,marker in (("channel-ledger.csv","unit_procurement_cny"),("rollout-tasks.csv","baseline_workdays"),("reconcile.sql","WITH lines AS"),("decision-note.md","Decision requested"),("analysis-brief.md","Contribution bridge"),("evidence-brief.md","portfolio brief")):
+        fetch("career","/files/"+file,marker=marker)
+    from urllib.error import HTTPError
+    for route in ("/cases/unknown/","/files/resume.md","/career/private.json","/home/type/private.woff","/files/"):
+        try: fetch("career",route)
+        except HTTPError as error: assert error.code==404,(route,error.code)
+        else: raise AssertionError(("expected 404",route))
+    print("career: four paths, two interactive cases, checklist, six exact downloads and five denied paths OK")
     if options.browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e1d"><title>商业智能与数据分析 · Light-Year</title>
+<link rel="canonical" href="https://career.light-year.space/paths/bi/">
+<link rel="icon" href="/home/star.svg">
+<link rel="stylesheet" href="/career/career.css">
+<link rel="stylesheet" href="/home/design.css">
+<script defer src="/career/career.js"></script></head><body data-section="career"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a>
+<header class="shell header ly-mast"><a class="brand ly-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="34" height="34" alt="">Light-Year <small>/ CAREER</small></a>
+<nav aria-label="Career"><a href="/career/" class="" data-en="Career resources">职业资源</a><a href="/career/#paths" class="" data-en="Pathways">四个方向</a><a href="/career/#evidence" class="" data-en="Evidence checklist">成果清单</a></nav><button type="button" id="language" aria-label="Switch to English">EN</button>
+</header>
+<main class="shell reader" id="main">
+<p class="crumb"><a href="/career/" class="" data-en="Career">远航</a> / PATH / 03</p>
+<header class="intro">
+<h1  data-en="Business intelligence">商业智能与数据分析</h1>
+<p  data-en="Ask what one row represents before joining tables, counting records or drawing charts.">先问“一行是什么”，再决定如何连接、计数和画图。</p>
+</header>
+<section class="lesson">
+<h2  data-en="At the desk">工作现场</h2>
+<p  data-en="A join takes reported sales from 18,000 to 28,000 without a single new sale.">两张表一连接，销售额从 18,000 变成 28,000，订单却没有增加。</p>
+<p class="callout" data-en="Suppose the input has two rows: A, 10,000; B, 8,000. A has two tags and B has one. Joining on channel now returns three rows and duplicates A’s sales. DISTINCT on the amount is not a fix: independent channels can earn the same amount.">例如原表两行：A 渠道 10,000，B 渠道 8,000。标签表给 A 两个标签，B 一个。按渠道连接后有三行；A 的收入被复制了一次。DISTINCT 金额并不可靠，不同渠道也可能恰好收入相同。</p>
+</section>
+<section class="lesson">
+<h2  data-en="From question to deliverable">从判断到交付</h2>
+<ol>
+<li  data-en="Define the key as month × channel; test for duplicate keys. Investigate rather than silently dropping rows.">把月份 × 渠道写成唯一键，检查有无重复；若有，先查原始记录，不擅自去重。</li>
+<li  data-en="If tags are a filter, use EXISTS to select matching channels without expanding each sales row.">只需筛选标签时，用 EXISTS 判断有无该标签，而不是把每个标签都加入销售表。</li>
+<li  data-en="Report row count, distinct keys and total revenue before and after the join. Hand over the SQL and a tiny sample someone can check without it.">保留三组对照：连接前后行数、键的个数、收入合计。交付 SQL 和可手算的小样本。</li>
+</ol>
+</section>
+<section class="lesson">
+<h2  data-en="Presenting the work">如何展示这份作品</h2>
+<p  data-en="Interview follow-up: is missing freight zero? Separate free shipping from charges not yet booked. Report unknowns and show how much revenue your metric actually covers.">面试追问：NULL 运费可以当 0 吗？先区分“免运费”和“尚未入账”。未知值应单列，并展示它对指标覆盖率的影响。</p><a href="/career/cases/margin/" class="step-link" data-en="Reconcile the case dataset">使用案例数据做核对</a><a class="download" href="/career/files/evidence-brief.md" download data-en="Download the portfolio brief · MD">下载作品说明模板 · MD</a>
+</section>
+<section class="lesson">
+<h2 data-en="Try it: reconcile four ledger rows">动手：核对这四行数据</h2>
+<p data-en="Import the CSV with headers into SQLite as channel_ledger. The first query should return no duplicate keys, the second zero incomplete rows and the third two monthly totals. Duplicate a row and rerun: the grain check catches it before an accidental increase becomes a business story.">把示例 CSV（含表头）导入 SQLite，表名设为 channel_ledger。运行下面的脚本：第一条查询应该没有重复键，第二条返回 0 个缺失，第三条返回 M1 与 M2 两行。试着复制一行，观察第一关为何能抓住错误，而不是从异常增长编故事。</p><a class="download" download href="/career/files/channel-ledger.csv" data-en="Trading ledger · CSV">案例台账 · CSV</a><a class="download" download href="/career/files/reconcile.sql" data-en="Runnable SQLite checks · SQL">可运行的 SQLite 核对脚本 · SQL</a>
+</section>
+<p class="small"><a href="https://www.onetonline.org/link/summary/15-2051.01" data-en="Further reading: U.S. occupational profile (O*NET)">延伸阅读：O*NET 美国职业说明</a></p>
+</main>
+<footer class="shell footer"><a href="/career/" class="" data-en="← Career resources">← 返回职业资源</a><a href="#main" class="" data-en="Back to top ↑">返回顶部 ↑</a></footer></body></html>
