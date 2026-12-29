@@ -10,6 +10,7 @@ def check(browser,origin,out):
         def audit(name):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)
             assert page.locator('h1').count()==1
+            if name=='overview': assert page.locator('.route-card .primary').first.evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(250, 228, 189)'
             assert page.locator('.ly-brand').is_visible()
             if out and width in (390,1440):page.screenshot(path=str(out/f'excel-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/')
@@ -51,6 +52,7 @@ def check(browser,origin,out):
         page.locator('details').nth(2).locator('summary').click()
         assert '31.61%' in page.locator('details').nth(2).inner_text()
         assert page.locator('.bar-fill').count()==2
+        assert all(x <= 28 for x in page.locator('.bar-row strong').evaluate_all('els => els.map(e => e.getBoundingClientRect().height)'))
         assert page.locator('.bar-fill').first.bounding_box()['width']>page.locator('.bar-fill').last.bounding_box()['width']
         audit('results')
         page.locator('#language').click()
