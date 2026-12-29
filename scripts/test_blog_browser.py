@@ -282,7 +282,7 @@ try:
                 assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
             if row["slug"].startswith("dossiers/"):
                 assert page.locator(".dossier-num").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"chapter number must not wrap")
-            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power"):
+            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=row["slug"].replace("/","-") or "home"
                 page.screenshot(path=str(out/f"epoch-{label}-{width}.png"),animations="disabled")
@@ -294,7 +294,7 @@ try:
     assert cover.evaluate("(img)=>img.complete && img.naturalWidth===718")
     page.locator('a.epoch-era-tile[href="/epoch/chronicle/restoration/"]').click()
     assert page.url.endswith("/epoch/chronicle/restoration/")
-    assert page.locator(".entry").count()==10
+    assert page.locator(".entry").count()==12
     page.goto(url+"/epoch/chronicle/")
     total_entries=page.locator(".entry").count()
     assert total_entries>=35 and page.locator(".entry:not([hidden])").count()==total_entries
@@ -317,7 +317,27 @@ try:
     assert 0<count<total_entries
     page.locator("#reset").click()
     page.goto(url+"/epoch/dossiers/")
-    assert page.locator(".epoch-era-tile").count()==7
+    assert page.locator(".epoch-era-tile").count()==8
+    page.locator('a.epoch-era-tile[href="/epoch/dossiers/haiti-sovereignty/"]').click()
+    assert "What price freedom?" in page.locator("h1").inner_text()
+    assert page.locator('.epoch-debt-bar strong').all_inner_texts()==['1.5','1.6','1.7','1.8','2.4','3.0']
+    assert page.locator('.epoch-debt-equation strong').all_inner_texts()==['24','6','30']
+    for width in (320,390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"Haiti dossier")
+        if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+            page.locator(".epoch-debt-schedule").screenshot(path=str(out/f"epoch-haiti-schedule-{width}.png"),animations="disabled")
+    page.locator('#language').click()
+    assert '自由如何被标价' in page.locator('h1').inner_text()
+    page.locator('#language').click()
+    page.locator('#d08 a[href$="#e60"]').click()
+    assert page.locator('#e60').is_visible()
+    page.goto(url+"/epoch/#e61")
+    page.wait_for_url("**/epoch/chronicle/restoration/#e61")
+    assert page.locator('#e61 .lens').is_visible()
+    page.goto(url+"/epoch/#d08")
+    page.wait_for_url("**/epoch/dossiers/haiti-sovereignty/#d08")
+    assert page.locator('#d08').is_visible()
     page.goto(url+"/epoch/#d03")
     page.wait_for_url("**/epoch/dossiers/labor-and-insurance/#d03")
     assert page.locator("#d03.dossier-article").is_visible()

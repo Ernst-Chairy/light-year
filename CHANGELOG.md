@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Haiti: independence, debt and sovereignty
+
+- Add two historical records (1825 and 1838), one independent bilingual dossier, and an evidence visualization of the 1838 *agreed* six-band instalment schedule. Distinguish original independence, recognition, indemnity, and financing; cite the primary texts and BnF research. Preserve and cross-link existing content and bookmarks.
+
 ## 2026-12-30 — Southeast Asian market entry evidence lab
 
 - Add a source-backed practice project comparing four Southeast Asian economies over 2022–2025, with 64 WDI observations and 16 reconciled records, interactive chart/table selector and metadata. Exact licensed World Bank snapshot and analysis package; explicitly separate macro context and product evidence, provide blank local trade template with validation and licensing note. No product-level trade values invented or republished.

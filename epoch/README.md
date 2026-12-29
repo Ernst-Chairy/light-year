@@ -2,11 +2,11 @@
 
 A static, bilingual historical atlas (1789–1939), separate from the playable Victoria 3 mod project. Explore institutional authority, political economy, international relations, and human consequences. No game mechanics are implemented here.
 
-## Third edition · December 2026
+## Fourth edition · December 2026
 
-The chronicle now includes 59 source-linked historical records across six eras, with seven long-form dossiers connecting finance and representation, citizenship, labor and insurance, infrastructure and empire, East Asian state-building, the institutions of peace, and the British struggle over representation and fiscal authority (1832–1928). The expanded record includes Haiti, Ireland, Ottoman reform, Egypt, Ethiopia, Australia, Mexico, and the social history of industrial society. Facts and institutional interpretations are labeled separately.
+The chronicle now includes 61 source-linked historical records across six eras, with eight long-form dossiers connecting finance and representation, citizenship, labor and insurance, infrastructure and empire, East Asian state-building, the institutions of peace, the fiscal constraints of Haitian sovereignty, and the British struggle over representation and fiscal authority (1832–1928). The expanded record includes Haiti, Ireland, Ottoman reform, Egypt, Ethiopia, Australia, Mexico, and the social history of industrial society. Facts and institutional interpretations are labeled separately.
 
-- `index.html`: compact illustrated gateway; `/chronicle/` searchable catalogue; six real era pages; `/dossiers/` directory and seven independent full-text dossiers; separate sources and method. Bilingual text via `data-en`; Chinese full text readable without JS. The editable source fragments and manifest live in `epoch-src/`; build with `python scripts/build_epoch.py`, check with `--check`. The earlier root hash URLs redirect to the appropriate actual era or dossier page.
+- `index.html`: compact illustrated gateway; `/chronicle/` searchable catalogue; six real era pages; `/dossiers/` directory and eight independent full-text dossiers; separate sources and method. Bilingual text via `data-en`; Chinese full text readable without JS. The editable source fragments and manifest live in `epoch-src/`; build with `python scripts/build_epoch.py`, check with `--check`. The earlier root hash URLs redirect to the appropriate actual era or dossier page.
 - `atlas.css`: responsive independent layout; system fonts and only the portal’s existing illustration and shared local font.
 - `atlas.js`: era, region, theme and bilingual keyword filtering, cross-chapter links and language preference using `light-year.language`.
 - `test_atlas.py`: validates all IDs, references, region/theme metadata, chronology, dossier links and assets.
