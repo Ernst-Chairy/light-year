@@ -23,7 +23,7 @@ try:
     catalog=[p for p in all_catalog if not p.get("revision_pending")]
     revisions=[p for p in all_catalog if p.get("revision_pending")]
     blog_posts=[p for p in catalog if not p.get("series")]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/career/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -233,7 +233,7 @@ try:
     # Project pages need actual interaction tests, not merely an HTTP 200.
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/explore/","/projects/","/about/"]:
+        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/career/","/explore/","/projects/","/about/"]:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
@@ -418,6 +418,32 @@ try:
     assert page.locator("#quiz-next").is_disabled()
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
+    page.set_viewport_size({"width":1440,"height":900})
+    page.locator('nav a[href="/career/"]').click()
+    page.wait_for_url("**/career/")
+    assert page.locator("html").get_attribute("lang")=="en"
+    assert page.locator(".path").count()==4
+    assert page.locator(".path .source").count()==4
+    page.locator("#track").select_option("bi")
+    assert "Business intelligence" in page.locator("#track-title").inner_text()
+    assert page.locator("#progress").get_attribute("value")=="0"
+    page.locator(".check input").first.check()
+    assert page.locator("#count").inner_text()=="1 / 4"
+    assert "join" in page.locator("#next").inner_text().lower()
+    page.locator("#track").select_option("finance")
+    assert page.locator("#count").inner_text()=="0 / 4"
+    page.locator("#track").select_option("bi")
+    assert page.locator(".check input").first.is_checked()
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
+    assert page.locator("#count").inner_text()=="1 / 4"
+    for checkbox in page.locator(".check input").all():checkbox.check()
+    assert page.locator("#progress").get_attribute("value")=="4"
+    page.locator("#clear").click()
+    assert page.locator("#count").inner_text()=="0 / 4"
+    page.locator(".check input").first.check()
+    page.reload()
+    assert page.locator("#count").inner_text()=="0 / 4"
     assert not errors, errors
     print(f"{len(routes)} routes, {len(catalog)} blog entries, filters, calculator results, progress persistence, bilingual preference and viewport/layout checks passed")
     browser.close()

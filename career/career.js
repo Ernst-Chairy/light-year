@@ -1,0 +1,82 @@
+(() => {
+'use strict';
+const key='light-year.language';
+const tracks={
+ project:{title:['项目管理','Project management'],checks:[
+ ['一份明确范围、交付物和验收条件的项目简报','A project brief with scope, deliverables and acceptance criteria'],
+ ['一张注明依赖关系、负责人和里程碑的进度表','A schedule showing dependencies, owners and milestones'],
+ ['一份说明概率、影响和应对措施的风险登记表','A risk register with likelihood, impact and responses'],
+ ['一页说明当前状态、阻碍和所需决策的汇报','A one-page status update covering blockers and decisions needed']
+ ],next:[
+ ['先给虚构项目写出一页简报：什么属于范围，什么不属于？','Write a one-page charter for an imaginary project. What is inside and outside its scope?'],
+ ['把交付物拆为六至十项任务，标记前后关系。','Break the deliverable into six to ten tasks and mark their dependencies.'],
+ ['选三件可能出错的事，为每项写出应对动作。','Choose three plausible risks and write a response to each.'],
+ ['用不超过一页的汇报，请读者做出一个具体决定。','Write a one-page update that asks the reader for one specific decision.']
+ ]},
+ management:{title:['经营与商业分析','Management and business analysis'],checks:[
+ ['一张能标出等待、返工与交接点的流程图','A process map identifying waits, rework and handovers'],
+ ['一套包含分母、口径和时间范围的基线指标','Baseline metrics with denominators, definitions and time windows'],
+ ['一份区分证据与假设的根因分析','A root-cause analysis distinguishing evidence from hypotheses'],
+ ['一个含成功标准、成本和风险的试点方案','A pilot plan with success criteria, costs and risks']
+ ],next:[
+ ['画出一个模拟订单从生成到送达的过程。哪一步需要等待？','Map a simulated order from placement to delivery. Where does waiting occur?'],
+ ['为耗时、失败率和成本定义三个可计算的指标。','Define three measurable indicators for time, failure rate and cost.'],
+ ['列出两个可能解释瓶颈的假设，再写出如何验证。','List two plausible explanations for a bottleneck and how you would test them.'],
+ ['设计一个小试点，用明确的对照与停止条件判断效果。','Design a small pilot with a clear comparison and stopping condition.']
+ ]},
+ bi:{title:['商业智能与数据分析','Business intelligence'],checks:[
+ ['一份含字段类型、主键和缺失值约定的数据字典','A data dictionary covering types, primary keys and missing values'],
+ ['一组可复现的查询，能正确处理连接与聚合','Reproducible queries that handle joins and aggregation correctly'],
+ ['一张核对过总量、分母和边界情况的指标看板','A dashboard with reconciled totals, denominators and edge cases'],
+ ['一页说明发现、局限和行动建议的分析备忘录','A decision memo describing findings, limitations and a proposed action']
+ ],next:[
+ ['生成十行虚构订单和客户数据，写明每个字段的含义。','Create ten synthetic order and customer rows, then document each field.'],
+ ['写一个按地区统计订单的查询，检查连接是否放大行数。','Write a query counting orders by region and check whether joins multiply rows.'],
+ ['手工核对三项指标的总数，并让图表展示统一口径。','Reconcile three metrics by hand, then chart them using consistent definitions.'],
+ ['从一张图中提炼一项发现，说明它不能证明什么。','Extract one finding from a chart and state what it cannot prove.']
+ ]},
+ finance:{title:['金融与经营财务分析','Financial analysis'],checks:[
+ ['一份内部一致的虚构收入、成本与利润表','An internally consistent fictional revenue, cost and profit statement'],
+ ['一个明确输入假设与公式的情景模型','A scenario model with explicit input assumptions and formulas'],
+ ['一张检验关键假设变化的敏感性表','A sensitivity table testing changes to key assumptions'],
+ ['一份区分风险、数据和判断的短报告','A short report separating risk, data and judgement']
+ ],next:[
+ ['为虚构企业填写收入、变动成本、固定成本与利润。','Build a fictional income statement with revenue, variable costs, fixed costs and profit.'],
+ ['写出销量和单价的两种情景，核对利润公式。','Create two volume and price scenarios and verify your profit formula.'],
+ ['改变销量或成本，比较对现金流与利润的作用。','Vary volume or costs and compare the effect on cash flow and profit.'],
+ ['总结哪个假设最影响结论，以及哪些数据仍缺失。','Summarise which assumption most affects the result and what evidence is missing.']
+ ]}
+};
+const track=document.getElementById('track'),checks=document.getElementById('checks'),count=document.getElementById('count'),progress=document.getElementById('progress'),next=document.getElementById('next'),language=document.getElementById('language');
+const state=Object.fromEntries(Object.keys(tracks).map(id=>[id,[false,false,false,false]]));
+const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent,el.dataset.en]);
+let english=false;
+const tr=pair=>pair[english?1:0];
+function update(){
+ const values=state[track.value],n=values.filter(Boolean).length,first=values.indexOf(false);
+ count.textContent=n+' / '+values.length;progress.value=n;progress.max=values.length;
+ progress.setAttribute('aria-label',english?'Checklist completion':'清单完成数');
+ next.textContent=first===-1?tr(['四项成果都已勾选。任选一项，向别人解释你的方法、证据与局限，再回头复核。','All four deliverables checked. Choose one, explain your method, evidence and limitations to another person, then review it.']):tr(tracks[track.value].next[first]);
+}
+function render(){
+ const id=track.value,data=tracks[id];document.getElementById('track-title').textContent=tr(data.title);
+ checks.replaceChildren(...data.checks.map((pair,i)=>{
+   const label=document.createElement('label'),box=document.createElement('input'),span=document.createElement('span');
+   label.className='check';box.type='checkbox';box.checked=state[id][i];span.textContent=tr(pair);
+   box.addEventListener('change',()=>{state[id][i]=box.checked;update();});label.append(box,span);return label;
+ }));update();
+}
+function useLanguage(val){
+ english=val;document.documentElement.lang=val?'en':'zh-CN';document.title=val?'Career Compass · Light-Year':'远航 · Career Compass | Light-Year';
+ for(const [el,zh,en] of labels)el.textContent=val?en:zh;
+ for(const el of document.querySelectorAll('[data-label-en]'))el.setAttribute('aria-label',val?el.dataset.labelEn:el.dataset.labelZh);
+ language.textContent=val?'中':'EN';language.setAttribute('aria-label',val?'切换为中文':'Switch to English');render();
+}
+function read(){try{return localStorage.getItem(key)==='en';}catch{return false;}}
+language.addEventListener('click',()=>{useLanguage(!english);try{localStorage.setItem(key,document.documentElement.lang);}catch{}});
+track.addEventListener('change',render);
+document.getElementById('clear').addEventListener('click',()=>{Object.values(state).forEach(a=>a.fill(false));render();});
+window.addEventListener('pageshow',()=>useLanguage(read()));
+window.addEventListener('storage',e=>{if(e.key===key)useLanguage(read());});
+useLanguage(read());
+})();
