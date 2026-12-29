@@ -250,7 +250,7 @@
       "source": "blog/content/fusheng-volume-01.html",
       "date": "2026-12-29",
       "published": "2026-12-29T07:03:00+08:00",
-      "updated": "2026-12-29T07:03:00+08:00",
+      "updated": "2026-12-29T07:53:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -285,6 +285,29 @@
       "summary_en": "The 1901 reform edict and Jiang-Chu memorials imagine a long path toward educating future talent. In Beijing and Jiangning, fictional scholars confront the difference between selecting talent and cultivating it.",
       "cover_caption_zh": "《雨中的书斋》 · 原创 AI 历史文学插画，非档案照片。",
       "cover_caption_en": "A Study in the Rain · Original AI historical-fiction illustration, not an archival photograph."
+    },
+    {
+      "title": "浮生录 · 楔子｜尚有山河可读",
+      "url": "/2026/12/29/fusheng-prologue/",
+      "source": "blog/content/fusheng-prologue.html",
+      "date": "2026-12-29",
+      "published": "2026-12-29T07:53:00+08:00",
+      "updated": "2026-12-29T07:53:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "History",
+        "Culture"
+      ],
+      "series": "fusheng",
+      "volume": 1,
+      "chapter": 0,
+      "prologue": true,
+      "historical_period": "1899 年岁末至 1900 年初",
+      "cover": "/blog/media/fusheng-prologue.webp",
+      "summary_zh": "旧年最后一夜，一艘轮船驶过东海。归乡的青年、父亲的家书与星空下的海图，成为百年山河故事的序曲。",
+      "summary_en": "On the last night of 1899, a returning young traveller, his father's letter and a chart beneath the stars open the chronicle of a changing civilization.",
+      "cover_caption_zh": "《长海将晓》 · 原创 AI 历史文学插画，非历史照片。",
+      "cover_caption_en": "Dawn on the Long Sea · Original AI historical-fiction illustration, not an archival photograph."
     }
   ],
   "pages": [

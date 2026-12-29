@@ -20,6 +20,7 @@ try:
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
     catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
+    blog_posts=[p for p in catalog if not p.get("series")]
     routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
@@ -28,7 +29,7 @@ try:
             page.wait_for_url("**/blog/**")
         page.locator("body").wait_for(state="visible")
     page.goto(url+"/blog/")
-    assert page.locator(".journal-card").count()==len(catalog)
+    assert page.locator(".journal-card").count()==len(blog_posts)
     for series in ("observations","fusheng"):
         path=f"/blog/{series}/"
         page.goto(url+"/blog/")
@@ -60,7 +61,7 @@ try:
     volumes=sorted((p for p in catalog if p.get("volume_index")),key=lambda p:p["volume"])
     chapters=sorted((p for p in catalog if p.get("series")=="fusheng" and not p.get("volume_index")),key=lambda p:(p["volume"],p["chapter"]))
     assert page.locator(".volume-shelf-card").count()==len(volumes)
-    narrative=sorted([p for p in catalog if p.get("series")=="fusheng"],key=lambda p:(p["volume"],0 if p.get("volume_index") else p["chapter"]))
+    narrative=sorted([p for p in catalog if p.get("series")=="fusheng"],key=lambda p:(p["volume"],-1 if p.get("volume_index") else p["chapter"]))
     expected_order=[p["url"] for p in narrative]
     assert page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")==expected_order
     page.locator("#blog-sort").select_option("latest")
@@ -74,6 +75,8 @@ try:
         page.wait_for_url("**"+index["url"])
         expected=[p for p in chapters if p["volume"]==index["volume"]]
         assert page.locator(".volume-chapter-link").evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==[p["url"] for p in expected]
+        if any(p.get("prologue") for p in expected):
+            assert page.locator(".volume-chapter-n").first.inner_text()=="楔子"
         assert "目录更新" in page.locator(".article-hero .micro").inner_text()
         page.locator("#blog-language").click()
         assert "Contents updated" in page.locator(".article-hero .micro").inner_text()
@@ -86,8 +89,15 @@ try:
             page.locator(".volume-back").click()
             page.wait_for_url("**"+index["url"])
     page.goto(url+"/blog/")
+    for width in (1024,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        first_top=page.locator(".journal-card:visible").first.bounding_box()["y"]
+        assert first_top < 300,(width,first_top)
+        assert page.locator(".filter-panel").bounding_box()["height"] < 105
     nav=page.locator(".blog-header nav a")
     assert nav.count()==4
+    assert nav.nth(1).inner_text()=="博客"
+    assert set(page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))"))=={p["url"] for p in blog_posts}
     assert nav.evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==["https://www.light-year.space/","/blog/","/blog/observations/","/blog/fusheng/"]
     assert page.locator("#blog-date").count()==0
     assert page.locator(".search-combined #blog-topic").count()==1
@@ -100,19 +110,19 @@ try:
     assert page.locator("#blog-sort").input_value()=="oldest"
     assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(initial))
     page.locator("#blog-topic").select_option("journal")
-    assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] for p in catalog)
+    assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] for p in blog_posts)
     page.locator("#blog-reset").click()
-    assert page.locator(".journal-card:visible").count()==len(catalog)
+    assert page.locator(".journal-card:visible").count()==len(blog_posts)
     assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==initial
     page.goto(url+"/blog/?topic=Technology&date=2024")
     assert page.locator("#blog-topic").input_value()=="Technology"
     assert "2024" in page.locator("#search-status").inner_text()
-    assert page.locator(".journal-card:visible").count()==sum("Technology" in p["tags"] and (p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2024") for p in catalog)
+    assert page.locator(".journal-card:visible").count()==sum("Technology" in p["tags"] and (p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2024") for p in blog_posts)
     page.locator("#blog-reset").click()
     page.goto(url+"/archives/2025/")
     page.wait_for_url("**/blog/?date=2025")
     assert "2025" in page.locator("#search-status").inner_text()
-    assert page.locator(".journal-card:visible").count()==sum((p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2025") for p in catalog)
+    assert page.locator(".journal-card:visible").count()==sum((p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2025") for p in blog_posts)
     page.goto(url+"/blog/")
     page.locator("#blog-search").fill("no-such-post-test-987654")
     assert page.locator(".journal-card:visible").count()==0
@@ -122,7 +132,7 @@ try:
     page.locator("#blog-search").fill("")
     page.locator("#blog-language").click()
     assert page.locator("html").get_attribute("lang")=="en"
-    assert page.get_by_role("heading",name="Light-Year Journal").is_visible()
+    assert page.get_by_role("heading",name="Blog").is_visible()
     page.get_by_role("link",name="Kaoyan Plan").click()
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".article-body").get_attribute("lang")=="en"
@@ -158,7 +168,7 @@ try:
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)

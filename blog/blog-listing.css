@@ -1,0 +1,50 @@
+/* Reading-first indexes: align the heading, controls, and article rows. */
+.blog-page main:has(.journal-intro) { padding-block:clamp(20px,3vw,42px); }
+.journal-intro,.journal-listing { max-width:1050px; margin-inline:auto; }
+.journal-intro { margin-bottom:18px; padding-bottom:14px; align-items:center; gap:16px; }
+.journal-intro .eyebrow { margin:0 0 4px; }
+.journal-intro h1,.journal-intro h1:lang(zh-CN) { font-size:clamp(1.8rem,3vw,2.6rem); margin:4px 0 6px; }
+.journal-intro .lead { margin:0; line-height:1.55; font-size:.91rem; }
+.journal-count { display:flex; flex-wrap:wrap; justify-content:end; align-items:baseline; gap:6px; white-space:nowrap; }
+.journal-count strong { font-size:1.8rem; }
+.filter-panel { padding:12px 14px; margin-bottom:10px; border-radius:12px; }
+.filter-status { margin-top:6px; }
+.volume-shelf { margin-bottom:18px; }
+.volume-shelf h2 { margin-bottom:8px; font-size:1.18rem; }
+.volume-shelf-card { padding:14px 18px; gap:4px; }
+.volume-shelf-card strong { font-size:1.35rem; }
+@media (min-width:761px) {
+  .blog-page main:has(.journal-intro) { padding-block:18px 40px; }
+  .journal-intro { padding-bottom:10px; margin-bottom:10px; }
+  .journal-intro > div:first-child { display:flex; align-items:baseline; gap:8px 16px; flex-wrap:wrap; min-width:0; }
+  .journal-intro .eyebrow { display:none; }
+  .journal-intro h1,.journal-intro h1:lang(zh-CN) { font-size:2.1rem; margin:0; }
+  .journal-intro .lead { max-width:none; }
+  .filter-panel { display:flex; align-items:end; gap:12px; padding-block:9px; margin-bottom:8px; }
+  .filter-grid { flex:1; min-width:0; grid-template-columns:minmax(0,1fr) minmax(140px,190px); gap:10px; }
+  .filter-panel label { margin-bottom:4px; font-size:.76rem; }
+  .search-combined,.filter-grid select { min-height:42px; }
+  .search-combined input,.filter-grid select { padding-block:8px; }
+  .filter-status { margin:0; min-height:42px; flex:none; gap:10px; }
+  .filter-status .micro { margin:0; }
+  .journal-card { grid-template-columns:minmax(112px,27%) minmax(0,1fr); gap:20px; padding:15px 0; }
+  .journal-details h2 { font-size:clamp(1.3rem,2vw,1.8rem); margin-block:6px; }
+  .journal-details p { margin:5px 0; line-height:1.55; }
+  .journal-details .read-link { margin-top:3px; }
+  .journal-details .micro { margin:3px 0; gap:5px 7px; }
+}
+@media (min-width:1120px) {
+  body:has(.blog-header a[href="/blog/"][aria-current="page"]) .journal-list {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:28px;
+  }
+  body:has(.blog-header a[href="/blog/"][aria-current="page"]) .journal-card {
+    grid-template-columns: minmax(110px,31%) minmax(0,1fr); gap:14px; align-items:start;
+  }
+  body:has(.blog-header a[href="/blog/"][aria-current="page"]) .journal-details h2 { font-size:1.25rem; line-height:1.3; }
+  body:has(.blog-header a[href="/blog/"][aria-current="page"]) .journal-details p { font-size:.86rem; }
+}
+@media(max-width:620px) {
+  .journal-intro { gap:10px; align-items:start; }
+  .journal-count { flex-direction:column; align-items:end; gap:1px; }
+  .journal-count strong { font-size:1.65rem; }
+}
