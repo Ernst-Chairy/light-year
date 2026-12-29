@@ -26,6 +26,8 @@ jobs:
           python scripts/test_japanese.py
           python scripts/build_excel.py --check
           python scripts/build_project_management.py --check
+          python scripts/build_sql.py --check
+          python scripts/test_sql_runner.py
           python scripts/build_career_roadmap.py --check
           python scripts/build_english.py --check
           python scripts/test_english.py
@@ -54,6 +56,7 @@ jobs:
           python scripts/test_blog_browser.py
           python scripts/test_excel_browser.py
           python scripts/test_project_management_browser.py
+          python scripts/test_sql_browser.py
           python scripts/test_career_roadmap_browser.py
           python universe/test_atlas_browser.py
       - name: Course visual regression screenshots

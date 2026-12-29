@@ -15,7 +15,7 @@ def check(browser,origin,out):
             if out and width in (390,1440):page.screenshot(path=str(out/f'excel-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/')
         assert page.locator('#open-excel').get_attribute('href')=='/learn/excel/'
-        assert page.locator('.available-courses .course-card').count()==5
+        assert page.locator('.available-courses .course-card').count()==6
         if width>=820:
             cards=page.locator('.available-courses .course-card')
             pos=[c.bounding_box() for c in cards.all()]

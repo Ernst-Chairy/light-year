@@ -34,6 +34,7 @@ days=[
 (14,("独立查询与项目验收","Independent queries and project handoff"),("关闭教程，从零开始完成筛选、聚合、JOIN、CTE、窗口五类查询，解释 NULL 和重复。","Close the tutorial and write five types of queries from scratch; explain NULLs and duplicates."),("复核项目一工作簿、看板、6页报告及英文周报，写出数据假设、风险和有依据的建议。","Review the workbook, dashboard, six-slide report and English update; document assumptions, risks and actionable evidence."),("完整项目一；自己能讲清指标和决策。","Completed project 1 that you can explain without help."))],
 deliver=("项目一：Excel 工作簿与看板、SQL 查询文件、约六页报告、英文周报、README。没有实际雇主或实施成果，必须标注模拟。","Project 1: workbook/dashboard, SQL queries, about six slides, English weekly update and README. Label it simulated; do not claim employment or real deployment results."),
 resources=[
+("https://learn.light-year.space/sql/","站内 SQL 经营分析实战（已开放）","Light-Year SQL: published practical course","同一设备交付项目，3节课、16条实际SQLite核验查询及本地练习器。","Three lessons, 16 verified SQLite queries and a local runner on the same equipment rollout."),
 ("https://www.bilibili.com/video/BV1tt411M7gx/","B站 · SQL 基础教程（第二版）","Bilibili: SQL fundamentals, second edition (Chinese)","选 SELECT、聚合、JOIN、子查询相关章节。","Select basic querying, aggregates, joins and subqueries."),
 ("https://www.bilibili.com/video/BV1HS4y1N7oE/","B站 · SQL 业务分析实战","Bilibili: commercial SQL practice (Chinese)","进一步练习 CTE、窗口函数与解释指标。","Practise CTEs, windows and interpreting metrics."),
 ("https://sqlbolt.com/","SQLBolt · 浏览器练习","SQLBolt: browser exercises","先做第1–4、6–12课，再学子查询。","Work through lessons 1–4 and 6–12, then subqueries."),
