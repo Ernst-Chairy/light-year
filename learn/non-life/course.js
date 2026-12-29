@@ -13,8 +13,10 @@ const lang=$("#language");
 function setLanguage(next){document.documentElement.lang=next;lang.textContent=next==="en"?"中文":"English";lang.setAttribute("aria-label",next==="en"?"Switch to Chinese":"切换英文");put("light-year-learn-language",next);try{localStorage.setItem("light-year.language",next);}catch(_){}document.dispatchEvent(new Event("course-language-change"));}
 let savedLanguage;try{savedLanguage=localStorage.getItem("light-year.language");}catch(_){}setLanguage((savedLanguage||get("light-year-learn-language","zh-CN"))==="en"?"en":"zh-CN");lang.addEventListener("click",()=>setLanguage(document.documentElement.lang==="en"?"zh-CN":"en"));
 const checks=all(".done-check"),stored=get("light-year-learn-reviewed",[]),reviewed=new Set((Array.isArray(stored)?stored:[]).filter(id=>Object.hasOwn(weights,id)));
+function reconcileReviewed(){const latest=get("light-year-learn-reviewed",null);if(Array.isArray(latest)){reviewed.clear();latest.filter(id=>Object.hasOwn(weights,id)).forEach(id=>reviewed.add(id));}}
 function progress(){const pct=[...reviewed].reduce((sum,id)=>sum+weights[id],0);if($("#count"))$("#count").textContent=reviewed.size+" / "+Object.keys(weights).length;if($("#percent"))$("#percent").textContent=pct+"%";if($("#progress"))$("#progress").value=pct;checks.forEach(c=>c.checked=reviewed.has(c.dataset.id));}
-checks.forEach(c=>{c.addEventListener("change",()=>{c.checked?reviewed.add(c.dataset.id):reviewed.delete(c.dataset.id);put("light-year-learn-reviewed",[...reviewed]);progress();});});progress();
+checks.forEach(c=>{c.addEventListener("change",()=>{const done=c.checked;reconcileReviewed();done?reviewed.add(c.dataset.id):reviewed.delete(c.dataset.id);put("light-year-learn-reviewed",[...reviewed]);progress();});});progress();
+window.addEventListener("storage",e=>{if(e.key==="light-year-learn-reviewed"){reconcileReviewed();progress();}});
 $("#reset")?.addEventListener("click",()=>{reviewed.clear();put("light-year-learn-reviewed",[]);progress();});
 const topics=all(".course"), search=$("#search");let active="all";
 function apply(){if(!search)return;let term=search.value.trim().toLowerCase(),num=/^\d{1,3}$/.test(term)?Number(term):null,visible=0;

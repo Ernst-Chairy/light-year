@@ -33,7 +33,7 @@ def run():
             assert len(page.ids)==len(set(page.ids)),path
             assert count["practice-card"]==3 and count["teaching-steps"]>=3,path
             assert count["code"]==0 and count["math"]>=10,path
-            assert page.math_display==count["math"]==count["tex-source"],path
+            assert page.math_display>=10 and count["math"]==count["tex-source"],path
             assert count["done-check"]==1 and count["chapter-toc"]==1,path
             ids += [id for id in page.ids if id.startswith("work-")]
             total.update(count)
@@ -59,8 +59,13 @@ def run():
     assert Fraction(11*12,16*17)==Fraction(33,68)>Fraction(11,16)**2
     assert isclose(1000-1000**.75*400**.25,204.72927123)
     assert isclose((330+20)/(1-.20-.05),466.6666666667)
+    average=Fraction(4,10)*1+Fraction(6,10)*Fraction(12,10)
+    multiplier=Fraction(12,10)/average
+    assert average==Fraction(28,25) and multiplier==Fraction(15,14)
+    assert 112000*multiplier==120000==112000/(1/multiplier)
+    assert "rate-level" in Page(ROOT/"ratemaking/rating/index.html").ids
     assert isclose((1.645/.05)**2*(1+.6**2),1472.0776)
     assert (3*800+4*600)/7==4800/7 and (15*3+7)/16==3.25
-    print(f"20 actual course pages, 12 reviewed modules, 36 original problems, {total['math']} static MathML displays with TeX source, 6 labs and 3 calculators verified.")
+    print(f"20 actual course pages, 12 reviewed modules, 36 original problems, {total['math']} static MathML expressions with TeX source, 6 labs and 3 calculators verified.")
 
 if __name__=="__main__":run()

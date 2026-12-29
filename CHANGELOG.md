@@ -3,7 +3,7 @@
 ## 2026-12-29 — Non-life course reader and resources
 
 - Replaced the long course page with a compact overview, four unit directories, twelve independently addressable lessons, and practice, calculators/labs and revision indexes. Remapped legacy bookmarks, preserved all 36 original exercises (now with detailed independently authored bilingual steps), six visual experiments, three calculators and course-wide local review progress.
-- Added a full original Bernoulli MLE → Beta posterior → predictive derivation; taught assumptions, model choice, derivations, interpretation, and pitfalls across all twelve lessons. Converted the formula library and complete worked derivations from explicit LaTeX to static native MathML, with a locally served licensed OpenType math font. Aligned typography and surfaces with the main site.
+- Added a full original Bernoulli MLE → Beta posterior → predictive derivation and a weighted on-level rate example distinguishing multiplier versus reciprocal conventions; taught assumptions, model choice, derivations, interpretation, and pitfalls across all twelve lessons. Converted the formula library and complete worked derivations from explicit LaTeX to static native MathML, with a locally served licensed OpenType math font. Aligned typography and surfaces with the main site.
 - Expanded only the seven-host Worker’s exact Learn path allowlist (19 new directories and two math assets; no DNS, TLS, or access-control changes). Regression tests cover known paths, rejected private/unknown paths, native equation layout, multi-page progress, mobile widths and prior interactive labs.
 
 ## 2026-12-29 — The weight of a word

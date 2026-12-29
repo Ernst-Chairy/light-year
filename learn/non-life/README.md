@@ -4,7 +4,7 @@ The public entry is [learn.light-year.space/non-life/](https://learn.light-year.
 ## Structure
 - **models/** — frequency, severity (includes normal/lognormal), contract, aggregate, simulation.
 - **inference/** — MLE, fit (includes the K–S walkthrough), Bayes (includes a new worked Bernoulli→posterior→predictive derivation).
-- **ratemaking/** — utility, rating.
+- **ratemaking/** — utility, rating (including a weighted on-level adjustment example with explicitly reciprocal factor conventions).
 - **credibility/** — limited fluctuation, Bühlmann.
 - **practice/** and **tools/** — indexes that deep-link to the 36 exercises, six diagrams, and three calculators in their actual lessons. **revision/** contains the prior course reference and priority map. Each public page is independently addressable and readable without application routing.
 - Each of the twelve lesson pages contains concept explanation, formula reference, exercises a learner can first attempt and then reveal, and review status. Examples are original. No teacher material, private question stem, or personal record is included. Number references are just study indices. Review progress remains in the same localStorage key.
