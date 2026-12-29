@@ -1,0 +1,23 @@
+Budget = SUM(Tasks[baseline_cny])
+
+Incurred = COALESCE(SUM(Expenses[amount_cny]), 0)
+
+Remaining = SUM(Tasks[remaining_cny])
+
+Forecast = [Incurred] + [Remaining]
+
+Spend Ratio = DIVIDE([Incurred], [Budget])
+
+Task Count = COUNTROWS(Tasks)
+
+Done Tasks = COALESCE(CALCULATE([Task Count], KEEPFILTERS(Tasks[status] = "done")), 0)
+
+Delayed Open Tasks =
+COALESCE(
+    COUNTROWS(
+        FILTER(Tasks,
+            Tasks[status] <> "done" &&
+            Tasks[forecast_finish] > Tasks[baseline_finish]
+        )
+    ), 0
+)

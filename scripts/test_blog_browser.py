@@ -369,7 +369,7 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
     page.goto(url+"/learn/")
-    assert page.locator(".course-card[data-status=available]").count()==7
+    assert page.locator(".course-card[data-status=available]").count()==8
     cover=page.locator(".study-cover img")
     assert cover.is_visible() and cover.evaluate("(img)=>img.complete && img.naturalWidth===718 && img.naturalHeight===356")
     assert page.locator(".hero-art").count()==0

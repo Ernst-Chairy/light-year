@@ -149,6 +149,15 @@ function pythonPath(pathname){
  const page=publicPath.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
  return pythonPages.has(page)?page:null;
 }
+// Exact Power BI teaching pages; the archive contains only synthetic sample files and code.
+const powerbiPages=new Set(["/power-bi/","/power-bi/model/","/power-bi/measures/","/power-bi/dashboard/"]);
+const powerbiAssets=new Set(["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip"]);
+function powerbiPath(pathname){
+ const publicPath=pathname.startsWith("/learn/")?pathname.slice("/learn".length):pathname;
+ if(powerbiAssets.has(publicPath))return publicPath;
+ const page=publicPath.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
+ return powerbiPages.has(page)?page:null;
+}
 // Market evidence lab, exact pages and licensed public WDI practice package only.
 const marketEntryPages=new Set(["/market-entry/","/market-entry/macro/","/market-entry/trade/"]);
 const marketEntryAssets=new Set(["/market-entry/course.css","/market-entry/course.js","/market-entry/files/market-entry-practice.zip"]);
@@ -199,7 +208,7 @@ function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
-  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null || excelPath(path)!==null || pmPath(path)!==null || sqlPath(path)!==null || pythonPath(path)!==null || marketEntryPath(path)!==null || roadmapPath(path)!==null));
+  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null || excelPath(path)!==null || pmPath(path)!==null || sqlPath(path)!==null || pythonPath(path)!==null || powerbiPath(path)!==null || marketEntryPath(path)!==null || roadmapPath(path)!==null));
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
   if (key === "epoch") return path.startsWith("/epoch/") && epochResource(path)!==null;
@@ -249,6 +258,8 @@ export function originPath(key, pathname) {
     if (sql) return "/learn"+sql;
     const python=pythonPath(pathname);
     if (python) return "/learn"+python;
+    const bi=powerbiPath(pathname);
+    if (bi) return "/learn"+bi;
     const marketEntry=marketEntryPath(pathname);
     if (marketEntry) return "/learn"+marketEntry;
     const roadmap=roadmapPath(pathname);
@@ -283,8 +294,8 @@ export function visitorUrl(value, originBase) {
     else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
     else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
     else if (key === "epoch" && epochResource(link.pathname)) link.pathname = epochResource(link.pathname);
-    else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english|excel|project-management|sql|python|market-entry|career-roadmap)(?:\/|$)/.test(link.pathname)) {
-      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || englishPath(link.pathname) || excelPath(link.pathname) || pmPath(link.pathname) || sqlPath(link.pathname) || pythonPath(link.pathname) || marketEntryPath(link.pathname) || roadmapPath(link.pathname) || link.pathname.slice("/learn".length);
+    else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english|excel|project-management|sql|python|power-bi|market-entry|career-roadmap)(?:\/|$)/.test(link.pathname)) {
+      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || englishPath(link.pathname) || excelPath(link.pathname) || pmPath(link.pathname) || sqlPath(link.pathname) || pythonPath(link.pathname) || powerbiPath(link.pathname) || marketEntryPath(link.pathname) || roadmapPath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
     }
   } else link.hostname = "www." + DOMAIN;

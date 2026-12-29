@@ -12,7 +12,7 @@ def run(browser,origin,out):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)
             if out and width in (390,1440):page.screenshot(path=str(out/f'market-entry-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/')
-        assert page.locator('.available-courses .course-card').count()==7
+        assert page.locator('.available-courses .course-card').count()==8
         page.locator('#open-market-entry').click()
         assert page.url.endswith('/market-entry/')
         assert page.locator('.market-rooms article').count()==2
