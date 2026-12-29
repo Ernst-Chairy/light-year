@@ -32,6 +32,7 @@
 - [x] Publish Power BI practice: model, measures, risk dashboard, downloadable synthetic data and independent reference results; Desktop verification remains learner-side.
 - [x] Extend the market project with a conditional six-month financial scenario; include month-end liquidity, one-variable sensitivity, independently reproducible Excel/Python.
 - [ ] Verify legally reusable product-specific trade data; never treat absent evidence as zero.
+- [x] Japanese schedule lesson: time and interval vocabulary, six original time recognition drills, optional browser-provided Japanese synthesis and official reference listening.
 - [ ] Add further Japanese listening, grammar and cross-skill practice when substantive; avoid claiming a complete JLPT course.
 - [x] Add and expand Career Compass: four independent paths, two interactive worked cases, six downloadable synthetic practice resources and in-memory evidence checklist (PRs #34–35).
 - [x] Provision and verify the dedicated Career host; retain the legacy route.

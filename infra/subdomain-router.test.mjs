@@ -152,7 +152,7 @@ for (const route of ["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicl
 for (const path of ['/epoch-src/manifest.json','/epoch/test_atlas.py','/chronicle/unknown/','/dossiers/private/']) assert.equal(originPath('epoch',path),null,path);
 for (const host of ['journal','explore','projects','learn','universe','career']) assert.equal(originPath(host,'/chronicle/revolution/'),null);
 
-for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions","lessons/clarification","lessons/particles","lessons/verbs","practice","practice/grammar","roadmap"]){
+for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions","lessons/clarification","lessons/particles","lessons/verbs","lessons/daily-schedule","practice","practice/grammar","roadmap"]){
  const path="/japanese/"+suffix+"/";
  for(const prefix of ["","/learn"])for(const alias of [path,path.slice(0,-1),path+"index.html"])
   assert.equal(originPath("learn",prefix+alias),"/learn"+path,prefix+alias);
@@ -160,7 +160,7 @@ for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions
  for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,path),null,key+path);
 }
 for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
-console.log("Ten Japanese child routes, aliases, and explicit unknown-resource denials passed.");
+console.log("Eleven Japanese child routes, aliases, and explicit unknown-resource denials passed.");
 
 for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","practice","roadmap"]){
  const path="/english/"+suffix+"/";

@@ -57,3 +57,59 @@
  function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));if(quiz)render(); document.title=tr(document.body.dataset.titleZh,document.body.dataset.titleEn)+' · Light-Year Learn';}
  $('language').onclick=()=>{english=!english;try{localStorage.setItem('light-year.language',document.documentElement.lang=tr('zh-CN','en'))}catch{}lang()};if(hasKana)kana();lang();
 })();
+
+// Original time-recognition practice, independent of both saved quizzes.
+(() => {
+ 'use strict';
+ const root=document.getElementById('schedule-drill');if(!root)return;
+ const $=id=>document.getElementById(id),tr=(zh,en)=>document.documentElement.lang==='en'?en:zh;
+ const items=[
+ {ja:'午後四時半に日本語の授業が始まります。',kana:'ごごよじはんに にほんごのじゅぎょうが はじまります。',ask:['几点开始上日语课？','When does Japanese class begin?'],options:['04:30','16:30','16:00','14:30'],right:1,why:['午後＝下午，四時半＝4:30，因此是16:30。','午後 means p.m.; 四時半 is half past four, so 16:30.']},
+ {ja:'午前九時十五分に駅に着きます。',kana:'ごぜんくじじゅうごふんに えきにつきます。',ask:['几点到达车站？','When do they arrive at the station?'],options:['09:50','19:15','09:15','07:15'],right:2,why:['午前九時十五分是上午9:15；两个 に 分别标时点和目的地。','午前九時十五分 is 9:15 a.m.; the two に particles mark the time and destination.']},
+ {ja:'午後七時から八時まで本を読みます。',kana:'ごごしちじから はちじまで ほんをよみます。',ask:['读书的时间段是？','When is the reading session?'],options:['19:00–20:00','07:00–08:00','19:00–21:00','20:00–21:00'],right:0,why:['午後七時から → 从19:00；八時まで → 到20:00。','午後七時から begins at 19:00; 八時まで ends at 20:00.']},
+ {ja:'午前六時五分に起きます。',kana:'ごぜんろくじごふんに おきます。',ask:['几点起床？','When do they get up?'],options:['06:50','05:06','18:05','06:05'],right:3,why:['六時五分读ろくじごふん；午前为上午。','六時五分 is read ろくじごふん, and 午前 means a.m.']},
+ {ja:'午後九時四十五分に寝ます。',kana:'ごごくじよんじゅうごふんに ねます。',ask:['几点睡觉？','When do they go to bed?'],options:['09:45','21:45','21:15','19:45'],right:1,why:['午後九時四十五分是晚上九点四十五；不是上午。','午後九時四十五分 is quarter to ten in the evening, or 21:45.']},
+ {ja:'午後一時から二時半まで会議です。',kana:'ごごいちじから にじはんまで かいぎです。',ask:['会议的时间段是？','When is the meeting?'],options:['01:00–02:30','13:30–14:00','13:00–14:30','14:00–15:30'],right:2,why:['午後一時开始，二時半结束，持续1小时30分钟。','The meeting starts at 1 p.m. and ends at 2:30 p.m., lasting 90 minutes.']}
+ ];
+ let i=0,chosen=null,revealed=false,played=false,utterance=null,error=false;
+ const synth=()=>window.speechSynthesis;
+ function japaneseVoice(){try{return synth()?.getVoices().find(v=>/^ja(?:[-_]|$)/i.test(v.lang))||null}catch{return null}}
+ function voiceStatus(){
+  const v=japaneseVoice();
+  $('sch-voice').textContent=error?tr('播放失败。请选择查看原句，或使用下方官方音频。','Playback failed. Reveal the sentence or use the official audio below.'):v?tr('检测到设备日语语音；音质取决于设备。','Japanese device voice detected; quality depends on your device.'):tr('尚未检测到日语语音；可查看原句做阅读练习，或听官方音频。','No Japanese voice detected yet; reveal the sentence for reading practice or try the official audio.');
+ }
+ function render(){
+  const x=items[i];
+  $('sch-count').textContent=tr(`第 ${i+1} / ${items.length} 题`,`Question ${i+1} / ${items.length}`);
+  $('sch-task').textContent=tr(...x.ask);
+  $('sch-transcript').hidden=!revealed&&chosen===null;
+  $('sch-ja').textContent=x.ja;$('sch-kana').textContent=x.kana;
+  $('sch-options').replaceChildren(...x.options.map((opt,j)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=opt;b.disabled=chosen!==null||(!revealed&&!played);
+    if(chosen!==null&&j===x.right)b.className='correct';
+    if(chosen===j&&j!==x.right)b.className='incorrect';
+    b.onclick=()=>{chosen=j;render()};return b;
+  }));
+  $('sch-feedback').textContent=chosen!==null?tr(chosen===x.right?'回答正确。':'还差一点。',chosen===x.right?'Correct. ':'Not quite. ')+tr(...x.why):revealed?tr('现在按原句阅读并作答。','Read the revealed sentence, then answer.'):played?tr('听后选择时间；可以重听。','Choose the time after listening; replay if needed.'):tr('先播放或查看原句，再选择。','Play or reveal the sentence before choosing.');
+  $('sch-next').disabled=chosen===null||i===items.length-1;
+  $('sch-reveal').disabled=revealed||chosen!==null;
+  voiceStatus();
+ }
+ function stop(){try{synth()?.cancel()}catch{}utterance=null}
+ $('sch-play').onclick=()=>{
+  stop();error=false;const v=japaneseVoice();
+  if(!v||typeof SpeechSynthesisUtterance!=='function'){voiceStatus();return;}
+  try{
+   const u=new SpeechSynthesisUtterance(items[i].ja);utterance=u;u.lang='ja-JP';u.voice=v;u.rate=Number($('sch-speed').value)||1;
+   u.onstart=()=>{if(utterance===u){played=true;render()}};
+   u.onerror=()=>{if(utterance===u){error=true;played=false;render()}};
+   synth().speak(u);voiceStatus();
+  }catch{error=true;render()}
+ };
+ $('sch-reveal').onclick=()=>{revealed=true;render()};
+ $('sch-next').onclick=()=>{if(chosen===null||i===items.length-1)return;stop();i++;chosen=null;revealed=false;played=false;error=false;render()};
+ $('sch-reset').onclick=()=>{stop();i=0;chosen=null;revealed=false;played=false;error=false;render()};
+ try{synth()?.addEventListener('voiceschanged',voiceStatus)}catch{}
+ $('language').addEventListener('click',render);addEventListener('pagehide',stop);
+ render();
+})();

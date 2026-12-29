@@ -92,7 +92,7 @@ function nonLifePath(pathname) {
 const japanesePages = new Set([
   "/japanese/kana/", "/japanese/lessons/", "/japanese/lessons/greetings/",
   "/japanese/lessons/introductions/", "/japanese/lessons/clarification/",
-  "/japanese/lessons/particles/", "/japanese/lessons/verbs/",
+  "/japanese/lessons/particles/", "/japanese/lessons/verbs/", "/japanese/lessons/daily-schedule/",
   "/japanese/practice/", "/japanese/practice/grammar/", "/japanese/roadmap/"
 ]);
 function japanesePath(pathname) {

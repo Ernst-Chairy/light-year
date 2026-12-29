@@ -604,7 +604,7 @@ try:
     assert page.locator(".lesson").count()==0
     for width in [320,390,820,1440]:
         page.set_viewport_size({"width":width,"height":844 if width<=390 else 900})
-        for path in ["","kana/","lessons/","lessons/greetings/","lessons/introductions/","lessons/clarification/","lessons/particles/","lessons/verbs/","practice/","practice/grammar/","roadmap/"]:
+        for path in ["","kana/","lessons/","lessons/greetings/","lessons/introductions/","lessons/clarification/","lessons/particles/","lessons/verbs/","lessons/daily-schedule/","practice/","practice/grammar/","roadmap/"]:
             assert page.goto(url+"/learn/japanese/"+path).ok,path
             assert page.locator("h1").count()==1,path
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
@@ -615,7 +615,7 @@ try:
             if path in ("practice/","practice/grammar/"):
                 answer_box=page.locator("#answers button").first.bounding_box()
                 assert answer_box["y"]+answer_box["height"]<=844,(width,path,"first answer should be fully visible",answer_box)
-            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440) and path in ("","kana/","lessons/particles/","lessons/verbs/","practice/grammar/"):
+            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440) and path in ("","kana/","lessons/particles/","lessons/verbs/","lessons/daily-schedule/","practice/grammar/"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=path.strip("/").replace("/","-") or "home"
                 page.screenshot(path=str(out/f"japanese-{label}-{width}.png"),animations="disabled")
@@ -672,6 +672,55 @@ try:
     assert page.locator("#quiz-next").is_disabled()
     page.goto(url+"/learn/japanese/practice/grammar/")
     assert page.locator("#quiz-progress").get_attribute("value")=="8"
+    # Original time drills must work even without a speech voice.
+    page.goto(url+"/learn/japanese/lessons/daily-schedule/")
+    assert page.locator("#sch-count").inner_text()=="第 1 / 6 题"
+    assert page.locator("#sch-transcript").is_hidden()
+    assert page.locator("#sch-options button").first.is_disabled()
+    assert page.locator('a[href="https://www.irodori.jpf.go.jp/en/starter/audio/lesson09.html"]').count()==1
+    page.locator("#sch-reveal").click()
+    assert page.locator("#sch-transcript").is_visible()
+    for q,right in enumerate([1,2,0,3,1,2]):
+        if q:page.locator("#sch-reveal").click()
+        page.locator("#sch-options button").nth(right).click()
+        assert "回答正确" in page.locator("#sch-feedback").inner_text()
+        assert page.locator("#sch-options button.correct").count()==1
+        if q!=5:page.locator("#sch-next").click()
+    assert page.locator("#sch-next").is_disabled()
+    page.locator("#language").click()
+    assert "Correct." in page.locator("#sch-feedback").inner_text()
+    page.locator("#sch-reset").click()
+    assert page.locator("#sch-count").inner_text()=="Question 1 / 6"
+    assert page.locator("#sch-transcript").is_hidden()
+    page.locator("#language").click()
+    assert page.locator("#sch-count").inner_text()=="第 1 / 6 题"
+    # Test speaking API wiring with an isolated mock, not an assertion of real sound.
+    mock=page.context.new_page()
+    mock.add_init_script("""Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{lang:'en-US'},{lang:'ja-JP'}],cancel:()=>{},addEventListener:()=>{},speak:(u)=>{window._lastJapaneseSpeech={text:u.text,lang:u.lang,voice:u.voice.lang,rate:u.rate};u.onstart?.();}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};""")
+    mock.goto(url+"/learn/japanese/lessons/daily-schedule/")
+    mock.locator("#sch-speed").select_option("0.8")
+    mock.locator("#sch-play").click()
+    assert mock.evaluate("window._lastJapaneseSpeech")=={'text':'午後四時半に日本語の授業が始まります。','lang':'ja-JP','voice':'ja-JP','rate':0.8}
+    assert mock.locator("#sch-options button").first.is_enabled()
+    assert mock.locator("#sch-transcript").is_hidden()
+    mock.locator("#sch-options button").nth(1).click()
+    assert "回答正确" in mock.locator("#sch-feedback").inner_text()
+    mock.close()
+    fallback=page.context.new_page()
+    fallback.add_init_script("""Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},addEventListener:()=>{}}});""")
+    fallback.goto(url+"/learn/japanese/lessons/daily-schedule/")
+    fallback.locator("#sch-play").click()
+    assert "尚未检测到日语语音" in fallback.locator("#sch-voice").inner_text()
+    assert fallback.locator("#sch-options button").first.is_disabled()
+    fallback.locator("#sch-reveal").click()
+    assert fallback.locator("#sch-options button").first.is_enabled()
+    fallback.close()
+    if os.environ.get("NONLIFE_SCREENSHOTS"):
+        out=Path(os.environ["NONLIFE_SCREENSHOTS"])
+        for width in (390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            page.locator("#sch-task").scroll_into_view_if_needed()
+            page.screenshot(path=str(out/f"japanese-schedule-drill-{width}.png"),animations="disabled")
     page.goto(url+"/learn/")
     assert page.locator("#open-english").get_attribute("href")=="/learn/english/"
     page.locator("#open-english").click()

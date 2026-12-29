@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Japanese daily schedules
+
+- Add sixth independent starter lesson on clock-time readings, に versus から…まで, visual schedule, six original time-recognition drills with optional browser Japanese speech, manual reading fallback, and official Irodori listening. Retain existing separate quiz scores and routes.
+
 ## 2026-12-30 — Market entry: profit versus cash
 
 - Add an independent bilingual six-month financial scenario lab: four clearly fictional cases, month-end cash shortfall and collection-lag sensitivity, monthly table and cash visual, Excel steps and portable Python reference. Link week four; keep WDI and product data evidence separate.
