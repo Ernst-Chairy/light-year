@@ -50,6 +50,41 @@ try:
         assert page.locator("#compare-flux-a").inner_text() == "1"
         page.locator("#language").click()
         assert page.locator("#compare-name-b").inner_text() == "Jupiter"
+        page.goto(root_url+"planets/")
+        page.locator('a[href="/universe/planets/energy-balance/"]').click()
+        assert page.url==root_url+"planets/energy-balance/"
+        assert page.locator("#energy-data tbody tr").count()==4
+        assert page.locator(".energy-pair").count()==4
+        assert page.locator("#energy-temp").inner_text()=="255.1 K"
+        assert page.locator("#energy-abs").inner_text()=="240.2 W/m²"
+        for planet,expected_a,expected_f,expected_t in [
+            ("mercury","6.8%","2116.3 W/m²","439.5 K"),
+            ("venus","77.0%","149.6 W/m²","226.6 K"),
+            ("mars","25.0%","109.9 W/m²","209.8 K"),
+            ("earth","29.4%","240.2 W/m²","255.1 K")]:
+            page.locator("#energy-planet").select_option(planet)
+            assert page.locator("#energy-albedo-value").inner_text()==expected_a
+            assert page.locator("#energy-abs").inner_text()==expected_f
+            assert page.locator("#energy-temp").inner_text()==expected_t
+        page.locator("#energy-albedo").evaluate("(el)=>{el.value=0.5;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+        assert page.locator("#energy-albedo-value").inner_text()=="50.0%"
+        assert page.locator("#energy-ref").inner_text()=="170.1 W/m²"
+        assert page.locator("#energy-abs").inner_text()=="170.1 W/m²"
+        assert page.locator("#energy-temp").inner_text()=="234.0 K"
+        page.locator("#energy-reset").click()
+        assert page.locator("#energy-temp").inner_text()=="255.1 K"
+        assert page.locator("#energy-planet option:checked").inner_text()=="Earth"
+        for language in ("en","zh-CN"):
+            assert page.locator("html").get_attribute("lang")==language
+            for width in (320,390,768,1440):
+                page.set_viewport_size({"width":width,"height":850})
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(language,width,"Energy balance")
+                if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+                    out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                    page.screenshot(path=str(out/f"solar-energy-{language}-{width}.png"),animations="disabled")
+                    page.locator(".energy-comparison").screenshot(path=str(out/f"solar-energy-chart-{language}-{width}.png"),animations="disabled")
+            page.locator("#language").click()
+        assert page.locator("#energy-planet option:checked").inner_text()=="Earth"
         page.goto(root_url+"spaceflight/launchers/")
         assert page.locator(".rocket").count()==14
         page.locator('.rocket-filter[data-filter="test"]').click()

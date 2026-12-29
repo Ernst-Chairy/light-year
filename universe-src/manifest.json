@@ -85,6 +85,13 @@
       "source": "planets-compare.fragment"
     },
     {
+      "slug": "planets/energy-balance",
+      "zh": "行星的能量收支",
+      "en": "Planetary energy balance",
+      "parent": "planets",
+      "source": "planets-energy-balance.fragment"
+    },
+    {
       "slug": "worlds",
       "zh": "太阳与其他天体",
       "en": "Sun and other worlds",
@@ -244,6 +251,7 @@
     "habitat-inspector": "settlement/environments",
     "habitat-data": "settlement/environments",
     "sources": "sources",
-    "ocean-worlds": "worlds/ocean-worlds"
+    "ocean-worlds": "worlds/ocean-worlds",
+    "energy-balance": "planets/energy-balance"
   }
 }

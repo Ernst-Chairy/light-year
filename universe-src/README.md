@@ -1,7 +1,7 @@
 # Solar Atlas editorial source
 
 The long one-page encyclopedia was split into an illustrated gateway,
-eight individually addressable planetary profiles, comparison lab, scale,
+eight individually addressable planetary profiles, comparison lab, energy budget chapter, scale,
 worlds, moons and an evidence-led ocean worlds chapter, an exploration gateway with four collections, settlement,
 environment comparison and sources. The independent light-time feature is
 also retained. Source fragments here are editable HTML (bilingual), not

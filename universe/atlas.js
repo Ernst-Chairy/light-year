@@ -127,3 +127,31 @@ bindFilter(".history-filter",".history-entry",["history","destination"]);
   get("language").addEventListener("click",graph);
   graph();
 })();
+
+// Illuminated disk / spherical surface energy accounting. No climate forecast.
+(() => {
+  const get = id => document.getElementById(id);
+  const planet = get("energy-planet"), albedo = get("energy-albedo");
+  if (!planet || !albedo) return;
+  const data = Object.fromEntries([...document.querySelectorAll("#energy-data [data-planet]")].map(row => [row.dataset.planet,{s:Number(row.dataset.s),a:Number(row.dataset.a)}]));
+  const sigma = 5.670374419e-8;
+  const labels = {mercury:["水星","Mercury"],venus:["金星","Venus"],earth:["地球","Earth"],mars:["火星","Mars"]};
+  function update() {
+    const a = Number(albedo.value), incoming = data[planet.value].s/4, reflected = incoming*a, absorbed = incoming*(1-a), temp = (absorbed/sigma)**.25;
+    get("energy-albedo-value").textContent = (a*100).toFixed(1)+"%";
+    get("energy-in").textContent = incoming.toFixed(1)+" W/m²";
+    get("energy-ref").textContent = reflected.toFixed(1)+" W/m²";
+    get("energy-abs").textContent = absorbed.toFixed(1)+" W/m²";
+    get("energy-temp").textContent = temp.toFixed(1)+" K";
+    get("energy-celsius").textContent = (temp-273.15).toFixed(1).replace("-","−")+" °C";
+    get("energy-reflected-bar").style.width = (a*100)+"%";
+    get("energy-absorbed-bar").style.width = ((1-a)*100)+"%";
+  }
+  function restore() {albedo.value=data[planet.value].a;update()}
+  function language() {const en=document.documentElement.lang==="en";for(const option of planet.options) option.textContent=labels[option.value][en?1:0]}
+  planet.addEventListener("change",restore);
+  albedo.addEventListener("input",update);
+  get("energy-reset").addEventListener("click",restore);
+  get("language").addEventListener("click",language);
+  language();restore();
+})();

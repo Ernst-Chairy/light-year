@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Solar Atlas: planetary energy balance
+
+- Add a bilingual independent energy-budget chapter with four NASA rocky planet reference datasets, reproducible radiative-equilibrium equations, a fixed-irradiance albedo experiment, linear Kelvin comparison and explicit surface-temperature definitions. Preserve old profiles, exact allowed routes and source restrictions.
+
 ## 2026-12-30 — Python reading-room resilience
 
 - Constrain code, tables and charts with a small critical layout rule before external stylesheets, retaining full copyable commands and local table scrolling. Keep the exact viewport assertion; add a blocked-stylesheet test and richer code-overflow diagnostics.
