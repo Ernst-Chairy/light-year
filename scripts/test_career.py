@@ -48,6 +48,29 @@ def check(browser,base,live=False,out=None):
             page.locator(f'#cases a[href*="/{key}/"]').click()
             assert page.url.rstrip('/').endswith('/cases/'+key)
             capture(key)
+            if key=='margin' and width==390:
+                for phone in (320,390):
+                    page.set_viewport_size({'width':phone,'height':844})
+                    region=page.get_by_role('region',name='Channel trading ledger')
+                    region.scroll_into_view_if_needed()
+                    assert page.locator('.scroll-hint').is_visible()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                    assert region.evaluate('el=>el.scrollWidth>el.clientWidth')
+                    # A single-line header has one fragment, even when it contains a space.
+                    assert region.locator('th').evaluate_all(
+                        "ths=>ths.every(th=>{const r=document.createRange();r.selectNodeContents(th);return r.getClientRects().length===1})")
+                    region.focus()
+                    region.evaluate("el=>el.scrollLeft=0")  # the previous size may have ended at the right edge
+                    if out:region.screenshot(path=str(out/f'career-table-start-{phone}.png'))
+                    for _ in range(25):
+                        if region.evaluate('el=>el.scrollLeft+el.clientWidth>=el.scrollWidth-1'):break
+                        page.keyboard.press('ArrowRight')
+                        page.wait_for_timeout(80)
+                    assert region.evaluate('el=>el.scrollLeft+el.clientWidth>=el.scrollWidth-1')
+                    assert region.locator('th').last.inner_text()=='Freight'
+                    assert page.evaluate('window.scrollX===0')
+                    if out:region.screenshot(path=str(out/f'career-table-end-{phone}.png'))
+                page.set_viewport_size({'width':width,'height':900})
             if key=='rollout':
                 s=page.locator('#recovery');result=page.locator('#rollout-result')
                 for val,finish,cost in [('vendor',10,'54,000'),('training',12,'58,000'),('hold',12,'56,000')]:
