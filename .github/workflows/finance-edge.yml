@@ -1,0 +1,30 @@
+name: Provision Market Atlas public edge
+on:
+  push:
+    branches: [main]
+    paths:
+      - infra/finance-router.mjs
+      - infra/deploy_finance.py
+      - .github/workflows/finance-edge.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: light-year-finance-edge
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify scope and provision one independent host
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN_SCRIPTS: ${{ secrets.CLOUDFLARE_API_TOKEN_SCRIPTS }}
+        run: |
+          python infra/test_deploy_finance.py
+          python infra/deploy_finance.py
