@@ -12,7 +12,7 @@ def check(browser,origin,out):
             assert page.locator('h1').count()==1
             if out and width in (390,1440):page.screenshot(path=str(out/f'sql-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/')
-        assert page.locator('.available-courses .course-card').count()==7
+        assert page.locator('.available-courses .course-card').count()==8
         assert page.locator('#open-sql').get_attribute('href')=='/learn/sql/'
         page.locator('#open-sql').click()
         assert page.url.endswith('/learn/sql/')

@@ -14,7 +14,7 @@ def check(browser,origin,out):
             if out and width in (390,1440):page.screenshot(path=str(out/f'pm-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/')
         assert page.locator('#open-pm').get_attribute('href')=='/learn/project-management/'
-        assert page.locator('.available-courses .course-card').count()==7
+        assert page.locator('.available-courses .course-card').count()==8
         page.locator('#open-pm').click()
         assert page.url.endswith('/project-management/')
         audit('overview')

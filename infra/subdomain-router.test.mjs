@@ -240,3 +240,11 @@ for(const route of ["/market-entry/","/market-entry/macro/","/market-entry/trade
 for(const p of ["/market-entry/course.css","/market-entry/course.js","/market-entry/files/market-entry-practice.zip"])assert.equal(originPath("learn",p),"/learn"+p);
 for(const p of ["/market-entry/files/trade.csv","/market-entry/unknown/","/market-entry-src/wdi_snapshot.json","/learn/market-entry/private.json","/market-entry/files/"])assert.equal(originPath("learn",p),null);
 console.log("Market evidence lab exact pages and asset allowlist pass.");
+
+for(const route of ["/power-bi/","/power-bi/model/","/power-bi/measures/","/power-bi/dashboard/"]){
+ assert.equal(originPath("learn",route),"/learn"+route);
+ assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
+ assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
+}
+for(const path of ["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/power-bi/files/private.csv","/powerbi-src/check.py","/power-bi/unknown/","/learn/power-bi/private.json","/power-bi/files/"])assert.equal(originPath("learn",path),null);

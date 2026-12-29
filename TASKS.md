@@ -29,6 +29,7 @@
 - [x] Extend the fictional project delivery case into a hands-on SQL course with independent query practice (PR #54).
 - [x] Add Python/pandas lessons and reproducible local practice pack; verify the same project costs against SQLite.
 - [x] Extend Python practice to source-backed Southeast Asian macro comparison (64 actual observations) and transparent trade evidence-gap project.
+- [x] Publish Power BI practice: model, measures, risk dashboard, downloadable synthetic data and independent reference results; Desktop verification remains learner-side.
 - [ ] Extend the market project with legally reusable product-specific data and a conditional financial scenario.
 - [ ] Add further Japanese listening, grammar and cross-skill practice when substantive; avoid claiming a complete JLPT course.
 - [x] Add and expand Career Compass: four independent paths, two interactive worked cases, six downloadable synthetic practice resources and in-memory evidence checklist (PRs #34–35).
