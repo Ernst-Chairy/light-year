@@ -11,9 +11,11 @@
       "tags": [
         "Kaoyan"
       ],
-      "cover": "/home/art/study.webp",
+      "cover": "/blog/media/cover-kaoyan-plan.webp",
       "summary_zh": "2025年的学习计划，记录当时的目标、课程与书单。",
-      "summary_en": "A 2025 study plan with goals, courses and reading lists."
+      "summary_en": "A 2025 study plan with goals, courses and reading lists.",
+      "cover_caption_zh": "《温暖的自习室》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "A Warm Study Room · Original AI editorial illustration."
     },
     {
       "title": "Task2",
@@ -26,9 +28,11 @@
       "tags": [
         "task"
       ],
-      "cover": "/home/art/train.webp",
+      "cover": "/blog/media/cover-task2.webp",
       "summary_zh": "第四周周末的课程、编程与任务清单。",
-      "summary_en": "The fourth weekend’s coursework, programming and tasks."
+      "summary_en": "The fourth weekend’s coursework, programming and tasks.",
+      "cover_caption_zh": "《小柴的周末清单》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "A Shiba’s Weekend List · Original AI editorial illustration."
     },
     {
       "title": "First Day",
@@ -41,9 +45,11 @@
       "tags": [
         "journal"
       ],
-      "cover": "/home/art/dawn.webp",
+      "cover": "/blog/media/cover-first-day.webp",
       "summary_zh": "关于第一份任务清单以及域名光年的由来。",
-      "summary_en": "The first task list and the story of the Light-Year domain."
+      "summary_en": "The first task list and the story of the Light-Year domain.",
+      "cover_caption_zh": "《第一束光》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "The First Light · Original AI editorial illustration."
     },
     {
       "title": "Hello World",
@@ -54,9 +60,11 @@
       "updated": "2025-03-11T17:03:57.576Z",
       "lang": "en",
       "tags": [],
-      "cover": "/home/art/terminal.webp",
+      "cover": "/blog/media/cover-hello-world.webp",
       "summary_zh": "保留建站之初的示例文章，现已不再用于部署。",
-      "summary_en": "The original starter post, retained as a historical artifact."
+      "summary_en": "The original starter post, retained as a historical artifact.",
+      "cover_caption_zh": "《月球上的第一声你好》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "Hello from the Moon · Original AI editorial illustration."
     },
     {
       "title": "写代码之前，先学会使用工具",
@@ -72,9 +80,11 @@
         "Technology",
         "Study"
       ],
-      "cover": "/home/art/terminal.webp",
+      "cover": "/blog/media/cover-tools-before-code.webp",
       "summary_zh": "从命令行的输入、处理和输出，到 Git 记录的工作历史，理解为什么可重复性比一次运行成功更重要。",
-      "summary_en": "From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once."
+      "summary_en": "From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once.",
+      "cover_caption_zh": "《编码之前的光路》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "The Path Before Code · Original AI editorial illustration."
     },
     {
       "title": "一张跨学科的学习地图",
@@ -90,9 +100,11 @@
         "Study",
         "Economics"
       ],
-      "cover": "/home/art/study.webp",
+      "cover": "/blog/media/cover-learning-map.webp",
       "summary_zh": "以一份虚构保单的损失问题串联概率统计、经济金融、精算与计算，寻找真正能够走通的学习路径。",
-      "summary_en": "An illustrative insurance problem connects probability, statistics, finance, actuarial modeling and code into a practical learning map."
+      "summary_en": "An illustrative insurance problem connects probability, statistics, finance, actuarial modeling and code into a practical learning map.",
+      "cover_caption_zh": "《知识的星图》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "A Constellation of Knowledge · Original AI editorial illustration."
     },
     {
       "title": "电影的世界，应当从细节中成立",
@@ -108,9 +120,11 @@
         "Culture",
         "journal"
       ],
-      "cover": "/home/art/dawn.webp",
+      "cover": "/blog/media/cover-cinema-world.webp",
       "summary_zh": "从港口街道、移民语言与一张百年前的街市照片出发，追问细节怎样影响人物的选择与世界的可信度。",
-      "summary_en": "A fictional port city and a historic New York street photograph illuminate how design details influence character choices and make a world believable."
+      "summary_en": "A fictional port city and a historic New York street photograph illuminate how design details influence character choices and make a world believable.",
+      "cover_caption_zh": "《胶片中的街道》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "The Street in a Frame · Original AI editorial illustration."
     },
     {
       "title": "提问也是一项需要学习的能力",
@@ -126,9 +140,11 @@
         "Study",
         "journal"
       ],
-      "cover": "/home/art/train.webp",
+      "cover": "/blog/media/cover-asking-questions.webp",
       "summary_zh": "将事实查证、因果解释和价值判断分开，让证据、假设与观点各自有清楚的位置。",
-      "summary_en": "Separate factual inquiry, causal explanation and normative judgment to give evidence, assumptions and values their proper place."
+      "summary_en": "Separate factual inquiry, causal explanation and normative judgment to give evidence, assumptions and values their proper place.",
+      "cover_caption_zh": "《光的三种答案》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "Three Answers of Light · Original AI editorial illustration."
     },
     {
       "title": "把学习计划写成一份时间预算",
@@ -144,9 +160,11 @@
         "Study",
         "journal"
       ],
-      "cover": "/home/art/study.webp",
+      "cover": "/blog/media/cover-time-budget.webp",
       "summary_zh": "以20小时的示例预算讨论核心知识、独立练习、纠错和机动余量，让学习计划能够承受现实中的误差。",
-      "summary_en": "An illustrative twenty-hour budget balances knowledge, practice, error review and buffers so a study plan can withstand real-world uncertainty."
+      "summary_en": "An illustrative twenty-hour budget balances knowledge, practice, error review and buffers so a study plan can withstand real-world uncertainty.",
+      "cover_caption_zh": "《时间的三种轨迹》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "The Orbits of Time · Original AI editorial illustration."
     },
     {
       "title": "英语与日语，不必使用相同的学习方法",
@@ -162,9 +180,11 @@
         "Study",
         "Languages"
       ],
-      "cover": "/home/art/train.webp",
+      "cover": "/blog/media/cover-two-languages.webp",
       "summary_zh": "英语从理解过渡到自然表达，日语从假名、听读和句型建立可重复的基础；两种语言共享独立交流的方向。",
-      "summary_en": "Active English output and structured Japanese fundamentals follow different paths toward the same goal: independent communication."
+      "summary_en": "Active English output and structured Japanese fundamentals follow different paths toward the same goal: independent communication.",
+      "cover_caption_zh": "《两门语言，两只猫》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "Two Languages, Two Cats · Original AI editorial illustration."
     },
     {
       "title": "Victoria Epoch：怎样在游戏里理解历史",
@@ -180,9 +200,11 @@
         "History",
         "Projects"
       ],
-      "cover": "/home/art/dawn.webp",
+      "cover": "/blog/media/cover-epoch-institutions.webp",
       "summary_zh": "从1832年英国议会改革切入，思考历史人物、制度权力、市场与有限选择如何成为 Victoria Epoch 的设计骨架。",
-      "summary_en": "The British Reform Act of 1832 illustrates how historical actors, institutional authority, markets and constrained choices can inform Victoria Epoch."
+      "summary_en": "The British Reform Act of 1832 illustrates how historical actors, institutional authority, markets and constrained choices can inform Victoria Epoch.",
+      "cover_caption_zh": "《议会与怀表》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "Parliament and a Pocket Watch · Original AI editorial illustration."
     },
     {
       "title": "Light-Year：把个人网站变成长期空间",
@@ -198,9 +220,11 @@
         "Projects",
         "Technology"
       ],
-      "cover": "/home/art/dawn.webp",
+      "cover": "/blog/media/cover-light-year-portal.webp",
       "summary_zh": "从一座博客到长期数字居所，保留真实时间、旧文、私人边界与可维护架构，让未来的探索拥有位置。",
-      "summary_en": "From a small blog to a long-lived digital home, preserving historical records, privacy boundaries and maintainable architecture for future exploration."
+      "summary_en": "From a small blog to a long-lived digital home, preserving historical records, privacy boundaries and maintainable architecture for future exploration.",
+      "cover_caption_zh": "《星海之窗》 · 原创 AI 编辑插画。",
+      "cover_caption_en": "A Window in Space · Original AI editorial illustration."
     },
     {
       "title": "浮生录 · 第一章｜十二条与一方御玺",

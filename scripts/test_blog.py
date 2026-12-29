@@ -65,7 +65,10 @@ def main():
     listing.feed((ROOT/"blog/index.html").read_text(encoding="utf-8"))
     assert {"blog-search","blog-topic","blog-sort","blog-reset","blog-empty"} <= listing.ids.keys()
     assert "blog-date" not in listing.ids
-    assert len(listing.cards)==sum(not p.get("series") for p in catalogue["posts"])
+    ordinary=[p for p in catalogue["posts"] if not p.get("series")]
+    assert len(listing.cards)==len(ordinary)
+    assert len({p["cover"] for p in ordinary})==len(ordinary)
+    assert all(p.get("cover_caption_zh") and p.get("cover_caption_en") for p in ordinary)
     assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
     journal=(ROOT/"blog/index.html").read_text(encoding="utf-8")
     for series in ("observations","fusheng"):

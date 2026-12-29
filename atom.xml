@@ -350,7 +350,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>从一座博客到长期数字居所，保留真实时间、旧文、私人边界与可维护架构，让未来的探索拥有位置。</ly:summaryZh>
-    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:cover>/blog/media/cover-light-year-portal.webp</ly:cover>
     <ly:sourceDate>2026-12-29</ly:sourceDate>
     <content type="html">&lt;p&gt;Light-Year 最初是一座小小的博客。许多个人站点的开始都是如此：一个域名，几段自我介绍，一些暂时不知道应该放在哪里的文字。那时候人们未必认真考虑过多年以后要如何维护它；也许仅仅想在广阔的互联网中拥有一处稳定的地址。社交平台上的帖子被新的信息淹没，聊天记录随着年月渐渐向下沉，而个人网站始终可以通过同一个名称被重新找到。&lt;/p&gt;
 &lt;p&gt;当生活中的学习、阅读、知识与实验积累得越来越多时，网站也需要面对一个新的问题，它究竟是一本不断更新的杂志、一个个人作品陈列室，还是通往多个独立空间的入口？现在的 Light-Year 不必在这些形态之间作出唯一选择。更合适的办法，也许是让它逐渐成为一座由许多房间组成的数字居所。&lt;/p&gt;
@@ -388,7 +388,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>从1832年英国议会改革切入，思考历史人物、制度权力、市场与有限选择如何成为 Victoria Epoch 的设计骨架。</ly:summaryZh>
-    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:cover>/blog/media/cover-epoch-institutions.webp</ly:cover>
     <ly:sourceDate>2026-12-24</ly:sourceDate>
     <content type="html">&lt;p&gt;历史策略游戏有一种迷人的假设：即使疆域辽阔、人口众多、各种利益集团彼此冲突，玩家仍然可以从一张地图上俯视一切。他能够随时研究新的科技、建设工厂、调整全国税率，甚至更改政府的基本制度。在游戏中，这种视角构造了强大的自由；在真实历史中，却几乎没有一个人曾拥有如此完整的权力和信息。&lt;/p&gt;
 &lt;p&gt;Victoria Epoch 的思想实验从这里开始：假如玩家不再扮演一个抽象的国家，而是生活在历史中的人物，那么理解政治、经营经济和推动社会改变的过程，会不会变得更加接近历史本身？&lt;/p&gt;
@@ -424,7 +424,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>英语从理解过渡到自然表达，日语从假名、听读和句型建立可重复的基础；两种语言共享独立交流的方向。</ly:summaryZh>
-    <ly:cover>/home/art/train.webp</ly:cover>
+    <ly:cover>/blog/media/cover-two-languages.webp</ly:cover>
     <ly:sourceDate>2026-12-23</ly:sourceDate>
     <content type="html">&lt;p&gt;十二月的一次语言学习讨论提出了一个实际问题：与 AI 聊天，听音频，看课程，究竟应该如何选择？人们往往根据哪一种方法更方便，或者哪一种工具更有趣，来决定自己每天投入的时间。但是如果同时学习英语和日语，便会发现，同一种工具在两种语言上的价值可能完全不同。&lt;/p&gt;
 &lt;p&gt;一个已经可以阅读许多英文文章、却很难流利复述内容的人，与一个刚刚熟悉日语假名、还不知道如何组织基本句子的人，面对的是截然不同的问题。前者缺少的可能不是更多的语法知识，而是检索、组织和输出已有知识的能力；后者则仍需要获得能够重复应用的基础语言结构。&lt;/p&gt;
@@ -463,7 +463,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>以20小时的示例预算讨论核心知识、独立练习、纠错和机动余量，让学习计划能够承受现实中的误差。</ly:summaryZh>
-    <ly:cover>/home/art/study.webp</ly:cover>
+    <ly:cover>/blog/media/cover-time-budget.webp</ly:cover>
     <ly:sourceDate>2026-09-07</ly:sourceDate>
     <content type="html">&lt;p&gt;学期初的学习计划往往令人心情振奋。还没有翻开教材时，几门课程、许多书和一个清晰的时间表似乎可以同时存在；真正开始学习以后，才发现最难安排的并不是课程名称，而是一个人到底拥有多少时间、注意力和可以持续使用的精力。&lt;/p&gt;
 &lt;p&gt;一份九月的学习笔记试着将课程基础、练习和总结分别换算成小时。这种方法值得发展，因为它承认时间与金钱一样，需要预算。计划书上的一小时与实际上能够用于分析、阅读和思考的一小时，并不总是同一回事。&lt;/p&gt;
@@ -501,7 +501,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>将事实查证、因果解释和价值判断分开，让证据、假设与观点各自有清楚的位置。</ly:summaryZh>
-    <ly:cover>/home/art/train.webp</ly:cover>
+    <ly:cover>/blog/media/cover-asking-questions.webp</ly:cover>
     <ly:sourceDate>2026-04-20</ly:sourceDate>
     <content type="html">&lt;p&gt;四月的一则生活随笔讨论了提问与交流的边界。为什么有时认真提出的问题反而得不到令人满意的答案？这或许并不是因为别人不够真诚，也未必说明自己缺乏理解力。一段对话中最容易被忽略的事情，是双方以为自己正在讨论同一个问题，其实各自想解决的并不是同一件事。&lt;/p&gt;
 &lt;h2 id="types"&gt;首先要知道自己希望得到什么&lt;/h2&gt;
@@ -537,7 +537,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>从港口街道、移民语言与一张百年前的街市照片出发，追问细节怎样影响人物的选择与世界的可信度。</ly:summaryZh>
-    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:cover>/blog/media/cover-cinema-world.webp</ly:cover>
     <ly:sourceDate>2025-12-28</ly:sourceDate>
     <content type="html">&lt;p&gt;2025年末的一则观影回顾提出了一个有趣的问题：一座虚构城市如果拥有多种语言，观众应当从哪些细节理解这种现象？影片里偶然出现的一块异域文字招牌，究竟意味着移民、贸易与历史积累，还是仅仅为了让画面显得陌生？&lt;/p&gt;
 &lt;p&gt;电影中的细节不是越多越好。布景、语言、服饰和建筑都需要回答这样一个问题：这些东西为什么会出现在此处？当每件事物都能与其他事物发生合理联系时，即使整个故事从未在现实中发生，世界也可能拥有真实的重量。&lt;/p&gt;
@@ -572,7 +572,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>以一份虚构保单的损失问题串联概率统计、经济金融、精算与计算，寻找真正能够走通的学习路径。</ly:summaryZh>
-    <ly:cover>/home/art/study.webp</ly:cover>
+    <ly:cover>/blog/media/cover-learning-map.webp</ly:cover>
     <ly:sourceDate>2024-07-12</ly:sourceDate>
     <content type="html">&lt;p&gt;2024年7月整理的学习路线涉及数学、经济学、金融、保险、精算与计算机。如果把每门课程摆在书架上，它们看起来各是一堵尚未翻越的墙；如果从一个真实问题出发，它们却会变成彼此相通的道路。&lt;/p&gt;
 &lt;p&gt;跨学科学习的诱惑，是可以同时拥有许多领域的名字；它的困难，是这些名字并不会自动相互联系。学过微积分的人未必能解释一份保险合同，能够调用机器学习库的人也未必理解数据背后的经济意义。知识真正发生联系的地方，往往不是课堂上的章节标题，而是同一个问题需要不同种类的答案。&lt;/p&gt;
@@ -607,7 +607,7 @@
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
     <ly:summaryZh>从命令行的输入、处理和输出，到 Git 记录的工作历史，理解为什么可重复性比一次运行成功更重要。</ly:summaryZh>
-    <ly:cover>/home/art/terminal.webp</ly:cover>
+    <ly:cover>/blog/media/cover-tools-before-code.webp</ly:cover>
     <ly:sourceDate>2024-06-27</ly:sourceDate>
     <content type="html">&lt;p&gt;2024年6月的计算机学习路线将 IDE、Linux、命令行、编辑器和 Git 放在编程语言之前。这是一种很朴素、却容易被忽略的学习顺序。程序员写下的第一行代码未必构成真正的开始；或许更重要的时刻，是某一次程序突然不能运行，他终于知道该从哪里寻找原因。&lt;/p&gt;
 &lt;p&gt;屏幕上的图标消失了，操作系统却仍在工作。安装一个软件、打开一个文件、启动另一个进程，在图形界面里都是极自然的动作。一旦来到终端，便需要重新认识这些习以为常的事物：文件有位置，程序有依赖，权限决定了谁能够修改什么，进程完成工作以后会留下退出状态。命令行不是另一套更隐秘的按钮，它使许多原本藏在界面背后的关系变得清晰。&lt;/p&gt;
@@ -653,7 +653,7 @@ cat report.txt&lt;/code&gt;&lt;/pre&gt;
     <published>2025-03-26T05:43:12.000Z</published>
     <updated>2025-03-26T07:22:19.710Z</updated>
     <ly:summaryZh>2025年的学习计划，记录当时的目标、课程与书单。</ly:summaryZh>
-    <ly:cover>/home/art/study.webp</ly:cover>
+    <ly:cover>/blog/media/cover-kaoyan-plan.webp</ly:cover>
     <content type="html">&lt;h3 id="Overview"&gt;&lt;a href="#Overview" class="headerlink" title="Overview"&gt;&lt;/a&gt;Overview&lt;/h3&gt;&lt;p&gt;It’s March 26, 2025, and there are 269 days left before the preliminary exam. Deciding to take computer science was a tough call, especially after wasting three years of undergraduate time.&lt;/p&gt;
 &lt;p&gt;The three years in Nankai Finance were a total drag. I’m not into finance, and I’m not sold on the financial circle industry. On top of that, the epidemic and the school closure have made me hate Tianjin, and I’m even more disliked Beijing.&lt;/p&gt;
 &lt;p&gt;Freshman year, when I wasn’t out of school and there were a lot of reduced campus activities, it really ruined my college life and made me not think I could do a lot of things at university. I felt like I had no freedom, and I got really depressed. I had a hard time with work and rest, and I was really stressed about my life and studies.&lt;/p&gt;
@@ -735,7 +735,7 @@ cat report.txt&lt;/code&gt;&lt;/pre&gt;
     <published>2025-03-14T05:05:08.000Z</published>
     <updated>2025-03-17T03:18:52.957Z</updated>
     <ly:summaryZh>第四周周末的课程、编程与任务清单。</ly:summaryZh>
-    <ly:cover>/home/art/train.webp</ly:cover>
+    <ly:cover>/blog/media/cover-task2.webp</ly:cover>
     <content type="html">&lt;h3 id="Task-Catalog-4th-Weekend"&gt;&lt;a href="#Task-Catalog-4th-Weekend" class="headerlink" title="Task Catalog (4th Weekend)"&gt;&lt;/a&gt;Task Catalog (4th Weekend)&lt;/h3&gt;&lt;ol&gt;
 &lt;li&gt;&lt;p&gt;&lt;strong&gt;Complete Week 4 assignment&lt;/strong&gt;&lt;/p&gt;
 &lt;ul&gt;
@@ -780,7 +780,7 @@ cat report.txt&lt;/code&gt;&lt;/pre&gt;
     <published>2025-03-11T18:24:32.000Z</published>
     <updated>2025-03-12T04:56:29.772Z</updated>
     <ly:summaryZh>关于第一份任务清单以及域名光年的由来。</ly:summaryZh>
-    <ly:cover>/home/art/dawn.webp</ly:cover>
+    <ly:cover>/blog/media/cover-first-day.webp</ly:cover>
     <content type="html">&lt;p&gt;Task:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;learn life-insurance actuarial science and finish homework&lt;/li&gt;
@@ -804,7 +804,7 @@ cat report.txt&lt;/code&gt;&lt;/pre&gt;
     <published>2025-03-11T17:03:57.574Z</published>
     <updated>2025-03-11T17:03:57.576Z</updated>
     <ly:summaryZh>保留建站之初的示例文章，现已不再用于部署。</ly:summaryZh>
-    <ly:cover>/home/art/terminal.webp</ly:cover>
+    <ly:cover>/blog/media/cover-hello-world.webp</ly:cover>
     <content type="html">&lt;p&gt;Welcome to &lt;a target="_blank" rel="noopener" href="https://hexo.io/"&gt;Hexo&lt;/a&gt;! This is your very first post. Check &lt;a target="_blank" rel="noopener" href="https://hexo.io/docs/"&gt;documentation&lt;/a&gt; for more info. If you get any problems when using Hexo, you can find the answer in &lt;a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html"&gt;troubleshooting&lt;/a&gt; or you can ask me on &lt;a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues"&gt;GitHub&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 id="Quick-Start"&gt;&lt;a href="#Quick-Start" class="headerlink" title="Quick Start"&gt;&lt;/a&gt;Quick Start&lt;/h2&gt;&lt;h3 id="Create-a-new-post"&gt;&lt;a href="#Create-a-new-post" class="headerlink" title="Create a new post"&gt;&lt;/a&gt;Create a new post&lt;/h3&gt;&lt;figure class="highlight bash"&gt;&lt;table&gt;&lt;tr&gt;&lt;td class="gutter"&gt;&lt;pre&gt;&lt;span class="line"&gt;1&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;td class="code"&gt;&lt;pre&gt;&lt;span class="line"&gt;$ hexo new &lt;span class="string"&gt;&amp;quot;My New Post&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/figure&gt;
 

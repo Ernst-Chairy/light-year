@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — A distinct visual identity for every blog post
+
+- Replaced repeated general-purpose covers on all 12 ordinary blog entries with individually composed original editorial artwork: starry science fiction, clean conceptual compositions, warm pets and historically inspired still life. Optimized 3:2 WebP files and bilingual art captions; original text and publication dates, and both special series, remain untouched.
+
 ## 2026-12-29 — Stars before the first chapter
 
 - Added the original literary prologue 《尚有山河可读》 with its own cover, a permanent article route, and an explicit fiction note. The volume directory and reading sequence place it before chapter 1 without renumbering or counting it as a chapter.
