@@ -1,0 +1,26 @@
+.market-main .market-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.market-facts>div{background:#142339;border:1px solid #a3bede29;padding:.8rem;border-radius:12px;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.market-facts strong{font:600 clamp(1rem,3vw,1.65rem)/1.3 var(--ly-sans,system-ui);font-variant-numeric:tabular-nums;color:#d9e8f0;overflow-wrap:anywhere}
+.market-facts span{font-size:.8rem;color:#b5c8dc}
+.market-rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.market-rooms .sheet{display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.market-rooms .sheet>a{margin-top:auto}
+.market-controls{display:grid;grid-template-columns:1fr 2fr;gap:.65rem;margin:.8rem 0}
+.market-controls label{display:flex;flex-direction:column;gap:.45rem;font-size:.85rem;color:#bfd3e5}
+.market-controls select{max-width:100%;min-height:44px;background:#142339;color:#e5edf3;border:1px solid #9bb5d15c;border-radius:8px;padding:.5rem .65rem;font:inherit}
+.bar-title{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin:1rem 0;color:#cee1ef}
+.bar-title span{font-size:.8rem;color:#a8c0d7}
+#bars{display:grid;gap:.75rem}
+.bar-row{display:grid;grid-template-columns:8rem minmax(0,1fr) 5rem;gap:.65rem;align-items:center}
+.bar-name{font-size:.88rem;overflow-wrap:anywhere}
+.bar-track{background:#25384f;border-radius:5px;height:18px;overflow:hidden}
+.bar-fill{background:linear-gradient(90deg,#518c8b,#81c7bc);height:100%;border-radius:4px}
+.bar-row strong{text-align:right;font:600 .95rem var(--ly-sans,system-ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+.market-table table{min-width:820px}
+.market-table tr[hidden]{display:none}
+.market-main .market-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.market-questions article{background:#142339;border:1px solid #a3bede29;padding:.75rem;border-radius:9px;min-width:0}
+.market-questions h3{margin:0;font-size:1rem}
+.market-main .formula,.market-main .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
+.market-main .primary{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:700px){.market-rooms,.market-main .market-questions{grid-template-columns:1fr}.bar-row{grid-template-columns:minmax(4.3rem,6rem) minmax(0,1fr) 4rem;gap:.35rem}.bar-name{font-size:.76rem}.bar-row strong{font-size:.8rem}.market-facts>div{padding:.5rem}.market-facts span{font-size:.72rem}.market-controls{grid-template-columns:1fr}.bar-title strong{font-size:.9rem}}

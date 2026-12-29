@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Southeast Asian market entry evidence lab
+
+- Add a source-backed practice project comparing four Southeast Asian economies over 2022–2025, with 64 WDI observations and 16 reconciled records, interactive chart/table selector and metadata. Exact licensed World Bank snapshot and analysis package; explicitly separate macro context and product evidence, provide blank local trade template with validation and licensing note. No product-level trade values invented or republished.
+
 ## 2026-12-30 — Python business analysis
 
 - Four independent bilingual course pages teach import, explicit duplicate and missing values, validated aggregation and joins, pivot tables, forecasts, Matplotlib and output reconciliation. The deterministic practice ZIP contains the shared fictional project sample, one labelled ingest duplicate, original SQLite seed, starter and tested solution, and requirements. The analysis runs locally and produces four outputs; no remote code execution. Seven worked exercises and exact public routes.
