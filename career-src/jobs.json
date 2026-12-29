@@ -237,5 +237,58 @@
     "International business",
     "Market development"
   ]
+},
+{
+  "id": "sany-international-operations-management-2027",
+  "company": [
+    "三一集团",
+    "SANY"
+  ],
+  "title": [
+    "国际运营管理专员",
+    "International operations management specialist"
+  ],
+  "category": "overseas",
+  "status": "verify",
+  "checked": "2026-12-29T22:48:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露，当前开放状态待核",
+    "Not disclosed; current availability unconfirmed"
+  ],
+  "location": [
+    "德国／欧洲、沙特、俄罗斯业务方向；可驻外或出差，具体工作地点及培养安排待核",
+    "Germany/Europe, Saudi Arabia and Russia business tracks; overseas assignment or travel, exact base and training to confirm"
+  ],
+  "degree": [
+    "本科及以上；三一2027届校招批次覆盖2026.09–2027.08毕业生",
+    "Bachelor’s degree or higher; SANY’s 2027 graduate campaign covers Sep 2026–Aug 2027 graduates"
+  ],
+  "work": [
+    "分解海外区域经营目标，跟踪预算、费用、人效、销售和运营指标，识别项目风险及偏差，协调责任部门处理并向管理层报告。",
+    "Translate regional business targets into tasks, monitor budget, expenses, workforce productivity, sales and operational metrics, identify project risks and variances, and coordinate corrective action and reporting."
+  ],
+  "requirements": [
+    "经济、统计、工商管理或国际商务等专业优先；Excel、PPT，经营分析、预算、项目跟踪与报告；数据可视化或经营分析实习优先。欧洲和沙特方向商务英语，德语或阿语优先；俄罗斯方向要求工作俄语。",
+    "Economics, statistics, management or international business preferred; Excel and PowerPoint, performance and budget analysis, project tracking and reporting. Visualisation or operating-analysis internships preferred. Business English for Europe and Saudi tracks, German or Arabic preferred respectively; working Russian required for Russia."
+  ],
+  "caveat": [
+    "官网职位内容有搜索索引与校招公告支持，但实测详情页两次加载失败，未见当前投递按钮；须确认名额、地点、合同和派驻安排；不将俄罗斯方向视作英语单语可报。",
+    "The official listing is indexed and its campaign corroborated, but two live detail loads failed; no active Apply button confirmed. Verify vacancy, location, contract and posting. The Russia track is not English-only."
+  ],
+  "url": "https://sanycampus.zhiye.com/campus/detail?jobAdId=a7bfae2a-95a3-45c3-bdce-acab96dd963f",
+  "evidence": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=fd04543a10414290b022bc4b7142019b",
+  "evidence_note": [
+    "雇主精确职位的搜索索引与10月8日高校校招公告；详情实测加载失败，状态标为待核，不视为当前在招。",
+    "Search-indexed employer listing and Oct 8 university-hosted graduate announcement. Live detail failed to load; status remains unconfirmed."
+  ],
+  "skills": [
+    "Excel",
+    "PowerPoint",
+    "English",
+    "Budget analysis",
+    "Project coordination",
+    "Business analysis"
+  ]
 }
 ]
