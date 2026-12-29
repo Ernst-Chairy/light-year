@@ -23,27 +23,39 @@ class Page(HTMLParser):
 def run():
     total=Counter();weight=0;ids=[]
     overview=Page(ROOT/"index.html")
-    assert overview.count["unit-card"]==4 and overview.count["course"]==12
+    assert overview.count["unit-card"]==4 and overview.count["course"]==0
     assert overview.count["practice-card"]==0 and overview.count["math"]==0
+    assert Page(ROOT/"chapters/index.html").count["course"]==12
+    assert len(list(ROOT.rglob("index.html")))==54
     for unit,lessons in GROUPS.items():
         assert Page(ROOT/unit/"index.html").count["category-card"]==len(lessons)
         for lesson in lessons:
-            path=ROOT/unit/lesson/"index.html"
-            page=Page(path);count=page.count;weight+=page.weight
-            assert len(page.ids)==len(set(page.ids)),path
-            assert count["practice-card"]==3 and count["teaching-steps"]>=3,path
-            assert count["code"]==0 and count["math"]>=10,path
-            assert page.math_display>=10 and count["math"]==count["tex-source"],path
-            assert count["done-check"]==1 and count["chapter-toc"]==1,path
-            ids += [id for id in page.ids if id.startswith("work-")]
-            total.update(count)
+            folder=ROOT/unit/lesson
+            page=Page(folder/"index.html");weight+=page.weight
+            assert page.count["practice-card"]==0 and page.count["lesson-path"]==1
+            assert page.count["done-check"]==1 and "concept" in page.ids
+            fp=Page(folder/"formulas/index.html")
+            assert fp.count["math"]>=3 and fp.count["practice-card"]==0
+            pp=Page(folder/"practice/index.html")
+            assert pp.count["practice-card"]==3 and pp.count["teaching-steps"]>=3
+            assert pp.count["math"]>=10 and pp.count["done-check"]==0
+            ids += [i for i in pp.ids if i.startswith("work-")]
+            for path in folder.rglob("index.html"):
+                part=Page(path);count=part.count
+                assert len(part.ids)==len(set(part.ids)),path
+                assert count["code"]==0 and count["math"]==count["tex-source"]==count["katex"],path
+                assert part.math_display==count["katex-display"],path
+                total.update(count)
     assert weight==100 and len(ids)==len(set(ids))==36
     assert total["practice-card"]==36 and total["visual-chart"]==6 and total["calc"]==3
     assert total["mfrac"]>100 and total["msqrt"]>0 and total["msup"]>100
+    assert total["math"]==309
     assert Page(ROOT/"practice/index.html").count["link-list"]==12
     assert Page(ROOT/"tools/index.html").count["resource-grid"]==2
-    assert (ROOT/"math.woff2").read_bytes()[:4]==b"wOF2"
-    assert "Bitstream" in (ROOT/"math-font-LICENSE.txt").read_text()
+    assert len(list((ROOT/"katex/fonts").glob("*.woff2")))==20
+    assert all(x.read_bytes()[:4]==b"wOF2" for x in (ROOT/"katex/fonts").glob("*.woff2"))
+    assert "MIT" in (ROOT/"katex/LICENSE.txt").read_text()
+    assert "SIL OPEN FONT LICENSE" in (ROOT/"katex/FONT-LICENSE.txt").read_text()
     # Independent arithmetic for representative new derivations and retained
     # answers across all 12 modules. These are original inputs, not private data.
     assert isclose(1-.88**40,.993984013043)
@@ -63,9 +75,9 @@ def run():
     multiplier=Fraction(12,10)/average
     assert average==Fraction(28,25) and multiplier==Fraction(15,14)
     assert 112000*multiplier==120000==112000/(1/multiplier)
-    assert "rate-level" in Page(ROOT/"ratemaking/rating/index.html").ids
+    assert "rate-level" in Page(ROOT/"ratemaking/rating/rate-level/index.html").ids
     assert isclose((1.645/.05)**2*(1+.6**2),1472.0776)
     assert (3*800+4*600)/7==4800/7 and (15*3+7)/16==3.25
-    print(f"20 actual course pages, 12 reviewed modules, 36 original problems, {total['math']} static MathML expressions with TeX source, 6 labs and 3 calculators verified.")
+    print(f"54 actual course pages, 12 reviewed modules, 36 original problems, {total['math']} static KaTeX expressions with accessible MathML and TeX source, 6 labs and 3 calculators verified.")
 
 if __name__=="__main__":run()

@@ -5,8 +5,17 @@ const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fal
 const put=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}};
 const weights={"frequency":10,"severity":10,"contract":10,"aggregate":10,"simulation":5,"mle":10,"fit":5,"bayes":10,"utility":5,"rating":10,"limited":5,"buhlmann":10};
 const modulePaths={frequency:'models/frequency/',severity:'models/severity/',contract:'models/contract/',aggregate:'models/aggregate/',simulation:'models/simulation/',mle:'inference/mle/',fit:'inference/fit/',bayes:'inference/bayes/',utility:'ratemaking/utility/',rating:'ratemaking/rating/',limited:'credibility/limited/',buhlmann:'credibility/buhlmann/'};
-const anchors={normal:modulePaths.severity+'#normal','fit-lab':modulePaths.fit+'#fit-lab',lab:'tools/',visuals:'tools/',practice:'practice/',sprint:'revision/#sprint',references:'revision/#references',...Object.fromEntries(Object.keys(modulePaths).flatMap(key=>[[key,modulePaths[key]],['p-'+key,modulePaths[key]+'#p-'+key],...[1,2,3].map(i=>['work-'+key+'-'+i,modulePaths[key]+'#work-'+key+'-'+i])])), 'claim-calc':modulePaths.contract+'#claim-calc','beta-calc':modulePaths.bayes+'#beta-calc','cred-calc':modulePaths.limited+'#cred-calc','chart-lambda':modulePaths.frequency+'#chart-lambda','chart-deductible':modulePaths.contract+'#chart-deductible','chart-normal-z':modulePaths.severity+'#chart-normal-z','chart-successes':modulePaths.bayes+'#chart-successes','chart-cred-k':modulePaths.limited+'#chart-cred-k'};
-function oldAnchor(){if(document.body.dataset.page!=='landing')return;const hash=location.hash.slice(1);if(Object.hasOwn(anchors,hash))location.replace(new URL(anchors[hash],new URL(location.hostname==="learn.light-year.space"?"/non-life/":"/learn/non-life/",location.origin)));}
+const specials={normal:modulePaths.severity+'normal/#normal',prediction:modulePaths.bayes+'prediction/#prediction','rate-level':modulePaths.rating+'rate-level/#rate-level'};
+const labs={'fit-lab':'fit','claim-calc':'contract','beta-calc':'bayes','cred-calc':'limited','chart-lambda':'frequency','chart-deductible':'contract','chart-normal-z':'severity','chart-successes':'bayes','chart-cred-k':'limited'};
+const anchors={...specials, ...Object.fromEntries(Object.entries(labs).map(([id,key])=>[id,modulePaths[key]+'lab/#'+id])), modules:'chapters/#modules',lab:'tools/',visuals:'tools/',practice:'practice/',sprint:'revision/#sprint',references:'revision/#references',...Object.fromEntries(Object.keys(modulePaths).flatMap(key=>[[key,modulePaths[key]],['p-'+key,modulePaths[key]+'practice/#p-'+key],...[1,2,3].map(i=>['work-'+key+'-'+i,modulePaths[key]+'practice/#work-'+key+'-'+i])]))};
+function oldAnchor(){
+ const hash=location.hash.slice(1);
+ if(!hash||document.getElementById(hash))return;
+ const module=document.body.dataset.module;
+ let target=anchors[hash];
+ if(module&&['formulas','practice','visual','calculator'].includes(hash))target=modulePaths[module]+(hash==='visual'||hash==='calculator'?'lab':hash)+'/#'+hash;
+ if(target)location.replace(new URL(target,new URL(location.hostname==="learn.light-year.space"?"/non-life/":"/learn/non-life/",location.origin)));
+}
 oldAnchor();
 window.addEventListener("hashchange",oldAnchor);
 const lang=$("#language");

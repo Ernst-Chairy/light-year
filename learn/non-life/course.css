@@ -127,3 +127,86 @@ footer.shell{margin-top:45px}
 @media(max-width:355px){.shell{width:calc(100% - 24px)}.toplinks>a{display:none}.course-nav{gap:0 10px}.practice-card{padding:11px}.solution-body{padding:9px 6px}.equation{padding:8px 6px}}
 
 math[display="inline"]{font-size:1.025em;vertical-align:baseline;white-space:nowrap}
+
+/* Readable course, December 29: navigation and lessons are distinct pages.
+   KaTeX supplies static visual typography and semantic MathML. */
+:root{--reading-width:790px}
+a:hover,button:hover,.course-nav a:hover,.breadcrumbs a:hover,.text-link:hover{color:var(--blue)}
+.eyebrow,.page-intro .eyebrow{color:#9fbbd9}
+.landing .overview-layout{display:block;padding:18px 0 6px}
+.landing .page-intro h1,.reader .page-intro h1,html[lang=zh-CN] .landing .page-intro h1,html[lang=zh-CN] .reader .page-intro h1{font-size:clamp(1.85rem,4vw,3rem);line-height:1.24;margin:.12em 0 .25em;letter-spacing:-.025em}
+.landing .lede,.reader .lede{font-size:1rem;line-height:1.7;max-width:720px;margin:0}
+.landing>section.curriculum{padding-top:16px}
+.landing .curriculum h2{font-size:1.25rem;margin:0 0 10px}
+.landing .unit-grid{margin:0;gap:12px}
+.landing .unit-card{padding:20px;gap:1px;transition:border-color .15s,background .15s;min-height:183px}
+.landing .unit-card:hover{border-color:#86b5d8;background:#192943;color:var(--text)}
+.unit-card .unit-open{font-weight:600;font-size:.86rem;color:var(--blue);margin-top:auto}
+.unit-card .unit-line{width:100%;display:flex;justify-content:space-between}
+.unit-card .unit-weight{color:#a9d2e9}
+.unit-card .note{margin:0 0 5px}
+.overview-links{margin:18px 0 10px;color:var(--blue);font-size:.92rem}
+.directory-progress{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;border:1px solid var(--line);padding:14px 17px;border-radius:12px}
+.directory-progress .eyebrow,.directory-progress .note,.directory-progress p{margin:0}
+.directory-progress .metric{display:flex;gap:8px;align-items:baseline}
+.directory-progress .metric strong{font-size:1.1rem}
+.directory-progress progress{width:100px;height:8px}
+.directory-progress .note{display:none}
+.directory-progress #reset{font-size:.83rem;min-height:36px;margin-left:auto}
+.reader{max-width:var(--reading-width);font-size:1.065rem;line-height:1.86}
+.reader .page-intro{padding:14px 0 18px}
+.reader .lesson-path{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:6px}
+.lesson-path a{font-size:.84rem;line-height:1.4;padding:8px 12px;color:#c5d5e7;min-height:37px;border-radius:7px;display:flex;align-items:center;border:1px solid transparent}
+.lesson-path a.current{border-color:#395c7f;background:#18314c;color:#e9f5ff}
+.lesson-path a:hover{background:#19283f;border-color:#385676;color:var(--blue)}
+.reader .lesson-section{padding:25px 0 27px;border:0}
+.reader .lesson-section h2{font-size:1.4rem;line-height:1.4;margin:0 0 18px;color:#f5f7ff}
+.reader .lesson-section p{margin:0 0 17px}
+.reader .lesson-section h3{font-size:1.2rem;line-height:1.5}
+.reader .lesson-section .lead-question{border-color:#80b1d2;background:#132238;padding:15px 18px;margin-bottom:25px}
+.reader .formula-list{display:block;margin:15px 0}
+.reader .formula-list>div{border:0;border-bottom:1px solid #23344c;padding:17px 0 10px;margin:0}
+.reader .formula-list>div:last-child{border-bottom:0}
+.reader .formula-list p{font-size:1.02rem;font-weight:600;line-height:1.6;color:#dfe9f4;margin:0}
+.reader .equations{display:block;margin:11px 0 19px;max-width:100%;min-width:0}
+.reader .equation{display:block;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;background:transparent;border:0;border-radius:0;line-height:1.6;padding:7px 2px;margin:5px 0 9px;scrollbar-color:#52677f transparent}
+.reader .equation .katex-display{min-width:max-content;margin:.45em 0;padding:.24em .1em;text-align:center;overflow:visible}
+.reader .katex{font-size:1.05em;color:#f0f4fc;line-height:1.2}
+.reader .equation .katex{font-size:1.22em;line-height:1.25}
+.reader .katex-mathml math{font-size:inherit;min-width:0;width:auto;margin:0;white-space:normal}
+.reader .equation:focus-visible{outline:2px solid var(--blue)}
+.reader .teaching-steps{gap:24px;margin:20px 0 28px}
+.reader .teaching-steps>li{padding:0 0 17px 36px;border-color:#24334a}
+.reader .teaching-steps>li::before{color:#d7ecff;border-color:#4c7293;background:#19324d}
+.reader .teaching-steps p{font-size:1.03rem;line-height:1.85}
+.reader .work-grid{display:block;margin:12px 0}
+.reader .practice-card{padding:24px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.reader .practice-card:last-child{border-bottom:0}
+.reader .practice-card>small{color:#9db8d5}
+.reader .practice-card h4{font-size:1.32rem}
+.reader .practice-card details{background:none;border:0;border-radius:0;margin-top:22px}
+.reader .practice-card summary{padding:12px 15px;color:var(--blue);background:#15283d;border:1px solid #2e4d69;border-radius:8px}
+.reader .solution-body{padding:22px 0 0}
+.reader .solution-result{margin-top:20px;padding:16px;border:0;border-left:3px solid #78b2cb;background:#142b38;border-radius:0 7px 7px 0}
+.reader .solution-result output{font:500 1.04rem/1.8 var(--reading);white-space:normal;overflow-wrap:anywhere}
+.reader .tip strong,.reader .priority-link,.reader .knowledge-link{color:var(--blue)}
+.reader .knowledge-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.reader .next-lesson{border-top:1px solid var(--line);padding:18px 0;color:var(--blue);font-weight:600}
+.reader .review-card{padding:16px 18px;border-radius:9px;background:#121f31}
+.reader-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px 0;border-top:1px solid var(--line);color:var(--blue);font-size:.9rem}
+.reader .ks-formulas>div{display:block}
+.reader .ks-formulas>div>.equations{margin-top:10px}
+@media(max-width:650px){
+ .landing .overview-layout{padding:12px 0 2px}.landing .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .landing .unit-card{padding:12px;min-height:0}.landing .unit-card h3{font-size:1.04rem;line-height:1.35}
+ .landing .unit-card p{font-size:.78rem;line-height:1.5;margin-bottom:7px}
+ .unit-card .unit-open{font-size:.77rem}.unit-card .note{display:none}
+ .reader{font-size:1rem;line-height:1.8}.reader .page-intro{padding:9px 0 13px}
+ .reader .lesson-section{padding:19px 0}.reader .lesson-section h2{font-size:1.25rem}
+ .reader .lesson-path{gap:3px}.lesson-path a{font-size:.76rem;padding:6px 9px}
+ .reader .teaching-steps{gap:20px}.reader .teaching-steps>li{padding-left:26px}.reader .teaching-steps p{font-size:1rem}
+ .reader .equation .katex{font-size:1.14em}.reader .equation{padding:5px 1px}
+ .reader .practice-card{padding:18px 0}.reader .solution-body{padding-top:16px}
+ .directory-progress{gap:8px}.directory-progress #reset{margin-left:0}
+}
+.reader .step-heading{font-size:1.08rem;line-height:1.45;margin:0 0 10px;color:#f2f5fb;font-weight:650}

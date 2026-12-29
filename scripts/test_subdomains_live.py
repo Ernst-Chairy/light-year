@@ -45,20 +45,31 @@ def main():
         if chosen is None: chosen=next(iter(assets.assets),fallback)
         fetch(host,chosen)
         print(f"{host}: retained hostname, 200, routing header and public asset OK")
-    fetch("learn","/non-life/",marker="module-directory",expected_type="text/html")
+    fetch("learn","/non-life/",marker="unit-card",expected_type="text/html")
     groups={"models":["frequency","severity","contract","aggregate","simulation"],"inference":["mle","fit","bayes"],"ratemaking":["utility","rating"],"credibility":["limited","buhlmann"]}
+    labs={"frequency","severity","contract","fit","bayes","limited"}
+    checks=[]
     for group,lessons in groups.items():
-        fetch("learn",f"/non-life/{group}/",marker="category-card",expected_type="text/html")
+        checks.append((f"/non-life/{group}/","category-card"))
         for lesson in lessons:
-            body=fetch("learn",f"/non-life/{group}/{lesson}/",marker="<math",expected_type="text/html")
-            assert body.count('class="practice-card card"')==3
-            a=Assets();a.feed(body)
-            assert any("course.css" in asset for asset in a.assets)
-    for index in ("practice","tools","revision"):
-        fetch("learn",f"/non-life/{index}/",expected_type="text/html")
-    fetch("learn","/non-life/math.woff2")
+            base=f"/non-life/{group}/{lesson}/"
+            checks += [(base,'id="concept"'),(base+"formulas/","katex-html"),(base+"practice/","practice-card")]
+            if lesson in labs:checks.append((base+"lab/","visual-chart"))
+    checks += [("/non-life/models/severity/normal/","normal-section"),("/non-life/inference/bayes/prediction/","teaching-steps"),("/non-life/ratemaking/rating/rate-level/","teaching-steps")]
+    checks += [(f"/non-life/{index}/",marker) for index,marker in (("chapters","module-directory"),("practice","link-list"),("tools","resource-grid"),("revision",'id="sprint"'))]
+    from concurrent.futures import ThreadPoolExecutor
+    def check(pair):
+        route,marker=pair
+        body=fetch("learn",route,marker=marker,expected_type="text/html")
+        if route.endswith("/practice/") and route.count("/")>3: assert body.count('class="practice-card card"')==3,route
+        a=Assets();a.feed(body);assert any("course.css" in asset for asset in a.assets),route
+    with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(check,checks))
+    fetch("learn","/non-life/katex/katex.min.css")
+    fetch("learn","/non-life/katex/fonts/KaTeX_Main-Regular.woff2")
+    fetch("learn","/non-life/katex/fonts/KaTeX_Math-Italic.woff2")
     fetch("learn","/non-life/course.css")
     fetch("learn","/non-life/course.js")
+    print("learn: all 54 reading/course routes and representative local KaTeX assets OK")
     fetch("learn","/japanese/",marker="kana-grid",expected_type="text/html")
     fetch("learn","/japanese/course.css")
     fetch("learn","/japanese/course.js")
@@ -89,25 +100,26 @@ def main():
             assert page.locator(".course-card.planned a").count()==0
             page.locator("#open-course").click()
             page.wait_for_url("https://learn.light-year.space/non-life/")
-            assert page.locator(".course:visible").count()==12
+            assert page.locator(".course:visible").count()==0 and page.locator(".unit-card").count()==4
             assert page.locator(".practice-card,.visual-chart").count()==0
-            page.locator('.unit-card a[href$="models/"]').click()
+            page.locator('a.unit-card[href$="models/"]').click()
             page.wait_for_url("https://learn.light-year.space/non-life/models/")
             page.locator('.category-card a[href$="frequency/"]').click()
             page.wait_for_url("https://learn.light-year.space/non-life/models/frequency/")
-            assert page.locator(".practice-card").count()==3
-            assert page.locator("math mfrac").count()>0
+            assert page.locator(".practice-card").count()==0
+            page.locator('.lesson-path a[href$="/lab/"]').click()
             before=page.locator("#chart-lambda-out").inner_text()
             page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
             assert page.locator("#chart-lambda-out").inner_text()!=before
             page.goto("https://learn.light-year.space/non-life/models/contract/#calculator")
+            page.wait_for_url("https://learn.light-year.space/non-life/models/contract/lab/#calculator")
             page.locator("#claim-calc button").click()
             assert page.locator("#claim-out").inner_text()=="600.00"
             assert urlsplit(page.url).hostname=="learn.light-year.space"
             page.goto("https://learn.light-year.space/non-life/#fit-lab")
-            page.wait_for_url("https://learn.light-year.space/non-life/inference/fit/#fit-lab")
+            page.wait_for_url("https://learn.light-year.space/non-life/inference/fit/lab/#fit-lab")
             assert page.locator("#ks-d").inner_text()=="0.22"
-            page.goto("https://learn.light-year.space/non-life/inference/bayes/")
+            page.goto("https://learn.light-year.space/non-life/inference/bayes/prediction/")
             page.evaluate("document.fonts.ready")
             assert page.locator("#prediction math mfrac").count()>4
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
