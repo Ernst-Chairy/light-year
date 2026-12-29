@@ -875,5 +875,59 @@
     "Business English",
     "Stakeholder coordination"
   ]
+},
+{
+  "id": "beke-risk-business-analysis-2027",
+  "company": [
+    "贝壳找房",
+    "BEKE (Ke Holdings)"
+  ],
+  "title": [
+    "风险管理与商业分析",
+    "Risk management and business analysis"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T03:20:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "location": [
+    "北京；国内经营风险研究，无海外派驻承诺",
+    "Beijing; domestic operating-risk research, no overseas assignment stated"
+  ],
+  "degree": [
+    "2027届秋招，全职，本科及以上，专业不限，2026年9月至2027年8月毕业",
+    "Full-time 2027 graduate campaign, bachelor’s degree or higher, any major, graduation September 2026–August 2027"
+  ],
+  "work": [
+    "从商业模式与流程识别经营、舞弊风险，使用定量分析、业务调研和专家访谈查找成因，形成管理建议；与团队推进风控体系数字化、治理方案及效果评估。",
+    "Identify operating and fraud risks in business models and processes, investigate causes through quantitative analysis, business research and expert interviews, develop recommendations and help implement and evaluate digital risk-governance measures."
+  ],
+  "requirements": [
+    "商业敏感度、结构化独立研究、定性与定量判断；熟练使用主流AI工具进行资料检索、深度研究和数据分析；学习能力、沟通与职业操守。英文海外行业研究／专家访谈、AI辅助应用开发或业务自动化实践均为加分项。",
+    "Commercial insight, independent structured research, qualitative and quantitative judgement, and fluency with mainstream AI tools for research, data analysis and complex problems; curiosity, communication and professional integrity. English-language international sector research/interviews and AI-assisted application development or workflow automation are advantages."
+  ],
+  "caveat": [
+    "不是重数学量化交易岗位，也未承诺海外派驻。可用真实流程风险研究、可复现数据分析和AI辅助自动化成果证明能力；必须能解释证据、验证输出，不能将单纯AI代写冒充独立研究。具体薪酬、入职时间、截止未披露。",
+    "This is operating-risk and commercial research, not quantitative trading or an overseas placement. Demonstrate independently understood, reproducible evidence, risk analysis and AI-assisted workflow work; do not present AI-generated content as unaudited personal research. Compensation, start date and closing date are undisclosed."
+  ],
+  "url": "https://campuske.zhiye.com/campus/detail?jobAdId=204bfcc0-ed33-43ac-9dda-2b01fb96d50b",
+  "evidence": "https://campuske.zhiye.com/campus/detail?jobAdId=204bfcc0-ed33-43ac-9dda-2b01fb96d50b",
+  "evidence_note": [
+    "雇主2027实际招聘列表与J73461详情显示全职、北京、本科、明确毕业窗口、立即投递；海外英文研究及Vibe Coding由原JD列为加分项，不是强制资格。",
+    "The current employer list and J73461 detail showed full-time Beijing campus recruitment, bachelor’s eligibility, the graduation window and Apply. International English research and vibe-coding experience are explicitly bonuses, not mandatory qualifications."
+  ],
+  "skills": [
+    "Commercial analysis",
+    "Operating risk",
+    "Fraud risk research",
+    "Qualitative and quantitative research",
+    "AI tools",
+    "Workflow automation",
+    "English"
+  ]
 }
 ]
