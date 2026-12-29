@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — The parliamentary purse and the vote
+
+- Added four source-linked chronicle entries on British suffrage reform in 1867 and 1884–85, the People’s Budget of 1909–10, and the Parliament Act 1911; the seventh bilingual dossier distinguishes electorate, seat allocation, fiscal authority and general legislative power through 1928. Includes the 1911 Act as originally enacted and separate parliamentary history sources. The atlas now has 59 entries and seven dossiers; no mod mechanics or DNS changes.
+
 ## 2026-12-29 — Five worlds, five environmental limits
 
 - Added the Solar Atlas surface-environment explorer for Earth, Moon, Mars, Venus and Titan, with switchable pressure (logarithmic), gravity and temperature axes, a world detail selector, a source-labelled reference table and original bilingual explanations. The lunar exosphere is not plotted as an invented pressure; temperature definitions and settlement limits are explicit. All earlier science and exploration entries are preserved.

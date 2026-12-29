@@ -4,7 +4,7 @@ A static, bilingual historical atlas (1789–1939), separate from the playable V
 
 ## Second edition · December 2026
 
-The chronicle now includes 55 source-linked historical records across six eras, with six long-form dossiers connecting finance and representation, citizenship, labor and insurance, infrastructure and empire, East Asian state-building, and the institutions of peace. The expanded record includes Haiti, Ireland, Ottoman reform, Egypt, Ethiopia, Australia, Mexico, and the social history of industrial society. Facts and institutional interpretations are labeled separately.
+The chronicle now includes 59 source-linked historical records across six eras, with seven long-form dossiers connecting finance and representation, citizenship, labor and insurance, infrastructure and empire, East Asian state-building, the institutions of peace, and the British struggle over representation and fiscal authority (1832–1928). The expanded record includes Haiti, Ireland, Ottoman reform, Egypt, Ethiopia, Australia, Mexico, and the social history of industrial society. Facts and institutional interpretations are labeled separately.
 
 - `index.html`: full Chinese chronicle and dossiers, bilingual text via `data-en`, no JS required to read or open dossier disclosures.
 - `atlas.css`: responsive independent layout; system fonts and no third-party assets.

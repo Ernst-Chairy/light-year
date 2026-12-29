@@ -32,5 +32,8 @@ controls['#reset'].trigger('click');assert.equal(visible(),entries.length);
 controls['#search'].value='Meiji';controls['#search'].trigger('input');assert(visible()>0&&visible()<entries.length);
 controls['#language'].trigger('click');assert.equal(document.documentElement.lang,'en');assert.equal(trans[0].textContent,'All');assert.equal(storage['light-year.language'],'en');
 location.hash='#d03';listeners.hashchange();assert(dossiers.find(x=>x.dataset.id==='d03').open);
+location.hash='#d07';listeners.hashchange();assert(dossiers.find(x=>x.dataset.id==='d07').open);
+controls['#search'].value='People’s Budget';controls['#search'].trigger('input');assert.equal(visible(),1);
+location.hash='#e59';listeners.hashchange();assert.equal(visible(),entries.length);assert(entries.find(x=>x.dataset.id==='e59').scrolled);
 location.hash='#e47';listeners.hashchange();assert.equal(visible(),entries.length);assert(entries.find(x=>x.dataset.id==='e47').scrolled);
 console.log('Filter intersection, search, locale persistence, dossier disclosure, and related timeline navigation passed.');
