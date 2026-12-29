@@ -25,7 +25,7 @@ assert.equal(originPath('learn','/learn/non-life/'),'/learn/non-life/');
 assert.equal(originPath('learn','/portal.css'),'/learn/portal.css');
 assert.equal(originPath('learn','/portal.js'),'/learn/portal.js');
 assert.equal(originPath('learn','/learn/portal.js'),'/learn/portal.js');
-for (const path of ['/english/','/learn/english/','/unknown.js','/learn/non-life/secret.json','/non-life/private.html','/non-life/%2e%2e/','/blog/','/learn/private/'])
+for (const path of ['/english/private.html','/learn/english/secret.json','/unknown.js','/learn/non-life/secret.json','/non-life/private.html','/non-life/%2e%2e/','/blog/','/learn/private/'])
   assert.equal(originPath('learn',path),null,path);
 for (const key of ['journal','projects','explore','universe','epoch']) {
   assert.equal(originPath(key,'/non-life/'),null);
@@ -55,3 +55,14 @@ assert.equal(originPath('learn','/japanese/private.json'),null);
 assert.equal(originPath('learn','/japanese/%2e%2e/'),null);
 for (const key of ['journal','projects','explore','universe','epoch']) assert.equal(originPath(key,'/japanese/'),null);
 console.log('All subdomain routing, path restrictions and cross-collection link tests passed.');
+
+for (const path of ['/english/','/english/course.css','/english/course.js','/english/index.html']) {
+  assert.equal(originPath('learn',path),'/learn'+path);
+  assert.equal(originPath('learn','/learn'+path),'/learn'+path);
+}
+assert.equal(originPath('learn','/english'),'/learn/english/');
+assert.equal(originPath('learn','/learn/english'),'/learn/english/');
+assert.equal(visitorUrl('/learn/english/index.html','https://www.light-year.space/'),'https://learn.light-year.space/english/');
+assert.equal(visitorUrl('/learn/english/#practice','https://www.light-year.space/'),'https://learn.light-year.space/english/#practice');
+assert.equal(originPath('learn','/english/%2e%2e/'),null);
+for (const key of ['journal','projects','explore','universe','epoch']) assert.equal(originPath(key,'/english/'),null);

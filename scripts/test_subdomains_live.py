@@ -50,7 +50,10 @@ def main():
     fetch("learn","/japanese/",marker="kana-grid",expected_type="text/html")
     fetch("learn","/japanese/course.css")
     fetch("learn","/japanese/course.js")
-    print("learn: both pretty course paths and exact child assets OK")
+    fetch("learn","/english/",marker="quiz-progress",expected_type="text/html")
+    fetch("learn","/english/course.css")
+    fetch("learn","/english/course.js")
+    print("learn: three pretty course paths and exact child assets OK")
     if options.browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
@@ -88,7 +91,15 @@ def main():
             assert page.locator(".kana-cell b").first.inner_text()=="ア"
             page.locator("#answers button").nth(1).click()
             assert page.locator("#answers .correct").count()==1
+            page.goto("https://learn.light-year.space/")
+            page.locator("#open-english").click()
+            page.wait_for_url("https://learn.light-year.space/english/")
+            assert page.locator(".lesson").count()==3
+            page.locator("#answers button").nth(1).click()
+            assert page.locator("#answers .correct").count()==1
+            assert page.locator("#quiz-progress").get_attribute("value")=="1"
+            page.locator("#quiz-restart").click()
             browser.close()
-            print("Live journal filter, Learn calculator and Japanese practice browser checks passed")
+            print("Live journal filter, Learn calculator, Japanese and English practice browser checks passed")
 
 if __name__=="__main__": main()

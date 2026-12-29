@@ -23,7 +23,7 @@ try:
     catalog=[p for p in all_catalog if not p.get("revision_pending")]
     revisions=[p for p in all_catalog if p.get("revision_pending")]
     blog_posts=[p for p in catalog if not p.get("series")]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -233,7 +233,7 @@ try:
     # Project pages need actual interaction tests, not merely an HTTP 200.
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/learn/japanese/","/explore/","/projects/","/about/"]:
+        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/explore/","/projects/","/about/"]:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
@@ -315,8 +315,8 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
     page.goto(url+"/learn/")
-    assert page.locator(".course-card[data-status=available]").count()==2
-    assert page.locator(".course-card.planned").count()>=5
+    assert page.locator(".course-card[data-status=available]").count()==3
+    assert page.locator(".course-card.planned").count()>=4
     assert page.locator(".course-card.planned a").count()==0
     assert page.locator("#roadmap").is_visible()
     assert page.locator("#open-course").get_attribute("href")=="/learn/non-life/"
@@ -390,7 +390,32 @@ try:
     page.locator("#quiz-restart").click()
     assert page.locator("#quiz-progress").get_attribute("value")=="0"
     assert page.locator("#quiz-next").is_disabled()
+    page.goto(url+"/learn/")
+    assert page.locator("#open-english").get_attribute("href")=="/learn/english/"
+    page.locator("#open-english").click()
+    page.wait_for_url("**/learn/english/")
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
+    assert page.locator(".lesson").count()==3
+    assert page.locator(".route").count()==4
+    page.locator(".task summary").first.click()
+    assert page.locator(".task details[open]").count()==1
+    eanswers=page.locator("#answers button")
+    eanswers.nth(0).click()
+    assert "还差一点" in page.locator("#feedback").inner_text()
+    assert eanswers.nth(1).get_attribute("class")=="correct"
+    page.locator("#quiz-next").click()
+    page.reload()
+    assert page.locator("#quiz-progress").get_attribute("value")=="1"
     page.locator("#language").click()
+    for right in [0,2,3,0,1,2,3,1,3,0,2]:
+        eanswers.nth(right).click()
+        assert "Correct." in page.locator("#feedback").inner_text()
+        if page.locator("#quiz-next").is_enabled():page.locator("#quiz-next").click()
+    assert page.locator("#quiz-score").inner_text()=="Correct: 11"
+    assert page.locator("#quiz-progress").get_attribute("value")=="12"
+    page.locator("#quiz-restart").click()
+    assert page.locator("#quiz-progress").get_attribute("value")=="0"
+    assert page.locator("#quiz-next").is_disabled()
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert not errors, errors

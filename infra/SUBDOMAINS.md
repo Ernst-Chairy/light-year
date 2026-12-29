@@ -7,7 +7,7 @@ The previous `universe` and `epoch` entries were HTTP redirects. A narrowly rout
 | journal.light-year.space | /blog/ and dated articles |
 | explore.light-year.space | /explore/ and interaction pages |
 | projects.light-year.space | /projects/ |
-| learn.light-year.space | /learn/ catalogue; /non-life/ maps to /learn/non-life/; /japanese/ maps to /learn/japanese/ |
+| learn.light-year.space | /learn/ catalogue; /non-life/ maps to /learn/non-life/; /japanese/ maps to /learn/japanese/; /english/ maps to /learn/english/ |
 | universe.light-year.space | /universe/ |
 | epoch.light-year.space | /epoch/ |
 
@@ -33,4 +33,4 @@ The portal branch adds exact public course path `/non-life/`, mapping to `/learn
 
 Alternative if the owner prefers no edge Worker: provision a separate public GitHub repository + HTTPS Pages custom domain for each collection, then generate/synchronize public content from main via a tightly scoped deployment workflow. Avoid keeping duplicate manual copies.
 
-Japanese course routing uses exactly `/japanese/`, `/japanese/index.html`, `course.css` and `course.js` (and the corresponding `/learn/japanese/` origin paths). Unrelated assets and unpublished courses remain restricted. This code-only change does not modify DNS or hostname routes. The live smoke test checks both course paths.
+Japanese course routing uses exactly `/japanese/`, `/japanese/index.html`, `course.css` and `course.js` (and the corresponding `/learn/japanese/` origin paths). Unrelated assets and unpublished courses remain restricted. This code-only change does not modify DNS or hostname routes. The new English path uses the same exact per-course file restrictions, with no change to DNS or host routes. The live smoke test checks all three published course paths.
