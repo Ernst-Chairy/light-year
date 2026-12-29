@@ -94,6 +94,8 @@ try:
         first_top=page.locator(".journal-card:visible").first.bounding_box()["y"]
         assert first_top < 300,(width,first_top)
         assert page.locator(".filter-panel").bounding_box()["height"] < 105
+        if width >= 1120:
+            assert page.locator(".journal-list").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==2
     nav=page.locator(".blog-header nav a")
     assert nav.count()==4
     assert nav.nth(1).inner_text()=="博客"
