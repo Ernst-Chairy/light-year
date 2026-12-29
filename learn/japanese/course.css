@@ -110,3 +110,23 @@ body[data-section=japanese] .primary:hover,body[data-section=japanese] .primary:
  body[data-jp-page^=practice] .quiz progress{margin:6px 0}
  body[data-jp-page^=practice] .quiz-top{font-size:.77rem}
 }
+.schedule-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.schedule-timeline>div,.schedule-readings>div{display:grid;gap:.3rem;padding:.75rem;border:1px solid var(--line);background:#0c1728;border-radius:10px;min-width:0}
+.schedule-timeline time{font:600 clamp(1.05rem,3vw,1.6rem)/1.4 var(--ly-sans,system-ui);color:#a7d5d6;font-variant-numeric:tabular-nums}
+.schedule-timeline strong{font-size:1rem;font-weight:500;line-height:1.8}
+.schedule-timeline span,.schedule-readings span{font-size:.8rem;color:var(--muted)}
+.schedule-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.schedule-readings b{font-size:.88rem;color:#a7d5d6}.schedule-readings strong{font-size:1rem;font-weight:550;overflow-wrap:anywhere}
+.schedule-drill{background:#0c1728;border:1px solid var(--line);border-radius:12px;padding:1rem;min-width:0}
+.schedule-count{font-size:.88rem;color:var(--muted)}.schedule-task{font-size:1.2rem!important;font-weight:600;color:var(--ly-ink)!important;margin:.5rem 0 .8rem}
+.schedule-audio{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem}.schedule-audio label{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.schedule-audio button,.schedule-audio select,.schedule-options button{background:#15283d;color:#edf3f8;border:1px solid #607d965e;border-radius:8px;padding:.7rem .85rem;min-height:44px;font:inherit}
+.schedule-audio button:disabled,.schedule-options button:disabled{opacity:.8}.schedule-audio select{padding:.5rem}
+.schedule-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
+.schedule-options button{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.schedule-options .correct{background:#244744;border-color:#81c7bc}.schedule-options .incorrect{background:#4b3036;border-color:#c99a9e}
+#sch-transcript{border-left:2px solid #abc9d4;padding:.2rem .7rem;background:#16273a}
+#sch-transcript[hidden]{display:none}
+.schedule-lesson .kana-reading{font-size:.86rem!important;color:var(--muted)!important;line-height:1.6}
+#sch-feedback{min-height:2.5rem;color:var(--ly-ink)}.schedule-drill .jp-pager{margin:.6rem 0 0}
+@media(max-width:670px){.schedule-timeline{grid-template-columns:1fr}.schedule-timeline>div{grid-template-columns:4rem minmax(0,1fr);align-items:center;gap:.35rem .65rem}.schedule-timeline>div span{grid-column:2}.schedule-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule-drill{padding:.75rem}.schedule-options button{font-size:.88rem;padding:.65rem .35rem}}

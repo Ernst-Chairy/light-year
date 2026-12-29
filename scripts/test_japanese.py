@@ -14,7 +14,7 @@ class Inspect(HTMLParser):
   if a.get('lang')=='ja':self.lang.append(tag)
   if a.get('id')=='quiz':self.quiz.append(a.get('data-quiz','starter'))
 
-assert len(pages)==11 and len(LESSONS)==5
+assert len(pages)==12 and len(LESSONS)==6
 for slug,(zh,en,body) in pages.items():
  path=OUT/slug/'index.html';t=path.read_text()
  i=Inspect();i.feed(t)
@@ -33,11 +33,11 @@ for slug,(zh,en,body) in pages.items():
 root=(OUT/'index.html').read_text()
 assert 'id="kana-grid"' not in root and 'id="quiz"' not in root and 'class="lesson"' not in root
 assert root.count('class="jp-directory-card"')==4
-assert (OUT/'lessons/index.html').read_text().count('class="jp-directory-card"')==5
+assert (OUT/'lessons/index.html').read_text().count('class="jp-directory-card"')==6
 js=(OUT/'course.js').read_text()
 assert "'light-year.japanese.v1'" in js and "'light-year.japanese.grammar.v1'" in js
 assert "const q=grammar?grammarQuestions:starterQuestions" in js
 assert "location.replace(prefix+target[0]+target[1])" in js
 assert 'max="12"' in (OUT/'practice/index.html').read_text()
 assert 'max="8"' in (OUT/'practice/grammar/index.html').read_text()
-print('11 Japanese pages, 5 lessons, separate 12+8 quizzes, kana, source fragments and bookmark compatibility passed.')
+print('12 Japanese pages, 6 lessons, separate 12+8 quizzes, kana, source fragments and bookmark compatibility passed.')
