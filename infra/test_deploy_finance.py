@@ -5,7 +5,8 @@ import deploy_finance as d
 
 ZONE="/zones/z"
 ROUTES=[{"pattern":"learn.light-year.space/*","script":"previous-worker"}]
-RECORD={"name":d.HOST,"type":"CNAME","content":"ernst-chairy.github.io","proxied":True,"id":"new-dns"}
+RECORD={"name":d.HOST,"type":"CNAME","content":"www.light-year.space","proxied":True,"id":"new-dns"}
+SIBLING={"name":"learn."+d.DOMAIN,"type":"CNAME","content":"www.light-year.space","proxied":True}
 ROUTE={"pattern":d.PATTERN,"script":d.SCRIPT,"id":"new-route"}
 
 def mock_api(routes=ROUTES, records=None, workers=None):
@@ -23,15 +24,24 @@ class TestFinanceDeployment(unittest.TestCase):
     def test_preflight_is_readonly(self):
         api,calls=mock_api()
         with patch.object(d,"cf",side_effect=api):
-            self.assertEqual(d.preflight("dns","scripts"),(ZONE,"/accounts/a/workers/scripts/"+d.SCRIPT))
+            self.assertEqual(d.preflight("dns","scripts",b"src"),(ZONE,"/accounts/a/workers/scripts/"+d.SCRIPT,False))
         self.assertTrue(all(x[0]=="GET" for x in calls))
     def test_refuse_conflicting_existing_state(self):
         for opts in ({"routes":[{"pattern":d.PATTERN,"script":"other"}]},
                      {"routes":[{"pattern":"*.light-year.space/*","script":"other"}]},
                      {"records":[RECORD]},{"workers":[{"id":d.SCRIPT}]}):
             api,calls=mock_api(**opts)
-            with patch.object(d,"cf",side_effect=api), self.assertRaises(AssertionError):d.preflight("dns","scripts")
+            with patch.object(d,"cf",side_effect=api),patch.object(d,"confirmed_source",return_value=False), self.assertRaises(AssertionError):d.preflight("dns","scripts",b"src")
             self.assertTrue(all(x[0]=="GET" for x in calls))
+    def test_reuse_only_exact_unattached_script(self):
+        api,calls=mock_api(workers=[{"id":d.SCRIPT}])
+        with patch.object(d,"cf",side_effect=api),patch.object(d,"confirmed_source",return_value=True):
+            self.assertEqual(d.preflight("dns","scripts",b"src"),(ZONE,"/accounts/a/workers/scripts/"+d.SCRIPT,True))
+        with patch.object(d,"cf",side_effect=api),patch.object(d,"confirmed_source",return_value=False),self.assertRaises(AssertionError):
+            d.preflight("dns","scripts",b"src")
+        api,calls=mock_api(routes=[{"pattern":"other.light-year.space/*","script":d.SCRIPT}],workers=[{"id":d.SCRIPT}])
+        with patch.object(d,"cf",side_effect=api),patch.object(d,"confirmed_source",return_value=True),self.assertRaises(AssertionError):
+            d.preflight("dns","scripts",b"src")
     def test_origin_failure_performs_no_writes(self):
         with patch.dict(d.os.environ,{"CLOUDFLARE_API_TOKEN":"dns","CLOUDFLARE_API_TOKEN_SCRIPTS":"script"}),patch.object(d,"origin_ready",return_value=False),patch.object(d,"cf") as cf,self.assertRaises(AssertionError):
             d.main()
@@ -40,11 +50,12 @@ class TestFinanceDeployment(unittest.TestCase):
         created={};writes=[];stored={}
         def api(method,path,token,body=None,content_type=None):
             if method=="GET" and path==ZONE+"/workers/routes":return []
+            if method=="GET" and path==ZONE+"/dns_records?name=learn."+d.DOMAIN:return [SIBLING]
             if method=="GET" and path.startswith(ZONE+"/dns_records?"):return []
             if method=="POST":
                 writes.append((method,path));p=json.loads(body)
                 if path.endswith("dns_records"):
-                    self.assertEqual(p["name"],d.HOST);stored.update(RECORD,comment=p["comment"]);return stored
+                    self.assertEqual(p["name"],d.HOST);self.assertEqual(p["content"],SIBLING["content"]);stored.update(RECORD,comment=p["comment"]);return stored
                 self.assertEqual(p,{"pattern":d.PATTERN,"script":d.SCRIPT});return ROUTE
             if method=="GET":return stored if "dns_records" in path else ROUTE
             if method=="DELETE":writes.append((method,path));return {}
