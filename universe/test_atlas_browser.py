@@ -81,7 +81,10 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(language,width,"Energy balance")
                 if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
                     out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                    page.evaluate("window.scrollTo(0,0)")
                     page.screenshot(path=str(out/f"solar-energy-{language}-{width}.png"),animations="disabled")
+                    page.locator(".energy-lab").screenshot(path=str(out/f"solar-energy-lab-{language}-{width}.png"),animations="disabled")
+                    page.locator(".energy-derivation").screenshot(path=str(out/f"solar-energy-derivation-{language}-{width}.png"),animations="disabled")
                     page.locator(".energy-comparison").screenshot(path=str(out/f"solar-energy-chart-{language}-{width}.png"),animations="disabled")
             page.locator("#language").click()
         assert page.locator("#energy-planet option:checked").inner_text()=="Earth"
