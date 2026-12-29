@@ -184,6 +184,19 @@ try:
     page.wait_for_url("**/fusheng-1900-two-edicts/en/")
     assert page.locator(".article-body").get_attribute("lang")=="en"
     assert "The north wind came slantwise" in page.locator(".article-body").inner_text()
+    page.goto(url+"/2026/12/30/fusheng-1900-the-measure-of-water/")
+    assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第七章")
+    assert "画完了" in page.locator(".article-body").inner_text()
+    assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1400 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
+    for width in (320,390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"The Measure of Water")
+    page.locator("#blog-language").click()
+    page.wait_for_url("**/fusheng-1900-the-measure-of-water/en/")
+    assert page.locator(".article-body").get_attribute("lang")=="en"
+    assert "Lu smiled and set down his pen." in page.locator(".article-body").inner_text()
+    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-old-world"]').count()==1
+    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-unwritten-pledge"]').count()==1
     page.goto(url+"/2026/12/29/the-city-and-fifteen-minutes/en/")
     assert page.locator(".article-body").get_attribute("lang")=="en"
     page.locator("#ride-demand").fill("125")
