@@ -27,3 +27,35 @@
   window.addEventListener('pageshow',render);window.addEventListener('storage',render);
   render();
 })();
+(() => {
+  'use strict';
+  const data=document.getElementById('finance-data');
+  if(!data)return;
+  const cases=JSON.parse(data.textContent),select=document.getElementById('fin-case');
+  const max=Math.max(...Object.values(cases).map(x=>x.summary.funding_gap));
+  const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+  const render=()=>{
+    const en=document.documentElement.lang==='en',c=cases[select.value],a=c.inputs[0],s=c.summary;
+    const counts=c.inputs.map(x=>x.units).join(' / ');
+    document.getElementById('fin-inputs').textContent=en?
+      `Units: ${counts}; unit price ${fmt.format(a.price_usd)}; landed unit cost ${fmt.format(a.landed_cost_usd)}; collection lag ${a.collection_lag_months} month(s).`:
+      `销量：${counts}；单价 ${fmt.format(a.price_usd)}；单位落地成本 ${fmt.format(a.landed_cost_usd)}；回款滞后 ${a.collection_lag_months} 月。`;
+    for(const k of ['operating_profit','funding_gap','receivables'])document.getElementById('fin-'+k).textContent=fmt.format(s[k]);
+    document.getElementById('fin-bars').replaceChildren(...c.rows.map(r=>{
+      const row=document.createElement('div');row.className='fin-bar';
+      const name=document.createElement('span');name.textContent='M'+r.month;
+      const track=document.createElement('div');track.className='fin-track';
+      const bar=document.createElement('div');bar.style.width=(max?Math.max(0,-r.cumulative_cash)/max*100:0)+'%';track.append(bar);
+      const value=document.createElement('strong');value.textContent=fmt.format(r.cumulative_cash);row.append(name,track,value);return row;
+    }));
+    const cols=['month','units','revenue','operating_profit','receipts','cash_out','cumulative_cash','receivables'];
+    document.getElementById('fin-rows').replaceChildren(...c.rows.map(r=>{
+      const tr=document.createElement('tr');
+      for(const k of cols){const td=document.createElement('td');td.textContent=fmt.format(r[k]);tr.append(td);}
+      return tr;
+    }));
+  };
+  select.addEventListener('change',render);
+  document.getElementById('language').addEventListener('click',render);
+  addEventListener('pageshow',render);addEventListener('storage',render);render();
+})();

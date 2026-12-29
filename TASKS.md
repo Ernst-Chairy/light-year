@@ -30,7 +30,8 @@
 - [x] Add Python/pandas lessons and reproducible local practice pack; verify the same project costs against SQLite.
 - [x] Extend Python practice to source-backed Southeast Asian macro comparison (64 actual observations) and transparent trade evidence-gap project.
 - [x] Publish Power BI practice: model, measures, risk dashboard, downloadable synthetic data and independent reference results; Desktop verification remains learner-side.
-- [ ] Extend the market project with legally reusable product-specific data and a conditional financial scenario.
+- [x] Extend the market project with a conditional six-month financial scenario; include month-end liquidity, one-variable sensitivity, independently reproducible Excel/Python.
+- [ ] Verify legally reusable product-specific trade data; never treat absent evidence as zero.
 - [ ] Add further Japanese listening, grammar and cross-skill practice when substantive; avoid claiming a complete JLPT course.
 - [x] Add and expand Career Compass: four independent paths, two interactive worked cases, six downloadable synthetic practice resources and in-memory evidence checklist (PRs #34–35).
 - [x] Provision and verify the dedicated Career host; retain the legacy route.
