@@ -120,6 +120,13 @@
       "source": "dossiers-haiti-sovereignty.fragment"
     },
     {
+      "slug": "dossiers/zollverein",
+      "zh": "关税同盟",
+      "en": "The Zollverein",
+      "parent": "dossiers",
+      "source": "dossiers-zollverein.fragment"
+    },
+    {
       "slug": "method",
       "zh": "阅读方法",
       "en": "Approach",
@@ -214,6 +221,9 @@
     "d07": "dossiers/parliamentary-power",
     "e60": "chronicle/restoration",
     "e61": "chronicle/restoration",
-    "d08": "dossiers/haiti-sovereignty"
+    "d08": "dossiers/haiti-sovereignty",
+    "e62": "chronicle/restoration",
+    "e63": "chronicle/nations",
+    "d09": "dossiers/zollverein"
   }
 }

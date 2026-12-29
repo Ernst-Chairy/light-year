@@ -282,7 +282,7 @@ try:
                 assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
             if row["slug"].startswith("dossiers/"):
                 assert page.locator(".dossier-num").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"chapter number must not wrap")
-            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty"):
+            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty","dossiers/zollverein"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=row["slug"].replace("/","-") or "home"
                 page.screenshot(path=str(out/f"epoch-{label}-{width}.png"),animations="disabled")
@@ -294,7 +294,7 @@ try:
     assert cover.evaluate("(img)=>img.complete && img.naturalWidth===718")
     page.locator('a.epoch-era-tile[href="/epoch/chronicle/restoration/"]').click()
     assert page.url.endswith("/epoch/chronicle/restoration/")
-    assert page.locator(".entry").count()==12
+    assert page.locator(".entry").count()==13
     page.goto(url+"/epoch/chronicle/")
     total_entries=page.locator(".entry").count()
     assert total_entries>=35 and page.locator(".entry:not([hidden])").count()==total_entries
@@ -317,7 +317,29 @@ try:
     assert 0<count<total_entries
     page.locator("#reset").click()
     page.goto(url+"/epoch/dossiers/")
-    assert page.locator(".epoch-era-tile").count()==8
+    assert page.locator(".epoch-era-tile").count()==9
+    page.locator('a.epoch-era-tile[href="/epoch/dossiers/zollverein/"]').click()
+    assert "A market before a nation?" in page.locator("h1").inner_text()
+    assert page.locator('.zoll-area-bar strong').all_inner_texts()==['420,301','447,507','492,621','510,628']
+    assert page.locator('.zoll-vote-bar strong').all_inner_texts()==['17','6','4','4','3','3','21']
+    for width in (320,390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"Zollverein dossier")
+        if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+            page.locator(".zoll-votes").screenshot(path=str(out/f"epoch-zollverein-votes-{width}.png"),animations="disabled")
+            page.locator(".zoll-settlement").screenshot(path=str(out/f"epoch-zollverein-settlement-{width}.png"),animations="disabled")
+    page.locator('#language').click()
+    assert "先有市场" in page.locator("h1").inner_text()
+    page.locator('#language').click()
+    page.locator('#d09 a[href$="#e62"]').click()
+    assert page.locator('#e62').is_visible()
+    page.goto(url+"/epoch/#e63")
+    page.wait_for_url("**/epoch/chronicle/nations/#e63")
+    assert page.locator('#e63 .lens').is_visible()
+    page.goto(url+"/epoch/#d09")
+    page.wait_for_url("**/epoch/dossiers/zollverein/#d09")
+    assert page.locator('#d09').is_visible()
+    page.goto(url+"/epoch/dossiers/")
     page.locator('a.epoch-era-tile[href="/epoch/dossiers/haiti-sovereignty/"]').click()
     assert "What price freedom?" in page.locator("h1").inner_text()
     assert page.locator('.epoch-debt-bar strong').all_inner_texts()==['1.5','1.6','1.7','1.8','2.4','3.0']
