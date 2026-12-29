@@ -24,8 +24,10 @@ jobs:
         run: |
           python epoch/test_atlas.py
           node epoch/test_atlas.mjs
-      - name: Check edge router mapping
-        run: node infra/subdomain-router.test.mjs
+      - name: Check edge router mapping and guarded host addition
+        run: |
+          node infra/subdomain-router.test.mjs
+          python infra/test_deploy_career.py
       - name: Install browser test dependency
         run: |
           python -m pip install playwright==1.51.0

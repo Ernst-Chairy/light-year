@@ -66,3 +66,18 @@ assert.equal(visitorUrl('/learn/english/index.html','https://www.light-year.spac
 assert.equal(visitorUrl('/learn/english/#practice','https://www.light-year.space/'),'https://learn.light-year.space/english/#practice');
 assert.equal(originPath('learn','/english/%2e%2e/'),null);
 for (const key of ['journal','projects','explore','universe','epoch']) assert.equal(originPath(key,'/english/'),null);
+
+// Career routes are explicit, not a generic path proxy or a private tracker.
+for (const path of ['/career/','/career/index.html','/career/career.css','/career/career.js'])
+  assert.equal(originPath('career',path),path);
+assert.equal(originPath('career','/career'),'/career/');
+assert.equal(originPath('career','/career.css'),'/career/career.css');
+assert.equal(originPath('career','/career.js'),'/career/career.js');
+assert.equal(originPath('career','/index.html'),'/career/index.html');
+for (const path of ['/career/private.json','/career/resumes/','/secret.js','/home/art/light-year.webp','/blog/posts.json','/lab/shared.js','/learn/','/.github/workflows/worker-deploy.yml','/career/%2e%2e/'])
+  assert.equal(originPath('career',path),null,path);
+assert.equal(visitorUrl('/career/#evidence','https://www.light-year.space/'),'https://career.light-year.space/#evidence');
+assert.equal(visitorUrl('/career/index.html','https://www.light-year.space/'),'https://career.light-year.space/');
+assert.equal(visitorUrl('/career','https://www.light-year.space/'),'https://career.light-year.space/');
+for (const key of ['journal','explore','projects','universe','epoch','learn'])
+  assert.equal(originPath(key,'/career/'),null);

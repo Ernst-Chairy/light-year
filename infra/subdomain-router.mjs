@@ -4,7 +4,7 @@ const DOMAIN = "light-year.space";
 const ORIGIN = "https://www." + DOMAIN;
 export const destinations = {
   journal: "/blog/", explore: "/explore/", projects: "/projects/",
-  learn: "/learn/", universe: "/universe/", epoch: "/epoch/"
+  learn: "/learn/", universe: "/universe/", epoch: "/epoch/", career: "/career/"
 };
 const shared = /^\/(?:home|lab|css|js|fancybox|favicon\.ico)\//;
 const journalPaths = /^\/(?:20\d\d\/|archives\/|tags\/|second-page\/)/;
@@ -12,11 +12,14 @@ const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
 const learnOriginPaths = /^\/learn\/(?:index\.html|portal\.css|portal\.js|learn\.css|learn\.js|(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?)?$/;
 const learnCoursePaths = /^\/(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?$/;
 
+const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
+
 function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
   if (key === "learn") return learnOriginPaths.test(path);
+  if (key === "career") return careerOriginPaths.has(path);
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
     (key === "explore" && explorePaths.test(path));
@@ -26,6 +29,13 @@ export function originPath(key, pathname) {
   if (/%(?:2e|2f|5c)/i.test(pathname)) return null;
   if (pathname === "/") return destinations[key];
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
+  if (key === "career") {
+    // The new subdomain is an exact public guide, never a private workbench.
+    if (pathname === "/home/star.svg") return pathname;
+    if (careerOriginPaths.has(pathname)) return pathname;
+    if (["/index.html","/career.css","/career.js"].includes(pathname)) return "/career" + pathname;
+    return null;
+  }
   if (shared.test(pathname)) return pathname;
   if (key === "learn") {
     // Only the published portal and exact public course assets are routed.
@@ -56,7 +66,7 @@ export function visitorUrl(value, originBase) {
   const key = Object.keys(destinations).find(k => allowedPagePath(k, link.pathname));
   if (key) {
     link.hostname = key + "." + DOMAIN;
-    if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html")) link.pathname = "/";
+    if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
     else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
       link.pathname = link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");

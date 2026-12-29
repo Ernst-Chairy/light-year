@@ -34,3 +34,25 @@ The portal branch adds exact public course path `/non-life/`, mapping to `/learn
 Alternative if the owner prefers no edge Worker: provision a separate public GitHub repository + HTTPS Pages custom domain for each collection, then generate/synchronize public content from main via a tightly scoped deployment workflow. Avoid keeping duplicate manual copies.
 
 Japanese course routing uses exactly `/japanese/`, `/japanese/index.html`, `course.css` and `course.js` (and the corresponding `/learn/japanese/` origin paths). Unrelated assets and unpublished courses remain restricted. This code-only change does not modify DNS or hostname routes. The new English path uses the same exact per-course file restrictions, with no change to DNS or host routes. The live smoke test checks all three published course paths.
+
+
+## Career route addition (separate, guarded transition)
+
+The public guide at /career/ was deployed and verified before this router extension
+(PR #26). The next protected-main router change may add only the absent
+`career.light-year.space` DNS record and corresponding exact Worker route.
+The existing six host patterns and their origin routing must be healthy and match
+exactly before the update. The deployment checks the new guide at the existing www
+URL, refuses any pre-existing DNS record or matching route, and reuses only the
+working public Learn DNS target, with proxy enabled. The route accepts the guide,
+its two exact assets and the public star icon, rejecting unrelated paths.
+The job verifies HTTPS and assets, then all seven exact routes and hosts. If
+verification fails it rolls back the confirmed new record and route IDs and
+restores the previous Worker code; ambiguous API results require inspection and
+must not trigger speculative deletions. No existing DNS entry, root/www,
+redirect, TLS, DNSSEC, billing or private service is changed. Root navigation
+remains linked to /career/ until the dedicated host is confirmed independently.
+
+References: [Workers Routes](https://developers.cloudflare.com/workers/configuration/routing/routes/),
+[Create Worker route](https://developers.cloudflare.com/api/workers/routes/methods/create/),
+[Create DNS record](https://developers.cloudflare.com/api/dns/records/methods/create/).
