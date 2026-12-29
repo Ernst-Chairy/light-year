@@ -2,6 +2,7 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from functools import partial
 from pathlib import Path
+import os
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
@@ -15,7 +16,7 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT
 Thread(target=server.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(headless=True, executable_path=os.environ.get("ATLAS_CHROME") or None)
         page = browser.new_page()
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
@@ -86,6 +87,30 @@ try:
                 page.locator(f'.habitat-metric[data-metric="{metric}"]').click()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(w,metric)
                 assert page.locator("#habitat-graph .habitat-row").count()==5
+        page.goto(f"http://127.0.0.1:{server.server_port}/universe/light-time/")
+        assert page.locator(".light-row").count()==6
+        assert page.locator("#one-way").inner_text()=="1.28 s"
+        assert page.locator("#round-trip").inner_text()=="2.56 s"
+        page.locator('.light-row[data-index="2"]').click()
+        assert page.locator("#one-way").inner_text()=="8 min 19 s"
+        assert page.locator("#round-trip").inner_text()=="16 min 38 s"
+        page.locator('.light-row[data-index="5"]').click()
+        assert page.locator("#one-way").inner_text()=="4.24 年"
+        assert page.locator("#round-trip").inner_text()=="8.48 年"
+        page.locator("#language").click()
+        assert page.locator("#one-way").inner_text()=="4.24 yr"
+        assert page.locator("#mars-one").inner_text()=="3 min 2 s"
+        page.locator("#mars-distance").evaluate("(el)=>{el.value=400.2;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+        assert page.locator("#mars-one").inner_text()=="22 min 15 s"
+        assert page.locator("#mars-two").inner_text()=="44 min 30 s"
+        for w in [320,390,768,1024,1440]:
+            page.set_viewport_size({"width":w,"height":850})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), w
+            if os.environ.get("NONLIFE_SCREENSHOTS") and w in (390,1440):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                page.screenshot(path=str(out/f"solar-light-time-{w}.png"),full_page=True,animations="disabled")
+        page.reload()
+        assert page.locator("html").get_attribute("lang")=="en"
         assert not errors, errors
         browser.close()
         print("Solar Atlas v2: responsive sizes, comparisons, language and filters passed")

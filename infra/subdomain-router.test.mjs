@@ -125,3 +125,8 @@ for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','ana
 }
 for(const p of ['/files/private.csv','/files/','/paths/unknown/','/cases/margin/private.md','/career/files/other.sql','/cases/rollout/index.html/extra','/files/%2e%2e/','/career/files/resume.md'])assert.equal(originPath('career',p),null,p);
 console.log('Career exact public paths, downloads and unknown-resource denials passed.');
+
+for (const path of ["/light-time","/light-time/","/light-time/index.html","/universe/light-time/"]) assert.equal(originPath("universe",path),"/universe/light-time/");
+for(const path of ["/light-time/light-time.css","/light-time/light-time.js"]) assert.equal(originPath("universe",path),"/universe"+path);
+assert.equal(originPath("universe","/light-time/unknown.txt"),null);
+for(const host of ["journal","explore","projects","learn","epoch","career"]) assert.equal(originPath(host,"/light-time/"),null);

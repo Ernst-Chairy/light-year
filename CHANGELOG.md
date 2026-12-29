@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — The journey of light
+
+- Add an independent bilingual Solar Atlas feature for six reference light-travel distances, logarithmic comparison, ideal message/reply times and a Mars-distance slider. Original explanatory prose and explicit BIPM/NASA sources distinguish communication latency, lookback time and spacecraft travel; no live ephemeris or mission-control calculations. Link the feature from the Atlas’s existing navigation and scale section. Route the exact feature and assets without altering DNS, and cover both languages, endpoints, and mobile overflow in the existing browser checks.
+
 ## 2026-12-29 — Non-life reading-first hierarchy
 
 - Responded to the owner’s feedback: 54 actual independent course routes, with separate concept lessons, formulas, worked exercises, six lab pages, three extended walkthroughs and an independent directory. Compact four-unit entry, contextual prerequisite links, local progress and old bookmarks preserved.
