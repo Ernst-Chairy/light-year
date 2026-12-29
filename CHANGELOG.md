@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — A closer view of the waiting commuter
+
+- Refined the Shanghai taxi-observation cover with an original street-level, documentary-style illustration contrasting moving traffic and the stationary commuter. The caption explicitly distinguishes it from a real news photograph. Article, data, sources and all other covers remain unchanged.
+
 ## 2026-12-29 — A distinct visual identity for every blog post
 
 - Replaced repeated general-purpose covers on all 12 ordinary blog entries with individually composed original editorial artwork: starry science fiction, clean conceptual compositions, warm pets and historically inspired still life. Optimized 3:2 WebP files and bilingual art captions; original text and publication dates, and both special series, remain untouched.
