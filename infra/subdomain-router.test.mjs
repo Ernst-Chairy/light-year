@@ -81,3 +81,29 @@ assert.equal(visitorUrl('/career/index.html','https://www.light-year.space/'),'h
 assert.equal(visitorUrl('/career','https://www.light-year.space/'),'https://career.light-year.space/');
 for (const key of ['journal','explore','projects','universe','epoch','learn'])
   assert.equal(originPath(key,'/career/'),null);
+
+// New exact non-life hierarchy: aliases normalize to a directory, no open proxy.
+const courseGroups = {
+  models:["frequency","severity","contract","aggregate","simulation"],
+  inference:["mle","fit","bayes"],
+  ratemaking:["utility","rating"],
+  credibility:["limited","buhlmann"]
+};
+const pages=["practice","tools","revision",...Object.keys(courseGroups),...Object.entries(courseGroups).flatMap(([group,lessons])=>lessons.map(lesson=>group+"/"+lesson))];
+for(const page of pages){
+  const route="/non-life/"+page+"/";
+  for(const base of ["","/learn"]) {
+    for(const alias of [route,route.slice(0,-1),route+"index.html"]) assert.equal(originPath("learn",base+alias),"/learn"+route,base+alias);
+  }
+  assert.equal(visitorUrl("/learn"+route+"index.html#practice","https://www.light-year.space/"),"https://learn.light-year.space"+route+"#practice");
+  for (const key of ["journal","projects","explore","universe","epoch","career"]) assert.equal(originPath(key,route),null);
+}
+for(const asset of ["math.woff2","math-font-LICENSE.txt"]) {
+ const path="/non-life/"+asset;
+ assert.equal(originPath("learn",path),"/learn"+path);
+ assert.equal(originPath("learn","/learn"+path),"/learn"+path);
+}
+for(const path of ["/non-life/inference/private/","/non-life/models/severity/private.json","/non-life/inference/bayes/data.js","/non-life/models/bayes/","/non-life/models/%2e%2e/","/non-life/math-private.woff2","/learn/non-life/secret.txt","/non-life/inference/index.html/"]) {
+ assert.equal(originPath("learn",path),null,path);
+}
+console.log("All 19 explicit non-life page paths, aliases, math assets and deny paths passed.");

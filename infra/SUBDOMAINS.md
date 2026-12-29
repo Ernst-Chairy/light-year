@@ -58,3 +58,7 @@ References: [Workers Routes](https://developers.cloudflare.com/workers/configura
 [Create DNS record](https://developers.cloudflare.com/api/dns/records/methods/create/).
 
 Career provisioned successfully by [run 52457734064](https://github.com/Ernst-Chairy/light-year/actions/runs/52457734064) (29 December 2026). The live browser confirmed the canonical hostname, actual guide assets, all four paths, English/Chinese switch and interactive checklist. Normal future updates require exactly seven Worker routes and healthy public hosts. No further DNS changes are required for this guide.
+
+### Chaptered non-life reader
+
+The protected router now permits the nineteen exact published directories beneath /non-life/ (four unit indexes, twelve chapter directories, and practice/tools/revision indexes), each with slashless and index.html aliases and matching /learn/non-life/ origin paths. Two additional exact assets are math.woff2 and math-font-LICENSE.txt. No arbitrary folder, file, or new host access is introduced. Update the existing Worker code only after protected-main tests pass, and confirm new links through the learn hostname.

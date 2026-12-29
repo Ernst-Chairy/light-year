@@ -45,7 +45,18 @@ def main():
         if chosen is None: chosen=next(iter(assets.assets),fallback)
         fetch(host,chosen)
         print(f"{host}: retained hostname, 200, routing header and public asset OK")
-    fetch("learn","/non-life/",marker="claim-calc",expected_type="text/html")
+    fetch("learn","/non-life/",marker="module-directory",expected_type="text/html")
+    groups={"models":["frequency","severity","contract","aggregate","simulation"],"inference":["mle","fit","bayes"],"ratemaking":["utility","rating"],"credibility":["limited","buhlmann"]}
+    for group,lessons in groups.items():
+        fetch("learn",f"/non-life/{group}/",marker="category-card",expected_type="text/html")
+        for lesson in lessons:
+            body=fetch("learn",f"/non-life/{group}/{lesson}/",marker="<math",expected_type="text/html")
+            assert body.count('class="practice-card card"')==3
+            a=Assets();a.feed(body)
+            assert any("course.css" in asset for asset in a.assets)
+    for index in ("practice","tools","revision"):
+        fetch("learn",f"/non-life/{index}/",expected_type="text/html")
+    fetch("learn","/non-life/math.woff2")
     fetch("learn","/non-life/course.css")
     fetch("learn","/non-life/course.js")
     fetch("learn","/japanese/",marker="kana-grid",expected_type="text/html")
@@ -79,14 +90,31 @@ def main():
             page.locator("#open-course").click()
             page.wait_for_url("https://learn.light-year.space/non-life/")
             assert page.locator(".course:visible").count()==12
-            assert page.locator(".practice-card").count()>=36
-            assert page.locator(".visual-chart").count()>=6
+            assert page.locator(".practice-card,.visual-chart").count()==0
+            page.locator('.unit-card a[href$="models/"]').click()
+            page.wait_for_url("https://learn.light-year.space/non-life/models/")
+            page.locator('.category-card a[href$="frequency/"]').click()
+            page.wait_for_url("https://learn.light-year.space/non-life/models/frequency/")
+            assert page.locator(".practice-card").count()==3
+            assert page.locator("math mfrac").count()>0
             before=page.locator("#chart-lambda-out").inner_text()
             page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
             assert page.locator("#chart-lambda-out").inner_text()!=before
+            page.goto("https://learn.light-year.space/non-life/models/contract/#calculator")
             page.locator("#claim-calc button").click()
             assert page.locator("#claim-out").inner_text()=="600.00"
             assert urlsplit(page.url).hostname=="learn.light-year.space"
+            page.goto("https://learn.light-year.space/non-life/#fit-lab")
+            page.wait_for_url("https://learn.light-year.space/non-life/inference/fit/#fit-lab")
+            assert page.locator("#ks-d").inner_text()=="0.22"
+            page.goto("https://learn.light-year.space/non-life/inference/bayes/")
+            page.evaluate("document.fonts.ready")
+            assert page.locator("#prediction math mfrac").count()>4
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+            page.locator("#language").click()
+            assert page.locator("html").get_attribute("lang")=="en"
+            assert "Deep walkthrough" in page.locator("#prediction h2").inner_text()
+            page.locator("#language").click()
             page.goto("https://learn.light-year.space/")
             page.locator("#open-japanese").click()
             page.wait_for_url("https://learn.light-year.space/japanese/")
