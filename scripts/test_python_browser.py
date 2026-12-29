@@ -43,6 +43,9 @@ def check(browser,origin,out):
         assert page.locator('#running tbody').first.locator('tr').count()==4
         assert page.locator('.cost-chart svg').is_visible()
         audit('report')
+        if out and width in (390,1440):page.locator('.cost-chart').screenshot(path=str(out/f'python-chart-{width}.png'),animations='disabled')
+        page.evaluate('window.scrollTo(0,0)')
+        if width==390:assert page.locator('header nav').bounding_box()['height']<72
         page.locator('#language').click()
         assert page.locator('h1').inner_text()=='Metrics, charts and export'
         assert page.locator('#forecast summary').inner_text()=='Reveal method, code and results'
