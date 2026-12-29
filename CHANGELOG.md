@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — The reading room
+
+- Reworked Learn’s catalogue after the owner noted the visual mismatch: reuse the portal’s original night-study artwork, midnight and warm brand accents, compact illustrated header, consistent reading hierarchy and quieter course, future-area and roadmap cards. Both language views retain all three course links and content, including the independent non-life mathematics pages. Mobile and desktop checked without new external assets or routing changes.
+
 ## 2026-12-29 — The journey of light
 
 - Add an independent bilingual Solar Atlas feature for six reference light-travel distances, logarithmic comparison, ideal message/reply times and a Mars-distance slider. Original explanatory prose and explicit BIPM/NASA sources distinguish communication latency, lookback time and spacecraft travel; no live ephemeris or mission-control calculations. Link the feature from the Atlas’s existing navigation and scale section. Route the exact feature and assets without altering DNS, and cover both languages, endpoints, and mobile overflow in the existing browser checks.
