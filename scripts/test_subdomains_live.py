@@ -80,7 +80,7 @@ def main():
             page.wait_for_url("https://learn.light-year.space/non-life/")
             assert page.locator(".course:visible").count()==12
             assert page.locator(".practice-card").count()>=36
-            assert page.locator(".visual-chart").count()>=5
+            assert page.locator(".visual-chart").count()>=6
             before=page.locator("#chart-lambda-out").inner_text()
             page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
             assert page.locator("#chart-lambda-out").inner_text()!=before

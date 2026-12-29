@@ -56,5 +56,52 @@ return [graph({x0:-.5,x1:24.5,y1:ymax,xLabel:"k · claim count",yLabel:"P(N=k)",
 Object.keys(plots).forEach(id=>{const input=$("#chart-"+id), graphEl=$("#graph-"+id),stats=$("#chart-"+id+"-out"), value=$("#chart-"+id+"-value");
 function update(){const v=Number(input.value),[svg,summary]=plots[id](v);value.textContent=fmt(v,1);graphEl.innerHTML=svg;stats.textContent=summary;graphEl.setAttribute("aria-label",summary);}
 input.addEventListener("input",update);update();});
+// Original illustrative samples. Exact two-sided p-values were independently
+// checked with scipy.stats.kstest(values, 'uniform', method='exact').
+const ksExamples={
+  a:{values:[.12,.31,.46,.82,.92],p:.92432128,point:4},
+  b:{values:[.65,.72,.78,.88,.95],p:.013795,point:1},
+  c:{values:[.04,.08,.14,.29,.50],p:.0993329588,point:4}
+};
+const ksSample=$("#ks-sample"),ksPoint=$("#ks-point"),ksAlpha=$("#ks-alpha");
+function updateKS(){
+ const example=ksExamples[ksSample.value],v=example.values,n=v.length,i=Number(ksPoint.value),alpha=Number(ksAlpha.value);
+ const rows=v.map((t,j)=>({i:j+1,t,left:j/n,right:(j+1)/n,plus:(j+1)/n-t,minus:t-j/n}));
+ const dp=Math.max(...rows.map(r=>r.plus)),dm=Math.max(...rows.map(r=>r.minus)),d=Math.max(dp,dm),r=rows[i-1];
+ const near=(a,b)=>Math.abs(a-b)<1e-9, num=x=>Math.abs(x)<1e-9?"0.00":x.toFixed(2);
+ $("#ks-index").textContent=String(i);
+ $("#ks-rows").replaceChildren(...rows.map(row=>{
+   const tr=document.createElement("tr");if(row.i===i)tr.classList.add("selected");
+   [row.i,row.t,row.left,row.right,row.plus,row.minus].forEach((value,k)=>{
+     const cell=document.createElement(k===0?"th":"td");if(k===0)cell.scope="row";
+     cell.textContent=k===0?String(value):num(value);
+     if(k===4&&near(row.plus,dp))cell.classList.add("max-plus");
+     if(k===5&&near(row.minus,dm))cell.classList.add("max-minus");
+     tr.append(cell);
+   });return tr;
+ }));
+ const stairs=[[0,0]];
+ rows.forEach(row=>stairs.push([row.t,row.left],[row.t,row.right]));stairs.push([1,1]);
+ const diagram=graph({x0:0,x1:1,y1:1,xLabel:"x",yLabel:"CDF",xTicks:[0,.2,.4,.6,.8,1],yTicks:[0,.2,.4,.6,.8,1],draw:(x,y)=>
+   trace([[0,0],[1,1]],x,y,"#a4d5ed")+trace(stairs,x,y,"#f1e9dc")+
+   line(x(r.t),y(0),x(r.t),y(1),palette.muted)+
+   '<line x1="'+(x(r.t)+3)+'" x2="'+(x(r.t)+3)+'" y1="'+y(r.t)+'" y2="'+y(r.right)+'" stroke="#eaa8ac" stroke-width="4"/>'+
+   '<line x1="'+(x(r.t)-3)+'" x2="'+(x(r.t)-3)+'" y1="'+y(r.t)+'" y2="'+y(r.left)+'" stroke="#79cbd4" stroke-width="4"/>'+
+   marker(x(r.t),y(r.t),"#a4d5ed")+marker(x(r.t),y(r.right),"#f1e9dc")+
+   '<circle cx="'+x(r.t)+'" cy="'+y(r.left)+'" r="4.5" stroke="#f1e9dc" stroke-width="1.8" fill="#0a1524"/>'
+ });
+ $("#graph-ks").innerHTML=diagram;
+ const summary="i = "+i+" · F₀(xᵢ) = "+num(r.t)+" · Fₙ(xᵢ⁻) = "+num(r.left)+" · Fₙ(xᵢ) = "+num(r.right)+" · (i/n−F₀) = "+num(r.plus)+" · (F₀−(i−1)/n) = "+num(r.minus);
+ $("#ks-observation").textContent=summary;
+ $("#graph-ks").setAttribute("aria-label",summary);
+ $("#ks-plus").textContent=num(dp);$("#ks-minus").textContent=num(dm);$("#ks-d").textContent=num(d);
+ $("#ks-p").textContent=example.p.toFixed(6);
+ const reject=example.p<=alpha;
+ $("#ks-decision").classList.toggle("reject",reject);
+ $("#ks-decision-zh").textContent=reject?"p ≤ α，拒绝 H₀。":"p > α，不能拒绝 H₀。";
+ $("#ks-decision-en").textContent=reject?"p ≤ α: reject H₀.":"p > α: fail to reject H₀.";
+}
+ksSample.addEventListener("change",()=>{ksPoint.value=String(ksExamples[ksSample.value].point);updateKS();});
+ksPoint.addEventListener("input",updateKS);ksAlpha.addEventListener("change",updateKS);updateKS();
 document.querySelectorAll("[data-learn-home]").forEach(a=>{if(location.hostname!=="learn.light-year.space")a.setAttribute("href","/learn/");});
 })();

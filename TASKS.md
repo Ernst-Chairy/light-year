@@ -17,6 +17,7 @@
 - [x] Move the existing public introduction to /about/ and refresh repository README.
 - [ ] Recheck production frontend interactions after navigation/About merge; preserve rollback.
 - [x] Build Learn MVP: non-life actuarial science modules, formulas, calculator tools, reference index and local progress.
+- [x] Add visual K–S goodness-of-fit walkthrough, two empirical jump differences, exact fixed-example p-values and significance decisions.
 - [x] Separate Learn course catalogue/roadmap from non-life course; label planned areas without fake courses.
 - [x] Verify existing non-life course pretty path and exact child assets on the public Worker (2026-12-29 10:30 round).
 - [x] Add original Japanese starter lessons and an interactive kana/quiz workspace; include browser and route tests.
