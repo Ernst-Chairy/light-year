@@ -449,5 +449,112 @@
     "Market research",
     "Project coordination"
   ]
+},
+{
+  "company": [
+    "小鹏集团",
+    "XPENG"
+  ],
+  "category": "international",
+  "status": "open",
+  "checked": "2026-12-30T00:16:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "evidence": "https://job.hust.edu.cn/zjob/2412079.htm",
+  "id": "xpeng-overseas-quality-analytics-2027",
+  "title": [
+    "海外质量运营培训生（数据分析）",
+    "Overseas quality operations trainee (data analysis)"
+  ],
+  "location": [
+    "广州；明确需适应海外出差及跨时区合作，未承诺长期驻外",
+    "Guangzhou; overseas travel and time-zone collaboration required, permanent relocation not specified"
+  ],
+  "degree": [
+    "2027届正式岗，本科及以上，统计、数据科学、计算机、管理科学等相关专业；探索者计划毕业区间2026年9月至2027年8月，境内毕业证为准",
+    "Permanent 2027 graduate role, bachelor’s or higher in statistics, data science, computer science, management science or related fields; campaign window Sep 2026–Aug 2027, mainland graduation certificate governs"
+  ],
+  "work": [
+    "建设海外市场运营质量数据与指标体系、统一数据口径，进行数据清洗和整合；搭建BI报告、诊断效率与服务质量变化、建立预警并跟进跨团队整改。",
+    "Develop global operations-quality data and metric definitions, clean and integrate sources, build BI reports, investigate efficiency and service-quality changes, identify early warning signals and coordinate improvements."
+  ],
+  "requirements": [
+    "SQL须熟练掌握，熟练至少一种主流BI工具，具备数据仓库、指标定义、清洗与报表自动化基础；能理解业务数据链路和系统整合，英语工作交流；汽车或跨国业务分析经验优先。",
+    "Strong SQL and at least one mainstream BI tool, data-warehouse and metric-design fundamentals, cleaning and automated reporting, understanding business data flows and cross-system integration, and English as a working language. Automotive or multinational operations-analysis experience preferred."
+  ],
+  "caveat": [
+    "属于国内国际业务，差旅不等于驻外；确认金融精算类是否被认作相关专业，真实项目中能否证明SQL、BI和指标治理能力；截止未列。",
+    "Domestic international-business role; travel is not an overseas posting. Verify whether actuarial/finance majors are considered related and demonstrate SQL, BI and consistent metric definitions with actual project work; deadline unlisted."
+  ],
+  "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7717568569416517929/detail",
+  "evidence_note": [
+    "雇主具体页实见广州、正式、27届与投递按钮；华中科技大学9月22日校招公告佐证批次毕业范围及流程。",
+    "Employer detail showed Guangzhou, permanent, 2027 graduate role and Apply; Sep 22 HUST campaign notice supports cohort criteria and recruiting process."
+  ],
+  "skills": [
+    "SQL",
+    "BI",
+    "Data cleaning",
+    "Data warehouse",
+    "KPI reporting",
+    "English",
+    "Cross-functional coordination"
+  ]
+},
+{
+  "company": [
+    "小鹏集团",
+    "XPENG"
+  ],
+  "category": "international",
+  "status": "open",
+  "checked": "2026-12-30T00:16:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "未披露",
+    "Not disclosed"
+  ],
+  "evidence": "https://job.hust.edu.cn/zjob/2412079.htm",
+  "id": "xpeng-overseas-channel-planning-2027",
+  "title": [
+    "海外渠道规划及活动策划培训生",
+    "Overseas channel planning and event trainee"
+  ],
+  "location": [
+    "广州；海外业务板块，未说明驻外安排",
+    "Guangzhou; international business unit, overseas assignment not stated"
+  ],
+  "degree": [
+    "27届正式校招，本科及以上在读或应届；探索者计划毕业区间2026年9月至2027年8月，境内毕业证为准；未单列专业",
+    "Permanent 2027 graduate recruitment, bachelor’s or higher, current student or graduate; campaign window Sep 2026–Aug 2027, mainland graduation certificate governs; no specific majors listed"
+  ],
+  "work": [
+    "研究海外渠道布局、竞争对手门店与市场拓展需求；协调总部招商会活动与复盘；跟踪门店、拓展进度和销售数据并输出月度分析。",
+    "Research international channel networks, competitors’ retail locations and expansion needs; coordinate headquarters partner events and reviews; track stores, expansion progress and sales, and prepare monthly analyses."
+  ],
+  "requirements": [
+    "Excel等办公工具、数据统计整理、逻辑思维、良好英语听说读写，能独立读英文资料、写英文邮件；熟悉AI工具；相关汽车渠道规划或运营实习优先。",
+    "Excel and office software, data handling, logical analysis, and written and spoken English sufficient for independent research, emails and coordination; familiarity with AI tools. Automotive channel-planning or operations internships preferred."
+  ],
+  "caveat": [
+    "官网归类为销售管理；职责偏渠道研究、经营数据和项目推进，但含招商活动，不保证不承担销售KPI。确认个人获客销售占比、是否能轮岗及长期外派；未披露截止。",
+    "Employer classifies this as sales management. Duties include research, business metrics and coordination, but also partner events; individual sales targets are not ruled out. Ask about direct-selling responsibilities, rotations and potential overseas assignment. No deadline published."
+  ],
+  "url": "https://xiaopeng.jobs.feishu.cn/398875/position/7715366260448381235/detail",
+  "evidence_note": [
+    "雇主详情实见广州、正式、海外业务板块及投递按钮；华中科技大学9月22日校招公告佐证批次毕业范围与招聘流程。",
+    "Employer detail displayed Guangzhou, permanent, international business unit and Apply; Sep 22 HUST campaign notice supports the graduation window and process."
+  ],
+  "skills": [
+    "Excel",
+    "Market research",
+    "KPI reporting",
+    "Project coordination",
+    "English",
+    "AI tools"
+  ]
 }
 ]
