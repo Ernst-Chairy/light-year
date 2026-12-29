@@ -23,7 +23,7 @@ try:
     catalog=[p for p in all_catalog if not p.get("revision_pending")]
     revisions=[p for p in all_catalog if p.get("revision_pending")]
     blog_posts=[p for p in catalog if not p.get("series")]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -233,7 +233,7 @@ try:
     # Project pages need actual interaction tests, not merely an HTTP 200.
     for width in [320,390,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/explore/","/projects/","/about/"]:
+        for path in ["/universe/","/epoch/","/learn/","/learn/non-life/","/learn/japanese/","/explore/","/projects/","/about/"]:
             page.goto(url+path)
             dims=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dims["width"]<=dims["viewport"]+1,(width,path,dims)
@@ -306,8 +306,8 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
     page.goto(url+"/learn/")
-    assert page.locator(".course-card[data-status=available]").count()==1
-    assert page.locator(".course-card.planned").count()>=6
+    assert page.locator(".course-card[data-status=available]").count()==2
+    assert page.locator(".course-card.planned").count()>=5
     assert page.locator(".course-card.planned a").count()==0
     assert page.locator("#roadmap").is_visible()
     assert page.locator("#open-course").get_attribute("href")=="/learn/non-life/"
@@ -348,6 +348,40 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.reload()
     assert page.locator("html").get_attribute("lang")=="en"
+    page.goto(url+"/learn/")
+    assert page.locator("#open-japanese").get_attribute("href")=="/learn/japanese/"
+    page.locator("#open-japanese").click()
+    page.wait_for_url("**/learn/japanese/")
+    assert page.locator("html").get_attribute("lang")=="en"
+    assert page.locator(".lesson").count()==3
+    assert page.locator(".kana-cell:not(.empty)").count()==46
+    assert page.locator(".kana-cell b").first.inner_text()=="あ"
+    page.locator("#kana-kata").click()
+    assert page.locator(".kana-cell b").first.inner_text()=="ア"
+    page.locator("#kana-romaji").click()
+    assert page.locator("#kana-grid").evaluate("el=>getComputedStyle(el.querySelector('small')).visibility")=="hidden"
+    answers=page.locator("#answers button")
+    answers.nth(0).click() # intentionally wrong
+    assert "Not quite" in page.locator("#feedback").inner_text()
+    assert answers.nth(1).get_attribute("class")=="correct"
+    page.locator("#quiz-next").click()
+    page.reload()
+    assert "Question 2 / 12" in page.locator("#quiz-count").inner_text()
+    assert page.locator("#quiz-progress").get_attribute("value")=="1"
+    for right in [2,0,3,0,1,2,3,0,1,2,3]:
+        answers.nth(right).click()
+        assert "Correct." in page.locator("#feedback").inner_text()
+        if page.locator("#quiz-next").is_enabled():page.locator("#quiz-next").click()
+    assert page.locator("#quiz-score").inner_text()=="Correct: 11"
+    assert page.locator("#quiz-progress").get_attribute("value")=="12"
+    assert page.locator("#quiz-next").is_disabled()
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
+    assert page.locator("#quiz-score").inner_text()=="答对 11 题"
+    page.locator("#quiz-restart").click()
+    assert page.locator("#quiz-progress").get_attribute("value")=="0"
+    assert page.locator("#quiz-next").is_disabled()
+    page.locator("#language").click()
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert not errors, errors

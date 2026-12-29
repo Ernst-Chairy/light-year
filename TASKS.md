@@ -18,7 +18,9 @@
 - [ ] Recheck production frontend interactions after navigation/About merge; preserve rollback.
 - [x] Build Learn MVP: non-life actuarial science modules, formulas, calculator tools, reference index and local progress.
 - [x] Separate Learn course catalogue/roadmap from non-life course; label planned areas without fake courses.
-- [ ] Verify Learn course pretty path and exact child assets on the public Worker after deployment; run optional live browser smoke.
+- [x] Verify existing non-life course pretty path and exact child assets on the public Worker (2026-12-29 10:30 round).
+- [x] Add original Japanese starter lessons and an interactive kana/quiz workspace; include browser and route tests.
+- [ ] Add further Japanese grammar, listening and conversation practice when substantive; avoid claiming full JLPT courses.
 - [ ] Build public Career MVP; private workflows require local-only or appropriate authentication.
 - [x] Combine duplicated journal/archive navigation; category/date/search above listing; preserve legacy URLs.
 - [x] Publish first eight non-sensitive edited retrospectives with historical source dates and explicit editorial labeling.

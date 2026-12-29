@@ -7,7 +7,7 @@ The previous `universe` and `epoch` entries were HTTP redirects. A narrowly rout
 | journal.light-year.space | /blog/ and dated articles |
 | explore.light-year.space | /explore/ and interaction pages |
 | projects.light-year.space | /projects/ |
-| learn.light-year.space | /learn/ catalogue; /non-life/ maps to /learn/non-life/ |
+| learn.light-year.space | /learn/ catalogue; /non-life/ maps to /learn/non-life/; /japanese/ maps to /learn/japanese/ |
 | universe.light-year.space | /universe/ |
 | epoch.light-year.space | /epoch/ |
 
@@ -32,3 +32,5 @@ The portal branch adds exact public course path `/non-life/`, mapping to `/learn
 5. The Worker uses no credentials in browser requests and never proxies other hosts. Cross-origin localStorage is separate; language preference across hostnames needs an explicit non-sensitive choice, e.g. a first-party language cookie or query propagation, tested before final links switch.
 
 Alternative if the owner prefers no edge Worker: provision a separate public GitHub repository + HTTPS Pages custom domain for each collection, then generate/synchronize public content from main via a tightly scoped deployment workflow. Avoid keeping duplicate manual copies.
+
+Japanese course routing uses exactly `/japanese/`, `/japanese/index.html`, `course.css` and `course.js` (and the corresponding `/learn/japanese/` origin paths). Unrelated assets and unpublished courses remain restricted. This code-only change does not modify DNS or hostname routes. The live smoke test checks both course paths.

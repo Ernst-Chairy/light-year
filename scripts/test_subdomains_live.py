@@ -47,7 +47,10 @@ def main():
     fetch("learn","/non-life/",marker="claim-calc",expected_type="text/html")
     fetch("learn","/non-life/course.css")
     fetch("learn","/non-life/course.js")
-    print("learn: pretty course path and both exact child assets OK")
+    fetch("learn","/japanese/",marker="kana-grid",expected_type="text/html")
+    fetch("learn","/japanese/course.css")
+    fetch("learn","/japanese/course.js")
+    print("learn: both pretty course paths and exact child assets OK")
     if options.browser:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
@@ -63,8 +66,8 @@ def main():
             assert page.locator(".journal-card:visible").count()>1
             assert urlsplit(page.url).hostname=="journal.light-year.space"
             page.goto("https://learn.light-year.space/")
-            assert page.locator(".course-card[data-status=available]").count()==1
-            assert page.locator(".course-card.planned").count()>=6
+            assert page.locator(".course-card[data-status=available]").count()==2
+            assert page.locator(".course-card.planned").count()>=5
             assert page.locator(".course-card.planned a").count()==0
             page.locator("#open-course").click()
             page.wait_for_url("https://learn.light-year.space/non-life/")
@@ -77,7 +80,15 @@ def main():
             page.locator("#claim-calc button").click()
             assert page.locator("#claim-out").inner_text()=="600.00"
             assert urlsplit(page.url).hostname=="learn.light-year.space"
+            page.goto("https://learn.light-year.space/")
+            page.locator("#open-japanese").click()
+            page.wait_for_url("https://learn.light-year.space/japanese/")
+            assert page.locator(".kana-cell:not(.empty)").count()==46
+            page.locator("#kana-kata").click()
+            assert page.locator(".kana-cell b").first.inner_text()=="ア"
+            page.locator("#answers button").nth(1).click()
+            assert page.locator("#answers .correct").count()==1
             browser.close()
-            print("Live journal filter and Learn calculator browser smoke tests passed")
+            print("Live journal filter, Learn calculator and Japanese practice browser checks passed")
 
 if __name__=="__main__": main()
