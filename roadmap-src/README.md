@@ -1,0 +1,3 @@
+# Career study roadmap
+Four independent weeks with 24 study/practice sessions and four buffer days. It is a generalized public curriculum, not an appointment calendar or individual job application tracker. No personal dates, times, CVs, grades or application records are included. Progress uses only browser-local completion flags.
+Build from `career.py` with `python scripts/build_career_roadmap.py`; `--check` confirms the five generated pages. External resources remain external, and existing Light-Year internal lessons and practice cases are clearly marked as available. The two projects are self-directed practice, not claimed employer accomplishments.

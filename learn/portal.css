@@ -134,3 +134,8 @@ body[data-section=catalogue] {
 }
 
 .available-courses .excel-visual{--course-ink:#c6e1d6;--course-shade:#29443f}
+
+.career-route-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;margin:0 0 1rem;padding:1rem 1.35rem;background:#16263b;border:1px solid #b7d2ff20;border-radius:var(--ly-radius)}.career-route-banner h3{font-size:1.2rem;margin:.15rem 0}.career-route-banner p:not(.kicker){color:var(--ly-secondary);margin:.4rem 0;max-width:70ch}.career-route-banner .primary{background:#fae4bd;border-color:#fae4bd;color:#18243a;white-space:nowrap}@media(max-width:650px){.career-route-banner{grid-template-columns:1fr;gap:.35rem;padding:1rem}.career-route-banner .primary{justify-self:start}}
+.career-route-banner,.career-route-banner>div,.career-route-banner .primary{min-width:0;max-width:100%}
+.career-route-banner .primary{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){.career-route-banner{grid-template-columns:minmax(0,1fr)}.career-route-banner .primary{margin-right:0}}

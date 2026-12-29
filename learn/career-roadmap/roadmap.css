@@ -1,0 +1,40 @@
+.roadmap-main{max-width:1080px;padding:clamp(1rem,3vw,2.5rem) 0 3rem}
+.road-hero{max-width:800px;margin-bottom:1.2rem}
+.road-hero h1{font-family:var(--ly-display);font-weight:400;letter-spacing:-.03em;font-size:clamp(2.15rem,5.1vw,3.8rem);line-height:1.15;color:var(--ly-ink);margin:.25rem 0 .8rem}
+.road-hero h1:lang(zh-CN){font-family:var(--ly-sans);font-weight:550;font-size:clamp(1.9rem,4.4vw,3.1rem);letter-spacing:0}
+.road-hero>p:not(.kicker){color:var(--ly-secondary);font-size:clamp(1rem,1.7vw,1.18rem);line-height:1.8;margin:.45rem 0}
+.road-sheet{background:#101a2bd9;border:1px solid #b7d2ff20;border-radius:var(--ly-radius,18px);padding:clamp(1rem,2.6vw,1.8rem);margin:1.1rem 0;min-width:0}
+.road-sheet h2{color:var(--ly-ink);font-size:clamp(1.25rem,2.3vw,1.75rem);font-weight:600;line-height:1.4;margin:.1rem 0 .75rem}
+.road-sheet h3{font-size:1.12rem;line-height:1.4;margin:.2rem 0;color:var(--ly-ink)}
+.road-sheet p{line-height:1.75;color:var(--ly-secondary);margin:.5rem 0;max-width:83ch}
+.road-progress{border:1px solid #9cdbcb36;background:#13243a8c;padding:.75rem 1rem;border-radius:var(--ly-radius,15px);margin-bottom:1rem}
+.road-progress>div{display:flex;justify-content:space-between;gap:.8rem;color:var(--ly-ink);font-size:.95rem}
+.road-progress progress{width:100%;height:.7rem;accent-color:#b2d8c9;margin:.45rem 0;display:block;border:none;background:#283b52}
+.road-progress progress::-webkit-progress-bar{background:#283b52;border-radius:4px}.road-progress progress::-webkit-progress-value{background:#b2d8c9;border-radius:4px}.road-progress progress::-moz-progress-bar{background:#b2d8c9;border-radius:4px}
+.road-progress p{color:var(--ly-secondary);font-size:.8rem;margin:0}
+.week-grid,.project-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.week-grid .week-card{display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.week-card .kicker{color:#b1d8ce;font-size:.7rem;letter-spacing:.13em;margin:0 0 .6rem}
+.week-card .week-count{font-variant-numeric:tabular-nums;color:#b1d8ce;font-size:.8rem;margin:.25rem 0 .3rem}
+.week-card>.primary{margin-top:auto}
+.roadmap-main .primary{background:#fae4bd;border-color:#fae4bd;color:#18243a}
+.roadmap-main .primary:hover{background:#fff3dc}
+.road-links,.road-pager{display:flex;flex-wrap:wrap;gap:.6rem;margin:.65rem 0}
+.project-pair>article{padding:1rem;background:#162439;border:1px solid #d2e1ff1d;border-radius:12px;min-width:0}
+.project-pair a,.road-resources a{color:#b6e0db;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.project-pair .kicker{font-size:.7rem;color:#b6e0db}
+.day-list{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:1rem}
+.road-day{background:#142237;border:1px solid #b7d2ff22;border-radius:.8rem;padding:clamp(.85rem,2vw,1.25rem);min-width:0}
+.day-head{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.day-number{color:#b2d8c9;font:600 .75rem/1.2 var(--ly-sans);letter-spacing:.13em;flex:none}
+.road-day dl{display:grid;grid-template-columns:6.25rem minmax(0,1fr);gap:.55rem .8rem;margin:1rem 0}
+.road-day dt{color:#c9e6dc;font-size:.85rem;font-weight:600}
+.road-day dd{margin:0;min-width:0}
+.road-day dd p{margin:0;line-height:1.65}
+.day-check{display:flex;align-items:center;gap:.6rem;color:#d5e7e3;font-size:.88rem;cursor:pointer;min-height:42px;border-top:1px solid #9bc6cb24;padding-top:.55rem}
+.day-check input{width:1.18rem;height:1.18rem;accent-color:#c6e5d6;flex:none}
+.road-day.done{border-color:#b6d8c886}
+.road-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.road-resources article{background:#152136;border:1px solid #a7bddb28;padding:.8rem 1rem;border-radius:.75rem;min-width:0}
+.road-resources p{font-size:.86rem;line-height:1.6}
+@media(max-width:650px){.week-grid,.project-pair,.road-resources{grid-template-columns:1fr}.road-day dl{grid-template-columns:1fr;gap:.25rem}.road-day dt{margin-top:.35rem}.road-day dd{margin-bottom:.3rem}.road-pager .primary,.road-pager .secondary{width:100%;justify-content:center}.road-hero h1{font-size:2.05rem}.road-hero h1:lang(zh-CN){font-size:1.93rem}.road-sheet{border-radius:12px}.roadmap-main .ly-mast nav{gap:.45rem}}

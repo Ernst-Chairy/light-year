@@ -193,3 +193,13 @@ for(const path of ["/excel/course.css","/excel/course.js","/excel/files/orders.c
 }
 for(const path of ["/excel/files/private.csv","/excel/files/","/excel-src/orders.csv","/learn/excel/something.txt","/excel/unknown/","/excel/analysis/private.json"]) assert.equal(originPath("learn",path),null);
 console.log("Excel independent rooms, exact CSV downloads, legacy links and private path denials passed.");
+
+for(const route of ["/career-roadmap/","/career-roadmap/week-1/","/career-roadmap/week-2/","/career-roadmap/week-3/","/career-roadmap/week-4/"]){
+ for(const prefix of ["","/learn"]) for(const alias of [route,route.slice(0,-1),route+"index.html"])
+  assert.equal(originPath("learn",prefix+alias),"/learn"+route);
+ assert.equal(visitorUrl("/learn"+route+"index.html#main","https://www.light-year.space/"),"https://learn.light-year.space"+route+"#main");
+ for(const h of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(h,route),null);
+}
+for(const asset of ["/career-roadmap/roadmap.css","/career-roadmap/roadmap.js"])assert.equal(originPath("learn",asset),"/learn"+asset);
+for(const path of ["/career-roadmap/week-5/","/career-roadmap/private.json","/roadmap-src/career.py","/career-roadmap/week-1/calendar.ics"])assert.equal(originPath("learn",path),null);
+console.log("Four-week learning roadmap: exact aliases and rejected private paths passed.");

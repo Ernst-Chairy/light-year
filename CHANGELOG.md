@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Four-week career study pathway
+
+- Add five independent bilingual pages covering a 24-session sequence in Excel and project management, SQL, Python/pandas, Power BI and financial modelling, with four flexible buffer days. Two self-directed projects have daily learning tasks and specific independent evidence requirements, source-backed learning resources, existing Learn/Career links and optional browser-local completion. No individual calendar, application data or résumé is published.
+
 ## 2026-12-29 — Commercial analysis with Excel
 
 - Open a fourth course with two independently readable bilingual lessons, downloadable original synthetic order and product CSVs, reconciled row counts, exact lookup and SUMIFS formulas, PivotTable instructions, regional and period checks, budget variance and independent briefing practice. Distinguish an incomplete matched sample from complete revenue. Keep the language choice and add exact course routes and responsive regression tests.
