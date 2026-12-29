@@ -211,8 +211,8 @@ def main():
             if url.netloc:
                 if url.hostname not in domains:continue
                 local_path=domains[url.hostname] if url.path=="/" else url.path
-                if url.hostname=="learn.light-year.space" and any(url.path=="/"+course or url.path.startswith("/"+course+"/") for course in ("non-life","japanese")):
-                    local_path="/learn"+url.path+("/" if url.path in ("/non-life","/japanese") else "")
+                if url.hostname=="learn.light-year.space" and any(url.path=="/"+course or url.path.startswith("/"+course+"/") for course in ("non-life","japanese","english")):
+                    local_path="/learn"+url.path+("/" if url.path in ("/non-life","/japanese","/english") else "")
                 target=ROOT/unquote(local_path.lstrip("/"))
             elif url.scheme:continue
             else:target=(ROOT/unquote(url.path.lstrip("/"))) if url.path.startswith("/") else (path.parent/unquote(url.path))

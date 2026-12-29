@@ -20,6 +20,7 @@
 - [x] Separate Learn course catalogue/roadmap from non-life course; label planned areas without fake courses.
 - [x] Verify existing non-life course pretty path and exact child assets on the public Worker (2026-12-29 10:30 round).
 - [x] Add original Japanese starter lessons and an interactive kana/quiz workspace; include browser and route tests.
+- [x] Add original intermediate English communication practice with 3 lessons and 12 contextual questions.
 - [ ] Add further Japanese grammar, listening and conversation practice when substantive; avoid claiming full JLPT courses.
 - [ ] Build public Career MVP; private workflows require local-only or appropriate authentication.
 - [x] Combine duplicated journal/archive navigation; category/date/search above listing; preserve legacy URLs.

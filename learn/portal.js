@@ -8,6 +8,7 @@
   const course=isPublic?'https://learn.light-year.space/non-life/':'/learn/non-life/';
   document.querySelectorAll('[data-course-link]').forEach(a=>{a.href=course});
   document.querySelectorAll('[data-japanese-link]').forEach(a=>{a.href=isPublic?'https://learn.light-year.space/japanese/':'/learn/japanese/'});
+  document.querySelectorAll('[data-english-link]').forEach(a=>{a.href=isPublic?'https://learn.light-year.space/english/':'/learn/english/'});
   const legacy=new Set(['#overview','#modules','#normal','#lab','#practice','#sprint']);
   function legacyRoute(){if(legacy.has(location.hash))location.replace(course+location.hash);}
   window.addEventListener('hashchange',legacyRoute);

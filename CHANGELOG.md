@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — English in practice
+
+- Opened a bilingual English communication course: introductions and interests, evidence and opinions, and project updates; three original speaking prompts with expandable sample responses and 12 context-driven questions with bilingual feedback. Progress stays in the browser; no speech recording or official exam scoring. Added current official British Council, TOEIC, IELTS and TOEFL study links.
+- The Learn catalogue now shows three live courses and four planned areas; the edge mapper allows only the exact public English course paths and CSS/JS. Existing courses and route protections remain intact.
+
 ## 2026-12-29 — The parliamentary purse and the vote
 
 - Added four source-linked chronicle entries on British suffrage reform in 1867 and 1884–85, the People’s Budget of 1909–10, and the Parliament Act 1911; the seventh bilingual dossier distinguishes electorate, seat allocation, fiscal authority and general legislative power through 1928. Includes the 1911 Act as originally enacted and separate parliamentary history sources. The atlas now has 59 entries and seven dossiers; no mod mechanics or DNS changes.
