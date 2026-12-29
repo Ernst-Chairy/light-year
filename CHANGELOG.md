@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — The weight of a word
+
+- Inserted a full original Chinese and English literary chapter, centred on Song Fengchun and the commercial meaning of calligraphic provenance against the documented January 1900 diplomatic dispute over Yuxian’s imperial gift. Linked contemporary diplomatic records and Palace Museum context, with an original labelled illustration. Existing chapters retain their text, first-published dates, stable URLs and feed identities; the Volume I directory and numbering follow historical scene order.
+
 ## 2026-12-29 — Read a goodness-of-fit test from its graph
 
 - Expanded the non-life actuarial course with a bilingual K–S walkthrough: three original fixed continuous-null examples, interactive empirical CDF graph and selected jump, row-by-row signed differences, exact two-sided p-values cross-checked with SciPy, and selectable pre-specified significance levels. Added distinctions between Pearson, Anderson–Darling, Cramér–von Mises, and relative model-selection criteria. Existing 12 modules, 36 original exercises, scoring weights, local progress and URLs remain unchanged; no course materials or private records are reproduced.
