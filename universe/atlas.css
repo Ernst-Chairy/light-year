@@ -93,3 +93,6 @@ html[lang="zh-CN"] :is(.atlas-gateway,.atlas-page-heading,.atlas-reading .sectio
 @media(max-width:345px){.atlas-home .atlas-cover figcaption{display:none}.atlas-gateway .lede{font-size:.89rem}.atlas-gateway .date{font-size:.7rem}.atlas-tile p{font-size:.78rem}.atlas-tile{padding:.65rem}}
 
 .atlas-star{display:block;width:2.05rem;height:2.05rem;object-fit:contain;border:0;background:none;box-shadow:none}
+
+.atlas-directory-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-home .stats{margin-block:1rem 1.25rem}

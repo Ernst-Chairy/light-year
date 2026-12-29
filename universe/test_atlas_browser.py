@@ -121,11 +121,20 @@ try:
                 assert page.locator("h1").count()==1,path
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(w,path)
                 if not path:
-                    assert page.locator(".atlas-tile").first.bounding_box()["y"]<844,(w,path)
+                    first=page.locator(".atlas-tile").first.bounding_box()
+                    assert first["y"]<700,(w,path,first)
+                    if w==390:assert first["y"]+first["height"]<=844,(w,path,first)
                 if os.environ.get("NONLIFE_SCREENSHOTS") and path in ("","planets/","planets/earth/","spaceflight/","settlement/environments/"):
                     out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                     label=path.strip("/").replace("/","-") or "home"
                     page.screenshot(path=str(out/f"solar-{label}-{w}.png"),animations="disabled")
+        page.goto(root_url)
+        page.locator("#language").click()
+        assert page.locator("h1").inner_text()=="Solar Atlas"
+        page.set_viewport_size({"width":320,"height":844})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        assert page.locator(".atlas-tile").first.bounding_box()["y"]<844
+        page.locator("#language").click()
         page.goto(root_url+"#compare-lab")
         page.wait_for_url("**/universe/planets/compare/#compare-lab")
         assert page.locator("#compare-lab").is_visible()
