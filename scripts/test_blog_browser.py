@@ -629,7 +629,13 @@ try:
             assert page.goto(url+"/learn/english/"+path).ok,path
             assert page.locator("h1").count()==1,path
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
-            if not path:assert page.locator(".en-directory-card").first.bounding_box()["y"]<700
+            if not path:
+                assert page.locator(".en-directory-card").first.bounding_box()["y"]<700
+                assert page.locator(".en-main .primary").first.evaluate("e=>getComputedStyle(e).backgroundColor")=="rgb(250, 228, 189)"
+            if path=="lessons/":
+                cards=page.locator(".en-directory-card")
+                assert abs(cards.nth(0).bounding_box()["y"]-cards.nth(1).bounding_box()["y"])<1
+                assert abs(cards.nth(2).bounding_box()["y"]-cards.nth(3).bounding_box()["y"])<1
             if path.startswith("lessons/") and path!="lessons/":
                 assert page.locator(".lesson-head .step-no").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path)
             if path=="practice/":

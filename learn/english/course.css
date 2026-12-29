@@ -67,3 +67,9 @@ progress{display:block;accent-color:var(--mint);width:100%;height:12px;margin:14
 .en-check details p[lang=en]{font-size:1.08rem;color:var(--white)}
 @media(max-width:760px){.en-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.en-home-hero .hero-notes{padding:.55rem .7rem}.en-home-hero .note-number{font-size:1.3rem}.en-home-hero .quiet{font-size:.8rem}.en-home-directory h2{font-size:1.5rem!important}.en-directory-card{padding:.8rem;gap:.3rem}.en-directory-card h3{font-size:1rem}.en-directory-card p{font-size:.82rem}.en-crumb{margin:.7rem 0}.en-page-head{padding:.75rem 0}.en-page-head .intro{font-size:.92rem}}
 @media(max-width:420px){.en-home-hero h1{font-size:2.5rem;margin:.15em 0}.en-home-hero .intro{font-size:.9rem;line-height:1.5;margin:.6rem 0}.en-home-hero .lead{font-size:1.05rem}.en-home-hero .primary,.en-home-hero .secondary{padding:.6rem .75rem;margin:4px 4px 4px 0;font-size:.85rem}.en-home-hero .hero-notes{gap:.2rem .4rem}.en-home-hero .note-number small{font-size:.7rem}.en-home-directory{padding-top:.8rem!important}.en-directory-card p{line-height:1.45}.en-page-head h1{font-size:1.65rem}.en-page-head .intro{font-size:.85rem;line-height:1.45;margin:.4rem 0}.en-main .practice-box{padding:12px}.en-main progress{margin:9px 0 13px}.en-main #question{font-size:1rem;margin:.65rem 0}.en-main .answers button{padding:9px 12px}.en-example th,.en-example td{padding:.45rem .25rem;font-size:.8rem}}
+/* Four lessons form a balanced reading shelf; retain three gateway cards. */
+body[data-section=english]{min-height:100vh;background-repeat:no-repeat}
+.en-main>.en-directory{grid-template-columns:repeat(2,minmax(0,1fr));max-width:950px}
+.en-main .primary{background:#fae4bd;border-color:#fae4bd;color:#18243a}
+.en-main .primary:hover{background:#fff3dc}
+.en-directory-card:hover{border-color:#fae4bd}
