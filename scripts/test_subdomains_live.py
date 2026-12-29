@@ -90,7 +90,11 @@ def main():
     fetch("learn","/excel/course.js")
     fetch("learn","/excel/files/orders.csv",marker="O-011")
     fetch("learn","/excel/files/products.csv",marker="unit_cost_usd")
-    print("learn: four pretty course paths, exact child assets and Excel CSV downloads OK")
+    for route in ("/career-roadmap/","/career-roadmap/week-1/","/career-roadmap/week-2/","/career-roadmap/week-3/","/career-roadmap/week-4/"):
+        fetch("learn",route,marker="road-progress",expected_type="text/html")
+    fetch("learn","/career-roadmap/roadmap.css")
+    fetch("learn","/career-roadmap/roadmap.js")
+    print("learn: four course paths, four-week roadmap, exact assets and Excel CSV downloads OK")
     fetch("career","/career/career.css")
     fetch("career","/career/career.js")
     for route in ("paths/project","paths/management","paths/bi","paths/finance","cases/rollout","cases/margin","evidence"):
