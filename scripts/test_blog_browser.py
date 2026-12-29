@@ -196,7 +196,7 @@ try:
         page.set_viewport_size({"width":width,"height":900})
         for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2026/12/29/fusheng-1900-two-edicts/","/2026/12/29/fusheng-1900-two-edicts/en/","/2026/12/29/the-city-and-fifteen-minutes/en/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
-            dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
+            dimensions=page.evaluate("""() => ({width:document.documentElement.scrollWidth,viewport:innerWidth,overflow:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>[e.tagName,e.className?.baseVal??e.className,Math.round(e.getBoundingClientRect().right)])})""")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
             if path == "/blog/":
                 assert page.locator(".filter-panel").bounding_box()["y"] < page.locator(".journal-list").bounding_box()["y"]

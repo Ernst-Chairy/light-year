@@ -48,3 +48,25 @@
   .journal-count { flex-direction:column; align-items:end; gap:1px; }
   .journal-count strong { font-size:1.65rem; }
 }
+
+/* Long native English headings must not force a horizontal viewport. */
+.journal-intro > div:first-child,.journal-listing,.journal-details,.filter-panel,.search-combined {
+  min-width:0;
+}
+.journal-intro .lead,.journal-intro .eyebrow,.journal-details .micro > span {
+  overflow-wrap:anywhere;
+}
+.journal-details .micro > * {
+  min-width:0;
+  max-width:100%;
+}
+.journal-details .pill {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px) {
+  .journal-card {grid-template-columns:minmax(0,1fr);}
+  .journal-intro {align-items:start;}
+  .journal-count {max-width:34%;}
+  .journal-count > span {white-space:normal;overflow-wrap:anywhere;}
+}
