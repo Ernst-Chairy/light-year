@@ -38,6 +38,7 @@ jobs:
           python infra/test_deploy_career.py
           node infra/finance-router.test.mjs
           python infra/test_deploy_finance.py
+          python infra/test_deploy_finance_dns.py
       - name: Install browser test dependency
         run: |
           python -m pip install playwright==1.51.0
