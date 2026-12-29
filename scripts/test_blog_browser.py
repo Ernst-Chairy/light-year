@@ -349,7 +349,7 @@ try:
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
     page.goto(url+"/learn/")
-    assert page.locator(".course-card[data-status=available]").count()==6
+    assert page.locator(".course-card[data-status=available]").count()==7
     cover=page.locator(".study-cover img")
     assert cover.is_visible() and cover.evaluate("(img)=>img.complete && img.naturalWidth===718 && img.naturalHeight===356")
     assert page.locator(".hero-art").count()==0
@@ -358,7 +358,7 @@ try:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),w
         assert page.locator(".available-courses .course-card").first.bounding_box()["y"]<844,w
     page.set_viewport_size({"width":390,"height":844})
-    assert page.locator(".course-card.planned").count()>=4
+    assert page.locator(".course-card.planned").count()>=3
     assert page.locator(".course-card.planned a").count()==0
     assert page.locator("#roadmap").is_visible()
     assert page.locator("#open-course").get_attribute("href")=="/learn/non-life/"

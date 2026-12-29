@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Python business analysis
+
+- Four independent bilingual course pages teach import, explicit duplicate and missing values, validated aggregation and joins, pivot tables, forecasts, Matplotlib and output reconciliation. The deterministic practice ZIP contains the shared fictional project sample, one labelled ingest duplicate, original SQLite seed, starter and tested solution, and requirements. The analysis runs locally and produces four outputs; no remote code execution. Seven worked exercises and exact public routes.
+
 ## 2026-12-29 — SQL delivery analysis
 
 - Publish three original SQL lessons with a real reproducible six-table SQLite sample from the project-management case, including filters, aggregation, join fan-out, CTEs, subqueries, ranking, running expenditure and project reporting. Sixteen executed queries checked against expected values; downloadable seed, answer SQL and local read-only Python runner; precise public routes and responsive checks, no remote database or personal information.

@@ -12,6 +12,7 @@
   document.querySelectorAll('[data-excel-link]').forEach(a=>{a.href=isPublic?'https://learn.light-year.space/excel/':'/learn/excel/'});
   document.querySelectorAll('[data-pm-link]').forEach(a=>{a.href=isPublic?'https://learn.light-year.space/project-management/':'/learn/project-management/'});
   document.querySelectorAll('[data-sql-link]').forEach(a=>{a.href=isPublic?'https://learn.light-year.space/sql/':'/learn/sql/'});
+  document.querySelectorAll('[data-python-link]').forEach(a=>{a.href=isPublic?'https://learn.light-year.space/python/':'/learn/python/'});
   const legacy=new Set(['#overview','#modules','#normal','#lab','#practice','#sprint']);
   function legacyRoute(){if(legacy.has(location.hash))location.replace(course+location.hash);}
   window.addEventListener('hashchange',legacyRoute);

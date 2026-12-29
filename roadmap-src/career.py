@@ -54,6 +54,7 @@ days=[
 (21,("SQL/Python 同口径复现","Reproduce the same analysis in SQL and Python"),("复跑全部脚本，比较结果、缺失和行数。","Re-run all scripts and compare outputs, missing records and row counts."),("形成四国市场对比和初步建议，列出证据局限、敏感度和下一步调研问题。","Complete a four-country comparison and preliminary recommendation; list evidence limitations and follow-up questions."),("项目二原始数据、脚本、可核对的初步结论。","Project 2 source data, scripts and auditable preliminary findings."))],
 deliver=("项目二初版：公开数据与指标字典、SQL 和 Python 脚本、四国对比图表、明确数据缺口的市场备忘录。","Project 2 draft: public data and dictionary, SQL/Python scripts, four-country charts and a market memo with known data gaps."),
 resources=[
+("https://learn.light-year.space/python/","站内 Python 经营分析实战（已开放）","Light-Year Python: published practical course","三节课，独立完成数据清洗、聚合关联、图表及与上一周SQL的逐行对账；可下载完整可复现实战包。","Three lessons on cleaning, aggregation, joins, charts and exact reconciliation with last week’s SQL case. Download the runnable practice pack."),
 ("https://www.bilibili.com/video/BV1UJ411A7Fs/","B站 · 蚂蚁学 Python：Pandas 从入门到实战","Bilibili: Ant’s pandas course (Chinese)","优先文件读取、过滤、缺失、合并、分组；版本差异以官方文档为准。","Focus on import, filtering, missing values, merges and grouping; use official docs for version differences."),
 ("https://pandas.pydata.org/docs/getting_started/intro_tutorials/","pandas 官方入门","Official pandas tutorials","读写、过滤、汇总、变形、合并、图表。","Read/write, select, aggregate, reshape, join and chart."),
 ("https://data.worldbank.org/","World Bank Open Data","World Bank Open Data","经济、人口、发展指标与元数据。","Economic, population and development series with metadata."),

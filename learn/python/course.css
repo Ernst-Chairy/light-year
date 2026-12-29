@@ -1,0 +1,39 @@
+/* Learning rooms inherit the quiet Light-Year course style. */
+.sql-main .primary{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.sql-facts,.sql-fanout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.sql-facts>div,.sql-fanout>div{background:#142339;border:1px solid #a3bede29;padding:.9rem 1rem;border-radius:12px;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.sql-facts strong,.sql-fanout strong{font-family:var(--ly-sans,system-ui);font-size:clamp(1.25rem,3vw,1.8rem);font-variant-numeric:tabular-nums;font-weight:650;color:#d9e8f0;line-height:1.2;white-space:nowrap}
+.sql-facts span,.sql-fanout span{font-size:.82rem;color:#b5c8dc;line-height:1.5;overflow-wrap:break-word}
+.sql-lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.sql-lessons .route-card{display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.sql-lessons .route-card>a{margin-top:auto}
+.sql-schema{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.sql-schema>div{border:1px solid #aac9e02e;background:#132239;border-radius:8px;padding:.75rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.sql-schema strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9e1cb;font-size:.88rem;overflow-wrap:anywhere}
+.sql-schema span{font-size:.83rem;color:#c0cfe0;line-height:1.5}
+.query-sheet .table-wrap table{min-width:250px}
+.query-sheet .formula{max-width:100%;white-space:pre;overflow-x:auto}
+.query-sheet details summary{margin-bottom:.3rem}
+.query-toolbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.copy-sql{font-size:.85rem;min-height:44px;cursor:pointer}
+.copy-feedback,.query-sheet .result-count{font-size:.8rem;color:#b7d8cb}
+.sql-fanout>div:nth-child(2) strong{color:#f0b7a1}
+@media(max-width:700px){.sql-lessons{grid-template-columns:1fr}.sql-schema{grid-template-columns:1fr}.sql-facts,.sql-fanout{gap:.35rem}.sql-facts>div,.sql-fanout>div{padding:.6rem .5rem}.sql-facts strong,.sql-fanout strong{font-size:clamp(.93rem,4.6vw,1.25rem)}.sql-facts span,.sql-fanout span{font-size:.74rem}}
+
+/* Make code readable on phones without losing SQL characters; tables scroll locally. */
+.copy-sql{background:#15283e;border:1px solid #9cb7d25c;color:#d9e9f8;border-radius:8px;padding:.55rem .9rem;font-weight:600}
+.copy-sql:hover{background:#203952;color:#eef5ff}
+.sheet .sql-scroll-hint{display:none}
+@media(max-width:700px){
+  .query-sheet .formula,.query-sheet .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .query-sheet .sql-scroll-hint{display:block;font-size:.76rem;color:#a9bdd2;margin:.5rem 0}
+}
+.python-main .sheet details pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.python-main .sheet details pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+.python-main .sheet .table-wrap table{min-width:300px}
+.python-main .cost-chart{margin:1rem 0;max-width:100%}
+.python-main .cost-chart svg{display:block;width:100%;height:auto;background:#132239;border:1px solid #a3bede29;border-radius:12px}
+.python-main .cost-chart figcaption{display:flex;gap:.65rem;flex-wrap:wrap;color:#b5c8dc;margin:.65rem 0;font-size:.85rem}
+.python-main .cost-chart .actual{color:#85d3c6}.python-main .cost-chart .remaining{color:#9ab9d9}.python-main .cost-chart .baseline{color:#e0e8f0}
+.python-main .cost-chart figcaption p{flex-basis:100%;margin:0}
+@media(max-width:700px){.python-main .sheet .sql-scroll-hint{display:block;color:#a9bdd2;font-size:.76rem}}
