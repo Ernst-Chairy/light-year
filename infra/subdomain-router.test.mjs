@@ -171,3 +171,11 @@ for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons
 }
 for(const path of ["/english/lessons/unknown/","/english/practice/private.json","/english/lessons/data-brief/course.js","/english-src/data-brief.html","/learn/english/test_course.py","/english/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
 console.log("Seven English child routes, aliases and explicit unknown-resource denials passed.");
+for(const route of ['/jobs/','/jobs/briefings/','/jobs/briefings/2026-12-29/']){
+ for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])assert.equal(originPath('career',p),'/career'+route,p);
+ assert.equal(visitorUrl('/career'+route,'https://www.light-year.space/'),'https://career.light-year.space'+route);
+}
+for(const p of ['/jobs/jobs.js','/jobs/jobs.css'])assert.equal(originPath('career',p),'/career'+p);
+for(const p of ['/jobs/jobs.json','/career-src/jobs.json','/jobs/briefings/private/','/jobs/briefings/2026-12-29/private.html','/jobs/files/resume.pdf','/jobs/%2e%2e/'])assert.equal(originPath('career',p),null,p);
+for(const key of ['journal','explore','projects','learn','epoch','universe'])assert.equal(originPath(key,'/jobs/'),null,key);
+console.log('Career job radar, date-only briefing index aliases and blocked private paths passed.');
