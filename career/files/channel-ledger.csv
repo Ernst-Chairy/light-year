@@ -1,0 +1,5 @@
+month,channel,units,unit_price_cny,unit_procurement_cny,total_freight_cny
+M1,A,100,100,60,1000
+M1,B,50,160,100,500
+M2,A,120,95,65,1200
+M2,B,60,160,100,900

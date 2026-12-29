@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e1d"><title>第十天，仓库能开吗？ · Light-Year</title>
+<link rel="canonical" href="https://career.light-year.space/cases/rollout/">
+<link rel="icon" href="/home/star.svg">
+<link rel="stylesheet" href="/career/career.css">
+<link rel="stylesheet" href="/home/design.css">
+<script defer src="/career/career.js"></script></head><body data-section="career"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a>
+<header class="shell header ly-mast"><a class="brand ly-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="34" height="34" alt="">Light-Year <small>/ CAREER</small></a>
+<nav aria-label="Career"><a href="/career/" class="" data-en="Career resources">职业资源</a><a href="/career/#paths" class="" data-en="Pathways">四个方向</a><a href="/career/#evidence" class="" data-en="Evidence checklist">成果清单</a></nav><button type="button" id="language" aria-label="Switch to English">EN</button>
+</header>
+<main class="shell reader" id="main">
+<p class="crumb"><a href="/career/" class="" data-en="Career">远航</a> / FIELD CASE / 01</p>
+<header class="intro">
+<h1  data-en="Can the depot open on day ten?">第十天，仓库能开吗？</h1>
+<p  data-en="Cross-border delivery lab · Fictional case. You coordinate two teams. Give the operations lead a decision they can approve or reject today.">跨境交付演练 · 原创虚构案例。你负责协调两个团队；给运营负责人一份能当场批准或拒绝的决策单。</p>
+</header>
+<section class="lesson">
+<h2  data-en="Your brief: choose a recovery plan">任务书：今天只选一种方案</h2>
+<p  data-en="Measure elapsed working days from kickoff at time zero. Handover is due exactly 10 working days later. Planned execution spend is CNY 48,000 against a 55,000 cap. Each full working day late costs 4,000 in lost service. This loss is a comparison cost, not budget spend.">以启动时刻为 0，经过 10 个工作日时必须交付。现有执行成本 48,000 元，执行预算上限 55,000 元。每迟一个完整工作日造成 4,000 元服务损失。损失用于比较方案，不计入执行预算。</p>
+<p  data-en="A clears the site; B delivers equipment; C trains staff; D integrates and tests; E hands over. Work starts as soon as all predecessors finish. Separate teams are available; ignore holidays, time zones and resource contention. Supplier B now expects a three-day delay.">A 确认场地，B 供应商交付，C 本地人员培训，D 联调验收，E 移交。任务在所有前置任务完成时即可开始；各队独立，忽略假日、时差和资源冲突。B 通知将额外延误三天。</p>
+<div class="sheet" tabindex="0">
+<table><thead>
+<tr><th scope="col" data-en="Task">任务</th><th scope="col" data-en="Predecessors">前置</th><th scope="col" data-en="Baseline working days">原工期（工作日）</th></tr></thead><tbody>
+<tr><td>A</td><td>—</td><td>2</td></tr>
+<tr><td>B</td><td>A</td><td>4</td></tr>
+<tr><td>C</td><td>A</td><td>3</td></tr>
+<tr><td>D</td><td>B + C</td><td>2</td></tr>
+<tr><td>E</td><td>D</td><td>1</td></tr></tbody>
+</table></div><a class="download" href="/career/files/rollout-tasks.csv" download data-en="Download task data · CSV">下载任务数据 · CSV</a>
+</section>
+<section class="lesson">
+<h2  data-en="Decision desk: predict before switching">决策台：先预测，再切换</h2>
+<p  data-en="Expediting the vendor costs 6,000 and saves two days on delayed B. Accelerating training costs 2,000 and saves two days on C. Options are mutually exclusive; durations are certain for this exercise.">供应商加急花 6,000 元，可从延误后的 B 工期扣两天；缩短培训花 2,000 元，可从 C 扣两天。选项互斥，日期确定，不假定加急一定是现实中的最佳做法。</p>
+<form id="rollout-lab" class="lab-form"><label for="recovery"><span  data-en="Select a response">选择方案</span><select id="recovery"><option value="hold" data-en="No acceleration">不加急</option><option value="vendor" data-en="Expedite supplier">供应商加急</option><option value="training" data-en="Accelerate training">缩短培训</option></select></label><output class="decision" aria-live="polite" id="rollout-result"></output><button type="reset" class="reset" data-en="Reset scenario">还原情景</button>
+</form>
+</section>
+<section class="lesson">
+<h2  data-en="Debrief: which two days did you actually save?">复盘：哪两天真的省下来了？</h2>
+<ol>
+<li  data-en="Baseline: B and C run in parallel after A. Finish at 2 + max(4, 3) + 2 + 1 = 9, not the sum of all five durations.">基线：A 后 B、C 并行。因此总工期是 2 + max(4, 3) + 2 + 1 = 9 天，不是五项直接相加。</li>
+<li  data-en="With the delay, B takes seven days. The depot opens on day 12. Two days of lost service take comparison cost to 48,000 + 8,000 = 56,000.">延期后若不加急，B 要 7 天，总工期 12 天。迟交两天，比较总成本为 48,000 + 8,000 = 56,000 元。</li>
+<li  data-en="Expediting B gives 2 + max(5, 3) + 2 + 1 = 10. Spend is 54,000, leaving 1,000 of headroom. With no delay, the net improvement over waiting is 2,000.">加急 B 后为 2 + max(5, 3) + 2 + 1 = 10 天，花费 54,000，预算余 1,000。不迟交，比不加急少损失净额 2,000。</li>
+<li  data-en="Faster training still leaves integration waiting for B. Finish stays at day 12 and comparison cost rises to 58,000. Below 3,000 per late day, expediting B no longer pays on cost alone; the delivery commitment is a separate constraint.">缩短 C 后 B 仍决定联调时间：完工仍是第 12 天，比较总成本升至 58,000。若迟交损失不足 3,000 元/天，单凭经济比较不再足以支持加急 B；合同承诺仍须单独审视。</li>
+</ol>
+</section>
+<section class="lesson">
+<h2  data-en="Hand the decision to its owner">把数字交给下一位决策者</h2>
+<p class="callout" data-en="Sample decision note: approve CNY 6,000 today only if the vendor commits in writing to delivery at elapsed day 7. The local lead verifies receipt before integration begins. Without confirmation, notify users of a day-12 opening; do not skip acceptance testing.">决策摘要示例：请运营负责人今天批准 6,000 元供应商加急费，前提是供应商书面确认启动后第 7 个工作日结束时到货。当地负责人验证收货后才启动联调；若无法确认，立即按第 12 天重新通知使用方，不删减验收。</p>
+<p  data-en="Interview follow-up: what if expedited delivery is uncertain? Do not invent a probability. Ask about refunds, shipment evidence and fallback options, then bound the best and worst outcomes.">面试追问：如果加急成功概率未知呢？不要捏造概率。先问费用是否可退、是否有可验证的运单、失败时可否切回原方案，再列出最好和最坏情景。</p><a class="download" href="/career/files/decision-note.md" download data-en="Download decision note and risk log · MD">下载决策单与风险记录模板 · MD</a><a href="/career/paths/project/" class="step-link" data-en="International project delivery">返回海外项目管理</a>
+</section>
+</main>
+<footer class="shell footer"><a href="/career/" class="" data-en="← Career resources">← 返回职业资源</a><a href="#main" class="" data-en="Back to top ↑">返回顶部 ↑</a></footer></body></html>

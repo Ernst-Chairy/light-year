@@ -90,12 +90,21 @@ function nonLifePath(pathname) {
 
 const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
 
+// Public practice materials only. Unknown paths must not reach the origin.
+const careerPages = new Set(["/paths/project/","/paths/management/","/paths/bi/","/paths/finance/","/cases/rollout/","/cases/margin/","/evidence/"]);
+const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md"]);
+function careerResource(path) {
+  const part = path.startsWith("/career/") ? path.slice("/career".length) : path;
+  if (careerFiles.has(part)) return part;
+  const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+  return careerPages.has(normalized) ? normalized : null;
+}
 function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
   if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && nonLifePath(path)!==null);
-  if (key === "career") return careerOriginPaths.has(path);
+  if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
     (key === "explore" && explorePaths.test(path));
@@ -108,6 +117,8 @@ export function originPath(key, pathname) {
   if (key === "career") {
     // The new subdomain is an exact public guide, never a private workbench.
     if (["/home/star.svg","/home/design.css","/home/type/cormorant.woff"].includes(pathname)) return pathname;
+    const resource = careerResource(pathname);
+    if (resource) return "/career"+resource;
     if (careerOriginPaths.has(pathname)) return pathname;
     if (["/index.html","/career.css","/career.js"].includes(pathname)) return "/career" + pathname;
     return null;
@@ -145,6 +156,7 @@ export function visitorUrl(value, originBase) {
   if (key) {
     link.hostname = key + "." + DOMAIN;
     if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
+    else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
     else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
       link.pathname = nonLifePath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
