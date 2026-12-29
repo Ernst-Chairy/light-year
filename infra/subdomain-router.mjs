@@ -99,12 +99,22 @@ function careerResource(path) {
   const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
   return careerPages.has(normalized) ? normalized : null;
 }
+// Exact public Solar Atlas hierarchy; never expose scripts, source fragments or arbitrary paths.
+const universePages = new Set(["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/worlds/", "/worlds/moons/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/sources/", "/light-time/"]);
+const universeAssets = new Set(["/atlas.css","/atlas.js","/atlas-legacy.js","/light-time/light-time.css","/light-time/light-time.js"]);
+function universeResource(path) {
+  const part = path.startsWith("/universe/") ? path.slice("/universe".length) : path;
+  if (universeAssets.has(part)) return part;
+  const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+  return universePages.has(normalized) ? normalized : null;
+}
 function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
   if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && nonLifePath(path)!==null);
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
+  if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
     (key === "explore" && explorePaths.test(path));
@@ -124,10 +134,9 @@ export function originPath(key, pathname) {
     return null;
   }
   if (key === "universe") {
-    const feature = pathname.startsWith("/universe/") ? pathname.slice("/universe".length) : pathname;
-    if (["/light-time","/light-time/","/light-time/index.html"].includes(feature)) return "/universe/light-time/";
-    if (["/light-time/light-time.css","/light-time/light-time.js"].includes(feature)) return "/universe"+feature;
-    if (feature.startsWith("/light-time/")) return null;
+    if (shared.test(pathname)) return pathname;
+    const resource=universeResource(pathname);
+    return resource ? "/universe"+resource : null;
   }
   if (shared.test(pathname)) return pathname;
   if (key === "learn") {
@@ -163,6 +172,7 @@ export function visitorUrl(value, originBase) {
     link.hostname = key + "." + DOMAIN;
     if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
     else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
+    else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
     else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
       link.pathname = nonLifePath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");

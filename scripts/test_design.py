@@ -16,7 +16,7 @@ PAGES={
  'observations':('/blog/observations/', '.journal-listing'),
  'catalogue':('/learn/', '.available-courses .featured, #courses .featured'),
  'japanese':('/learn/japanese/', '.kana-controls'), 'english':('/learn/english/', '.lesson'),
- 'nonlife':('/learn/non-life/', '.unit-card'), 'space':('/universe/', '.stats'),
+ 'nonlife':('/learn/non-life/', '.unit-card'), 'space':('/universe/', '.atlas-tile'),
  'history':('/epoch/', '.filters'), 'career':('/career/', '.path'),
  'orrery':('/orrery/', '.sky-panel'), 'harbor':('/harbor/', '.port-scene'), 'postcards':('/postcards/', 'main')
 }
@@ -39,6 +39,7 @@ def inspect(browser,folder,kind,out):
     if kind=='before' and name not in FOCUS:continue
     response=page.goto(origin+path,wait_until='load');assert response.ok,(kind,name,response.status)
     page.evaluate('document.fonts.ready')
+    if kind=='before' and name=='space' and page.locator(selector).count()==0:selector='.stats'
     y=round(page.locator(selector).first.bounding_box()['y'])
     rows[f'{width}/{name}']=y
     if kind=='after':

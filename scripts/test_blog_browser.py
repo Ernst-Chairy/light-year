@@ -244,6 +244,10 @@ try:
     page.goto(url+"/universe/")
     page.evaluate("localStorage.setItem('light-year.language','zh-CN')")
     page.reload()
+    assert page.locator(".atlas-tile").count()==6
+    assert page.locator(".world-card").count()==0
+    page.locator('a.atlas-tile[href="/universe/planets/"]').click()
+    page.wait_for_url("**/universe/planets/")
     worlds=page.locator(".world-card").count()
     assert worlds>=8 and page.locator(".world-card:visible").count()==worlds
     page.locator('.planet-filter[data-filter="gas"]').click()
@@ -254,9 +258,11 @@ try:
     page.locator("#planet-search").fill("does-not-exist-987654")
     assert page.locator(".world-card:visible").count()==0
     assert page.locator("#planet-empty").is_visible()
-    page.locator('a[href="#earth"]').first.click()
-    page.wait_for_function("(n) => document.querySelectorAll('.world-card:not([hidden])').length===n",arg=worlds)
-    assert page.locator(".world-card:visible").count()==worlds
+    page.goto(url+"/universe/#earth")
+    page.wait_for_url("**/universe/planets/earth/#earth")
+    assert page.locator(".atlas-planet-detail").is_visible()
+    assert page.locator(".deep-profile[open]").is_visible()
+    page.goto(url+"/universe/spaceflight/launchers/")
     page.locator('.rocket-filter[data-filter="test"]').click()
     test_rockets=page.locator('.rocket[data-status="test"]').count()
     assert test_rockets>=1 and page.locator(".rocket:visible").count()==test_rockets

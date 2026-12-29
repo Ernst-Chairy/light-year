@@ -1,0 +1,61 @@
+"""Static hierarchy, legacy anchors, source/route coverage; no network."""
+from pathlib import Path
+from html.parser import HTMLParser
+import json
+import re
+from collections import Counter
+from urllib.parse import urlsplit
+
+ROOT=Path(__file__).resolve().parents[1]
+manifest=json.loads((ROOT/"universe-src/manifest.json").read_text())
+pages={p["slug"]:p for p in manifest["pages"]}
+class Audit(HTMLParser):
+    def __init__(self):
+        super().__init__();self.ids=[];self.classes=Counter();self.hrefs=[];self.h1=0
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if tag=="h1":self.h1+=1
+        if "id" in attrs:self.ids.append(attrs["id"])
+        self.classes.update(attrs.get("class","").split())
+        if "href" in attrs:self.hrefs.append(attrs["href"])
+    def handle_startendtag(self,tag,attrs):self.handle_starttag(tag,attrs)
+audits={}
+for slug,p in pages.items():
+    a=Audit();path=ROOT/"universe"/slug/"index.html";a.feed(path.read_text())
+    audits[slug]=a
+    assert a.h1==1,(slug,a.h1)
+    assert len(a.ids)==len(set(a.ids)),slug
+    canonical="https://universe.light-year.space/"+(slug+"/" if slug else "")
+    assert canonical in a.hrefs,(slug,canonical)
+    assert (ROOT/"universe-src"/p["source"]).is_file()
+    if slug:
+        assert p["parent"] in pages,slug
+        assert "atlas-crumb" in a.classes,slug
+for slug,a in audits.items():
+    for href in a.hrefs:
+        url=urlsplit(href)
+        if not url.netloc and url.path.startswith("/universe/"):
+            target=url.path[len("/universe/"):].strip("/")
+            if target=="light-time":continue
+            assert target in pages or (ROOT/url.path.lstrip("/")).is_file(),(slug,href)
+            if url.fragment and target in audits:assert url.fragment in audits[target].ids,(slug,href)
+old_anchors=manifest["anchors"]
+assert len(old_anchors)>=75
+for anchor,slug in old_anchors.items():
+    assert slug in audits and anchor in audits[slug].ids,(anchor,slug)
+assert audits[""].classes["atlas-tile"]==6
+assert audits[""].classes["world-card"]==0
+assert audits[""].classes["rocket"]==0
+assert audits["planets"].classes["world-card"]==8
+assert audits["planets"].classes["profile-link"]==8
+assert audits["planets"].classes["deep-profile"]==0
+for planet in ("mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"):
+    assert audits[f"planets/{planet}"].classes["deep-profile"]==1
+for slug,key,num in [
+    ("worlds/moons","satellite-card",13),("spaceflight/updates","update-card",7),
+    ("spaceflight/launchers","rocket",14),("spaceflight/missions","mission",15),
+    ("spaceflight/history","history-entry",11)]:
+    assert audits[slug].classes[key]>=num,(slug,key,num)
+all_links=set(href for a in audits.values() for href in a.hrefs if href.startswith("https://") and "light-year.space" not in href)
+assert len(all_links)>=92,len(all_links)
+print(f"Solar Atlas: {len(pages)+1} independently addressable pages including light-time, {len(old_anchors)} bookmark IDs, all preserved feature counts, {len(all_links)} external references.")

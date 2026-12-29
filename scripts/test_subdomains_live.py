@@ -9,7 +9,7 @@ HOSTS = {
     "explore": ("/", "data-passport", "/lab/shared.js"),
     "projects": ("/", "Victoria Epoch", "/home/home.css"),
     "learn": ("/", "open-course", "/learn/portal.js"),
-    "universe": ("/", "planet-search", "/universe/atlas.js"),
+    "universe": ("/", "atlas-directory", "/universe/atlas.js"),
     "epoch": ("/", "era-btn", "/epoch/atlas.js"),
     "career": ("/", "CAREER COMPASS", "/career/career.js"),
 }
@@ -45,6 +45,8 @@ def main():
         if chosen is None: chosen=next(iter(assets.assets),fallback)
         fetch(host,chosen)
         print(f"{host}: retained hostname, 200, routing header and public asset OK")
+    for route,marker in (("/planets/","planet-search"),("/planets/earth/","atlas-planet-detail"),("/planets/compare/","compare-lab"),("/worlds/moons/","satellite-card"),("/spaceflight/launchers/","rocket-search"),("/settlement/environments/","habitat-data"),("/light-time/","light-rows")):
+        fetch("universe",route,marker=marker,expected_type="text/html")
     fetch("learn","/non-life/",marker="unit-card",expected_type="text/html")
     groups={"models":["frequency","severity","contract","aggregate","simulation"],"inference":["mle","fit","bayes"],"ratemaking":["utility","rating"],"credibility":["limited","buhlmann"]}
     labs={"frequency","severity","contract","fit","bayes","limited"}

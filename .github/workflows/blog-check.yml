@@ -19,7 +19,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check generated files and links
-        run: python scripts/test_blog.py
+        run: |
+          python scripts/build_universe.py --check
+          python scripts/test_universe.py
+          python scripts/test_blog.py
       - name: Check historical atlas structure and filters
         run: |
           python epoch/test_atlas.py
