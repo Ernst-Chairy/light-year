@@ -30,6 +30,7 @@ try:
         page.locator("body").wait_for(state="visible")
     page.goto(url+"/blog/")
     assert page.locator(".journal-card").count()==len(blog_posts)
+    assert len(set(page.locator(".journal-picture img").evaluate_all("(images)=>images.map(i=>i.getAttribute('src'))")))==len(blog_posts)
     for series in ("observations","fusheng"):
         path=f"/blog/{series}/"
         page.goto(url+"/blog/")
