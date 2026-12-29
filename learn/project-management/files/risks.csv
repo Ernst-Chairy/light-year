@@ -1,0 +1,4 @@
+risk_id,task_id,event,trigger,impact,owner,response,status
+R01,B,delivery slips,supplier confirms revised arrival,3 workdays,supplier lead,obtain written ETA and price acceleration,issue
+R02,D,integration test fails,test results outside acceptance limits,acceptance delayed,integration lead,retain test checklist and agree corrective steps,open
+R03,E,sign-off unavailable,approver travel not covered,handover delayed,project lead,confirm authorised deputy before day 9,open

@@ -1,0 +1,6 @@
+task,predecessors,baseline_workdays,owner_role,output
+A,,2,site lead,site clearance
+B,A,4,supplier,delivery receipt
+C,A,3,training lead,trained operators
+D,B|C,2,integration lead,signed integration tests
+E,D,1,operations lead,handover acceptance

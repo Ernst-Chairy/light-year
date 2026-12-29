@@ -15,6 +15,7 @@ days=[
 deliver=("项目一初版：可复核的 Excel 工作簿，包含原始/清洗数据、预算费用、WBS、甘特图、RACI、风险登记表。","Project 1 draft: an auditable workbook containing source and clean data, budget and expenses, WBS, Gantt chart, RACI and risk register."),
 resources=[
 ("https://learn.light-year.space/excel/","站内 Excel 实战（已开放）","Light-Year Excel: published practical lessons","完整自学两个独立小课；先做，再展开答案。","Complete both lessons before revealing their answers."),
+("https://learn.light-year.space/project-management/","站内项目管理实战（已开放）","Light-Year project delivery: published practical lessons","从第1课范围、WBS、RACI、关键路径到第2课预算、风险和纠偏；四份CSV可下载。","Use lesson 1 for scope, WBS, RACI and critical path; lesson 2 for budget, risk and recovery. Four downloadable CSVs."),
 ("https://www.bilibili.com/video/BV1JK4y197A9/","B站 · 数据蛙 Excel 数据分析","Bilibili: DataFrog Excel analytics (Chinese)","选表格、清洗、条件函数、透视与图表，不必全集。","Pick tables, cleaning, conditional functions, pivots and charts."),
 ("https://www.bilibili.com/video/BV1jAzXBzE7m/","B站 · Power Query 入门","Bilibili: Power Query introduction (Chinese)","导入、合并、刷新后对账。","Import, merge and reconcile after refreshing."),
 ("https://www.bilibili.com/video/BV1Y2frYfE6C/","B站 · Franklin 许峰项目管理场景","Bilibili: Franklin project scenarios (Chinese)","选第3、4、5、7、8集；重点项目范围、WBS、进度、预算、风险。","Choose episodes 3, 4, 5, 7 and 8 for scope, WBS, schedule, budget and risk."),
