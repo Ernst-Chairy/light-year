@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-29",
+  "cutoff": "21:24 CST",
+  "title": [
+    "首期：从招聘话语到可证明的能力",
+    "First edition: turn job descriptions into evidence"
+  ],
+  "intro": [
+    "本次观察覆盖5条公开招聘线索：4条雇主官网实见投递入口，1条高校企业公告待确认具体开放。样本很小，不能代表全市场；职位变化以官网为准。",
+    "This first scan covers five public recruitment leads: four with application controls on employer pages and one university-hosted announcement awaiting individual vacancy verification. The sample is small and not representative of the market."
+  ],
+  "sections": [
+    {
+      "heading": [
+        "岗位要求：经营能力与国际业务",
+        "What roles ask for: business operations and international work"
+      ],
+      "body": [
+        "小米两条岗位重视Excel、PPT/Office、经营指标与财务分析；极兔海外储备要求会计与统计基础、英语口语；石头科技GTM注重市场洞察、跨部门协调和英语。海尔公告只有专业方向与海外计划，未披露更多硬门槛。先练可复现表格、基础SQL、利润与预算分析、项目里程碑，再学BI等加分工具。",
+        "The two Xiaomi listings emphasise office tools, business metrics and financial analysis; J&T seeks accounting/statistics fundamentals and spoken English; Roborock GTM values market insight, project coordination and English. Haier's announcement provides the programme and major categories but not detailed requirements. Prioritise reproducible spreadsheets, basic SQL, margin and budget analysis, and project milestones before optional BI tools."
+      ]
+    },
+    {
+      "heading": [
+        "简历偏好：真实成果比技能清单更有说服力",
+        "Résumés: genuine outcomes beat a tools list"
+      ],
+      "body": [
+        "公开岗位说明显示实习经历是若干职位加分项而非所有岗位的硬门槛。可将一条真实项目经历写成“问题—行动—可复核成果—限制”，明确本人实际贡献；例如自己核对原数据、制作透视表、说明毛利变化，不能把模拟项目冒充企业实绩。英语、证书、技能程度如实写。",
+        "Several listings treat internships as preferred rather than mandatory. Describe a real project through the problem, action, verifiable result and limitation, making your own contribution explicit. For instance, reconcile source rows, build a pivot table and explain a change in margin; do not pass a fictional exercise off as commercial employment. Be truthful about language, qualifications and skill level."
+      ]
+    },
+    {
+      "heading": [
+        "面试流程与训练（非真实面经）",
+        "Interview processes and practice (not reported past questions)"
+      ],
+      "body": [
+        "石头官方校招流程为网申、简历筛选、面试、Offer；海尔公告列出筛选、测评、AI及专业面试；极兔说明集团总部及中国总部岗位最多选两项、按志愿顺序推进。当前没有可核验个人面经，因此下列为原创模拟练习：① 毛利率下降，先查哪些口径？② 拉美新品上市延迟两周，如何拆里程碑与责任？③ 用英语一分钟介绍一次真实分析或协调任务。用STAR讲行动与结果，不夸大。",
+        "Roborock lists online application, screening, interview and offer; Haier lists screening, assessment, AI and specialist interviews; J&T's notice limits applications to two within the campaign and processes preferences in order. No verified individual interview accounts were reviewed. Original practice prompts: (1) Which definitions would you examine if gross margin fell? (2) A Latin American product launch is two weeks late—how would you assign milestones and owners? (3) Explain a genuine analysis or coordination task in English in one minute. Structure answers using STAR without exaggeration."
+      ]
+    }
+  ],
+  "ids": [
+    "roborock-latam-gtm-2027",
+    "jt-finance-trainee-2027",
+    "xiaomi-international-operations-2027",
+    "xiaomi-financial-analysis-2027",
+    "haier-gmtp-2027"
+  ]
+}

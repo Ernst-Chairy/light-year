@@ -116,13 +116,13 @@ function englishPath(pathname) {
 const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
 
 // Public practice materials only. Unknown paths must not reach the origin.
-const careerPages = new Set(["/paths/project/","/paths/management/","/paths/bi/","/paths/finance/","/cases/rollout/","/cases/margin/","/evidence/"]);
-const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md"]);
+const careerPages = new Set(["/paths/project/","/paths/management/","/paths/bi/","/paths/finance/","/cases/rollout/","/cases/margin/","/evidence/","/jobs/","/jobs/briefings/"]);
+const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md","/jobs/jobs.css","/jobs/jobs.js"]);
 function careerResource(path) {
   const part = path.startsWith("/career/") ? path.slice("/career".length) : path;
   if (careerFiles.has(part)) return part;
   const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
-  return careerPages.has(normalized) ? normalized : null;
+  return careerPages.has(normalized) || /^\/jobs\/briefings\/20\d{2}-\d{2}-\d{2}\/$/.test(normalized) ? normalized : null;
 }
 // Exact public Solar Atlas hierarchy; never expose scripts, source fragments or arbitrary paths.
 const universePages = new Set(["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/worlds/", "/worlds/moons/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/sources/", "/light-time/"]);

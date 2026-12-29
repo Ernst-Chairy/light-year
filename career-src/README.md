@@ -1,0 +1,10 @@
+# Career job radar / 校招雷达
+
+This directory contains only public, source-backed recruitment summaries. It is not a user's application tracker. No CVs, application history, personal contact information, health information, or private communications belong here.
+
+- `jobs.json`: stable ID, bilingual employer, role, location, graduation interval and requirements; category is `overseas` (possible overseas posting), `international` (domestic international business), or `domestic` (domestic analysis). `status` is `open` only where an employer's concrete listing showed a live application control; `verify` for an announcement or unconfirmed individual availability; `closed` for ended listings. `checked` is when the evidence was observed, not when an article was fetched by a search engine. `deadline` is either a real/announced date or null, with wording in the bilingual note. Do not invent an hour. After the local date has passed the page archives the lead automatically.
+- Keep one stable record per role, preserve old leads as closed rather than erasing source history, and retain all source URLs. Make only meaningfully supported updates. An active button is not guaranteed hiring; no application transactions are executed.
+- `briefings/YYYY-MM-DD.json`: one daily brief with cutoff, bilingual sections and exact IDs included that day. Clearly distinguish public recruiter process from original interview practice prompts; never invent or misrepresent individual interview experiences. Preserve prior dates.
+- `python scripts/build_career_radar.py` regenerates public pages; `--check` verifies deterministic output. Run `python scripts/test_blog.py`, `node infra/subdomain-router.test.mjs` and CI browser tests. New dated pages use a constrained date-index route; source JSON and private paths are not served by Career's router.
+- The public list is not the definitive employer register. Readers should reconfirm eligibility, closing time, location, remuneration, and contractual arrangements through official recruiting channels.
+
