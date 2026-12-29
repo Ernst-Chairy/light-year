@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — English in eight reading rooms
+
+- Separate English into a concise gateway, lesson index, four individually readable lessons, original 12-question practice and an exam roadmap. Introduce a bilingual data briefing on growth, percentage points, uncertainty and speaking with evidence using a fictional shop ledger. Preserve all original prompts, quiz questions and local progress, external official references and legacy bookmarks.
+
 ## 2026-12-29 — A Japanese reading room
 
 - Split Japanese foundations into a concise gateway, ten real chapter/practice/roadmap routes, five independent lessons and two separately persistent original quizzes. Keep the previous 46-kana chart, three original dialogue lessons and 12-question quiz, expand sound timing and introduce particles and polite verb conjugation with eight new original questions. Verified official Japan Foundation listening links, precise edge routes and backwards-compatible bookmarks.

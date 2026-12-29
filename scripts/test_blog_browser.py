@@ -621,10 +621,47 @@ try:
     page.locator("#open-english").click()
     page.wait_for_url("**/learn/english/")
     assert page.locator("html").get_attribute("lang")=="zh-CN"
-    assert page.locator(".lesson").count()==3
-    assert page.locator(".route").count()==4
-    page.locator(".task summary").first.click()
+    assert page.locator(".en-directory-card").count()==3
+    assert page.locator(".lesson").count()==0
+    for width in [320,390,820,1440]:
+        page.set_viewport_size({"width":width,"height":844 if width<=390 else 900})
+        for path in ["","lessons/","lessons/introduction/","lessons/opinion/","lessons/project-update/","lessons/data-brief/","practice/","roadmap/"]:
+            assert page.goto(url+"/learn/english/"+path).ok,path
+            assert page.locator("h1").count()==1,path
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
+            if not path:
+                assert page.locator(".en-directory-card").first.bounding_box()["y"]<700
+                assert page.locator(".en-main .primary").first.evaluate("e=>getComputedStyle(e).backgroundColor")=="rgb(250, 228, 189)"
+            if path=="lessons/":
+                cards=page.locator(".en-directory-card")
+                assert abs(cards.nth(0).bounding_box()["y"]-cards.nth(1).bounding_box()["y"])<1
+                assert abs(cards.nth(2).bounding_box()["y"]-cards.nth(3).bounding_box()["y"])<1
+            if path.startswith("lessons/") and path!="lessons/":
+                assert page.locator(".lesson-head .step-no").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path)
+            if path=="practice/":
+                box=page.locator("#answers button").first.bounding_box()
+                assert box["y"]+box["height"]<=844,(width,path,box)
+            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440) and path in ("","lessons/","lessons/data-brief/","practice/"):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                label=path.strip("/").replace("/","-") or "home"
+                page.screenshot(path=str(out/f"english-{label}-{width}.png"),animations="disabled")
+    page.goto(url+"/learn/english/#lessons")
+    page.wait_for_url("**/learn/english/lessons/")
+    assert page.locator(".en-directory-card").count()==4
+    page.locator('a[href="/learn/english/lessons/data-brief/"]').click()
+    assert page.locator(".en-example tbody tr").count()==3
+    page.locator(".en-check summary").nth(1).click()
+    assert "five percentage points" in page.locator(".en-check details[open]").inner_text()
+    page.locator(".task summary").click()
     assert page.locator(".task details[open]").count()==1
+    page.locator("#language").click()
+    assert page.locator("h1").inner_text()=="Tell the story behind the numbers"
+    page.locator("#language").click()
+    page.goto(url+"/learn/english/#path")
+    page.wait_for_url("**/learn/english/roadmap/#path")
+    assert page.locator(".route").count()==4
+    page.goto(url+"/learn/english/#practice")
+    page.wait_for_url("**/learn/english/practice/#practice")
     eanswers=page.locator("#answers button")
     eanswers.nth(0).click()
     assert "还差一点" in page.locator("#feedback").inner_text()

@@ -22,6 +22,7 @@
 - [x] Verify existing non-life course pretty path and exact child assets on the public Worker (2026-12-29 10:30 round).
 - [x] Add original Japanese starter lessons and an interactive kana/quiz workspace; include browser and route tests.
 - [x] Add original intermediate English communication practice with 3 lessons and 12 contextual questions.
+- [x] Separate English into eight independent pages and add a data briefing lesson with three self-checks; retain the original quiz and progress.
 - [x] Japanese: 11 independently addressable pages, two additional grammar lessons, expanded sound patterns and eight new original questions with separate local progress; preserve the three original conversation lessons, 12-question quiz and bookmark routes.
 - [ ] Add further Japanese listening, grammar and cross-skill practice when substantive; avoid claiming a complete JLPT course.
 - [x] Add and expand Career Compass: four independent paths, two interactive worked cases, six downloadable synthetic practice resources and in-memory evidence checklist (PRs #34–35).

@@ -24,6 +24,8 @@ jobs:
           python scripts/test_universe.py
           python scripts/build_japanese.py --check
           python scripts/test_japanese.py
+          python scripts/build_english.py --check
+          python scripts/test_english.py
           python scripts/test_blog.py
       - name: Check historical atlas structure and filters
         run: |

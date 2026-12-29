@@ -30,3 +30,46 @@ progress{display:block;accent-color:var(--mint);width:100%;height:12px;margin:14
 .hero-notes{padding:1.25rem;border-radius:var(--ly-radius);background:linear-gradient(140deg,#172d35,var(--ly-surface))}.hero-notes .note-mark{font-size:2.4rem}
 .lesson>p,.route p{max-width:var(--ly-measure)}
 @media(max-width:700px){[data-section=english] .english-hero{grid-template-columns:minmax(0,1fr)}.hero-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:100%;gap:.3rem .6rem;padding:.65rem .85rem}.hero-notes .note-mark{display:none}.hero-notes .note-number{display:grid;gap:0;font-size:1.45rem}.note-number small{font-size:.82rem}.hero-notes .quiet{grid-column:1/-1}}
+
+/* Reading rooms follow the portal's shared midnight palette and warm accents. */
+.en-main{padding-bottom:clamp(2rem,5vw,4rem)}
+.en-home-hero{padding:clamp(1.35rem,4vw,3rem) 0!important;gap:clamp(.8rem,3vw,2rem)}
+.en-home-hero h1{font-size:clamp(2.4rem,5vw,4.5rem)}
+.en-home-hero .intro{max-width:58ch}
+.en-home-directory{padding-top:1.2rem!important}
+.en-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0 2rem}
+.en-directory-card{display:grid;align-content:start;gap:.5rem;padding:clamp(1rem,2.4vw,1.45rem);background:linear-gradient(160deg,#18283b,#111c30);border:1px solid var(--ly-line);border-radius:var(--ly-radius);min-width:0}
+.en-directory-card:hover{border-color:var(--ly-warm);background:#1a2b40}
+.card-num{font:1.25rem/1 var(--ly-display);color:#b8c8dd;white-space:nowrap}
+.en-directory-card h3{margin:0;line-height:1.35;font-size:1.2rem;color:var(--white)}
+.en-directory-card p{margin:0;font-size:.9rem;color:var(--muted)}
+.en-directory-card .card-cta{color:#fae4bd;font-size:.86rem;font-weight:650}
+.en-crumb{display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;margin:1.1rem 0;color:var(--muted);font-size:.86rem}
+.en-crumb a{color:#fae4bd}
+.en-page-head{padding:1.25rem 0}
+.en-page-head h1,.lesson-head h1{font:600 clamp(1.65rem,4.4vw,2.8rem)/1.24 var(--ly-sans);margin:.25rem 0;letter-spacing:-.025em}
+.en-page-head h1:lang(en),.lesson-head h1:lang(en){font:400 clamp(1.9rem,4.4vw,3rem)/1.12 var(--ly-display)}
+.lesson-head .step-no{flex:0 0 auto;white-space:nowrap;font-size:2rem;color:#b8c8dd}
+.en-main>.lesson{max-width:950px;margin:1rem auto;padding:clamp(1rem,3vw,2rem)}
+.en-main>.lesson .task,.en-check{background:#152337;border-color:#a9b9d0}
+.en-main>.lesson .task summary,.en-check summary{color:#fae4bd;cursor:pointer;padding:.25rem 0;min-height:40px}
+.en-pager{display:flex;flex-wrap:wrap;gap:.4rem;max-width:950px;margin:1rem auto}
+.en-example{border:1px solid var(--ly-line);border-radius:12px;background:#101b2d;padding:1rem;margin:1.25rem 0}
+.en-example table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.en-example caption{text-align:left;color:var(--muted);padding-bottom:.5rem}
+.en-example th,.en-example td{text-align:right;border-bottom:1px solid var(--ly-line);padding:.55rem .45rem}
+.en-example th:first-child{text-align:left}
+.en-example p:last-child{color:var(--muted);font-size:.94rem}
+.en-check{border:1px solid var(--ly-line);padding:1rem;border-radius:12px;margin:1.2rem 0}
+.en-check h2{font-size:1.25rem;margin:.25rem 0 .8rem}
+.en-check details{border-top:1px solid var(--ly-line);padding:.5rem 0}
+.en-check details p{margin:.5rem 0;color:var(--muted)}
+.en-check details p[lang=en]{font-size:1.08rem;color:var(--white)}
+@media(max-width:760px){.en-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.en-home-hero .hero-notes{padding:.55rem .7rem}.en-home-hero .note-number{font-size:1.3rem}.en-home-hero .quiet{font-size:.8rem}.en-home-directory h2{font-size:1.5rem!important}.en-directory-card{padding:.8rem;gap:.3rem}.en-directory-card h3{font-size:1rem}.en-directory-card p{font-size:.82rem}.en-crumb{margin:.7rem 0}.en-page-head{padding:.75rem 0}.en-page-head .intro{font-size:.92rem}}
+@media(max-width:420px){.en-home-hero h1{font-size:2.5rem;margin:.15em 0}.en-home-hero .intro{font-size:.9rem;line-height:1.5;margin:.6rem 0}.en-home-hero .lead{font-size:1.05rem}.en-home-hero .primary,.en-home-hero .secondary{padding:.6rem .75rem;margin:4px 4px 4px 0;font-size:.85rem}.en-home-hero .hero-notes{gap:.2rem .4rem}.en-home-hero .note-number small{font-size:.7rem}.en-home-directory{padding-top:.8rem!important}.en-directory-card p{line-height:1.45}.en-page-head h1{font-size:1.65rem}.en-page-head .intro{font-size:.85rem;line-height:1.45;margin:.4rem 0}.en-main .practice-box{padding:12px}.en-main progress{margin:9px 0 13px}.en-main #question{font-size:1rem;margin:.65rem 0}.en-main .answers button{padding:9px 12px}.en-example th,.en-example td{padding:.45rem .25rem;font-size:.8rem}}
+/* Four lessons form a balanced reading shelf; retain three gateway cards. */
+body[data-section=english]{min-height:100vh;background-repeat:no-repeat}
+.en-main>.en-directory{grid-template-columns:repeat(2,minmax(0,1fr));max-width:950px}
+.en-main .primary{background:#fae4bd;border-color:#fae4bd;color:#18243a}
+.en-main .primary:hover{background:#fff3dc}
+.en-directory-card:hover{border-color:#fae4bd}
