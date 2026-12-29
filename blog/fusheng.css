@@ -1,0 +1,80 @@
+/* Literary reading room: restrained paper-white typography and intact book art.
+   This sheet is loaded only for Fusheng, not Blog or Observations. */
+.journal-article[data-article-theme="fusheng"] {
+  --reading-accent:#c7cbd1;
+  --literary-ink:#e8e8e7;
+}
+.blog-page:has(.journal-article[data-article-theme="fusheng"]) main {
+  padding-block:clamp(23px,3.5vw,43px);
+}
+.journal-article[data-article-theme="fusheng"] .article-hero {
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.18fr);
+  align-items:center;
+  margin:10px 0 30px;
+  background:linear-gradient(125deg,#20232b,#111c2c);
+  border-color:#6c75854f;
+}
+.journal-article[data-article-theme="fusheng"] .article-hero-copy {
+  padding:clamp(22px,3vw,40px);
+}
+.journal-article[data-article-theme="fusheng"] .article-hero-copy > .eyebrow {
+  color:#a8afb9; letter-spacing:.11em; font-size:.68rem; margin:0 0 12px;
+}
+.journal-article[data-article-theme="fusheng"] .article-hero h1 {
+  max-width:none;
+  font:500 clamp(1.8rem,3.5vw,3rem)/1.25 var(--reading);
+  color:#f0f0ee;
+  text-wrap:pretty;
+  margin:0 0 12px;
+}
+.literary-prefix { display:block; color:#b5bac4; font-size:.44em; font-weight:400; letter-spacing:.08em; margin-bottom:.5em; }
+.literary-main-title { display:block; }
+.journal-article[data-article-theme="fusheng"] .article-deck { color:#c2c8d0; }
+.journal-article[data-article-theme="fusheng"] .article-cover {
+  padding:10px;
+  gap:5px;
+  background:transparent;
+  align-self:center;
+}
+.journal-article[data-article-theme="fusheng"] .article-cover img {
+  flex:none; width:100%;height:auto;min-height:0;
+  aspect-ratio:auto;object-fit:contain;
+  border-radius:9px;display:block;
+}
+.journal-article[data-article-theme="fusheng"] .article-cover figcaption {
+  padding:5px 5px 2px; background:transparent; color:#b6bdc7; line-height:1.5;
+}
+.journal-article[data-article-theme="fusheng"] .original-note {
+  border-left-color:#a0a7b2; color:#b1b9c7;
+}
+.journal-article[data-article-theme="fusheng"] .article-body {
+  color:var(--literary-ink);
+  line-height:2.02;
+}
+.journal-article[data-article-theme="fusheng"] .article-body h2,
+.journal-article[data-article-theme="fusheng"] .article-body h3,
+.journal-article[data-article-theme="fusheng"] .article-body .chapter-marker,
+.journal-article[data-article-theme="fusheng"] .article-body .volume-chapter-n,
+.journal-article[data-article-theme="fusheng"] .article-adjacent strong { color:#e8e8e7; }
+.journal-article[data-article-theme="fusheng"] .article-body a { color:#b7cce0; }
+.journal-article[data-article-theme="fusheng"] .article-body .volume-chapter-link { color:#efefed; }
+.journal-article[data-article-theme="fusheng"] .volume-chapter { border-left-color:#9ca8b6; }
+.journal-article[data-article-theme="fusheng"] .series-back,
+.journal-article[data-article-theme="fusheng"] .series-pill,
+.journal-article[data-article-theme="fusheng"] .volume-pill,
+.journal-listing[data-collection="fusheng"] .series-pill,
+.journal-listing[data-collection="fusheng"] .volume-pill { color:#c7cdd6;border-color:#697584; }
+.journal-listing[data-collection="fusheng"] .journal-picture { aspect-ratio:3/2; }
+.journal-listing[data-collection="fusheng"] .journal-picture img { object-fit:contain;background:#101b2a; }
+.journal-listing[data-collection="fusheng"] .journal-details h2 { font-size:clamp(1.25rem,2.2vw,1.85rem);line-height:1.4; }
+.volume-shelf-card { background:linear-gradient(120deg,#29313e,#172234);border-color:#737e8c; }
+.volume-shelf-card strong,.volume-shelf-card .eyebrow { color:#e8e8e7; }
+.volume-shelf-card:hover,.volume-shelf-card:focus-visible { border-color:#a5adba;background:linear-gradient(120deg,#323b49,#1c2a3c); }
+.journal-listing[data-collection="fusheng"] .read-link,
+.journal-listing[data-collection="fusheng"] #blog-reset { color:#b7cce0; }
+@media(max-width:760px) {
+  .journal-article[data-article-theme="fusheng"] .article-hero { grid-template-columns:minmax(0,1fr);margin-bottom:20px; }
+  .journal-article[data-article-theme="fusheng"] .article-cover { padding:8px; }
+  .journal-article[data-article-theme="fusheng"] .article-hero-copy { padding:15px 22px 24px; }
+  .journal-article[data-article-theme="fusheng"] .article-hero h1 { font-size:clamp(1.7rem,6.4vw,2.4rem); }
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Fusheng, reimagined from the beginning
+
+- Renamed Volume I to 《山河将倾》 and slowed the story to January 1900. The original prologue remains, and new Chapter 1 《纸上千里》 considers the January 4 and 11 Qing edicts through a fictional interpreter, bookshop and a merchant’s letter. Earlier December 1900 and 1901 drafts remain at their original URLs but are clearly labelled and excluded from the new reading sequence and feed until revised.
+- Added original book-style landscape and chapter illustration, chapter-title hierarchy and a neutral off-white reading palette; literary covers retain their full compositions rather than forced cropping.
+
 ## 2026-12-29 — A closer view of the waiting commuter
 
 - Refined the Shanghai taxi-observation cover with an original street-level, documentary-style illustration contrasting moving traffic and the stationary commuter. The caption explicitly distinguishes it from a real news photograph. Article, data, sources and all other covers remain unchanged.

@@ -19,9 +19,11 @@ try:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     routes=["/","/blog/","/archives/","/archives/2025/","/archives/2025/03/","/tags/Kaoyan/","/tags/journal/","/tags/task/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/","/2025/03/26/Kaoyan-Plan/","/second-page/","/second-page/daily-routine.html","/orrery/","/harbor/","/postcards/","/universe/","/epoch/"]
-    catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
+    all_catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
+    catalog=[p for p in all_catalog if not p.get("revision_pending")]
+    revisions=[p for p in all_catalog if p.get("revision_pending")]
     blog_posts=[p for p in catalog if not p.get("series")]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in catalog]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -68,6 +70,7 @@ try:
     page.locator("#blog-sort").select_option("latest")
     assert page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")==list(reversed(expected_order))
     page.locator("#blog-reset").click()
+    assert all(p["url"] not in expected_order for p in revisions)
     for index in volumes:
         page.goto(url+"/blog/fusheng/")
         shelf=page.locator(f'.volume-shelf-card[href="{index["url"]}"]')
@@ -162,7 +165,12 @@ try:
     page.locator(".article-body").evaluate("(el)=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().bottom)")
     page.wait_for_function("Number(document.querySelector('#article-progress').value)>90")
     page.goto(url+"/2026/12/29/fusheng-1900-the-old-world/")
+    assert "Earlier working draft" in page.locator(".original-note").inner_text()
     assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth>0")
+    assert page.locator(".article-cover img").evaluate("(img)=>getComputedStyle(img).objectFit")=="contain"
+    page.goto(url+"/2026/12/29/fusheng-1900-two-edicts/")
+    assert page.locator(".article-body").evaluate("(e)=>getComputedStyle(e).color")=="rgb(232, 232, 231)"
+    assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth>0 && getComputedStyle(img).objectFit === 'contain'")
     assert page.locator(".reading-note summary").count()==1
     page.locator(".reading-note summary").click()
     assert page.locator(".reading-note").get_attribute("open") is not None
@@ -171,7 +179,7 @@ try:
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2026/12/29/fusheng-1900-two-edicts/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
