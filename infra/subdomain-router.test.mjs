@@ -161,3 +161,13 @@ for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions
 }
 for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
 console.log("Ten Japanese child routes, aliases, and explicit unknown-resource denials passed.");
+
+for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","practice","roadmap"]){
+ const path="/english/"+suffix+"/";
+ for(const prefix of ["","/learn"])for(const alias of [path,path.slice(0,-1),path+"index.html"])
+  assert.equal(originPath("learn",prefix+alias),"/learn"+path,prefix+alias);
+ assert.equal(visitorUrl("/learn"+path+"index.html#main","https://www.light-year.space/"),"https://learn.light-year.space"+path+"#main");
+ for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,path),null,key+path);
+}
+for(const path of ["/english/lessons/unknown/","/english/practice/private.json","/english/lessons/data-brief/course.js","/english-src/data-brief.html","/learn/english/test_course.py","/english/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
+console.log("Seven English child routes, aliases and explicit unknown-resource denials passed.");

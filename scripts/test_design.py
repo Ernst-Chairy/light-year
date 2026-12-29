@@ -15,7 +15,7 @@ PAGES={
  'journal':('/blog/', '.journal-listing'), 'chronicle':('/blog/fusheng/', '.volume-shelf'),
  'observations':('/blog/observations/', '.journal-listing'),
  'catalogue':('/learn/', '.available-courses .featured, #courses .featured'),
- 'japanese':('/learn/japanese/', '.jp-directory-card'), 'english':('/learn/english/', '.lesson'),
+ 'japanese':('/learn/japanese/', '.jp-directory-card'), 'english':('/learn/english/', '.en-directory-card'),
  'nonlife':('/learn/non-life/', '.unit-card'), 'space':('/universe/', '.atlas-tile'),
  'history':('/epoch/', '.epoch-era-tile'), 'career':('/career/', '.path'),
  'orrery':('/orrery/', '.sky-panel'), 'harbor':('/harbor/', '.port-scene'), 'postcards':('/postcards/', 'main')
@@ -42,6 +42,7 @@ def inspect(browser,folder,kind,out):
     if kind=='before' and name=='space' and page.locator(selector).count()==0:selector='.stats'
     if kind=='before' and name=='history' and page.locator(selector).count()==0:selector='.filters'
     if kind=='before' and name=='japanese' and page.locator(selector).count()==0:selector='.kana-controls'
+    if kind=='before' and name=='english' and page.locator(selector).count()==0:selector='.lesson'
     y=round(page.locator(selector).first.bounding_box()['y'])
     rows[f'{width}/{name}']=y
     if kind=='after':

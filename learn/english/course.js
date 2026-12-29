@@ -1,6 +1,12 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id), storage='light-year.english.v1';
+ const quiz=Boolean($('quiz-progress'));
+ if(document.body.dataset.enPage==='home'){
+  const bookmarks={'#lessons':['lessons/',''],'#practice':['practice/','#practice'],'#quiz-progress':['practice/','#quiz-progress'],'#answers':['practice/','#answers'],'#question':['practice/','#question'],'#path':['roadmap/','#path']};
+  const target=bookmarks[location.hash];
+  if(target){const prefix=location.hostname==='learn.light-year.space'?'/english/':'/learn/english/';location.replace(prefix+target[0]+target[1]);return}
+ }
  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
  let english=false;try{english=localStorage.getItem('light-year.language')==='en'}catch{}
@@ -35,9 +41,9 @@
   $('feedback').tabIndex=-1;$('feedback').textContent=answered?tr(selected[index]===right?'回答正确。':'还差一点。',selected[index]===right?'Correct. ':'Not quite. ')+tr(whyZh,whyEn):tr('先尝试作答，再查看解析。','Try an answer to reveal its explanation.');
   $('quiz-prev').disabled=index===0;$('quiz-next').disabled=index===q.length-1||!answered;
  }
- $('quiz-prev').onclick=()=>{index--;persist();render();$('question').focus()};
+ if(quiz){$('quiz-prev').onclick=()=>{index--;persist();render();$('question').focus()};
  $('quiz-next').onclick=()=>{index++;persist();render();$('question').focus()};
- $('quiz-restart').onclick=()=>{selected=Array(q.length).fill(null);index=0;persist();render();$('question').focus()};
- function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));render()}
+ $('quiz-restart').onclick=()=>{selected=Array(q.length).fill(null);index=0;persist();render();$('question').focus()};}
+ function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));if(quiz)render();document.title=tr(document.body.dataset.titleZh,document.body.dataset.titleEn)+' · Light-Year Learn'}
  $('language').onclick=()=>{english=!english;try{localStorage.setItem('light-year.language',tr('zh-CN','en'))}catch{}lang()};lang();
 })();

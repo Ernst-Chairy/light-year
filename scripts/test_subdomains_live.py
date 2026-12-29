@@ -79,7 +79,9 @@ def main():
         fetch("learn","/japanese/"+sub+"/",marker=marker,expected_type="text/html")
     fetch("learn","/japanese/course.css")
     fetch("learn","/japanese/course.js")
-    fetch("learn","/english/",marker="quiz-progress",expected_type="text/html")
+    fetch("learn","/english/",marker="en-home-directory",expected_type="text/html")
+    for sub,marker in (("lessons","en-directory"),("lessons/introduction","GETTING TO KNOW SOMEONE"),("lessons/opinion","A REASONED OPINION"),("lessons/project-update","WORKING TOGETHER"),("lessons/data-brief","en-example"),("practice","quiz-progress"),("roadmap","route-grid")):
+        fetch("learn","/english/"+sub+"/",marker=marker,expected_type="text/html")
     fetch("learn","/english/course.css")
     fetch("learn","/english/course.js")
     print("learn: three pretty course paths and exact child assets OK")
@@ -158,7 +160,9 @@ def main():
             page.goto("https://learn.light-year.space/")
             page.locator("#open-english").click()
             page.wait_for_url("https://learn.light-year.space/english/")
-            assert page.locator(".lesson").count()==3
+            assert page.locator(".en-directory-card").count()==3
+            page.goto("https://learn.light-year.space/english/#practice")
+            page.wait_for_url("https://learn.light-year.space/english/practice/#practice")
             page.locator("#answers button").nth(1).click()
             assert page.locator("#answers .correct").count()==1
             assert page.locator("#quiz-progress").get_attribute("value")=="1"
