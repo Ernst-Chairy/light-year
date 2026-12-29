@@ -1,0 +1,33 @@
+<p>In June 2024, a computing study plan placed the IDE, Linux, the command line, editors and Git ahead of programming languages. That is a modest ordering, and an unusually useful one. The real beginning of a programmer's education may not be the first line of code. It may be the first time a program refuses to run and its author knows where to look for the reason.</p>
+<p>Take away the icons on the screen and the operating system is still working. Installing an application, opening a file and starting a process feel effortless in a graphical interface. At a terminal, one begins to see the machinery behind those familiar gestures: files have locations, programs have dependencies, permissions govern who can change what, and a completed process leaves an exit status. The command line is not a more secret set of buttons. It makes relationships that were previously invisible easier to understand.</p>
+<h2 id="shell">From giving commands to organising work</h2>
+<p>A terminal window is not a shell. The former provides an interface; the latter interprets commands, configures the environment and orchestrates programs. The greatest virtue of learning a shell is discovering how tools fit together. Remembering a command that finds lines containing a word gives you one useful instrument. Understanding that the output of one program can become the input of another gives you a way to arrange work.</p>
+<p>Consider an entirely fictional reading list. A text file records the category of each of five books, one per line. Sort the file, count the occurrences of each category, and write the results to a report. Nothing about this task is grand, yet it already contains a complete cycle of input, transformation and output.</p>
+<pre><code># Example contents of categories.txt:
+# History
+# Science
+# History
+# Literature
+# Science
+
+sort categories.txt | uniq -c &gt; report.txt
+cat report.txt</code></pre>
+<p>The same workflow survives when the sample is replaced with real data. <code>sort</code> brings identical categories together; <code>uniq -c</code> counts consecutive duplicate lines; redirection sends the output to a report. None of the programs needs to know what a book is or why the reader wants this information. Once programs agree on how to exchange data, simple components can solve a slightly more complicated problem.</p>
+<h2 id="version-control">Let change leave a history</h2>
+<p>Once the report exists, the next task is not to pile on features but to preserve a state that can be traced. Git is valuable for reasons beyond backup. Work acquires a history of its own: the first successful result, a design once thought sound, and the mistake that later had to be put right can all belong to the same chain of development. A good commit explains what changed and why. A good history allows someone returning to a project years later to reconstruct the reasoning that brought it into being.</p>
+<figure>
+<svg viewBox="0 0 560 230" role="img" aria-labelledby="tool-chain-title tool-chain-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+<title id="tool-chain-title">The cycle of a small project</title><desc id="tool-chain-desc">Prepare input, run a script to generate a report, test it, and save a reliable revision as the starting point for the next change.</desc>
+<rect width="560" height="230" rx="18" fill="#101b2c"/>
+<g fill="#17263c" stroke="#56667c" stroke-width="1.5"><rect x="24" y="36" width="152" height="70" rx="12"/><rect x="204" y="36" width="152" height="70" rx="12"/><rect x="384" y="36" width="152" height="70" rx="12"/><rect x="204" y="147" width="152" height="54" rx="12" stroke="#c8a975"/></g>
+<g stroke="#c8a975" fill="none" stroke-width="2"><path d="M176 71h28m-8-5 8 5-8 5M356 71h28m-8-5 8 5-8 5M460 106v68H356m8-5-8 5 8 5M204 174H100v-68m-5 8 5-8 5 8"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e3e9f5" font-size="13"><text x="100" y="61">Source input</text><text x="280" y="61">Processing script</text><text x="460" y="61">Verify output</text><text x="280" y="179" fill="#eacb99">Save working revision</text></g>
+<g text-anchor="middle" font-family="monospace" font-size="13" fill="#aab7c9"><text x="100" y="84">text / csv</text><text x="280" y="84">shell / Python</text><text x="460" y="84">report / tests</text></g>
+</svg>
+<figcaption>Figure: A repeatable small-project cycle. Version control preserves inspectable progress; it is no guarantee that a program is correct.</figcaption>
+</figure>
+<h2 id="reproducibility">A result worth keeping is a result worth rerunning</h2>
+<p>Getting a program to work on one's own computer is only the first threshold. Will it still work on another machine, with updated dependencies, from a different working directory? Make and CMake organise builds in different ways; containers can describe a reusable runtime environment; LaTeX combines text and typesetting rules into documents that can be generated again. None is compulsory for a beginner to learn immediately. All confront the same question: how do we turn an isolated act of labour into a repeatable process?</p>
+<p>A sensible exercise needs very little software. Write the sample input, the processing command, the expected result and a set of instructions; put them under version control. A few days later, start with the instructions and try to obtain the same result. When something breaks, resist the temptation to paste in someone else's final command. Find out which layer has failed. This will seem slower than building an elaborate interface. In practice, it makes much of the learning that follows easier.</p>
+<p>Tools should not become an ever-growing catalogue of names in a bookmark folder. Their purpose is to enable someone who once merely operated a computer to explain what happens between themselves and the machine; someone who once followed tutorials to continue working where the tutorials end.</p>
+<p><strong>Further reading:</strong> <a href="https://missing.csail.mit.edu/2020/shell-tools/">MIT's Missing Semester: Shell Tools and Scripting</a>; <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Pro Git: Recording Changes to the Repository</a>. The example above was devised for this essay.</p>

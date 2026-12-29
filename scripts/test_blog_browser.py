@@ -23,7 +23,7 @@ try:
     catalog=[p for p in all_catalog if not p.get("revision_pending")]
     revisions=[p for p in all_catalog if p.get("revision_pending")]
     blog_posts=[p for p in catalog if not p.get("series")]
-    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]))
+    routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
     for path in routes:
         response=page.goto(url+path,wait_until="domcontentloaded")
         assert response and response.status==200,path
@@ -31,6 +31,7 @@ try:
             page.wait_for_url("**/blog/**")
         page.locator("body").wait_for(state="visible")
     page.goto(url+"/blog/")
+    if page.locator("html").get_attribute("lang")=="en": page.locator("#blog-language").click()
     assert page.locator(".journal-card").count()==len(blog_posts)
     assert len(set(page.locator(".journal-picture img").evaluate_all("(images)=>images.map(i=>i.getAttribute('src'))")))==len(blog_posts)
     for series in ("observations","fusheng"):
@@ -55,7 +56,7 @@ try:
         assert page.locator("html").get_attribute("lang")=="en"
         page.locator(".journal-details h2 a").first.click()
         assert page.locator(".series-back").is_visible()
-        assert page.locator(".original-note").inner_text().startswith(("A historical-literary series","An AI-assisted","A volume directory"))
+        assert page.locator(".original-note").inner_text().startswith(("AI-assisted historical fiction","AI-assisted editorial analysis","A volume directory"))
         page.locator(".series-back").click()
         page.wait_for_url("**"+path)
         assert page.locator("html").get_attribute("lang")=="en"
@@ -83,9 +84,13 @@ try:
             assert page.locator(".volume-chapter-n").first.inner_text()=="楔子"
         assert "目录更新" in page.locator(".article-hero .micro").inner_text()
         page.locator("#blog-language").click()
+        page.wait_for_url("**"+index["url"]+"en/")
+        assert page.locator(".article-body").get_attribute("lang")=="en"
+        assert page.locator(".volume-chapter-link").evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==[p["url"]+"en/" for p in expected]
         assert "Contents updated" in page.locator(".article-hero .micro").inner_text()
         assert "not a narrative chapter" in page.locator(".original-note").inner_text()
         page.locator("#blog-language").click()
+        page.wait_for_url("**"+index["url"])
         if expected:
             page.locator(".volume-chapter-link").first.click()
             page.wait_for_url("**"+expected[0]["url"])
@@ -175,12 +180,21 @@ try:
     assert page.locator(".reading-note summary").count()==1
     page.locator(".reading-note summary").click()
     assert page.locator(".reading-note").get_attribute("open") is not None
+    page.locator("#blog-language").click()
+    page.wait_for_url("**/fusheng-1900-two-edicts/en/")
+    assert page.locator(".article-body").get_attribute("lang")=="en"
+    assert "The north wind came slantwise" in page.locator(".article-body").inner_text()
+    page.goto(url+"/2026/12/29/the-city-and-fifteen-minutes/en/")
+    assert page.locator(".article-body").get_attribute("lang")=="en"
+    page.locator("#ride-demand").fill("125")
+    page.locator("#ride-supply").fill("100")
+    assert page.locator("[data-backlog-one]").inner_text()=="25"
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2026/12/29/fusheng-1900-two-edicts/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2026/12/29/fusheng-1900-two-edicts/","/2026/12/29/fusheng-1900-two-edicts/en/","/2026/12/29/the-city-and-fifteen-minutes/en/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("({width:document.documentElement.scrollWidth,viewport:innerWidth})")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)

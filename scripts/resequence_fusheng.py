@@ -86,7 +86,25 @@ def main():
         body,count=re.subn(r'^<p class="chapter-marker">[^\n]*</p>',lambda _:marker,source,count=1)
         if count != 1:
             raise ValueError(f"Expected exactly one leading chapter marker: {path.name}")
-        if (entry.get("chapter"),entry["title"],source)!=(n,title,body):
+        translation_changed = False
+        english = entry.get("translations", {}).get("en")
+        if english:
+            english_title, title_count = re.subn(r"^(Chronicle of Mortal Lives · Chapter )\d+( \| )", lambda m: f"{m[1]}{n}{m[2]}", english["title"], count=1)
+            if title_count != 1:
+                raise ValueError(f"Missing English chapter number: {entry['url']}")
+            english_path = (ROOT/english["source"]).resolve()
+            if not english_path.is_relative_to(ROOT/"blog/content"):
+                raise ValueError("Unexpected English source path")
+            english_source = english_path.read_text(encoding="utf-8")
+            english_body, english_count = re.subn(r'^(<p class="chapter-marker">[^\n]*? / Chapter )\d+( · )', lambda m: f"{m[1]}{n}{m[2]}", english_source, count=1)
+            if english_count != 1:
+                raise ValueError(f"Expected English chapter marker: {english_path.name}")
+            translation_changed = english_title != english["title"] or english_body != english_source
+            if translation_changed:
+                english["title"] = english_title
+                if english_body != english_source:
+                    english_path.write_text(english_body, encoding="utf-8")
+        if translation_changed or (entry.get("chapter"),entry["title"],source)!=(n,title,body):
             entry["chapter"]=n
             entry["title"]=title
             entry["updated"]=args.at

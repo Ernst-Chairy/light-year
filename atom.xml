@@ -13,6 +13,7 @@
   <entry>
     <title>浮生录 · 第一章｜纸上千里</title>
     <link href="https://journal.light-year.space/2026/12/29/fusheng-1900-two-edicts/" />
+    <link href="https://journal.light-year.space/2026/12/29/fusheng-1900-two-edicts/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/fusheng-1900-two-edicts/</id>
     <published>2026-12-29T08:37:38+08:00</published>
     <updated>2026-12-29T08:45:00+08:00</updated>
@@ -134,6 +135,7 @@
   <entry>
     <title>浮生录 · 楔子｜尚有山河可读</title>
     <link href="https://journal.light-year.space/2026/12/29/fusheng-prologue/" />
+    <link href="https://journal.light-year.space/2026/12/29/fusheng-prologue/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/fusheng-prologue/</id>
     <published>2026-12-29T07:53:00+08:00</published>
     <updated>2026-12-29T07:53:00+08:00</updated>
@@ -191,6 +193,7 @@
   <entry>
     <title>浮生录 · 第三章｜十七年之约</title>
     <link href="https://journal.light-year.space/2026/12/29/fusheng-1901-seventeen-years/" />
+    <link href="https://journal.light-year.space/2026/12/29/fusheng-1901-seventeen-years/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/fusheng-1901-seventeen-years/</id>
     <published>2026-12-29T07:07:26+08:00</published>
     <updated>2026-12-29T08:45:00+08:00</updated>
@@ -297,6 +300,7 @@
   <entry>
     <title>浮生录 · 第一卷｜山河将倾（目录）</title>
     <link href="https://journal.light-year.space/2026/12/29/fusheng-volume-01/" />
+    <link href="https://journal.light-year.space/2026/12/29/fusheng-volume-01/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/fusheng-volume-01/</id>
     <published>2026-12-29T07:03:00+08:00</published>
     <updated>2026-12-29T08:45:00+08:00</updated>
@@ -314,20 +318,20 @@
 &lt;p&gt;卷一不以后来已知的历史结局替代当事人的生活和选择。正文从1900年初写起，细看一封文书如何在不同的手中产生不同的意义，一项制度怎样进入地方和个人的生活，以及那些还来不及完成的理想如何与愈加迫近的时代相遇。&lt;/p&gt;
 &lt;p&gt;以下收录已刊的楔子与正文，按故事中的时间排列；历史时间是叙事背景，非文章发布日期。已经写就的年末及1901年篇章完整保留，后续会在其间逐渐插入有关人物、事件及制度的章节，卷内编号随插入自动顺延。阅读任何已刊篇章，永久地址不受章号变化影响。&lt;/p&gt;
 &lt;section class="volume-directory" aria-labelledby="volume-chapters-heading"&gt;&lt;h2 id="volume-chapters-heading"&gt;&lt;span data-en="Chapters in this volume"&gt;本卷目录&lt;/span&gt;&lt;/h2&gt;&lt;p class="volume-directory-count"&gt;&lt;span data-en="Prologue and 3 published chapters, in narrative order."&gt;已刊 楔子及 3 章，按故事顺序排列。&lt;/span&gt;&lt;/p&gt;&lt;ol class="volume-chapters"&gt;&lt;li class="volume-chapter" value="0"&gt;
-  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Prologue"&gt;楔子&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: 1899 年岁末至 1900 年初&lt;/span&gt;&lt;/div&gt;
-  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-prologue/" lang="zh-CN"&gt;浮生录 · 楔子｜尚有山河可读&lt;/a&gt;
+  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Prologue"&gt;楔子&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: &lt;span data-en="The turn of 1900"&gt;1899 年岁末至 1900 年初&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-prologue/" data-zh-href="/2026/12/29/fusheng-prologue/" data-en-href="/2026/12/29/fusheng-prologue/en/"&gt;&lt;span data-translation-title data-en="Chronicle of Mortal Lives · Prologue | There Were Still Mountains and Rivers to Be Read"&gt;浮生录 · 楔子｜尚有山河可读&lt;/span&gt;&lt;/a&gt;
   &lt;p&gt;&lt;span data-en="On the last night of 1899, a returning young traveller, his father&amp;#x27;s letter and a chart beneath the stars open the chronicle of a changing civilization."&gt;旧年最后一夜，一艘轮船驶过东海。归乡的青年、父亲的家书与星空下的海图，成为百年山河故事的序曲。&lt;/span&gt;&lt;/p&gt;
 &lt;/li&gt;&lt;li class="volume-chapter" value="1"&gt;
-  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 1"&gt;第 1 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: 1900 年 1 月 4—12 日（正文聚焦 1 月 12 日）&lt;/span&gt;&lt;/div&gt;
-  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1900-two-edicts/" lang="zh-CN"&gt;浮生录 · 第一章｜纸上千里&lt;/a&gt;
+  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 1"&gt;第 1 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: &lt;span data-en="4–12 January 1900 (scene: 12 January)"&gt;1900 年 1 月 4—12 日（正文聚焦 1 月 12 日）&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1900-two-edicts/" data-zh-href="/2026/12/29/fusheng-1900-two-edicts/" data-en-href="/2026/12/29/fusheng-1900-two-edicts/en/"&gt;&lt;span data-translation-title data-en="Chronicle of Mortal Lives · Chapter 1 | A Thousand Li on Paper"&gt;浮生录 · 第一章｜纸上千里&lt;/span&gt;&lt;/a&gt;
   &lt;p&gt;&lt;span data-en="As Beijing approaches the lunar new year, young translator Lu Heng confronts two Qing edicts issued a week apart. A gazette, a draft translation and a Shandong merchant’s letter reveal the distance between written order and lived reality."&gt;京城年关将近，两道相隔一周的清廷上谕摆在年轻译员陆衡案头。在邸报、译稿与一个山东行商的家书之间，他看见文字与天下之间那条漫长的路。&lt;/span&gt;&lt;/p&gt;
 &lt;/li&gt;&lt;li class="volume-chapter" value="2"&gt;
-  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 2"&gt;第 2 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: 1900-12-24&lt;/span&gt;&lt;/div&gt;
-  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1900-the-old-world/" lang="zh-CN"&gt;浮生录 · 第二章｜十二条与一方御玺&lt;/a&gt;
+  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 2"&gt;第 2 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: &lt;span data-en="24 December 1900"&gt;1900-12-24&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1900-the-old-world/" data-zh-href="/2026/12/29/fusheng-1900-the-old-world/" data-en-href="/2026/12/29/fusheng-1900-the-old-world/en/"&gt;&lt;span data-translation-title data-en="Chronicle of Mortal Lives · Chapter 2 | Twelve Demands and an Imperial Seal"&gt;浮生录 · 第二章｜十二条与一方御玺&lt;/span&gt;&lt;/a&gt;
   &lt;p&gt;&lt;span data-en="On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform."&gt;1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。&lt;/span&gt;&lt;/p&gt;
 &lt;/li&gt;&lt;li class="volume-chapter" value="3"&gt;
-  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 3"&gt;第 3 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: 1901 年初至夏末&lt;/span&gt;&lt;/div&gt;
-  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1901-seventeen-years/" lang="zh-CN"&gt;浮生录 · 第三章｜十七年之约&lt;/a&gt;
+  &lt;div class="volume-entry-meta"&gt;&lt;span class="volume-chapter-n"&gt;&lt;span data-en="Chapter 3"&gt;第 3 章&lt;/span&gt;&lt;/span&gt;&lt;span&gt;&lt;span data-en="Historical period"&gt;历史时间&lt;/span&gt;: &lt;span data-en="Early 1901 to late summer"&gt;1901 年初至夏末&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;a class="volume-chapter-link" href="/2026/12/29/fusheng-1901-seventeen-years/" data-zh-href="/2026/12/29/fusheng-1901-seventeen-years/" data-en-href="/2026/12/29/fusheng-1901-seventeen-years/en/"&gt;&lt;span data-translation-title data-en="Chronicle of Mortal Lives · Chapter 3 | A Promise of Seventeen Years"&gt;浮生录 · 第三章｜十七年之约&lt;/span&gt;&lt;/a&gt;
   &lt;p&gt;&lt;span data-en="The 1901 reform edict and Jiang-Chu memorials imagine a long path toward educating future talent. In Beijing and Jiangning, fictional scholars confront the difference between selecting talent and cultivating it."&gt;西安行在发出变法上谕，江楚会奏提出一条漫长的育才之路。北京的陆衡与江宁的顾怀璧、程令仪，在书卷、账册和一间待开的学塾之间，试着理解未来的中国需要怎样的人。&lt;/span&gt;&lt;/p&gt;
 &lt;/li&gt;&lt;/ol&gt;&lt;/section&gt;</content>
     <summary type="text">Volume I, Mountains and Rivers on the Brink, preserves existing chapters and grows by inserting new historical scenes into the narrative in order.</summary>
@@ -337,6 +341,7 @@
   <entry>
     <title>城市的平均值，等车人的十五分钟</title>
     <link href="https://journal.light-year.space/2026/12/29/the-city-and-fifteen-minutes/" />
+    <link href="https://journal.light-year.space/2026/12/29/the-city-and-fifteen-minutes/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/the-city-and-fifteen-minutes/</id>
     <published>2026-12-29T06:02:00+08:00</published>
     <updated>2026-12-29T06:33:00+08:00</updated>
@@ -403,6 +408,7 @@
   <entry>
     <title>浮生录 · 第二章｜十二条与一方御玺</title>
     <link href="https://journal.light-year.space/2026/12/29/fusheng-1900-the-old-world/" />
+    <link href="https://journal.light-year.space/2026/12/29/fusheng-1900-the-old-world/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/fusheng-1900-the-old-world/</id>
     <published>2026-12-29T06:00:00+08:00</published>
     <updated>2026-12-29T08:45:00+08:00</updated>
@@ -473,6 +479,7 @@
   <entry>
     <title>Light-Year：把个人网站变成长期空间</title>
     <link href="https://journal.light-year.space/2026/12/29/light-year-a-home-on-the-web/" />
+    <link href="https://journal.light-year.space/2026/12/29/light-year-a-home-on-the-web/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/29/light-year-a-home-on-the-web/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -511,6 +518,7 @@
   <entry>
     <title>Victoria Epoch：怎样在游戏里理解历史</title>
     <link href="https://journal.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/" />
+    <link href="https://journal.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/24/victoria-epoch-a-history-of-institutions/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -547,6 +555,7 @@
   <entry>
     <title>英语与日语，不必使用相同的学习方法</title>
     <link href="https://journal.light-year.space/2026/12/23/two-languages-two-methods/" />
+    <link href="https://journal.light-year.space/2026/12/23/two-languages-two-methods/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/12/23/two-languages-two-methods/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -586,6 +595,7 @@
   <entry>
     <title>把学习计划写成一份时间预算</title>
     <link href="https://journal.light-year.space/2026/09/07/time-budget-for-learning/" />
+    <link href="https://journal.light-year.space/2026/09/07/time-budget-for-learning/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/09/07/time-budget-for-learning/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -624,6 +634,7 @@
   <entry>
     <title>提问也是一项需要学习的能力</title>
     <link href="https://journal.light-year.space/2026/04/20/asking-better-questions/" />
+    <link href="https://journal.light-year.space/2026/04/20/asking-better-questions/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2026/04/20/asking-better-questions/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -660,6 +671,7 @@
   <entry>
     <title>电影的世界，应当从细节中成立</title>
     <link href="https://journal.light-year.space/2025/12/28/cinema-and-its-world/" />
+    <link href="https://journal.light-year.space/2025/12/28/cinema-and-its-world/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2025/12/28/cinema-and-its-world/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -695,6 +707,7 @@
   <entry>
     <title>一张跨学科的学习地图</title>
     <link href="https://journal.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/" />
+    <link href="https://journal.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2024/07/12/a-map-of-interdisciplinary-learning/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>
@@ -730,6 +743,7 @@
   <entry>
     <title>写代码之前，先学会使用工具</title>
     <link href="https://journal.light-year.space/2024/06/27/the-tools-before-code/" />
+    <link href="https://journal.light-year.space/2024/06/27/the-tools-before-code/en/" rel="alternate" hreflang="en" />
     <id>https://www.light-year.space/2024/06/27/the-tools-before-code/</id>
     <published>2026-12-29T04:30:00+08:00</published>
     <updated>2026-12-29T06:30:00+08:00</updated>

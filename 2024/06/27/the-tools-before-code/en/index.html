@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before Writing Code, Learn to Use the Tools · Light-year Space</title>
+<meta name="description" content="From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Before Writing Code, Learn to Use the Tools">
+<meta property="og:site_name" content="Light-year Space">
+<meta property="og:url" content="https://journal.light-year.space/2024/06/27/the-tools-before-code/en/">
+<link rel="canonical" href="https://journal.light-year.space/2024/06/27/the-tools-before-code/en/">
+<link rel="alternate" hreflang="en" href="https://journal.light-year.space/2024/06/27/the-tools-before-code/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://journal.light-year.space/2024/06/27/the-tools-before-code/">
+<link rel="icon" type="image/svg+xml" href="/home/star.svg">
+<link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
+<link rel="stylesheet" href="/home/home.css?v=3">
+<link rel="stylesheet" href="/blog/blog.css?v=7">
+<script src="/blog/blog.js?v=7" defer></script>
+</head>
+<body class="blog-page" data-article-locale="en" data-alt-url="/2024/06/27/the-tools-before-code/">
+<a class="skip" href="#main"><span data-zh="跳到内容" data-en="Skip to content">Skip to content</span></a>
+<header class="blog-header"><div class="blog-wrap blog-nav">
+  <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
+  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-zh="主站" data-en="Home">Home</span></a><a href="/blog/" aria-current="page"><span data-zh="博客" data-en="Blog">Blog</span></a><a href="/blog/observations/"><span data-zh="社会观察" data-en="Observations">Observations</span></a><a href="/blog/fusheng/"><span data-zh="浮生录" data-en="Fusheng">Fusheng</span></a></nav>
+  <button type="button" id="blog-language" aria-label="切换为中文">中</button>
+</div></header>
+<main id="main" class="blog-wrap">
+<article class="journal-article" data-article-theme="essay" itemscope itemtype="https://schema.org/BlogPosting">
+<a class="back-link" href="/blog/">← <span data-zh="返回博客" data-en="Back to blog">Back to blog</span></a>
+
+
+  <header class="article-hero">
+    <div class="article-hero-copy">
+      <p class="eyebrow">LIGHT-YEAR / JOURNAL </p>
+      <h1 itemprop="headline" lang="en">Before Writing Code, Learn to Use the Tools</h1>
+      <p class="article-deck"><span data-zh="从命令行的输入、处理和输出，到 Git 记录的工作历史，理解为什么可重复性比一次运行成功更重要。" data-en="From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once.">From shell pipelines to version history, this essay explores why reproducible work matters more than making a program run once.</span></p>
+      <a class="read-link locale-edition-link" href="/2024/06/27/the-tools-before-code/">阅读中文版 ↗</a>
+      <div class="micro"><span data-zh="原始记录日期" data-en="Source note date">Source note date</span>: <time datetime="2024-06-27">2024-06-27</time> · <span data-zh="整理发布日期" data-en="Editorial publication date">Editorial publication date</span>: <time itemprop="datePublished" datetime="2026-12-29T04:30:00+08:00">2026-12-29</time> <span class="pill editorial"><span data-zh="AI 协助整理" data-en="AI-assisted retrospective">AI-assisted retrospective</span></span><a class="pill" href="/blog/?topic=Technology"><span data-zh="科技" data-en="Technology">Technology</span></a><a class="pill" href="/blog/?topic=Study"><span data-zh="学习方法" data-en="Learning">Learning</span></a></div>
+      <p class="article-estimate"><span data-zh="约 4 分钟阅读" data-en="About 4 min read">About 4 min read</span></p>
+    </div>
+    <figure class="article-cover"><img src="/blog/media/cover-tools-before-code.webp" alt="" width="1400" height="788" fetchpriority="high"><figcaption><span data-zh="《编码之前的光路》 · 原创 AI 编辑插画。" data-en="The Path Before Code · Original AI editorial illustration.">The Path Before Code · Original AI editorial illustration.</span></figcaption></figure>
+  </header>
+  <div class="reading-layout">
+    <aside class="reading-sidebar" hidden>
+      <section class="reading-tools" aria-label="Reading controls">
+        <div class="reading-tools-head"><p class="eyebrow"><span data-zh="阅读进度" data-en="Reading progress">Reading progress</span></p><output id="reading-percent">0%</output></div>
+        <progress id="article-progress" max="100" value="0" aria-label="Reading progress"></progress>
+        <div class="reading-tools-head"><span><span data-zh="字号" data-en="Text size">Text size</span></span>
+          <div class="reading-size" role="group" aria-label="Text size"><button type="button" data-reading-size="small" aria-label="Small text">A−</button><button type="button" data-reading-size="medium" aria-label="Normal text">A</button><button type="button" data-reading-size="large" aria-label="Large text">A+</button></div>
+        </div>
+        <details class="reading-outline" open hidden><summary><span data-zh="本篇目录" data-en="Contents">Contents</span></summary><ol id="article-outline"></ol></details>
+        <button type="button" id="reading-top" class="read-link"><span data-zh="返回篇首 ↑" data-en="Back to top ↑">Back to top ↑</span></button>
+      </section>
+    </aside>
+    <div class="reading">
+      <p class="original-note"><span data-zh="AI 协助整理的公开回顾；非逐字原文，中英正文均经编辑。" data-en="An AI-assisted public retrospective, not a verbatim original. Both Chinese and English editions are separately edited.">An AI-assisted public retrospective, not a verbatim original. Both Chinese and English editions are separately edited.</span></p>
+
+      <div itemprop="articleBody" class="article-body" lang="en">
+<p>In June 2024, a computing study plan placed the IDE, Linux, the command line, editors and Git ahead of programming languages. That is a modest ordering, and an unusually useful one. The real beginning of a programmer's education may not be the first line of code. It may be the first time a program refuses to run and its author knows where to look for the reason.</p>
+<p>Take away the icons on the screen and the operating system is still working. Installing an application, opening a file and starting a process feel effortless in a graphical interface. At a terminal, one begins to see the machinery behind those familiar gestures: files have locations, programs have dependencies, permissions govern who can change what, and a completed process leaves an exit status. The command line is not a more secret set of buttons. It makes relationships that were previously invisible easier to understand.</p>
+<h2 id="shell">From giving commands to organising work</h2>
+<p>A terminal window is not a shell. The former provides an interface; the latter interprets commands, configures the environment and orchestrates programs. The greatest virtue of learning a shell is discovering how tools fit together. Remembering a command that finds lines containing a word gives you one useful instrument. Understanding that the output of one program can become the input of another gives you a way to arrange work.</p>
+<p>Consider an entirely fictional reading list. A text file records the category of each of five books, one per line. Sort the file, count the occurrences of each category, and write the results to a report. Nothing about this task is grand, yet it already contains a complete cycle of input, transformation and output.</p>
+<pre><code># Example contents of categories.txt:
+# History
+# Science
+# History
+# Literature
+# Science
+
+sort categories.txt | uniq -c &gt; report.txt
+cat report.txt</code></pre>
+<p>The same workflow survives when the sample is replaced with real data. <code>sort</code> brings identical categories together; <code>uniq -c</code> counts consecutive duplicate lines; redirection sends the output to a report. None of the programs needs to know what a book is or why the reader wants this information. Once programs agree on how to exchange data, simple components can solve a slightly more complicated problem.</p>
+<h2 id="version-control">Let change leave a history</h2>
+<p>Once the report exists, the next task is not to pile on features but to preserve a state that can be traced. Git is valuable for reasons beyond backup. Work acquires a history of its own: the first successful result, a design once thought sound, and the mistake that later had to be put right can all belong to the same chain of development. A good commit explains what changed and why. A good history allows someone returning to a project years later to reconstruct the reasoning that brought it into being.</p>
+<figure>
+<svg viewBox="0 0 560 230" role="img" aria-labelledby="tool-chain-title tool-chain-desc" style="display:block;width:100%;height:auto;max-width:560px;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+<title id="tool-chain-title">The cycle of a small project</title><desc id="tool-chain-desc">Prepare input, run a script to generate a report, test it, and save a reliable revision as the starting point for the next change.</desc>
+<rect width="560" height="230" rx="18" fill="#101b2c"/>
+<g fill="#17263c" stroke="#56667c" stroke-width="1.5"><rect x="24" y="36" width="152" height="70" rx="12"/><rect x="204" y="36" width="152" height="70" rx="12"/><rect x="384" y="36" width="152" height="70" rx="12"/><rect x="204" y="147" width="152" height="54" rx="12" stroke="#c8a975"/></g>
+<g stroke="#c8a975" fill="none" stroke-width="2"><path d="M176 71h28m-8-5 8 5-8 5M356 71h28m-8-5 8 5-8 5M460 106v68H356m8-5-8 5 8 5M204 174H100v-68m-5 8 5-8 5 8"/></g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#e3e9f5" font-size="13"><text x="100" y="61">Source input</text><text x="280" y="61">Processing script</text><text x="460" y="61">Verify output</text><text x="280" y="179" fill="#eacb99">Save working revision</text></g>
+<g text-anchor="middle" font-family="monospace" font-size="13" fill="#aab7c9"><text x="100" y="84">text / csv</text><text x="280" y="84">shell / Python</text><text x="460" y="84">report / tests</text></g>
+</svg>
+<figcaption>Figure: A repeatable small-project cycle. Version control preserves inspectable progress; it is no guarantee that a program is correct.</figcaption>
+</figure>
+<h2 id="reproducibility">A result worth keeping is a result worth rerunning</h2>
+<p>Getting a program to work on one's own computer is only the first threshold. Will it still work on another machine, with updated dependencies, from a different working directory? Make and CMake organise builds in different ways; containers can describe a reusable runtime environment; LaTeX combines text and typesetting rules into documents that can be generated again. None is compulsory for a beginner to learn immediately. All confront the same question: how do we turn an isolated act of labour into a repeatable process?</p>
+<p>A sensible exercise needs very little software. Write the sample input, the processing command, the expected result and a set of instructions; put them under version control. A few days later, start with the instructions and try to obtain the same result. When something breaks, resist the temptation to paste in someone else's final command. Find out which layer has failed. This will seem slower than building an elaborate interface. In practice, it makes much of the learning that follows easier.</p>
+<p>Tools should not become an ever-growing catalogue of names in a bookmark folder. Their purpose is to enable someone who once merely operated a computer to explain what happens between themselves and the machine; someone who once followed tutorials to continue working where the tutorials end.</p>
+<p><strong>Further reading:</strong> <a href="https://missing.csail.mit.edu/2020/shell-tools/">MIT's Missing Semester: Shell Tools and Scripting</a>; <a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">Pro Git: Recording Changes to the Repository</a>. The example above was devised for this essay.</p>
+      </div>
+      <nav class="article-adjacent" aria-label="Adjacent articles"><a href="/2024/07/12/a-map-of-interdisciplinary-learning/en/" data-zh-href="/2024/07/12/a-map-of-interdisciplinary-learning/" data-en-href="/2024/07/12/a-map-of-interdisciplinary-learning/en/"><span data-zh="上一篇（更新）" data-en="Newer entry">Newer entry</span><strong><span data-translation-title data-zh="一张跨学科的学习地图" data-en="A Map of Interdisciplinary Learning">A Map of Interdisciplinary Learning</span></strong></a></nav>
+    </div>
+  </div>
+</article>
+</main>
+<footer class="blog-footer"><div class="blog-wrap">
+  <span>Light-year Space · Isaac Cheney</span>
+  <a href="https://www.light-year.space/"><span data-zh="返回首页" data-en="Home">Home</span></a><a href="/atom.xml">RSS</a>
+  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>
+</div></footer>
+</body></html>

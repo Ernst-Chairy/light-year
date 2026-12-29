@@ -64,8 +64,29 @@ def tag_links(tags, series=None):
     route = series_url(series) if series else "/blog/"
     return "".join(f'<a class="pill" href="{route}?topic={quote(tag, safe='')}">{tag_label(tag)}</a>' for tag in tags)
 
-def source_body(p):
-    source = (ROOT / p["source"]).resolve()
+def translation(p, locale="en"):
+    return p.get("translations", {}).get(locale)
+
+def article_url(p, locale="zh-CN"):
+    return p["url"] + locale + "/" if locale != p["lang"] and translation(p, locale) else p["url"]
+
+def article_link(p, locale="zh-CN"):
+    href = article_url(p, locale)
+    if translation(p):
+        return f'href="{esc(href)}" data-zh-href="{esc(p["url"])}" data-en-href="{esc(article_url(p, "en"))}"'
+    return f'href="{esc(href)}"'
+
+def title_markup(p):
+    trans = translation(p)
+    return f'<span data-translation-title data-en="{esc(trans["title"])}">{esc(p["title"])}</span>' if trans else esc(p["title"])
+
+def period_markup(p):
+    period = p.get("historical_period", "")
+    t = translation(p)
+    return i18n(period, t["historical_period"]) if t and t.get("historical_period") else esc(period)
+
+def source_body(p, locale=None):
+    source = (ROOT / ((translation(p, locale) or {}).get("source", p["source"]) if locale else p["source"])).resolve()
     if not source.is_relative_to(ROOT / "blog/content"):
         raise ValueError(f"Invalid content path: {p['source']}")
     return source.read_text(encoding="utf-8").strip()
@@ -121,14 +142,14 @@ def effective_updated(p, posts=None):
             times.extend((chapter["updated"],chapter["published"]))
     return max(times,key=timestamp)
 
-def volume_directory(p):
+def volume_directory(p, locale="zh-CN"):
     chapters = fusheng_chapters(p["volume"])
     heading = i18n("本卷目录","Chapters in this volume")
     rows = []
     for c in chapters:
         rows.append(f"""<li class="volume-chapter" value="{c['chapter']}">
-  <div class="volume-entry-meta"><span class="volume-chapter-n">{(i18n("楔子","Prologue") if c.get("prologue") else i18n(f"第 {c['chapter']} 章",f"Chapter {c['chapter']}"))}</span><span>{i18n("历史时间","Historical period")}: {esc(c["historical_period"])}</span></div>
-  <a class="volume-chapter-link" href="{esc(c['url'])}" lang="{esc(c['lang'])}">{esc(c['title'])}</a>
+  <div class="volume-entry-meta"><span class="volume-chapter-n">{(i18n("楔子","Prologue") if c.get("prologue") else i18n(f"第 {c['chapter']} 章",f"Chapter {c['chapter']}"))}</span><span>{i18n("历史时间","Historical period")}: {period_markup(c)}</span></div>
+  <a class="volume-chapter-link" {article_link(c, locale)}>{title_markup(c)}</a>
   <p>{i18n(c["summary_zh"], c["summary_en"])}</p>
 </li>""")
     listing = f'<ol class="volume-chapters">{"".join(rows)}</ol>' if rows else f'<p>{i18n("本卷的首章尚未刊出。","The first chapter has not yet appeared.")}</p>'
@@ -136,9 +157,9 @@ def volume_directory(p):
     prefix = ("楔子及 ", "Prologue and ") if any(c.get("prologue") for c in chapters) else ("", "")
     return f'<section class="volume-directory" aria-labelledby="volume-chapters-heading"><h2 id="volume-chapters-heading">{heading}</h2><p class="volume-directory-count">{i18n(f"已刊 {prefix[0]}{count} 章，按故事顺序排列。",f"{prefix[1]}{count} published chapters, in narrative order.")}</p>{listing}</section>'
 
-def body(p):
-    markup = source_body(p)
-    return markup + "\n" + volume_directory(p) if p.get("volume_index") else markup
+def body(p, locale="zh-CN"):
+    markup = source_body(p, locale)
+    return markup + "\n" + volume_directory(p, locale) if p.get("volume_index") else markup
 
 class TextReader(HTMLParser):
     def __init__(self):
@@ -152,8 +173,10 @@ def plain(markup):
     reader.feed(markup)
     return " ".join(" ".join(reader.parts).split())
 
-def layout(title, description, url, content, *, section="blog", article=False):
+def layout(title, description, url, content, *, section="blog", article=False, locale="zh-CN", alternate=None):
     canonical = JOURNAL + ("/" if url == "/blog/" else url)
+    locale_attrs = f' data-article-locale="{locale}" data-alt-url="{esc(alternate)}"' if alternate else ""
+    localized_links = (f'<link rel="alternate" hreflang="{locale}" href="{esc(canonical)}">\n<link rel="alternate" hreflang="{"en" if locale == "zh-CN" else "zh-CN"}" href="{JOURNAL}{esc(alternate)}">\n' if alternate else "")
     nav = [(SITE + "/", "主站", "Home", "home"), ("/blog/", "博客", "Blog", "blog"),
            ("/blog/observations/", "社会观察", "Observations", "observations"), ("/blog/fusheng/", "浮生录", "Fusheng", "fusheng")]
     links = "".join(
@@ -161,7 +184,7 @@ def layout(title, description, url, content, *, section="blog", article=False):
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
     )
     return f'''<!doctype html>
-<html lang="zh-CN">
+<html lang="{locale}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -172,18 +195,18 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <meta property="og:site_name" content="Light-year Space">
 <meta property="og:url" content="{esc(canonical)}">
 <link rel="canonical" href="{esc(canonical)}">
-<link rel="icon" type="image/svg+xml" href="/home/star.svg">
+{localized_links}<link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=2">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}
-<script src="/blog/blog.js?v=6" defer></script>
+<script src="/blog/blog.js?v=7" defer></script>
 </head>
-<body class="blog-page">
+<body class="blog-page"{locale_attrs}>
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="{SITE}/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
   <nav aria-label="Navigation">{links}</nav>
-  <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
+  <button type="button" id="blog-language" aria-label="{'切换为中文' if locale=='en' else 'Switch to English'}">{"中" if locale=="en" else "EN"}</button>
 </div></header>
 <main id="main" class="blog-wrap">
 {content}
@@ -221,7 +244,7 @@ def volume_label(p):
     index = volume_index_for(p)
     if p.get("volume_index"):
         return f'<span class="pill volume-pill">{i18n(f"卷 {p["volume"]} · 目录",f"Volume {p["volume"]} · Contents")}</span>'
-    return f'<a class="pill volume-pill" href="{esc(index["url"])}">{i18n(f"卷 {p["volume"]} · {index["volume_title"]}",f"Volume {p["volume"]}")}</a>'
+    return f'<a class="pill volume-pill" {article_link(index)}>{i18n(f"卷 {p["volume"]} · {index["volume_title"]}",f"Volume {p["volume"]} · {index.get('volume_title_en','')}".rstrip(" ·"))}</a>'
 
 def volume_shelf():
     indexes = volume_indexes()
@@ -231,9 +254,9 @@ def volume_shelf():
         entries = fusheng_chapters(index["volume"])
         n = sum(not p.get("prologue") for p in entries)
         prefix = ("楔子及 ", "Prologue and ") if any(p.get("prologue") for p in entries) else ("", "")
-        cards.append(f"""<a class="volume-shelf-card" href="{esc(index['url'])}">
+        cards.append(f"""<a class="volume-shelf-card" {article_link(index)}>
   <span class="eyebrow">{i18n(f"卷 {index['volume']} · 目录", f"VOLUME {index['volume']} · CONTENTS")}</span>
-  <strong lang="zh-CN">{esc(index['volume_title'])}</strong>
+  <strong>{i18n(index["volume_title"],index.get("volume_title_en",index["volume_title"]))}</strong>
   <span class="volume-shelf-count">{i18n(f"已刊 {prefix[0]}{n} 章",f"{prefix[1]}{n} published chapters")} · {i18n("阅读目录","Open contents")} ↗</span>
 </a>""")
     return f'<section class="volume-shelf" aria-labelledby="volume-shelf-heading"><h2 id="volume-shelf-heading">{i18n("按卷阅读","Read by volume")}</h2><div class="volume-shelf-grid">{"".join(cards)}</div></section>'
@@ -264,17 +287,18 @@ def card(p, hidden=False):
     date = chronology_date(p)
     context = ""
     if p.get("historical_period"):
-        context = f'<span>{i18n("历史时间","Historical period")}: {esc(p["historical_period"])}</span>'
+        context = f'<span>{i18n("历史时间","Historical period")}: {period_markup(p)}</span>'
     if p.get("evidence_cutoff"):
         context = f'<span>{i18n("资料截至","Evidence through")}: {esc(p["evidence_cutoff"])}</span>'
     terms = " ".join([p["title"], date, p["published"][:10], p.get("historical_period", ""), p.get("volume_title",""), p["summary_zh"], p["summary_en"], " ".join(p["tags"]), plain(body(p))])
+    if translation(p): terms += " " + translation(p)["title"] + " " + plain(body(p, "en"))
     return f'''<article class="journal-card" data-search="{esc(terms)}" data-topics="{esc(" ".join(p["tags"]) or "__untagged")}" data-date="{esc(date)}"{" hidden" if hidden else ""}>
-  <a class="journal-picture" href="{esc(p['url'])}" tabindex="-1" aria-hidden="true"><img src="{esc(p['cover'])}" alt="" loading="lazy" width="718" height="356"></a>
+  <a class="journal-picture" {article_link(p)} tabindex="-1" aria-hidden="true"><img src="{esc(p['cover'])}" alt="" loading="lazy" width="718" height="356"></a>
   <div class="journal-details">
     <div class="micro"><time datetime="{esc(date)}">{esc(date)}</time>{context}{editorial_label(p)}{series_label(p)}{volume_label(p)}{tag_links(p['tags'],p.get("series"))}</div>
-    <h2><a href="{esc(p['url'])}" lang="{esc(p['lang'])}">{esc(p['title'])}</a></h2>
+    <h2><a {article_link(p)}>{title_markup(p)}</a></h2>
     <p>{i18n(p['summary_zh'],p['summary_en'])}</p>
-    <a class="read-link" href="{esc(p['url'])}">{i18n("阅读目录","Open contents") if p.get("volume_index") else i18n("阅读全文","Read article")} <span aria-hidden="true">↗</span></a>
+    <a class="read-link" {article_link(p)}>{i18n("阅读目录","Open contents") if p.get("volume_index") else i18n("阅读全文","Read article")} <span aria-hidden="true">↗</span></a>
   </div>
 </article>'''
 
@@ -332,7 +356,13 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     # Legacy filtered listings retain the same URL and static fallback; the blog is the canonical collection.
     return layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
 
-def article(p, index=None):
+def article(p, index=None, locale=None):
+    locale = locale or p["lang"]
+    trans = translation(p, locale)
+    translated = bool(translation(p))
+    page_title = trans["title"] if trans else p["title"]
+    page_url = article_url(p, locale)
+    alternate = article_url(p, "en" if locale=="zh-CN" else "zh-CN") if translated else None
     other = ""
     if p.get("revision_pending"):
         directory=volume_index_for(p)
@@ -349,10 +379,10 @@ def article(p, index=None):
             n = index+offset
             if 0<=n<len(collection):
                 q=collection[n]
-                adjacent.append(f'<a href="{esc(q["url"])}">{i18n(*label)}<strong lang="{esc(q["lang"])}">{esc(q["title"])}</strong></a>')
+                adjacent.append(f'<a {article_link(q, locale)}>{i18n(*label)}<strong>{title_markup(q)}</strong></a>')
         if p.get("series") == "fusheng" and not p.get("volume_index"):
             directory = volume_index_for(p)
-            adjacent.append(f'<a class="article-volume-index" href="{esc(directory["url"])}">{i18n("本卷目录","Volume contents")}<strong lang="zh-CN">{esc(directory["volume_title"])}</strong></a>')
+            adjacent.append(f'<a class="article-volume-index" {article_link(directory, locale)}>{i18n("本卷目录","Volume contents")}<strong>{i18n(directory["volume_title"],directory.get("volume_title_en",directory["volume_title"]))}</strong></a>')
         if p.get("series"):
             adjacent.append(f'<a href="{series_url(p["series"])}">{i18n("专题目录","Series index")}<strong>{i18n(*SERIES[p["series"]]["title"])}</strong></a>')
         other = '<nav class="article-adjacent" aria-label="Adjacent articles">'+"".join(adjacent)+"</nav>"
@@ -372,7 +402,7 @@ def article(p, index=None):
             else:
                 note = i18n("AI 协助创作与编辑的历史文学专题。史实、分析与文学虚构按正文标注；语言切换仅影响界面。","A historical-literary series developed with AI assistance. Historical facts, interpretation and fictional scenes are labelled in the text; language switching changes the interface only.")
             if p.get("historical_period"):
-                dates += f' · {i18n("历史时间","Historical period")}: {esc(p["historical_period"])}'
+                dates += f' · {i18n("历史时间","Historical period")}: {period_markup(p)}'
         else:
             note = i18n("AI 协助研究与编辑的社会观察文章。资料来源及观点区分见正文；不代表新闻原文或私人经历。语言切换仅影响界面。","An AI-assisted research and editorial commentary. Sources and interpretation are distinguished in the text; this is neither original news reporting nor a private account. Language switching changes the interface only.")
             if p.get("evidence_cutoff"):
@@ -385,15 +415,24 @@ def article(p, index=None):
         note = i18n("以下为原文，语言切换仅影响站点界面。","Original article. Language switching changes the interface only.")
     if p.get("revision_pending"):
         note = i18n("旧版试写稿 · 不属于当前正文或阅读顺序。此前文字完整保留，待叙事抵达相应时间后再编辑。请从新版目录阅读。","Earlier working draft, not in the current narrative or reading order. The original text remains here until re-edited at the appropriate historical point; use the current volume contents.")
-    markup = body(p)
+    if translated and not p.get("revision_pending"):
+        if p.get("volume_index"):
+            note = i18n("本篇是卷目录，不是故事章节。目录随本卷刊发自动更新，中英正文可独立阅读。","A volume directory, not a narrative chapter. It updates when chapters are published; either language can be read in full.")
+        elif p.get("series")=="fusheng":
+            note = i18n("AI 协助创作的历史文学，中英正文独立润色，人物与史实一致；史实与虚构按正文标注。","AI-assisted historical fiction, with separately crafted Chinese and English editions. Historical material and invented scenes are distinguished in the text.")
+        elif p.get("series")=="observations":
+            note = i18n("AI 协助研究与编辑的社会观察，中英正文独立润色，资料与观点见正文。","AI-assisted editorial analysis, available in separately edited Chinese and English editions; evidence and interpretation are distinguished in the text.")
+        else:
+            note = i18n("AI 协助整理的公开回顾；非逐字原文，中英正文均经编辑。","An AI-assisted public retrospective, not a verbatim original. Both Chinese and English editions are separately edited.")
+    markup = body(p, locale)
     words = plain(markup)
     chinese = len(re.findall(r"[\u3400-\u9fff]", words))
     english_words = len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", words))
     minutes = max(1, math.ceil(chinese/420 + english_words/220))
     theme = p.get("series") or ("essay" if p.get("editorial") else "original")
-    heading = esc(p["title"])
+    heading = esc(page_title)
     if theme=="fusheng":
-        prefix, separator, main_title = p["title"].partition("｜")
+        prefix, separator, main_title = page_title.partition(" | " if locale=="en" else "｜")
         if separator:
             if p.get("revision_pending"): prefix="旧版试写稿 · "+prefix
             heading = f'<span class="literary-prefix">{esc(prefix)}<span class="visually-hidden">｜</span></span><span class="literary-main-title">{esc(main_title)}</span>'
@@ -401,12 +440,13 @@ def article(p, index=None):
     content = f'''<article class="journal-article" data-article-theme="{esc(theme)}" itemscope itemtype="https://schema.org/BlogPosting">
 {f'<a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>' if not p.get("series") else ""}
 {f'<a class="back-link series-back" href="{series_url(p["series"])}">← {i18n(*SERIES[p["series"]]["title"])}</a>' if p.get("series") else ""}
-{f'<a class="back-link series-back volume-back" href="{esc(volume_index_for(p)["url"])}">← {i18n("本卷目录","Volume contents")}</a>' if p.get("series") == "fusheng" and not p.get("volume_index") else ""}
+{f'<a class="back-link series-back volume-back" {article_link(volume_index_for(p), locale)}>← {i18n("本卷目录","Volume contents")}</a>' if p.get("series") == "fusheng" and not p.get("volume_index") else ""}
   <header class="article-hero">
     <div class="article-hero-copy">
       <p class="eyebrow">LIGHT-YEAR / JOURNAL {f" / {esc(SERIES[p['series']]['title'][1].upper())}" if p.get("series") else ""}</p>
-      <h1 itemprop="headline" lang="{esc(p["lang"])}">{heading}</h1>
+      <h1 itemprop="headline" lang="{esc(locale)}">{heading}</h1>
       <p class="article-deck">{i18n(p["summary_zh"],p["summary_en"])}</p>
+      {f'<a class="read-link locale-edition-link" href="{esc(alternate)}">{"阅读中文版" if locale=="en" else "Read the English edition"} ↗</a>' if alternate else ""}
       <div class="micro">{dates}{series_label(p)}{volume_label(p)}{tag_links(p["tags"],p.get("series"))}</div>
       <p class="article-estimate">{i18n(f"约 {minutes} 分钟阅读", f"About {minutes} min read")}</p>
     </div>
@@ -427,14 +467,20 @@ def article(p, index=None):
     <div class="reading">
       <p class="original-note">{note}</p>
 {legacy_note}
-      <div itemprop="articleBody" class="article-body" lang="{esc(p["lang"])}">
+      <div itemprop="articleBody" class="article-body" lang="{esc(locale)}">
 {markup}
       </div>
       {other}
     </div>
   </div>
 </article>'''
-    return layout(p["title"], p["summary_en"], p["url"], content, section=p.get("series") or "blog", article=True)
+    page = layout(page_title, p["summary_en" if locale == "en" else "summary_zh"], page_url, content, section=p.get("series") or "blog", article=True, locale=locale if translated else "zh-CN", alternate=alternate)
+    if translated and locale == "en":
+        # Translate generated UI spans even for browsers without JavaScript;
+        # retain the Chinese label for the shared language controller.
+        page = re.sub(r'<span([^>]*?) data-en="([^"]*)"([^>]*)>([^<]*)</span>',
+                      lambda m: f'<span{m[1]} data-zh="{m[4]}" data-en="{m[2]}"{m[3]}>{m[2]}</span>', page)
+    return page
 
 def atom():
     ns="http://www.w3.org/2005/Atom"
@@ -456,6 +502,7 @@ def atom():
         e=node(r,"entry")
         node(e,"title",p["title"])
         node(e,"link",href=JOURNAL+p["url"])
+        if translation(p): node(e,"link",href=JOURNAL+article_url(p,"en"),rel="alternate",hreflang="en")
         node(e,"id",SITE+p["url"])
         node(e,"published",p["published"])
         node(e,"updated",effective_updated(p))
@@ -528,6 +575,10 @@ def main():
     for i,p in enumerate(POSTS):
         if p["url"] in routes: raise ValueError("Duplicate post route")
         routes[p["url"]]=article(p,i)
+        for locale in p.get("translations",{}):
+            url=article_url(p,locale)
+            if url in routes: raise ValueError("Duplicate language edition route")
+            routes[url]=article(p,i,locale)
     for p in REVISIONS:
         if p.get("series")!="fusheng" or p.get("volume_index"):
             raise ValueError("Only Fusheng narrative drafts may be held for revision")

@@ -52,6 +52,22 @@ def main():
         page=path.read_text(encoding="utf-8")
         assert source in page, f"Source body missing from {url}"
         assert 'name="generator" content="Hexo' not in page, f"Old theme still present at {url}"
+    translated = [post for post in active if builder.translation(post)]
+    assert all(builder.translation(post) for post in active if post.get("editorial") or post.get("series"))
+    assert all(not builder.translation(post) for post in active if not post.get("editorial") and not post.get("series"))
+    for post in translated:
+        edition = builder.translation(post)
+        en_url = builder.article_url(post, "en")
+        en_page = (ROOT/en_url.lstrip("/")/"index.html").read_text(encoding="utf-8")
+        en_source = (ROOT/edition["source"]).read_text(encoding="utf-8").strip()
+        assert len(en_source)>200 and en_source in en_page
+        assert '<html lang="en">' in en_page
+        assert 'class="article-body" lang="en"' in en_page
+        assert f'rel="canonical" href="{builder.JOURNAL}{en_url}"' in en_page
+        assert f'hreflang="zh-CN" href="{builder.JOURNAL}{post["url"]}"' in en_page
+        assert f'href="{post["url"]}">阅读中文版' in en_page
+        entry=next(e for e in entries if e.findtext("a:id",namespaces=ns)==builder.SITE+post["url"])
+        assert any(link.get("hreflang")=="en" and link.get("href")==builder.JOURNAL+en_url for link in entry.findall("a:link",ns))
     # Generated static listings retain all metadata for combined filtering.
     class Listing(HTMLParser):
         def __init__(self):

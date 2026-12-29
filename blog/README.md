@@ -42,3 +42,9 @@ Original article permalinks, dates, tags, archives and Atom entry IDs stay stabl
 - 仅在确有必要、明确暂停旧稿时可设置 `"revision_pending":true` 暂时退出目录、正文导航及 Atom；原文章源文与永久地址保留、直接访问显示旧稿说明。待历史进程抵达后重新编辑并启用，确保新章号唯一。
 - 文学阅读专用样式 `blog/fusheng.css` 使用低饱和米白/灰色文字、完整显示3:2封面，不影响其他栏目。
 - 已刊人物、设定与真实历史时间线可查阅 [叙事索引](FUSHENG_NOTES.md)。更新时只记录已刊内容，不写入预先泄露结局的剧透。
+
+### 独立中英文正文 / Full bilingual editions
+
+AI 编辑创作的所有已刊文章均须有完整中文与英文正文（不只是摘要或界面）。英文应当独立润色，历史人物、事实、数据、来源和文学情节保持一致。英文源文件放在 `blog/content/en/`，原始文章条目增加 `translations.en.title`、`translations.en.source`，历史章节同时设置 `translations.en.historical_period`；卷目录设置 `volume_title_en`。生成器保留中文永久地址和 Atom ID，并生成独立的 `/en/` 地址、语言切换链接及 hreflang；搜索覆盖两种语言。原作者四篇文章及历史页面保留原文，不强制翻译。后续新增 AI 稿件须同步提供双语全文，目录跟随新章自动生成。日语正文逐步引入，在达到自然表达和事实核验标准前不标称已支持日语。
+
+Editor-authored articles must carry complete, independently edited Chinese and English texts. Preserve the author's own original articles. A separately crafted Japanese edition is a future expansion, not a current capability.
