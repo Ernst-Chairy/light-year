@@ -19,3 +19,12 @@
 .copy-feedback,.query-sheet .result-count{font-size:.8rem;color:#b7d8cb}
 .sql-fanout>div:nth-child(2) strong{color:#f0b7a1}
 @media(max-width:700px){.sql-lessons{grid-template-columns:1fr}.sql-schema{grid-template-columns:1fr}.sql-facts,.sql-fanout{gap:.35rem}.sql-facts>div,.sql-fanout>div{padding:.6rem .5rem}.sql-facts strong,.sql-fanout strong{font-size:clamp(.93rem,4.6vw,1.25rem)}.sql-facts span,.sql-fanout span{font-size:.74rem}}
+
+/* Make code readable on phones without losing SQL characters; tables scroll locally. */
+.copy-sql{background:#15283e;border:1px solid #9cb7d25c;color:#d9e9f8;border-radius:8px;padding:.55rem .9rem;font-weight:600}
+.copy-sql:hover{background:#203952;color:#eef5ff}
+.sheet .sql-scroll-hint{display:none}
+@media(max-width:700px){
+  .query-sheet .formula,.query-sheet .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
+  .query-sheet .sql-scroll-hint{display:block;font-size:.76rem;color:#a9bdd2;margin:.5rem 0}
+}

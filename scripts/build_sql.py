@@ -97,7 +97,7 @@ def result(id):
     head=''.join(f'<th scope="col">{h(c)}</th>' for c in columns)
     items=''.join('<tr>'+''.join('<td>'+h('NULL' if v is None else v)+'</td>' for v in row)+'</tr>' for row in rows)
     if not rows:items=f'<tr><td colspan="{len(columns)}">'+b('span','没有符合条件的记录','No matching rows')+'</td></tr>'
-    return '<p class="result-count">'+b('span',f'实际 SQLite 结果 · {len(rows)} 行',f'Actual SQLite result · {len(rows)} row(s)')+'</p><div class="table-wrap" role="region" aria-label="SQL result table" tabindex="0"><table><thead><tr>'+head+'</tr></thead><tbody>'+items+'</tbody></table></div>'
+    return '<p class="result-count">'+b('span',f'实际 SQLite 结果 · {len(rows)} 行',f'Actual SQLite result · {len(rows)} row(s)')+'</p>'+b('p','窄屏结果表可横向滑动，保留完整列名。','On narrow screens, scroll the result table horizontally to see every column.',' class="sql-scroll-hint"')+'<div class="table-wrap" role="region" aria-label="SQL result table" tabindex="0"><table><thead><tr>'+head+'</tr></thead><tbody>'+items+'</tbody></table></div>'
 def exercise(record):
     id,title,prompt,sql,exp,_=record
     return '<section class="sheet query-sheet" id="'+h(id)+'">'+b('h2',*title)+p(*prompt)+'<details>'+b('summary','查看逐步解答与真实查询结果','Reveal worked query and verified results')+'<div class="query-toolbar">'+b('button','复制 SQL','Copy SQL',' class="secondary copy-sql" type="button"')+'<span class="copy-feedback" role="status"></span></div>'+code(sql)+result(id)+p(*exp)+'</details></section>'

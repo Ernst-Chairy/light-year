@@ -41,6 +41,11 @@ def check(browser,origin,out):
         assert page.locator('.query-sheet').count()==5
         page.locator('#fanout summary').click()
         assert page.locator('#fanout tbody tr').inner_text().split()==['7','59000']
+        if width<=390:
+            assert page.locator('#fanout .sql-scroll-hint').is_visible()
+            assert page.locator('#fanout pre').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            assert page.locator('#fanout .copy-sql').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(21, 40, 62)'
+
         page.locator('#left summary').click()
         assert page.locator('#left tbody tr').count()==5
         assert page.locator('#left tbody tr').last.inner_text().split()==['E','0','0']
