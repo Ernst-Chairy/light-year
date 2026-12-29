@@ -88,6 +88,19 @@ function nonLifePath(pathname) {
   return nonLifePages.has(page)?page:null;
 }
 
+// Japanese study rooms are explicit exact routes, not an open directory proxy.
+const japanesePages = new Set([
+  "/japanese/kana/", "/japanese/lessons/", "/japanese/lessons/greetings/",
+  "/japanese/lessons/introductions/", "/japanese/lessons/clarification/",
+  "/japanese/lessons/particles/", "/japanese/lessons/verbs/",
+  "/japanese/practice/", "/japanese/practice/grammar/", "/japanese/roadmap/"
+]);
+function japanesePath(pathname) {
+  const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
+  const page=publicPath.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+  return japanesePages.has(page)?page:null;
+}
+
 const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
 
 // Public practice materials only. Unknown paths must not reach the origin.
@@ -120,7 +133,7 @@ function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
-  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && nonLifePath(path)!==null);
+  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null));
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
   if (key === "epoch") return path.startsWith("/epoch/") && epochResource(path)!==null;
@@ -158,6 +171,8 @@ export function originPath(key, pathname) {
     // Existing /learn/ paths remain valid; public pretty paths are /non-life/, /japanese/ and /english/.
     const nonLife=nonLifePath(pathname);
     if (nonLife) return "/learn"+nonLife;
+    const japanese=japanesePath(pathname);
+    if (japanese) return "/learn"+japanese;
     if (learnCoursePaths.test(pathname)) return "/learn" + (["/non-life","/japanese","/english"].includes(pathname) ? pathname+"/" : pathname);
     if (learnOriginPaths.test(pathname)) return ["/learn/non-life","/learn/japanese","/learn/english"].includes(pathname) ? pathname+"/" : pathname;
     if (["/portal.css","/portal.js","/learn.css","/learn.js"].includes(pathname)) return "/learn" + pathname;
@@ -189,7 +204,7 @@ export function visitorUrl(value, originBase) {
     else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
     else if (key === "epoch" && epochResource(link.pathname)) link.pathname = epochResource(link.pathname);
     else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
-      link.pathname = nonLifePath(link.pathname) || link.pathname.slice("/learn".length);
+      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
     }
   } else link.hostname = "www." + DOMAIN;
