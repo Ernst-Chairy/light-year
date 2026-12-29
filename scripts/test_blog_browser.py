@@ -280,6 +280,8 @@ try:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
             if not row["slug"]:
                 assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
+            if row["slug"].startswith("dossiers/"):
+                assert page.locator(".dossier-num").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"chapter number must not wrap")
             if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=row["slug"].replace("/","-") or "home"
