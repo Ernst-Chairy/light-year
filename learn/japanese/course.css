@@ -130,3 +130,6 @@ body[data-section=japanese] .primary:hover,body[data-section=japanese] .primary:
 .schedule-lesson .kana-reading{font-size:.86rem!important;color:var(--muted)!important;line-height:1.6}
 #sch-feedback{min-height:2.5rem;color:var(--ly-ink)}.schedule-drill .jp-pager{margin:.6rem 0 0}
 @media(max-width:670px){.schedule-timeline{grid-template-columns:1fr}.schedule-timeline>div{grid-template-columns:4rem minmax(0,1fr);align-items:center;gap:.35rem .65rem}.schedule-timeline>div span{grid-column:2}.schedule-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.schedule-drill{padding:.75rem}.schedule-options button{font-size:.88rem;padding:.65rem .35rem}}
+.schedule-drill #sch-next:disabled{background:#233348;color:#91a6ba;border:1px solid #59708766;cursor:not-allowed;opacity:1}
+.schedule-drill #sch-reset{background:#15283d;color:#edf3f8;border:1px solid #607d965e}
+.schedule-options button:disabled:not(.correct):not(.incorrect){cursor:not-allowed;background:#101b2b;color:#92a2b2;border-color:#54687c44;opacity:.75}
