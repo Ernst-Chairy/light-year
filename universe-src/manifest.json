@@ -99,6 +99,13 @@
       "source": "worlds-moons.fragment"
     },
     {
+      "slug": "worlds/ocean-worlds",
+      "zh": "冰下海洋的证据",
+      "en": "Evidence for ocean worlds",
+      "parent": "worlds",
+      "source": "worlds-ocean-worlds.fragment"
+    },
+    {
       "slug": "spaceflight",
       "zh": "航天与探索",
       "en": "Spaceflight & exploration",
@@ -236,6 +243,7 @@
     "habitat-scale-note": "settlement/environments",
     "habitat-inspector": "settlement/environments",
     "habitat-data": "settlement/environments",
-    "sources": "sources"
+    "sources": "sources",
+    "ocean-worlds": "worlds/ocean-worlds"
   }
 }

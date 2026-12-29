@@ -56,6 +56,13 @@ for slug,key,num in [
     ("spaceflight/launchers","rocket",14),("spaceflight/missions","mission",15),
     ("spaceflight/history","history-entry",11)]:
     assert audits[slug].classes[key]>=num,(slug,key,num)
+assert audits["worlds/ocean-worlds"].classes["ocean-card"]==4
+assert audits["worlds/ocean-worlds"].classes["ocean-mission"]==3
+assert audits["worlds/ocean-worlds"].classes["ocean-layer"]==14
+assert all(id in audits["worlds/ocean-worlds"].ids for id in ("ocean-europa","ocean-enceladus","ocean-ganymede","ocean-titan"))
+assert "https://pubmed.ncbi.nlm.nih.gov/41407902/" in audits["worlds/ocean-worlds"].hrefs
+assert "/universe/worlds/ocean-worlds/" in audits["worlds"].hrefs
+assert "/universe/worlds/ocean-worlds/#ocean-titan" in audits["worlds/moons"].hrefs
 all_links=set(href for a in audits.values() for href in a.hrefs if href.startswith("https://") and "light-year.space" not in href)
 assert len(all_links)>=92,len(all_links)
 print(f"Solar Atlas: {len(pages)+1} independently addressable pages including light-time, {len(old_anchors)} bookmark IDs, all preserved feature counts, {len(all_links)} external references.")

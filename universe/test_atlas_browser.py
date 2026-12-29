@@ -66,6 +66,31 @@ try:
         expected = page.locator('.satellite-card[data-primary="neptune"]').count()
         assert expected >= 1 and page.locator(".satellite-card:visible").count() == expected
         assert page.locator("#moon-triton").is_visible()
+        page.goto(root_url+"worlds/")
+        page.locator('a[href="/universe/worlds/ocean-worlds/"]').click()
+        assert page.url==root_url+"worlds/ocean-worlds/"
+        assert page.locator(".ocean-card").count()==4
+        assert page.locator(".ocean-layer").count()==14
+        assert page.locator(".ocean-card[data-evidence=contested] h3").inner_text()=="Titan"
+        assert page.locator(".ocean-titan-facts strong").all_inner_texts()==["3–4 TW","Q ≈ 5"]
+        assert page.locator(".ocean-mission").count()==3
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":850})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"Ocean worlds")
+            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+                shots=Path(os.environ["NONLIFE_SCREENSHOTS"]);shots.mkdir(parents=True,exist_ok=True)
+                page.screenshot(path=str(shots/f"solar-ocean-worlds-{width}.png"),animations="disabled")
+                page.locator("#ocean-titan").screenshot(path=str(shots/f"solar-ocean-titan-{width}.png"),animations="disabled")
+        page.locator("#language").click()
+        assert page.locator("#ocean-titan h3").inner_text()=="土卫六"
+        assert page.locator("#ocean-titan .ocean-evidence").inner_text()=="既有模型受挑战"
+        page.locator("#language").click()
+        page.locator('#ocean-titan a[href$="#moon-titan"]').click()
+        assert page.locator("#moon-titan").is_visible()
+        assert "2025 tidal study" in page.locator("#moon-titan").inner_text()
+        page.goto(root_url+"#ocean-worlds")
+        page.wait_for_url("**/universe/worlds/ocean-worlds/#ocean-worlds")
+        assert page.locator("#ocean-worlds").is_visible()
         page.goto(root_url+"spaceflight/missions/")
         assert page.locator(".mission").count()==15
         page.locator('.mission-filter[data-mission="plan"]').click()
