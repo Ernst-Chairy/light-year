@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Read a goodness-of-fit test from its graph
+
+- Expanded the non-life actuarial course with a bilingual K–S walkthrough: three original fixed continuous-null examples, interactive empirical CDF graph and selected jump, row-by-row signed differences, exact two-sided p-values cross-checked with SciPy, and selectable pre-specified significance levels. Added distinctions between Pearson, Anderson–Darling, Cramér–von Mises, and relative model-selection criteria. Existing 12 modules, 36 original exercises, scoring weights, local progress and URLs remain unchanged; no course materials or private records are reproduced.
+
 ## 2026-12-29 — Career Compass sets sail
 
 - The exact public Career host is live and its assets, language switcher and temporary checklist have been checked. The guarded router deployment [52457734064](https://github.com/Ernst-Chairy/light-year/actions/runs/52457734064) succeeded; only the previously absent host DNS and matching Worker route were added. Root navigation, search, README and canonical URL now point to the independently verified host; /career/ remains available. No personal data or private workbench settings were changed.

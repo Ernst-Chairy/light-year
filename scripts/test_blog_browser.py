@@ -329,7 +329,7 @@ try:
     page.wait_for_url("**/learn/non-life/")
     assert page.locator(".course:visible").count()==12
     assert page.locator(".practice-card").count()>=36
-    assert page.locator(".visual-chart").count()>=5
+    assert page.locator(".visual-chart").count()>=6
     before=page.locator("#chart-lambda-out").inner_text()
     page.locator("#chart-lambda").evaluate("(el) => { el.value = el.value === el.max ? el.min : el.max; el.dispatchEvent(new Event('input',{bubbles:true})); }")
     assert page.locator("#chart-lambda-out").inner_text()!=before
@@ -356,6 +356,35 @@ try:
     page.locator("#language").click()
     assert page.locator("html").get_attribute("lang")=="en"
     page.reload()
+    assert page.locator("html").get_attribute("lang")=="en"
+    # New K–S lab: three fixed null samples, directional maxima and p decisions.
+    page.goto(url+"/learn/non-life/#fit-lab")
+    page.locator("#language").click()
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
+    assert page.locator("#ks-rows tr").count()==5
+    assert page.locator("#ks-plus").inner_text()=="0.14"
+    assert page.locator("#ks-minus").inner_text()=="0.22"
+    assert page.locator("#ks-d").inner_text()=="0.22"
+    assert page.locator("#ks-p").inner_text()=="0.924321"
+    assert page.locator("#ks-rows .max-minus").inner_text()=="0.22"
+    assert page.locator("#ks-decision-zh").is_visible()
+    assert "不能拒绝" in page.locator("#ks-decision-zh").inner_text()
+    page.locator("#ks-point").evaluate("(el) => { el.value = 2; el.dispatchEvent(new Event('input',{bubbles:true})); }")
+    assert page.locator("#ks-rows tr.selected th").inner_text()=="2"
+    assert "i = 2" in page.locator("#ks-observation").inner_text()
+    page.locator("#ks-sample").select_option("b")
+    assert page.locator("#ks-d").inner_text()=="0.65"
+    assert page.locator("#ks-p").inner_text()=="0.013795"
+    assert "不能拒绝" not in page.locator("#ks-decision-zh").inner_text()
+    page.locator("#ks-sample").select_option("c")
+    assert page.locator("#ks-d").inner_text()=="0.51"
+    assert page.locator("#ks-p").inner_text()=="0.099333"
+    assert "不能拒绝" in page.locator("#ks-decision-zh").inner_text()
+    page.locator("#ks-alpha").select_option(".10")
+    assert "不能拒绝" not in page.locator("#ks-decision-zh").inner_text()
+    page.locator("#language").click()
+    assert "reject H₀" in page.locator("#ks-decision-en").inner_text()
+    assert page.locator("#ks-decision-en").is_visible()
     assert page.locator("html").get_attribute("lang")=="en"
     page.goto(url+"/learn/")
     assert page.locator("#open-japanese").get_attribute("href")=="/learn/japanese/"
