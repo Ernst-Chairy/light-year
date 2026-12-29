@@ -180,3 +180,9 @@ body.epoch-hierarchy{
 .zoll-table tbody tr:last-child{font-weight:700;color:#e2f0ef}
 .zoll-table td:last-child{color:#a8d8ca}
 @media(max-width:500px){.zoll-area .epoch-debt-bar{grid-template-columns:2.3rem minmax(0,1fr) 3.7rem}.zoll-votes .epoch-debt-bar{grid-template-columns:minmax(4.4rem,6rem) minmax(0,1fr) 1.6rem}.zoll-table{margin-inline:0}.zoll-table th,.zoll-table td{font-size:.72rem;padding:.4rem .3rem}}
+/* Keep the transfer amounts visible on phones, not hidden to the right. */
+@media(max-width:500px){
+ .zoll-table table{min-width:0;max-width:100%;table-layout:fixed}
+ .zoll-table th,.zoll-table td{white-space:normal;overflow-wrap:anywhere;padding:.35rem .2rem}
+ .zoll-table th:first-child{width:14%}
+}

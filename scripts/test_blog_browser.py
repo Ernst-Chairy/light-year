@@ -325,6 +325,7 @@ try:
     for width in (320,390,1440):
         page.set_viewport_size({"width":width,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"Zollverein dossier")
+        assert page.locator(".zoll-table").evaluate("e=>e.scrollWidth<=e.clientWidth+1"),(width,"Settlement table should fit without horizontal scrolling")
         if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
             page.locator(".zoll-votes").screenshot(path=str(out/f"epoch-zollverein-votes-{width}.png"),animations="disabled")
             page.locator(".zoll-settlement").screenshot(path=str(out/f"epoch-zollverein-settlement-{width}.png"),animations="disabled")
