@@ -213,3 +213,12 @@ for(const route of ["/project-management/","/project-management/planning/","/pro
 for(const path of ["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv"])assert.equal(originPath("learn",path),"/learn"+path);
 for(const path of ["/project-management/files/private.csv","/pm-src/tasks.csv","/project-management/unknown/","/learn/project-management/private.json","/project-management/files/"])assert.equal(originPath("learn",path),null);
 console.log("Project delivery rooms, assets, exact aliases and denied private paths passed.");
+
+for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/"]){
+ assert.equal(originPath("learn",route),"/learn"+route);
+ assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
+ assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
+}
+for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/sql/files/private.sql","/sql-src/queries.py","/sql/unknown/","/learn/sql/private.csv","/sql/files/"])assert.equal(originPath("learn",path),null);
+console.log("SQL course, local practice downloads, exact aliases and denied private paths passed.");

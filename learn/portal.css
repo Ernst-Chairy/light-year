@@ -146,3 +146,5 @@ body[data-section=catalogue] {
   .available-courses .featured:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(9rem,27%) minmax(0,1fr)}
   .available-courses .featured:last-child:nth-child(odd) .course-visual{height:100%;min-height:9rem;padding:0;justify-items:center}
 }
+
+.available-courses .sql-visual{--course-ink:#b6d4f0;--course-shade:#253856}.available-courses .sql-visual .visual-mark{font-size:clamp(1.8rem,3.2vw,3rem);letter-spacing:-.04em}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — SQL delivery analysis
+
+- Publish three original SQL lessons with a real reproducible six-table SQLite sample from the project-management case, including filters, aggregation, join fan-out, CTEs, subqueries, ranking, running expenditure and project reporting. Sixteen executed queries checked against expected values; downloadable seed, answer SQL and local read-only Python runner; precise public routes and responsive checks, no remote database or personal information.
+
 ## 2026-12-29 — Project delivery practical lessons
 
 - Extend the fictional Career rollout into two independent bilingual lessons: scope and acceptance, deliverable-based WBS, RACI, forward/backward pass, Gantt, budget/expense reconciliation, risk register and an interactive recovery comparison. Four original CSV inputs, exact public paths, and links from the catalogue and week-one pathway. Clearly distinguish the already-completed training counterfactual from an actionable recovery option.
