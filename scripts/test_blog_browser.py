@@ -165,7 +165,8 @@ try:
     page.locator(".article-body").evaluate("(el)=>window.scrollTo(0,window.scrollY+el.getBoundingClientRect().bottom)")
     page.wait_for_function("Number(document.querySelector('#article-progress').value)>90")
     page.goto(url+"/2026/12/29/fusheng-1900-the-old-world/")
-    assert "Earlier working draft" in page.locator(".original-note").inner_text()
+    assert "Earlier working draft" not in page.locator(".original-note").inner_text()
+    assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第")
     assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth>0")
     assert page.locator(".article-cover img").evaluate("(img)=>getComputedStyle(img).objectFit")=="contain"
     page.goto(url+"/2026/12/29/fusheng-1900-two-edicts/")

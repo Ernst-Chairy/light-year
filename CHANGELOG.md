@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Insertions, not deletions
+
+- Restored the original December 1900 and 1901 chapters to the active reading order, preserving original prose, publication dates, permalinks and feed IDs. New January chapter comes first; historical story_order and a resequencing command allow later insertions without changing any existing URL. Refined artwork for both retained chapters.
+
 ## 2026-12-29 — Fusheng, reimagined from the beginning
 
 - Renamed Volume I to 《山河将倾》 and slowed the story to January 1900. The original prologue remains, and new Chapter 1 《纸上千里》 considers the January 4 and 11 Qing edicts through a fictional interpreter, bookshop and a merchant’s letter. Earlier December 1900 and 1901 drafts remain at their original URLs but are clearly labelled and excluded from the new reading sequence and feed until revised.

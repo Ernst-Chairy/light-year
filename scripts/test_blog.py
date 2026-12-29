@@ -7,6 +7,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 import build_blog as builder
+from resequence_fusheng import ordered_numbered, zh_number
 
 ROOT = Path(__file__).resolve().parents[1]
 class Links(HTMLParser):
@@ -141,6 +142,17 @@ def main():
       {"series":"fusheng","volume":1,"volume_index":True,"volume_title":"A","url":"/volume-a/","updated":"2030-01-01T00:00:00Z","published":"2030-01-01T00:00:00Z"}
     ]
     builder.validate_fusheng(synthetic)
+    calendar_fixture=[
+        {"series":"fusheng","volume":1,"url":"/winter/","story_order":"1900-12-24:01"},
+        {"series":"fusheng","volume":1,"url":"/january/","story_order":"1900-01-12:01"},
+        {"series":"fusheng","volume":1,"url":"/spring/","story_order":"1900-03-01:01"},
+        {"series":"fusheng","volume":1,"url":"/later/","story_order":"1901-01-29:01"},
+    ]
+    assert [(p["url"],n) for p,n in ordered_numbered(calendar_fixture)]==[("/january/",1),("/spring/",2),("/winter/",3),("/later/",4)]
+    assert [zh_number(x) for x in (1,10,11,20,100,101,110,1001)]==["一","十","十一","二十","一百","一百零一","一百一十","一千零一"]
+    try: ordered_numbered(calendar_fixture+[calendar_fixture[0]])
+    except ValueError: pass
+    else: raise AssertionError("Duplicate historical ordering key accepted")
     prologue={**synthetic[2],"chapter":0,"prologue":True,"url":"/prologue/"}
     builder.validate_fusheng(synthetic+[prologue])
     assert builder.fusheng_chapters(posts=synthetic+[prologue])[0]["url"]=="/prologue/"

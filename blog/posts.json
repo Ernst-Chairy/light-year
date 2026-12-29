@@ -227,12 +227,12 @@
       "cover_caption_en": "A Window in Space · Original AI editorial illustration."
     },
     {
-      "title": "浮生录 · 第一章｜十二条与一方御玺",
+      "title": "浮生录 · 第二章｜十二条与一方御玺",
       "url": "/2026/12/29/fusheng-1900-the-old-world/",
       "source": "blog/content/fusheng-1900-the-old-world.html",
       "date": "2026-12-29",
       "published": "2026-12-29T06:00:00+08:00",
-      "updated": "2026-12-29T06:33:00+08:00",
+      "updated": "2026-12-29T08:45:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -240,14 +240,14 @@
       ],
       "series": "fusheng",
       "historical_period": "1900-12-24",
-      "chapter": 1,
-      "cover": "/blog/media/fusheng-opening.webp",
+      "chapter": 2,
+      "cover": "/blog/media/fusheng-opening-v2.webp",
       "summary_zh": "1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。",
       "summary_en": "On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform.",
-      "cover_caption_zh": "《长夜未央》 · 原创 AI 历史文学插画，非历史照片。",
-      "cover_caption_en": "The Long Night · Original AI historical-fiction illustration, not an archival photograph.",
+      "cover_caption_zh": "《冬日的印与纸》 · 原创 AI 历史文学插画，象征性的器物与场景，并非真实御玺或史料。",
+      "cover_caption_en": "The Seal and the Winter Papers · Original AI symbolic historical-fiction illustration, not a depiction of an actual imperial seal or archive.",
       "volume": 1,
-      "revision_pending": true
+      "story_order": "1900-12-24:01"
     },
     {
       "title": "城市的平均值，等车人的十五分钟",
@@ -275,7 +275,7 @@
       "source": "blog/content/fusheng-volume-01.html",
       "date": "2026-12-29",
       "published": "2026-12-29T07:03:00+08:00",
-      "updated": "2026-12-29T08:37:38+08:00",
+      "updated": "2026-12-29T08:45:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -286,18 +286,18 @@
       "volume_index": true,
       "volume_title": "山河将倾",
       "cover": "/blog/media/fusheng-volume-01-v2.webp",
-      "summary_zh": "《浮生录——盛世长歌》卷一《山河将倾》。从1900年初的平常日子写起，细叙帝国制度、社会与人物在危局中如何变化。此目录只列新版正文。",
-      "summary_en": "Volume I, Mountains and Rivers on the Brink, begins in the ordinary days of early 1900. Its active contents follow the gradual unfolding of institutions, society and individual lives.",
+      "summary_zh": "《浮生录——盛世长歌》卷一《山河将倾》。保留已经写就的篇章，按历史时间逐步插入新章，并自动调整卷内章号。",
+      "summary_en": "Volume I, Mountains and Rivers on the Brink, preserves existing chapters and grows by inserting new historical scenes into the narrative in order.",
       "cover_caption_zh": "《山河将倾》 · 原创 AI 历史文学山水插画，非实景史料。",
       "cover_caption_en": "Mountains and Rivers on the Brink · Original AI historical-literary landscape, not an archival scene."
     },
     {
-      "title": "浮生录 · 第二章｜十七年之约",
+      "title": "浮生录 · 第三章｜十七年之约",
       "url": "/2026/12/29/fusheng-1901-seventeen-years/",
       "source": "blog/content/fusheng-1901-seventeen-years.html",
       "date": "2026-12-29",
       "published": "2026-12-29T07:07:26+08:00",
-      "updated": "2026-12-29T07:07:26+08:00",
+      "updated": "2026-12-29T08:45:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -305,14 +305,14 @@
       ],
       "series": "fusheng",
       "volume": 1,
-      "chapter": 2,
+      "chapter": 3,
       "historical_period": "1901 年初至夏末",
-      "cover": "/blog/media/fusheng-seventeen-years.webp",
+      "cover": "/blog/media/fusheng-seventeen-years-v2.webp",
       "summary_zh": "西安行在发出变法上谕，江楚会奏提出一条漫长的育才之路。北京的陆衡与江宁的顾怀璧、程令仪，在书卷、账册和一间待开的学塾之间，试着理解未来的中国需要怎样的人。",
       "summary_en": "The 1901 reform edict and Jiang-Chu memorials imagine a long path toward educating future talent. In Beijing and Jiangning, fictional scholars confront the difference between selecting talent and cultivating it.",
-      "cover_caption_zh": "《雨中的书斋》 · 原创 AI 历史文学插画，非档案照片。",
-      "cover_caption_en": "A Study in the Rain · Original AI historical-fiction illustration, not an archival photograph.",
-      "revision_pending": true
+      "cover_caption_zh": "《雨后书院》 · 原创 AI 历史文学插画，为小说的虚构庭院，非历史照片。",
+      "cover_caption_en": "The Academy after Rain · Original AI historical-fiction illustration, an imagined courtyard, not an archival photograph.",
+      "story_order": "1901-01-29:01"
     },
     {
       "title": "浮生录 · 楔子｜尚有山河可读",
@@ -343,7 +343,7 @@
       "source": "blog/content/fusheng-1900-two-edicts.html",
       "date": "2026-12-29",
       "published": "2026-12-29T08:37:38+08:00",
-      "updated": "2026-12-29T08:37:38+08:00",
+      "updated": "2026-12-29T08:45:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -357,7 +357,8 @@
       "summary_zh": "京城年关将近，两道相隔一周的清廷上谕摆在年轻译员陆衡案头。在邸报、译稿与一个山东行商的家书之间，他看见文字与天下之间那条漫长的路。",
       "summary_en": "As Beijing approaches the lunar new year, young translator Lu Heng confronts two Qing edicts issued a week apart. A gazette, a draft translation and a Shandong merchant’s letter reveal the distance between written order and lived reality.",
       "cover_caption_zh": "《京城冬日》 · 原创 AI 历史文学插画，虚构书铺场景，非历史照片。",
-      "cover_caption_en": "A Winter Morning in Beijing · Original AI historical-fiction illustration of an imagined bookshop, not an archival photograph."
+      "cover_caption_en": "A Winter Morning in Beijing · Original AI historical-fiction illustration of an imagined bookshop, not an archival photograph.",
+      "story_order": "1900-01-12:01"
     }
   ],
   "pages": [
