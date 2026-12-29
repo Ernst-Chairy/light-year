@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.light-year.space"
 JOURNAL = "https://journal.light-year.space"
 CATALOG = json.loads((ROOT / "blog/posts.json").read_text(encoding="utf-8"))
-POSTS = sorted(CATALOG["posts"], key=lambda p: (p.get("source_date", p["date"]), p["published"]), reverse=True)
+ALL_POSTS = sorted(CATALOG["posts"], key=lambda p: (p.get("source_date", p["date"]), p["published"]), reverse=True)
+POSTS = [p for p in ALL_POSTS if not p.get("revision_pending")]
+REVISIONS = [p for p in ALL_POSTS if p.get("revision_pending")]
 PAGES = CATALOG["pages"]
 BLOG_POSTS = [p for p in POSTS if not p.get("series")]
 SERIES = {
@@ -33,8 +35,8 @@ SERIES = {
     "fusheng": {
         "title": ("浮生录——盛世长歌", "Chronicle of Mortal Lives"),
         "kicker": ("1900 年迄今 · 国 / 世 / 人", "1900 onward · State / Society / Lives"),
-        "description": ("从庚子年起步，以卷与章展开历史小说：一席谈可以写成一章，一段长久的时代变迁也可以成为一章。历史为骨、文学为血肉，不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical novel unfolds in volumes and chapters, across moments or decades as the story demands. History grounds the literary imagination."),
-        "cover": "/home/art/epoch.webp",
+        "description": ("从世纪之交的中国写起，循人物的脚步、制度的细部与时代的张力慢慢展开。历史为骨、文学为血肉，不追赶年代，不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical novel unfolds through the patient accumulation of lives, institutions and historical moments. History grounds the literary imagination."),
+        "cover": "/blog/media/fusheng-volume-01-v2.webp",
     },
 }
 TAGS = sorted({tag for p in POSTS for tag in p["tags"]}, key=str.casefold)
@@ -168,7 +170,7 @@ def layout(title, description, url, content, *, section="blog", article=False):
 <link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=2">' if not article else ""}
+<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=2">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}
 <script src="/blog/blog.js?v=6" defer></script>
 </head>
 <body class="blog-page">
@@ -327,7 +329,10 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
 
 def article(p, index=None):
     other = ""
-    if index is not None:
+    if p.get("revision_pending"):
+        directory=volume_index_for(p)
+        other = f'<nav class="article-adjacent" aria-label="Current edition"><a href="{esc(directory["url"])}">{i18n("阅读新版目录","Read the current editions")}<strong>{esc(directory["volume_title"])}</strong></a><a href="{series_url("fusheng")}">{i18n("专题目录","Series index")}</a></nav>'
+    elif index is not None:
         adjacent = []
         collection = fusheng_chapters() if p.get("series") == "fusheng" else (series_entries(p["series"]) if p.get("series") else BLOG_POSTS)
         index = collection.index(p) if not p.get("volume_index") else None
@@ -373,12 +378,20 @@ def article(p, index=None):
     else:
         dates = f'<time itemprop="datePublished" datetime="{esc(p["date"])}">{esc(p["date"])}</time>'
         note = i18n("以下为原文，语言切换仅影响站点界面。","Original article. Language switching changes the interface only.")
+    if p.get("revision_pending"):
+        note = i18n("旧版试写稿 · 不属于当前正文或阅读顺序。此前文字完整保留，待叙事抵达相应时间后再编辑。请从新版目录阅读。","Earlier working draft, not in the current narrative or reading order. The original text remains here until re-edited at the appropriate historical point; use the current volume contents.")
     markup = body(p)
     words = plain(markup)
     chinese = len(re.findall(r"[\u3400-\u9fff]", words))
     english_words = len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", words))
     minutes = max(1, math.ceil(chinese/420 + english_words/220))
     theme = p.get("series") or ("essay" if p.get("editorial") else "original")
+    heading = esc(p["title"])
+    if theme=="fusheng":
+        prefix, separator, main_title = p["title"].partition("｜")
+        if separator:
+            if p.get("revision_pending"): prefix="旧版试写稿 · "+prefix
+            heading = f'<span class="literary-prefix">{esc(prefix)}<span class="visually-hidden">｜</span></span><span class="literary-main-title">{esc(main_title)}</span>'
     art_caption = i18n(p["cover_caption_zh"], p["cover_caption_en"]) if p.get("cover_caption_zh") and p.get("cover_caption_en") else ""
     content = f'''<article class="journal-article" data-article-theme="{esc(theme)}" itemscope itemtype="https://schema.org/BlogPosting">
 {f'<a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>' if not p.get("series") else ""}
@@ -387,7 +400,7 @@ def article(p, index=None):
   <header class="article-hero">
     <div class="article-hero-copy">
       <p class="eyebrow">LIGHT-YEAR / JOURNAL {f" / {esc(SERIES[p['series']]['title'][1].upper())}" if p.get("series") else ""}</p>
-      <h1 itemprop="headline" lang="{esc(p["lang"])}">{esc(p["title"])}</h1>
+      <h1 itemprop="headline" lang="{esc(p["lang"])}">{heading}</h1>
       <p class="article-deck">{i18n(p["summary_zh"],p["summary_en"])}</p>
       <div class="micro">{dates}{series_label(p)}{volume_label(p)}{tag_links(p["tags"],p.get("series"))}</div>
       <p class="article-estimate">{i18n(f"约 {minutes} 分钟阅读", f"About {minutes} min read")}</p>
@@ -510,6 +523,11 @@ def main():
     for i,p in enumerate(POSTS):
         if p["url"] in routes: raise ValueError("Duplicate post route")
         routes[p["url"]]=article(p,i)
+    for p in REVISIONS:
+        if p.get("series")!="fusheng" or p.get("volume_index"):
+            raise ValueError("Only Fusheng narrative drafts may be held for revision")
+        if p["url"] in routes: raise ValueError("Duplicate revision route")
+        routes[p["url"]]=article(p)
     for p in PAGES:
         if p["url"] in routes: raise ValueError("Duplicate page route")
         routes[p["url"]]=article(p)

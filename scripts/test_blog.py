@@ -23,10 +23,12 @@ def main():
     subprocess.run([sys.executable,str(ROOT/"scripts/build_blog.py"),"--check"],check=True)
     catalogue=json.loads((ROOT/"blog/posts.json").read_text(encoding="utf-8"))
     all_pages=catalogue["posts"]+catalogue["pages"]
+    active=[p for p in catalogue["posts"] if not p.get("revision_pending")]
+    revisions=[p for p in catalogue["posts"] if p.get("revision_pending")]
     ns={"a":"http://www.w3.org/2005/Atom"}
     entries=ET.parse(ROOT/"atom.xml").getroot().findall("a:entry",ns)
-    assert len(entries)==len(catalogue["posts"])
-    for post in catalogue["posts"]:
+    assert len(entries)==len(active)
+    for post in active:
         key="https://www.light-year.space"+post["url"]
         entry=next(e for e in entries if e.findtext("a:id",namespaces=ns)==key)
         assert entry.find("a:link",ns).attrib["href"]=="https://journal.light-year.space"+post["url"]
@@ -77,7 +79,7 @@ def main():
         assert f'href="{route}"' in journal
         html=(ROOT/route.lstrip("/")/"index.html").read_text(encoding="utf-8")
         assert f'rel="canonical" href="https://journal.light-year.space{route}"' in html
-        posts=[post for post in catalogue["posts"] if post.get("series")==series]
+        posts=[post for post in active if post.get("series")==series]
         parser=Listing()
         parser.feed(html)
         assert len(parser.cards)==len(posts)
@@ -92,10 +94,15 @@ def main():
             if post.get("evidence_cutoff"):
                 assert "Evidence through" in page and post["evidence_cutoff"] in page
     # Directory content is a post, not a chapter, with one source of truth.
-    fusheng=[p for p in catalogue["posts"] if p.get("series")=="fusheng"]
+    fusheng=[p for p in active if p.get("series")=="fusheng"]
     chapters=sorted((p for p in fusheng if not p.get("volume_index")),key=lambda p:(p["volume"],p["chapter"]))
     indexes=sorted((p for p in fusheng if p.get("volume_index")),key=lambda p:p["volume"])
     fusheng_html=(ROOT/"blog/fusheng/index.html").read_text(encoding="utf-8")
+    for old in revisions:
+        assert old["url"] not in fusheng_html
+        page=(ROOT/old["url"].lstrip("/")/"index.html").read_text(encoding="utf-8")
+        assert "Earlier working draft" in page and "Previous chapter" not in page and "Next chapter" not in page
+        assert not any(e.findtext("a:id",namespaces=ns)=="https://www.light-year.space"+old["url"] for e in entries)
     for directory in indexes:
         url=directory["url"]
         page=(ROOT/url.lstrip("/")/"index.html").read_text(encoding="utf-8")
