@@ -5,6 +5,7 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parents[1];SRC=ROOT/'market-entry-src'
 sys.path.insert(0,str(SRC))
 from analysis import normalize,local_trade
+from financial_model import read_inputs,calculate,summary
 meta,long,wide=normalize(SRC/'wdi_snapshot.json')
 assert meta['lastupdated']=='2026-12-16' and len(long)==64 and len(wide)==16
 assert long.value.notna().sum()==64
@@ -21,7 +22,7 @@ with tempfile.TemporaryDirectory() as t:
  root=Path(t)
  with zipfile.ZipFile(ROOT/'learn/market-entry/files/market-entry-practice.zip') as z:
   assert z.testzip() is None
-  assert set(z.namelist())=={'wdi_snapshot.json','wdi_long.csv','trade_template.csv','analysis.py','requirements.txt','README.md'}
+  assert set(z.namelist())=={'wdi_snapshot.json','wdi_long.csv','trade_template.csv','analysis.py','requirements.txt','README.md','financial_model.py','financial_inputs.csv','financial_reference.csv'}
   z.extractall(root)
  assert (root/'wdi_snapshot.json').read_bytes()==(SRC/'wdi_snapshot.json').read_bytes()
  original=(root/'trade_template.csv').read_text()
@@ -41,6 +42,26 @@ with tempfile.TemporaryDirectory() as t:
  coverage=pd.read_csv(root/'market-output/trade_coverage.csv')
  assert coverage.observed.tolist()==[0,0,0,0] and coverage.expected.tolist()==[3,3,3,3]
  assert json.loads((root/'market-output/source_log.json').read_text())['wdi_lastupdated']=='2026-12-16'
+ cases=read_inputs(root/'financial_inputs.csv')
+ assert len(cases)==4 and sum(len(x) for x in cases.values())==24
+ expected={'base':(234000,34000,39000,-20000,54000),'upside':(301500,70300,38300,-1700,72000),'downside':(154700,-11500,82900,-82900,71400),'lag-only':(234000,34000,78500,-74000,108000)}
+ for k,case in cases.items():
+  result=calculate(case);m=summary(result)
+  assert tuple(m[x] for x in ('revenue','operating_profit','funding_gap','ending_cash','receivables'))==expected[k]
+  assert all(sum(x['operating_profit'] for x in result[:i+1])-r['receivables']==r['cumulative_cash'] for i,r in enumerate(result))
+  assert sum(r['receipts'] for r in result)+m['receivables']==m['revenue']
+ assert [r['cumulative_cash'] for r in calculate(cases['base'])]==[-30500,-36500,-39000,-38000,-33500,-20000]
+ assert [r['receipts'] for r in calculate(cases['lag-only'])]==[0,0,18000,27000,36000,45000]
+ assert summary(calculate([{**v,'price_usd':850} for v in cases['base']]))['funding_gap']==42500
+ assert summary(calculate([{**v,'collection_lag_months':0} for v in cases['base']]))['funding_gap']==12500
+ s=subprocess.run([sys.executable,'financial_model.py'],cwd=root,capture_output=True,text=True,check=True)
+ assert (root/'financial_output.csv').read_bytes()==(root/'financial_reference.csv').read_bytes()
+ assert subprocess.run([sys.executable,'financial_model.py'],cwd=root,capture_output=True).returncode!=0
+ for bad in [(root/'financial_inputs.csv').read_text().replace('base,2,','base,1,',1),(root/'financial_inputs.csv').read_text().replace('base,1,20,900,550,','base,1,20,500,550,',1)]:
+  (root/'bad-financial.csv').write_text(bad)
+  try:read_inputs(root/'bad-financial.csv')
+  except ValueError:pass
+  else:raise AssertionError('Invalid model inputs accepted')
  s=subprocess.run([sys.executable,'analysis.py'],cwd=root,capture_output=True,text=True)
  assert s.returncode!=0 and 'exists' in s.stderr
-print('Actual WDI 64 records, 16 country-year rows, SQLite verification, 5 invalid-trade cases, no fabricated observations, CLI and safe rerun passed.')
+print('Actual WDI 64 records, 16 country-year rows, SQLite verification, 5 invalid-trade cases, no fabricated observations, CLI, four cash scenarios and safe rerun passed.')

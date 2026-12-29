@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Market entry: profit versus cash
+
+- Add an independent bilingual six-month financial scenario lab: four clearly fictional cases, month-end cash shortfall and collection-lag sensitivity, monthly table and cash visual, Excel steps and portable Python reference. Link week four; keep WDI and product data evidence separate.
+
 ## 2026-12-30 — Solar Atlas: evidence for hidden oceans
 
 - Add a standalone bilingual ocean-worlds chapter: Europa, Enceladus, Ganymede and the competing 2025 Titan interior interpretation. Conceptual, unscaled material-layer diagrams distinguish evidence from inference. Cite NASA, ESA and the Titan paper abstract; add linked mission milestones with plans labelled. Preserve the existing moon atlas and legacy anchors.

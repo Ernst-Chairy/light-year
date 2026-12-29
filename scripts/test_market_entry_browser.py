@@ -15,7 +15,7 @@ def run(browser,origin,out):
         assert page.locator('.available-courses .course-card').count()==8
         page.locator('#open-market-entry').click()
         assert page.url.endswith('/market-entry/')
-        assert page.locator('.market-rooms article').count()==2
+        assert page.locator('.market-rooms article').count()==3
         check('overview')
         with page.expect_download() as download:page.locator('a[download]').click()
         assert download.value.path().read_bytes()==(ROOT/'learn/market-entry/files/market-entry-practice.zip').read_bytes()
@@ -41,6 +41,31 @@ def run(browser,origin,out):
         assert page.locator('.market-facts strong').all_inner_texts()==['12','0','—']
         assert page.locator('a[href="https://comtrade.un.org/en/license-agreement"]').count()==1
         check('trade')
+        page.locator('.excel-pager a[href$="financial-model/"]').click()
+        assert page.locator('#fin-operating_profit').inner_text()=='34,000'
+        assert page.locator('#fin-funding_gap').inner_text()=='39,000'
+        assert page.locator('#fin-receivables').inner_text()=='54,000'
+        assert page.locator('#fin-rows tr').count()==6
+        check('financial')
+        if out and width in (390,1440):
+            page.locator('#fin-bars').scroll_into_view_if_needed()
+            page.screenshot(path=str(out/f'market-entry-financial-chart-{width}.png'),animations='disabled')
+        page.locator('#fin-case').select_option('lag-only')
+        assert page.locator('#fin-funding_gap').inner_text()=='78,500'
+        assert page.locator('#fin-operating_profit').inner_text()=='34,000'
+        assert page.locator('#fin-receivables').inner_text()=='108,000'
+        page.locator('#fin-case').select_option('downside')
+        assert page.locator('#fin-operating_profit').inner_text()=='-11,500'
+        assert page.locator('#fin-funding_gap').inner_text()=='82,900'
+        assert page.locator('#fin-rows tr').last.locator('td').nth(6).inner_text()=='-82,900'
+        page.locator('#language').click()
+        assert 'collection lag 2' in page.locator('#fin-inputs').inner_text()
+        check('financial-en')
+        page.locator('#fin-case').select_option('upside')
+        assert page.locator('#fin-operating_profit').inner_text()=='70,300'
+        assert page.locator('#fin-funding_gap').inner_text()=='38,300'
+        page.locator('#language').click()
+        assert '回款滞后 1 月' in page.locator('#fin-inputs').inner_text()
         assert not errors,errors
         page.close()
 if __name__=='__main__':
