@@ -210,3 +210,6 @@ a:hover,button:hover,.course-nav a:hover,.breadcrumbs a:hover,.text-link:hover{c
  .directory-progress{gap:8px}.directory-progress #reset{margin-left:0}
 }
 .reader .step-heading{font-size:1.08rem;line-height:1.45;margin:0 0 10px;color:#f2f5fb;font-weight:650}
+
+.landing .statline{margin:14px 0 0;padding:0;border:0;font-size:.8rem;line-height:1.5}
+@media(max-width:650px){.landing .statline{font-size:.74rem;margin:12px 0 0}.landing .overview-links{margin:12px 0}}

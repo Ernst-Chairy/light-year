@@ -330,13 +330,15 @@ try:
     assert page.locator(".course:visible").count()==0
     assert page.locator(".unit-card").count()==4
     assert page.locator(".practice-card,.visual-chart,#modules").count()==0
+    page.set_viewport_size({"width":1440,"height":900})
     assert page.locator(".unit-card").first.bounding_box()["y"]<450
     shots=Path(os.environ["NONLIFE_SCREENSHOTS"]) if os.environ.get("NONLIFE_SCREENSHOTS") else None
     if shots:
         shots.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(shots/"overview-desktop.png"))
     page.set_viewport_size({"width":390,"height":844})
-    assert page.locator(".unit-card").last.bounding_box()["y"]<620
     if shots:page.screenshot(path=str(shots/"overview-mobile.png"))
+    last=page.locator(".unit-card").last.bounding_box()
+    assert last["y"]+last["height"]<=844,last
     page.set_viewport_size({"width":1440,"height":900})
     page.goto(url+"/learn/#modules")
     page.wait_for_url("**/learn/non-life/chapters/#modules")
@@ -437,7 +439,7 @@ try:
             assert page.evaluate("[...document.fonts].some(f=>f.family.includes('KaTeX_Main')&&f.status==='loaded')"),(width,target)
             # Visual fraction glyphs must occupy distinct vertical positions;
             # the companion MathML is preserved for assistive technologies.
-            assert page.locator(".katex-html .mfrac").first.evaluate("""e=>{const spans=e.querySelectorAll('.vlist-r > .vlist > span[style]');const a=spans[0].getBoundingClientRect(),b=spans[spans.length-1].getBoundingClientRect();return a.top>b.top && a.height>0 && b.height>0}"""),(width,target)
+            assert page.locator(".katex-html .mfrac").first.evaluate("""e=>{const spans=e.querySelectorAll(':scope > .vlist-t > .vlist-r:first-child > .vlist > span[style]');const a=spans[0].lastElementChild.getBoundingClientRect(),b=spans[spans.length-1].lastElementChild.getBoundingClientRect();return a.top>b.top && a.height>0 && b.height>0}"""),(width,target)
             assert page.locator(".katex-mathml math mfrac").count()>0
             if width==390 and "bayes" in target and shots:
                 page.locator("#prediction .teaching-steps>li").nth(2).scroll_into_view_if_needed()
