@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Career Compass sets sail
+
+- The exact public Career host is live and its assets, language switcher and temporary checklist have been checked. The guarded router deployment [52457734064](https://github.com/Ernst-Chairy/light-year/actions/runs/52457734064) succeeded; only the previously absent host DNS and matching Worker route were added. Root navigation, search, README and canonical URL now point to the independently verified host; /career/ remains available. No personal data or private workbench settings were changed.
+
 ## 2026-12-29 — Career Compass
 
 - Opened a public, bilingual career exploration guide for project management, business analysis, business intelligence and financial analysis, with O*NET occupational references and original portfolio practice ideas. The interactive evidence checklist runs entirely in page memory; no personal records, uploads, vacancy claims or hiring score. An existing private workbench is separate; no migration or changes to it. Root navigation and search now link to the public guide; dedicated hosting is a later verified step.

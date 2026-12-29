@@ -23,7 +23,8 @@
 - [x] Add original intermediate English communication practice with 3 lessons and 12 contextual questions.
 - [ ] Add further Japanese grammar, listening and conversation practice when substantive; avoid claiming full JLPT courses.
 - [x] Add a public Career Compass: four sourced career paths and an in-memory practice checklist on /career/.
-- [ ] Provision a dedicated Career host only after the public path is verified; retain the legacy route. Private workbench migration requires separate authentication, data isolation and an export/restore plan.
+- [x] Provision and verify the dedicated Career host; retain the legacy route.
+- [ ] Investigate safe private workbench migration independently, with authentication, data isolation and an export/restore plan.
 - [x] Combine duplicated journal/archive navigation; category/date/search above listing; preserve legacy URLs.
 - [x] Publish first eight non-sensitive edited retrospectives with historical source dates and explicit editorial labeling.
 - [ ] Select additional safe public blog themes; review with owner before publishing any sensitive material.

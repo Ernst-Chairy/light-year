@@ -18,4 +18,4 @@
 - Preserve and improve orrery, Fogharbor, postcards, existing universe and travel passport. Add meaningful visualizations, timelines, maps, simulations or small tools only after core flows are stable.
 
 ## Deployment milestones
-Use existing root-domain routes initially. Candidate subdomains: career, learn, blog, wiki, lab; api only when a real API is needed. Do not create a DNS record for an unprovisioned or unverified service. Evaluate origin routing, domain verification, TLS and origin-separated storage before moving a live route. Use free mature tools, user-owned GitHub/independent domain. No unrelated hosting. 
+Seven active subdomains serve journal, explore, projects, learn, universe, epoch and career. Keep verified root-domain routes as legacy paths. Future candidates: wiki and lab; api only when a real API is needed. Do not create a DNS record for an unprovisioned or unverified service. Evaluate origin routing, domain verification, TLS and origin-separated storage before moving a live route. Use free mature tools, user-owned GitHub/independent domain. No unrelated hosting.

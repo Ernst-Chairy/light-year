@@ -1,6 +1,6 @@
 # Real subdomains (active)
  
-The previous `universe` and `epoch` entries were HTTP redirects. A narrowly routed Cloudflare Worker now serves six collections while retaining their hostnames and preserving the one GitHub Pages origin. Source content still lives in this repo; the Worker only selects and rewrites public static paths.
+The previous `universe` and `epoch` entries were HTTP redirects. A narrowly routed Cloudflare Worker now serves seven collections while retaining their hostnames and preserving the one GitHub Pages origin. Source content still lives in this repo; the Worker only selects and rewrites public static paths.
 
 | Host | Origin collection |
 | --- | --- |
@@ -10,12 +10,13 @@ The previous `universe` and `epoch` entries were HTTP redirects. A narrowly rout
 | learn.light-year.space | /learn/ catalogue; /non-life/ maps to /learn/non-life/; /japanese/ maps to /learn/japanese/; /english/ maps to /learn/english/ |
 | universe.light-year.space | /universe/ |
 | epoch.light-year.space | /epoch/ |
+| career.light-year.space | /career/ public guide, exact CSS/JS and star icon |
 
 ## Verified status (2026-12-29)
 
 - Public read-only [audit 52385136118](https://github.com/Ernst-Chairy/light-year/actions/runs/52385136118) confirmed all six public recursive HTTPS requests returned 200, matching `X-Light-Year-Subdomain` and preserved final hostnames.
 - Follow-up [asset repair audit 52385818069](https://github.com/Ernst-Chairy/light-year/actions/runs/52385818069) confirmed the exact shared `/blog/blog.css` and `/blog/blog.js` return 200 on Explore/Projects without exposing `/blog/`, raw post content or metadata; all six roots and www remained 200.
-- All six exact host routes are active. Previous universe/epoch Single Redirect rules are disabled, not deleted, to retain rollback options. Root/www DNS, DNSSEC and billing were unchanged. No wildcard route was configured.
+- The original six exact host routes were active at the initial audit. Previous universe/epoch Single Redirect rules are disabled, not deleted, to retain rollback options. Root/www DNS, DNSSEC and billing were unchanged. No wildcard route was configured.
 - Deployment uses the separately scoped GitHub Actions secret `CLOUDFLARE_API_TOKEN_SCRIPTS`. Never expose credentials in logs or source. Existing DNS token is separate. See [Cloudflare Workers authorization](https://developers.cloudflare.com/workers/authorization/workers/) and [route configuration](https://developers.cloudflare.com/workers/configuration/routing/routes/).
 - Browser localStorage is scoped per hostname. Language preference, passport stamps and other progress are not automatically migrated or synchronized. Visitors retain access to the legacy Pages paths if they need previous local state.
 
@@ -50,9 +51,10 @@ The job verifies HTTPS and assets, then all seven exact routes and hosts. If
 verification fails it rolls back the confirmed new record and route IDs and
 restores the previous Worker code; ambiguous API results require inspection and
 must not trigger speculative deletions. No existing DNS entry, root/www,
-redirect, TLS, DNSSEC, billing or private service is changed. Root navigation
-remains linked to /career/ until the dedicated host is confirmed independently.
+redirect, TLS, DNSSEC, billing or private service is changed. Root navigation was kept at /career/ during provisioning and is now cut over to the verified dedicated host. The old path remains available.
 
 References: [Workers Routes](https://developers.cloudflare.com/workers/configuration/routing/routes/),
 [Create Worker route](https://developers.cloudflare.com/api/workers/routes/methods/create/),
 [Create DNS record](https://developers.cloudflare.com/api/dns/records/methods/create/).
+
+Career provisioned successfully by [run 52457734064](https://github.com/Ernst-Chairy/light-year/actions/runs/52457734064) (29 December 2026). The live browser confirmed the canonical hostname, actual guide assets, all four paths, English/Chinese switch and interactive checklist. Normal future updates require exactly seven Worker routes and healthy public hosts. No further DNS changes are required for this guide.
