@@ -179,3 +179,17 @@ for(const p of ['/jobs/jobs.js','/jobs/jobs.css'])assert.equal(originPath('caree
 for(const p of ['/jobs/jobs.json','/career-src/jobs.json','/jobs/briefings/private/','/jobs/briefings/2026-12-29/private.html','/jobs/files/resume.pdf','/jobs/%2e%2e/'])assert.equal(originPath('career',p),null,p);
 for(const key of ['journal','explore','projects','learn','epoch','universe'])assert.equal(originPath(key,'/jobs/'),null,key);
 console.log('Career job radar, date-only briefing index aliases and blocked private paths passed.');
+
+for(const route of ["/excel/","/excel/cleaning/","/excel/analysis/"]){
+ for(const prefix of ["","/learn"]) for(const alias of [route,route.slice(0,-1),route+"index.html"])
+  assert.equal(originPath("learn",prefix+alias),"/learn"+route,prefix+alias);
+ assert.equal(visitorUrl("/learn"+route+"index.html#main","https://www.light-year.space/"),"https://learn.light-year.space"+route+"#main");
+ for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,route),null);
+}
+for(const path of ["/excel/course.css","/excel/course.js","/excel/files/orders.csv","/excel/files/products.csv"]){
+ assert.equal(originPath("learn",path),"/learn"+path);
+ assert.equal(originPath("learn","/learn"+path),"/learn"+path);
+ assert.equal(visitorUrl("/learn"+path,"https://www.light-year.space/"),"https://learn.light-year.space"+path);
+}
+for(const path of ["/excel/files/private.csv","/excel/files/","/excel-src/orders.csv","/learn/excel/something.txt","/excel/unknown/","/excel/analysis/private.json"]) assert.equal(originPath("learn",path),null);
+console.log("Excel independent rooms, exact CSV downloads, legacy links and private path denials passed.");

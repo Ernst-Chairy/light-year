@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 — Commercial analysis with Excel
+
+- Open a fourth course with two independently readable bilingual lessons, downloadable original synthetic order and product CSVs, reconciled row counts, exact lookup and SUMIFS formulas, PivotTable instructions, regional and period checks, budget variance and independent briefing practice. Distinguish an incomplete matched sample from complete revenue. Keep the language choice and add exact course routes and responsive regression tests.
+
 ## 2026-12-29 — English in eight reading rooms
 
 - Separate English into a concise gateway, lesson index, four individually readable lessons, original 12-question practice and an exam roadmap. Introduce a bilingual data briefing on growth, percentage points, uncertainty and speaking with evidence using a fictional shop ledger. Preserve all original prompts, quiz questions and local progress, external official references and legacy bookmarks.

@@ -1,0 +1,68 @@
+"""Exercise the catalogue entry, downloads, lessons and feedback on desktop and phone."""
+import csv, io, os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from test_design import serve, ROOT
+def check(browser,origin,out):
+    for width in (320,390,820,1440):
+        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+        def audit(name):
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)
+            assert page.locator('h1').count()==1
+            assert page.locator('.ly-brand').is_visible()
+            if out and width in (390,1440):page.screenshot(path=str(out/f'excel-{name}-{width}.png'),animations='disabled')
+        page.goto(origin+'/learn/')
+        assert page.locator('#open-excel').get_attribute('href')=='/learn/excel/'
+        assert page.locator('.available-courses .course-card').count()==4
+        if width>=820:
+            cards=page.locator('.available-courses .course-card')
+            pos=[c.bounding_box() for c in cards.all()]
+            assert abs(pos[0]['y']-pos[1]['y'])<=1 and abs(pos[2]['y']-pos[3]['y'])<=1
+        page.locator('#open-excel').click()
+        assert page.url.endswith('/learn/excel/')
+        audit('overview')
+        with page.expect_download() as download:
+            page.locator('a[download][href$="orders.csv"]').click()
+        data=download.value.path().read_text(encoding='utf-8')
+        rows=list(csv.DictReader(io.StringIO(data)))
+        assert len(rows)==13 and len({r['order_id'] for r in rows})==12
+        with page.expect_download() as download:
+            page.locator('a[download][href$="products.csv"]').click()
+        assert len(list(csv.DictReader(io.StringIO(download.value.path().read_text()))))==2
+        page.locator('.route-card a[href$="cleaning/"]').click()
+        assert page.url.endswith('/cleaning/')
+        audit('cleaning')
+        assert page.locator('details').count()==3 and not page.locator('details').first.locator('p').is_visible()
+        page.locator('details summary').first.click()
+        assert 'O-007' in page.locator('details[open] p').inner_text()
+        page.locator('#language').click()
+        assert page.locator('html').get_attribute('lang')=='en'
+        assert page.locator('h1').inner_text()=='Clean and join the ledger'
+        assert 'One exact duplicate' in page.locator('details[open] p').inner_text()
+        page.locator('.excel-pager a[href$="analysis/"]').click()
+        assert page.url.endswith('/analysis/')
+        assert page.locator('html').get_attribute('lang')=='en'
+        assert page.locator('h1').inner_text()=='From ledger to decisions'
+        audit('analysis-en')
+        page.locator('details').nth(0).locator('summary').click()
+        assert '3,480' in page.locator('details[open] table').inner_text()
+        assert '4,580' in page.locator('details[open] table').inner_text()
+        page.locator('details').nth(2).locator('summary').click()
+        assert '31.61%' in page.locator('details').nth(2).inner_text()
+        assert page.locator('.bar-fill').count()==2
+        assert page.locator('.bar-fill').first.bounding_box()['width']>page.locator('.bar-fill').last.bounding_box()['width']
+        audit('results')
+        page.locator('#language').click()
+        assert page.locator('html').get_attribute('lang')=='zh-CN'
+        page.reload()
+        assert page.locator('h1').inner_text()=='经营报表与判断'
+        assert not errors,errors
+        page.close()
+if __name__=='__main__':
+    out=Path(os.environ['NONLIFE_SCREENSHOTS']) if os.environ.get('NONLIFE_SCREENSHOTS') else None
+    if out:out.mkdir(parents=True,exist_ok=True)
+    with serve(ROOT) as origin,sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
+        check(browser,origin,out);browser.close()
+    print('Excel: actual navigation, CSV downloads, independent answer reveals, language, chart and four viewports passed.')

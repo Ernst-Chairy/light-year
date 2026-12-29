@@ -1,0 +1,38 @@
+/* A quiet, reading-first course within the shared Light-Year style. */
+.excel-main{max-width:1000px;padding-top:clamp(1.2rem,4vw,3rem);padding-bottom:3.5rem}
+.excel-title{max-width:850px;margin:0 0 1.5rem}
+.excel-title h1{font-family:var(--ly-display,Georgia,serif);font-weight:400;font-size:clamp(2.15rem,5vw,3.7rem);line-height:1.17;letter-spacing:-.025em;margin:.3rem 0 .8rem;color:var(--ly-ink,#e8edf9)}
+.excel-title h1:lang(zh-CN){font-family:var(--ly-sans,system-ui);font-weight:550;letter-spacing:0;font-size:clamp(1.9rem,4vw,3rem)}
+.excel-title>p:not(.kicker){font-size:clamp(1rem,2vw,1.2rem);line-height:1.8;color:var(--ly-secondary,#bcd0e5);max-width:74ch}
+.sheet{background:#101a2bd9;border:1px solid #b7d2ff20;border-radius:var(--ly-radius,18px);padding:clamp(1rem,3vw,2rem);margin:1rem 0;min-width:0}
+.sheet>h2{font-weight:600;font-size:clamp(1.2rem,2vw,1.65rem);margin:0 0 .8rem;color:var(--ly-ink,#eef3ff);line-height:1.4}
+.sheet p,.scope-note p{line-height:1.85;color:var(--ly-secondary,#cad7e8);margin:.75rem 0;max-width:83ch;overflow-wrap:break-word}
+.sheet p:last-child{margin-bottom:0}
+.scope-note{background:#2030498c;border-left:3px solid #9ccbb9;padding:.55rem 1rem;margin:1rem 0}
+.scope-note p{margin:.3rem 0}
+.excel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.excel-grid .route-card{display:flex;flex-direction:column;margin:0;align-items:flex-start}
+.route-card>.kicker{font-size:.73rem;letter-spacing:.13em;margin:.1rem 0 .8rem;color:#a7d4c8}
+.route-card>.primary{margin-top:auto}
+.download-pair,.excel-pager{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.download-pair a,.excel-pager a{white-space:normal}
+.formula{font:500 clamp(.84rem,1.5vw,.98rem)/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;background:#080f1d;border:1px solid #b7d2ff25;border-radius:10px;color:#d4ede9;padding:.85rem 1rem;white-space:pre;overflow-x:auto;max-width:100%;margin:1rem 0}
+.table-wrap{overflow-x:auto;border-radius:.6rem;border:1px solid #c1d2ff26;margin:1rem 0;max-width:100%}
+.table-wrap table{width:100%;min-width:400px;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.table-wrap caption{text-align:left;padding:.8rem 1rem;background:#13253a;color:#cae4e5;font-weight:600}
+.table-wrap th,.table-wrap td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid #c1d2ff16;white-space:nowrap}
+.table-wrap th{background:#1b2b41;color:#d7e5f4}
+.table-wrap td{color:#d8e5f1}.table-wrap tr:last-child td{border-bottom:0}
+.sheet details{margin:.75rem 0;background:#162439;border:1px solid #b7d2ff28;border-radius:.75rem;padding:.6rem .85rem}
+.sheet summary{cursor:pointer;font-weight:600;color:#cce8dd;min-height:2.4rem;line-height:1.6;padding:.25rem 0}
+.sheet details[open] summary{border-bottom:1px solid #b7d2ff26;padding-bottom:.65rem}
+.references{padding-left:1.3rem;line-height:1.9}
+.references a,.step-link{color:#b8d9e6;text-underline-offset:3px}
+.margin-visual{background:#0b1729;padding:1rem;border-radius:.65rem;margin:1rem 0}
+.bar-row{display:grid;grid-template-columns:4.7rem minmax(0,1fr) 4rem;align-items:center;gap:.7rem;margin:.8rem 0;font-variant-numeric:tabular-nums}
+.bar-track{height:1rem;background:#293a50;border-radius:5px;overflow:hidden}
+.bar-fill{display:block;height:100%;width:var(--value);background:#bddcc9;border-radius:5px}
+.bar-row:last-of-type .bar-fill{background:#93b8dc}
+.margin-visual p{font-size:.81rem}
+@media(max-width:650px){.excel-grid{grid-template-columns:1fr}.sheet{border-radius:12px}.excel-main{padding-top:1.1rem}.download-pair a{width:100%;text-align:center}.excel-title>p:not(.kicker){line-height:1.65}.sheet p{line-height:1.75}.bar-row{gap:.5rem;font-size:.82rem;grid-template-columns:4rem minmax(0,1fr) 3.4rem}}
+@media(max-width:375px){.sheet{padding:.85rem}.formula{padding:.7rem .65rem}.bar-row{gap:.35rem;font-size:.78rem}}

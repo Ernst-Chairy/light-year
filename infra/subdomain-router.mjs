@@ -113,6 +113,15 @@ function englishPath(pathname) {
   return englishPages.has(page)?page:null;
 }
 
+// Explicit spreadsheet lessons and fictional CSV downloads.
+const excelPages=new Set(["/excel/","/excel/cleaning/","/excel/analysis/"]);
+const excelAssets=new Set(["/excel/course.css","/excel/course.js","/excel/files/orders.csv","/excel/files/products.csv"]);
+function excelPath(pathname){
+  const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
+  if(excelAssets.has(publicPath))return publicPath;
+  const page=publicPath.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
+  return excelPages.has(page)?page:null;
+}
 const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
 
 // Public practice materials only. Unknown paths must not reach the origin.
@@ -145,7 +154,7 @@ function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
-  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null));
+  if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null || excelPath(path)!==null));
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
   if (key === "epoch") return path.startsWith("/epoch/") && epochResource(path)!==null;
@@ -187,6 +196,8 @@ export function originPath(key, pathname) {
     if (japanese) return "/learn"+japanese;
     const english=englishPath(pathname);
     if (english) return "/learn"+english;
+    const excel=excelPath(pathname);
+    if (excel) return "/learn"+excel;
     if (learnCoursePaths.test(pathname)) return "/learn" + (["/non-life","/japanese","/english"].includes(pathname) ? pathname+"/" : pathname);
     if (learnOriginPaths.test(pathname)) return ["/learn/non-life","/learn/japanese","/learn/english"].includes(pathname) ? pathname+"/" : pathname;
     if (["/portal.css","/portal.js","/learn.css","/learn.js"].includes(pathname)) return "/learn" + pathname;
@@ -217,8 +228,8 @@ export function visitorUrl(value, originBase) {
     else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
     else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
     else if (key === "epoch" && epochResource(link.pathname)) link.pathname = epochResource(link.pathname);
-    else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english)(?:\/|$)/.test(link.pathname)) {
-      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || englishPath(link.pathname) || link.pathname.slice("/learn".length);
+    else if (key === "learn" && /^\/learn\/(?:non-life|japanese|english|excel)(?:\/|$)/.test(link.pathname)) {
+      link.pathname = nonLifePath(link.pathname) || japanesePath(link.pathname) || englishPath(link.pathname) || excelPath(link.pathname) || link.pathname.slice("/learn".length);
       if (["/non-life","/non-life/index.html","/japanese","/japanese/index.html","/english","/english/index.html"].includes(link.pathname)) link.pathname = link.pathname.replace(/\/index\.html$/,"/").replace(/([^/])$/,"$1/");
     }
   } else link.hostname = "www." + DOMAIN;
