@@ -24,7 +24,7 @@ try:
         root_url=f"http://127.0.0.1:{server.server_port}/universe/"
         assert page.locator(".atlas-tile").count()==6
         assert page.locator(".world-card,.rocket,.mission,.history-entry").count()==0
-        assert page.locator(".atlas-cover img").evaluate("(img)=>img.complete && img.naturalWidth===718")
+        assert page.locator(".atlas-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1774 && img.naturalHeight===887")
         page.locator('a.atlas-tile[href="/universe/planets/"]').click()
         assert page.url==root_url+"planets/"
         assert page.locator(".world-card").count()==8
