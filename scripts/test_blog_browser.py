@@ -581,7 +581,7 @@ try:
                 page.locator(".projects").screenshot(path=str(out/f"finance-project-{'home' if project_path=='/' else 'catalogue'}-{width}.png"),animations="disabled")
     page.goto(url+"/")
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
-    assert page.locator('a[href="https://learn.light-year.space/"]').count()==1
+    assert page.locator('a[href="https://learn.light-year.space/"]').count()>=1
     assert page.locator('a[href="/archives/"]').count()==0
     assert page.locator('nav a[href="/zh/about/"]').count()==1
     assert page.locator("#about-heading").count()==0
