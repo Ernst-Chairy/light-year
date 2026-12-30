@@ -58,4 +58,5 @@ At the start of each session read the latest main HEAD, PRs, Actions and these f
 - [x] Victoria Epoch: Haitian sovereignty and independence debt dossier with original documentary schedule and two new chronicle entries.
 - [x] Victoria Epoch: Zollverein treaty dossier, historical GIS expansion, illustrative accounting reconciliation, 1867 voting allocation and two canonical events.
 - [x] Solar Atlas: four rocky planets, albedo and ideal effective temperature comparison with dated source definitions and a bounded educational lab.
+- [x] Victoria Epoch: Meiji land taxation dossier, 1873/1877 documentary anchors, fixed cash burden illustration and archival land-register context.
 - [ ] Continue to enrich these collections when research produces substantive insights; no fixed publication quota. Maintain existing privacy, source and deployment safeguards.

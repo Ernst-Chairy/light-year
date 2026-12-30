@@ -186,3 +186,21 @@ body.epoch-hierarchy{
  .zoll-table th,.zoll-table td{white-space:normal;overflow-wrap:anywhere;padding:.35rem .2rem}
  .zoll-table th:first-child{width:14%}
 }
+
+/* Dossier 10 — clear flow and burden scales, including 320px screens. */
+.meiji-flow{list-style:none;counter-reset:parcel;display:grid;gap:.6rem;padding:0;margin:1rem 0}
+.meiji-flow li{counter-increment:parcel;display:grid;grid-template-columns:2.1rem 1fr;column-gap:.65rem;padding:.65rem;border-radius:8px;border:1px solid #91adc833;background:#102033;min-width:0}
+.meiji-flow li::before{content:counter(parcel,decimal-leading-zero);grid-row:span 2;display:grid;place-items:center;align-self:start;border:1px solid #9cbeb77a;border-radius:50%;width:2rem;height:2rem;color:#bce0d2;font-variant-numeric:tabular-nums;font-size:.74rem}
+.meiji-flow li strong{font-size:.96rem;color:#e1eaf2}
+.meiji-flow li p{font-size:.8rem;line-height:1.6;color:var(--muted);margin:.25rem 0 0}
+.meiji-burden-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.meiji-rate-card{background:#102033;border:1px solid #91adc833;border-radius:9px;padding:.8rem;min-width:0}
+.meiji-rate-card .eyebrow{margin:0;color:#b3c9cf;font-size:.75rem;line-height:1.45}
+.meiji-rate{display:block;font-size:1.8rem;line-height:1.2;color:#dce8f3;font-variant-numeric:tabular-nums;padding-top:.25rem}
+.meiji-rate-card>p:not(.eyebrow){font-size:.82rem;margin:0 0 .8rem;color:var(--muted)}
+.meiji-burden-row{display:grid;grid-template-columns:minmax(3.25rem,auto) minmax(0,1fr) minmax(3.6rem,auto);align-items:center;gap:.35rem;margin:.65rem 0;font-size:.77rem;font-variant-numeric:tabular-nums}
+.meiji-burden-row>strong{text-align:right;white-space:nowrap;color:#dde8ef}
+.meiji-track{height:12px;border-radius:4px;background:#2a3b50;overflow:hidden}
+.meiji-track>i{display:block;height:100%;border-radius:4px;background:#86bfb2}
+.meiji-burden-row:last-child .meiji-track>i{background:#9ab1d8}
+@media(max-width:650px){.meiji-burden-grid{grid-template-columns:1fr}.meiji-rate-card{padding:.65rem}.meiji-burden-row{grid-template-columns:3.1rem minmax(0,1fr) 3.5rem;font-size:.73rem}}

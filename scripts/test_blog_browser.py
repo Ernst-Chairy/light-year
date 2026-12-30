@@ -320,7 +320,7 @@ try:
                 assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
             if row["slug"].startswith("dossiers/"):
                 assert page.locator(".dossier-num").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"chapter number must not wrap")
-            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty","dossiers/zollverein"):
+            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty","dossiers/zollverein","dossiers/meiji-land-tax"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=row["slug"].replace("/","-") or "home"
                 page.screenshot(path=str(out/f"epoch-{label}-{width}.png"),animations="disabled")
@@ -355,7 +355,30 @@ try:
     assert 0<count<total_entries
     page.locator("#reset").click()
     page.goto(url+"/epoch/dossiers/")
-    assert page.locator(".epoch-era-tile").count()==9
+    assert page.locator(".epoch-era-tile").count()==10
+    page.locator('a.epoch-era-tile[href="/epoch/dossiers/meiji-land-tax/"]').click()
+    assert "One parcel, two ledgers" in page.locator("h1").inner_text()
+    assert page.locator(".meiji-burden-row strong").all_inner_texts()==["25.00%","50.00%","20.83%","41.67%"]
+    assert page.locator(".meiji-rate").all_inner_texts()==["3%","2.5%"]
+    assert page.locator(".meiji-flow li").count()==4
+    for width in (320,390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"Meiji land-tax dossier")
+        assert page.locator(".meiji-burden").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+            page.locator(".meiji-burden").screenshot(path=str(out/f"epoch-meiji-burden-{width}.png"),animations="disabled")
+    page.locator("#language").click()
+    assert "一块土地，两份账簿" in page.locator("h1").inner_text()
+    page.locator("#language").click()
+    page.locator('#d10 a[href$="#e64"]').click()
+    assert page.locator("#e64").is_visible()
+    page.goto(url+"/epoch/#e65")
+    page.wait_for_url("**/epoch/chronicle/global-capital/#e65")
+    assert page.locator("#e65 .lens").is_visible()
+    page.goto(url+"/epoch/#d10")
+    page.wait_for_url("**/epoch/dossiers/meiji-land-tax/#d10")
+    assert page.locator("#d10").is_visible()
+    page.goto(url+"/epoch/dossiers/")
     page.locator('a.epoch-era-tile[href="/epoch/dossiers/zollverein/"]').click()
     assert "A market before a nation?" in page.locator("h1").inner_text()
     assert page.locator('.zoll-area-bar strong').all_inner_texts()==['420,301','447,507','492,621','510,628']

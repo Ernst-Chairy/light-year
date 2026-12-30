@@ -127,6 +127,13 @@
       "source": "dossiers-zollverein.fragment"
     },
     {
+      "slug": "dossiers/meiji-land-tax",
+      "zh": "明治地租改革",
+      "en": "Meiji land tax reform",
+      "parent": "dossiers",
+      "source": "dossiers-meiji-land-tax.fragment"
+    },
+    {
       "slug": "method",
       "zh": "阅读方法",
       "en": "Approach",
@@ -224,6 +231,9 @@
     "d08": "dossiers/haiti-sovereignty",
     "e62": "chronicle/restoration",
     "e63": "chronicle/nations",
-    "d09": "dossiers/zollverein"
+    "d09": "dossiers/zollverein",
+    "e64": "chronicle/global-capital",
+    "e65": "chronicle/global-capital",
+    "d10": "dossiers/meiji-land-tax"
   }
 }
