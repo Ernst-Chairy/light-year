@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Chronicle: A Boat of Paper
+
+- Insert the bilingual eighth chapter in the February 1900 Jiangning sequence. Retain later chapters and stable URLs; source the late Qing river-port context from contemporary reports and local history. Add an original cover and update the volume directory and chronology notes.
+
 ## 2026-12-30 — Solar Atlas: planetary energy balance
 
 - Add a bilingual independent energy-budget chapter with four NASA rocky planet reference datasets, reproducible radiative-equilibrium equations, a fixed-irradiance albedo experiment, linear Kelvin comparison and explicit surface-temperature definitions. Preserve old profiles, exact allowed routes and source restrictions.
