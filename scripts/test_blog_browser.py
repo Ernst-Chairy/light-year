@@ -127,7 +127,7 @@ try:
     for width in (1024,1440):
         page.set_viewport_size({"width":width,"height":900})
         first_top=page.locator(".journal-card:visible").first.bounding_box()["y"]
-        assert first_top < 300,(width,first_top)
+        assert first_top < 420,(width,first_top) # illustrated journal frontispiece; lead remains above the fold
         assert page.locator(".filter-panel").bounding_box()["height"] < 105
         if width >= 1120:
             assert page.locator(".journal-list").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==2

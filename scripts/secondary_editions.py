@@ -40,7 +40,10 @@ def edition(source,section,zh=False):
         source=re.sub(r'<a\s[^<>]*data-en-href="[^"]+"[^<>]*>',link,source)
         if not zh:source=source.replace('placeholder="标题、正文、日期…"','placeholder="Title, text, date…"')
     source=re.sub(r'href="(https://(?:www\.)?light-year\.space/)(?:zh/)?"',lambda m:'href="'+m[1]+('zh/' if zh else '')+'"',source)
-    return exhibit(source)
+    source=exhibit(source)
+    if section=='blog':
+        source=source.replace('</head>','<link rel="stylesheet" href="/blog/journal.css"><link rel="preload" as="image" href="/blog/media/journal-night-library.webp"></head>',1)
+    return source
 if __name__=='__main__':
     for section in ('learn','career'):
         p=ROOT/section/'index.html'
