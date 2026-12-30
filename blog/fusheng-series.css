@@ -1,0 +1,36 @@
+/* The series frontispiece is not a chapter cover; keep it intact and modest. */
+.journal-intro.chronicle-frontispiece {
+  display:grid;
+  grid-template-columns:clamp(96px,13vw,145px) minmax(0,1fr) auto;
+  grid-template-areas:"art copy count";
+  align-items:center; gap:clamp(12px,2.2vw,24px);
+  padding-bottom:16px;
+}
+.chronicle-frontispiece > div:first-child {
+  grid-area:copy; display:block; min-width:0;
+}
+.chronicle-frontispiece .eyebrow {
+  display:block; color:#b7bec9; font-size:.66rem; letter-spacing:.08em;
+}
+.chronicle-frontispiece .lead { max-width:54ch; color:#b7c3d1; }
+.chronicle-frontispiece h1 { margin:6px 0 8px; line-height:1.25; }
+.chronicle-frontispiece .journal-count { grid-area:count; max-width:none; }
+.chronicle-cover { grid-area:art; min-width:0; margin:0; }
+.chronicle-cover img {
+  width:100%; height:auto; display:block; aspect-ratio:700/933;
+  object-fit:contain; border:1px solid #6a708080; border-radius:7px;
+  box-shadow:0 8px 22px #070b1855;
+}
+.chronicle-cover figcaption { margin-top:6px; font-size:.66rem; line-height:1.4; color:#b5beca; overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .journal-intro.chronicle-frontispiece {
+    grid-template-columns:clamp(92px,26vw,112px) minmax(0,1fr);
+    grid-template-areas:"art copy" "art count"; align-items:start;
+    gap:8px 12px;
+  }
+  .chronicle-frontispiece h1,.chronicle-frontispiece h1:lang(zh-CN) { font-size:clamp(1.35rem,5.5vw,1.8rem); line-height:1.25; }
+  .chronicle-frontispiece .eyebrow:first-child {display:none;}
+  .chronicle-frontispiece .lead {font-size:.82rem;line-height:1.5;}
+  .chronicle-frontispiece .journal-count {justify-content:start;flex-direction:row;align-items:baseline;}
+  .chronicle-frontispiece .journal-count strong {font-size:1.25rem;}
+}

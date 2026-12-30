@@ -84,6 +84,11 @@ try:
     page.goto(url+"/blog/fusheng/")
     volumes=sorted((p for p in catalog if p.get("volume_index")),key=lambda p:p["volume"])
     chapters=sorted((p for p in catalog if p.get("series")=="fusheng" and not p.get("volume_index")),key=lambda p:(p["volume"],p["chapter"]))
+    assert page.locator(".chronicle-cover img").evaluate("(img)=>img.complete && img.naturalWidth===700 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
+    assert page.locator(".chronicle-cover figcaption").inner_text()=="全书封面 · 原创 AI 插画"
+    page.locator("#blog-language").click()
+    assert page.locator(".chronicle-cover figcaption").inner_text()=="Series cover · Original AI artwork"
+    page.locator("#blog-language").click()
     assert page.locator(".volume-shelf-card").count()==len(volumes)
     narrative=sorted([p for p in catalog if p.get("series")=="fusheng"],key=lambda p:(p["volume"],-1 if p.get("volume_index") else p["chapter"]))
     expected_order=[p["url"] for p in narrative]
