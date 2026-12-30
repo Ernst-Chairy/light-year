@@ -1793,5 +1793,111 @@
     "Business English",
     "Cross-cultural coordination"
   ]
+},
+{
+  "company": [
+    "九丰能源集团",
+    "JOVO Energy"
+  ],
+  "status": "open",
+  "checked": "2026-12-30T13:17:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "独立职位未公布截止；一所高校的批次公告12月27日已过期，雇主官网仍显示投递入口，实际是否接收须确认",
+    "No role-specific closing date; one university campaign notice expired on 27 December, but the employer still shows Apply. Confirm whether submissions are accepted."
+  ],
+  "evidence": "https://career.nankai.edu.cn/correcruit/content/id/119380.html",
+  "id": "jovo-overseas-project-j10327",
+  "title": [
+    "海外项目丰锐生（集团总部）J10327",
+    "Overseas project graduate trainee – group headquarters (J10327)"
+  ],
+  "category": "international",
+  "location": [
+    "广州总部；涉及海外出差，未承诺长期驻外",
+    "Guangzhou headquarters; overseas travel expected, not a guaranteed expatriate posting"
+  ],
+  "degree": [
+    "2027届统招本科及以上；石油、化工类专业优先而非必需。企业南开校招简章毕业范围为2026年7月至2027年7月。",
+    "2027 graduate intake, full-time bachelor’s or above; petroleum or chemical engineering graduates preferred, not required. Employer’s Nankai campaign lists July 2026–July 2027 graduation."
+  ],
+  "work": [
+    "研究目标市场和项目可行性、协助海外合规及公共事务，与当地商业伙伴和供应商协调跨境项目进度。",
+    "Research market conditions and project viability, support compliance and local public affairs, and coordinate project delivery with overseas partners and suppliers."
+  ],
+  "requirements": [
+    "跨文化沟通、团队协作、组织推进、适应海外出差。流利商务英语、小语种及大型项目组织经历属于官网优先条件，非明确硬性专业或海外留学门槛。",
+    "Cross-cultural coordination, teamwork, execution and willingness to travel overseas. Working English, another language and experience organising substantial projects appear as preferences, not a mandatory overseas degree or specified major."
+  ],
+  "caveat": [
+    "总部广州，不等于长期驻外。工科与语言偏好可能影响竞争力；可用能源行业研究、市场进入案例与跨境项目计划补足相关证据。暨南大学批次公告12月27日过期；雇主独立页仍见投递按钮，尚未验证实际提交是否成功。",
+    "Guangzhou-based, not an expatriate guarantee. Engineering and language preferences may affect competitiveness; demonstrate sector research, a market-entry case and a cross-border project plan. The Jinan University campaign notice expired 27 Dec; the employer’s individual page still displays Apply, but successful submission has not been tested."
+  ],
+  "url": "https://jovohr.zhiye.com/campus/detail?jobAdId=c8e38e34-b15e-4e21-b3ed-a7050939e39e",
+  "evidence_note": [
+    "12月30日打开雇主独立J10327，实见广州、全职校招、2026-09-28发布、完整资格与立即投递。南开企业公告佐证2027批次及毕业范围；暨南大学过期的是学校批次页面，不据此断言雇主已关闭。未提交申请。 暨南大学批次页面：https://scdc.jnu.edu.cn/campus/view/id/1037443。",
+    "The live J10327 employer detail on 30 Dec showed Guangzhou, full-time campus recruitment, 28 Sep publication, requirements and Apply. Nankai’s employer announcement supports the 2027 cohort and graduation window. The expired Jinan University campus notice does not establish employer closure. No application submitted. Jinan University campaign page: https://scdc.jnu.edu.cn/campus/view/id/1037443."
+  ],
+  "skills": [
+    "Market-entry research",
+    "Project feasibility",
+    "Project coordination",
+    "Compliance fundamentals",
+    "Business English",
+    "Cross-cultural communication"
+  ]
+},
+{
+  "company": [
+    "九丰能源集团",
+    "JOVO Energy"
+  ],
+  "status": "open",
+  "checked": "2026-12-30T13:17:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "独立职位未公布截止；一所高校的批次公告12月27日已过期，雇主官网仍显示投递入口，实际是否接收须确认",
+    "No role-specific closing date; one university campaign notice expired on 27 December, but the employer still shows Apply. Confirm whether submissions are accepted."
+  ],
+  "evidence": "https://career.nankai.edu.cn/correcruit/content/id/119380.html",
+  "id": "jovo-business-management-j10325",
+  "title": [
+    "经营管理丰锐生（终端事业部）J10325",
+    "Business management graduate trainee – downstream division (J10325)"
+  ],
+  "category": "domestic",
+  "location": [
+    "广州；天然气终端事业部，未公布外派安排",
+    "Guangzhou; downstream natural gas division, no stated overseas assignment"
+  ],
+  "degree": [
+    "2027届统招本科及以上，理工与经管复合背景优先。企业南开公告毕业范围2026年7月至2027年7月。",
+    "2027 graduate intake, full-time bachelor’s or above, with a combined technical and business background preferred. Employer’s Nankai campaign lists July 2026–July 2027 graduation."
+  ],
+  "work": [
+    "研究天然气市场、政策和竞争环境，分析事业部与项目公司经营表现；参与投资测算、可行性研究、项目进度及流程改善。",
+    "Study gas market trends, policy and competition, analyse division and project-company performance, contribute to investment appraisal and feasibility studies, and track project delivery and process improvements."
+  ],
+  "requirements": [
+    "业务理解、市场洞察、数据分析、沟通执行、团队协作。英语工作沟通及大型项目组织经验优先。未指定Excel、SQL或Python为硬性技能。",
+    "Business understanding, market insight, data analysis, communication, execution and teamwork. Working English and major project-organising experience are preferred. Excel, SQL and Python are not stated as mandatory."
+  ],
+  "caveat": [
+    "国内经营分析岗位，非保证外派，也不是纯销售。行业知识与理工经管复合经验优先，准备可复现的经营分析与投资测算作品。暨南大学批次公告已过期；雇主独立页仍见投递入口，是否成功接收须确认。",
+    "Domestic business analysis, not a guaranteed overseas post or pure sales. Sector knowledge and interdisciplinary experience are preferred; prepare reproducible performance analysis and investment appraisal work. The Jinan University campaign notice has expired while the employer detail still displays Apply; confirm submission availability."
+  ],
+  "url": "https://jovohr.zhiye.com/campus/detail?jobAdId=6621d6a3-0c0f-4697-9769-3a59d6702072",
+  "evidence_note": [
+    "12月30日实际打开雇主J10325，实见广州、全职校招、2026-09-28发布、职责和立即投递按钮。南开企业公告佐证2027批次、毕业范围及一般面试流程。未提交申请。 暨南大学批次页面：https://scdc.jnu.edu.cn/campus/view/id/1037443。",
+    "On 30 Dec, the live employer J10325 detail showed Guangzhou, full-time campus recruitment, publication on 28 Sep, duties and Apply. Nankai’s employer notice supports the cohort, graduation window and general interview process. No application submitted. Jinan University campaign page: https://scdc.jnu.edu.cn/campus/view/id/1037443."
+  ],
+  "skills": [
+    "Business performance analysis",
+    "Industry research",
+    "Investment appraisal",
+    "Project tracking",
+    "Process improvement",
+    "Business English"
+  ]
 }
 ]
