@@ -33,7 +33,9 @@ def check_home(page):
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator('.project').count()==4
     assert page.locator('.destination').count()==3
-    assert page.evaluate("""() => ['featured','explore','projects','journal','learning'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
+    assert page.evaluate("""() => ['featured','explore','projects','journal'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
+    assert page.locator('#learning,.desk-links').count()==0
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
     slider = page.locator('#orbit-time')
     assert slider.is_enabled()
     point = page.locator('[data-orbit-point="2"]')
@@ -85,6 +87,17 @@ def check_motion(browser):
     page.locator('.scroll-cue').click()
     page.wait_for_function("window.scrollY > 100")
     page.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='true'
+    field=page.locator('#night-atmosphere')
+    before=field.evaluate("e=>e.toDataURL()")
+    page.wait_for_function("before=>document.querySelector('#night-atmosphere').toDataURL()!==before",arg=before)
+    page.locator('#starlight-switch').click()
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
+    before=field.evaluate("e=>e.toDataURL()")
+    page.wait_for_timeout(180)
+    assert field.evaluate("e=>e.toDataURL()")==before
+    page.locator('#starlight-switch').click()
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='true'
     page.close()
     tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
     tablet.route("**/*",serve)
@@ -92,6 +105,13 @@ def check_motion(browser):
     tablet.locator('.scroll-cue').tap()
     tablet.wait_for_function("window.scrollY > 100")
     tablet.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
+    tablet.set_viewport_size({'width':820,'height':850})
+    tablet.evaluate("scrollTo({top:0,behavior:'instant'})")
+    tablet.wait_for_timeout(180)
+    for frame,offset in enumerate(range(0,865,96)):
+        tablet.evaluate("(offset)=>scrollTo({top:offset,behavior:'instant'})",offset)
+        tablet.wait_for_timeout(100)
+        tablet.screenshot(path=OUT/f"home-motion-{frame:02d}.png",animations="allow")
     tablet.locator('#orbit-play').tap()
     assert tablet.locator('#orbit-play').get_attribute('aria-pressed')=='true'
     before=tablet.locator('#orbit-time').input_value()
