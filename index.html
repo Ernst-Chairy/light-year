@@ -21,8 +21,8 @@
   <script defer src="/home/home.js?v=8eada5ebf8fd"></script>
 
 <link rel="stylesheet" href="/home/edition.css?v=1">
-<link rel="stylesheet" href="/home/nightfall.css?v=a80d0ed5e5a8">
-<script defer src="/home/nightfall.js?v=ef8c32691eb9"></script>
+<link rel="stylesheet" href="/home/nightfall.css?v=aab41a1b7d9c">
+<script defer src="/home/nightfall.js?v=b808452e3338"></script>
 <link rel="alternate" hreflang="en" href="https://www.light-year.space/">
 <link rel="alternate" hreflang="zh-Hans" href="https://www.light-year.space/zh/">
 <link rel="alternate" hreflang="x-default" href="https://www.light-year.space/">
@@ -108,18 +108,19 @@
           </a>
         </div>
       </div>
+      <a class="scroll-cue" href="#featured"><span data-en="Look beyond" data-zh="向下探索">Look beyond</span><span aria-hidden="true"></span></a>
     </section>
 
     <section id="featured" class="section wrap" aria-labelledby="featured-heading">
       <div class="section-head">
-        <h2 id="featured-heading"><span data-en="A world of my own" data-zh="另一个世界">A world of my own</span></h2>
-        <span class="folio" data-en="Featured work" data-zh="精选作品">Featured work</span>
+        <h2 id="featured-heading"><span data-en="Across imagined lands" data-zh="山海之间">Across imagined lands</span></h2>
+        <span class="folio" data-en="Featured atlas" data-zh="地图图志">Featured atlas</span>
       </div>
         <a class="project atlas-plate" href="https://atlas.light-year.space/" data-terms="万国图志 失落之地 神迹 玫瑰海峡 lost land miracles map fantasy atlas">
           <div class="plate-image"><img src="/home/art/lost-land-atlas-cover.webp?v=9a4314c5" width="1774" height="887" alt=""></div><div>
-            <span class="kind" data-en="Lost Land: Miracles · A world in maps" data-zh="失落之地：神迹 · 以地图认识世界">Lost Land: Miracles · A world in maps</span>
+            <span class="kind" data-en="An atlas of imagined geography" data-zh="失落之地 · 架空地理">An atlas of imagined geography</span>
             <h3 data-en="Lost Land Atlas" data-zh="万国图志">Lost Land Atlas</h3>
-            <p data-en="Follow a letter from the New Continent to the imperial capital. Cross the Rose Strait and you’re still in the same country." data-zh="随一封信从新大陆抵达帝都。再渡过玫瑰海峡，你依然身在同一个国家。">Follow a letter from the New Continent to the imperial capital. Cross the Rose Strait and you’re still in the same country.</p>
+            <p data-en="Discover continents, borders, cities and sea routes in an evolving atlas of an imagined world." data-zh="一部逐渐成形的架空世界图志。翻阅大陆、疆域、城市与远洋航线。">Discover continents, borders, cities and sea routes in an evolving atlas of an imagined world.</p>
             <span class="invitation" data-en="Open the atlas ↗" data-zh="翻开图志 ↗">Open the atlas ↗</span>
           </div>
         </a>
@@ -139,7 +140,7 @@
           </div>
         </a>
           <div class="orbit-preview">
-            <div class="instrument-head"><span data-en="Time at your fingertips" data-zh="指尖的时间">Time at your fingertips</span><output id="orbit-day" for="orbit-time" aria-live="polite">+0 d</output></div>
+            <div class="instrument-head"><span data-en="Time at your fingertips" data-zh="指尖的时间">Time at your fingertips</span><output id="orbit-day" for="orbit-time" aria-live="off">0 d</output></div>
             <svg class="orbit-diagram" viewBox="0 0 360 196" role="img" aria-labelledby="orbit-title orbit-desc">
               <title id="orbit-title" data-en="Eight planetary orbits" data-zh="八颗行星的轨道">Eight planetary orbits</title>
               <desc id="orbit-desc" data-en="A stylised orbital diagram; move the time slider to change positions." data-zh="行星轨道示意图，拨动时间刻度即可改变位置。">A stylised orbital diagram; move the time slider to change positions.</desc>
@@ -147,7 +148,7 @@
               <circle class="orbit-sun" cx="180" cy="98" r="6" fill="#f6dba0"/>
               <g class="orbit-planets"><circle data-orbit-point="0" cx="198" cy="98" r="2.7" fill="#b3b4b1"/><circle data-orbit-point="1" cx="209" cy="98" r="2.7" fill="#e3c7a0"/><circle data-orbit-point="2" cx="222" cy="98" r="2.7" fill="#7eb9e7"/><circle data-orbit-point="3" cx="236" cy="98" r="2.7" fill="#ce8874"/><circle data-orbit-point="4" cx="258" cy="98" r="4" fill="#dfbd91"/><circle data-orbit-point="5" cx="281" cy="98" r="4" fill="#e4cfaa"/><circle data-orbit-point="6" cx="306" cy="98" r="4" fill="#8ecbd5"/><circle data-orbit-point="7" cx="331" cy="98" r="4" fill="#779bd8"/></g>
             </svg>
-            <label class="orbit-label" for="orbit-time" data-en="Move through time" data-zh="拨动时间刻度">Move through time</label>
+            <div class="orbit-transport"><button id="orbit-play" type="button" aria-pressed="false" disabled><span aria-hidden="true" class="play-symbol">▶</span><span id="orbit-play-text" data-en="Play time" data-zh="让时间流动">Play time</span></button><label class="orbit-label" for="orbit-time" data-en="Move through time" data-zh="拨动时间刻度">Move through time</label></div>
             <input id="orbit-time" type="range" min="-180" max="180" step="1" value="0" disabled>
             <div class="orbit-endpoints"><span>−180</span><span data-en="Days" data-zh="天">Days</span><span>+180</span></div>
             <p class="instrument-note" data-en="Illustrative orbits, not a live ephemeris." data-zh="轨道示意，非实时星历。">Illustrative orbits, not a live ephemeris.</p>
@@ -232,21 +233,18 @@
     
 
     <section id="learning" class="section wrap" aria-labelledby="learning-heading">
-      <div class="section-head"><h2 id="learning-heading"><span data-en="Somewhere along the way" data-zh="行至此处">Somewhere along the way</span></h2><span class="folio" data-en="Currently" data-zh="此刻">Currently</span></div>
-      <div class="current-notes" aria-label="Current pursuits" data-label-en="Current pursuits" data-label-zh="近期的创作与学习">
-        <div><span data-en="Writing" data-zh="写作">Writing</span><a href="https://atlas.light-year.space/" data-en="Lost Land: Miracles" data-zh="失落之地：神迹">Lost Land: Miracles</a></div>
-        <div><span data-en="Exploring" data-zh="探索">Exploring</span><a href="https://epoch.light-year.space/" data-en="The nineteenth century" data-zh="漫长的十九世纪">The nineteenth century</a></div>
-        <div><span data-en="Studying" data-zh="学习">Studying</span><a href="https://learn.light-year.space/" data-en="Languages &amp; data" data-zh="语言与数据分析">Languages &amp; data</a></div>
+      <div class="section-head"><h2 id="learning-heading"><span data-en="On my desk" data-zh="书桌">On my desk</span></h2></div>
+      <div class="desk-links">
+        <a href="https://learn.light-year.space/"><span class="desk-title" data-en="Learning library" data-zh="学习空间">Learning library</span><span class="desk-note" data-en="Languages, notes &amp; exercises" data-zh="语言、笔记与练习">Languages, notes &amp; exercises</span><span aria-hidden="true">↗</span></a>
+        <a href="https://career.light-year.space/"><span class="desk-title" data-en="Career compass" data-zh="远航">Career compass</span><span class="desk-note" data-en="Career and practical projects" data-zh="职业与实践项目">Career and practical projects</span><span aria-hidden="true">↗</span></a>
+        <a id="about" href="/about/"><span class="desk-title" data-en="About me" data-zh="关于我">About me</span><span class="desk-note" data-en="The person behind Light-year" data-zh="光年背后的我">The person behind Light-year</span><span aria-hidden="true">↗</span></a>
       </div>
-      <div class="author"><div><h3 data-en="On my desk" data-zh="我的书桌">On my desk</h3><p data-en="From Japanese listening practice to my notes on statistics and data analysis." data-zh="从日语听力练习，到统计学笔记与数据分析。">From Japanese listening practice to my notes on statistics and data analysis.</p></div><div class="quiet-links"><a class="origin" href="https://learn.light-year.space/"><span data-en="Learning library" data-zh="学习空间">Learning library</span><span aria-hidden="true">↗</span></a><a class="origin" href="https://career.light-year.space/"><span data-en="Career compass" data-zh="远航 · 职业探索">Career compass</span><span aria-hidden="true">↗</span></a><a class="origin" href="/about/"><span data-en="About me" data-zh="关于我">About me</span><span aria-hidden="true">↗</span></a></div></div>
     </section>
 
   </main>
   <footer class="wrap">
     <span>© <span id="year">2026</span> Isaac Cheney</span>
     <div>
-      <a href="https://career.light-year.space/" data-en="Career compass" data-zh="远航">Career compass</a>
-      <a id="about" href="/about/" data-en="About me" data-zh="关于我">About me</a>
       <a href="/atom.xml"><svg aria-hidden="true"><use href="#rss"/></svg>RSS</a>
       <a href="https://github.com/Ernst-Chairy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
     </div>
