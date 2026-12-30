@@ -59,7 +59,9 @@ def check_edition(page, key, lang):
     }""")
     assert page.locator("html").get_attribute("lang") == ("zh-Hans" if lang else "en")
     assert page.locator('link[rel="canonical"]').get_attribute("href") == url
-    assert page.locator("nav a").count() == 5
+    assert page.locator("nav a").count() == 7
+    for room in ("learn", "career"):
+        assert page.locator(f'nav a[href="https://{room}.light-year.space/{lang}"]').count() == 1
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)

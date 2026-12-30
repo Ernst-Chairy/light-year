@@ -105,3 +105,10 @@
 }
 [data-edition="explore"] #explore .section-head {justify-content:flex-end}
 [data-edition="projects"] .kind::before {content:none}
+
+/* Keep Learn and Career accessible throughout the primary portal. */
+body:is([data-edition="about"],[data-edition="projects"],[data-edition="explore"]) .blog-nav nav{gap:clamp(8px,1.2vw,22px)}
+@media(max-width:899px){
+  body:is([data-edition="about"],[data-edition="projects"],[data-edition="explore"]) .blog-nav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+  body:is([data-edition="about"],[data-edition="projects"],[data-edition="explore"]) .blog-nav nav a{min-height:40px;display:inline-flex;align-items:center;font-size:.84rem}
+}
