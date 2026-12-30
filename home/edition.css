@@ -90,3 +90,9 @@
 @media(prefers-reduced-motion:reduce) {
   [data-edition] *,[data-edition] *::before,[data-edition] *::after {transition:none!important;animation:none!important}
 }
+[data-edition] .projects .project::after {display:none}
+@media(max-width:760px) {
+  #journal .section-links .archive:last-child {order:-1}
+  [data-edition] #journal .section-links {gap:0 16px}
+  [data-edition] .projects .project p {line-height:1.58}
+}

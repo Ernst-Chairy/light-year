@@ -560,7 +560,8 @@ try:
     for project_path in ('/','/projects/'):
         page.goto(url+project_path)
         assert page.locator(finance_selector).count()==1
-        assert page.locator('.project').count()==3
+        assert page.locator('.project').count()==4
+        assert page.locator('.project[href="https://atlas.light-year.space/"]').count()==1
         if page.locator('html').get_attribute('lang')!='en':
             page.locator('#language' if project_path=='/' else '#blog-language').click()
         assert 'Market Atlas' in page.locator(finance_selector).inner_text()
@@ -568,7 +569,10 @@ try:
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,project_path)
             count=page.locator(".projects").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-            assert count==(1 if width==390 else 2 if width==820 else 3),(width,project_path,count)
+            if project_path=='/':
+                assert count==(1 if width==390 else 2 if width==820 else 3),(width,project_path,count)
+            else:
+                assert page.locator('.projects .project').first.evaluate("e=>getComputedStyle(e).display")==('flex' if width==390 else 'grid')
             card=page.locator(finance_selector)
             card.scroll_into_view_if_needed()
             assert card.locator('img').evaluate("(img)=>img.decode().then(()=>img.naturalWidth===718)")
@@ -577,11 +581,11 @@ try:
                 page.locator(".projects").screenshot(path=str(out/f"finance-project-{'home' if project_path=='/' else 'catalogue'}-{width}.png"),animations="disabled")
     page.goto(url+"/")
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
-    assert page.locator('nav a[href="https://learn.light-year.space/"]').count()==1
+    assert page.locator('a[href="https://learn.light-year.space/"]').count()==1
     assert page.locator('a[href="/archives/"]').count()==0
-    assert page.locator('nav a[href="/about/"]').count()==1
+    assert page.locator('nav a[href="/zh/about/"]').count()==1
     assert page.locator("#about-heading").count()==0
-    page.goto(url+"/about/")
+    page.goto(url+"/zh/about/")
     assert page.locator("#about-title").is_visible()
     entry=page.locator('.about-atlas[href="https://atlas.light-year.space/"]')
     assert entry.count()==1 and entry.is_visible()
@@ -979,7 +983,7 @@ try:
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     page.set_viewport_size({"width":1440,"height":900})
-    assert page.locator('nav a[href="https://career.light-year.space/"]').is_visible()
+    assert page.locator('footer a[href="https://career.light-year.space/"]').is_visible()
     page.goto(url+"/career/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".path").count()==4

@@ -254,3 +254,8 @@ for(const route of ["/power-bi/","/power-bi/model/","/power-bi/measures/","/powe
 }
 for(const path of ["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip"])assert.equal(originPath("learn",path),"/learn"+path);
 for(const path of ["/power-bi/files/private.csv","/powerbi-src/check.py","/power-bi/unknown/","/learn/power-bi/private.json","/power-bi/files/"])assert.equal(originPath("learn",path),null);
+for (const host of ['projects','explore']) {
+  assert.equal(originPath(host,'/zh/'),'/'+host+'/zh/');
+  assert.equal(originPath(host,'/zh/draft.txt'),null);
+  assert.equal(originPath(host,'/home/edition.css'),'/home/edition.css');
+}

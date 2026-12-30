@@ -38,9 +38,12 @@ with sync_playwright() as pw:
     t.locator('#open-search').click(timeout=1500)
     for q in ['万国图志','Lost Land','浮生录']:
      t.fill('#query',q);print(q,t.locator('#matches a').count(),end=' ')
+     assert t.locator("#matches a").count()>0,q
     t.keyboard.press('Escape')
     t.locator('#menu-toggle').click()
     print('menu',t.locator('#navigation').is_visible())
+    assert t.locator('#navigation').is_visible()
+    t.locator('#menu-toggle').click()
    t.locator('#language,#blog-language').click(timeout=2000)
    print('switch',t.url,flush=True)
  print('errors',errors)

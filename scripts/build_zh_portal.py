@@ -30,6 +30,7 @@ def translate(source, url, target, title, description):
             page = page.replace(f'hreflang="{language}" href="{translated}"', f'hreflang="{language}" href="{original}"')
     page = page.replace('href="/about/"', 'href="/zh/about/"').replace('src="isaac-avatar.webp"', 'src="/about/isaac-avatar.webp"')
     page = page.replace('data-alt-url="/zh/"', 'data-alt-url="/"')
+    page = page.replace('data-alt-url="/zh/about/"', 'data-alt-url="/about/"')
     return page
 
 for filename, info in EDITION.items():

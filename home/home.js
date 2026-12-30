@@ -227,6 +227,11 @@
   input.addEventListener('input', updateResults);
   input.addEventListener('keydown', e => {
     if (e.isComposing) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
     if (e.key === 'Enter') $('a', results)?.click();
     if (e.key === 'ArrowDown' && results.firstElementChild) {
       e.preventDefault();
