@@ -2,7 +2,8 @@
 The same files are served locally; the cross-host test emulates the HTTPS routing
 without contacting production or modifying DNS.
 """
-import os
+import os, json
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from playwright.sync_api import sync_playwright
@@ -53,9 +54,29 @@ def cross_host(browser):
     context.route('https://**/*',route)
     page=context.new_page()
     assert_lang(page,'en','https://light-year.space/')
+    # The published feed is authoritative for titles, alt editions and covers.
+    posts=[x for x in json.loads((ROOT/'blog/posts.json').read_text())['posts'] if not x.get('revision_pending')]
+    def recent_key(post):
+        stamp=datetime.fromisoformat(post['published'].replace('Z','+00:00'))
+        editorial=post.get('source_date') if post.get('editorial') and not post.get('series') else None
+        return editorial or stamp.astimezone(timezone(timedelta(hours=8))).date().isoformat(), stamp.timestamp()
+    recent=sorted(posts,key=recent_key,reverse=True)[:3]
+    top=recent[0]; edition=top.get('translations',{}).get('en'); first=page.locator('#posts .post').first
+    expected_title=edition['title'] if edition else top['title']
+    expected_path=top['url']+('en/' if edition else '')
+    page.wait_for_function("title=>document.querySelector('#posts .post h3').textContent===title",arg=expected_title)
+    assert first.get_attribute('href').endswith(expected_path)
+    assert first.locator('img').get_attribute('src')==top['cover']
+    translated=next(x for x in posts if x.get('translations',{}).get('en'))
+    page.locator('#open-search').click()
+    page.locator('#query').fill(translated['translations']['en']['title'])
+    assert page.locator('#matches a[href$="'+translated['url']+'en/"]').count()==1
+    page.locator('#dismiss').click()
     assert not any(c['name']=='ly_language' for c in context.cookies())
     page.locator('#language').click()
     assert page.locator('html').get_attribute('lang')=='zh-CN'
+    assert first.get_attribute('href').endswith(top['url'])
+    assert first.locator('h3').inner_text()==top['title']
     cookies=[c for c in context.cookies() if c['name']=='ly_language']
     assert len(cookies)==1 and cookies[0]['value']=='zh-CN' and cookies[0]['secure']
     assert cookies[0]['domain']=='.light-year.space'
