@@ -2166,5 +2166,161 @@
       "Business English",
       "Office software"
     ]
+  },
+  {
+    "id": "kpmg-sg-insurance-transform-2027",
+    "company": [
+      "毕马威（新加坡）",
+      "KPMG Singapore"
+    ],
+    "title": [
+      "保险战略、运营与转型咨询校招",
+      "Insurance strategy, operations & transformation graduate associate"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-30T15:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "雇主职位页未列截止日期，投递前复查。",
+      "No closing date shown on the individual vacancy; recheck before applying."
+    ],
+    "location": [
+      "新加坡；本地正式职位，海外学历和工作签证资格待确认",
+      "Singapore; permanent local position, overseas qualifications and work authorization unconfirmed"
+    ],
+    "degree": [
+      "2027届校招；商业、金融、经济、信息系统、工程或相关专业本科。毕业月份及境外学历资格未明确。",
+      "2027 graduate role; bachelor's in business, finance, economics, information systems, engineering or related fields. Graduation month and overseas degree eligibility not specified."
+    ],
+    "work": [
+      "保险承保、理赔、运营和数字化转型；市场研究、基准比较、数据分析、用户验收测试、项目推进。",
+      "Insurance underwriting, claims, operations and digital transformation; market research, benchmarking, data analysis, UAT and delivery tracking."
+    ],
+    "requirements": [
+      "Excel、PowerPoint、研究分析与沟通；保险课程或相关实习经历为加分，不是重数学的精算建模岗位。",
+      "Excel, PowerPoint, research, analytics and communication; insurance coursework or relevant internship is advantageous. This is not a mathematical actuarial modelling role."
+    ],
+    "caveat": [
+      "专业方向很贴合精算本科转咨询，但新加坡工作签证及中国本科学历认可未注明；先核实。",
+      "Relevant to an actuarial graduate pivoting into consulting; Singapore sponsorship and acceptance of a Chinese bachelor's degree are not stated. Verify first."
+    ],
+    "url": "https://careers.kpmg.com.sg/job/Consulting,-Insurance-Graduate-Associate-2027/58710444/",
+    "evidence": "https://careers.kpmg.com.sg/job/Consulting,-Insurance-Graduate-Associate-2027/58710444/",
+    "evidence_note": [
+      "12月30日核对雇主官网独立职位页面，存在 Apply 控件；不代表对个人资格的确认，未提交申请。",
+      "Individual employer vacancy checked on 30 Dec: Apply controls present. Personal eligibility is not confirmed; no application submitted."
+    ],
+    "skills": [
+      "Insurance operations",
+      "Excel",
+      "Business analysis",
+      "Market research",
+      "UAT"
+    ]
+  },
+  {
+    "id": "kpmg-sg-sap-enablement-2027",
+    "company": [
+      "毕马威（新加坡）",
+      "KPMG Singapore"
+    ],
+    "title": [
+      "SAP 技术赋能咨询校招",
+      "SAP tech enablement graduate associate"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-30T15:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "雇主职位页未列截止日期，投递前复查。",
+      "No closing date shown on the individual vacancy; recheck before applying."
+    ],
+    "location": [
+      "新加坡；本地正式职位，海外学历和工作签证资格待确认",
+      "Singapore; permanent local position, overseas qualifications and work authorization unconfirmed"
+    ],
+    "degree": [
+      "本科，毕业区间2026年1月–2027年9月，明确包括精算、商业、数学、工程、采购等专业。",
+      "Bachelor's; graduation January 2026–September 2027. Actuarial studies, business, mathematics, engineering and procurement explicitly listed."
+    ],
+    "work": [
+      "协助SAP数字化咨询，分析财务、供应链、人力资源等业务流程，项目交付、需求与文档、培训。",
+      "Support SAP digital transformation across finance, supply chain and HR processes; project delivery, requirements, documentation and training."
+    ],
+    "requirements": [
+      "统计与数据分析、沟通和项目管理；SQL、ERP和编程经验为加分。",
+      "Statistical and data analysis foundations, communication and project management; SQL, ERP and programming experience preferred."
+    ],
+    "caveat": [
+      "精算本科专业明确适用，但不保证中国高校学历可用或新加坡签证担保；需确认境外申请资格。",
+      "Actuarial studies explicitly accepted; Chinese university qualification and Singapore visa sponsorship are not guaranteed. Check overseas applicant eligibility."
+    ],
+    "url": "https://careers.kpmg.com.sg/job/Consulting,-SAP-Tech-Enablement-Graduate-Associate-2027/58748444/",
+    "evidence": "https://careers.kpmg.com.sg/job/Consulting,-SAP-Tech-Enablement-Graduate-Associate-2027/58748444/",
+    "evidence_note": [
+      "12月30日核对雇主官网独立职位页面，存在 Apply 控件；不代表对个人资格的确认，未提交申请。",
+      "Individual employer vacancy checked on 30 Dec: Apply controls present. Personal eligibility is not confirmed; no application submitted."
+    ],
+    "skills": [
+      "SQL",
+      "ERP / SAP",
+      "Project management",
+      "Process mapping",
+      "Data analysis"
+    ]
+  },
+  {
+    "id": "kpmg-sg-customer-ba-2027",
+    "company": [
+      "毕马威（新加坡）",
+      "KPMG Singapore"
+    ],
+    "title": [
+      "客户转型咨询校招（商业分析师）",
+      "Customer transformation graduate associate (business analyst)"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-30T15:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "雇主职位页未列截止日期，投递前复查。",
+      "No closing date shown on the individual vacancy; recheck before applying."
+    ],
+    "location": [
+      "新加坡；本地正式职位，海外学历和工作签证资格待确认",
+      "Singapore; permanent local position, overseas qualifications and work authorization unconfirmed"
+    ],
+    "degree": [
+      "本科；毕业区间2026年1月–2027年9月，优先IT、信息系统或计算机相关，其他专业亦可考虑。",
+      "Bachelor's, graduating January 2026–September 2027; IT, IS or CS preferred; other disciplines encouraged."
+    ],
+    "work": [
+      "管理业务需求、编写需求文档、用户测试与缺陷跟踪，支持CRM、流程与客户转型、培训。",
+      "Business requirements, documentation, user acceptance testing and defect tracking; support CRM, process transformation and training."
+    ],
+    "requirements": [
+      "英语商务流利，Excel、PowerPoint、Word、Visio；雇主强调优良学业背景，相关实习为加分。",
+      "Business-fluent English, Excel, PowerPoint, Word and Visio; strong academic background emphasized and relevant internships advantageous."
+    ],
+    "caveat": [
+      "岗位直接匹配BA技能，但专业偏好与学业要求存在竞争压力；境外学历和工作签证尚无明确承诺。",
+      "Directly aligned with BA skills, but preferred disciplines and academic expectations are competitive; overseas qualification and sponsorship not stated."
+    ],
+    "url": "https://careers.kpmg.com.sg/job/Consulting,-Customer-Transformation-(Business-Analyst)-Graduate-Associate-2027/58842844/",
+    "evidence": "https://careers.kpmg.com.sg/job/Consulting,-Customer-Transformation-(Business-Analyst)-Graduate-Associate-2027/58842844/",
+    "evidence_note": [
+      "12月30日核对雇主官网独立职位页面，存在 Apply 控件；不代表对个人资格的确认，未提交申请。",
+      "Individual employer vacancy checked on 30 Dec: Apply controls present. Personal eligibility is not confirmed; no application submitted."
+    ],
+    "skills": [
+      "Business requirements",
+      "Excel",
+      "UAT",
+      "CRM",
+      "Business English"
+    ]
   }
 ]
