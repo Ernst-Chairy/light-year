@@ -270,3 +270,20 @@ input::placeholder { color: #8b97af }
 @media(min-width:761px) { .masthead nav { gap:clamp(10px,2vw,36px); } }
 @media(max-width:760px) { .masthead nav { flex-wrap:wrap; gap:4px 16px; padding-inline:12px; } .masthead nav a { min-height:44px; display:flex; align-items:center; } }
 @media(max-width:400px) { .section-head { flex-wrap:wrap; gap:10px; } .section-links { justify-content:flex-start; } }
+
+/* All seven rooms belong in the primary navigation. Switch to the
+   accessible menu before the brand and controls would collide. */
+@media(min-width:901px){
+  .masthead nav{gap:clamp(8px,1.25vw,24px)}
+  .masthead nav a{white-space:nowrap;font-size:.90rem}
+  .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
+  .masthead nav{justify-content:center}
+}
+@media(min-width:761px) and (max-width:900px){
+  .bar{display:flex;justify-content:space-between}
+  .enhanced #menu-toggle{display:inline-flex}
+  .masthead nav{position:absolute;right:0;left:0;top:100%;justify-content:center;background:#070e20f5;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:4px 22px;padding:8px 12px 15px}
+  .masthead nav a{min-height:44px;display:flex;align-items:center}
+  .enhanced .masthead nav{display:none}
+  .enhanced .masthead.nav-open nav{display:flex}
+}
