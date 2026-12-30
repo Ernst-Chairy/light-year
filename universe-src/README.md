@@ -2,7 +2,7 @@
 
 The long one-page encyclopedia was split into an illustrated gateway,
 eight individually addressable planetary profiles, comparison lab, energy budget chapter, scale,
-worlds, moons and an evidence-led ocean worlds chapter, an exploration gateway with four collections, settlement,
+worlds, moons, an evidence-led ocean worlds chapter and a Sun and space-weather lab, an exploration gateway with four collections, settlement,
 environment comparison, water recovery ledger and sources. The independent light-time feature is
 also retained. Source fragments here are editable HTML (bilingual), not
 standalone page templates. Edit a fragment and run:

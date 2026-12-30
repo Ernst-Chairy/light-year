@@ -132,12 +132,18 @@ assert.equal(originPath("universe","/light-time/unknown.txt"),null);
 for(const host of ["journal","explore","projects","learn","epoch","career"]) assert.equal(originPath(host,"/light-time/"),null);
 
 // Explicit pretty paths, legacy origin paths and deny examples for the atlas.
-for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]) {
+for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]) {
   assert.equal(originPath('universe',route),'/universe'+route,route);
   assert.equal(originPath('universe','/universe'+route),'/universe'+route);
   assert.equal(originPath('universe',route+'index.html'),'/universe'+route);
   assert.equal(visitorUrl('/universe'+route+'?lang=en#main','https://www.light-year.space/'),'https://universe.light-year.space'+route+'?lang=en#main');
 }
+for (const asset of ['/sun-weather.css','/sun-weather.js']) {
+  assert.equal(originPath('universe',asset),'/universe'+asset);
+  assert.equal(originPath('universe','/universe'+asset),'/universe'+asset);
+  assert.equal(originPath('epoch',asset),null);
+}
+assert.equal(originPath('universe','/worlds/sun-weather/private.txt'),null);
 for (const path of ['/universe-src/manifest.json','/universe/test_atlas_browser.py','/universe/content/private.txt','/planets/unknown/','/spaceflight/secret.js','/universe/atlas-private.js'])
   assert.equal(originPath('universe',path),null,path);
 for (const key of ['journal','explore','projects','learn','epoch','career']) assert.equal(originPath(key,'/planets/mars/'),null);

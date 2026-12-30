@@ -99,6 +99,13 @@
       "source": "worlds.fragment"
     },
     {
+      "slug": "worlds/sun-weather",
+      "zh": "太阳与空间天气",
+      "en": "The Sun and space weather",
+      "parent": "worlds",
+      "source": "worlds-sun-weather.fragment"
+    },
+    {
       "slug": "worlds/moons",
       "zh": "卫星图谱",
       "en": "Moon atlas",

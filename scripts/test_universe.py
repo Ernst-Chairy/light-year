@@ -82,6 +82,18 @@ for rate,loss in water_rows:
     assert abs(4*4*180*(100-int(rate))/100-float(loss.replace(",","")))<1e-9
 assert "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/" in audits["settlement/water-loop"].hrefs
 assert "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/" in audits["settlement/water-loop"].hrefs
+assert "/universe/worlds/sun-weather/" in audits["worlds"].hrefs
+sun = (ROOT/"universe-src/worlds-sun-weather.fragment").read_text()
+sun_rows = re.findall(r'<tr data-speed="(\d+)"><td>\d+</td><td>([\d.]+)</td><td>([\d.]+)</td>',sun)
+assert len(sun_rows)==3,sun_rows
+for v,hours,days in sun_rows:
+    seconds=149597870.7/int(v)
+    assert abs(seconds/3600-float(hours))<0.0051
+    assert abs(seconds/86400-float(days))<0.0051
+assert "https://ssd.jpl.nasa.gov/glossary/au.html" in audits["worlds/sun-weather"].hrefs
+assert "https://physics.nist.gov/cuu/Constants/Value/c.html" in audits["worlds/sun-weather"].hrefs
+assert "https://www.swpc.noaa.gov/phenomena/coronal-mass-ejections" in audits["worlds/sun-weather"].hrefs
+assert "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parker-solar-probe-marks-30th-solar-encounter/" in audits["worlds/sun-weather"].hrefs
 all_links=set(href for a in audits.values() for href in a.hrefs if href.startswith("https://") and "light-year.space" not in href)
 assert len(all_links)>=92,len(all_links)
 print(f"Solar Atlas: {len(pages)+1} independently addressable pages including light-time, {len(old_anchors)} bookmark IDs, all preserved feature counts, {len(all_links)} external references.")

@@ -129,6 +129,41 @@ try:
         page.goto(root_url+"#ocean-worlds")
         page.wait_for_url("**/universe/worlds/ocean-worlds/#ocean-worlds")
         assert page.locator("#ocean-worlds").is_visible()
+        page.goto(root_url+"worlds/")
+        page.locator('a[href="/universe/worlds/sun-weather/"]').click()
+        assert page.url==root_url+"worlds/sun-weather/"
+        assert page.locator(".sun-figure svg").is_visible()
+        assert page.locator(".sun-phenomena article").count()==3
+        assert page.locator("#sun-light").inner_text()=="8.32 min"
+        assert page.locator("#sun-wind").inner_text()=="4.33 d"
+        assert page.locator("#sun-hours").inner_text()=="103.89 h"
+        assert page.locator("#sun-ratio").inner_text()=="749×"
+        page.locator('[data-sun-speed="300"]').click()
+        assert page.locator("#sun-wind").inner_text()=="5.77 d"
+        assert page.locator("#sun-hours").inner_text()=="138.52 h"
+        slow=page.locator("#sun-wind-bar").evaluate("(el)=>parseFloat(el.style.width)")
+        page.locator('[data-sun-speed="800"]').click()
+        assert page.locator("#sun-wind").inner_text()=="2.16 d"
+        assert page.locator("#sun-hours").inner_text()=="51.94 h"
+        assert page.locator("#sun-ratio").inner_text()=="375×"
+        assert page.locator('[data-sun-speed="800"]').get_attribute("aria-pressed")=="true"
+        assert page.locator("#sun-wind-bar").evaluate("(el)=>parseFloat(el.style.width)")<slow
+        page.locator("#sun-speed").evaluate("(el)=>{el.value=500;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+        assert page.locator("#sun-wind").inner_text()=="3.46 d"
+        assert page.locator("#sun-hours").inner_text()=="83.11 h"
+        for language in ("en","zh-CN"):
+            assert page.locator("html").get_attribute("lang")==language
+            assert page.locator("#sun-speed").input_value()=="500"
+            assert page.locator("#sun-wind").inner_text()=="3.46 d"
+            for width in (320,390,768,1440):
+                page.set_viewport_size({"width":width,"height":850})
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(language,width,"Solar weather")
+                if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+                    shots=Path(os.environ["NONLIFE_SCREENSHOTS"]);shots.mkdir(parents=True,exist_ok=True)
+                    page.evaluate("window.scrollTo(0,0)")
+                    page.screenshot(path=str(shots/f"solar-weather-{language}-{width}.png"),animations="disabled")
+                    page.locator(".sun-results").screenshot(path=str(shots/f"solar-weather-results-{language}-{width}.png"),animations="disabled")
+            page.locator("#language").click()
         page.goto(root_url+"spaceflight/missions/")
         assert page.locator(".mission").count()==15
         page.locator('.mission-filter[data-mission="plan"]').click()

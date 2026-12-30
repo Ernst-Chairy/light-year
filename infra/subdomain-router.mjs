@@ -188,8 +188,8 @@ function careerResource(path) {
   return careerPages.has(normalized) || /^\/jobs\/briefings\/20\d{2}-\d{2}-\d{2}\/$/.test(normalized) ? normalized : null;
 }
 // Exact public Solar Atlas hierarchy; never expose scripts, source fragments or arbitrary paths.
-const universePages = new Set(["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]);
-const universeAssets = new Set(["/atlas.css","/atlas.js","/atlas-legacy.js","/light-time/light-time.css","/light-time/light-time.js"]);
+const universePages = new Set(["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]);
+const universeAssets = new Set(["/atlas.css","/atlas.js","/atlas-legacy.js","/light-time/light-time.css","/light-time/light-time.js","/sun-weather.css","/sun-weather.js"]);
 function universeResource(path) {
   const part = path.startsWith("/universe/") ? path.slice("/universe".length) : path;
   if (universeAssets.has(part)) return part;

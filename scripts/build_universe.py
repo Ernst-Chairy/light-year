@@ -63,6 +63,7 @@ def body(p):
 def render(p):
     rel=p["slug"]+"/" if p["slug"] else ""
     route_script='<script src="/universe/atlas-legacy.js" defer></script>' if not rel else ""
+    extras='<link rel="stylesheet" href="/universe/sun-weather.css"><script src="/universe/sun-weather.js" defer></script>' if p["slug"]=="worlds/sun-weather" else ""
     description=escape(p["zh"]+" · "+p["en"]+" — Light-Year Solar Atlas")
     footer='<footer class="shell"><span>© Light-Year · Solar Atlas</span><a href="https://light-year.space/">'+bi("返回个人门户","Return to Light-Year")+'</a><a href="/universe/">'+bi("百科目录","Atlas directory")+'</a><a href="https://light-year.space/orrery/">'+bi("太阳系轨道实验室","Orrery")+'</a><a href="#main">'+bi("回到顶部 ↑","Back to top ↑")+'</a></footer>'
     return f'''<!doctype html>
@@ -70,7 +71,7 @@ def render(p):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{description}</title><meta name="description" content="{description}"><link rel="canonical" href="{HOST+rel}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}</head>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}</head>
 <body class="{'atlas-page' if rel else 'atlas-home'}"><a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
 {header(p)}
 <main id="main" class="shell {'atlas-reading' if rel else ''}">
