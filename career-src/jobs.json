@@ -1466,5 +1466,59 @@
     "雇主实际在招列表及独立职位详情显示全职、2026-08-06发布、2026/2027届可投，并实见申请职位按钮；平台一年内限投2个岗位。未见明确截止；未提交。",
     "Employer’s live openings and exact job detail show full-time, published 2026-08-06, open to the 2026/2027 cohorts, and an Apply control. Two applications are allowed within one year. No closing date shown; no application was submitted."
   ]
+},
+{
+  "id": "startimes-overseas-management-trainee-2027",
+  "company": [
+    "四达时代集团",
+    "StarTimes"
+  ],
+  "title": [
+    "海外管理培训生（英语/法语；财务等方向待定岗）",
+    "Overseas management trainee (English/French; finance track subject to placement)"
+  ],
+  "category": "overseas",
+  "status": "open",
+  "checked": "2026-12-30T08:46:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "具体职位未注明截止；官方FAQ称每人最多投3个岗位",
+    "No individual closing date shown; official FAQ permits up to three applications"
+  ],
+  "location": [
+    "非洲项目国；定岗培养，具体国家与岗位在毕业入职前约1–2个月按需求及匹配度确定",
+    "African project countries; fixed-track training, country and role allocated about one to two months before graduate onboarding according to staffing needs and fit"
+  ],
+  "degree": [
+    "本科及以上，校招FAQ列国内外2026年9月1日至2027年7月初毕业（大陆以毕业证为准）；财务和技术方向需相关专业，其余方向不限专业",
+    "Bachelor’s degree or above; campus FAQ covers domestic and overseas graduates from 1 Sep 2026 to early July 2027 (graduation certificate controls for mainland applicants). Finance and technology tracks require a related degree; other tracks have no stated major restriction."
+  ],
+  "work": [
+    "统一招收海外管培生。财务方向涉及子公司预算、成本、资金制度及汇率风险、月度财务分析；也有市场研究、物流采购及运营等方向。实际面试时统一为管培，按匹配度定岗。",
+    "A common overseas trainee intake. Finance includes subsidiary budgeting, cost and treasury processes, foreign-exchange risk and monthly financial analysis; other tracks include market research, logistics procurement and operations. Interviews are for the programme as a whole, with the final role assigned later."
+  ],
+  "requirements": [
+    "英语CET-4及以上或法语，跨文化沟通、组织协调、团队合作、独立解决问题及压力适应能力。财务方向另须确认专业归类。",
+    "CET-4 English or above, or French; cross-cultural communication, coordination, teamwork, independent problem-solving and resilience. Confirm degree classification for the finance track."
+  ],
+  "caveat": [
+    "明确境外非洲，但并非保证财务岗位：招聘统一分配，亦可能进入销售、门店或客服运营。官方FAQ写「2027年7月初」，毕业证具体日期必须确认；核实岗位分配、非销售边界、直签、国家、签证、安保、住宿医疗及休假条件，勿仅凭宣讲薪酬承诺。",
+    "Africa is explicit, but the finance track is not assured: a common pool also includes sales, branch and call-centre operations. Confirm whether the actual graduation-certificate date fits the FAQ’s early-July 2027 cutoff. Verify assignment, non-sales scope, direct contract, country, visa, security, housing, medical provision and leave; do not rely on promotional salary statements alone."
+  ],
+  "url": "https://jobs-startimes.ourats.com/req/details/?id=28&tag=campus",
+  "evidence": "https://jobs-startimes.ourats.com/index/qa?id=1",
+  "evidence_note": [
+    "雇主当前校园列表与00028独立详情显示非洲、2026-09-01发布、本科、申请该职位；公告50人是原始计划非剩余名额。官网FAQ说明定岗非轮岗、三岗上限、部分岗位线上笔试、HR和业务约半小时一轮及可能语言测评。未提交申请；未见明确截止。",
+    "Employer’s current campus list and job 00028 show Africa, 1 Sep 2026 publication, bachelor’s eligibility and Apply. The original advertised intake of 50 is not remaining headcount. Official FAQ describes placement rather than rotation, a three-application limit, online tests for some roles, HR/business interviews of about half an hour each and possible language assessment. No application submitted or closing date observed."
+  ],
+  "skills": [
+    "Financial analysis",
+    "Budgeting",
+    "Cost control",
+    "Treasury basics",
+    "Foreign-exchange risk",
+    "Cross-cultural coordination",
+    "English (CET-4+) or French"
+  ]
 }
 ]
