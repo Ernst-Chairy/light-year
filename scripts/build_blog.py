@@ -37,7 +37,7 @@ SERIES = {
         "title": ("浮生录——盛世长歌", "Chronicle of Mortal Lives"),
         "kicker": ("1900 年迄今 · 国 / 世 / 人", "1900 onward · State / Society / Lives"),
         "description": ("从世纪之交的中国写起，循人物的脚步、制度的细部与时代的张力慢慢展开。历史为骨、文学为血肉，不追赶年代，不把后来知道的答案写进前人的心里。", "Beginning in 1900, a Chinese historical novel unfolds through the patient accumulation of lives, institutions and historical moments. History grounds the literary imagination."),
-        "cover": "/blog/media/fusheng-volume-01-v2.webp",
+        "cover": "/blog/media/fusheng-series-cover.webp",
     },
 }
 TAGS = sorted({tag for p in POSTS for tag in p["tags"]}, key=str.casefold)
@@ -183,6 +183,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
         f'<a href="{href}"' + (' aria-current="page"' if active == section else '') +
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
     )
+    series_styles = '\n<link rel="stylesheet" href="/blog/fusheng-series.css?v=1">' if section == "fusheng" and not article else ""
     return f'''<!doctype html>
 <html lang="{locale}">
 <head>
@@ -198,7 +199,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 {localized_links}<link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}
+<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}{series_styles}
 <script src="/blog/blog.js?v=7" defer></script>
 </head>
 <body class="blog-page"{locale_attrs}>
@@ -331,10 +332,12 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
             f'<section class="series-heading">{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1><p class="lead">{i18n(*subtitle)}</p></section>{pending}{series_nav(series)}', section=series)
 
     shelf = volume_shelf() if series == "fusheng" else ""
-    content = f"""<section class="journal-intro">
+    illustrated = series == "fusheng"
+    series_cover = (f'<figure class="chronicle-cover"><img src="{esc(SERIES[series]["cover"])}" width="700" height="933" alt="浮生录——盛世长歌 · Chronicle of Mortal Lives, illustrated series cover" fetchpriority="high"><figcaption>{i18n("全书封面 · 原创 AI 插画","Series cover · Original AI artwork")}</figcaption></figure>' if illustrated else "")
+    content = f"""<section class="journal-intro{' chronicle-frontispiece' if illustrated else ''}">
   <div>{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1>
   <p class="lead">{i18n(*subtitle)}</p></div>
-  <div class="journal-count"><strong id="journal-total">{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
+  {series_cover}<div class="journal-count"><strong id="journal-total">{len(entries):02d}</strong>{i18n('篇记录','entries')}</div>
 </section>
 {shelf}
 <section aria-label="Posts" class="journal-listing" data-collection="{esc(series or 'blog')}">

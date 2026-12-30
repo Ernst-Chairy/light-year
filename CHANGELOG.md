@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Add the original illustrated Chronicle of Mortal Lives series cover to a compact bilingual reading-room header; preserve all chapter art, text, reading order and permanent links.
+
 - 2026-12-30: Publish a bilingual social observation on junior work, AI exposure and professional apprenticeship, with a denominator-labelled OECD chart, original editorial art and verified public research.
 
 - 2026-12-30: Add three verified employer vacancy links for KPMG Singapore graduate consulting roles in insurance transformation, SAP enablement (explicit actuarial studies eligibility), and customer business analysis. Clarify overseas degree and work sponsorship are not guaranteed.
