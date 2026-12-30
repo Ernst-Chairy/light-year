@@ -62,11 +62,27 @@ def check(browser,base,live=False,out=None):
         capture('jobs-en')
         page.locator('.radar-meta a').click()
         assert page.url.rstrip('/').endswith('/jobs/briefings')
+        dated_links=page.locator('.resource-pair a')
+        assert dated_links.count()>=2
+        latest=dated_links.first.get_attribute('href')
+        assert latest>=dated_links.last.get_attribute('href')
         page.locator('.resource-pair a').first.click()
         assert '/jobs/briefings/' in page.url
         assert page.locator('h1').inner_text().isascii()
         assert page.locator('.lesson').count()>=3
         capture('briefing')
+        if latest.endswith('/2026-12-30/'):
+            assert '50 public graduate leads' in page.locator('.intro .lead').inner_text()
+            assert page.locator('a[href*="early-careers-programmes/explore-programme"]').count()==1
+            assert page.locator('a[href*="graduates/university-graduate-opportunities"]').count()==1
+            page.locator('#language').click()
+            assert '50条' in page.locator('.intro .lead').inner_text()
+            assert '原题' in page.locator('.lesson').nth(3).inner_text()
+            capture('briefing-zh')
+            page.locator('#language').click()
+        page.locator('.crumb a').last.click()
+        page.locator('.resource-pair a[href*="/2026-12-29/"]').click()
+        assert 'First edition' in page.locator('h1').inner_text()
         page.goto(base);assert page.locator('html').get_attribute('lang')=='en'
         for key in PATHS:
             page.locator('#path-'+key+' .source').click()

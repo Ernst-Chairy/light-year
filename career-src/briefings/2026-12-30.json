@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-30",
+  "cutoff": "21:46 CST",
+  "title": [
+    "第二期：从会做表格到能够解释经营问题",
+    "Edition 2: From spreadsheets to business decisions"
+  ],
+  "intro": [
+    "截至12月30日晚，雷达累计整理50条公开校招线索（45条在核验时见雇主投递入口，5条开放待确认）。按雷达分类，21条属于海外地点或外派路径，16条属于国内国际业务，13条属于国内经营分析；海外类别并不等同于21个保证驻外的岗位。样本为定向筛选，不是随机抽样；“见入口”不代表当前仍有名额。",
+    "By the evening of 30 December, the radar contains 50 public graduate leads: 45 displayed an employer application control when checked, and five await confirmation. Our categories contain 21 overseas-location or assignment pathways, 16 domestic international-business roles and 13 domestic analysis roles. The first group is not a count of guaranteed expatriate posts. This is a targeted sample, not a random survey; a visible application control is no guarantee of a remaining vacancy."
+  ],
+  "sections": [
+    {
+      "heading": [
+        "海外机会：先看工作地点，再看岗位实质",
+        "Overseas opportunities: location first, then the work"
+      ],
+      "body": [
+        "例如中国外运迪拜和中国铁建国际智利分别明确海外地点或长期外派意愿；TCL拉美与中东非岗位的工作地为深圳，要求接受出差或派驻而非承诺派驻。新加坡毕马威的保险转型、SAP技术赋能、客户转型BA及新增金融科技咨询均是当地正式岗位。SAP岗明确列入精算学，客户BA接受其他专业考虑但偏好技术背景；Explore轮岗虽不限专业，实际审计、税务或咨询定岗不能保证。任何新加坡本地职位仍须确认境外学历及工作许可支持；不把岗位开放视作签证资格。",
+        "Sinotrans Dubai and CRCC International Chile specify overseas locations or long-term assignment willingness; TCL’s Latin America and Middle East/Africa posts are based in Shenzhen and require mobility rather than promising relocation. KPMG Singapore’s insurance transformation, SAP enablement, customer transformation and newly added fintech consulting vacancies are local permanent roles. SAP explicitly includes actuarial studies; the customer BA role favours technical disciplines while considering others. Explore accepts any degree discipline but offers no guaranteed eventual advisory placement. Overseas qualifications and work authorization still need confirmation for Singapore roles."
+      ]
+    },
+    {
+      "heading": [
+        "技能信号：Excel是起点，经营理解才是目的",
+        "Skill signals: Excel is a starting point, business judgment is the goal"
+      ],
+      "body": [
+        "对50条岗位的已整理技能标签去重计数：35条带英语或CET标签，19条带Excel，22条带项目协调、管理、交付、跟踪或责任标签，8条带SQL，5条带Python，9条带市场研究。这是对本雷达标签的统计，不是完整JD词频，也不是所有岗位的硬性要求。三个方向共同要求把信息转成行动：经营分析重毛利、预算差异、经营指标；海外项目管理重计划、成本、风险与跨文化沟通；转型咨询重流程、需求文档、UAT及交付。建议先掌握可复核的Excel工作簿和利润分析，再用SQL核对汇总，Python用于规模化和可重复分析，Power BI用于解释指标。",
+        "Deduplicating the curated skill tags across the 50 records yields 35 tagged for English or CET, 19 for Excel, 22 for project coordination, management, delivery, tracking or ownership, eight for SQL, five for Python and nine for market research. These are radar tags, not a full-text survey or universal mandatory requirements. Commercial analysts explain margins, budget variances and metrics; overseas project teams manage milestones, costs, risks and communication; transformation consulting links business processes, requirements, testing and delivery. Build a reconciled Excel workbook and margin analysis first, then use SQL to validate aggregations, Python for repeatability and scale, and BI for communicating decisions."
+      ]
+    },
+    {
+      "heading": [
+        "简历偏好：把工具转写成三类证据",
+        "Résumé evidence: make the tools serve three concrete outcomes"
+      ],
+      "body": [
+        "岗位说明里的优先条件可以转化为可核验的作品，而不是夸大经验。经营分析版本：从公开数据建立来源说明、数据字典、透视表和毛利差异分解；至少给出一个具体发现、一个建议和一条局限。项目管理版本：以公开案例写市场进入研究、里程碑、预算表、风险登记和备选方案，区分真实公开数据与自行建模假设。咨询/BA版本：提供一页现状流程、一页目标流程、需求清单、UAT验收样例和缺陷跟踪记录。把个人职责、时间和可复核成果写清，正式实习与练习项目分开；英语用真实的口语或写作能力证明，勿虚构工作经历或业绩。",
+        "Turn role preferences into work samples that can be inspected rather than inflated experience. For commercial analysis, use public data to create a provenance note, data dictionary, pivot table and margin bridge; state a finding, a recommendation and a limitation. For project management, build a market-entry brief, milestone plan, budget, risk register and alternatives from a public case, separating source data from modelling assumptions. For BA and consulting, produce current and proposed process maps, a requirements list, sample acceptance tests and a defect log. State your own responsibility, dates and verifiable outputs. Keep employment and practice projects separate and be honest about language proficiency and experience."
+      ]
+    },
+    {
+      "heading": [
+        "面试：官方流程、模拟训练与真实面经的区别",
+        "Interviews: published procedures, practice and reported experience"
+      ],
+      "body": [
+        "毕马威新加坡官方大学校招流程包括网申、线上能力测评、面试及录用结果；其中Explore另列综合Assessment Day。线上测评覆盖语言、逻辑与数量推理；具体题型、计分、面试轮数和通过率未公布。截至本期没有取得可独立证实的个人面经，因此不编造“原题”。原创训练一：营收从18000增至21000，贡献毛利从5500降至5100。先算贡献率30.56%→24.29%，下降约6.27个百分点，再区分价格、数量、渠道结构及成本变化，查口径后提出建议。训练二：海外交付滞后两周，列关键路径、三类风险、责任人、交付检查和额外成本。训练三：用英文两分钟解释一个流程问题，讲清用户、需求、验收前后的可观察差异。以上是练习题，不是任何雇主历年题目。",
+        "KPMG Singapore’s published university-graduate process includes an online application, aptitude assessment, interviews and a hiring decision; Explore adds a dedicated assessment day. The assessments cover verbal, logical and numerical reasoning; exact questions, scoring, interview rounds and pass rates are not published. We have no independently corroborated candidate interview account in this edition, so these are original practice cases. (1) Revenue rises from 18,000 to 21,000 while contribution falls from 5,500 to 5,100. Calculate the margin fall from 30.56% to 24.29% (about 6.27 percentage points), then examine price, volume, mix and cost, validate definitions and make a recommendation. (2) An overseas delivery slips two weeks: map the critical path, three risks, owners, acceptance milestones and extra costs. (3) Explain one process problem in English in two minutes: user, requirement, acceptance criteria and observable change. None is represented as an authentic previous employer question."
+      ]
+    },
+    {
+      "heading": [
+        "明日行动：先收敛，不盲目海投",
+        "Tomorrow: narrow the shortlist rather than mass applying"
+      ],
+      "body": [
+        "先确认尚有明确截止的岗位，再优先整理实际驻外地点或培养条款明确、毕业区间与专业适配的职位；新加坡等当地校招先把学历和工作许可当作待验证条件。同一公司多岗位注意官网申请数量规则。选择两条方向不同的真实招聘说明，以真实经历分别列出三条可证明的能力；完成一张预算差异与毛利分析工作簿，准备能复述的中文和英文版本。石头科技校招批次公告为12月底截止，具体时刻未告知，以上是公开信息而非个人申请记录。",
+        "Check time-sensitive postings first, then shortlist roles with explicit overseas locations or development terms and suitable graduation and discipline criteria. Treat overseas degree recognition and authorization as unresolved for local hires in Singapore and elsewhere. Observe employer limits on multiple applications. Choose two real descriptions in different tracks and map three evidence-backed competencies to each. Complete one budget-variance and margin workbook and prepare Chinese and English explanations. Roborock’s campaign notice gives an end-of-December deadline without an exact hour; this is public information, not an application record."
+      ]
+    }
+  ],
+  "ids": [
+    "roborock-latam-gtm-2027",
+    "sinotrans-dubai-contract-logistics-2027",
+    "crcci-chile-investment-financing-2027",
+    "tcl-latam-finance-trainee-2027",
+    "tcl-mea-finance-trainee-2027",
+    "kpmg-sg-insurance-transform-2027",
+    "kpmg-sg-sap-enablement-2027",
+    "kpmg-sg-customer-ba-2027",
+    "kpmg-sg-fintech-ventures-2027",
+    "kpmg-sg-explore-2027",
+    "shopee-supply-chain-strategy-pmo-2027",
+    "xiaomi-financial-analysis-2027",
+    "imile-pmo-english-2027"
+  ]
+}
