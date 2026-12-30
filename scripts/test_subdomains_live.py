@@ -50,6 +50,7 @@ def main():
     for route,marker in (("/chronicle/","era-btn"),("/chronicle/revolution/","e01"),("/dossiers/","dossier-directory"),("/dossiers/parliamentary-power/","d07"),("/sources/","source-list")):
         fetch("epoch",route,marker=marker,expected_type="text/html")
     fetch("learn","/non-life/",marker="unit-card",expected_type="text/html")
+    fetch("learn","/excel/resources/",marker="Excel 学习资料与练习顺序",expected_type="text/html")
     groups={"models":["frequency","severity","contract","aggregate","simulation"],"inference":["mle","fit","bayes"],"ratemaking":["utility","rating"],"credibility":["limited","buhlmann"]}
     labs={"frequency","severity","contract","fit","bayes","limited"}
     checks=[]

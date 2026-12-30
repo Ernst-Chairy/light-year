@@ -23,6 +23,7 @@ def check(browser,origin,out):
         assert page.locator('.road-day').count()==6
         assert page.locator('input[data-day]').evaluate_all('els=>els.map(e=>Number(e.dataset.day))')==[1,2,4,5,6,7]
         audit('week1')
+        assert page.locator('a[href="https://learn.light-year.space/excel/resources/"]').count()==1
         page.locator('input[data-day="1"]').check()
         assert page.locator('#road-count').inner_text()=='1 / 24'
         page.reload()

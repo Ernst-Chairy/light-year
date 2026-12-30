@@ -23,6 +23,26 @@ def check(browser,origin,out):
         page.locator('#open-excel').click()
         assert page.url.endswith('/learn/excel/')
         audit('overview')
+        page.locator('#study-resources a').click()
+        assert page.url.endswith('/learn/excel/resources/')
+        assert page.locator('h1').inner_text()=='Excel 学习资料与练习顺序'
+        assert page.locator('.study-room').count()==6
+        assert page.locator('a[href="https://www.bilibili.com/video/BV1JK4y197A9/"]').count()==1
+        assert page.locator('a[href="https://www.excel-easy.com/data-analysis/pivot-tables.html"]').count()==1
+        assert page.locator('a[href="https://www.excel-easy.com/examples/xlookup.html"]').count()==1
+        assert page.locator('#optional a[href*="support.microsoft.com"]').count()==2
+        assert page.locator('#first a[download][href$="orders.csv"]').count()==1
+        page.locator('#join details summary').click()
+        assert 'O-011' in page.locator('#join details[open] p').inner_text()
+        audit('resources')
+        page.locator('#language').click()
+        assert page.locator('h1').inner_text()=='Excel: what to study and practise'
+        assert page.locator('html').get_attribute('lang')=='en'
+        assert '13 source rows' in page.locator('#join details[open] p').inner_text()
+        audit('resources-en')
+        page.locator('#language').click()
+        page.locator('header nav a[href="/learn/excel/"]').click()
+        assert page.url.endswith('/learn/excel/')
         with page.expect_download() as download:
             page.locator('a[download][href$="orders.csv"]').click()
         data=download.value.path().read_text(encoding='utf-8')

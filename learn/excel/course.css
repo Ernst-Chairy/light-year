@@ -40,3 +40,11 @@
 .excel-main .primary{background:#fae4bd;border-color:#fae4bd;color:#18243a}
 .excel-main .primary:hover{background:#fff3dc}
 .bar-row strong{white-space:nowrap;overflow-wrap:normal;font-size:.88em;text-align:right}
+
+/* Study guide: small, scannable sessions with a clear next action. */
+.resource-entry{border-color:#9ccbb94d;background:#142237}
+.resource-entry .primary,.study-room .primary{display:inline-block;white-space:normal;max-width:100%;margin:.35rem 0}
+.study-room{scroll-margin-top:6rem}
+.study-reading{margin:1rem 0;padding-left:1.2rem}.study-reading li{padding:.35rem 0 .5rem}.study-reading li+li{border-top:1px solid #b7d2ff18}.study-reading li p{margin:.25rem 0;font-size:.95rem;line-height:1.7}
+.study-jump{margin-top:0}.study-jump .secondary{flex:1;text-align:center;white-space:normal}
+@media(max-width:650px){.study-jump .secondary{flex:1 1 43%;font-size:.88rem}.study-room{scroll-margin-top:5rem}}
