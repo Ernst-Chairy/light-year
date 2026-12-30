@@ -1,0 +1,30 @@
+name: Enable proxy for Finance and Atlas
+on:
+  push:
+    branches: [main]
+    paths:
+      - infra/proxy_pages_hosts.py
+      - .github/workflows/proxy-pages-hosts.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: light-year-pages-proxy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ensure authoritative DNS resolver
+        run: command -v dig >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq dnsutils)
+      - name: Guard and enable exactly two proxy flags
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python infra/test_proxy_pages_hosts.py
+          python infra/proxy_pages_hosts.py

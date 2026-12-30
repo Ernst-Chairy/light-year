@@ -78,3 +78,7 @@ The isolated Worker approach rolled back its newly created route and DNS after r
 ### Lost Land Atlas (planned independent Pages host)
 
 `atlas.light-year.space` is reserved for the independently hosted Lost Land Atlas repository. The main site only provides a bilingual entry on About; no atlas source or novel manuscript is published by the main repository. The Atlas DNS workflow triggers only on its protected main-branch provisioning change or manual dispatch. It refuses to add DNS until the independent Pages origin proves the exact custom-domain binding: the root redirect, or a cached root 200 plus two exact redirects for the known editor and map asset. It creates only a DNS-only CNAME to `ernst-chairy.github.io`, refuses conflicting DNS or routes, and protects the existing hosts. Until the independent repository, binding, and public HTTPS are verified, the About entry is explicitly marked in preparation.
+
+### Explicitly requested proxy upgrade
+
+The owner requested enabling Cloudflare proxying for both independently hosted Pages sites, Finance and Atlas, after each origin passed HTTPS verification. The dedicated protected-main workflow verifies the exact existing CNAME records, no overlapping Worker routes, strict TLS at GitHub Pages, and existing host health. It patches only the two proxy flags and sets automatic TTL; verifies real Cloudflare edge HTTPS/content through authoritative DNS; rolls back only the corresponding record on failed verification. It changes no zone TLS mode, security rule, Worker route, or unrelated DNS.
