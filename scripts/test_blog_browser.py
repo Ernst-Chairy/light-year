@@ -570,19 +570,28 @@ try:
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,project_path)
             count=page.locator(".projects").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-            # The curated collection is now a principal exhibit plus three
-            # compact entries; verify hierarchy rather than the retired uniform grid.
-            assert count==(1 if width==390 else 2),(width,project_path,count)
-            featured=page.locator('.projects .project').first
-            assert 'atlas.light-year.space' in featured.get_attribute('href')
-            assert featured.evaluate("e=>getComputedStyle(e).display")=='flex'
             finance=page.locator(finance_selector)
-            assert finance.evaluate("e=>getComputedStyle(e).display")=='grid'
-            first_box,finance_box=featured.bounding_box(),finance.bounding_box()
-            if width==390:
-                assert first_box['y']<finance_box['y'],(width,project_path)
+            if project_path=='/':
+                assert count==1, (width,project_path,count)
+                assert page.locator('#projects .project').count()==3
+                featured=page.locator('#featured .project')
+                assert featured.count()==1
+                assert 'atlas.light-year.space' in featured.get_attribute('href')
+                assert featured.bounding_box()['y']<finance.bounding_box()['y']
+                for img in page.locator('.project .plate-image img').all():
+                    assert img.evaluate("i=>getComputedStyle(i).objectFit==='contain' && Math.abs(i.clientWidth/i.clientHeight-2)<.03")
             else:
-                assert first_box['x']<finance_box['x'] and first_box['height']>finance_box['height'],(width,project_path)
+                # The catalogue retains its existing principal exhibit and three compact entries.
+                assert count==(1 if width==390 else 2),(width,project_path,count)
+                featured=page.locator('.projects .project').first
+                assert 'atlas.light-year.space' in featured.get_attribute('href')
+                assert featured.evaluate("e=>getComputedStyle(e).display")=='flex'
+                assert finance.evaluate("e=>getComputedStyle(e).display")=='grid'
+                first_box,finance_box=featured.bounding_box(),finance.bounding_box()
+                if width==390:
+                    assert first_box['y']<finance_box['y'],(width,project_path)
+                else:
+                    assert first_box['x']<finance_box['x'] and first_box['height']>finance_box['height'],(width,project_path)
             card=page.locator(finance_selector)
             card.scroll_into_view_if_needed()
             assert card.locator('img').evaluate("(img)=>img.decode().then(()=>img.naturalWidth===1774 && img.naturalHeight===887)")
