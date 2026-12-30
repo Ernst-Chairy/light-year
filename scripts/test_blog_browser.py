@@ -396,7 +396,8 @@ try:
             assert page.locator("h1").count()==1,path
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
             if not row["slug"]:
-                assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
+                era_y=page.locator(".epoch-era-tile").first.bounding_box()["y"]
+                assert era_y<844,(width,path,era_y)
             if row["slug"].startswith("dossiers/"):
                 assert page.locator(".dossier-num").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"chapter number must not wrap")
             if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty","dossiers/zollverein","dossiers/meiji-land-tax","dossiers/postal-union"):
