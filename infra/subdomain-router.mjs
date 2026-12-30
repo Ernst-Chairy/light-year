@@ -208,6 +208,7 @@ function hostKey(host) {
   return Object.keys(destinations).find(key => host === key + "." + DOMAIN);
 }
 function allowedPagePath(key, path) {
+  if (path === destinations[key]+"zh/" || path === destinations[key]+"zh/index.html") return true;
   if (key === "learn") return learnOriginPaths.test(path) || (path.startsWith("/learn/") && (nonLifePath(path)!==null || japanesePath(path)!==null || englishPath(path)!==null || excelPath(path)!==null || pmPath(path)!==null || sqlPath(path)!==null || pythonPath(path)!==null || powerbiPath(path)!==null || marketEntryPath(path)!==null || roadmapPath(path)!==null));
   if (key === "career") return careerOriginPaths.has(path) || (path.startsWith("/career/") && careerResource(path)!==null);
   if (key === "universe") return path.startsWith("/universe/") && universeResource(path)!==null;
@@ -220,7 +221,7 @@ export function originPath(key, pathname) {
   if (!Object.hasOwn(destinations,key)) return null;
   if (/%(?:2e|2f|5c)/i.test(pathname)) return null;
   if (pathname === "/") return destinations[key];
-  if ((key === "projects" || key === "explore") && pathname === "/zh/")
+  if (["/zh","/zh/","/zh/index.html", destinations[key]+"zh/",destinations[key]+"zh/index.html"].includes(pathname))
     return destinations[key] + "zh/";
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
   if (key === "career") {
@@ -292,7 +293,8 @@ export function visitorUrl(value, originBase) {
   const key = Object.keys(destinations).find(k => allowedPagePath(k, link.pathname));
   if (key) {
     link.hostname = key + "." + DOMAIN;
-    if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
+    if (link.pathname === destinations[key]+"zh/" || link.pathname === destinations[key]+"zh/index.html") link.pathname = "/zh/";
+    else if (link.pathname === destinations[key] || (key === "learn" && link.pathname === "/learn/index.html") || (key === "career" && ["/career","/career/index.html"].includes(link.pathname))) link.pathname = "/";
     else if (key === "career" && careerResource(link.pathname)) link.pathname = careerResource(link.pathname);
     else if (key === "universe" && universeResource(link.pathname)) link.pathname = universeResource(link.pathname);
     else if (key === "epoch" && epochResource(link.pathname)) link.pathname = epochResource(link.pathname);

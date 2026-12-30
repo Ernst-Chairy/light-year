@@ -78,7 +78,7 @@
     if(total) total.textContent = String(count).padStart(2,'0');
     if(empty) empty.hidden = count !== 0;
     if(sync) {
-      const url = new URL(panel.dataset.route || (location.hostname === 'journal.light-year.space' ? '/' : '/blog/'),location.origin);
+      const url = new URL((document.body.dataset.gateway ? location.pathname.replace(/\/index\.html$/,'/') : panel.dataset.route) || (location.hostname === 'journal.light-year.space' ? '/' : '/blog/'),location.origin);
       if(topic.value) url.searchParams.set('topic',topic.value);
       if(legacyDate) url.searchParams.set('date',legacyDate);
       if(order.value !== panel.dataset.defaultOrder) url.searchParams.set('sort',order.value);

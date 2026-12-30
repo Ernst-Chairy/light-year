@@ -90,7 +90,7 @@ const tracks={
 };
 const track=document.getElementById('track'),checks=document.getElementById('checks'),count=document.getElementById('count'),progress=document.getElementById('progress'),next=document.getElementById('next'),language=document.getElementById('language');
 const state=Object.fromEntries(Object.keys(tracks).map(id=>[id,[false,false,false,false]]));
-const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.textContent,el.dataset.en]);
+const labels=Array.from(document.querySelectorAll('[data-en]'),el=>[el,el.dataset.zh??el.textContent,el.dataset.en]);
 let english=false;
 const tr=pair=>pair[english?1:0];
 function update(){
@@ -137,7 +137,7 @@ for(const form of document.querySelectorAll('.lab-form')){
  form.addEventListener('change',scenario);
  form.addEventListener('reset',()=>setTimeout(scenario,0));
 }
-function read(){return LightYearLanguage.read()==='en';}
+function read(){return (document.body.dataset.gateway?document.documentElement.lang:LightYearLanguage.read())==='en';}
 language.addEventListener('click',()=>{useLanguage(!english);LightYearLanguage.remember(document.documentElement.lang);});
 track?.addEventListener('change',render);
 document.getElementById('clear')?.addEventListener('click',()=>{Object.values(state).forEach(a=>a.fill(false));render();});

@@ -259,3 +259,10 @@ for (const host of ['projects','explore']) {
   assert.equal(originPath(host,'/zh/draft.txt'),null);
   assert.equal(originPath(host,'/home/edition.css'),'/home/edition.css');
 }
+
+for(const key of ["journal","explore","projects","learn","career","epoch","universe"]){
+ const section=key==="journal"?"blog":key;
+ assert.equal(originPath(key,"/zh/"),"/"+section+"/zh/");
+ assert.equal(originPath(key,"/zh/index.html"),"/"+section+"/zh/");
+ assert.equal(visitorUrl("/"+section+"/zh/","https://www.light-year.space/"),"https://"+key+".light-year.space/zh/");
+}

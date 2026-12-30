@@ -43,7 +43,7 @@
   "use strict";
   const doc = document.documentElement;
   const toggle = document.getElementById("language");
-  const readLanguage = () => LightYearLanguage.read();
+  const readLanguage = () => document.body.dataset.gateway ? doc.lang : LightYearLanguage.read();
   const changeLanguage = lang => { doc.lang = lang; toggle.textContent = lang === "en" ? "中文" : "English"; toggle.setAttribute("aria-label", lang === "en" ? "Switch to Chinese" : "切换为英文");  };
   changeLanguage(readLanguage() === "en" ? "en" : "zh-CN");
   toggle.addEventListener("click", () => { const next=doc.lang === "en" ? "zh-CN" : "en";LightYearLanguage.remember(next);changeLanguage(next); });

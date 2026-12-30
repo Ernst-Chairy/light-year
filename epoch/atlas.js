@@ -48,7 +48,7 @@ const input=$("#search"), region=$("#region"), theme=$("#theme"), result=$("#res
 const trans=$$("[data-en]");
 const key="light-year.language";
 let era="all", english=false;
-trans.forEach(el=>{el.dataset.zh=el.textContent;});
+trans.forEach(el=>{el.dataset.zh=el.dataset.zh??el.textContent;});
 entries.forEach(el=>{el.dataset.search=(el.dataset.search||el.textContent+" "+$$("[data-en]",el).map(n=>n.dataset.en).join(" ")).toLowerCase();});
 function refresh(){
   if(!input||!region||!theme||!result||!empty)return;
@@ -89,9 +89,9 @@ function revealHash(){
   el.scrollIntoView();
 }
 window.addEventListener("hashchange",revealHash);
-english=LightYearLanguage.read()==="en";
+english=(document.body?.dataset?.gateway?document.documentElement.lang:LightYearLanguage.read())==="en";
 setLang(english);
-window.addEventListener("pageshow",()=>{setLang(LightYearLanguage.read()==="en");});
-window.addEventListener("storage",event=>{if(event.key===key)setLang(LightYearLanguage.read()==="en");});
+window.addEventListener("pageshow",()=>{setLang((document.body?.dataset?.gateway?document.documentElement.lang:LightYearLanguage.read())==="en");});
+window.addEventListener("storage",event=>{if(event.key===key)setLang((document.body?.dataset?.gateway?document.documentElement.lang:LightYearLanguage.read())==="en");});
 revealHash();
 })();

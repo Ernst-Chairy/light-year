@@ -61,7 +61,7 @@
   legacyRoute();
   let english=false;
   function useLanguage(value){english=value;document.documentElement.lang=value?'en':'zh-CN';for(const [el,zh,en] of labels)el.textContent=value?en:zh;button.textContent=value?'中':'EN';button.setAttribute('aria-label',value?'切换为中文':'Switch to English');}
-  function readLanguage(){return LightYearLanguage.read()==='en';}
+  function readLanguage(){return (document.body.dataset.gateway?document.documentElement.lang:LightYearLanguage.read())==='en';}
   button.addEventListener('click',()=>{useLanguage(!english);LightYearLanguage.remember(document.documentElement.lang);});
   window.addEventListener('pageshow',()=>useLanguage(readLanguage()));
   window.addEventListener('storage',e=>{if(e.key===key)useLanguage(readLanguage());});

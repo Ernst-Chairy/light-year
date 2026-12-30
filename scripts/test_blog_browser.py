@@ -122,7 +122,7 @@ try:
             assert page.locator(".volume-back").get_attribute("href")==index["url"]
             page.locator(".volume-back").click()
             page.wait_for_url("**"+index["url"])
-    page.goto(url+"/blog/")
+    page.goto(url+"/blog/zh/")
     for width in (1024,1440):
         page.set_viewport_size({"width":width,"height":900})
         first_top=page.locator(".journal-card:visible").first.bounding_box()["y"]
@@ -159,7 +159,7 @@ try:
     page.wait_for_url("**/blog/?date=2025")
     assert "2025" in page.locator("#search-status").inner_text()
     assert page.locator(".journal-card:visible").count()==sum((p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2025") for p in blog_posts)
-    page.goto(url+"/blog/")
+    page.goto(url+"/blog/zh/")
     page.locator("#blog-search").fill("no-such-post-test-987654")
     assert page.locator(".journal-card:visible").count()==0
     page.locator("#blog-search").fill("Sun Yat-sen")
@@ -600,7 +600,7 @@ try:
     page.locator("#blog-language").click()
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
-    page.goto(url+"/learn/")
+    page.goto(url+"/learn/zh/")
     assert page.locator(".course-card[data-status=available]").count()==8
     cover=page.locator(".study-cover img")
     assert cover.is_visible() and cover.evaluate("(img)=>img.complete && img.naturalWidth===718 && img.naturalHeight===356")

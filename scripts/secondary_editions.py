@@ -1,0 +1,51 @@
+"""Native English and Chinese landing editions, from the existing bilingual copy."""
+from pathlib import Path
+import re,html,sys
+ROOT=Path(__file__).resolve().parents[1]
+HOSTS={'blog':'journal','epoch':'epoch','universe':'universe','learn':'learn','career':'career'}
+TITLES={'blog':('Blog','博客'),'epoch':('Victoria Epoch','Victoria Epoch'),'universe':('Solar Atlas','太阳系百科'),'learn':('The learning library','学习空间'),'career':('Career Compass','远航')}
+def exhibit(source):
+    link='<link rel="stylesheet" href="/home/exhibits.css">'
+    return source if link in source else source.replace('</head>',link+'</head>',1)
+def edition(source,section,zh=False):
+    # Keep the native page and reversible labels in the same generated edition.
+    source=re.sub(r'<html lang="[^"]+">','<html lang="'+('zh-Hans' if zh and section=='blog' else 'zh-CN' if zh else 'en')+'">',source,count=1)
+    def label(m):
+        tag,en,visible=m.groups()
+        old=re.search(r'data-zh="([^"]*)"',tag)
+        cn=old[1] if old else html.escape(html.unescape(visible),quote=True)
+        if not old:tag+=' data-zh="'+cn+'"'
+        return tag+'>'+html.escape(html.unescape(cn if zh else en),quote=False)
+    source=re.sub(r'(<[a-zA-Z][^<>]*?\bdata-en="([^"]*)"[^<>]*)>([^<>]*)',label,source)
+    source=re.sub(r'<body([^>]*?)>',lambda m:'<body'+re.sub(r'\sdata-gateway="[^"]*"','',m[1])+f' data-gateway="{section}"'+(' data-edition="native"' if section=='blog' and 'data-edition=' not in m[1] else '')+'>',source,count=1)
+    title=TITLES[section][int(zh)]+' · Light-year Space'
+    source=re.sub(r'<title>.*?</title>',f'<title>{title}</title>',source,count=1)
+    source=re.sub(r'(<button[^>]*id="(?:blog-)?language"[^>]*>)[^<]+',lambda m:re.sub(r'aria-label="[^"]*"', 'aria-label="'+('Switch to English' if zh else '切换为中文')+'"',m[1])+('EN' if zh else '中'),source,count=1)
+    # Local assets remain available at the same absolute origin path in either language.
+    source=re.sub(r'(href|src)="\./((?:portal|career)\.(?:css|js))"',rf'\1="/{section}/\2"',source)
+    source=re.sub(r'<link rel="alternate" hreflang="[^"]+"[^>]*>','',source)
+    base=f'https://{HOSTS[section]}.light-year.space/'
+    source=re.sub(r'<link rel="canonical"[^>]*>','',source)
+    source=re.sub(r'<meta property="og:url" content="[^"]*">',f'<meta property="og:url" content="{base+("zh/" if zh else "")}">',source)
+    metadata=f'<link rel="canonical" href="{base+("zh/" if zh else "")}"><link rel="alternate" hreflang="en" href="{base}"><link rel="alternate" hreflang="zh-Hans" href="{base}zh/">'
+    source=source.replace('<script defer src="/home/secondary-gateway.js"></script>','').replace('<link rel="stylesheet" href="/home/exhibits.css">','')
+    source=source.replace('</head>',metadata+'</head>',1)
+    script='<script defer src="/home/secondary-gateway.js"></script>'
+    if script not in source:source=source.replace('</head>',script+'</head>',1)
+    if section=='blog':
+        def link(m):
+            tag=m[0]
+            target=re.search(r'data-'+('zh' if zh else 'en')+r'-href="([^"]*)"',tag)
+            return re.sub(r'\bhref="[^"]*"',f'href="{target[1]}"',tag,count=1) if target else tag
+        source=re.sub(r'<a\s[^<>]*data-en-href="[^"]+"[^<>]*>',link,source)
+        if not zh:source=source.replace('placeholder="标题、正文、日期…"','placeholder="Title, text, date…"')
+    return exhibit(source)
+if __name__=='__main__':
+    for section in ('learn','career'):
+        p=ROOT/section/'index.html'
+        s=p.read_text()
+        for zh in (False,True):
+            target=ROOT/section/('zh' if zh else '')/'index.html'
+            content=edition(s,section,zh)
+            if '--check' in sys.argv:assert target.read_text()==content,target
+            else:target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content)

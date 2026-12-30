@@ -99,11 +99,16 @@ def legacy_script():
 }})();
 '''
 
+from secondary_editions import edition
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--check",action="store_true")
     opt=parser.parse_args()
     outputs={PUBLIC/p["slug"]/"index.html":render(p) for p in PAGES.values()}
+    home=render(PAGES[""])
+    outputs[PUBLIC/"index.html"]=edition(home,"universe")
+    outputs[PUBLIC/"zh/index.html"]=edition(home,"universe",True)
     outputs[PUBLIC/"atlas-legacy.js"]=legacy_script()
     changes=[]
     for path,content in outputs.items():

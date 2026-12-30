@@ -1,0 +1,54 @@
+/* Individual rooms of Light-Year. The masthead remains the common threshold. */
+body[data-gateway] .ly-mast,body[data-gateway] .site-header{border-bottom:1px solid #94b1cc26}
+body[data-gateway] .kicker,body[data-gateway] .eyebrow{letter-spacing:.09em}
+body[data-gateway="epoch"]{--ink:#29302c;--muted:#53564e;--line:#c8bda7;--gold:#7a502d;--wash:#e9dfca;--ly-surface:#eee6d6;background:#f4efe5;color:var(--ink);color-scheme:light}
+body[data-gateway="epoch"] .mast{background:#111b28;color:#f5ecdb;border-color:#34404d}
+body[data-gateway="epoch"] .mast a,body[data-gateway="epoch"] .mast button{color:#eee6d9}
+body[data-gateway="epoch"] .epoch-gateway{padding-block:clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);gap:clamp(1rem,4vw,3rem);align-items:center}
+body[data-gateway="epoch"] .epoch-gateway h1,body[data-gateway="epoch"] .epoch-gateway h2,body[data-gateway="epoch"] h2{color:#292d28}
+body[data-gateway="epoch"] .period,body[data-gateway="epoch"] .kicker,body[data-gateway="epoch"] .eyebrow{color:#805637}
+body[data-gateway="epoch"] .epoch-gateway .action{background:#293a39;color:#fff7e7;border-color:#293a39}
+body[data-gateway="epoch"] .epoch-secondary{color:#493f32;border-color:#a99a82;background:transparent}
+body[data-gateway="epoch"] .epoch-cover-image{background:#e9dfcd;border:1px solid #bdb09a;border-radius:3px;box-shadow:0 9px 22px #573b2817}
+body[data-gateway="epoch"] .epoch-cover-image figcaption{color:#665b4e}
+body[data-gateway="epoch"] #periods{padding-top:1.4rem}
+body[data-gateway="epoch"] .epoch-era-tile{background:transparent;border:none;border-top:1px solid #b9ac93;border-radius:0;padding:1rem 0;color:#292d28}
+body[data-gateway="epoch"] .epoch-era-tile:hover{background:#ebdfcb;transform:none}
+body[data-gateway="epoch"] .epoch-era-tile h3{color:#292d28;font-family:Georgia,"Noto Serif SC",serif}
+body[data-gateway="epoch"] .epoch-era-tile p,body[data-gateway="epoch"] .root-lede{color:#53564e}
+body[data-gateway="epoch"] .epoch-home-summary{border-color:#b9ac93;background:none;color:#29302c}
+body[data-gateway="epoch"] .foot{border-color:#b9ac93;color:#53564e}
+body[data-gateway="epoch"] .foot a{color:#765032}
+body.epoch-hierarchy.epoch-page .era-head h2,body.epoch-hierarchy.epoch-page .dossier-title{font-family:Georgia,"Songti SC",serif;letter-spacing:-.015em}
+body.epoch-hierarchy.epoch-page .entry h3{font-family:Georgia,"Songti SC",serif;font-weight:500}
+body.epoch-hierarchy.epoch-page .dossier-article{border-radius:4px}
+body.epoch-hierarchy.epoch-page .tools input,body.epoch-hierarchy.epoch-page .tools select{border-radius:4px}
+body[data-gateway="universe"]{background:radial-gradient(ellipse at 83% 18%,#16243f,transparent 32rem),#080e1d}
+body[data-gateway="universe"] .atlas-cover{border-radius:2px;border:0;background:none;box-shadow:none}
+body[data-gateway="universe"] .atlas-cover img{border:1px solid #9abde228;object-position:70% 50%}
+body[data-gateway="universe"] .atlas-cover figcaption{border-bottom:1px solid #9abde228;padding:.5rem 0}
+body[data-gateway="universe"] .atlas-directory{gap:.25rem 1.5rem;border-top:1px solid #90b7d13b}
+body[data-gateway="universe"] .atlas-tile{background:none;border:none;border-bottom:1px solid #90b7d13b;border-radius:0;padding:1rem 0}
+body[data-gateway="universe"] .atlas-tile:hover{background:#132137;transform:none}
+body[data-gateway="universe"] .atlas-tile h3{font:500 1.25rem/1.35 system-ui,sans-serif}
+body[data-gateway="universe"] .atlas-tile .tile-link{color:#a7d3e7}
+body[data-gateway="learn"]{background:radial-gradient(ellipse at 75% 3%,#252639,transparent 36rem),#0d1625}
+body[data-gateway="learn"] .study-cover{border-radius:3px}
+body[data-gateway="learn"] .available-courses .course-card{border-radius:4px;border-color:#65748b55;background:#131e2d}
+body[data-gateway="learn"] .course-visual{border-radius:0;min-height:86px}
+body[data-gateway="learn"] .section-head .count-label{font-variant-numeric:tabular-nums}
+body[data-gateway="career"] .hero{gap:1.25rem;min-height:0;padding-block:clamp(1rem,4vw,2.5rem)}
+body[data-gateway="career"] .path{background:transparent;border:0;border-top:1px solid #6a8da65a;border-radius:0;padding-inline:0}
+body[data-gateway="career"] .path h3{font-weight:600}
+body[data-gateway="career"] .path a{color:#aedcdb}
+body[data-gateway="blog"] .journal-card{border-radius:3px;box-shadow:none}
+body[data-gateway="blog"] .journal-details h2{font-family:Georgia,"Songti SC",serif;font-weight:500}
+body[data-gateway="blog"] .journal-picture{border-radius:2px}
+@media(max-width:620px){
+ body[data-gateway="epoch"] .epoch-gateway{padding-block:.8rem 1rem;gap:.75rem}
+ body[data-gateway="epoch"] .epoch-era-tile{padding:.8rem 0}
+ body[data-gateway="universe"] .atlas-directory{gap:.25rem .75rem}
+ body[data-gateway="universe"] .atlas-tile{padding:.65rem 0}
+ body[data-gateway="universe"] .atlas-tile h3{font-size:1.03rem}
+ body[data-gateway="learn"] .course-visual{min-height:65px}
+}
