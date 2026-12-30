@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(os.getenv("PORTAL_SHOTS", "/tmp/portal-views"))
-WIDTHS = (360, 390, 430, 768, 1024, 1440, 1920)
+WIDTHS = (360, 390, 430, 768, 820, 1024, 1440, 1920)
 HOSTS = {"www", "explore", "projects"}
 
 
@@ -61,6 +61,44 @@ def check_home(page):
     edition = "en" if page.locator("html").get_attribute("lang") == "en" else "zh"
     page.screenshot(path=OUT / f"home-navigation-390-{edition}.png", animations="disabled")
     page.locator("#menu-toggle").click()
+    play=page.locator('#orbit-play')
+    play.click()
+    assert play.get_attribute('aria-pressed')=='true'
+    previous=slider.input_value()
+    page.wait_for_function("previous => document.querySelector('#orbit-time').value !== previous",arg=previous)
+    play.click()
+    assert play.get_attribute('aria-pressed')=='false'
+    previous=slider.input_value()
+    page.wait_for_timeout(280)
+    assert slider.input_value()==previous
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+
+
+def check_motion(browser):
+    page=browser.new_page(locale='en-US',viewport={'width':1440,'height':900},reduced_motion='no-preference')
+    page.route("**/*",serve)
+    page.goto("https://www.light-year.space/")
+    page.mouse.move(200,250)
+    page.wait_for_function("Math.abs(parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-x'))) > 5")
+    page.mouse.move(1200,330)
+    page.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-x')) > 5")
+    page.locator('.scroll-cue').click()
+    page.wait_for_function("window.scrollY > 100")
+    page.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
+    page.close()
+    tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
+    tablet.route("**/*",serve)
+    tablet.goto("https://www.light-year.space/zh/")
+    tablet.locator('.scroll-cue').tap()
+    tablet.wait_for_function("window.scrollY > 100")
+    tablet.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
+    tablet.locator('#orbit-play').tap()
+    assert tablet.locator('#orbit-play').get_attribute('aria-pressed')=='true'
+    before=tablet.locator('#orbit-time').input_value()
+    tablet.wait_for_function("previous => document.querySelector('#orbit-time').value !== previous",arg=before)
+    tablet.locator('#orbit-play').tap()
+    assert tablet.locator('#orbit-play').get_attribute('aria-pressed')=='false'
+    tablet.close()
 
 
 def check_edition(page, key, lang):
@@ -83,7 +121,12 @@ def check_edition(page, key, lang):
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)
-        if width in (390, 1440):
+        if key == "www" and width >= 768:
+            assert page.locator('#featured img').bounding_box()['width'] <= width*.66
+            for picture in page.locator('#projects .project img').all():
+                box=picture.bounding_box()
+                assert box['width'] <= width*.42 and abs(box['width']/box['height']-2)<.03
+        if width in (390, 1440) or (key == "www" and width == 820):
             page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
                             full_page=True, animations="disabled")
             if key == "www" and width == 1440:
@@ -108,5 +151,6 @@ if __name__ == "__main__":
         for key in ("www", "projects", "explore", "about"):
             for lang in ("", "zh/"):
                 check_edition(page, key, lang)
+        check_motion(browser)
         browser.close()
         assert not errors, errors

@@ -3,6 +3,8 @@
   'use strict';
   const slider = document.querySelector('#orbit-time');
   const output = document.querySelector('#orbit-day');
+  const play = document.querySelector('#orbit-play');
+  const playText = document.querySelector('#orbit-play-text');
   const dots = [...document.querySelectorAll('[data-orbit-point]')];
   const radii = [[18,10],[29,16],[42,23],[56,31],[78,43],[101,56],[126,69],[151,83]];
   const periods = [87.97,224.7,365.25,686.98,4332.59,10759,30688.5,60182];
@@ -27,11 +29,35 @@
       slider.setAttribute('aria-valuetext',value+(chinese?' 天':' days'));
     };
     slider.disabled = false;
+    let timer = 0;
+    const setPlayLabel = () => {
+      const active = Boolean(timer);
+      if (!play || !playText) return;
+      play.setAttribute('aria-pressed',String(active));
+      play.querySelector('.play-symbol').textContent = active ? 'Ⅱ' : '▶';
+      playText.textContent = document.documentElement.lang.startsWith('zh')
+        ? (active?'暂停时间':'让时间流动') : (active?'Pause time':'Play time');
+    };
+    const stop = () => { if (timer) clearInterval(timer); timer = 0; setPlayLabel(); };
+    if (play) {
+      play.disabled = false;
+      play.addEventListener('click',() => {
+        if (timer) { stop(); return; }
+        timer = setInterval(() => {
+          const day = Number(slider.value);
+          slider.value = String(day >= 180 ? -180 : day + 1);
+          render();
+        }, 100);
+        setPlayLabel();
+      });
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+    }
     slider.addEventListener('input', () => {
+      stop();
       render();
       try { localStorage.setItem(key,slider.value); } catch {}
     });
-    document.addEventListener('lylanguage',render);
+    document.addEventListener('lylanguage',()=>{render();setPlayLabel();});
     render();
   }
   const hero = document.querySelector('.hero');
@@ -42,16 +68,19 @@
   const apply = () => {
     frame = 0;
     const enabled = !reduced.matches && fine.matches && innerWidth>760;
+    const scrolling = !reduced.matches;
     hero.style.setProperty('--hero-x',(enabled?x:0)+'px');
     hero.style.setProperty('--hero-y',(enabled?y:0)+'px');
-    hero.style.setProperty('--hero-scroll',(enabled?Math.min(22,Math.max(0,scrollY)*.055):0)+'px');
+    hero.style.setProperty('--hero-scroll',(scrolling?Math.min(34,Math.max(0,scrollY)*.11):0)+'px');
+    hero.style.setProperty('--sky-x',(enabled?-x*.7:0)+'px');
+    hero.style.setProperty('--sky-y',(enabled?-y*.7:0)+'px');
   };
   const schedule = () => { if (!frame) frame=requestAnimationFrame(apply); };
   hero.addEventListener('pointermove',event => {
     if (event.pointerType !== 'mouse' || reduced.matches) return;
     const bounds = hero.getBoundingClientRect();
-    x = ((event.clientX-bounds.left)/bounds.width-.5)*12;
-    y = ((event.clientY-bounds.top)/bounds.height-.5)*8;
+    x = ((event.clientX-bounds.left)/bounds.width-.5)*30;
+    y = ((event.clientY-bounds.top)/bounds.height-.5)*20;
     schedule();
   },{passive:true});
   hero.addEventListener('pointerleave',()=>{x=0;y=0;schedule();});
