@@ -1683,5 +1683,60 @@
     "RPA / AI tools",
     "ERP (preferred)"
   ]
+},
+{
+  "id": "xpeng-international-cost-analysis-2027",
+  "company": [
+    "小鹏集团",
+    "XPENG"
+  ],
+  "title": [
+    "成本分析培训生（海外基地成本）",
+    "Cost analysis trainee – overseas manufacturing"
+  ],
+  "category": "international",
+  "status": "open",
+  "checked": "2026-12-30T10:46:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "岗位未列截止；以雇主当前职位为准",
+    "No individual closing date shown; check the live employer listing"
+  ],
+  "location": [
+    "广州；服务海外制造基地，未承诺长期派驻国外",
+    "Guangzhou; supports overseas manufacturing bases, without a stated permanent overseas assignment"
+  ],
+  "degree": [
+    "2027届应届本科及以上，财务、会计、工业工程、供应链、车辆工程或相关专业；探索者计划毕业区间2026年9月至2027年8月，境内毕业证为准",
+    "2027 graduates, bachelor’s or above in finance, accounting, industrial engineering, supply chain, vehicle engineering or related disciplines; the Explorer campaign covers September 2026–August 2027, mainland graduation certificate governs"
+  ],
+  "work": [
+    "跟踪单台制造成本目标与实际，分析物流仓储及代工费用，建立海外基地、新车型和零件本地化成本模型；与财经BP协作，审核海外费用、合同结算、汇率影响与资产盘点。",
+    "Track target versus actual manufacturing cost per vehicle, analyse logistics, warehousing and contract-manufacturing expenses, build cost models for overseas bases, new models and component localisation; work with finance partners on expense review, contract settlement, exchange-rate impacts and asset checks."
+  ],
+  "requirements": [
+    "成本核算/经营分析基础、单台成本拆解与预实差异、扎实Excel建模、熟练BI报表和数据分析，英语能够独立用于海外费用与结算沟通。跨文化经历及制造成本、财务或供应链数据项目/实习优先。",
+    "Cost accounting or operational analysis fundamentals, unit-cost breakdown and budget variance analysis, solid Excel modelling and proficient BI reporting; English sufficient for working with overseas bases on costs and settlement. Cross-cultural experience and relevant manufacturing, finance or supply-chain data projects/internships are preferred."
+  ],
+  "caveat": [
+    "岗位属广州智能制造板块，不是海外派驻承诺；明确要求Excel建模和BI熟练度，非仅会基础表格，需用实际可复现项目证明。确认精算/金融专业分类、海外出差频率、成本分析与财务结算的工作比例、入职与截止日期。",
+    "The job sits in Guangzhou smart manufacturing, not a confirmed expatriate post. It explicitly expects Excel modelling and BI proficiency, beyond basic spreadsheets: demonstrate with reproducible project evidence. Confirm finance/actuarial degree classification, travel requirements, the split between analysis and settlement, start date and closure."
+  ],
+  "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7706850113549814067/detail",
+  "evidence": "https://job.hust.edu.cn/zjob/2412079.htm",
+  "evidence_note": [
+    "2026-12-30独立雇主页面实见广州、正式、27届成本分析培训生、完整职责及投递按钮。9月22日华中科技大学企业批次公告佐证毕业区间和一般校招流程，不证明该岗外派或截止。不同于已收录的海外质量数据、渠道规划；不重复计。未提交申请。",
+    "On 30 December 2026 the employer’s live detail showed the Guangzhou permanent 2027 cost-analysis role, full duties and Apply. HUST's 22 September employer campaign notice supports the cohort window and recruitment process, not overseas placement or a closing date for this role. Distinct from the quality analytics and channel-planning roles already listed. No application submitted."
+  ],
+  "skills": [
+    "Excel modelling",
+    "BI dashboards",
+    "Manufacturing cost analysis",
+    "Budget variance",
+    "Supplier/contract settlement",
+    "FX fundamentals",
+    "Business English",
+    "Cross-team coordination"
+  ]
 }
 ]
