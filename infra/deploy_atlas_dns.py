@@ -13,14 +13,24 @@ TARGET="ernst-chairy.github.io"
 PAGES="https://"+TARGET+"/lost-land-atlas/"
 PATTERN=HOST+"/*"
 
-def bound_to_atlas():
-    """Read the exact Pages redirect. Never follow it before DNS exists."""
-    r=subprocess.run(["curl","-sS","--max-time","15","-o","/dev/null","-w","%{http_code} %{redirect_url}",PAGES],capture_output=True,text=True)
-    if r.returncode:return False
-    parts=r.stdout.strip().split(maxsplit=1)
+def pages_response(path):
+    r=subprocess.run(["curl","-sS","--max-time","15","-o","/dev/null","-w","%{http_code} %{redirect_url}",PAGES+path],capture_output=True,text=True)
+    return r.stdout.strip() if r.returncode==0 else ""
+
+def exact_redirect(response,path):
+    parts=response.split(maxsplit=1)
     if len(parts)!=2 or parts[0] not in ("301","302","307","308"):return False
     url=urlsplit(parts[1])
-    return url.scheme in ("http","https") and url.netloc==HOST and url.path=="/" and not url.query and not url.fragment
+    return url.scheme in ("http","https") and url.netloc==HOST and url.path==path and not url.query and not url.fragment
+
+def bound_to_atlas():
+    """Require exact Pages binding, tolerating a cached root 200 only with TWO known-path redirects."""
+    root=pages_response("")
+    if exact_redirect(root,"/"):return True
+    # Previously verified public origin can serve its cached root for 600 seconds.
+    # Both actual independent published assets must redirect to the identical intended host.
+    # Never accept a wrong root redirect, generic error, or a single ambiguous redirect.
+    return root=="200" and exact_redirect(pages_response("editor.html"),"/editor.html") and exact_redirect(pages_response("maps/world.svg"),"/maps/world.svg")
 
 def records(zone, token):
     result=cf("GET",zone+"/dns_records?"+urlencode({"name":HOST}),token)

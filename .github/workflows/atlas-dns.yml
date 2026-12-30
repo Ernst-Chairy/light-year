@@ -1,5 +1,10 @@
 name: Provision Lost Land Atlas Pages DNS
 on:
+  push:
+    branches: [main]
+    paths:
+      - infra/deploy_atlas_dns.py
+      - .github/workflows/atlas-dns.yml
   workflow_dispatch:
 permissions:
   contents: read
