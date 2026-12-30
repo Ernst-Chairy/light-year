@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Chronicle: Lessons by Lamplight
+
+- Insert the ninth bilingual chapter on 26 February 1900, with original art and an education-decree historical note. Preserve existing chapter bodies and permanent links; update the continuity index and adjacent links.
+
 ## 2026-12-30 — Learn: working capital and supplier terms
 
 - Extend the existing fictional distributor case with four purchase/payment schedules, M0–M7 reconciliation, responsive cash chart, step-by-step Excel practice and independent reference CSV. Same operating profit, very different cash and payables; no change to original six-month data.
