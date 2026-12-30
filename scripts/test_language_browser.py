@@ -31,7 +31,8 @@ def local_checks(browser,origin):
         context=browser.new_context(locale=locale,viewport={'width':390,'height':844},reduced_motion='reduce')
         page=context.new_page()
         for path in PAGES:
-            assert_lang(page,expected,origin+path)
+            portal = path in {'/', '/about/', '/projects/', '/explore/', '/blog/', '/universe/', '/epoch/', '/learn/', '/career/'}
+            assert_lang(page,'en' if portal else expected,origin+path)
             assert page.evaluate("localStorage.getItem('light-year.language')") is None,(locale,path,'automatic selection saved')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(locale,path,'horizontal overflow')
         context.close()
@@ -45,7 +46,7 @@ def cross_host(browser):
         path=unquote(parsed.path).lstrip('/')
         host=parsed.hostname.split('.')[0]
         prefix=HOST_ROOTS.get(host,'')
-        choices=([ROOT/prefix/path,ROOT/path] if prefix and not path else [ROOT/path,ROOT/prefix/path])
+        choices=([ROOT/prefix/path,ROOT/path] if prefix and (not path or path.startswith('zh/')) else [ROOT/path,ROOT/prefix/path])
         for item in choices:
             if item.is_dir():item=item/'index.html'
             if item.is_file() and item.resolve().is_relative_to(ROOT):
@@ -74,19 +75,21 @@ def cross_host(browser):
     page.locator('#dismiss').click()
     assert not any(c['name']=='ly_language' for c in context.cookies())
     page.locator('#language').click()
-    assert page.locator('html').get_attribute('lang')=='zh-CN'
+    assert page.locator('html').get_attribute('lang')=='zh-Hans'
+    page.wait_for_function("title=>document.querySelector('#posts .post h3').textContent===title",arg=top['title'])
     assert first.get_attribute('href').endswith(top['url'])
     assert first.locator('h3').inner_text()==top['title']
     cookies=[c for c in context.cookies() if c['name']=='ly_language']
     assert len(cookies)==1 and cookies[0]['value']=='zh-CN' and cookies[0]['secure']
     assert cookies[0]['domain']=='.light-year.space'
     for host in HOST_ROOTS:
-        assert_lang(page,'zh-CN',f'https://{host}.light-year.space/')
+        assert_lang(page,'en',f'https://{host}.light-year.space/')
+        assert_lang(page,'zh-Hans' if host in ('projects','explore','journal') else 'zh-CN',f'https://{host}.light-year.space/zh/')
     # A new direct English edition must retain its language without replacing the selected Chinese UI.
     article='https://journal.light-year.space/2026/12/30/fusheng-1900-lessons-by-lamplight/en/'
     assert_lang(page,'en',article)
     assert [c['value'] for c in context.cookies() if c['name']=='ly_language']==['zh-CN']
-    assert_lang(page,'zh-CN','https://career.light-year.space/')
+    assert_lang(page,'zh-CN','https://career.light-year.space/zh/')
     page.locator('#language').click()
     assert_lang(page,'en','https://learn.light-year.space/')
     assert_lang(page,'en','https://journal.light-year.space/')

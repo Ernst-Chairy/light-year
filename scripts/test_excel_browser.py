@@ -13,7 +13,7 @@ def check(browser,origin,out):
             if name=='overview': assert page.locator('.route-card .primary').first.evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(250, 228, 189)'
             assert page.locator('.ly-brand').is_visible()
             if out and width in (390,1440):page.screenshot(path=str(out/f'excel-{name}-{width}.png'),animations='disabled')
-        page.goto(origin+'/learn/')
+        page.goto(origin+'/learn/zh/')
         assert page.locator('#open-excel').get_attribute('href')=='/learn/excel/'
         assert page.locator('.available-courses .course-card').count()==8
         if width>=820:

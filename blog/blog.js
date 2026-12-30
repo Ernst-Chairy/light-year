@@ -14,7 +14,7 @@
     return /^zh(?:[-_]|$)/i.test(primary) ? 'zh-CN' : 'en';
   }
   function read() {
-    // Domain preference exists only after a deliberate language-button click.
+    // Domain preference exists only after deliberate language selection or entry into a legacy room.
     try {
       const stored = (document.cookie || '').split(';').map(part => part.trim())
         .find(part => part.startsWith(cookie + '='));
@@ -35,6 +35,41 @@
         cookie + '=' + value + '; Domain=light-year.space; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
     } catch {}
     try { localStorage.setItem(key, value); } catch {}
+  }
+  // A native edition must carry its language into older bilingual pages.
+  // Visiting an edition URL alone never changes the stored preference.
+  // Captured navigation also keeps legacy "back to room" links in that language.
+  if (!globalThis.LightYearLanguage && globalThis.document?.addEventListener) {
+    const rooms = new Set(['learn','career','universe','epoch','blog','explore','projects']);
+    const hosts = new Set([...rooms,'journal','atlas','finance','market']);
+    document.addEventListener('click', event => {
+      const anchor = event.target?.closest?.('a[href]');
+      if (!anchor || anchor.hasAttribute('download')) return;
+      const raw = anchor.getAttribute('href');
+      if (!raw || raw.startsWith('#')) return;
+      const url = new URL(anchor.href, location.href);
+      const publicHost = url.protocol === 'https:' && (url.hostname === 'light-year.space' || url.hostname.endsWith('.light-year.space'));
+      if (url.origin !== location.origin && !publicHost) return;
+      if (!['http:','https:'].includes(url.protocol)) return;
+      const lang = /^zh/i.test(document.documentElement.lang) ? 'zh-CN' : 'en';
+      const path = url.pathname;
+      const room = path.match(/^\/([^/]+)\/$/)?.[1];
+      const host = url.hostname.split('.')[0];
+      const roomRoot = path === '/' || (room && rooms.has(room)) || path === '/about/';
+      const nativeRoot = roomRoot || /^\/(?:zh\/|zh\/about\/|(?:learn|career|universe|epoch|blog|explore|projects)\/zh\/)$/.test(path);
+      if (lang === 'zh-CN' && roomRoot) {
+        // About lives under /zh/about/; independent rooms use /room/zh/.
+        url.pathname = path === '/about/' ? '/zh/about/' : path + 'zh/';
+        anchor.href = url.href;
+      }
+      const fromNative = document.body?.dataset?.gateway || document.body?.dataset?.edition;
+      const routeRoom = path.match(/^\/([^/]+)\//)?.[1];
+      if (fromNative && !nativeRoot && path.endsWith('/') &&
+          (['learn','career','universe','epoch','blog','explore','orrery','harbor','postcards'].includes(routeRoom) ||
+           (publicHost && hosts.has(host) && ['learn','career','universe','epoch','journal','explore'].includes(host)))) {
+        remember(lang);
+      }
+    }, true);
   }
   globalThis.LightYearLanguage = Object.freeze({read, remember, deviceLanguage});
 })();
@@ -78,7 +113,7 @@
     if(total) total.textContent = String(count).padStart(2,'0');
     if(empty) empty.hidden = count !== 0;
     if(sync) {
-      const url = new URL(panel.dataset.route || (location.hostname === 'journal.light-year.space' ? '/' : '/blog/'),location.origin);
+      const url = new URL((document.body.dataset.gateway ? location.pathname.replace(/\/index\.html$/,'/') : panel.dataset.route) || (location.hostname === 'journal.light-year.space' ? '/' : '/blog/'),location.origin);
       if(topic.value) url.searchParams.set('topic',topic.value);
       if(legacyDate) url.searchParams.set('date',legacyDate);
       if(order.value !== panel.dataset.defaultOrder) url.searchParams.set('sort',order.value);
@@ -101,7 +136,7 @@
   }
   function setLanguage(en) {
     english = en;
-    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    document.documentElement.lang = en ? 'en' : (document.body.dataset.edition ? 'zh-Hans' : 'zh-CN');
     for (const [el,zh,other] of labels) {el.textContent = en ? other : zh; if(el.hasAttribute('data-translation-title')) el.lang=en?'en':'zh-CN';}
     for (const link of editionLinks) link.setAttribute('href',en?link.dataset.enHref:link.dataset.zhHref);
     if(button) {
@@ -113,11 +148,12 @@
     document.dispatchEvent(new Event('lylanguage'));
   }
   function readLanguage() {
+    if (document.body.dataset.edition) return document.documentElement.lang === 'en';
     if (articleLocale) return articleLocale === 'en';
     return LightYearLanguage.read() === 'en';
   }
   button?.addEventListener('click', () => {
-    if (alternate) {LightYearLanguage.remember(english?'zh-CN':'en'); location.href=alternate+location.hash;return;}
+    if (alternate) {LightYearLanguage.remember(english?'zh-CN':'en'); location.href=alternate+(document.body.dataset.edition ? location.search : '')+location.hash;return;}
     setLanguage(!english);
     LightYearLanguage.remember(document.documentElement.lang);
   });

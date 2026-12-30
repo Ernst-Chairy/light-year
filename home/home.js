@@ -14,7 +14,7 @@
     return /^zh(?:[-_]|$)/i.test(primary) ? 'zh-CN' : 'en';
   }
   function read() {
-    // Domain preference exists only after a deliberate language-button click.
+    // Domain preference exists only after deliberate language selection or entry into a legacy room.
     try {
       const stored = (document.cookie || '').split(';').map(part => part.trim())
         .find(part => part.startsWith(cookie + '='));
@@ -35,6 +35,41 @@
         cookie + '=' + value + '; Domain=light-year.space; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
     } catch {}
     try { localStorage.setItem(key, value); } catch {}
+  }
+  // A native edition must carry its language into older bilingual pages.
+  // Visiting an edition URL alone never changes the stored preference.
+  // Captured navigation also keeps legacy "back to room" links in that language.
+  if (!globalThis.LightYearLanguage && globalThis.document?.addEventListener) {
+    const rooms = new Set(['learn','career','universe','epoch','blog','explore','projects']);
+    const hosts = new Set([...rooms,'journal','atlas','finance','market']);
+    document.addEventListener('click', event => {
+      const anchor = event.target?.closest?.('a[href]');
+      if (!anchor || anchor.hasAttribute('download')) return;
+      const raw = anchor.getAttribute('href');
+      if (!raw || raw.startsWith('#')) return;
+      const url = new URL(anchor.href, location.href);
+      const publicHost = url.protocol === 'https:' && (url.hostname === 'light-year.space' || url.hostname.endsWith('.light-year.space'));
+      if (url.origin !== location.origin && !publicHost) return;
+      if (!['http:','https:'].includes(url.protocol)) return;
+      const lang = /^zh/i.test(document.documentElement.lang) ? 'zh-CN' : 'en';
+      const path = url.pathname;
+      const room = path.match(/^\/([^/]+)\/$/)?.[1];
+      const host = url.hostname.split('.')[0];
+      const roomRoot = path === '/' || (room && rooms.has(room)) || path === '/about/';
+      const nativeRoot = roomRoot || /^\/(?:zh\/|zh\/about\/|(?:learn|career|universe|epoch|blog|explore|projects)\/zh\/)$/.test(path);
+      if (lang === 'zh-CN' && roomRoot) {
+        // About lives under /zh/about/; independent rooms use /room/zh/.
+        url.pathname = path === '/about/' ? '/zh/about/' : path + 'zh/';
+        anchor.href = url.href;
+      }
+      const fromNative = document.body?.dataset?.gateway || document.body?.dataset?.edition;
+      const routeRoom = path.match(/^\/([^/]+)\//)?.[1];
+      if (fromNative && !nativeRoot && path.endsWith('/') &&
+          (['learn','career','universe','epoch','blog','explore','orrery','harbor','postcards'].includes(routeRoom) ||
+           (publicHost && hosts.has(host) && ['learn','career','universe','epoch','journal','explore'].includes(host)))) {
+        remember(lang);
+      }
+    }, true);
   }
   globalThis.LightYearLanguage = Object.freeze({read, remember, deviceLanguage});
 })();
@@ -57,14 +92,14 @@
 
   // Keep the text in the document readable even when scripts or storage are unavailable.
   function rememberText(element) {
-    element.dataset.zh = element.textContent;
+    element.dataset.zh ??= element.textContent;
   }
   $$('[data-en]').forEach(rememberText);
-  $$('[data-label-en]').forEach(el => { el.dataset.labelZh = el.getAttribute('aria-label'); });
+  $$('[data-label-en]').forEach(el => { el.dataset.labelZh ??= el.getAttribute('aria-label'); });
 
   function setLanguage(useEnglish) {
     english = useEnglish;
-    root.lang = english ? 'en' : 'zh-CN';
+    root.lang = english ? 'en' : 'zh-Hans';
     $$('[data-en]').forEach(el => { el.textContent = english ? el.dataset.en : el.dataset.zh; });
     $$('[data-label-en]').forEach(el => {
       el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelZh);
@@ -76,8 +111,8 @@
   }
 
   $('#language').addEventListener('click', () => {
-    setLanguage(!english);
-    LightYearLanguage.remember(root.lang);
+    LightYearLanguage.remember(english ? 'zh-CN' : 'en');
+    location.assign(document.body.dataset.altUrl + location.search + location.hash);
   });
 
   function menu(open) {
@@ -162,10 +197,10 @@
     image: $('img', link).getAttribute('src'),
     external: link.target === '_blank'
   }));
-  projects.push({path:'https://career.light-year.space/',title:{zh:'远航 · 职业探索',en:'Career Compass'},tag:{zh:'职业',en:'Career'},terms:'职业 项目管理 经营分析 数据分析 商业智能 金融 职业方向 career business analysis project management finance',desc:{zh:'职业方向与可验证的成果清单',en:'Career paths and evidence-based practice'},image:'/home/art/study.webp'});
-  projects.push({ path: 'https://learn.light-year.space/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'课程 学习路线 英语 日语 数据技能 programming SQL language courses roadmap', desc:{zh:'课程展馆与学习路线',en:'Course collection and learning pathways'},image:'/home/art/study.webp' });
+  projects.push({path:root.lang==='en'?'https://career.light-year.space/':'https://career.light-year.space/zh/',title:{zh:'远航 · 职业探索',en:'Career Compass'},tag:{zh:'职业',en:'Career'},terms:'职业 项目管理 经营分析 数据分析 商业智能 金融 职业方向 career business analysis project management finance',desc:{zh:'职业方向与可验证的成果清单',en:'Career paths and evidence-based practice'},image:'/home/art/study.webp'});
+  projects.push({ path: root.lang==='en'?'https://learn.light-year.space/':'https://learn.light-year.space/zh/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'课程 学习路线 英语 日语 数据技能 programming SQL language courses roadmap', desc:{zh:'课程展馆与学习路线',en:'Course collection and learning pathways'},image:'/home/art/study.webp' });
   projects.push({ path:'https://learn.light-year.space/non-life/', title:{zh:'非寿险精算',en:'Non-life actuarial science'}, tag:{zh:'课程',en:'Course'}, terms:'精算 保险 损失模型 概率 贝叶斯 免赔额 统计 信度 actuarial insurance probability credibility Bayesian', desc:{zh:'图解、公式与逐步习题',en:'Visual explanations, formulas and worked exercises'},image:'/home/art/study.webp' });
-  projects.push({path:'/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
+  projects.push({path:root.lang === 'en' ? '/about/' : '/zh/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
   projects.push({path:'https://journal.light-year.space/blog/observations/', title:{zh:'社会观察',en:'Social observations'},tag:{zh:'专栏',en:'Series'},terms:'时事 新闻 社会 经济 制度 城市 governance society news',desc:{zh:'对当代社会与制度的观察',en:'Reflections on contemporary society and institutions'},image:'/home/art/train.webp'});
   projects.push({path:'https://journal.light-year.space/blog/fusheng/',title:{zh:'浮生录——盛世长歌',en:'Chronicle of Mortal Lives'},tag:{zh:'专栏',en:'Series'},terms:'中国 历史 1900 普通人 文学 China history literature',desc:{zh:'自1900年开始的中国历史长歌',en:'A historical and literary chronicle of China since 1900'},image:'/home/art/dawn.webp'});
   let entries = original;
@@ -227,6 +262,11 @@
   input.addEventListener('input', updateResults);
   input.addEventListener('keydown', e => {
     if (e.isComposing) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
     if (e.key === 'Enter') $('a', results)?.click();
     if (e.key === 'ArrowDown' && results.firstElementChild) {
       e.preventDefault();
@@ -262,7 +302,7 @@
   });
 
   function translated(element, pair) {
-    element.dataset.zh = pair.zh;
+    element.dataset.zh ??= pair.zh;
     element.dataset.en = pair.en;
     element.textContent = localized(pair);
   }
@@ -359,11 +399,11 @@
     }
   }
 
-  english = LightYearLanguage.read() === 'en';
+  english = document.documentElement.lang === 'en';
   setLanguage(english);
   addEventListener('pageshow', event => {
     if (event.persisted) {
-      setLanguage(LightYearLanguage.read() === 'en');
+      setLanguage(document.documentElement.lang === 'en');
       scheduleNav();
     }
   });

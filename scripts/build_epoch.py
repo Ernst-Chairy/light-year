@@ -106,9 +106,14 @@ def legacy():
   route(); window.addEventListener("hashchange",route);
 }})();
 '''
+from secondary_editions import edition, exhibit
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");opt=parser.parse_args()
-    output={PUBLIC/p["slug"]/"index.html":render(p) for p in PAGES.values()}
+    output={PUBLIC/p["slug"]/"index.html":exhibit(render(p)) for p in PAGES.values()}
+    home=render(PAGES[""])
+    output[PUBLIC/"index.html"]=edition(home,"epoch")
+    output[PUBLIC/"zh/index.html"]=edition(home,"epoch",True)
     output[PUBLIC/"atlas-legacy.js"]=legacy()
     changed=[]
     for file,content in output.items():

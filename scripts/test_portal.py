@@ -1,0 +1,90 @@
+"""Render only checked-out public assets, with the same URL layout as Pages."""
+import mimetypes
+import os
+from pathlib import Path
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = Path(os.getenv("PORTAL_SHOTS", "/tmp/portal-views"))
+WIDTHS = (360, 390, 430, 768, 1024, 1440, 1920)
+HOSTS = {"www", "explore", "projects"}
+
+
+def serve(route):
+    url = urlparse(route.request.url)
+    host = url.hostname.split(".")[0]
+    if host not in HOSTS or url.hostname != f"{host}.light-year.space":
+        return route.abort()
+    path = url.path
+    if host in ("projects", "explore") and path in ("/", "/zh/"):
+        path = f"/{host}{path}"
+    if path.endswith("/"):
+        path += "index.html"
+    file = (ROOT / path.lstrip("/")).resolve()
+    if not file.is_relative_to(ROOT) or not file.is_file():
+        return route.fulfill(status=404, body="Not found")
+    mime = "application/atom+xml" if path == "/atom.xml" else mimetypes.guess_type(path)[0]
+    return route.fulfill(path=file, content_type=mime)
+
+
+def check_home(page):
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#open-search").click()
+    for query in ("万国图志", "Lost Land"):
+        page.fill("#query", query)
+        suffix='' if page.locator("html").get_attribute("lang")=="en" else 'zh/'
+        assert page.locator(f'#matches a[href="https://atlas.light-year.space/{suffix}"]').count() == 1
+    page.fill("#query", "浮生录")
+    assert page.locator("#matches a").count()
+    page.keyboard.press("Escape")
+    assert not page.locator("#finder").is_visible()
+    page.locator("#menu-toggle").click()
+    assert page.locator("#navigation").is_visible()
+    page.locator("#menu-toggle").click()
+
+
+def check_edition(page, key, lang):
+    host = "www" if key == "about" else key
+    origin = f"https://{host}.light-year.space/"
+    suffix = "about/" if key == "about" else ""
+    url = origin + lang + suffix
+    page.goto(url + "?ref=preview")
+    page.evaluate("document.fonts.ready")
+    page.evaluate("""async () => {
+      const images = [...document.images];
+      images.forEach(img => img.loading = 'eager');
+      await Promise.all(images.map(img => img.decode()));
+    }""")
+    assert page.locator("html").get_attribute("lang") == ("zh-Hans" if lang else "en")
+    assert page.locator('link[rel="canonical"]').get_attribute("href") == url
+    assert page.locator("nav a").count() == 5
+    for width in WIDTHS:
+        page.set_viewport_size({"width": width, "height": 850})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)
+        if width in (390, 1440):
+            page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
+                            full_page=True, animations="disabled")
+    if key == "www":
+        check_home(page)
+    page.locator("#language,#blog-language").click()
+    page.wait_for_url(origin + ("" if lang else "zh/") + suffix + "?ref=preview")
+    print("Passed", url, flush=True)
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True, parents=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(channel="chrome")
+        page = browser.new_page(locale="zh-CN", reduced_motion="reduce")
+        page.set_default_timeout(6500)
+        page.route("**/*", serve)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+        for key in ("www", "projects", "explore", "about"):
+            for lang in ("", "zh/"):
+                check_edition(page, key, lang)
+        browser.close()
+        assert not errors, errors

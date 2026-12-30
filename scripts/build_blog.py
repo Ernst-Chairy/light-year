@@ -558,12 +558,15 @@ def legacy_listing(target):
 <a href="{esc(target)}">打开光年日志 / Open Journal</a></main></body></html>
 '''
 
+from secondary_editions import edition
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
     opts=parser.parse_args()
     validate_fusheng(POSTS)
-    routes = {"/blog/":listing(BLOG_POSTS,"博客","Blog","/blog/"),
+    home=listing(BLOG_POSTS,"博客","Blog","/blog/")
+    routes = {"/blog/":edition(home,"blog"), "/blog/zh/":edition(home,"blog",True),
               "/archives/":legacy_listing("/blog/")}
     for key, series in SERIES.items():
         entries = series_entries(key)

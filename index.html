@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080e1d">
   <title>Light-year Space · Isaac Cheney</title>
-  <meta name="description" content="Isaac 的个人主页。读学习随笔，探索太阳系，看看正在构思的历史模拟项目。Personal journal and projects by Isaac Cheney.">
+  <meta name="description" content="Isaac Cheney’s journal, interactive experiments and atlases of space, history, markets and imagined worlds.">
   <meta name="author" content="Isaac Cheney">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Light-year Space">
-  <meta property="og:description" content="希望有一天，我也能像光一样走得那么远。">
+  <meta property="og:description" content="I hope one day I can travel as far as light.">
   <meta property="og:image" content="https://www.light-year.space/home/art/light-year.webp">
   <meta property="og:url" content="https://www.light-year.space/">
   <link rel="canonical" href="https://www.light-year.space/">
@@ -18,10 +18,14 @@
   <link rel="preload" href="/home/type/cormorant.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/home/home.css?v=61c0f7512afc">
   <link rel="stylesheet" href="/lab/shared.css?v=61879686424b">
-  <script defer src="/home/home.js?v=f8773740b0dc"></script>
+  <script defer src="/home/home.js?v=53aacbb650cc"></script>
 
+<link rel="stylesheet" href="/home/edition.css?v=1">
+<link rel="alternate" hreflang="en" href="https://www.light-year.space/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.light-year.space/zh/">
+<link rel="alternate" hreflang="x-default" href="https://www.light-year.space/">
 </head>
-<body>
+<body data-alt-url="/zh/" data-edition="home">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="book" viewBox="0 0 24 24">
       <path d="M12 6.1C8.8 4 5.4 3.8 2 4.7v14.1c3.4-1 6.8-.8 10 1.2 3.2-2 6.6-2.2 10-1.2V4.7C18.6 3.8 15.2 4 12 6.1ZM12 6.1V20"/>
@@ -51,7 +55,7 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></symbol>
   </svg>
-  <a class="skip" href="#journal" data-en="Skip to posts">跳到文章</a>
+  <a class="skip" href="#journal" data-en="Skip to posts" data-zh="跳到文章">Skip to posts</a>
 
   <header class="masthead">
     <div class="bar wrap">
@@ -59,26 +63,24 @@
         <img src="/home/star.svg" width="42" height="42" alt="">
         <span>Light-year</span>
       </a>
-      <nav id="navigation" aria-label="主导航" data-label-en="Main navigation">
-        <a href="#top" aria-current="location" data-en="Home">首页</a>
-        <a href="https://explore.light-year.space/" data-en="Explore">探索</a>
-        <a href="https://journal.light-year.space/" data-en="Blog">博客</a>
-        <a href="https://projects.light-year.space/" data-en="Projects">项目</a>
-        <a href="https://learn.light-year.space/" data-en="Learn">学习</a>
-        <a href="https://career.light-year.space/" data-en="Career">远航</a>
-        <a href="/about/" data-en="About">关于</a>
+      <nav id="navigation" aria-label="Main navigation" data-label-en="Main navigation" data-label-zh="主导航">
+        <a href="#top" aria-current="page" data-en="Home" data-zh="首页">Home</a>
+        <a href="https://explore.light-year.space/" data-en="Explore" data-zh="探索">Explore</a>
+        <a href="https://journal.light-year.space/" data-en="Journal" data-zh="博客">Journal</a>
+        <a href="https://projects.light-year.space/" data-en="Projects" data-zh="项目">Projects</a>
+        <a href="/about/" data-en="About" data-zh="关于">About</a>
       </nav>
       <div class="tools">
-        <button class="icon js-only" id="open-search" aria-haspopup="dialog" aria-label="站内搜索" data-label-en="Search the site" aria-keyshortcuts="/">
+        <button class="icon js-only" id="open-search" aria-haspopup="dialog" aria-label="Search the site" data-label-en="Search the site" data-label-zh="站内搜索" aria-keyshortcuts="/">
           <svg aria-hidden="true"><use href="#search"/></svg>
         </button>
         <a class="icon" href="https://github.com/Ernst-Chairy" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true"><use href="#github"/></svg>
         </a>
-        <button class="language js-only" id="language" aria-label="Switch to English" data-label-en="切换为中文">
-          <svg aria-hidden="true"><use href="#globe"/></svg><span data-en="中">EN</span>
+        <button class="language js-only" id="language" aria-label="切换为中文" data-label-en="切换为中文" data-label-zh="Switch to English">
+          <svg aria-hidden="true"><use href="#globe"/></svg><span data-en="中" data-zh="EN">中</span>
         </button>
-        <button id="menu-toggle" class="icon" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单" data-label-en="Navigation menu">
+        <button id="menu-toggle" class="icon" aria-controls="navigation" aria-expanded="false" aria-label="Navigation menu" data-label-en="Navigation menu" data-label-zh="导航菜单">
           <svg aria-hidden="true"><use href="#menu"/></svg>
         </button>
       </div>
@@ -90,45 +92,57 @@
       <img class="landscape" src="/home/art/light-year.webp" width="2021" height="778" fetchpriority="high" alt="">
       <div class="sky" aria-hidden="true"></div>
       <div class="wrap intro">
-        <p class="kicker" lang="en">All in Universe</p>
+        <p class="kicker" lang="en">Isaac Cheney</p>
         <h1 id="site-title" lang="en">Light-year Space</h1>
-        <p class="wish" data-en="I hope one day I can travel as far as light.">希望有一天，我也能像光一样走得那么远。</p>
+        <p class="wish" data-en="I hope one day I can travel as far as light." data-zh="希望有一天，我也能像光一样走得那么远。">I hope one day I can travel as far as light.</p>
         <div class="paths">
           <a class="button primary" href="https://journal.light-year.space/">
-            <svg aria-hidden="true"><use href="#book"/></svg><span data-en="Read journal">阅读文章</span>
+            <svg aria-hidden="true"><use href="#book"/></svg><span data-en="Read my journal" data-zh="阅读文章">Read my journal</span>
           </a>
           <a class="button secondary" href="https://explore.light-year.space/">
-            <svg aria-hidden="true"><use href="#planet"/></svg><span data-en="Explore">互动探索</span>
+            <svg aria-hidden="true"><use href="#planet"/></svg><span data-en="Explore" data-zh="互动探索">Explore</span>
           </a>
         </div>
       </div>
     </section>
 
+    <section class="wrap spotlight" aria-label="Lost Land Atlas">
+      <a class="project atlas-plate" href="https://atlas.light-year.space/" data-terms="万国图志 失落之地 神迹 玫瑰海峡 lost land miracles map fantasy atlas">
+          <img src="/home/art/lost-land-atlas.svg" width="718" height="356" alt="">
+          <div>
+            <span class="kind" data-en="Featured work · Fictional geography" data-zh="本期精选 · 架空地理">Featured work · Fictional geography</span>
+            <h3 data-en="Lost Land Atlas" data-zh="万国图志">Lost Land Atlas</h3>
+            <p data-en="Follow a letter from the New Continent to the imperial capital. Cross the Rose Strait and you’re still in the same country." data-zh="随一封信从新大陆抵达帝都。再渡过玫瑰海峡，你依然身在同一个国家。">Follow a letter from the New Continent to the imperial capital. Cross the Rose Strait and you’re still in the same country.</p>
+            <span class="invitation" data-en="Open the atlas ↗" data-zh="翻开图志 ↗">Open the atlas ↗</span>
+          </div>
+        </a>
+    </section>
+
     <section id="explore" class="section wrap" aria-labelledby="explore-heading">
       <div class="section-head">
-        <h2 id="explore-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Explore">互动探索</span></h2>
-        <div class="section-links"><a class="archive" href="https://explore.light-year.space/" data-en="All explorations">全部探索</a></div>
+        <h2 id="explore-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Explore" data-zh="互动探索">Explore</span></h2>
+        <div class="section-links"><a class="archive" href="https://explore.light-year.space/" data-en="All explorations" data-zh="全部探索">All explorations</a></div>
       </div>
       <div class="posts">
         <a class="destination" data-destination="orrery" href="https://explore.light-year.space/orrery/">
           <img src="/lab/art/orrery.webp" width="830" height="464" alt="">
           <div>
-            <h3 data-en="Solar orrery">太阳系轨道仪</h3>
-            <p data-en="Watch eight planets move through time.">选一个日子，看八颗行星如何相遇。</p>
+            <h3 data-en="Solar orrery" data-zh="太阳系轨道仪">Solar orrery</h3>
+            <p data-en="Watch eight planets move through time." data-zh="选一个日子，看八颗行星如何相遇。">Watch eight planets move through time.</p>
           </div>
         </a>
         <a class="destination" data-destination="harbor" href="https://explore.light-year.space/harbor/">
           <img src="/lab/art/harbor.webp" width="830" height="464" alt="">
           <div>
-            <h3 data-en="Fogharbor">雾港纪事</h3>
-            <p data-en="Steer a 19th-century port through 12 years.">用十二年，决定一座十九世纪港城的命运。</p>
+            <h3 data-en="Fogharbor" data-zh="雾港纪事">Fogharbor</h3>
+            <p data-en="Steer a 19th-century port through 12 years." data-zh="用十二年，决定一座十九世纪港城的命运。">Steer a 19th-century port through 12 years.</p>
           </div>
         </a>
         <a class="destination" data-destination="postcards" href="https://explore.light-year.space/postcards/">
           <img src="/lab/art/postcards.webp" width="830" height="464" alt="">
           <div>
-            <h3 data-en="Star mail">星际明信片</h3>
-            <p data-en="Write and stamp a postcard to another world.">写一张明信片，算算光要走多久。</p>
+            <h3 data-en="Star mail" data-zh="星际明信片">Star mail</h3>
+            <p data-en="Write and stamp a postcard to another world." data-zh="写一张明信片，算算光要走多久。">Write and stamp a postcard to another world.</p>
           </div>
         </a>
       </div>
@@ -136,74 +150,75 @@
 
     <section id="journal" class="section wrap" aria-labelledby="journal-heading">
       <div class="section-head">
-        <h2 id="journal-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Recent posts">最新文章</span></h2>
-        <div class="section-links"><a class="archive" href="https://journal.light-year.space/blog/observations/" data-en="Social observations">社会观察</a><a class="archive" href="https://journal.light-year.space/blog/fusheng/" data-en="A Chronicle of Fleeting Lives">浮生录</a><a class="archive" href="https://journal.light-year.space/"><svg aria-hidden="true"><use href="#archive"/></svg><span data-en="All posts">全部文章</span></a></div>
+        <h2 id="journal-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Recent posts" data-zh="最新文章">Recent posts</span></h2>
+        <div class="section-links"><a class="archive" href="https://journal.light-year.space/blog/observations/" data-en="Social observations" data-zh="社会观察">Social observations</a><a class="archive" href="https://journal.light-year.space/blog/fusheng/" data-en="Fusheng" data-zh="浮生录">Fusheng</a><a class="archive" href="https://journal.light-year.space/"><svg aria-hidden="true"><use href="#archive"/></svg><span data-en="All posts" data-zh="全部文章">All posts</span></a></div>
       </div>
       <div class="posts" id="posts">
         <a class="post" href="https://journal.light-year.space/2025/03/26/Kaoyan-Plan/">
           <div class="cover"><img src="/home/art/study.webp" width="718" height="356" alt=""></div>
-          <div class="meta"><time datetime="2025-03-26">2025.03.26</time><span data-en="Study">学习计划</span></div>
+          <div class="meta"><time datetime="2025-03-26">2025.03.26</time><span data-en="Study" data-zh="学习计划">Study</span></div>
           <h3 lang="en">Kaoyan Plan</h3>
-          <p data-en="Why I chose computer science and how I mapped out nine months of exam prep.">从金融跨考计算机，我给接下来的九个月列了书单和时间表。</p>
+          <p data-en="Why I chose computer science and how I mapped out nine months of exam prep." data-zh="从金融跨考计算机，我给接下来的九个月列了书单和时间表。">Why I chose computer science and how I mapped out nine months of exam prep.</p>
         </a>
         <a class="post" href="https://journal.light-year.space/2025/03/14/task2/">
           <div class="cover"><img src="/home/art/train.webp" width="718" height="356" alt=""></div>
-          <div class="meta"><time datetime="2025-03-14">2025.03.14</time><span data-en="To-do list">任务清单</span></div>
+          <div class="meta"><time datetime="2025-03-14">2025.03.14</time><span data-en="To-do list" data-zh="任务清单">To-do list</span></div>
           <h3 lang="en">Task2</h3>
-          <p data-en="A weekend list of coursework, programming practice and a new motto.">第四周的周末清单，几门课的作业、编程练习，还有一句新座右铭。</p>
+          <p data-en="A weekend list of coursework, programming practice and a new motto." data-zh="第四周的周末清单，几门课的作业、编程练习，还有一句新座右铭。">A weekend list of coursework, programming practice and a new motto.</p>
         </a>
         <a class="post" href="https://journal.light-year.space/2025/03/12/First-Day/">
           <div class="cover"><img src="/home/art/dawn.webp" width="718" height="356" alt=""></div>
-          <div class="meta"><time datetime="2025-03-12">2025.03.12</time><span data-en="Journal">生活随笔</span></div>
+          <div class="meta"><time datetime="2025-03-12">2025.03.12</time><span data-en="Journal" data-zh="生活随笔">Journal</span></div>
           <h3 lang="en">First Day</h3>
-          <p data-en="My first domain, my first list of tasks and the story behind the name Light-year.">写下第一份清单，也聊聊为什么给自己的第一个域名取名“光年”。</p>
+          <p data-en="My first domain, my first list of tasks and the story behind the name Light-year." data-zh="写下第一份清单，也聊聊为什么给自己的第一个域名取名“光年”。">My first domain, my first list of tasks and the story behind the name Light-year.</p>
         </a>
       </div>
     </section>
 
     <section id="projects" class="section wrap" aria-labelledby="projects-heading">
       <div class="section-head">
-        <h2 id="projects-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Projects">个人项目</span></h2>
-        <a class="archive" href="https://projects.light-year.space/" data-en="All projects">全部项目</a>
+        <h2 id="projects-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Projects" data-zh="个人项目">Projects</span></h2>
+        <a class="archive" href="https://projects.light-year.space/" data-en="All projects" data-zh="全部项目">All projects</a>
       </div>
       <div class="projects">
         <a class="project" href="https://universe.light-year.space/">
           <img src="/home/art/saturn.webp" width="718" height="356" alt="" loading="lazy">
           <div>
-            <span class="kind" data-en="Space atlas · Bilingual">航天百科 · 双语</span>
-            <h3 data-en="Solar Atlas">太阳系与航天百科</h3>
-            <p data-en="Explore planets, launch vehicles, space missions and the possible future of life beyond Earth.">探索行星、现代运载火箭、航天任务与地球之外的未来。</p>
+            <span class="kind" data-en="Space atlas · Bilingual" data-zh="航天百科 · 双语">Space atlas · Bilingual</span>
+            <h3 data-en="Solar Atlas" data-zh="太阳系与航天百科">Solar Atlas</h3>
+            <p data-en="Explore planets, launch vehicles, space missions and the possible future of life beyond Earth." data-zh="探索行星、现代运载火箭、航天任务与地球之外的未来。">Explore planets, launch vehicles, space missions and the possible future of life beyond Earth.</p>
           </div>
         </a>
         <a class="project" href="https://epoch.light-year.space/">
           <img src="/home/art/epoch.webp" width="718" height="356" alt="" loading="lazy">
           <div>
-            <span class="kind" data-en="Historical atlas · 1789–1939">历史图鉴 · 1789—1939</span>
+            <span class="kind" data-en="Historical atlas · 1789–1939" data-zh="历史图鉴 · 1789—1939">Historical atlas · 1789–1939</span>
             <h3 lang="en">Victoria Epoch</h3>
-            <p data-en="Follow the age of revolutions, empires and industrialization through the institutions and people that shaped it.">从法国大革命到1939年，透过人物、制度和政治经济探索帝国与工业化的时代。</p>
+            <p data-en="Follow the age of revolutions, empires and industrialization through the institutions and people that shaped it." data-zh="从法国大革命到1939年，透过人物、制度和政治经济探索帝国与工业化的时代。">Follow the age of revolutions, empires and industrialization through the institutions and people that shaped it.</p>
           </div>
         </a>
         <a class="project" href="https://finance.light-year.space/" data-terms="金融 市场 量化 基金 股票 债券 期货 衍生品 资本流动 finance market atlas quant funds equities bonds futures derivatives capital flows">
           <img src="/home/art/finance.svg" width="718" height="356" alt="" loading="lazy">
           <div>
-            <span class="kind" data-en="Market research · Interactive">金融研究 · 互动实验</span>
-            <h3 data-en="Market Atlas">金融市场图鉴</h3>
-            <p data-en="Explore fund flows, asset valuation and market dynamics through transparent, reproducible research and simulations.">从资金流、资产估值出发，以透明、可复现的研究与模拟探索金融市场。</p>
+            <span class="kind" data-en="Market research · Interactive" data-zh="金融研究 · 互动实验">Market research · Interactive</span>
+            <h3 data-en="Market Atlas" data-zh="金融市场图鉴">Market Atlas</h3>
+            <p data-en="Explore fund flows, asset valuation and market dynamics through transparent, reproducible research and simulations." data-zh="从资金流、资产估值出发，以透明、可复现的研究与模拟探索金融市场。">Explore fund flows, asset valuation and market dynamics through transparent, reproducible research and simulations.</p>
           </div>
         </a>
       </div>
     </section>
 
     <section id="learning" class="section wrap" aria-labelledby="learning-heading">
-      <div class="section-head"><h2 id="learning-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Learning">学习空间</span></h2></div>
-      <div class="author"><div><h3 data-en="Make progress, one step at a time.">每天向前一点点。</h3><p data-en="Browse courses and study pathways. Non-life actuarial science, Japanese and English practice are open; data skills are next.">浏览课程展馆与学习路线。非寿险精算、日语和英语课程已开放，数据技能路线逐步建设。</p></div><a class="origin" href="https://learn.light-year.space/"><span data-en="Open learning space">进入学习空间</span><span aria-hidden="true">↗</span></a></div>
+      <div class="section-head"><h2 id="learning-heading"><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Learning library" data-zh="学习空间">Learning library</span></h2></div>
+      <div class="author"><div><h3 data-en="On my desk" data-zh="我的书桌">On my desk</h3><p data-en="From Japanese listening practice to my notes on statistics and data analysis." data-zh="从日语听力练习，到统计学笔记与数据分析。">From Japanese listening practice to my notes on statistics and data analysis.</p></div><a class="origin" href="https://learn.light-year.space/"><span data-en="Open learning space" data-zh="进入学习空间">Open learning space</span><span aria-hidden="true">↗</span></a></div>
     </section>
 
   </main>
   <footer class="wrap">
     <span>© <span id="year">2026</span> Isaac Cheney</span>
     <div>
-      <a id="about" href="/about/" data-en="About me">关于我</a>
+      <a href="https://career.light-year.space/" data-en="Career compass" data-zh="远航">Career compass</a>
+      <a id="about" href="/about/" data-en="About me" data-zh="关于我">About me</a>
       <a href="/atom.xml"><svg aria-hidden="true"><use href="#rss"/></svg>RSS</a>
       <a href="https://github.com/Ernst-Chairy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
     </div>
@@ -211,14 +226,14 @@
 
   <dialog id="finder" aria-labelledby="find-title">
     <div class="find-head">
-      <h2 id="find-title" data-en="Search the site">站内搜索</h2>
-      <button class="icon" id="dismiss" aria-label="关闭搜索" data-label-en="Close search">
+      <h2 id="find-title" data-en="Search the site" data-zh="站内搜索">Search the site</h2>
+      <button class="icon" id="dismiss" aria-label="Close search" data-label-en="Close search" data-label-zh="关闭搜索">
         <svg aria-hidden="true"><use href="#close"/></svg>
       </button>
     </div>
     <label class="input-row">
       <svg aria-hidden="true"><use href="#search"/></svg>
-      <input type="search" id="query" aria-labelledby="find-title" placeholder="输入关键词，例如「光年」" autofocus autocomplete="off">
+      <input type="search" id="query" aria-labelledby="find-title" placeholder="Search the site" autofocus autocomplete="off">
     </label>
     <p id="summary" role="status"></p>
     <div id="matches"></div>

@@ -56,7 +56,8 @@ try:
     assert len(set(page.locator(".journal-picture img").evaluate_all("(images)=>images.map(i=>i.getAttribute('src'))")))==len(blog_posts)
     for series in ("observations","fusheng"):
         path=f"/blog/{series}/"
-        page.goto(url+"/blog/")
+        # Start the Chinese leg from its explicit native edition.
+        page.goto(url+"/blog/zh/")
         page.locator(f'.blog-header nav a[href="{path}"]').click()
         page.wait_for_url("**"+path)
         posts=[p for p in catalog if p.get("series")==series]
@@ -122,7 +123,7 @@ try:
             assert page.locator(".volume-back").get_attribute("href")==index["url"]
             page.locator(".volume-back").click()
             page.wait_for_url("**"+index["url"])
-    page.goto(url+"/blog/")
+    page.goto(url+"/blog/zh/")
     for width in (1024,1440):
         page.set_viewport_size({"width":width,"height":900})
         first_top=page.locator(".journal-card:visible").first.bounding_box()["y"]
@@ -134,7 +135,7 @@ try:
     assert nav.count()==4
     assert nav.nth(1).inner_text()=="博客"
     assert set(page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))"))=={p["url"] for p in blog_posts}
-    assert nav.evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==["https://www.light-year.space/","/blog/","/blog/observations/","/blog/fusheng/"]
+    assert nav.evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==["https://www.light-year.space/zh/","/blog/","/blog/observations/","/blog/fusheng/"]
     assert page.locator("#blog-date").count()==0
     assert page.locator(".search-combined #blog-topic").count()==1
     initial=page.locator(".journal-card .journal-details h2 a").all_text_contents()
@@ -159,7 +160,7 @@ try:
     page.wait_for_url("**/blog/?date=2025")
     assert "2025" in page.locator("#search-status").inner_text()
     assert page.locator(".journal-card:visible").count()==sum((p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2025") for p in blog_posts)
-    page.goto(url+"/blog/")
+    page.goto(url+"/blog/zh/")
     page.locator("#blog-search").fill("no-such-post-test-987654")
     assert page.locator(".journal-card:visible").count()==0
     page.locator("#blog-search").fill("Sun Yat-sen")
@@ -358,9 +359,8 @@ try:
                 image=page.locator(".about-portrait img")
                 assert image.is_visible() and image.evaluate("(img)=>img.complete && img.naturalWidth===960 && img.naturalHeight===960")
     page.set_viewport_size({"width":390,"height":844})
-    page.goto(url+"/universe/")
-    page.evaluate("localStorage.setItem('light-year.language','zh-CN')")
-    page.reload()
+    page.goto(url+"/universe/zh/")
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
     assert page.locator(".atlas-tile").count()==6
     assert page.locator(".world-card").count()==0
     page.locator('a.atlas-tile[href="/universe/planets/"]').click()
@@ -545,12 +545,12 @@ try:
     assert page.locator('.project[href="https://universe.light-year.space/"]').count()==1
     assert page.locator('.project[href="https://epoch.light-year.space/"]').count()==1
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
-    finance_selector = '.project[href="https://finance.light-year.space/"]'
+    finance_selector = '.project[href^="https://finance.light-year.space/"]'
     assert page.locator(finance_selector).count()==1
     assert page.locator(finance_selector+' img').evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
     page.locator('#open-search').click()
     page.locator('#query').fill('债券')
-    assert page.locator('#matches a[href="https://finance.light-year.space/"]').count()==1
+    assert page.locator('#matches a[href="https://finance.light-year.space/zh/"]').count()==1
     page.locator('#dismiss').click()
     page.locator('#language').click()
     page.locator('#open-search').click()
@@ -560,7 +560,8 @@ try:
     for project_path in ('/','/projects/'):
         page.goto(url+project_path)
         assert page.locator(finance_selector).count()==1
-        assert page.locator('.project').count()==3
+        assert page.locator('.project').count()==4
+        assert page.locator('.project[href="https://atlas.light-year.space/"]').count()==1
         if page.locator('html').get_attribute('lang')!='en':
             page.locator('#language' if project_path=='/' else '#blog-language').click()
         assert 'Market Atlas' in page.locator(finance_selector).inner_text()
@@ -568,7 +569,10 @@ try:
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,project_path)
             count=page.locator(".projects").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-            assert count==(1 if width==390 else 2 if width==820 else 3),(width,project_path,count)
+            if project_path=='/':
+                assert count==(1 if width==390 else 2 if width==820 else 3),(width,project_path,count)
+            else:
+                assert page.locator('.projects .project').first.evaluate("e=>getComputedStyle(e).display")==('flex' if width==390 else 'grid')
             card=page.locator(finance_selector)
             card.scroll_into_view_if_needed()
             assert card.locator('img').evaluate("(img)=>img.decode().then(()=>img.naturalWidth===718)")
@@ -577,13 +581,13 @@ try:
                 page.locator(".projects").screenshot(path=str(out/f"finance-project-{'home' if project_path=='/' else 'catalogue'}-{width}.png"),animations="disabled")
     page.goto(url+"/")
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
-    assert page.locator('nav a[href="https://learn.light-year.space/"]').count()==1
+    assert page.locator('a[href="https://learn.light-year.space/zh/"]').count()>=1
     assert page.locator('a[href="/archives/"]').count()==0
-    assert page.locator('nav a[href="/about/"]').count()==1
+    assert page.locator('nav a[href="/zh/about/"]').count()==1
     assert page.locator("#about-heading").count()==0
-    page.goto(url+"/about/")
+    page.goto(url+"/zh/about/")
     assert page.locator("#about-title").is_visible()
-    entry=page.locator('.about-atlas[href="https://atlas.light-year.space/"]')
+    entry=page.locator('.about-atlas[href="https://atlas.light-year.space/zh/"]')
     assert entry.count()==1 and entry.is_visible()
     assert entry.locator("img").evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
     assert page.locator("#world-title").inner_text() in ("万国图志","Lost Land Atlas")
@@ -596,7 +600,7 @@ try:
     page.locator("#blog-language").click()
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
-    page.goto(url+"/learn/")
+    page.goto(url+"/learn/zh/")
     assert page.locator(".course-card[data-status=available]").count()==8
     cover=page.locator(".study-cover img")
     assert cover.is_visible() and cover.evaluate("(img)=>img.complete && img.naturalWidth===718 && img.naturalHeight===356")
@@ -913,7 +917,7 @@ try:
             page.set_viewport_size({"width":width,"height":900})
             page.locator("#sch-task").scroll_into_view_if_needed()
             page.screenshot(path=str(out/f"japanese-schedule-drill-{width}.png"),animations="disabled")
-    page.goto(url+"/learn/")
+    page.goto(url+"/learn/zh/")
     assert page.locator("#open-english").get_attribute("href")=="/learn/english/"
     page.locator("#open-english").click()
     page.wait_for_url("**/learn/english/")
@@ -979,7 +983,7 @@ try:
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     page.set_viewport_size({"width":1440,"height":900})
-    assert page.locator('nav a[href="https://career.light-year.space/"]').is_visible()
+    assert page.locator('footer a[href="https://career.light-year.space/"]').is_visible()
     page.goto(url+"/career/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".path").count()==4
