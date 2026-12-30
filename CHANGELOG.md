@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Victoria Epoch: Meiji land tax
+
+- Add the bilingual Meiji land-tax dossier and two canonical chronicle records using Japanese archival and contemporary documents; separate statutory assessment, fiscal liquidity and illustrative household cash-flow risk. Preserve existing records and bookmarks.
+
 ## 2026-12-30 — Excel practice workbooks
 
 - Added original offline Excel practice/reference workbooks using the existing fictional ledger; editable formulas, independent cached checks, explicit download paths, bilingual instructions and an independent regional reconciliation.
