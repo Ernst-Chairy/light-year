@@ -4,3 +4,6 @@ Build and independently verify the lessons with `python scripts/build_excel.py` 
 
 ## Offline workbook pair
 The two generated XLSX files reuse the exact same source CSVs. Practice contains blank answer grids; Reference includes editable formulas, cached independent calculations, reviewed exclusions and a chart. The workbook intentionally does not prebuild a PivotTable or automatically reselect changed populations. Install `excel-src/requirements.txt` and run `python scripts/build_excel_workbooks.py` (or `--check`). The reader verifies both formula and cached result views; native desktop Excel execution is not claimed.
+
+## Learning resource guide
+The independent `/learn/excel/resources/` room connects short Chinese videos and illustrated Excel Easy tutorials to four original practice stages, starting with a thirty-minute session. Microsoft Support is retained only as an optional syntax reference. External examples and files are not copied or hosted here. The original workbooks and their calculations are unchanged.

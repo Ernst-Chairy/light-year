@@ -114,7 +114,7 @@ function englishPath(pathname) {
 }
 
 // Explicit spreadsheet lessons and fictional CSV downloads.
-const excelPages=new Set(["/excel/","/excel/cleaning/","/excel/analysis/"]);
+const excelPages=new Set(["/excel/","/excel/cleaning/","/excel/analysis/","/excel/resources/"]);
 const excelAssets=new Set(["/excel/course.css","/excel/course.js","/excel/files/orders.csv","/excel/files/products.csv","/excel/files/commercial-excel-practice.xlsx","/excel/files/commercial-excel-reference.xlsx"]);
 function excelPath(pathname){
   const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
