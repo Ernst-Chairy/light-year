@@ -115,7 +115,7 @@
     path: link.getAttribute('href'),
     title: copy($('h3', link)),
     tag: link.dataset.destination ? {zh:'互动探索',en:'Explore'} : {zh:'个人项目',en:'Project'},
-    terms: ({harbor:'游戏 模拟 经营 game strategy',postcards:'照片 邮戳 postcard photo',orrery:'天文 宇宙 太空 planets astronomy'})[link.dataset.destination],
+    terms: link.dataset.terms || ({harbor:'游戏 模拟 经营 game strategy',postcards:'照片 邮戳 postcard photo',orrery:'天文 宇宙 太空 planets astronomy'})[link.dataset.destination],
     desc: copy($('p', link)),
     image: $('img', link).getAttribute('src'),
     external: link.target === '_blank'

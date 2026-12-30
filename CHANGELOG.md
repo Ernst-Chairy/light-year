@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Market Atlas project discovery
+
+- Link the HTTPS Market Atlas from the portal and project catalogue; add bilingual project search, original vector artwork and responsive three-card layouts. No DNS or authentication changes.
+
 ## 2026-12-30 — Chronicle: Lessons by Lamplight
 
 - Insert the ninth bilingual chapter on 26 February 1900, with original art and an education-decree historical note. Preserve existing chapter bodies and permanent links; update the continuity index and adjacent links.

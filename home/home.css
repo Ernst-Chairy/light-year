@@ -125,7 +125,11 @@ h3 { font-weight: 550; font-size: 1.53rem; line-height: 1.4; transition: color .
 .post:hover h3, .project:hover h3, .origin:hover { color: var(--gold) }
 .post p, .author p, .project p { text-wrap: pretty; font-size: 1rem; line-height: 1.84; color: var(--muted); margin-top: 8px }
 
-.projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.projects { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+@media (min-width: 761px) and (max-width: 1049px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .projects > .project:last-child:nth-child(odd) { grid-column: 1 / -1 }
+}
 .project { display: flex; align-items: flex-end; min-height: clamp(265px, 20vw, 360px); isolation: isolate }
 .project img, .project::before { position: absolute; inset: 0; z-index: -2 }
 .project::before { content: ""; background: linear-gradient(0deg, #040916f7, #060c1cb8 35%, transparent 87%); z-index: -1 }

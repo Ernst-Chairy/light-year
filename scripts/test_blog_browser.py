@@ -466,6 +466,39 @@ try:
     page.goto(url+"/")
     assert page.locator('.project[href="https://universe.light-year.space/"]').count()==1
     assert page.locator('.project[href="https://epoch.light-year.space/"]').count()==1
+    if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
+    finance_selector = '.project[href="https://finance.light-year.space/"]'
+    assert page.locator(finance_selector).count()==1
+    assert page.locator(finance_selector+' img').evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
+    page.locator('#open-search').click()
+    page.locator('#query').fill('债券')
+    assert page.locator('#matches a[href="https://finance.light-year.space/"]').count()==1
+    page.locator('#dismiss').click()
+    page.locator('#language').click()
+    page.locator('#open-search').click()
+    page.locator('#query').fill('derivatives')
+    assert "Market Atlas" in page.locator('#matches a[href="https://finance.light-year.space/"]').inner_text()
+    page.locator('#dismiss').click()
+    for project_path in ('/','/projects/'):
+        page.goto(url+project_path)
+        assert page.locator(finance_selector).count()==1
+        assert page.locator('.project').count()==3
+        if page.locator('html').get_attribute('lang')!='en':
+            page.locator('#language' if project_path=='/' else '#blog-language').click()
+        assert 'Market Atlas' in page.locator(finance_selector).inner_text()
+        for width in (390,820,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,project_path)
+            count=page.locator(".projects").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
+            assert count==(1 if width==390 else 2 if width==820 else 3),(width,project_path,count)
+            card=page.locator(finance_selector)
+            card.scroll_into_view_if_needed()
+            assert card.locator('img').evaluate("(img)=>img.decode().then(()=>img.naturalWidth===718)")
+            if os.environ.get("NONLIFE_SCREENSHOTS"):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                page.locator(".projects").screenshot(path=str(out/f"finance-project-{'home' if project_path=='/' else 'catalogue'}-{width}.png"),animations="disabled")
+    page.goto(url+"/")
+    if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
     assert page.locator('nav a[href="https://learn.light-year.space/"]').count()==1
     assert page.locator('a[href="/archives/"]').count()==0
     assert page.locator('nav a[href="/about/"]').count()==1
