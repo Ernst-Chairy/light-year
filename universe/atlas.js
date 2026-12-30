@@ -155,3 +155,31 @@ bindFilter(".history-filter",".history-entry",["history","destination"]);
   get("language").addEventListener("click",language);
   language();restore();
 })();
+
+// Idealised water mass ledger: fixed throughput, independently chosen scenario.
+(() => {
+  const get = id => document.getElementById(id);
+  const crew = get("water-crew"), days = get("water-days"), rate = get("water-rate");
+  if (!crew || !days || !rate) return;
+  const n = v => v.toLocaleString("en-US", {maximumFractionDigits:1});
+  function update() {
+    const c = Number(crew.value), d = Number(days.value), r = Number(rate.value);
+    const daily = c*4, volume = daily*d;
+    get("water-crew-value").textContent = c;
+    get("water-days-value").textContent = d;
+    get("water-daily").textContent = n(daily)+" L/day";
+    get("water-total").textContent = n(volume)+" L";
+    get("water-recovered").textContent = n(volume*r/100)+" L";
+    get("water-makeup").textContent = n(volume*(100-r)/100)+" L";
+    get("water-recovered-bar").style.width = r+"%";
+    get("water-loss-bar").style.width = (100-r)+"%";
+    document.querySelectorAll("#water-data tbody tr").forEach(row => {
+      row.cells[1].textContent = n(volume*(100-Number(row.dataset.rate))/100);
+    });
+  }
+  crew.addEventListener("input", update);
+  days.addEventListener("input", update);
+  rate.addEventListener("change", update);
+  get("water-reset").addEventListener("click", () => {crew.value=4;days.value=180;rate.value=98;update()});
+  update();
+})();

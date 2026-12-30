@@ -166,6 +166,13 @@
       "source": "settlement-environments.fragment"
     },
     {
+      "slug": "settlement/water-loop",
+      "zh": "水循环与生命维持",
+      "en": "Water recovery and life support",
+      "parent": "settlement",
+      "source": "settlement-water-loop.fragment"
+    },
+    {
       "slug": "sources",
       "zh": "资料与编辑说明",
       "en": "Sources and editorial notes",
@@ -252,6 +259,7 @@
     "habitat-data": "settlement/environments",
     "sources": "sources",
     "ocean-worlds": "worlds/ocean-worlds",
-    "energy-balance": "planets/energy-balance"
+    "energy-balance": "planets/energy-balance",
+    "water-loop": "settlement/water-loop"
   }
 }

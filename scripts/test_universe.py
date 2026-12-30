@@ -74,6 +74,14 @@ for key,irradiance,albedo,absorption,temperature in rows:
     absorbed=float(irradiance)*(1-float(albedo))/4
     assert abs(absorbed-float(absorption))<0.051,key
     assert abs((absorbed/5.670374419e-8)**.25-float(temperature))<0.051,key
+assert "/universe/settlement/water-loop/" in audits["settlement"].hrefs
+water = (ROOT/"universe-src/settlement-water-loop.fragment").read_text()
+water_rows = re.findall(r'<tr data-rate="(\d+)"><th scope="row">\d+%</th><td>([\d,.]+)</td>',water)
+assert len(water_rows)==4,water_rows
+for rate,loss in water_rows:
+    assert abs(4*4*180*(100-int(rate))/100-float(loss.replace(",","")))<1e-9
+assert "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/" in audits["settlement/water-loop"].hrefs
+assert "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/" in audits["settlement/water-loop"].hrefs
 all_links=set(href for a in audits.values() for href in a.hrefs if href.startswith("https://") and "light-year.space" not in href)
 assert len(all_links)>=92,len(all_links)
 print(f"Solar Atlas: {len(pages)+1} independently addressable pages including light-time, {len(old_anchors)} bookmark IDs, all preserved feature counts, {len(all_links)} external references.")
