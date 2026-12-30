@@ -22,6 +22,21 @@ try:
     all_catalog=json.loads((root/"blog/posts.json").read_text())["posts"]
     catalog=[p for p in all_catalog if not p.get("revision_pending")]
     revisions=[p for p in all_catalog if p.get("revision_pending")]
+    # Validate the current historical sequence rather than hard-coding neighbours or
+    # chapter numbers, since new chapters are intentionally inserted between old ones.
+    chronicle=sorted((q for q in catalog if q.get("series")=="fusheng" and not q.get("volume_index")),key=lambda q:(q["volume"],q["chapter"]))
+    def edition_path(q,locale):
+        return q["url"]+("en/" if locale=="en" and q.get("translations",{}).get("en") else "")
+    def assert_chronicle_neighbors(entry,locale):
+        i=chronicle.index(entry)
+        expected=[edition_path(chronicle[j],locale) for j in (i-1,i+1) if 0<=j<len(chronicle)]
+        actual=page.locator(".article-adjacent a[data-zh-href]:not(.article-volume-index)").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))")
+        assert actual==expected,(entry["url"],locale,expected,actual)
+        assert page.locator(".article-adjacent a.article-volume-index").count()==1
+    def chapter(slug):
+        return next(q for q in chronicle if q["url"].endswith("/"+slug+"/"))
+    def assert_prefix(slug):
+        assert page.locator(".literary-prefix").inner_text().strip()==chapter(slug)["title"].split("｜",1)[0].strip()
     blog_posts=[p for p in catalog if not p.get("series")]
     routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/career/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
     for path in routes:
@@ -30,6 +45,9 @@ try:
         if path.startswith(("/archives/","/tags/")):
             page.wait_for_url("**/blog/**")
         page.locator("body").wait_for(state="visible")
+        matches=[q for q in chronicle if path in (q["url"],edition_path(q,"en"))]
+        if matches:
+            assert_chronicle_neighbors(matches[0],"en" if path.endswith("/en/") else "zh-CN")
     page.goto(url+"/blog/")
     if page.locator("html").get_attribute("lang")=="en": page.locator("#blog-language").click()
     assert page.locator(".journal-card").count()==len(blog_posts)
@@ -185,7 +203,7 @@ try:
     assert page.locator(".article-body").get_attribute("lang")=="en"
     assert "The north wind came slantwise" in page.locator(".article-body").inner_text()
     page.goto(url+"/2026/12/30/fusheng-1900-the-measure-of-water/")
-    assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第七章")
+    assert_prefix("fusheng-1900-the-measure-of-water")
     assert "画完了" in page.locator(".article-body").inner_text()
     assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1400 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
     for width in (320,390,1440):
@@ -195,15 +213,13 @@ try:
     page.wait_for_url("**/fusheng-1900-the-measure-of-water/en/")
     assert page.locator(".article-body").get_attribute("lang")=="en"
     assert "Lu smiled and set down his pen." in page.locator(".article-body").inner_text()
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-a-boat-of-paper"]').count()==1
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-unwritten-pledge"]').count()==1
-    page.locator('.article-adjacent a[href*="fusheng-1900-a-boat-of-paper"]').click()
-    page.wait_for_url("**/fusheng-1900-a-boat-of-paper/en/")
+    assert_chronicle_neighbors(chapter("fusheng-1900-the-measure-of-water"),"en")
+    # Visit a known article independently of future historical insertions.
+    page.goto(url+edition_path(chapter("fusheng-1900-a-boat-of-paper"),"en"))
     assert page.locator(".article-body").get_attribute("lang")=="en"
     assert "The Two Cities" in page.locator(".article-body").inner_text()
     assert "let those spaces remain white" in page.locator(".article-body").inner_text()
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-measure-of-water"]').count()==1
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-lessons-by-lamplight"]').count()==1
+    assert_chronicle_neighbors(chapter("fusheng-1900-a-boat-of-paper"),"en")
     for language in ("en","zh-CN"):
         assert page.locator(".article-body").get_attribute("lang")==language
         assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1400 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
@@ -219,14 +235,12 @@ try:
         if language=="en":
             page.wait_for_url("**/fusheng-1900-a-boat-of-paper/")
             assert "江边" in page.locator(".article-body").inner_text()
-            assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第八章")
+            assert_prefix("fusheng-1900-a-boat-of-paper")
         else:
             page.wait_for_url("**/fusheng-1900-a-boat-of-paper/en/")
-    page.locator('.article-adjacent a[href*="fusheng-1900-lessons-by-lamplight"]').click()
-    page.wait_for_url("**/fusheng-1900-lessons-by-lamplight/en/")
+    page.goto(url+edition_path(chapter("fusheng-1900-lessons-by-lamplight"),"en"))
     assert "A sentence, it seemed, needed two people to finish it." in page.locator(".article-body").inner_text()
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-a-boat-of-paper"]').count()==1
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-old-world"]').count()==1
+    assert_chronicle_neighbors(chapter("fusheng-1900-lessons-by-lamplight"),"en")
     for language in ("en","zh-CN"):
         assert page.locator(".article-body").get_attribute("lang")==language
         assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1400 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
@@ -242,9 +256,36 @@ try:
         if language=="en":
             page.wait_for_url("**/fusheng-1900-lessons-by-lamplight/")
             assert "他蘸了墨" in page.locator(".article-body").inner_text()
-            assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第九章")
+            assert_prefix("fusheng-1900-lessons-by-lamplight")
         else:
             page.wait_for_url("**/fusheng-1900-lessons-by-lamplight/en/")
+    entry=chapter("fusheng-1900-beyond-the-map")
+    page.goto(url+edition_path(entry,"en"))
+    assert "A sea of paper" in page.locator(".article-body").inner_text()
+    assert "Being somewhere far away shouldn't make me his property." in page.locator(".article-body").inner_text()
+    for language in ("en","zh-CN"):
+        assert page.locator(".article-body").get_attribute("lang")==language
+        assert_chronicle_neighbors(entry,language)
+        assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1440 && img.naturalHeight===960 && getComputedStyle(img).objectFit==='contain'")
+        assert page.locator(".article-body").evaluate("(e)=>getComputedStyle(e).color")=="rgb(232, 232, 231)"
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,language,"Beyond the Map")
+            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=str(out/f"fusheng-map-{language}-{width}.png"),animations="disabled")
+        page.locator("#blog-language").click()
+        target=edition_path(entry,"zh-CN" if language=="en" else "en")
+        page.wait_for_url("**"+target)
+        if language=="en":
+            assert_prefix("fusheng-1900-beyond-the-map")
+            assert "就成了他的东西" in page.locator(".article-body").inner_text()
+    # Actually navigate the next chapter in the current reading sequence.
+    next_chapter=chronicle[chronicle.index(entry)+1]
+    page.locator(f'.article-adjacent a[href="{edition_path(next_chapter,"en")}"]').click()
+    page.wait_for_url("**"+edition_path(next_chapter,"en"))
+    assert_chronicle_neighbors(next_chapter,"en")
     page.goto(url+"/2026/12/29/the-city-and-fifteen-minutes/en/")
     assert page.locator(".article-body").get_attribute("lang")=="en"
     page.locator("#ride-demand").fill("125")
