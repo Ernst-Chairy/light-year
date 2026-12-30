@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Chronicle chapter ten, Beyond the Map, inserts a bilingual early March 1900 episode about the China–Mexico treaty news, an imagined carpenter’s journey, and the limits of written guarantees, with new historical-fiction art and source notes. Earlier permanent paths and prose remain intact.
+
 - 2026-12-30: Add three independently verified TCL finance graduate tracks (Latin America, Middle East and Africa, Asia Pacific); distinguish required travel or assignment willingness from guaranteed relocation.
 
 - 2026-12-30: Share the static Learn shell across Excel, project management and SQL without changing generated course bytes. Fingerprint portal entry asset URLs by content to avoid stale controller versions after deploy.

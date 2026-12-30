@@ -275,12 +275,12 @@
       }
     },
     {
-      "title": "浮生录 · 第十章｜十二条与一方御玺",
+      "title": "浮生录 · 第十一章｜十二条与一方御玺",
       "url": "/2026/12/29/fusheng-1900-the-old-world/",
       "source": "blog/content/fusheng-1900-the-old-world.html",
       "date": "2026-12-29",
       "published": "2026-12-29T06:00:00+08:00",
-      "updated": "2026-12-30T11:06:04+08:00",
+      "updated": "2026-12-30T15:35:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -288,7 +288,7 @@
       ],
       "series": "fusheng",
       "historical_period": "1900-12-24",
-      "chapter": 10,
+      "chapter": 11,
       "cover": "/blog/media/fusheng-opening-v2.webp",
       "summary_zh": "1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。",
       "summary_en": "On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform.",
@@ -298,7 +298,7 @@
       "story_order": "1900-12-24:01",
       "translations": {
         "en": {
-          "title": "Chronicle of Mortal Lives · Chapter 10 | Twelve Demands and an Imperial Seal",
+          "title": "Chronicle of Mortal Lives · Chapter 11 | Twelve Demands and an Imperial Seal",
           "source": "blog/content/en/fusheng-1900-the-old-world.html",
           "historical_period": "24 December 1900"
         }
@@ -360,12 +360,12 @@
       }
     },
     {
-      "title": "浮生录 · 第十一章｜十七年之约",
+      "title": "浮生录 · 第十二章｜十七年之约",
       "url": "/2026/12/29/fusheng-1901-seventeen-years/",
       "source": "blog/content/fusheng-1901-seventeen-years.html",
       "date": "2026-12-29",
       "published": "2026-12-29T07:07:26+08:00",
-      "updated": "2026-12-30T11:06:04+08:00",
+      "updated": "2026-12-30T15:35:00+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -373,7 +373,7 @@
       ],
       "series": "fusheng",
       "volume": 1,
-      "chapter": 11,
+      "chapter": 12,
       "historical_period": "1901 年初至夏末",
       "cover": "/blog/media/fusheng-seventeen-years-v2.webp",
       "summary_zh": "西安行在发出变法上谕，江楚会奏提出一条漫长的育才之路。北京的陆衡与江宁的顾怀璧、程令仪，在书卷、账册和一间待开的学塾之间，试着理解未来的中国需要怎样的人。",
@@ -383,7 +383,7 @@
       "story_order": "1901-01-29:01",
       "translations": {
         "en": {
-          "title": "Chronicle of Mortal Lives · Chapter 11 | A Promise of Seventeen Years",
+          "title": "Chronicle of Mortal Lives · Chapter 12 | A Promise of Seventeen Years",
           "source": "blog/content/en/fusheng-1901-seventeen-years.html",
           "historical_period": "Early 1901 to late summer"
         }
@@ -686,6 +686,36 @@
           "title": "Chronicle of Mortal Lives · Chapter 9 | Lessons by Lamplight",
           "source": "blog/content/en/fusheng-1900-lessons-by-lamplight.html",
           "historical_period": "26 February 1900 · Jiangning"
+        }
+      }
+    },
+    {
+      "title": "浮生录 · 第十章｜地图以外",
+      "url": "/2026/12/30/fusheng-1900-beyond-the-map/",
+      "source": "blog/content/fusheng-1900-beyond-the-map.html",
+      "date": "2026-12-30",
+      "published": "2026-12-30T15:35:00+08:00",
+      "updated": "2026-12-30T15:35:00+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "History",
+        "Culture"
+      ],
+      "series": "fusheng",
+      "volume": 1,
+      "chapter": 10,
+      "story_order": "1900-03-06:01",
+      "historical_period": "1900 年 3 月 6 日 · 北京",
+      "cover": "/blog/media/fusheng-1900-beyond-the-map.webp",
+      "summary_zh": "中墨议约的消息传到京师，一个木匠来寻陌生国土。旧地图之外，还有他想亲自选择的路。",
+      "summary_en": "News of the China–Mexico treaty reaches a Peking bookshop, where a carpenter is looking for a country he has never seen. Beyond the paper sea lies a journey he means to choose for himself.",
+      "cover_caption_zh": "《地图以外》 · 原创 AI 历史文学插画：虚构书铺、人物及舆图构想，非历史照片或地图史料。",
+      "cover_caption_en": "Beyond the Map · Original AI historical-fiction illustration of an imagined bookshop, characters and map, not an archival photograph or historical cartographic source.",
+      "translations": {
+        "en": {
+          "title": "Chronicle of Mortal Lives · Chapter 10 | Beyond the Map",
+          "source": "blog/content/en/fusheng-1900-beyond-the-map.html",
+          "historical_period": "6 March 1900 · Peking"
         }
       }
     }
