@@ -40,6 +40,9 @@ with sync_playwright() as p:
                 page.set_viewport_size({'width':width,'height':900})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(host,lang,width)
                 assert page.locator('h1').first.is_visible()
+                if host=='epoch':
+                    assert page.locator('.epoch-era-tile>.eyebrow').first.is_visible()
+                    assert page.locator('.epoch-era-tile>.eyebrow').count()==6
                 if width in (390,1440):
                     page.screenshot(path=OUT/f'museum-{host}-{width}-{lang}.png',full_page=True,animations='disabled')
             if host=='journal':

@@ -423,3 +423,18 @@ html:lang(zh) body[data-gateway] :is(.atlas-gateway h1,.hero h1,.journal-intro h
  @keyframes exhibit-arrive{from{opacity:.5;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
  body[data-gateway] :is(.epoch-era-tile,.atlas-tile,.course-link,.path .source,.journal-picture img){transition:background .25s,color .25s,transform .35s}
 }
+/* Period dates are meaningful information, not decorative eyebrow labels. */
+body[data-gateway="epoch"] #periods .epoch-era-tile>.eyebrow{display:block}
+@media(max-width:760px){
+ body[data-gateway="epoch"] .mast nav{display:flex;justify-content:space-between;gap:0 .5rem;flex-wrap:wrap}
+ body[data-gateway="epoch"] .mast nav a{min-height:40px;font-size:.75rem}
+ body[data-gateway="epoch"] .epoch-gateway-copy{padding:16px}
+ body[data-gateway="epoch"] .epoch-gateway h1{font-size:clamp(2.65rem,10vw,3.6rem)}
+ body[data-gateway="epoch"] .epoch-gateway .period{padding-bottom:6px}
+ body[data-gateway="epoch"] .epoch-gateway .lead{font-size:.88rem;line-height:1.5}
+ body[data-gateway="epoch"] .epoch-gateway .action,body[data-gateway="epoch"] .epoch-secondary{font-size:.8rem}
+ body[data-gateway="epoch"] .epoch-cover-image img{height:clamp(112px,35vw,200px)}
+ body[data-gateway="epoch"] #periods{padding-top:24px}
+ body[data-gateway="epoch"] #periods h2{font-size:2.3rem}
+ body[data-gateway="epoch"] .epoch-directory{margin-top:14px}
+}
