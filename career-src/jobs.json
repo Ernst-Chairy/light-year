@@ -1575,5 +1575,58 @@
     "SQL/Python (preferred)",
     "Inventory metrics"
   ]
+},
+{
+  "id": "cngr-finance-management-trainee-2027",
+  "company": [
+    "中伟新材料（CNGR）",
+    "CNGR Advanced Material"
+  ],
+  "title": [
+    "财务管理类管培生（2027届；国内或海外基地）",
+    "Finance management trainee (2027; domestic or overseas bases)"
+  ],
+  "category": "overseas",
+  "status": "open",
+  "checked": "2026-12-30T09:47:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "雇主详情未列独立截止；四川农大招聘表的2027-03-01仅为该校公告期限",
+    "No closing date on the employer’s specific listing; 1 March 2027 is only the Sichuan Agricultural University posting window"
+  ],
+  "location": [
+    "长沙、贵阳、钦州、铜仁、印度尼西亚；官网地点字段另列韩国，正文未明确韩国具体安排",
+    "Changsha, Guiyang, Qinzhou, Tongren and Indonesia; the portal also lists Korea in its location field, without details in the role description"
+  ],
+  "degree": [
+    "2027届本科及以上；财务管理、会计、审计、ACCA、金融学类、经济学类、管理科学与工程、国际经济与贸易；具体毕业时间窗口未披露",
+    "2027 bachelor's degree or above in financial management, accounting, audit, ACCA, finance, economics, management science and engineering, or international economics and trade; exact graduation window not stated"
+  ],
+  "work": [
+    "总部及产业基地财务培养：核算、报表、税务、成本与费用控制、财务流程和内控系统优化。",
+    "Finance training for headquarters and industrial bases: accounting, financial statements, tax, cost and expense control, and improvements to financial processes and internal controls."
+  ],
+  "requirements": [
+    "熟练使用Excel、Word；责任心、主动沟通与表达。财务实习或校园组织经验、掌握英语或印尼语等外语优先。贵州大学同期企业岗位公告另写硕士优先，并非官网硬性门槛。",
+    "Proficient Excel and Word; ownership, communication and initiative. Relevant internships or campus organisation experience and foreign-language fluency (e.g. English or Indonesian) are preferred. The October employer posting at Guizhou University separately prefers master's graduates; the current employer page does not make that mandatory."
+  ],
+  "caveat": [
+    "海外基地是实际列明的可选工作地点，不保证海外定岗；官网地点字段含韩国，但岗位正文只明确印度尼西亚等。确认学籍及毕业日期、具体专业、海外基地和派驻时长、直接聘用主体、签证与出入境安排。另一个上海财务岗位要求硕士，不混入本岗。",
+    "An overseas base is an explicit location option, not a guaranteed assignment. Korea appears in the listing header but Indonesia is the overseas country specified in the role body. Confirm graduation eligibility, major, base and assignment duration, employing entity, visa and travel arrangements. A separate Shanghai finance role requires a master's degree and is not included here."
+  ],
+  "url": "https://wecruit.hotjob.cn/SU61ebbdfdbef57c632beecbc5/pb/posDetail.html?postId=6a7ed86c43154813049b6526&postType=campus",
+  "evidence": "https://gzu.bysjy.com.cn/detail/job?career_id=708492&id=2594542",
+  "evidence_note": [
+    "2026-12-30实际打开雇主独立职位，标题与职责完整，2026-09-03更新，本科及以上，实见「立即投递」。贵州大学2026-10-23同名企业公告补充硕士优先与2–3轮面试；四川农大招聘表另有同名国内岗位，非全球统一截止。未提交申请。",
+    "On 30 Dec 2026, the live employer detail rendered the title, full duties, update date 3 Sep 2026, bachelor's minimum and Apply button. Guizhou University's 23 Oct employer posting adds a master's preference and two to three interview rounds; the similarly titled Sichuan Agricultural University domestic listing does not establish a global deadline. No application submitted."
+  ],
+  "skills": [
+    "Excel",
+    "Financial reporting",
+    "Cost control",
+    "Tax basics",
+    "Internal controls",
+    "English or Indonesian (preferred)"
+  ]
 }
 ]
