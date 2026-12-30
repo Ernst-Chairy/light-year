@@ -583,6 +583,16 @@ try:
     assert page.locator("#about-heading").count()==0
     page.goto(url+"/about/")
     assert page.locator("#about-title").is_visible()
+    entry=page.locator('.about-atlas[href="https://atlas.light-year.space/"]')
+    assert entry.count()==1 and entry.is_visible()
+    assert entry.locator("img").evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
+    assert page.locator("#world-title").inner_text() in ("万国图志","Lost Land Atlas")
+    for width in (390,820,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),width
+        if os.environ.get("NONLIFE_SCREENSHOTS"):
+            entry.screenshot(path=str(Path(os.environ["NONLIFE_SCREENSHOTS"])/f"about-atlas-{width}.png"))
+
     page.locator("#blog-language").click()
     assert page.locator("html").get_attribute("lang")=="en"
     page.locator("#blog-language").click()
