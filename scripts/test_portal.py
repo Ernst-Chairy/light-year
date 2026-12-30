@@ -106,12 +106,16 @@ def check_motion(browser):
     tablet.wait_for_function("window.scrollY > 100")
     tablet.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
     tablet.set_viewport_size({'width':820,'height':850})
-    tablet.evaluate("scrollTo({top:0,behavior:'instant'})")
-    tablet.wait_for_timeout(180)
-    for frame,offset in enumerate(range(0,865,96)):
-        tablet.evaluate("(offset)=>scrollTo({top:offset,behavior:'instant'})",offset)
-        tablet.wait_for_timeout(100)
+    tablet.goto("https://www.light-year.space/zh/")
+    tablet.evaluate("scrollTo({top:Math.round(document.querySelector('#explore').getBoundingClientRect().top+scrollY-100),behavior:'instant'})")
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.meteorActive==='true'")
+    count=int(tablet.locator('#night-atmosphere').get_attribute('data-meteor-count'))
+    # Record the actual changing canvas in one fixed viewport, not screenshots of successive scroll offsets.
+    for frame in range(14):
         tablet.screenshot(path=OUT/f"home-motion-{frame:02d}.png",animations="allow")
+        tablet.wait_for_timeout(90)
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.meteorActive==='false'",timeout=6000)
+    tablet.wait_for_function("n=>Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>n",arg=count,timeout=8000)
     tablet.locator('#orbit-play').tap()
     assert tablet.locator('#orbit-play').get_attribute('aria-pressed')=='true'
     before=tablet.locator('#orbit-time').input_value()

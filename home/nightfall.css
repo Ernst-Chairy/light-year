@@ -11,10 +11,10 @@ body[data-edition="home"] {
   position:relative; isolation:isolate;
   background-color: var(--night);
   background-image:
-    radial-gradient(ellipse 65% 17% at 91% 36%, #4266ba62, transparent 100%),
-    radial-gradient(ellipse 74% 17% at 1% 57%, #7189b750, transparent 99%),
-    radial-gradient(ellipse 66% 16% at 100% 78%, #30295e4a, transparent 99%),
-    linear-gradient(180deg,#06132f 0%,#06132f 15%,#111e45 24%,#173e7b 40%,#294b76 57%,#162e56 72%,#131d3e 86%,#08162e 100%);
+    radial-gradient(ellipse 66% 15% at 93% 34%, #233e8f39, transparent 100%),
+    radial-gradient(ellipse 73% 17% at 3% 57%, #345c923d, transparent 99%),
+    radial-gradient(ellipse 65% 15% at 100% 78%, #30295e3b, transparent 99%),
+    linear-gradient(180deg,#06132f 0%,#06132f 15%,#0d1739 24%,#102b58 40%,#183455 57%,#102043 72%,#101631 86%,#08162e 100%);
 }
 [data-edition="home"] .masthead.scrolled,[data-edition="home"] .masthead.nav-open {
   background:#071531ed; border-color:#8faacb30;
@@ -28,15 +28,30 @@ body[data-edition="home"] {
   transform:translate3d(var(--hero-x,0px),calc(var(--hero-y,0px) + var(--hero-scroll,0px)),0) scale(1.035);
   transition:transform .35s cubic-bezier(.2,.75,.25,1);
 }
+/* Two independent showers above the original hero illustration. The tail
+   always trails the luminous head, with differently timed silent intervals. */
+[data-edition="home"] .sky::after,[data-edition="home"] .sky::before {
+  content:"";position:absolute;width:clamp(104px,13vw,188px);height:1.5px;opacity:0;
+  pointer-events:none;filter:drop-shadow(0 0 4px #adc9ff99);border-radius:50%;
+}
 [data-edition="home"] .sky::after {
-  content:"";position:absolute;top:13%;left:73%;width:124px;height:1.5px;opacity:0;
-  background:linear-gradient(90deg,transparent,#e4ecff);transform-origin:right center;
-  transform:rotate(-32deg);animation:night-meteor 13s 1.9s infinite;
+  top:16%;left:75%;background:linear-gradient(90deg,#fff,#deedff 9%,#9bbdff71 40%,transparent);
+  transform-origin:left center;animation:night-meteor 7.7s .7s infinite;
+}
+[data-edition="home"] .sky::before {
+  top:9%;left:19%;width:clamp(90px,10vw,150px);
+  background:linear-gradient(90deg,transparent,#9bbdff65 56%,#f4e3ca 94%,#fff);
+  transform-origin:right center;animation:night-meteor-east 11.1s 3.2s infinite;
 }
 @keyframes night-meteor {
-  0% {opacity:0;transform:translate(40px,-26px) rotate(-32deg)}
-  2% {opacity:1}
-  8%,100% {opacity:0;transform:translate(-210px,145px) rotate(-32deg)}
+  0%{opacity:0;transform:translate(60px,-42px) rotate(-33deg)}
+  2%{opacity:.95}
+  10%,100%{opacity:0;transform:translate(-235px,151px) rotate(-33deg)}
+}
+@keyframes night-meteor-east {
+  0%{opacity:0;transform:translate(-35px,-20px) rotate(29deg)}
+  1.7%{opacity:.82}
+  8%,100%{opacity:0;transform:translate(155px,105px) rotate(29deg)}
 }
 [data-edition="home"] main>.section,
 [data-edition="home"] main>div>.section {padding-top:clamp(43px,5.5vw,76px)}
@@ -78,10 +93,10 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"] #featured p {font-size:clamp(.92rem,1.12vw,1.06rem);max-width:46ch;line-height:1.8;margin:12px 0 0}
 [data-edition="home"] #featured .invitation {color:var(--paper);font-size:.94rem;border-color:#e9d7b560}
 [data-edition="home"] .exploration-room {
-  background:radial-gradient(ellipse at 85% 48%,#426fb338,transparent 69%);
+  background:radial-gradient(ellipse at 85% 48%,#2f4e8b20,transparent 69%);
 }
 [data-edition="home"] .reading-room {
-  background:radial-gradient(ellipse at 22% 47%,#30275826,transparent 73%);
+  background:radial-gradient(ellipse at 22% 47%,#30275820,transparent 73%);
 }
 [data-edition="home"] .explore-stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(24px,4vw,52px);align-items:center}
 [data-edition="home"] .explore-companions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,55px);margin-top:clamp(22px,3vw,40px)}
@@ -140,6 +155,7 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"] .starlight-switch[aria-pressed="true"] svg {color:#e8d2a6;filter:drop-shadow(0 0 6px #e9d5b8)}
 [data-edition="home"] .starlight-switch:hover {color:#fff}
 [data-edition="home"][data-starlight="off"] .sky::after,
+[data-edition="home"][data-starlight="off"] .sky::before,
 [data-edition="home"][data-starlight="off"] .sky i,
 [data-edition="home"][data-starlight="off"] .scroll-cue span:last-child,
 [data-edition="home"][data-starlight="off"] .section-arrived {animation:none!important}
@@ -197,6 +213,6 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 }
 @media(prefers-reduced-motion:reduce) {
   [data-edition="home"] .landscape {transform:none!important}
-  [data-edition="home"] .sky::after {display:none}
+  [data-edition="home"] .sky::after,[data-edition="home"] .sky::before {display:none}
   [data-edition="home"] .sky {transform:none!important}
 }

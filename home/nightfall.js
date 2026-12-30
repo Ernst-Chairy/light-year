@@ -129,6 +129,8 @@
   if (!ctx) return;
   let width=0,height=0,dpr=1,stars=[],raf=0,last=0,elapsed=0;
   let targetX=0,targetY=0,driftX=0,driftY=0,depthScroll=0,flare=null;
+  let meteor=null,nextMeteor=720,meteorCount=0;
+  const showerRandom=random(792346);
   function random(seed) {
     let state=seed>>>0;
     return () => {state=(1664525*state+1013904223)>>>0;return state/4294967296;};
@@ -140,17 +142,53 @@
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const rand=random(112928);
-    const count=Math.min(134,Math.max(53,Math.round(width*height/10000)));
+    const count=Math.min(260,Math.max(100,Math.round(width*height/4500)));
     stars=Array.from({length:count},(_,i)=>{
       const depth=.32+rand()*.68;
       let x=rand();
       if (i%4===0) x=rand()*.19;
       if (i%4===1) x=1-rand()*.19;
-      return{x:x*width,y:rand()*height,depth,r:.42+depth*.67,phase:rand()*Math.PI*2,base:.18+rand()*.27,glint:i%17===0};
+      const y=rand()*height;
+      return{x:x*width,y,depth,r:.34+depth*.82,phase:rand()*Math.PI*2,base:.16+rand()*.31,glint:i%13===0,warm:i%9===0};
     });
     paint(performance.now(),true);
   }
   function wrap(v,n) {return (v%n+n)%n;}
+  function beginMeteor() {
+    const direction=showerRandom()<.78?-1:1;
+    const x=width*(direction<0?.69+showerRandom()*.28:.06+showerRandom()*.2);
+    const y=height*(.06+showerRandom()*.28);
+    const speed=Math.max(245,Math.min(660,width*(.38+showerRandom()*.21)));
+    const vx=direction*speed,vy=speed*(.46+showerRandom()*.22);
+    meteor={x,y,vx,vy,born:elapsed,duration:1250+showerRandom()*460,length:Math.min(width,height)*( .17+showerRandom()*.1)};
+    meteorCount++;
+    canvas.dataset.meteorCount=String(meteorCount);
+    canvas.dataset.meteorActive='true';
+  }
+  function drawMeteor() {
+    if (!meteor && elapsed>=nextMeteor) beginMeteor();
+    if (!meteor) return;
+    const age=elapsed-meteor.born;
+    if(age>=meteor.duration) {
+      meteor=null;canvas.dataset.meteorActive='false';
+      nextMeteor=elapsed+1700+showerRandom()*2400;
+      return;
+    }
+    const x=meteor.x+meteor.vx*age/1000,y=meteor.y+meteor.vy*age/1000;
+    const speed=Math.hypot(meteor.vx,meteor.vy),ux=meteor.vx/speed,uy=meteor.vy/speed;
+    const tx=x-ux*meteor.length,ty=y-uy*meteor.length;
+    const glow=ctx.createLinearGradient(tx,ty,x,y);
+    glow.addColorStop(0,'rgba(129,169,255,0)');
+    glow.addColorStop(.45,'rgba(158,187,255,.22)');
+    glow.addColorStop(.85,'rgba(203,221,255,.68)');
+    glow.addColorStop(1,'rgba(252,242,224,.98)');
+    const alpha=Math.max(0,Math.min(1,age/125,(meteor.duration-age)/330));
+    ctx.globalAlpha=alpha*.4;ctx.strokeStyle=glow;ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();
+    ctx.globalAlpha=alpha;ctx.lineWidth=1.45;
+    ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();
+    ctx.fillStyle='#fdf4df';ctx.beginPath();ctx.arc(x,y,1.35,0,Math.PI*2);ctx.fill();
+  }
   function paint(now,force=false) {
     if (!force && now-last<32) return;
     const dt=Math.min(70,Math.max(0,now-last)||16);
@@ -169,13 +207,14 @@
       const wave=moving ? .57+.43*Math.sin(elapsed/1500+s.phase) : .65;
       const opacity=Math.max(.08,s.base+.31*wave);
       ctx.globalAlpha=opacity;
-      ctx.fillStyle=s.glint?'#f0dbb5':'#c3d7ff';
+      ctx.fillStyle=s.warm?'#f0dbb5':'#c3d7ff';
       ctx.beginPath();ctx.arc(px,py,s.r,0,Math.PI*2);ctx.fill();
       if (s.glint) {
         ctx.globalAlpha=opacity*.3;
         ctx.fillRect(px-3.4,py-.32,6.8,.64);ctx.fillRect(px-.32,py-3.4,.64,6.8);
       }
     }
+    if(moving)drawMeteor();
     if (moving && flare) {
       const age=now-flare.start;
       if(age<720) {
@@ -194,6 +233,7 @@
   }
   function restart() {
     if (raf) cancelAnimationFrame(raf);
+    if(!motionEnabled()){meteor=null;nextMeteor=elapsed+720;canvas.dataset.meteorActive='false';}
     raf=0; last=performance.now();paint(last,true);
     if (motionEnabled()&&!document.hidden) raf=requestAnimationFrame(tick);
   }
