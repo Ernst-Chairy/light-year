@@ -293,12 +293,20 @@ try:
     page.locator("#ride-demand").fill("125")
     page.locator("#ride-supply").fill("100")
     assert page.locator("[data-backlog-one]").inner_text()=="25"
+    for edition,lang in (("", "zh-CN"),("en/","en")):
+        page.goto(url+"/2026/12/30/the-empty-desk/"+edition)
+        assert page.locator(".article-body").get_attribute("lang")==lang
+        assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1440")
+        assert page.locator(".data-figure .graph-row strong").all_inner_texts()==["47%","44%","9%"]
+        assert page.locator(".article-body #source-1 a").count()==1
+        page.locator(".article-body details summary").click()
+        assert page.locator(".article-body details").get_attribute("open") is not None
     page.goto(url+"/")
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator('a[href="https://journal.light-year.space/"]').count()>=2
     for width in [320,360,390,412,480,760,768,1024,1440]:
         page.set_viewport_size({"width":width,"height":900})
-        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2026/12/29/fusheng-1900-two-edicts/","/2026/12/29/fusheng-1900-two-edicts/en/","/2026/12/29/fusheng-1900-the-unwritten-year/","/2026/12/29/fusheng-1900-the-unwritten-year/en/","/2026/12/29/the-city-and-fifteen-minutes/en/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
+        for path in ["/blog/","/blog/fusheng/","/blog/observations/","/2026/12/29/the-city-and-fifteen-minutes/","/2026/12/29/fusheng-1900-the-old-world/","/2026/12/29/fusheng-volume-01/","/2026/12/29/fusheng-prologue/","/2026/12/29/fusheng-1900-two-edicts/","/2026/12/29/fusheng-1900-two-edicts/en/","/2026/12/29/fusheng-1900-the-unwritten-year/","/2026/12/29/fusheng-1900-the-unwritten-year/en/","/2026/12/29/the-city-and-fifteen-minutes/en/","/2026/12/30/the-empty-desk/","/2026/12/30/the-empty-desk/en/","/2025/03/26/Kaoyan-Plan/","/2025/03/12/hello-world/","/2025/03/12/First-Day/","/2025/03/14/task2/"]:
             page.goto(url+path)
             dimensions=page.evaluate("""() => ({width:document.documentElement.scrollWidth,viewport:innerWidth,overflow:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>[e.tagName,e.className?.baseVal??e.className,Math.round(e.getBoundingClientRect().right)])})""")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
