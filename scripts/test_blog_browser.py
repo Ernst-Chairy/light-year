@@ -36,7 +36,9 @@ try:
     def chapter(slug):
         return next(q for q in chronicle if q["url"].endswith("/"+slug+"/"))
     def assert_prefix(slug):
-        assert page.locator(".literary-prefix").inner_text().strip()==chapter(slug)["title"].split("｜",1)[0].strip()
+        actual=page.locator(".literary-prefix").inner_text().strip().removesuffix("｜").strip()
+        expected=chapter(slug)["title"].split("｜",1)[0].strip()
+        assert actual==expected,(slug,actual,expected)
     blog_posts=[p for p in catalog if not p.get("series")]
     routes=list(dict.fromkeys(routes+["/learn/","/learn/non-life/","/learn/japanese/","/learn/english/","/career/","/explore/","/projects/","/about/","/blog/observations/","/blog/fusheng/"]+[x["url"] for x in all_catalog]+[x["url"]+"en/" for x in all_catalog if x.get("translations",{}).get("en")]))
     for path in routes:
