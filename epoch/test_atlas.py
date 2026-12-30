@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 from collections import Counter
-import json,re
+import hashlib,json,re
 
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/"epoch"
@@ -36,6 +36,13 @@ for slug,p in pages.items():
     assert a.h1==1,(slug,a.h1)
     assert "https://epoch.light-year.space/"+(slug+"/" if slug else "") in a.refs
     if slug:assert p["parent"] in pages and a.classes["epoch-crumb"]==1
+    assets=["/epoch/atlas.css","/epoch/atlas.js","/home/design.css"]
+    if not slug:assets.append("/epoch/atlas-legacy.js")
+    for asset in assets:
+        digest=hashlib.sha256((ROOT/asset.lstrip("/")).read_bytes()).hexdigest()[:12]
+        assert [ref for ref in a.refs if urlsplit(ref).path==asset]==[asset+"?v="+digest],(slug,asset)
+    if slug:assert not any(urlsplit(ref).path=="/epoch/atlas-legacy.js" for ref in a.refs)
+
 assert audits[""].classes["epoch-era-tile"]==6
 assert not audits[""].entries
 assert len(audits["chronicle"].entries)==66

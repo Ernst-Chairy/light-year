@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-31: Add content-derived version keys to Victoria Epoch CSS, the shared design stylesheet, the chronicle controller and generated bookmark router, resolving a reproduced stale asset cache after the postal dossier release. Preserve page URLs and all publication routes.
+
 - 2026-12-31: Add an independently sourced bilingual Treaty of Bern dossier and 1874 chronicle entry. Illustrate prepaid-letter weight steps and the separate transit ledger; preserve all prior bookmarks, distinguish illustrative arithmetic from actual historical rates, and expose a single new public route.
 
 - 2026-12-30: Add two verified Standard Chartered graduate programmes in Shanghai and Beijing with a 31 December posting deadline and the shared one-application-per-six-months rule. Preserve existing dated briefings.
