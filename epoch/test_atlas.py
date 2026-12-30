@@ -38,13 +38,13 @@ for slug,p in pages.items():
     if slug:assert p["parent"] in pages and a.classes["epoch-crumb"]==1
 assert audits[""].classes["epoch-era-tile"]==6
 assert not audits[""].entries
-assert len(audits["chronicle"].entries)==65
+assert len(audits["chronicle"].entries)==66
 assert all(x.get("data-search") for x in audits["chronicle"].entries)
-assert audits["dossiers"].classes["epoch-era-tile"]==10
+assert audits["dossiers"].classes["epoch-era-tile"]==11
 canonical=[x for slug,a in audits.items() if slug.startswith("chronicle/") for x in a.entries]
 dossiers=[x for slug,a in audits.items() if slug.startswith("dossiers/") for x in a.dossiers]
 assert len(canonical)==len(audits["chronicle"].entries)
-assert len(dossiers)==10
+assert len(dossiers)==11
 assert {x["id"] for x in canonical}=={x["id"] for x in audits["chronicle"].entries}
 assert {int(x["data-era"]) for x in canonical}==set(range(6))
 index=audits["chronicle"]
@@ -104,4 +104,15 @@ for income,tax,width,display in burden:
     assert abs(Decimal(width)-ratio)<Decimal(".0001") and abs(Decimal(display)-ratio)<Decimal(".01")
 assert "https://www.archives.go.jp/ayumi/kobetsu/m06_1873_03.html" in meiji.refs
 assert "https://www.digital.archives.go.jp/item/4151009" in meiji.refs
+postal=audits["dossiers/postal-union"]
+assert all(any(ref.endswith("#"+i) for ref in postal.refs) for i in ("e66","d04","d09"))
+assert "https://www.govinfo.gov/content/pkg/STATUTE-19/pdf/STATUTE-19-Pg577.pdf" in postal.refs
+raw=(PUBLIC/"dossiers/postal-union/index.html").read_text()
+charges=[tuple(map(int,row)) for row in re.findall(r'data-weight="(\d+)" data-units="(\d+)" data-rate="(\d+)" data-charge="(\d+)"',raw)]
+assert charges==[(15,1,25,25),(16,2,25,50),(30,2,25,50),(31,3,25,75)]
+assert all(((w+14)//15)*r==c and n*r==c for w,n,r,c in charges)
+settlements=[tuple(map(int,row)) for row in re.findall(r'data-collected="(\d+)" data-transfer="(-?\d+)" data-balance="(\d+)"',raw)]
+assert settlements==[(25,-2,23),(0,2,2),(0,0,0)]
+assert sum(x[1] for x in settlements)==0 and sum(x[2] for x in settlements)==25
+assert all(c+t==b for c,t,b in settlements)
 print(f"{len(pages)} independent pages, {len(canonical)} canonical records, {len(dossiers)} dossiers, {len(manifest['anchors'])} bookmarks, chronology and source links passed.")

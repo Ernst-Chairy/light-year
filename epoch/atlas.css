@@ -204,3 +204,12 @@ body.epoch-hierarchy{
 .meiji-track>i{display:block;height:100%;border-radius:4px;background:#86bfb2}
 .meiji-burden-row:last-child .meiji-track>i{background:#9ab1d8}
 @media(max-width:650px){.meiji-burden-grid{grid-template-columns:1fr}.meiji-rate-card{padding:.65rem}.meiji-burden-row{grid-template-columns:3.1rem minmax(0,1fr) 3.5rem;font-size:.73rem}}
+
+/* Treaty of Bern: responsive weight and settlement cards. */
+.postal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.postal-ledger{grid-template-columns:repeat(3,minmax(0,1fr))}
+.postal-card{background:#102033;border:1px solid #91adc833;border-radius:9px;padding:.8rem;min-width:0}
+.postal-card .eyebrow{color:#bed1d7;font-size:.75rem;display:block}
+.postal-card>strong{display:block;font-size:clamp(1.4rem,4vw,2rem);line-height:1.3;color:#dce8f3;font-variant-numeric:tabular-nums;margin:.25rem 0}
+.postal-card>p{font-size:.78rem;line-height:1.5;color:var(--muted);margin:0}
+@media(max-width:640px){.postal-ledger{grid-template-columns:1fr}.postal-card{padding:.65rem}}

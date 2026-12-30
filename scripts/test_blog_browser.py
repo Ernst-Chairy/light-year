@@ -399,7 +399,7 @@ try:
                 assert page.locator(".epoch-era-tile").first.bounding_box()["y"]<844
             if row["slug"].startswith("dossiers/"):
                 assert page.locator(".dossier-num").evaluate("(el)=>{const range=document.createRange();range.selectNodeContents(el);return range.getClientRects().length===1;}"),(width,path,"chapter number must not wrap")
-            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty","dossiers/zollverein","dossiers/meiji-land-tax"):
+            if os.environ.get("NONLIFE_SCREENSHOTS") and row["slug"] in ("","chronicle","chronicle/restoration","dossiers","dossiers/parliamentary-power","dossiers/haiti-sovereignty","dossiers/zollverein","dossiers/meiji-land-tax","dossiers/postal-union"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 label=row["slug"].replace("/","-") or "home"
                 page.screenshot(path=str(out/f"epoch-{label}-{width}.png"),animations="disabled")
@@ -434,7 +434,29 @@ try:
     assert 0<count<total_entries
     page.locator("#reset").click()
     page.goto(url+"/epoch/dossiers/")
-    assert page.locator(".epoch-era-tile").count()==10
+    assert page.locator(".epoch-era-tile").count()==11
+    page.locator('a.epoch-era-tile[href="/epoch/dossiers/postal-union/"]').click()
+    assert "A letter across frontiers" in page.locator("h1").inner_text()
+    assert page.locator(".postal-card[data-weight] > strong").all_inner_texts()==["25 c","50 c","50 c","75 c"]
+    assert page.locator(".postal-ledger-row > strong").all_inner_texts()==["23 F","2 F","0 F"]
+    for width in (320,390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,"Postal Union dossier")
+        assert all(page.locator(".postal-example").nth(i).evaluate("e=>e.scrollWidth<=e.clientWidth+1") for i in range(2))
+        if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+            page.locator(".postal-example").first.screenshot(path=str(out/f"epoch-postal-rates-{width}.png"),animations="disabled")
+    page.locator("#language").click()
+    assert "让信件越过国界" in page.locator("h1").inner_text()
+    page.locator("#language").click()
+    page.locator('#d11 a[href$="#e66"]').click()
+    assert page.locator("#e66").is_visible()
+    page.goto(url+"/epoch/#d11")
+    page.wait_for_url("**/epoch/dossiers/postal-union/#d11")
+    assert page.locator("#d11").is_visible()
+    page.goto(url+"/epoch/chronicle/")
+    page.locator("#search").fill("Treaty of Bern")
+    assert page.locator(".entry:not([hidden])").count()==1 and page.locator("#e66").is_visible()
+    page.goto(url+"/epoch/dossiers/")
     page.locator('a.epoch-era-tile[href="/epoch/dossiers/meiji-land-tax/"]').click()
     assert "One parcel, two ledgers" in page.locator("h1").inner_text()
     assert page.locator(".meiji-burden-row strong").all_inner_texts()==["25.00%","50.00%","20.83%","41.67%"]
