@@ -39,6 +39,7 @@ def edition(source,section,zh=False):
             return re.sub(r'\bhref="[^"]*"',f'href="{target[1]}"',tag,count=1) if target else tag
         source=re.sub(r'<a\s[^<>]*data-en-href="[^"]+"[^<>]*>',link,source)
         if not zh:source=source.replace('placeholder="标题、正文、日期…"','placeholder="Title, text, date…"')
+    source=re.sub(r'href="(https://(?:www\.)?light-year\.space/)(?:zh/)?"',lambda m:'href="'+m[1]+('zh/' if zh else '')+'"',source)
     return exhibit(source)
 if __name__=='__main__':
     for section in ('learn','career'):

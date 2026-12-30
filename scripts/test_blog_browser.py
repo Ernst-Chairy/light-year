@@ -134,7 +134,7 @@ try:
     assert nav.count()==4
     assert nav.nth(1).inner_text()=="博客"
     assert set(page.locator(".journal-details h2 a").evaluate_all("(links)=>links.map(a=>a.getAttribute('href'))"))=={p["url"] for p in blog_posts}
-    assert nav.evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==["https://www.light-year.space/","/blog/","/blog/observations/","/blog/fusheng/"]
+    assert nav.evaluate_all("(links) => links.map(a=>a.getAttribute('href'))")==["https://www.light-year.space/zh/","/blog/","/blog/observations/","/blog/fusheng/"]
     assert page.locator("#blog-date").count()==0
     assert page.locator(".search-combined #blog-topic").count()==1
     initial=page.locator(".journal-card .journal-details h2 a").all_text_contents()
@@ -545,12 +545,12 @@ try:
     assert page.locator('.project[href="https://universe.light-year.space/"]').count()==1
     assert page.locator('.project[href="https://epoch.light-year.space/"]').count()==1
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
-    finance_selector = '.project[href="https://finance.light-year.space/"]'
+    finance_selector = '.project[href^="https://finance.light-year.space/"]'
     assert page.locator(finance_selector).count()==1
     assert page.locator(finance_selector+' img').evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
     page.locator('#open-search').click()
     page.locator('#query').fill('债券')
-    assert page.locator('#matches a[href="https://finance.light-year.space/"]').count()==1
+    assert page.locator('#matches a[href="https://finance.light-year.space/zh/"]').count()==1
     page.locator('#dismiss').click()
     page.locator('#language').click()
     page.locator('#open-search').click()
@@ -581,13 +581,13 @@ try:
                 page.locator(".projects").screenshot(path=str(out/f"finance-project-{'home' if project_path=='/' else 'catalogue'}-{width}.png"),animations="disabled")
     page.goto(url+"/")
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
-    assert page.locator('a[href="https://learn.light-year.space/"]').count()>=1
+    assert page.locator('a[href="https://learn.light-year.space/zh/"]').count()>=1
     assert page.locator('a[href="/archives/"]').count()==0
     assert page.locator('nav a[href="/zh/about/"]').count()==1
     assert page.locator("#about-heading").count()==0
     page.goto(url+"/zh/about/")
     assert page.locator("#about-title").is_visible()
-    entry=page.locator('.about-atlas[href="https://atlas.light-year.space/"]')
+    entry=page.locator('.about-atlas[href="https://atlas.light-year.space/zh/"]')
     assert entry.count()==1 and entry.is_visible()
     assert entry.locator("img").evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
     assert page.locator("#world-title").inner_text() in ("万国图志","Lost Land Atlas")

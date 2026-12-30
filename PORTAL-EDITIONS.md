@@ -12,3 +12,9 @@ python scripts/sync_portal_assets.py
 python scripts/build_zh_portal.py
 ```
 The portal browser check exercises both languages, seven viewport widths, search, navigation and edition switching. It produces screenshots but never publishes anything. The legacy collections are being migrated separately.
+
+## Secondary gateways
+
+Journal, Learn, Career, Solar Atlas and Victoria Epoch now have native English roots and explicit `/zh/` landing editions. The dedicated gateway controller changes the URL without losing filtering or laboratory state. Their existing deeper lessons, historical chapters and original article permalinks remain intact and continue to use the existing language preference where they do not yet have independent language routes. The public worker accepts only the new exact language gateway paths, not broader private/source paths.
+
+Generated gateways are maintained through the original build scripts, which call `scripts/secondary_editions.py`. For Learn and Career, run `python scripts/secondary_editions.py`; the English landing HTML and paired Chinese copy are the editable source. `home/exhibits.css` gives each room a distinct emphasis while keeping the shared masthead.

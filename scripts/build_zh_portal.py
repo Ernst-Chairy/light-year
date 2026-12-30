@@ -31,6 +31,9 @@ def translate(source, url, target, title, description):
     page = page.replace('href="/about/"', 'href="/zh/about/"').replace('src="isaac-avatar.webp"', 'src="/about/isaac-avatar.webp"')
     page = page.replace('data-alt-url="/zh/"', 'data-alt-url="/"')
     page = page.replace('data-alt-url="/zh/about/"', 'data-alt-url="/about/"')
+    for host in ('journal','learn','career','universe','epoch','finance','atlas'):
+        root=f'https://{host}.light-year.space/'
+        page=page.replace(f'href="{root}"',f'href="{root}zh/"')
     return page
 
 for filename, info in EDITION.items():

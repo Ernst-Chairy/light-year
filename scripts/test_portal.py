@@ -34,7 +34,8 @@ def check_home(page):
     page.locator("#open-search").click()
     for query in ("万国图志", "Lost Land"):
         page.fill("#query", query)
-        assert page.locator('#matches a[href="https://atlas.light-year.space/"]').count() == 1
+        suffix='' if page.locator("html").get_attribute("lang")=="en" else 'zh/'
+        assert page.locator(f'#matches a[href="https://atlas.light-year.space/{suffix}"]').count() == 1
     page.fill("#query", "浮生录")
     assert page.locator("#matches a").count()
     page.keyboard.press("Escape")

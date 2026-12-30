@@ -10,6 +10,10 @@
     const toChinese=document.documentElement.lang==='en';
     const next=prefix+(toChinese?'zh/':'');
     history.replaceState(history.state,'',next+location.search+location.hash);
+    for(const a of document.querySelectorAll('a[href]')){
+      const raw=a.getAttribute('href');
+      if(/^https:\/\/(?:www\.)?light-year\.space\/(?:zh\/)?$/.test(raw))a.href=raw.replace(/(?:zh\/)?$/,'')+(toChinese?'zh/':'');
+    }
     const canonical=document.querySelector('link[rel=canonical]');
     if(canonical)canonical.href='https://'+host+'.light-year.space/'+(toChinese?'zh/':'');
   },true);

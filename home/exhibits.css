@@ -52,3 +52,30 @@ body[data-gateway="blog"] .journal-picture{border-radius:2px}
  body[data-gateway="universe"] .atlas-tile h3{font-size:1.03rem}
  body[data-gateway="learn"] .course-visual{min-height:65px}
 }
+
+/* On paper, the shared night-sky masthead must keep full contrast. */
+body[data-gateway="epoch"] .mast #language{background:#29394a;color:#fff7e5;border-color:#71849a}
+body[data-gateway="epoch"] .mast nav a[aria-current]{color:#f1ddba;text-decoration-color:#f1ddba}
+body[data-gateway="universe"] .atlas-gateway .eyebrow,
+body[data-gateway="universe"] #topics .eyebrow,
+body[data-gateway="universe"] .tile-number{display:none}
+@media(max-width:620px){
+ body[data-gateway="universe"] .site-nav{flex-wrap:wrap;overflow:visible;gap:.15rem .65rem;padding:.3rem 0}
+ body[data-gateway="universe"] .site-nav a{font-size:.74rem;padding:.22rem 0}
+ body[data-gateway="universe"] .atlas-gateway{padding:.45rem 0;gap:.4rem}
+ body[data-gateway="universe"] .atlas-gateway h1{font-size:2.35rem;margin:.15rem 0 .2rem}
+ body[data-gateway="universe"] .atlas-gateway .lede{font-size:.89rem;line-height:1.45;margin:.25rem 0}
+ body[data-gateway="universe"] .atlas-gateway .hero-links{gap:.4rem;margin:.35rem 0}
+ body[data-gateway="universe"] .atlas-gateway .hero-links a{font-size:.75rem;padding:.42rem .52rem;min-height:44px}
+ body[data-gateway="universe"] .atlas-gateway .date{font-size:.7rem;line-height:1.4;margin:.2rem 0}
+ body[data-gateway="universe"] .atlas-cover img{height:72px}
+ body[data-gateway="universe"] .atlas-cover figcaption{font-size:.62rem;line-height:1.35;padding:.22rem 0}
+ body[data-gateway="universe"] #topics{padding-block:.65rem}
+ body[data-gateway="universe"] #topics .section-head{margin-bottom:.35rem}
+ body[data-gateway="universe"] #topics .section-head h2{font-size:1.65rem;margin:.1rem 0}
+ body[data-gateway="universe"] #topics .section-head p{margin:.2rem 0;font-size:.83rem;line-height:1.45}
+ body[data-gateway="universe"] .atlas-directory{margin-top:.4rem}
+ body[data-gateway="universe"] .atlas-tile{gap:.3rem;padding:.55rem 0}
+ body[data-gateway="universe"] .atlas-tile p{font-size:.79rem;line-height:1.45}
+ body[data-gateway="universe"] .atlas-tile .tile-link{font-size:.77rem;margin-top:.1rem}
+}
