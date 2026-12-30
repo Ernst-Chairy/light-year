@@ -134,6 +134,13 @@
       "source": "dossiers-meiji-land-tax.fragment"
     },
     {
+      "slug": "dossiers/postal-union",
+      "zh": "伯尔尼邮政条约",
+      "en": "The Treaty of Bern",
+      "parent": "dossiers",
+      "source": "dossiers-postal-union.fragment"
+    },
+    {
       "slug": "method",
       "zh": "阅读方法",
       "en": "Approach",
@@ -234,6 +241,8 @@
     "d09": "dossiers/zollverein",
     "e64": "chronicle/global-capital",
     "e65": "chronicle/global-capital",
-    "d10": "dossiers/meiji-land-tax"
+    "d10": "dossiers/meiji-land-tax",
+    "e66": "chronicle/global-capital",
+    "d11": "dossiers/postal-union"
   }
 }

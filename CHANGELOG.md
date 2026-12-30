@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-31: Add an independently sourced bilingual Treaty of Bern dossier and 1874 chronicle entry. Illustrate prepaid-letter weight steps and the separate transit ledger; preserve all prior bookmarks, distinguish illustrative arithmetic from actual historical rates, and expose a single new public route.
+
 - 2026-12-30: Add two verified Standard Chartered graduate programmes in Shanghai and Beijing with a 31 December posting deadline and the shared one-application-per-six-months rule. Preserve existing dated briefings.
 
 - 2026-12-30: Verify two additional employer graduate vacancies: WACKER Shanghai finance rotation and Xiaomi Beijing international sales management. Record the IELTS 6.5/equivalent condition rather than assuming CET-6 equivalence. Preserve the published daily brief as a dated snapshot.
