@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Add three verified employer vacancy links for KPMG Singapore graduate consulting roles in insurance transformation, SAP enablement (explicit actuarial studies eligibility), and customer business analysis. Clarify overseas degree and work sponsorship are not guaranteed.
+
 - 2026-12-30: Complete the six-course shared Learn shell, including Python, Power BI and market-entry. Keep course bodies, canonical paths, style/script order, interactive controls and all download bytes intact; add standard bilingual metadata for market-entry.
 
 - 2026-12-30: Chronicle chapter ten, Beyond the Map, inserts a bilingual early March 1900 episode about the China–Mexico treaty news, an imagined carpenter’s journey, and the limits of written guarantees, with new historical-fiction art and source notes. Earlier permanent paths and prose remain intact.
