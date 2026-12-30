@@ -2425,5 +2425,110 @@
       "Professional services",
       "Rotational training"
     ]
+  },
+  {
+    "id": "wacker-shanghai-finance-2027",
+    "company": [
+      "瓦克化学",
+      "WACKER"
+    ],
+    "title": [
+      "财务校招轮岗（31875）",
+      "Finance graduate rotation – 31875"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2026-12-30T22:45:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网未公布截止，申请前复核。",
+      "No closing date published; recheck before applying."
+    ],
+    "location": [
+      "上海；跨国企业国内岗位，未承诺驻外",
+      "Shanghai; domestic role in a multinational, no overseas assignment specified"
+    ],
+    "degree": [
+      "2027校招；财会、经济、数学统计等相关专业本科及以上。具体毕业区间未披露。",
+      "2027 graduate intake; bachelor’s or above in finance, accounting, economics, mathematics, statistics or a related discipline. Exact graduation window not disclosed."
+    ],
+    "work": [
+      "通过关键岗位轮岗了解财务工作，接受业务与管理培训、轮岗主管和高管辅导。",
+      "Rotate across key roles while receiving business and management training, guidance from rotation supervisors, and senior mentoring."
+    ],
+    "requirements": [
+      "熟练英语听说读写，快速学习、适应、沟通及分析问题的能力。",
+      "Strong written and spoken English, adaptability, communication, learning and problem-solving skills."
+    ],
+    "caveat": [
+      "页面未公布最终定岗、具体毕业时间、外派安排或其他硬门槛；请在申请前核实。",
+      "Final placement, precise graduation dates, mobility arrangements and any further requirements are not published; verify before applying."
+    ],
+    "url": "https://jobs.wacker.com/job/2027%E6%A0%A1%E6%8B%9B%E4%B8%93%E7%94%A8%E9%80%9A%E9%81%93-%E8%B4%A2%E5%8A%A1/31875-en_US/",
+    "evidence": "https://jobs.wacker.com/job/2027%E6%A0%A1%E6%8B%9B%E4%B8%93%E7%94%A8%E9%80%9A%E9%81%93-%E8%B4%A2%E5%8A%A1/31875-en_US/",
+    "evidence_note": [
+      "10月16日起发布；12月30日实际官网页面见Apply now，未代投。",
+      "Posted 16 October; the employer vacancy displayed Apply now on 30 December. No application submitted."
+    ],
+    "skills": [
+      "English",
+      "Finance",
+      "Communication",
+      "Rotational training",
+      "Problem solving"
+    ]
+  },
+  {
+    "id": "xiaomi-international-sales-management-2027",
+    "company": [
+      "小米",
+      "Xiaomi"
+    ],
+    "title": [
+      "销售管理—国际部（经营分析）",
+      "Sales management – International Division (commercial analytics)"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2026-12-30T22:45:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网未披露截止，申请前复核。",
+      "No closing date disclosed; recheck before applying."
+    ],
+    "location": [
+      "北京；国际团队，未承诺驻外",
+      "Beijing; international division, no overseas assignment specified"
+    ],
+    "degree": [
+      "2027正式校招；本科及以上，商科、商业/数据分析、统计、经济类；集团毕业区间2026.09–2027.08。",
+      "Formal 2027 graduate recruitment; bachelor’s or above in business, business/data analysis, statistics or economics; group graduation window Sep 2026–Aug 2027."
+    ],
+    "work": [
+      "跟踪消费电子市场与竞争格局、数据分析建模、设计绩效指标及客户分层机制，协同重点客户与业务团队。",
+      "Track consumer-electronics markets and competitors, model data, build performance measures and customer segmentation, and coordinate with key accounts and business teams."
+    ],
+    "requirements": [
+      "明确雅思6.5及以上或同等水平，流利中英沟通、Excel、结构化分析。数据分析/销售运营实习优先；海外学习或生活经历、AI工具能力加分。",
+      "Explicit IELTS 6.5 or equivalent, fluent Chinese and English, Excel and structured analysis. Data or sales-operations internships preferred; overseas experience and AI tools are advantages."
+    ],
+    "caveat": [
+      "销售类岗位；职责偏商业分析和销售管理，但应先确认KPI是否含个人销售指标。CET-6不当然等同雅思6.5，需雇主认可。",
+      "Classified under sales; duties are analytical and managerial, but confirm any individual sales quota. CET-6 is not automatically equivalent to IELTS 6.5; ask the employer what evidence is accepted."
+    ],
+    "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7701601416657258802/detail",
+    "evidence": "https://hr.xiaomi.com/website/campus.html",
+    "evidence_note": [
+      "12月30日官网单独职位显示正式校招与投递按钮，与既有国际销管运营是不同岗位；未代投。",
+      "The individual vacancy displayed formal graduate recruitment and Apply on 30 December; distinct from the existing international sales-operations vacancy. No application submitted."
+    ],
+    "skills": [
+      "English",
+      "Excel",
+      "Business analysis",
+      "Data analysis",
+      "Market research",
+      "KPI"
+    ]
   }
 ]
