@@ -59,3 +59,28 @@
   document.getElementById('language').addEventListener('click',render);
   addEventListener('pageshow',render);addEventListener('storage',render);render();
 })();
+(() => {
+  'use strict';
+  const data=document.getElementById('wc-data');
+  if (!data) return;
+  const cases=JSON.parse(data.textContent), select=document.getElementById('wc-case');
+  const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
+  const get=id=>document.getElementById(id);
+  const make=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el};
+  function render(){
+    const en=document.documentElement.lang==='en',c=cases[select.value],s=c.summary,[lead,lag]=c.terms;
+    get('wc-terms').textContent=en?`Stock received ${lead} month(s) before shipment; supplier paid ${lag} month(s) after arrival; customer settles one month after shipment.`:
+      `提前${lead}月购入库存；采购入库后${lag}月付供应商；客户发货后1月付款。`;
+    for(const k of ['profit','gap','cash_m6','peak_ap']) get('wc-'+k).textContent=fmt(s[k]);
+    get('wc-bars').replaceChildren(...c.rows.map(r=>{
+      const row=make('div','wc-bar'),track=make('div','wc-track'),bar=make('span',r.cash<0?'negative':'positive');
+      bar.style.width=(Math.abs(r.cash)/71000*50)+'%';
+      bar.style[r.cash<0?'right':'left']='50%';track.append(bar);
+      row.append(make('span','', 'M'+r.month),track,make('strong','',fmt(r.cash)));return row;
+    }));
+    get('wc-balances').replaceChildren(...c.rows.map(r=>{
+      const tr=make('tr');for(const k of ['month','cash','inventory','receivables','payables'])tr.append(make('td','',k==='month'?'M'+r.month:fmt(r[k])));return tr;
+    }));
+  }
+  select.addEventListener('change',render);get('language').addEventListener('click',render);addEventListener('pageshow',render);addEventListener('storage',render);render();
+})();

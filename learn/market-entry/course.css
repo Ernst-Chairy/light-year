@@ -34,3 +34,23 @@
 .fin-table table{min-width:690px}
 @media(max-width:700px){.fin-bar{gap:.35rem;grid-template-columns:1.8rem minmax(0,1fr) 4.4rem}.fin-bar strong{font-size:.78rem}.fin-select{align-items:stretch;flex-direction:column}}
 @media(min-width:950px){.market-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Working-capital bridge: zero-centred cash position and compact balance table. */
+@media(min-width:950px){.market-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.75rem 0}
+.wc-kpis>div{background:#142339;border:1px solid #9bb5d130;border-radius:9px;padding:.8rem;min-width:0}
+.wc-kpis strong{display:block;font-size:clamp(1rem,2vw,1.4rem);font-variant-numeric:tabular-nums}
+.wc-kpis span{font-size:.8rem;color:#b7cce0;overflow-wrap:anywhere}
+.wc-bar,.wc-axis{display:grid;grid-template-columns:2rem minmax(0,1fr) 5rem;gap:.5rem;align-items:center;font-variant-numeric:tabular-nums;font-size:.84rem}
+.wc-axis{margin:0 0 .5rem;display:flex;justify-content:space-between;padding-inline:2.5rem 5.5rem;font-size:.72rem;color:#b7cce0}
+#wc-bars{display:grid;gap:.5rem;margin:.5rem 0 1rem}
+.wc-track{height:16px;background:#25384f;border-radius:4px;position:relative}
+.wc-track:after{content:"";position:absolute;top:-2px;bottom:-2px;left:50%;border-left:1px solid #b9cde0}
+.wc-track span{position:absolute;height:100%;border-radius:3px}
+.wc-track .negative{background:#dea4a5}
+.wc-track .positive{background:#81c7bc}
+.wc-bar strong{text-align:right;white-space:nowrap}
+.wc-table table{min-width:0;table-layout:fixed}
+.wc-table th,.wc-table td{white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.wc-table th:first-child{width:10%}
+@media(max-width:700px){.wc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.wc-kpis>div{padding:.55rem}.wc-axis{padding-inline:1.8rem 4rem;font-size:.65rem}.wc-bar{grid-template-columns:1.6rem minmax(0,1fr) 4rem;gap:.3rem;font-size:.74rem}.wc-table th,.wc-table td{padding:7px 3px;font-size:.69rem}}

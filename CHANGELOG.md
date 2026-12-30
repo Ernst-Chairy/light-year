@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Learn: working capital and supplier terms
+
+- Extend the existing fictional distributor case with four purchase/payment schedules, M0–M7 reconciliation, responsive cash chart, step-by-step Excel practice and independent reference CSV. Same operating profit, very different cash and payables; no change to original six-month data.
+
 ## 2026-12-30 — Solar Atlas: the water loop
 
 - Add an independent bilingual life-support chapter with NASA water-recovery milestones, an explicit illustrative water balance, a responsive interactive ledger and source-linked explanations of oxygen and in-situ resources. Preserve all existing routes and separate demonstrated capabilities from mission planning.
