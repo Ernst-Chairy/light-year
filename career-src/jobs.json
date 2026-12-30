@@ -2322,5 +2322,108 @@
       "CRM",
       "Business English"
     ]
+  },
+  {
+    "id": "kpmg-sg-fintech-ventures-2027",
+    "company": [
+      "毕马威（新加坡）",
+      "KPMG Singapore"
+    ],
+    "title": [
+      "金融科技与创投咨询校招",
+      "Fintech and ventures graduate associate"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-30T21:46:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网未公布截止日期，建议申请前复核。",
+      "No closing date published; recheck before applying."
+    ],
+    "location": [
+      "新加坡；本地正式岗位，工作许可与境外学历资格待核",
+      "Singapore; permanent local role, with work authorization and overseas qualifications unconfirmed"
+    ],
+    "degree": [
+      "本科，商务、计算机、信息系统、工程或相关专业；毕业区间2026年1月–2027年9月。",
+      "Bachelor’s in business, computing, information systems, engineering or a related field; graduating January 2026–September 2027."
+    ],
+    "work": [
+      "研究金融科技趋势、数字银行与支付、商业模式、合作和市场进入机会；以数据分析、基准对照和客户报告支持项目。",
+      "Research fintech trends, digital banking and payments, business models, partnerships and market-entry opportunities; support client projects through analysis and reporting."
+    ],
+    "requirements": [
+      "Excel和PowerPoint能力、分析与沟通解决问题能力；对金融科技、AI及创新领域有兴趣。",
+      "Excel and PowerPoint proficiency, analytical problem-solving and communication skills; interest in fintech, AI and innovation."
+    ],
+    "caveat": [
+      "金融背景是否视为相关专业以及中国大陆高校学历、工作许可担保均未说明；不是投资交易或量化岗位。",
+      "Related-major classification for finance graduates, mainland Chinese qualifications and sponsorship are not stated. This is consulting, not a trading or quant role."
+    ],
+    "url": "https://careers.kpmg.com.sg/job/Consulting,-Fintech-and-Ventures-Graduate-Associate-2027/58744444/",
+    "evidence": "https://kpmg.com/sg/en/careers/graduates/university-graduate-opportunities.html",
+    "evidence_note": [
+      "12月30日官网独立职位显示投递入口；来源另附官方校招流程或项目说明。未确认个人资格，未代投。",
+      "Individual vacancy displayed Apply on 30 Dec; the accompanying official page explains the recruitment process or programme. Personal eligibility is unconfirmed; no application submitted."
+    ],
+    "skills": [
+      "Excel",
+      "PowerPoint",
+      "Market research",
+      "Business analysis",
+      "Fintech"
+    ]
+  },
+  {
+    "id": "kpmg-sg-explore-2027",
+    "company": [
+      "毕马威（新加坡）",
+      "KPMG Singapore"
+    ],
+    "title": [
+      "Explore两年轮岗校招",
+      "Explore Programme graduate associate"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-30T21:46:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网未公布截止日期，建议申请前复核。",
+      "No closing date published; recheck before applying."
+    ],
+    "location": [
+      "新加坡；本地正式岗位，工作许可与境外学历资格待核",
+      "Singapore; permanent local role, with work authorization and overseas qualifications unconfirmed"
+    ],
+    "degree": [
+      "各专业本科可考虑；毕业区间2026年7月–2027年9月；强调学业及课外成就。",
+      "Degree in any discipline; graduating July 2026–September 2027. Academic and extracurricular achievement emphasized."
+    ],
+    "work": [
+      "在审计、税务和咨询三大业务轮岗两年，之后在其中一项定岗；有培训和导师支持。",
+      "Rotate through audit, tax and advisory for two years, followed by specialist placement, with structured training and mentoring."
+    ],
+    "requirements": [
+      "沟通协作、领导力、学习适应、解决问题和可靠交付；申请者可表达轮岗偏好。",
+      "Communication, collaboration, leadership, adaptability, problem-solving and dependable delivery; applicants may indicate rotation preferences."
+    ],
+    "caveat": [
+      "轮岗及最终定岗由表现和业务需要决定，不保证留在咨询；境外学历、工作许可支持未明。",
+      "Rotations and final placement depend on performance and business needs; advisory placement is not guaranteed. Overseas qualifications and sponsorship are unconfirmed."
+    ],
+    "url": "https://careers.kpmg.com.sg/job/Explore-Programme-Graduate-Associate-2027/58852044/",
+    "evidence": "https://kpmg.com/sg/en/careers/early-careers-programmes/explore-programme.html",
+    "evidence_note": [
+      "12月30日官网独立职位显示投递入口；来源另附官方校招流程或项目说明。未确认个人资格，未代投。",
+      "Individual vacancy displayed Apply on 30 Dec; the accompanying official page explains the recruitment process or programme. Personal eligibility is unconfirmed; no application submitted."
+    ],
+    "skills": [
+      "Leadership",
+      "Communication",
+      "Professional services",
+      "Rotational training"
+    ]
   }
 ]
