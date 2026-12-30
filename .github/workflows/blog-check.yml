@@ -24,6 +24,8 @@ jobs:
       - name: Check generated files and links
         run: |
           python scripts/sync_language.py --check
+          python scripts/sync_portal_assets.py --check
+          python scripts/test_learn_layout.py
           node scripts/test_language.mjs
           python scripts/build_universe.py --check
           python scripts/test_universe.py

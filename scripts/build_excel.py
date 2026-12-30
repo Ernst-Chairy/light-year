@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse, csv, html, io
 from collections import Counter
 from pathlib import Path
+from learn_layout import commercial_shell
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'excel-src'
 OUT=ROOT/'learn/excel'
@@ -19,11 +20,11 @@ def reveal(qz,qe,az,ae,extra=''):return '<details>'+bi('summary',qz,qe)+p(az,ae)
 def table(caption,heads,rows):
     return '<div class="table-wrap" role="region" tabindex="0" aria-label="Data table"><table>'+bi('caption',*caption)+'<thead><tr>'+''.join(bi('th',*x,' scope="col"') for x in heads)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+h(v)+'</td>' for v in row)+'</tr>' for row in rows)+'</tbody></table></div>'
 def shell(path,zh,en,body):
-    return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{h(zh)} · Light-Year Learn</title><meta name="description" content="{h(zh+' / '+en)}"><link rel="canonical" href="{PUBLIC+path}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/excel/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/excel/course.js"></script></head>
-<body data-section="excel" data-title-zh="{h(zh)}" data-title-en="{h(en)}"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a>
-<header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{a(BASE,'课程总览','Overview')}{a(BASE+'cleaning/','数据整理','Clean data')}{a(BASE+'analysis/','经营分析','Analyse')}</nav><button type="button" id="language" aria-label="Switch to English">EN</button></header>
-<main class="shell excel-main" id="main">{body}</main><footer class="shell footer">{a("https://learn.light-year.space/","学习空间","Learning library")}{a("https://career.light-year.space/","求职工作台","Career Compass")}{a("#main","返回顶部 ↑","Back to top ↑")}</footer></body></html>'''
+    return commercial_shell(section='excel',zh=zh,en=en,canonical=PUBLIC+path,
+        main_classes='shell excel-main',
+        nav=[(BASE,'课程总览','Overview'),(BASE+'cleaning/','数据整理','Clean data'),(BASE+'analysis/','经营分析','Analyse')],
+        footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://career.light-year.space/','求职工作台','Career Compass'),('#main','返回顶部 ↑','Back to top ↑')],
+        body=body,spacious_markup=True)
 def title(n,z,e,lead):return '<div class="excel-title"><p class="kicker">BUSINESS EXCEL / '+n+'</p>'+bi('h1',z,e)+p(*lead)+'</div>'
 def nav(prev,next=None):
     return '<nav class="excel-pager" aria-label="Lesson navigation">'+a(BASE,'← 课程总览','← Overview',' class="secondary"')+(a(BASE+next,'下一课：经营分析 →','Next: business analysis →',' class="primary"') if next else a(BASE+prev,'← 数据整理','← Data cleaning',' class="secondary"'))+'</nav>'
