@@ -97,5 +97,5 @@ if __name__=='__main__':
     out=Path(os.environ['NONLIFE_SCREENSHOTS']) if os.environ.get('NONLIFE_SCREENSHOTS') else None
     if out:out.mkdir(parents=True,exist_ok=True)
     with serve(ROOT) as origin,sync_playwright() as p:
-        browser=p.chromium.launch(headless=True,args=['--no-sandbox']);run(browser,origin,out);browser.close()
+        browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox']);run(browser,origin,out);browser.close()
     print("Four-market browser tests: source data, metric/year changes, downloads, language, responsive layout passed.")
