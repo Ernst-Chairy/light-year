@@ -79,3 +79,11 @@ body[data-gateway="universe"] .tile-number{display:none}
  body[data-gateway="universe"] .atlas-tile p{font-size:.79rem;line-height:1.45}
  body[data-gateway="universe"] .atlas-tile .tile-link{font-size:.77rem;margin-top:.1rem}
 }
+body[data-gateway="epoch"] .epoch-gateway .kicker,body[data-gateway="epoch"] #periods .eyebrow{display:none}
+@media(max-width:620px){
+ body[data-gateway="epoch"] .mast nav{gap:.3rem .65rem}
+ body[data-gateway="epoch"] .mast nav a{font-size:.77rem}
+ body[data-gateway="epoch"] .epoch-gateway .lead{font-size:.88rem;line-height:1.5}
+ body[data-gateway="epoch"] #periods{padding-top:.8rem}
+ body[data-gateway="epoch"] .root-lede{font-size:.84rem;line-height:1.5;margin:.3rem 0}
+}

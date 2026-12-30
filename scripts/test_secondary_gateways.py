@@ -25,6 +25,7 @@ with sync_playwright() as p,serve(ROOT) as url:
             page.locator('#language,#blog-language').click()
             assert page.url.startswith(url+route)
             assert page.locator('html').get_attribute('lang')=='en'
+            if section=='blog':page.locator('#blog-reset').click()
             if os.environ.get('DESIGN_SHOTS') and width in (390,1440):
                 out=Path(os.environ['DESIGN_SHOTS']);out.mkdir(parents=True,exist_ok=True)
                 page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode().catch(()=>{})}))')

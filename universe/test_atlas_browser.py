@@ -256,7 +256,7 @@ try:
                     out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                     label=path.strip("/").replace("/","-") or "home"
                     page.screenshot(path=str(out/f"solar-{label}-{w}.png"),animations="disabled")
-        page.goto(root_url)
+        page.goto(root_url+"zh/")
         page.locator("#language").click()
         assert page.locator("h1").inner_text()=="Solar Atlas"
         page.set_viewport_size({"width":320,"height":844})
@@ -298,3 +298,4 @@ try:
         print("Solar Atlas v2: responsive sizes, comparisons, language and filters passed")
 finally:
     server.shutdown()
+
