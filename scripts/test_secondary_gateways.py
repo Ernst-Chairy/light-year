@@ -53,6 +53,12 @@ with sync_playwright() as p,serve(ROOT) as url:
         page.goto(url+'/epoch/chronicle/')
         assert page.evaluate('getComputedStyle(document.body).colorScheme')=='light'
         assert page.evaluate('getComputedStyle(document.querySelector(".mast")).colorScheme')=='dark'
+        page.locator('#language').click()
+        page.locator('.epoch-crumb a').first.click()
+        assert page.url.startswith(url+'/epoch/zh/')
+        assert page.locator('html').get_attribute('lang').startswith('zh')
+        page.goto(url+'/epoch/chronicle/')
+        page.locator('#language').click()
         if os.environ.get('DESIGN_SHOTS') and width in (390,1440):
             page.screenshot(path=out/f'epoch-chronicle-{width}.png')
         assert not errors,errors

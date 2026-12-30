@@ -56,7 +56,8 @@ try:
     assert len(set(page.locator(".journal-picture img").evaluate_all("(images)=>images.map(i=>i.getAttribute('src'))")))==len(blog_posts)
     for series in ("observations","fusheng"):
         path=f"/blog/{series}/"
-        page.goto(url+"/blog/")
+        # Start the Chinese leg from its explicit native edition.
+        page.goto(url+"/blog/zh/")
         page.locator(f'.blog-header nav a[href="{path}"]').click()
         page.wait_for_url("**"+path)
         posts=[p for p in catalog if p.get("series")==series]

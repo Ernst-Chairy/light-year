@@ -158,3 +158,31 @@ body.epoch-hierarchy.epoch-page h1:lang(zh){font-family:var(--ly-sans);font-weig
   body[data-gateway="universe"] .atlas-cover img{height:clamp(92px,25vw,155px);object-position:70% 50%}
 }
 body[data-gateway="blog"] .journal-details h2:lang(zh){font-family:var(--ly-sans);font-weight:600;letter-spacing:0}
+
+/* Balanced navigation on narrow displays; keep the full set of links. */
+@media(max-width:620px){
+  body[data-gateway="universe"] .site-nav,
+  body.epoch-hierarchy .mast nav{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 .4rem
+  }
+  body[data-gateway="universe"] .site-nav a,body.epoch-hierarchy .mast nav a{min-height:40px;justify-content:start}
+}
+@media(max-width:590px){
+  body[data-gateway="learn"] .planned-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  body[data-gateway="learn"] .planned{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .55rem;background:none;border:0;border-top:1px solid #65748b55;border-radius:0;padding:.65rem 0}
+  body[data-gateway="learn"] .planned .plan-icon{display:none}
+  body[data-gateway="learn"] .planned .status{position:static;grid-row:1;grid-column:2;align-self:start}
+  body[data-gateway="learn"] .planned h3{grid-row:1;grid-column:1;line-height:1.4;margin:0;font-size:1rem}
+  body[data-gateway="learn"] .planned p{grid-column:1/-1;margin:0;font-size:.85rem;line-height:1.5}
+  body[data-gateway="learn"] .career-route-banner{gap:.25rem;padding:.75rem}
+  body[data-gateway="learn"] .career-route-banner h3{font-size:1.12rem;line-height:1.35}
+  body[data-gateway="learn"] .career-route-banner p:not(.kicker){font-size:.86rem;line-height:1.5;margin:.25rem 0}
+  body[data-gateway="learn"] .career-route-banner .primary{font-size:.84rem;padding:.5rem .7rem;min-height:44px}
+  body[data-gateway="learn"] .steps{gap:0}
+  body[data-gateway="learn"] .steps article{display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.25rem .6rem;padding:.7rem 0;background:none;border:0;border-top:1px solid #65748b55;border-radius:0}
+  body[data-gateway="learn"] .steps .step-no{grid-column:1;grid-row:1/4;font-size:1.5rem}
+  body[data-gateway="learn"] .steps article h3,body[data-gateway="learn"] .steps article p,body[data-gateway="learn"] .steps .outcome{grid-column:2;margin:.15rem 0;line-height:1.45}
+  body[data-gateway="learn"] .steps article h3{font-size:1.05rem}
+  body[data-gateway="learn"] .steps article p{font-size:.86rem}
+  body[data-gateway="learn"] .steps .outcome{font-size:.75rem;padding-top:.3rem}
+}

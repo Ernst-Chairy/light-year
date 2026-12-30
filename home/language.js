@@ -64,8 +64,8 @@
       const fromNative = document.body?.dataset?.gateway || document.body?.dataset?.edition;
       const routeRoom = path.match(/^\/([^/]+)\//)?.[1];
       if (fromNative && !nativeRoot && path.endsWith('/') &&
-          (['learn','career','universe','epoch','blog'].includes(routeRoom) ||
-           (publicHost && hosts.has(host) && ['learn','career','universe','epoch','journal'].includes(host)))) {
+          (['learn','career','universe','epoch','blog','explore','orrery','harbor','postcards'].includes(routeRoom) ||
+           (publicHost && hosts.has(host) && ['learn','career','universe','epoch','journal','explore'].includes(host)))) {
         remember(lang);
       }
     }, true);
