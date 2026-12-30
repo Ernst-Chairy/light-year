@@ -26,7 +26,7 @@ def main():
     all_pages=catalogue["posts"]+catalogue["pages"]
     active=[p for p in catalogue["posts"] if not p.get("revision_pending")]
     revisions=[p for p in catalogue["posts"] if p.get("revision_pending")]
-    ns={"a":"http://www.w3.org/2005/Atom"}
+    ns={"a":"http://www.w3.org/2005/Atom","ly":"https://light-year.space/ns/editorial"}
     entries=ET.parse(ROOT/"atom.xml").getroot().findall("a:entry",ns)
     assert len(entries)==len(active)
     for post in active:
@@ -34,6 +34,9 @@ def main():
         entry=next(e for e in entries if e.findtext("a:id",namespaces=ns)==key)
         assert entry.find("a:link",ns).attrib["href"]=="https://journal.light-year.space"+post["url"]
         assert entry.findtext("a:published",namespaces=ns)==post["published"]
+        assert entry.findtext("ly:cover",namespaces=ns)==post["cover"]
+        edition=builder.translation(post)
+        assert entry.findtext("ly:titleEn",namespaces=ns)==(edition["title"] if edition else None)
         source=(ROOT/post["source"]).read_text(encoding="utf-8").strip()
         content=entry.findtext("a:content",namespaces=ns)
         if post.get("volume_index"):

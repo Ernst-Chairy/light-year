@@ -509,6 +509,8 @@ def atom():
         source_ns="https://light-year.space/ns/editorial"
         ET.register_namespace("ly", source_ns)
         ET.SubElement(e,f"{{{source_ns}}}summaryZh").text=p["summary_zh"]
+        if translation(p):
+            ET.SubElement(e,f"{{{source_ns}}}titleEn").text=translation(p)["title"]
         ET.SubElement(e,f"{{{source_ns}}}cover").text=p["cover"]
         if p.get("series"):
             ET.SubElement(e,f"{{{source_ns}}}series").text=p["series"]

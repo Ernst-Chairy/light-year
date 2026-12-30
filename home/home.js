@@ -70,6 +70,7 @@
       el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelZh);
     });
     input.placeholder = english ? 'Try “light” or “Victoria”' : '输入关键词，例如「光年」';
+    refreshCards();
     if (dialog.open) updateResults();
     document.dispatchEvent(new Event('lylanguage'));
   }
@@ -174,6 +175,10 @@
       ? 'https://journal.light-year.space' + path : path;
   }
 
+  function editionHref(item) {
+    return articleHref(english && item.enPath ? item.enPath : item.path);
+  }
+
   function updateResults() {
     const query = input.value.toLowerCase().trim().split(/\s+/);
     const filtered = [...entries, ...projects].filter(item => {
@@ -189,7 +194,7 @@
     const matches = document.createDocumentFragment();
     for (const item of filtered) {
       const link = document.createElement('a');
-      link.href = articleHref(item.path);
+      link.href = editionHref(item);
       if (item.external) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
@@ -265,11 +270,11 @@
   function refreshCards() {
     const list = $('#posts');
     const firstThree = entries.slice(0, 3);
-    if (firstThree.every((item,i) => item.path === original[i].path &&
-        item.title.en === original[i].title.en && item.date === original[i].date)) return;
+    // Re-render the small list when either the feed or the display language changes.
+    // Titles, images and edition URLs are one record rather than independent guesses.
     const cards = firstThree.map(item => {
       const card = list.firstElementChild.cloneNode(true);
-      card.href = articleHref(item.path);
+      card.href = editionHref(item);
       $('img', card).src = item.image;
       $('time', card).dateTime = item.date;
       $('time', card).textContent = item.date.replaceAll('-', '.');
@@ -304,13 +309,19 @@
       const catalog = new Map(original.map(item => [item.path, item]));
       const byTime = new Map();
       for (const entry of $$('entry', xml)) {
-        const raw = $('link[rel="alternate"],link:not([rel])', entry)?.getAttribute('href');
+        const defaultLink = $('link:not([hreflang])', entry);
+        const raw = defaultLink?.getAttribute('href');
         const path = localPath(raw);
         const title = $('title', entry)?.textContent?.trim();
         const published = Date.parse($('published', entry)?.textContent);
         if (!path || !title || !Number.isFinite(published)) continue;
         byTime.set(path, published);
         const field = name => entry.getElementsByTagNameNS('https://light-year.space/ns/editorial',name)[0]?.textContent;
+        const altLink = $('link[rel="alternate"][hreflang="en"]', entry);
+        const candidate = localPath(altLink?.getAttribute('href'));
+        // Only the exact translated edition of this same article can replace its URL.
+        const enPath = candidate === path + 'en/' ? candidate : null;
+        const titleEn = enPath && field('titleEn')?.trim();
         const sourceDate = field('sourceDate');
         const date = /^\d{4}-\d{2}-\d{2}$/.test(sourceDate || '') ? sourceDate : new Date(published + 8 * 3600000).toISOString().slice(0, 10);
         const tag = $('category', entry)?.getAttribute('term');
@@ -319,16 +330,16 @@
         const caption = terms.slice(0, 80).trim() + (terms.length > 80 ? '…' : '');
         const known = catalog.get(path);
         const cover = field('cover');
-        const safeCover = /^\/home\/art\/[a-zA-Z0-9_-]+\.webp$/.test(cover || '') ? cover : null;
+        const safeCover = /^\/(?:home\/art|blog\/media)\/[a-zA-Z0-9_-]+\.webp$/.test(cover || '') ? cover : null;
         const tags = {Study:['学习方法','Learning'], Technology:['科技','Technology'], Economics:['经济','Economics'], Culture:['文化','Culture'], Society:['社会','Society'], Languages:['语言','Languages'], History:['历史','History'], Projects:['项目','Projects'], journal:['生活随笔','Journal']};
         const pair = tags[tag];
         const tagText = pair ? {zh:pair[0], en:pair[1]} : {zh:tag || '随笔', en:tag || 'Journal'};
         const fallback = original[(catalog.size + 3) % original.length];
         catalog.set(path, {
-          path, title:{zh: title, en: title}, date, terms,
-          image: known?.image || safeCover || fallback.image,
+          path, enPath, title:{zh:title, en:titleEn || known?.title.en || title}, date, terms,
+          image: safeCover || known?.image || fallback.image,
           tag: known?.tag || (sourceDate ? {zh:tagText.zh+' · 回顾', en:tagText.en+' · Retrospective'} : tagText),
-          desc: known?.desc || {zh: field('summaryZh') || caption, en: $('summary', entry)?.textContent || caption}
+          desc: {zh:field('summaryZh') || known?.desc.zh || caption, en:$('summary',entry)?.textContent || known?.desc.en || caption}
         });
       }
       entries = Array.from(catalog.values()).sort((a,b) => b.date.localeCompare(a.date) || (byTime.get(b.path) || 0) - (byTime.get(a.path) || 0));
