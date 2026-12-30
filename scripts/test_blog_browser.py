@@ -14,7 +14,7 @@ url=f"http://127.0.0.1:{server.server_port}"
 try:
  with sync_playwright() as p:
     browser=p.chromium.launch(headless=True, executable_path=os.environ.get("CHROMIUM_EXECUTABLE") or None, args=["--no-sandbox"])
-    ctx=browser.new_context(viewport={"width":1440,"height":900})
+    ctx=browser.new_context(locale='zh-CN',viewport={"width":1440,"height":900})
     page=ctx.new_page()
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Choose Chinese for Chinese browser locales and English for other locales on first visit. Explicit language switching is remembered across official HTTPS subdomains without changing reading progress, article editions or DNS.
+
 - 2026-12-30: Added the independent bilingual Excel study-resource room, a 30-minute starting exercise and three progressive practice stages. Linked verified Bilibili and Excel Easy lessons; Microsoft Support remains optional syntax reference. Existing workbook data, calculations and answers preserved.
 
 ## 2026-12-30 — Market Atlas project discovery

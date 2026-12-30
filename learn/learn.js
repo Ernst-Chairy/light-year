@@ -1,10 +1,51 @@
+/* BEGIN shared language preference (generated) */
+/* Shared language preference. Bundled into each public controller by scripts/sync_language.py. */
+(() => {
+  'use strict';
+  const key = 'light-year.language', cookie = 'ly_language';
+  const valid = value => value === 'en' || value === 'zh-CN';
+  const onPublicHost = () => {
+    const host = globalThis.location?.hostname?.toLowerCase() || '';
+    return globalThis.location?.protocol === 'https:' &&
+      (host === 'light-year.space' || host.endsWith('.light-year.space'));
+  };
+  function deviceLanguage() {
+    const primary = globalThis.navigator?.languages?.[0] || globalThis.navigator?.language || '';
+    return /^zh(?:[-_]|$)/i.test(primary) ? 'zh-CN' : 'en';
+  }
+  function read() {
+    // Domain preference exists only after a deliberate language-button click.
+    try {
+      const stored = (document.cookie || '').split(';').map(part => part.trim())
+        .find(part => part.startsWith(cookie + '='));
+      const value = stored?.slice(cookie.length + 1);
+      if (onPublicHost() && valid(value)) return value;
+    } catch {}
+    // Preserve previous per-origin preferences, and support disabled cookies.
+    try {
+      const value = localStorage.getItem(key);
+      if (valid(value)) return value;
+    } catch {}
+    return deviceLanguage();
+  }
+  function remember(value) {
+    if (!valid(value)) return;
+    try {
+      if (onPublicHost()) document.cookie =
+        cookie + '=' + value + '; Domain=light-year.space; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+    } catch {}
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  globalThis.LightYearLanguage = Object.freeze({read, remember, deviceLanguage});
+})();
+/* END shared language preference (generated) */
 (() => {"use strict";
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch(_){return fallback;}};
 const put=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}};
 const lang=$("#language");
-function setLanguage(next){document.documentElement.lang=next;lang.textContent=next==="en"?"中文":"English";lang.setAttribute("aria-label",next==="en"?"Switch to Chinese":"切换英文");put("light-year-learn-language",next);try{localStorage.setItem("light-year.language",next);}catch(_){}}
-let savedLanguage;try{savedLanguage=localStorage.getItem("light-year.language");}catch(_){}setLanguage((savedLanguage||get("light-year-learn-language","zh-CN"))==="en"?"en":"zh-CN");lang.addEventListener("click",()=>setLanguage(document.documentElement.lang==="en"?"zh-CN":"en"));
+function setLanguage(next){document.documentElement.lang=next;lang.textContent=next==="en"?"中文":"English";lang.setAttribute("aria-label",next==="en"?"Switch to Chinese":"切换英文");}
+setLanguage(LightYearLanguage.read());lang.addEventListener("click",()=>{const next=document.documentElement.lang==="en"?"zh-CN":"en";LightYearLanguage.remember(next);setLanguage(next);});
 const checks=all(".done-check"),stored=get("light-year-learn-reviewed",[]), reviewed=new Set(Array.isArray(stored)?stored:[]);
 function progress(){let selected=checks.filter(c=>c.checked), pct=selected.reduce((sum,c)=>sum+Number(c.dataset.weight),0);$("#count").textContent=selected.length+" / "+checks.length;$("#percent").textContent=pct+"%";$("#progress").value=pct;put("light-year-learn-reviewed",selected.map(c=>c.dataset.id));}
 checks.forEach(c=>{c.checked=reviewed.has(c.dataset.id);c.addEventListener("change",progress);});progress();

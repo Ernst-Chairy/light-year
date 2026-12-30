@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 from test_design import serve, ROOT
 def check(browser,origin,out):
     for width in (320,390,820,1440):
-        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
         def audit(name):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)

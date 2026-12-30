@@ -9,7 +9,7 @@ def run(browser,origin,out):
     with zipfile.ZipFile(archive) as z:
         expected=json.loads(z.read('expected.json'))
     for width in (320,390,820,1440):
-        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         def verify(name):
             width_audit(page,width,name+'/initial')

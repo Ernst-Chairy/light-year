@@ -29,7 +29,7 @@ def figures():
 
 def check(browser,base,live=False,out=None):
     for width in (390,820,1440):
-        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda err: errors.append(str(err)))
         def capture(label):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(label,width)

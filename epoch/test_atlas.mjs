@@ -21,7 +21,7 @@ const trans=[new Element({en:'All'},'全部')];
 const controls={};for(const id of ['search','region','theme','result','empty','language','reset'])controls['#'+id]=new Element();controls['#search'].value='';
 const document={querySelector:q=>controls[q],querySelectorAll:q=>({'.entry':entries,'.era':sections,'.era-btn':buttons,'[data-en]':trans})[q],documentElement:{lang:'zh-CN'},getElementById:id=>[...entries,...dossiers].find(e=>e.dataset.id===id)};
 const location={hash:''},listeners={},storage={};const localStorage={getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v};const window={addEventListener:(k,f)=>listeners[k]=f};
-vm.runInNewContext(script,{document,location,localStorage,window});
+vm.runInNewContext(script,{document,location,localStorage,window,navigator:{language:"zh-CN",languages:["zh-CN"]}});
 const visible=()=>entries.filter(e=>!e.hidden).length;
 assert.equal(visible(),entries.length);
 buttons[1].trigger('click');
