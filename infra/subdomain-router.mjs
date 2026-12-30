@@ -159,8 +159,8 @@ function powerbiPath(pathname){
  return powerbiPages.has(page)?page:null;
 }
 // Market evidence lab, exact pages and licensed public WDI practice package only.
-const marketEntryPages=new Set(["/market-entry/","/market-entry/macro/","/market-entry/trade/","/market-entry/financial-model/"]);
-const marketEntryAssets=new Set(["/market-entry/course.css","/market-entry/course.js","/market-entry/files/market-entry-practice.zip"]);
+const marketEntryPages=new Set(["/market-entry/","/market-entry/macro/","/market-entry/trade/","/market-entry/financial-model/","/market-entry/working-capital/"]);
+const marketEntryAssets=new Set(["/market-entry/course.css","/market-entry/course.js","/market-entry/files/market-entry-practice.zip","/market-entry/files/working-capital-reference.csv"]);
 function marketEntryPath(pathname){
  const publicPath=pathname.startsWith("/learn/")?pathname.slice("/learn".length):pathname;
  if(marketEntryAssets.has(publicPath))return publicPath;

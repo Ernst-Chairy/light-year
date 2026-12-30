@@ -64,4 +64,22 @@ with tempfile.TemporaryDirectory() as t:
   else:raise AssertionError('Invalid model inputs accepted')
  s=subprocess.run([sys.executable,'analysis.py'],cwd=root,capture_output=True,text=True)
  assert s.returncode!=0 and 'exists' in s.stderr
+from working_capital import SCENARIOS as WC, calculate as wc_calc, summary as wc_sum
+wc_base=read_inputs(SRC/'financial_inputs.csv')['base']
+wc_results={k:wc_calc(wc_base,k) for k in WC}
+assert [wc_sum(rows)["gap"] for rows in wc_results.values()]==[39000,71000,39000,20000]
+assert [wc_sum(rows)["cash_m6"] for rows in wc_results.values()]==[-20000,-20000,-20000,13000]
+assert [wc_sum(rows)["peak_ap"] for rows in wc_results.values()]==[0,0,33000,66000]
+assert all(wc_sum(rows)["cash_m7"]==wc_sum(rows)["profit"]==34000 for rows in wc_results.values())
+assert wc_results["prebuy"][4]["cash"]==-71000 and wc_results["prebuy"][4]["inventory"]==33000
+assert wc_results["net60"][4]["payables"]==60500 and wc_results["net60"][4]["cash"]==-10500
+assert wc_results["net60"][6]["payables"]==33000
+for key,rows in wc_results.items():
+ assert all(r["cash"]==r["cumulative_profit"]-r["inventory"]-r["receivables"]+r["payables"] and r["reconciliation"]==0 for r in rows)
+ assert rows[-1]["inventory"]==rows[-1]["receivables"]==rows[-1]["payables"]==0
+import csv
+reference=list(csv.DictReader((ROOT/'learn/market-entry/files/working-capital-reference.csv').open()))
+assert len(reference)==32
+for actual,expected in zip(reference,[r for rows in wc_results.values() for r in rows]):
+ assert actual=={k:str(v) for k,v in expected.items()}
 print('Actual WDI 64 records, 16 country-year rows, SQLite verification, 5 invalid-trade cases, no fabricated observations, CLI, four cash scenarios and safe rerun passed.')

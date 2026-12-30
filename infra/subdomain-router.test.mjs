@@ -232,12 +232,12 @@ for(const path of ["/python/course.css","/python/course.js","/python/files/pytho
 for(const path of ["/python/files/private.csv","/python-src/solution.py","/python/unknown/","/learn/python/private.json","/python/files/"])assert.equal(originPath("learn",path),null);
 console.log("Python course rooms and practice archive exact paths and deny paths passed.");
 
-for(const route of ["/market-entry/","/market-entry/macro/","/market-entry/trade/","/market-entry/financial-model/"]){
+for(const route of ["/market-entry/","/market-entry/macro/","/market-entry/trade/","/market-entry/financial-model/","/market-entry/working-capital/"]){
  assert.equal(originPath("learn",route),"/learn"+route);
  assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
  assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
 }
-for(const p of ["/market-entry/course.css","/market-entry/course.js","/market-entry/files/market-entry-practice.zip"])assert.equal(originPath("learn",p),"/learn"+p);
+for(const p of ["/market-entry/course.css","/market-entry/course.js","/market-entry/files/market-entry-practice.zip","/market-entry/files/working-capital-reference.csv"])assert.equal(originPath("learn",p),"/learn"+p);
 for(const p of ["/market-entry/files/trade.csv","/market-entry/unknown/","/market-entry-src/wdi_snapshot.json","/learn/market-entry/private.json","/market-entry/files/"])assert.equal(originPath("learn",p),null);
 console.log("Market evidence lab exact pages and asset allowlist pass.");
 
