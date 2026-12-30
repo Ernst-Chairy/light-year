@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Add a bilingual Sun and space-weather chapter with an original solar cross-section, a logarithmic one-AU travel-time experiment, and dated NASA/ESA mission evidence. Preserve all legacy links and publish one explicitly routed child page.
+
 - 2026-12-30: Add two verified KPMG Singapore graduate leads in fintech consulting and the Explore rotation programme. Publish the second bilingual recruitment brief with tag counts, practical résumé evidence, official assessment guidance and original practice cases.
 
 - 2026-12-30: Add the original illustrated Chronicle of Mortal Lives series cover to a compact bilingual reading-room header; preserve all chapter art, text, reading order and permanent links.
