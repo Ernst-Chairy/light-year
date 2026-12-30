@@ -1,6 +1,7 @@
 """Publish an original four-country decision-training lab built on open WDI data."""
 import argparse,html,io,json,sys,zipfile
 from pathlib import Path
+from learn_layout import commercial_shell
 ROOT=Path(__file__).resolve().parents[1];SRC=ROOT/'market-entry-src';OUT=ROOT/'learn/market-entry';BASE='/learn/market-entry/'
 sys.path.insert(0,str(SRC))
 from analysis import normalize,local_trade,COUNTRIES,METRICS
@@ -20,7 +21,11 @@ def sec(z,e,body,id=''):return '<section class="sheet"'+(f' id="{h(id)}"' if id 
 def title(k,z,e,d):return '<div class="excel-title"><p class="kicker">MARKET ENTRY / '+k+'</p>'+b('h1',z,e)+p(*d)+'</div>'
 def code(s):return '<pre class="formula" tabindex="0"><code>'+h(s.strip())+'</code></pre>'
 def shell(path,z,e,body):
-    return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(z)} · Light-Year Learn</title><meta name="theme-color" content="#080e1d"><link rel="canonical" href="https://learn.light-year.space/market-entry/{path}"><link rel="icon" href="/home/star.svg"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/excel/course.css"><link rel="stylesheet" href="/learn/market-entry/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/excel/course.js"></script><script defer src="/learn/market-entry/course.js"></script></head><body data-title-zh="{h(z)}" data-title-en="{h(e)}" data-section="market-entry"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a><header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Project navigation">{a(BASE,'总览','Overview')}{a(BASE+'macro/','宏观数据','Macro data')}{a(BASE+'trade/','贸易证据','Trade evidence')}{a(BASE+'financial-model/','财务模型','Financial model')}</nav><button type="button" id="language" aria-label="Switch to English">EN</button></header><main class="shell excel-main market-main" id="main">{body}</main><footer class="shell footer">{a('https://learn.light-year.space/','学习空间','Learning library')}{a('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway')}{a('https://learn.light-year.space/python/','Python 实战','Python practice')}</footer></body></html>'''
+    return commercial_shell(section='market-entry',zh=z,en=e,canonical='https://learn.light-year.space/market-entry/'+path,
+        main_classes='shell excel-main market-main',nav_label='Project navigation',
+        nav=[(BASE,'总览','Overview'),(BASE+'macro/','宏观数据','Macro data'),(BASE+'trade/','贸易证据','Trade evidence'),(BASE+'financial-model/','财务模型','Financial model')],
+        footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway'),('https://learn.light-year.space/python/','Python 实战','Python practice')],
+        body=body,styles=('/learn/market-entry/course.css',),scripts=('/learn/market-entry/course.js',))
 def pager(path,z,e):return '<nav class="excel-pager" aria-label="Project navigation">'+a(BASE,'← 总览','← Overview',' class="secondary"')+a(path,z,e,' class="primary"')+'</nav>'
 def download():return a(BASE+'files/market-entry-practice.zip','下载可复现练习包（ZIP）','Download reproducible practice pack (ZIP)',' class="primary" download')
 def facts(items):return '<div class="market-facts">'+''.join('<div><strong>'+h(n)+'</strong>'+b('span',z,e)+'</div>' for n,z,e in items)+'</div>'
