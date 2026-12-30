@@ -438,3 +438,9 @@ body[data-gateway="epoch"] #periods .epoch-era-tile>.eyebrow{display:block}
  body[data-gateway="epoch"] #periods h2{font-size:2.3rem}
  body[data-gateway="epoch"] .epoch-directory{margin-top:14px}
 }
+
+/* Keep the lead article inside the desktop reading budget. */
+@media(min-width:1024px){
+ body[data-gateway="blog"] main.blog-wrap{padding-top:12px}
+ body[data-gateway="blog"] .filter-panel{margin-bottom:8px}
+}
