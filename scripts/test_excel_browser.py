@@ -31,6 +31,15 @@ def check(browser,origin,out):
         with page.expect_download() as download:
             page.locator('a[download][href$="products.csv"]').click()
         assert len(list(csv.DictReader(io.StringIO(download.value.path().read_text()))))==2
+        with page.expect_download() as download:
+            page.locator('a[download][href$="commercial-excel-practice.xlsx"]').click()
+        assert download.value.path().read_bytes()==(ROOT/'learn/excel/files/commercial-excel-practice.xlsx').read_bytes()
+        ref=page.locator('a[download][href$="commercial-excel-reference.xlsx"]')
+        assert not ref.is_visible()
+        page.locator('details').filter(has=ref).locator('summary').click()
+        with page.expect_download() as download:
+            ref.click()
+        assert download.value.path().read_bytes()==(ROOT/'learn/excel/files/commercial-excel-reference.xlsx').read_bytes()
         page.locator('.route-card a[href$="cleaning/"]').click()
         assert page.url.endswith('/cleaning/')
         audit('cleaning')

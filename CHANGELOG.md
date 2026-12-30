@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Excel practice workbooks
+
+- Added original offline Excel practice/reference workbooks using the existing fictional ledger; editable formulas, independent cached checks, explicit download paths, bilingual instructions and an independent regional reconciliation.
+
 ## 2026-12-30 — Chronicle: A Boat of Paper
 
 - Insert the bilingual eighth chapter in the February 1900 Jiangning sequence. Retain later chapters and stable URLs; source the late Qing river-port context from contemporary reports and local history. Add an original cover and update the volume directory and chronology notes.
