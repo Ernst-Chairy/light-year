@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Share the static Learn shell across Excel, project management and SQL without changing generated course bytes. Fingerprint portal entry asset URLs by content to avoid stale controller versions after deploy.
+
 - 2026-12-30: Reuse the journal manifest’s translated title, edition link and original cover on the portal; retain the original Atom identities and article bodies. Remove the duplicate branch-push validation trigger while preserving full PR and main checks.
 
 - 2026-12-30: Choose Chinese for Chinese browser locales and English for other locales on first visit. Explicit language switching is remembered across official HTTPS subdomains without changing reading progress, article editions or DNS.

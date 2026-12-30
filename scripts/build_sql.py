@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse,csv,html,sqlite3,sys
 from pathlib import Path
+from learn_layout import commercial_shell
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'sql-src'; PM=ROOT/'pm-src'; OUT=ROOT/'learn/sql'; BASE='/learn/sql/'
 sys.path.insert(0,str(SRC))
@@ -106,9 +107,11 @@ def file(name,z,e): return a(BASE+'files/'+name,z,e,' class="secondary" download
 def downloads(include_answers=False):
     return '<div class="download-pair">'+file('rollout.sql','项目数据库 SQL · 建表与样本','Project database SQL · schema and data')+file('run_sql.py','本地练习器 · Python','Local runner · Python')+(file('answers.sql','已验证的16条查询 · SQL','16 verified queries · SQL') if include_answers else '')+'</div>'
 def shell(path,z,e,body):
-    return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{h(z)} · Light-Year Learn</title><meta name="description" content="{h(z+' / '+e)}"><link rel="canonical" href="https://learn.light-year.space/sql/{path}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/excel/course.css"><link rel="stylesheet" href="/learn/sql/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/excel/course.js"></script><script defer src="/learn/sql/course.js"></script></head>
-<body data-section="sql" data-title-zh="{h(z)}" data-title-en="{h(e)}"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a><header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{a(BASE,'总览','Overview')}{a(BASE+'basics/','基础查询','Basics')}{a(BASE+'joins/','汇总关联','Joins')}{a(BASE+'analysis/','经营分析','Analysis')}</nav><button type="button" id="language" aria-label="Switch to English">EN</button></header><main class="shell excel-main sql-main" id="main">{body}</main><footer class="shell footer">{a('https://learn.light-year.space/','学习空间','Learning library')}{a('https://learn.light-year.space/career-roadmap/week-2/','第二周学习路线','Week 2 pathway')}{a('https://learn.light-year.space/project-management/','项目管理实战','Project delivery case')}</footer></body></html>'''
+    return commercial_shell(section='sql',zh=z,en=e,canonical='https://learn.light-year.space/sql/'+path,
+        main_classes='shell excel-main sql-main',
+        nav=[(BASE,'总览','Overview'),(BASE+'basics/','基础查询','Basics'),(BASE+'joins/','汇总关联','Joins'),(BASE+'analysis/','经营分析','Analysis')],
+        footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-2/','第二周学习路线','Week 2 pathway'),('https://learn.light-year.space/project-management/','项目管理实战','Project delivery case')],
+        body=body,styles=('/learn/sql/course.css',),scripts=('/learn/sql/course.js',))
 home=title('FIELD GUIDE','SQL 经营分析实战','SQL for business analysis',('用之前的海外设备交付案例从表格进入数据库。理解数据粒度、独立写查询，最后核对项目进度、成本与风险。','Move the overseas rollout case from spreadsheets into a database. Understand row grain, write queries independently, and reconcile schedule, costs and risks.'))
 home+='<div class="scope-note">'+p('所有数据均为原创模拟。网页展示实际经过 SQLite 执行核对的查询结果，但不会在浏览器执行你输入的 SQL；使用下方可下载的本地练习器运行查询。没有账户、远程服务或个人数据记录。','All data is original and fictional. The page shows results verified by actual SQLite execution; it does not run your own SQL in the browser. Use the downloadable local runner to execute queries. No account, remote service or personal-data recording is required.')+'</div>'
 home+='<div class="sql-facts">'+''.join('<div><strong>'+n+'</strong>'+b('span',z,e)+'</div>' for n,z,e in [('6','关系表','Relational tables'),('16','可运行查询','Executable queries'),('3','独立实战课','Lessons')])+'</div>'

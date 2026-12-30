@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse,csv,html,json
 from pathlib import Path
+from learn_layout import commercial_shell
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'pm-src'
 OUT=ROOT/'learn/project-management'
@@ -62,9 +63,12 @@ RISK=('risks.csv','风险与问题登记 CSV','Risk and issue register CSV')
 def nav(next_path=None):
     return '<nav class="excel-pager" aria-label="Lesson navigation">'+a(BASE,'← 课程总览','← Course overview',' class="secondary"')+(a(BASE+next_path,'下一课：预算与风险 →','Next: budget and risk →',' class="primary"') if next_path else a(BASE+'planning/','← 范围与进度','← Scope and schedule',' class="secondary"'))+'</nav>'
 def shell(path,z,e,body,interactive=False):
-    return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{h(z)} · Light-Year Learn</title><meta name="description" content="{h(z+' / '+e)}"><link rel="canonical" href="{PUBLIC+path}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/excel/course.css"><link rel="stylesheet" href="/learn/project-management/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/excel/course.js"></script>{'<script defer src="/learn/project-management/course.js"></script>' if interactive else ''}</head>
-<body data-section="project-management" data-title-zh="{h(z)}" data-title-en="{h(e)}"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a><header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{a(BASE,'课程总览','Overview')}{a(BASE+'planning/','范围与进度','Scope & schedule')}{a(BASE+'control/','预算与风险','Cost & risk')}</nav><button type="button" id="language" aria-label="Switch to English">EN</button></header><main class="shell excel-main pm-main" id="main">{body}</main><footer class="shell footer">{a("https://learn.light-year.space/","学习空间","Learning library")}{a("https://learn.light-year.space/career-roadmap/week-1/","返回第一周路线","Return to week 1")}{a("https://career.light-year.space/cases/rollout/","原设备交付案例","Original rollout case")}{a("#main","返回顶部 ↑","Back to top ↑")}</footer></body></html>'''
+    return commercial_shell(section='project-management',zh=z,en=e,canonical=PUBLIC+path,
+        main_classes='shell excel-main pm-main',
+        nav=[(BASE,'课程总览','Overview'),(BASE+'planning/','范围与进度','Scope & schedule'),(BASE+'control/','预算与风险','Cost & risk')],
+        footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-1/','返回第一周路线','Return to week 1'),('https://career.light-year.space/cases/rollout/','原设备交付案例','Original rollout case'),('#main','返回顶部 ↑','Back to top ↑')],
+        body=body,styles=('/learn/project-management/course.css',),
+        scripts=('/learn/project-management/course.js',) if interactive else ())
 home=title('FIELD GUIDE','海外项目管理实战','Managing an overseas rollout',('练习从目标、验收和工作包出发，在进度出现危机后用可核算的数据向负责人提出决策。','Start with the outcome, deliverables and acceptance criteria. When a schedule slips, use audited numbers to recommend a decision.'))
 home+='<div class="scope-note">'+p('本课沿用 Career 的虚构设备交付案例，所有费用为人民币，时间为自启动0时刻起算的工作日。数据用于学习，不是真实履历；忽略假日、资源冲突及跨时区沟通。','This fictional exercise extends the Career rollout case. Costs are in CNY; time is elapsed workdays from time zero. It is training, not employment history. Holidays, shared-resource conflicts and time zones are omitted.')+'</div>'
 home+='<div class="pm-facts">'+''.join('<div><strong>'+n+'</strong>'+b('span',z,e)+'</div>' for n,z,e in [('10','交付截止 · 工作日','Workday deadline'),('55,000','执行预算上限 · 元','Execution cap · CNY'),('4,000','每日迟交损失 · 元','Loss per late day · CNY')])+'</div>'

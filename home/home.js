@@ -302,7 +302,7 @@
   async function readFeed() {
     if (!['http:', 'https:'].includes(location.protocol)) return;
     try {
-      const response = await fetch('/atom.xml');
+      const response = await fetch('/atom.xml', {cache:'no-cache'});
       if (!response.ok) return;
       const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
       if ($('parsererror', xml)) return;
