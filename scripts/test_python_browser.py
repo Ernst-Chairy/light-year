@@ -129,6 +129,6 @@ if __name__=='__main__':
     shots=Path(out) if out else None
     if shots:shots.mkdir(parents=True,exist_ok=True)
     with serve(ROOT) as origin,sync_playwright() as p:
-        browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
+        browser=p.chromium.launch(headless=True,executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,args=['--no-sandbox'])
         check(browser,origin,shots);check_narrow_overview(browser,origin);check_critical_code_fallback(browser,origin);browser.close()
     print('Python course browser navigation, download, reveal, copy, chart and language and narrow overview with loaded/blocked fonts passed.')

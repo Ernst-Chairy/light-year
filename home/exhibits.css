@@ -186,3 +186,323 @@ body[data-gateway="blog"] .journal-details h2:lang(zh){font-family:var(--ly-sans
   body[data-gateway="learn"] .steps article p{font-size:.86rem}
   body[data-gateway="learn"] .steps .outcome{font-size:.75rem;padding-top:.3rem}
 }
+
+/* Curated entrances (v2): each collection has its own material and rhythm.
+   Common photographs/illustrations are supplied by the artwork editor. */
+body[data-gateway]{
+ --exhibit-display:var(--ly-display), "Songti SC","Noto Serif CJK SC",serif;
+}
+body[data-gateway] :is(.site-header,.ly-mast,.blog-header){border-bottom:1px solid #a9c1d23a}
+body[data-gateway] :is(.site-brand,.brand,.blog-brand){font-family:var(--exhibit-display)}
+/* Victoria Epoch: bronze, deep walnut and vellum, like a historical folio.
+   This is an art-directed entrance, not a white document or black dashboard. */
+body[data-gateway="epoch"]{
+ --ink:#f2e7d4;--muted:#d4c7b5;--gold:#dbc296;--line:#b79d7859;
+ --wash:#4d4036;--ly-surface:#493936;--ly-ink:#f2e7d4;--ly-secondary:#d4c7b5;
+ background:radial-gradient(ellipse at 10% 20%,#674c4177,transparent 35rem),
+ radial-gradient(ellipse at 95% 45%,#42504d77,transparent 48rem),linear-gradient(130deg,#352c2c,#242f33 67%,#44382f);
+ color:var(--ink);color-scheme:dark
+}
+body[data-gateway="epoch"] .mast{background:#24313c;color:#f5ecdb;border-color:#b9c3bd33}
+body[data-gateway="epoch"] .epoch-gateway{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:stretch;
+ gap:0;padding:0;margin-top:clamp(22px,3.6vw,52px);border:0;box-shadow:0 18px 45px #17161544;
+ background:#e3d7bd;color:#362c28
+}
+body[data-gateway="epoch"] .epoch-gateway-copy{padding:clamp(24px,3.5vw,52px)}
+body[data-gateway="epoch"] .epoch-gateway h1{
+ color:#3f3730;font:400 clamp(3.6rem,6.3vw,6.3rem)/.93 var(--exhibit-display);letter-spacing:-.038em;margin:.12em 0
+}
+body[data-gateway="epoch"] .epoch-gateway h1 em{color:#5d4433;display:block}
+body[data-gateway="epoch"] .epoch-gateway .period{color:#876146;font-size:clamp(1.25rem,2vw,1.75rem);padding-bottom:14px;border-bottom:1px solid #8c745650}
+body[data-gateway="epoch"] .epoch-gateway h2{color:#534437;font:500 clamp(1.2rem,2vw,1.7rem)/1.3 var(--exhibit-display)}
+body[data-gateway="epoch"] .epoch-gateway .lead{color:#4e4d44;font-size:.99rem;line-height:1.7}
+body[data-gateway="epoch"] .epoch-gateway .action{background:#475950;color:#fff5e8;border-color:#475950;border-radius:2px}
+body[data-gateway="epoch"] .epoch-secondary{border-color:#91816a;color:#4c4539;background:transparent;border-radius:2px}
+body[data-gateway="epoch"] .epoch-cover-image{display:flex;flex-direction:column;border:0;box-shadow:none;border-radius:0;background:#2b3433}
+body[data-gateway="epoch"] .epoch-cover-image img{flex:1;min-height:0;height:100%;object-fit:cover;aspect-ratio:auto;object-position:60% center}
+body[data-gateway="epoch"] .epoch-cover-image figcaption{color:#d4c9b6;padding:.7rem .8rem}
+body[data-gateway="epoch"] #periods{padding-block:clamp(32px,5vw,66px) 1.4rem}
+body[data-gateway="epoch"] #periods h2{color:#f3ead8;font:400 clamp(2.4rem,4.2vw,4rem)/1.1 var(--exhibit-display);margin:0 0 8px}
+body[data-gateway="epoch"] .root-lede{color:#d4c7b5}
+body[data-gateway="epoch"] .epoch-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(26px,4.5vw,58px);margin-top:25px}
+body[data-gateway="epoch"] .epoch-era-tile{
+ display:grid;grid-template-columns:minmax(110px,28%) minmax(0,1fr);align-content:start;gap:.38rem 18px;
+ border:0;border-top:1px solid #dac6a362;border-radius:0;padding:22px 0;background:none;color:var(--ink)
+}
+body[data-gateway="epoch"] .epoch-era-tile>.eyebrow{display:block;grid-row:1/5;color:#e1c79e;font:400 clamp(1.55rem,2.3vw,2.15rem)/1.15 var(--exhibit-display);letter-spacing:0}
+body[data-gateway="epoch"] .epoch-era-tile :is(h3,p,.epoch-tile-count,.epoch-tile-link){grid-column:2}
+body[data-gateway="epoch"] .epoch-era-tile h3{color:#f3ead8;font:400 clamp(1.4rem,2.1vw,2rem)/1.17 var(--exhibit-display)}
+body[data-gateway="epoch"] .epoch-era-tile p{color:var(--muted)}
+body[data-gateway="epoch"] .epoch-era-tile .epoch-tile-count{color:#cdbca7}
+body[data-gateway="epoch"] .epoch-era-tile .epoch-tile-link{color:#e5d0a7}
+body[data-gateway="epoch"] .epoch-era-tile:hover{background:#dabc9420}
+body[data-gateway="epoch"] .epoch-home-summary{border-color:#b79d7859;background:none;color:#f3ead8}
+body[data-gateway="epoch"] .epoch-home-summary a,body[data-gateway="epoch"] .foot a{color:#e1c79e}
+body[data-gateway="epoch"] .foot{color:#d4c7b5;border-color:#b79d7859}
+/* Solar Atlas: large observatory plate; the destination index is a two-column
+   celestial catalogue instead of a wall of matching tiles. */
+body[data-gateway="universe"]{
+ --text:#eff4f9;--muted:#c1d4e4;--gold:#e7cba1;--line:#9fc2d24d;--panel:#263c55;
+ background:radial-gradient(ellipse at 93% 12%,#4b66858c,transparent 41rem),radial-gradient(ellipse at 8% 62%,#345b6966,transparent 43rem),linear-gradient(145deg,#1b2c4b,#183349 51%,#243f50)
+}
+body[data-gateway="universe"] .atlas-gateway{gap:clamp(20px,4vw,54px);grid-template-columns:1fr 1.2fr;padding-block:clamp(30px,4vw,64px);border-bottom:1px solid #b0ccde44}
+body[data-gateway="universe"] .atlas-gateway h1{font:400 clamp(3.7rem,6.5vw,6.3rem)/.98 var(--exhibit-display);letter-spacing:-.035em}
+body[data-gateway="universe"] .atlas-gateway .lede{font-size:1.08rem;line-height:1.7}
+body[data-gateway="universe"] .atlas-cover{overflow:hidden;background:#1c3450}
+body[data-gateway="universe"] .atlas-cover img{aspect-ratio:1.48;object-fit:cover;border:0}
+body[data-gateway="universe"] .atlas-cover figcaption{padding:.55rem .72rem;border:0}
+body[data-gateway="universe"] #topics{padding-block:clamp(24px,4vw,52px)}
+body[data-gateway="universe"] #topics .section-head h2{font:400 clamp(2.5rem,4vw,3.9rem)/1.08 var(--exhibit-display);margin-bottom:8px}
+body[data-gateway="universe"] .atlas-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4.8vw,64px);border:none}
+body[data-gateway="universe"] .atlas-tile{padding:20px 3px;gap:.42rem;border:0;border-top:1px solid #a8c3d04f;border-radius:0;background:none}
+body[data-gateway="universe"] .atlas-tile h3{font:400 clamp(1.7rem,2.8vw,2.45rem)/1.12 var(--exhibit-display)}
+body[data-gateway="universe"] .atlas-tile p{font-size:.96rem;line-height:1.6}
+body[data-gateway="universe"] .atlas-tile .tile-link{color:#e9d4b2}
+body[data-gateway="universe"] .atlas-tile:hover{background:#b8dae312;transform:none}
+body[data-gateway="universe"] .stats{border-radius:0;border:1px solid #a8c3d04f;background:#dce7e012;color:var(--text)}
+/* The Learning Library is a course register: small spine, substantial text,
+   and quiet action. No repeated giant symbol banners in a grid. */
+body[data-gateway="learn"]{
+ --bg:#263735;--surface:#293e40;--surface2:#32494b;--white:#f4eadb;--muted:#cad6cc;--gold:#e7d2ad;--line:#bacfc34a;
+ --ly-ink:#f4eadb;--ly-secondary:#cad6cc;--ly-surface:#293e40;--ly-brand:#e7d2ad;
+ background:radial-gradient(ellipse at 4% 4%,#6d62536b,transparent 38rem),radial-gradient(ellipse at 90% 68%,#4f777269,transparent 40rem),linear-gradient(135deg,#2c3c3d,#314746 54%,#263c40)
+}
+body[data-gateway="learn"] .hero{grid-template-columns:1fr 1.1fr;gap:4%;padding-block:clamp(24px,4vw,55px);align-items:center;border-bottom:1px solid #c1d0c05a}
+body[data-gateway="learn"] .hero .kicker{display:none}
+body[data-gateway="learn"] .hero h1{font:400 clamp(3.1rem,5.3vw,5.5rem)/1.03 var(--exhibit-display);color:#f4eadb}
+body[data-gateway="learn"] .study-cover{border:0;border-radius:0;background:#2c3c3d;box-shadow:0 16px 45px #18303055}
+body[data-gateway="learn"] .study-cover img{aspect-ratio:1.72;object-fit:cover}
+body[data-gateway="learn"] .study-cover figcaption{background:#293d3e;color:var(--muted)}
+body[data-gateway="learn"] .section-head .count-label{color:var(--muted)}
+body[data-gateway="learn"] .section-head h2{font:400 clamp(2.1rem,3.5vw,3.6rem)/1.12 var(--exhibit-display);color:var(--white)}
+body[data-gateway="learn"] .section-head .kicker{display:none}
+body[data-gateway="learn"] .available-courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3.4vw,40px)}
+body[data-gateway="learn"] .available-courses .course-card{
+ display:grid;grid-template-columns:80px minmax(0,1fr);align-items:stretch;gap:18px;border:0;
+ border-top:1px solid #c1d0c05a;border-radius:0;background:none;padding:21px 0;box-shadow:none
+}
+body[data-gateway="learn"] .available-courses .course-visual{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;height:100%;min-height:0;
+ background:linear-gradient(155deg,#e6d7ba,#c4c4aa);color:#415450;border:0;border-radius:0;padding:10px 5px
+}
+body[data-gateway="learn"] .course-visual :is(.grid-pattern,.visual-caption){display:none}
+body[data-gateway="learn"] .course-visual .visual-mark{position:static;font:400 2.2rem/1 var(--exhibit-display);color:#435551;opacity:1;letter-spacing:-.03em}
+body[data-gateway="learn"] .course-visual .status{position:static;max-width:100%;text-align:center;color:#314f47;background:none;border:0;border-radius:0;font-size:.62rem;padding:0;line-height:1.35}
+body[data-gateway="learn"] .available-courses .course-main{padding:0;gap:0;min-width:0}
+body[data-gateway="learn"] .available-courses .course-tag{color:#cbd6cc;font-size:.74rem;margin:0 0 .25em}
+body[data-gateway="learn"] .available-courses .course-main h3{font:400 clamp(1.7rem,2.45vw,2.4rem)/1.12 var(--exhibit-display);margin:.1em 0 .35em}
+body[data-gateway="learn"] .available-courses .course-main p:not(.course-tag){font-size:.92rem;color:var(--muted);line-height:1.6}
+body[data-gateway="learn"] .available-courses .meta-list{gap:4px 10px;margin:.8em 0}
+body[data-gateway="learn"] .available-courses .meta-list span{padding:0;border:0;background:transparent;color:#d5dacf;font-size:.73rem}
+body[data-gateway="learn"] .available-courses .meta-list span:not(:last-child)::after{content:" ·";color:#96a99d}
+body[data-gateway="learn"] .available-courses .course-link{align-self:start;background:none;border:0;border-bottom:1px solid #e5d0ae88;border-radius:0;min-height:44px;color:#ead6b5;padding:7px 0}
+body[data-gateway="learn"] .available-courses .course-link:hover{color:#fff5e2;background:none}
+body[data-gateway="learn"] .planned-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+body[data-gateway="learn"] .planned{background:none;border:0;border-top:1px solid #c1d0c05a;border-radius:0;padding:16px 0}
+body[data-gateway="learn"] .planned .plan-icon{display:none}
+body[data-gateway="learn"] .career-route-banner{background:#d7d5c312;border:1px solid #c1d0c05a;border-radius:0}
+body[data-gateway="learn"] .steps article{background:none;border:0;border-radius:0;border-top:1px solid #c1d0c05a}
+body[data-gateway="learn"] .routine{background:none}
+/* Career Compass keeps its practical information density, but uses restrained
+   maritime blue/green, a clear field index and purposeful actions. */
+body[data-gateway="career"]{
+ --bg:#243c46;--panel:#294752;--line:#a1c5cc50;--text:#f3ebe0;--muted:#d0dee0;--mint:#b3ded1;--sky:#c2d4e9;
+ background:radial-gradient(ellipse at 85% 0%,#496d7888,transparent 36rem),linear-gradient(140deg,#253b4c,#2e4b50);
+}
+body[data-gateway="career"] .hero{padding-block:clamp(28px,4vw,56px);border-bottom:1px solid var(--line)}
+body[data-gateway="career"] .hero .kicker{display:none}
+body[data-gateway="career"] .hero h1{font:400 clamp(3.1rem,6.5vw,6.4rem)/.98 var(--exhibit-display);letter-spacing:-.045em}
+body[data-gateway="career"] .section-head h2,body[data-gateway="career"] #evidence h2{font:400 clamp(2.1rem,3.5vw,3.45rem)/1.13 var(--exhibit-display)}
+body[data-gateway="career"] .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,64px)}
+body[data-gateway="career"] .path{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;border-top:1px solid var(--line);padding:22px 0}
+body[data-gateway="career"] .path .number{display:none}
+body[data-gateway="career"] .path h3{grid-column:1/-1;font:400 clamp(1.7rem,2.8vw,2.75rem)/1.1 var(--exhibit-display);color:var(--text)}
+body[data-gateway="career"] .path p{grid-column:1/-1;color:var(--muted)}
+body[data-gateway="career"] .path .source{grid-column:1/-1;justify-self:start;text-decoration:none;border-bottom:1px solid #b4d9d880;padding-block:5px}
+body[data-gateway="career"] .resource-pair .step-link{padding:18px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+body[data-gateway="career"] #evidence{background:#cfddd21a;border:1px solid #c4d5cb50;border-radius:0;padding:clamp(18px,3vw,34px)}
+/* Journal: a bookish header and a real editorial hierarchy, using the covers
+   currently in the source rather than requesting a new illustration. */
+body[data-gateway="blog"]{
+ --night:#263a49;--white:#283d46;--muted:#465e61;--gold:#62513f;--line:#526e7149;
+ background:radial-gradient(ellipse at 0 0,#eee5d3,transparent 48rem),linear-gradient(135deg,#e2ddd1,#d3dbd5);
+ color:#283d46;color-scheme:light
+}
+body[data-gateway="blog"] .blog-header{
+ background:#1c3043;color:#f0e8d9;border-color:#a5b9c43f;--muted:#d2dce6;--gold:#efdbb7;--white:#f0e8d9;color-scheme:dark
+}
+body[data-gateway="blog"] .blog-brand{color:#f0e8d9}
+body[data-gateway="blog"] .blog-wrap{width:min(1250px,90vw)}
+body[data-gateway="blog"] main.blog-wrap{padding-block:20px 54px}
+body[data-gateway="blog"] .journal-intro{border-bottom:1px solid #526e7149;margin:0 0 13px;padding:0 0 13px;gap:14px;align-items:end}
+body[data-gateway="blog"] .journal-intro>div:first-child{display:flex;align-items:end;justify-content:space-between;width:100%;gap:20px}
+body[data-gateway="blog"] .journal-intro .eyebrow,body[data-gateway="blog"] .journal-count{display:none}
+body[data-gateway="blog"] .journal-intro h1{font:400 clamp(3.5rem,6.8vw,6rem)/.95 var(--exhibit-display);color:#2e454a;margin:0;letter-spacing:-.05em;text-shadow:none}
+body[data-gateway="blog"] .journal-intro .lead{font-size:1rem;color:#435b60;max-width:40ch}
+body[data-gateway="blog"] .journal-listing{max-width:none}
+body[data-gateway="blog"] .filter-panel{background:transparent;border:0;border-bottom:1px solid #526e7149;border-radius:0;margin:0 0 17px;padding:0 0 12px}
+body[data-gateway="blog"] .filter-panel :is(label,.filter-status){color:#435b60}
+body[data-gateway="blog"] :is(.search-combined,.filter-grid select,.search-combined input){background:#e7e5da;color:#2e454a;border-color:#8c9f9a}
+body[data-gateway="blog"] .search-combined input::placeholder{color:#50696e}
+body[data-gateway="blog"] #blog-reset{color:#475d60}
+body[data-gateway="blog"] .journal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3.4vw,50px)}
+body[data-gateway="blog"] .journal-card{
+ display:grid;grid-template-columns:minmax(100px,30%) minmax(0,1fr);align-items:start;gap:16px;padding:18px 0;
+ border:0;border-bottom:1px solid #526e7149;border-radius:0;background:none;box-shadow:none
+}
+body[data-gateway="blog"] .journal-card[hidden]{display:none}
+body[data-gateway="blog"] .journal-picture{aspect-ratio:4/3;border-radius:0;background:#becdc7}
+body[data-gateway="blog"] .journal-details h2{font:400 clamp(1.5rem,2.15vw,2rem)/1.13 var(--exhibit-display);margin:.25em 0;color:#283d46;letter-spacing:-.025em}
+body[data-gateway="blog"] .journal-details p{font-size:.93rem;line-height:1.65;color:#435b60}
+body[data-gateway="blog"] .journal-details .micro{font-size:.73rem;line-height:1.5;color:#50696e;margin:0;gap:3px 8px}
+body[data-gateway="blog"] .journal-details .pill{font-size:inherit;border:none;border-left:1px solid #7e9693;border-radius:0;padding:0 0 0 7px;color:#526e71;background:none;white-space:normal}
+body[data-gateway="blog"] .journal-details time,body[data-gateway="blog"] .read-link{color:#72583e}
+body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])){grid-column:1/-1;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:4.5%;padding-top:0}
+body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])) .journal-picture{aspect-ratio:1.95}
+body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])) h2{font-size:clamp(2.6rem,4.1vw,4rem)}
+body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])) p{font-size:1.04rem;max-width:48ch}
+body[data-gateway="blog"] .journal-card:nth-child(2 of :not([hidden])),body[data-gateway="blog"] .journal-card:nth-child(3 of :not([hidden])){grid-template-columns:1fr;gap:12px}
+body[data-gateway="blog"] .journal-card:nth-child(2 of :not([hidden])) .journal-picture,body[data-gateway="blog"] .journal-card:nth-child(3 of :not([hidden])) .journal-picture{aspect-ratio:2}
+body[data-gateway="blog"] .journal-details a:hover{color:#523d2b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+body[data-gateway="blog"] .blog-footer{color:#40575d;border-color:#526e7149}
+body[data-gateway="blog"] .blog-footer a{color:#40575d}
+body[data-gateway="blog"] :focus-visible{outline-color:#446b72}
+@media(max-width:760px){
+ body[data-gateway="epoch"] .epoch-gateway,body[data-gateway="universe"] .atlas-gateway,body[data-gateway="learn"] .hero{grid-template-columns:1fr}
+ body[data-gateway="epoch"] .epoch-gateway{margin-top:16px;gap:0}
+ body[data-gateway="epoch"] .epoch-gateway-copy{padding:24px}
+ body[data-gateway="epoch"] .epoch-gateway h1{font-size:clamp(3.1rem,12vw,4.3rem)}
+ body[data-gateway="epoch"] .epoch-gateway h1 em{display:inline}
+ body[data-gateway="epoch"] .epoch-cover-image img{height:clamp(145px,44vw,240px);flex:none;object-position:60% 50%}
+ body[data-gateway="epoch"] .epoch-cover-image figcaption{font-size:.66rem;padding:.4rem .6rem}
+ body[data-gateway="epoch"] .epoch-directory{grid-template-columns:1fr;gap:0}
+ body[data-gateway="epoch"] .epoch-era-tile{grid-template-columns:90px 1fr;gap:.31rem 12px;padding:16px 0}
+ body[data-gateway="epoch"] .epoch-era-tile>.eyebrow{font-size:1.37rem}
+ body[data-gateway="epoch"] .epoch-era-tile h3{font-size:1.48rem}
+ body[data-gateway="epoch"] .epoch-era-tile p{font-size:.87rem}
+ body[data-gateway="universe"] .atlas-gateway{gap:16px;padding-block:22px}
+ body[data-gateway="universe"] .atlas-gateway h1{font-size:clamp(3rem,12vw,4.2rem)}
+ body[data-gateway="universe"] .atlas-gateway .lede{font-size:.93rem}
+ body[data-gateway="universe"] .atlas-cover img{height:clamp(160px,43vw,270px);aspect-ratio:auto}
+ body[data-gateway="universe"] .atlas-directory{gap:0 18px}
+ body[data-gateway="universe"] .atlas-tile{padding:14px 0}
+ body[data-gateway="universe"] .atlas-tile h3{font-size:1.55rem}
+ body[data-gateway="universe"] .atlas-tile p{font-size:.87rem}
+ body[data-gateway="learn"] .hero{gap:18px;padding-block:20px}
+ body[data-gateway="learn"] .hero h1{font-size:clamp(2.75rem,9vw,4rem)}
+ body[data-gateway="learn"] .study-cover img{height:clamp(120px,38vw,200px);aspect-ratio:auto}
+ body[data-gateway="learn"] .available-courses{grid-template-columns:1fr;gap:0}
+ body[data-gateway="learn"] .available-courses .course-card{grid-template-columns:52px 1fr;gap:14px;padding:18px 0}
+ body[data-gateway="learn"] .course-visual .visual-mark{display:none}
+ body[data-gateway="learn"] .available-courses .course-visual{background:#d1d3bd;min-height:0;padding:8px 3px}
+ body[data-gateway="learn"] .course-main h3{font-size:1.9rem}
+ body[data-gateway="learn"] .available-courses .course-main p:not(.course-tag){font-size:.88rem}
+ body[data-gateway="learn"] .planned-grid{grid-template-columns:1fr}
+ body[data-gateway="career"] .hero h1{font-size:clamp(3rem,10vw,4rem)}
+ body[data-gateway="career"] .paths{grid-template-columns:1fr;gap:0}
+ body[data-gateway="blog"] main.blog-wrap{padding-top:18px}
+ body[data-gateway="blog"] .journal-intro>div:first-child{display:block}
+ body[data-gateway="blog"] .journal-intro h1{font-size:3.5rem;margin:0 0 .22em}
+ body[data-gateway="blog"] .journal-intro .lead{font-size:.91rem}
+ body[data-gateway="blog"] .journal-list{grid-template-columns:1fr;gap:0}
+ body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])){display:grid;grid-template-columns:1fr;gap:13px}
+ body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])) h2{font-size:2.45rem}
+ body[data-gateway="blog"] .journal-card:nth-child(1 of :not([hidden])) p{font-size:.95rem}
+ body[data-gateway="blog"] .journal-card:nth-child(2 of :not([hidden])),body[data-gateway="blog"] .journal-card:nth-child(3 of :not([hidden])),body[data-gateway="blog"] .journal-card:not(:nth-child(1 of :not([hidden]))){grid-template-columns:30% minmax(0,1fr);gap:13px}
+ body[data-gateway="blog"] .journal-card:not(:nth-child(1 of :not([hidden]))) .journal-picture{aspect-ratio:1.15}
+ body[data-gateway="blog"] .journal-details h2{font-size:1.55rem}
+ body[data-gateway="blog"] .journal-details p{font-size:.86rem}
+}
+html:lang(zh) body[data-gateway] :is(.epoch-era-tile h3,.atlas-tile h3,.course-main h3,.path h3,.journal-details h2){
+ font-family:"Songti SC","Noto Serif CJK SC",var(--ly-sans);font-weight:500;letter-spacing:0;line-height:1.35
+}
+html:lang(zh) body[data-gateway] :is(.atlas-gateway h1,.hero h1,.journal-intro h1){font-family:"Songti SC","Noto Serif CJK SC",var(--ly-sans);font-weight:500;letter-spacing:0;line-height:1.25;font-size:clamp(2.6rem,5.5vw,4.3rem)}
+@media(prefers-reduced-motion:no-preference){
+ body[data-gateway] :is(.epoch-cover-image img,.atlas-cover img,.study-cover img){animation:exhibit-arrive .65s ease-out both}
+ @keyframes exhibit-arrive{from{opacity:.5;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+ body[data-gateway] :is(.epoch-era-tile,.atlas-tile,.course-link,.path .source,.journal-picture img){transition:background .25s,color .25s,transform .35s}
+}
+/* Period dates are meaningful information, not decorative eyebrow labels. */
+body[data-gateway="epoch"] #periods .epoch-era-tile>.eyebrow{display:block}
+@media(max-width:760px){
+ body[data-gateway="epoch"] .mast nav{display:flex;justify-content:space-between;gap:0 .5rem;flex-wrap:wrap}
+ body[data-gateway="epoch"] .mast nav a{min-height:40px;font-size:.75rem}
+ body[data-gateway="epoch"] .epoch-gateway-copy{padding:16px}
+ body[data-gateway="epoch"] .epoch-gateway h1{font-size:clamp(2.65rem,10vw,3.6rem)}
+ body[data-gateway="epoch"] .epoch-gateway .period{padding-bottom:6px}
+ body[data-gateway="epoch"] .epoch-gateway .lead{font-size:.88rem;line-height:1.5}
+ body[data-gateway="epoch"] .epoch-gateway .action,body[data-gateway="epoch"] .epoch-secondary{font-size:.8rem}
+ body[data-gateway="epoch"] .epoch-cover-image img{height:clamp(112px,35vw,200px)}
+ body[data-gateway="epoch"] #periods{padding-top:24px}
+ body[data-gateway="epoch"] #periods h2{font-size:2.3rem}
+ body[data-gateway="epoch"] .epoch-directory{margin-top:14px}
+}
+
+/* Keep the lead article inside the desktop reading budget. */
+@media(min-width:1024px){
+ body[data-gateway="blog"] main.blog-wrap{padding-top:12px}
+ body[data-gateway="blog"] .filter-panel{margin-bottom:8px}
+}
+
+/* Preserve the first historical record within the mobile viewport, while
+   leaving the new folio illustration visible and the actions touch-friendly. */
+body[data-gateway="epoch"] .epoch-cover-image{min-height:0}
+@media(max-width:760px){
+ body[data-gateway="epoch"] .epoch-gateway{margin-top:10px;padding:0;gap:0}
+ body[data-gateway="epoch"] .epoch-gateway-copy{padding:12px 16px}
+ body[data-gateway="epoch"] .epoch-gateway h1{font-size:clamp(2.35rem,9vw,3.25rem);margin:0 0 .1em}
+ body[data-gateway="epoch"] .epoch-gateway .period{font-size:1.15rem;margin:0;padding-bottom:4px}
+ body[data-gateway="epoch"] .epoch-gateway h2{font-size:1.08rem;line-height:1.3;margin:.4rem 0}
+ body[data-gateway="epoch"] .epoch-gateway .lead{margin:.3rem 0 .5rem;font-size:.86rem;line-height:1.46}
+ body[data-gateway="epoch"] .epoch-hero-actions{gap:.35rem}
+ body[data-gateway="epoch"] .epoch-cover-image img{height:clamp(96px,29vw,175px);object-position:50% 53%}
+ body[data-gateway="epoch"] .epoch-cover-image figcaption{padding:.25rem .5rem;line-height:1.25}
+ body[data-gateway="epoch"] #periods{padding-top:12px}
+ body[data-gateway="epoch"] #periods h2{font-size:1.75rem;line-height:1.15;margin:0}
+ body[data-gateway="epoch"] #periods .root-lede{margin:.25rem 0;font-size:.83rem;line-height:1.45}
+ body[data-gateway="epoch"] .epoch-directory{margin-top:8px}
+}
+/* Bound the folio height on wide screens as well. The new high-resolution
+   artwork must not contribute its intrinsic pixel height to the grid row. */
+@media(min-width:761px){
+ body[data-gateway="epoch"] .epoch-gateway{margin-top:clamp(18px,2.5vw,30px);align-items:stretch}
+ body[data-gateway="epoch"] .epoch-gateway-copy{padding:clamp(20px,2.4vw,32px)}
+ body[data-gateway="epoch"] .epoch-gateway h1{font-size:clamp(2.8rem,5vw,4.65rem);line-height:.94;margin:.1em 0}
+ body[data-gateway="epoch"] .epoch-gateway .period{font-size:1.25rem;margin:.2em 0;padding-bottom:6px}
+ body[data-gateway="epoch"] .epoch-gateway h2{font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.3;margin:.4rem 0}
+ body[data-gateway="epoch"] .epoch-gateway .lead{line-height:1.55;margin:.35rem 0 .6rem}
+ body[data-gateway="epoch"] .epoch-cover-image{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+ body[data-gateway="epoch"] .epoch-cover-image img{height:clamp(215px,25vw,355px);width:100%;max-height:100%;aspect-ratio:2/1;object-fit:cover}
+ body[data-gateway="epoch"] #periods{padding-top:clamp(22px,3vw,38px)}
+ body[data-gateway="epoch"] #periods h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1.05}
+ body[data-gateway="epoch"] .epoch-directory{margin-top:16px}
+}
+
+/* A mobile atlas is a field guide, not a poster: show one full chapter
+   entrance before scrolling. Keep the larger composition on wide screens. */
+@media(max-width:760px){
+ body[data-gateway="universe"] .atlas-gateway{padding-block:8px;gap:7px}
+ body[data-gateway="universe"] .atlas-gateway h1,
+ html:lang(zh) body[data-gateway="universe"] .atlas-gateway h1{font-size:2.35rem;line-height:1.12;margin:.12em 0 .18em}
+ body[data-gateway="universe"] .atlas-gateway .lede{font-size:.88rem;line-height:1.45;margin:.25rem 0}
+ body[data-gateway="universe"] .atlas-gateway .hero-links{margin:.32rem 0;gap:.35rem}
+ body[data-gateway="universe"] .atlas-gateway .date{font-size:.68rem;margin:.15rem 0;line-height:1.35}
+ body[data-gateway="universe"] .atlas-cover img{height:72px}
+ body[data-gateway="universe"] .atlas-cover figcaption{padding:.22rem .45rem;line-height:1.25}
+ body[data-gateway="universe"] #topics{padding-block:10px}
+ body[data-gateway="universe"] #topics .section-head{margin-bottom:5px}
+ body[data-gateway="universe"] #topics .section-head h2{font-size:1.75rem;margin:.1rem 0;line-height:1.15}
+ body[data-gateway="universe"] #topics .section-head p{font-size:.82rem;line-height:1.4;margin:.18rem 0}
+ body[data-gateway="universe"] .atlas-directory{margin-top:5px}
+ body[data-gateway="universe"] .atlas-tile{padding:10px 0;gap:.3rem}
+ body[data-gateway="universe"] .atlas-tile h3{font-size:1.22rem;line-height:1.2}
+ body[data-gateway="universe"] .atlas-tile p{font-size:.79rem;line-height:1.43}
+}
+@media(min-width:761px){
+ body[data-gateway="universe"] .atlas-gateway{padding-block:clamp(18px,2.5vw,32px)}
+ body[data-gateway="universe"] .atlas-gateway h1{font-size:clamp(3rem,5vw,4.65rem)}
+ body[data-gateway="universe"] .atlas-cover img{max-height:300px;aspect-ratio:1.7}
+ body[data-gateway="universe"] #topics{padding-block:clamp(15px,2vw,28px)}
+ body[data-gateway="universe"] #topics .section-head h2{font-size:clamp(2rem,3.25vw,3rem);line-height:1.1}
+}

@@ -61,7 +61,7 @@ def cross_host(browser):
         stamp=datetime.fromisoformat(post['published'].replace('Z','+00:00'))
         editorial=post.get('source_date') if post.get('editorial') and not post.get('series') else None
         return editorial or stamp.astimezone(timezone(timedelta(hours=8))).date().isoformat(), stamp.timestamp()
-    recent=sorted(posts,key=recent_key,reverse=True)[:3]
+    recent=sorted((post for post in posts if not post.get("series")),key=recent_key,reverse=True)[:3]
     top=recent[0]; edition=top.get('translations',{}).get('en'); first=page.locator('#posts .post').first
     expected_title=edition['title'] if edition else top['title']
     expected_path=top['url']+('en/' if edition else '')
