@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-30 — Solar Atlas: the water loop
+
+- Add an independent bilingual life-support chapter with NASA water-recovery milestones, an explicit illustrative water balance, a responsive interactive ledger and source-linked explanations of oxygen and in-situ resources. Preserve all existing routes and separate demonstrated capabilities from mission planning.
+
 ## 2026-12-30 — Victoria Epoch: Meiji land tax
 
 - Add the bilingual Meiji land-tax dossier and two canonical chronicle records using Japanese archival and contemporary documents; separate statutory assessment, fiscal liquidity and illustrative household cash-flow risk. Preserve existing records and bookmarks.

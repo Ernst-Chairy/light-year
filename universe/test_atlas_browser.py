@@ -173,6 +173,36 @@ try:
                 page.locator(f'.habitat-metric[data-metric="{metric}"]').click()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(w,metric)
                 assert page.locator("#habitat-graph .habitat-row").count()==5
+        # Independent water ledger: stage values, both language modes, reset and narrow viewport.
+        page.goto(root_url+"settlement/")
+        page.locator('a[href="/universe/settlement/water-loop/"]').click()
+        assert page.url==root_url+"settlement/water-loop/"
+        assert page.locator("#water-total").inner_text()=="2,880 L"
+        assert page.locator("#water-recovered").inner_text()=="2,822.4 L"
+        assert page.locator("#water-makeup").inner_text()=="57.6 L"
+        assert page.locator('#water-data tr[data-rate="94"] td').first.inner_text()=="172.8"
+        page.locator("#water-crew").evaluate("(el)=>{el.value=8;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+        page.locator("#water-days").evaluate("(el)=>{el.value=360;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+        page.locator("#water-rate").select_option("93")
+        assert page.locator("#water-total").inner_text()=="11,520 L"
+        assert page.locator("#water-makeup").inner_text()=="806.4 L"
+        assert page.locator('#water-data tr[data-rate="98"] td').first.inner_text()=="230.4"
+        page.locator("#water-rate").select_option("0")
+        assert page.locator("#water-makeup").inner_text()=="11,520 L"
+        assert page.locator("#water-recovered").inner_text()=="0 L"
+        page.locator("#water-reset").click()
+        assert page.locator("#water-makeup").inner_text()=="57.6 L"
+        for _ in range(2):
+            language=page.locator("html").get_attribute("lang")
+            for width in (320,390,768,1440):
+                page.set_viewport_size({"width":width,"height":850})
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(language,width,"water loop")
+                assert page.locator("#water-data").evaluate("(el)=>el.scrollWidth<=el.parentElement.clientWidth+1"),(language,width,"Water ledger should not require horizontal scrolling")
+                if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+                    out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                    page.locator(".water-lab").screenshot(path=str(out/f"solar-water-lab-{language}-{width}.png"),animations="disabled")
+            page.locator("#language").click()
+        assert page.locator("#water-makeup").inner_text()=="57.6 L"
         # Every true page is independently reachable. The old root has no long catalogue.
         import json
         manifest=json.loads((ROOT/"universe-src/manifest.json").read_text())
