@@ -6,7 +6,7 @@ from test_design import serve, ROOT
 
 def run(browser,origin,out):
     for width in (320,390,820,1440):
-        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         def check(name):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)

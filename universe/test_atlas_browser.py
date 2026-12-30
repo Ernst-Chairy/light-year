@@ -17,7 +17,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True, executable_path=os.environ.get("ATLAS_CHROME") or None)
-        page = browser.new_page()
+        page = browser.new_page(locale='zh-CN')
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.goto(f"http://127.0.0.1:{server.server_port}/universe/")

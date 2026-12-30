@@ -34,7 +34,7 @@ def inspect(browser,folder,kind,out):
  rows={}
  with serve(folder) as origin:
   for width,height in ((390,844),(820,900),(1440,900)):
-   page=browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
+   page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':height},reduced_motion='reduce')
    for name,(path,selector) in PAGES.items():
     if kind=='before' and name not in FOCUS:continue
     response=page.goto(origin+path,wait_until='load');assert response.ok,(kind,name,response.status)

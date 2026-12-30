@@ -1,3 +1,44 @@
+/* BEGIN shared language preference (generated) */
+/* Shared language preference. Bundled into each public controller by scripts/sync_language.py. */
+(() => {
+  'use strict';
+  const key = 'light-year.language', cookie = 'ly_language';
+  const valid = value => value === 'en' || value === 'zh-CN';
+  const onPublicHost = () => {
+    const host = globalThis.location?.hostname?.toLowerCase() || '';
+    return globalThis.location?.protocol === 'https:' &&
+      (host === 'light-year.space' || host.endsWith('.light-year.space'));
+  };
+  function deviceLanguage() {
+    const primary = globalThis.navigator?.languages?.[0] || globalThis.navigator?.language || '';
+    return /^zh(?:[-_]|$)/i.test(primary) ? 'zh-CN' : 'en';
+  }
+  function read() {
+    // Domain preference exists only after a deliberate language-button click.
+    try {
+      const stored = (document.cookie || '').split(';').map(part => part.trim())
+        .find(part => part.startsWith(cookie + '='));
+      const value = stored?.slice(cookie.length + 1);
+      if (onPublicHost() && valid(value)) return value;
+    } catch {}
+    // Preserve previous per-origin preferences, and support disabled cookies.
+    try {
+      const value = localStorage.getItem(key);
+      if (valid(value)) return value;
+    } catch {}
+    return deviceLanguage();
+  }
+  function remember(value) {
+    if (!valid(value)) return;
+    try {
+      if (onPublicHost()) document.cookie =
+        cookie + '=' + value + '; Domain=light-year.space; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
+    } catch {}
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  globalThis.LightYearLanguage = Object.freeze({read, remember, deviceLanguage});
+})();
+/* END shared language preference (generated) */
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
@@ -11,7 +52,7 @@
  }
  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
- let english=false;try{english=localStorage.getItem('light-year.language')==='en'}catch{}
+ let english=LightYearLanguage.read()==='en';
  const tr=(zh,en)=>english?en:zh;
  const labels=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en]);
  const hira=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や ゆ よ','らりるれろ','わ   を','ん    '];
@@ -55,7 +96,7 @@
  $('feedback').textContent=answered?tr(selected[index]===right?'回答正确。':'还差一点。',selected[index]===right?'Correct. ':'Not quite. ')+tr(whyZh,whyEn):tr('先尝试作答，再查看解析。','Try an answer to reveal its explanation.');$('quiz-prev').disabled=index===0;$('quiz-next').disabled=index===q.length-1||!answered;}
  if(quiz){$('quiz-progress').max=q.length;$('quiz-prev').onclick=()=>{index--;persist();render()};$('quiz-next').onclick=()=>{index++;persist();render()};$('quiz-restart').onclick=()=>{selected=Array(q.length).fill(null);index=0;persist();render()};}
  function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));if(quiz)render(); document.title=tr(document.body.dataset.titleZh,document.body.dataset.titleEn)+' · Light-Year Learn';}
- $('language').onclick=()=>{english=!english;try{localStorage.setItem('light-year.language',document.documentElement.lang=tr('zh-CN','en'))}catch{}lang()};if(hasKana)kana();lang();
+ $('language').onclick=()=>{english=!english;LightYearLanguage.remember(tr('zh-CN','en'));lang()};if(hasKana)kana();lang();
 })();
 
 // Original time-recognition practice, independent of both saved quizzes.

@@ -33,7 +33,7 @@ def check_narrow_overview(browser, origin):
     # exercise the click path and the original width assertion.
     for width in (320, 360, 390):
         for fallback in (False, True):
-            page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+            page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
             if fallback:
                 page.route('**/home/type/cormorant.woff', lambda route: route.abort())
             page.goto(origin+'/learn/python/',wait_until='domcontentloaded')
@@ -57,7 +57,7 @@ def check_critical_code_fallback(browser, origin):
     # into document-wide horizontal overflow. Test the inline layout rule
     # without relying on the external course styles or any font.
     for width in (320,390):
-        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
         page.route('**/*.css',lambda route:route.abort())
         page.goto(origin+'/learn/python/',wait_until='domcontentloaded')
         for lang in ('zh-CN','en'):
@@ -73,7 +73,7 @@ def check_critical_code_fallback(browser, origin):
 
 def check(browser,origin,out):
     for width in (320,390,820,1440):
-        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        page=browser.new_page(locale='zh-CN',viewport={'width':width,'height':900},reduced_motion='reduce')
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         def audit(name):
             width_audit(page,width,name+'/initial')

@@ -112,7 +112,7 @@ def main():
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True)
-            page=browser.new_page(viewport={"width":390,"height":844})
+            page=browser.new_page(locale='zh-CN',viewport={"width":390,"height":844})
             page.goto("https://journal.light-year.space/?topic=journal&date=2025")
             assert page.locator("#blog-topic").input_value()=="journal"
             assert page.locator("#blog-date").input_value()=="2025"
