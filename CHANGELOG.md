@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Verify two additional employer graduate vacancies: WACKER Shanghai finance rotation and Xiaomi Beijing international sales management. Record the IELTS 6.5/equivalent condition rather than assuming CET-6 equivalence. Preserve the published daily brief as a dated snapshot.
+
 - 2026-12-30: Add a bilingual Sun and space-weather chapter with an original solar cross-section, a logarithmic one-AU travel-time experiment, and dated NASA/ESA mission evidence. Preserve all legacy links and publish one explicitly routed child page.
 
 - 2026-12-30: Add two verified KPMG Singapore graduate leads in fintech consulting and the Explore rotation programme. Publish the second bilingual recruitment brief with tag counts, practical résumé evidence, official assessment guidance and original practice cases.
