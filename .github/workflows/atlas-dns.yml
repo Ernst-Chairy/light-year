@@ -1,0 +1,23 @@
+name: Provision Lost Land Atlas Pages DNS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: light-year-atlas-dns
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Guard exact Atlas Pages binding before creating DNS
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python infra/test_deploy_atlas_dns.py
+          python infra/deploy_atlas_dns.py
