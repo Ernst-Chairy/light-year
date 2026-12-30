@@ -11,7 +11,7 @@ def check(browser,origin,out):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)
             assert page.locator('h1').count()==1
             if out and width in (390,1440):page.screenshot(path=str(out/f'sql-{name}-{width}.png'),animations='disabled')
-        page.goto(origin+'/learn/')
+        page.goto(origin+'/learn/zh/')
         assert page.locator('.available-courses .course-card').count()==8
         assert page.locator('#open-sql').get_attribute('href')=='/learn/sql/'
         page.locator('#open-sql').click()

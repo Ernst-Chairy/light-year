@@ -16,7 +16,7 @@ def run(browser,origin,out):
             page.evaluate('document.fonts.ready')
             width_audit(page,width,name+'/settled')
             if out and width in (390,1440):page.screenshot(path=str(out/f'powerbi-{name}-{width}.png'),animations='disabled')
-        page.goto(origin+'/learn/')
+        page.goto(origin+'/learn/zh/')
         page.locator('#open-powerbi').click()
         assert page.url.endswith('/power-bi/')
         verify('home')

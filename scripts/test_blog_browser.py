@@ -359,9 +359,8 @@ try:
                 image=page.locator(".about-portrait img")
                 assert image.is_visible() and image.evaluate("(img)=>img.complete && img.naturalWidth===960 && img.naturalHeight===960")
     page.set_viewport_size({"width":390,"height":844})
-    page.goto(url+"/universe/")
-    page.evaluate("localStorage.setItem('light-year.language','zh-CN')")
-    page.reload()
+    page.goto(url+"/universe/zh/")
+    assert page.locator("html").get_attribute("lang")=="zh-CN"
     assert page.locator(".atlas-tile").count()==6
     assert page.locator(".world-card").count()==0
     page.locator('a.atlas-tile[href="/universe/planets/"]').click()
@@ -918,7 +917,7 @@ try:
             page.set_viewport_size({"width":width,"height":900})
             page.locator("#sch-task").scroll_into_view_if_needed()
             page.screenshot(path=str(out/f"japanese-schedule-drill-{width}.png"),animations="disabled")
-    page.goto(url+"/learn/")
+    page.goto(url+"/learn/zh/")
     assert page.locator("#open-english").get_attribute("href")=="/learn/english/"
     page.locator("#open-english").click()
     page.wait_for_url("**/learn/english/")

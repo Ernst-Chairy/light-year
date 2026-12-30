@@ -20,7 +20,7 @@ try:
         page = browser.new_page(locale='zh-CN')
         errors = []
         page.on("pageerror", lambda err: errors.append(str(err)))
-        page.goto(f"http://127.0.0.1:{server.server_port}/universe/")
+        page.goto(f"http://127.0.0.1:{server.server_port}/universe/zh/")
         root_url=f"http://127.0.0.1:{server.server_port}/universe/"
         assert page.locator(".atlas-tile").count()==6
         assert page.locator(".world-card,.rocket,.mission,.history-entry").count()==0
