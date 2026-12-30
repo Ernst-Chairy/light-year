@@ -34,7 +34,7 @@ def check(browser,base,live=False,out=None):
         def capture(label):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(label,width)
             if out:page.screenshot(path=str(out/f'career-{label}-{width}.png'),animations='disabled')
-        page.goto(base);page.locator('#paths-heading').wait_for();capture('home')
+        page.goto(base.rstrip('/')+'/zh/');page.locator('#paths-heading').wait_for();capture('home')
         page.locator('.hero a[href*="/jobs/"]').click()
         assert page.url.rstrip('/').endswith('/jobs')
         page.locator('#job-list .job-card').first.wait_for()
