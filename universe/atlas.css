@@ -195,3 +195,11 @@ html[lang="zh-CN"] :is(.atlas-gateway,.atlas-page-heading,.atlas-reading .sectio
 .water-flow>div{flex:1 1 0;min-width:0;background:#14263a;border:1px solid #466a89;border-radius:8px;text-align:center;padding:.65rem .2rem;font-size:.88rem;overflow-wrap:anywhere}
 .water-return{border-left:2px solid #8cbad9;padding:.5rem .75rem;margin:.75rem 0;color:var(--muted);font-size:.85rem}
 @media(max-width:450px){.water-controls{gap:.5rem}.water-controls button{font-size:.85rem}.water-flow>div{font-size:.8rem}}
+.water-study>.card+.card{margin-top:16px}
+.water-controls select{font:inherit;color:var(--text);background:#0c1626;border:1px solid var(--line);border-radius:8px;padding:.45rem .65rem}
+#water-data{min-width:0;table-layout:fixed}
+#water-data caption,#water-data th,#water-data td{white-space:normal;overflow-wrap:anywhere}
+#water-data th:first-child{width:23%}
+#water-data th:nth-child(2){width:32%}
+#water-data .water-track{min-width:0}
+@media(max-width:520px){#water-data th,#water-data td{font-size:.76rem;padding:9px 4px}}

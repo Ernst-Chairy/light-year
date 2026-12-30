@@ -197,6 +197,7 @@ try:
             for width in (320,390,768,1440):
                 page.set_viewport_size({"width":width,"height":850})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(language,width,"water loop")
+                assert page.locator("#water-data").evaluate("(el)=>el.scrollWidth<=el.parentElement.clientWidth+1"),(language,width,"Water ledger should not require horizontal scrolling")
                 if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
                     out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                     page.locator(".water-lab").screenshot(path=str(out/f"solar-water-lab-{language}-{width}.png"),animations="disabled")
