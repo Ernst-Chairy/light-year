@@ -57,14 +57,14 @@
 
   // Keep the text in the document readable even when scripts or storage are unavailable.
   function rememberText(element) {
-    element.dataset.zh = element.textContent;
+    element.dataset.zh ??= element.textContent;
   }
   $$('[data-en]').forEach(rememberText);
-  $$('[data-label-en]').forEach(el => { el.dataset.labelZh = el.getAttribute('aria-label'); });
+  $$('[data-label-en]').forEach(el => { el.dataset.labelZh ??= el.getAttribute('aria-label'); });
 
   function setLanguage(useEnglish) {
     english = useEnglish;
-    root.lang = english ? 'en' : 'zh-CN';
+    root.lang = english ? 'en' : 'zh-Hans';
     $$('[data-en]').forEach(el => { el.textContent = english ? el.dataset.en : el.dataset.zh; });
     $$('[data-label-en]').forEach(el => {
       el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelZh);
@@ -76,8 +76,8 @@
   }
 
   $('#language').addEventListener('click', () => {
-    setLanguage(!english);
-    LightYearLanguage.remember(root.lang);
+    LightYearLanguage.remember(english ? 'zh-CN' : 'en');
+    location.assign(document.body.dataset.altUrl + location.search + location.hash);
   });
 
   function menu(open) {
@@ -165,7 +165,7 @@
   projects.push({path:'https://career.light-year.space/',title:{zh:'远航 · 职业探索',en:'Career Compass'},tag:{zh:'职业',en:'Career'},terms:'职业 项目管理 经营分析 数据分析 商业智能 金融 职业方向 career business analysis project management finance',desc:{zh:'职业方向与可验证的成果清单',en:'Career paths and evidence-based practice'},image:'/home/art/study.webp'});
   projects.push({ path: 'https://learn.light-year.space/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'课程 学习路线 英语 日语 数据技能 programming SQL language courses roadmap', desc:{zh:'课程展馆与学习路线',en:'Course collection and learning pathways'},image:'/home/art/study.webp' });
   projects.push({ path:'https://learn.light-year.space/non-life/', title:{zh:'非寿险精算',en:'Non-life actuarial science'}, tag:{zh:'课程',en:'Course'}, terms:'精算 保险 损失模型 概率 贝叶斯 免赔额 统计 信度 actuarial insurance probability credibility Bayesian', desc:{zh:'图解、公式与逐步习题',en:'Visual explanations, formulas and worked exercises'},image:'/home/art/study.webp' });
-  projects.push({path:'/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
+  projects.push({path:english ? '/about/' : '/zh/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
   projects.push({path:'https://journal.light-year.space/blog/observations/', title:{zh:'社会观察',en:'Social observations'},tag:{zh:'专栏',en:'Series'},terms:'时事 新闻 社会 经济 制度 城市 governance society news',desc:{zh:'对当代社会与制度的观察',en:'Reflections on contemporary society and institutions'},image:'/home/art/train.webp'});
   projects.push({path:'https://journal.light-year.space/blog/fusheng/',title:{zh:'浮生录——盛世长歌',en:'Chronicle of Mortal Lives'},tag:{zh:'专栏',en:'Series'},terms:'中国 历史 1900 普通人 文学 China history literature',desc:{zh:'自1900年开始的中国历史长歌',en:'A historical and literary chronicle of China since 1900'},image:'/home/art/dawn.webp'});
   let entries = original;
@@ -262,7 +262,7 @@
   });
 
   function translated(element, pair) {
-    element.dataset.zh = pair.zh;
+    element.dataset.zh ??= pair.zh;
     element.dataset.en = pair.en;
     element.textContent = localized(pair);
   }
@@ -359,11 +359,11 @@
     }
   }
 
-  english = LightYearLanguage.read() === 'en';
+  english = document.documentElement.lang === 'en';
   setLanguage(english);
   addEventListener('pageshow', event => {
     if (event.persisted) {
-      setLanguage(LightYearLanguage.read() === 'en');
+      setLanguage(document.documentElement.lang === 'en');
       scheduleNav();
     }
   });

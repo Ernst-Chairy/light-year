@@ -1,0 +1,22 @@
+name: Portal viewport checks
+on:
+  push:
+    branches: [design/light-year-renaissance]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install playwright==1.51.0 pillow
+      - run: python scripts/test_portal.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-views
+          path: /tmp/portal-views/
+          retention-days: 3

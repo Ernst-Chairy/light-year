@@ -220,6 +220,8 @@ export function originPath(key, pathname) {
   if (!Object.hasOwn(destinations,key)) return null;
   if (/%(?:2e|2f|5c)/i.test(pathname)) return null;
   if (pathname === "/") return destinations[key];
+  if ((key === "projects" || key === "explore") && pathname === "/zh/")
+    return destinations[key] + "zh/";
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
   if (key === "career") {
     // The new subdomain is an exact public guide, never a private workbench.

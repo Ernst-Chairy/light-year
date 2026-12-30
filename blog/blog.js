@@ -101,7 +101,7 @@
   }
   function setLanguage(en) {
     english = en;
-    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    document.documentElement.lang = en ? 'en' : (document.body.dataset.edition ? 'zh-Hans' : 'zh-CN');
     for (const [el,zh,other] of labels) {el.textContent = en ? other : zh; if(el.hasAttribute('data-translation-title')) el.lang=en?'en':'zh-CN';}
     for (const link of editionLinks) link.setAttribute('href',en?link.dataset.enHref:link.dataset.zhHref);
     if(button) {
@@ -113,11 +113,12 @@
     document.dispatchEvent(new Event('lylanguage'));
   }
   function readLanguage() {
+    if (document.body.dataset.edition) return document.documentElement.lang === 'en';
     if (articleLocale) return articleLocale === 'en';
     return LightYearLanguage.read() === 'en';
   }
   button?.addEventListener('click', () => {
-    if (alternate) {LightYearLanguage.remember(english?'zh-CN':'en'); location.href=alternate+location.hash;return;}
+    if (alternate) {LightYearLanguage.remember(english?'zh-CN':'en'); location.href=alternate+(document.body.dataset.edition ? location.search : '')+location.hash;return;}
     setLanguage(!english);
     LightYearLanguage.remember(document.documentElement.lang);
   });
