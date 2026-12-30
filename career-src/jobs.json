@@ -1628,5 +1628,60 @@
     "Internal controls",
     "English or Indonesian (preferred)"
   ]
+},
+{
+  "id": "desay-sv-finance-digital-project-2027",
+  "company": [
+    "德赛西威",
+    "Desay SV"
+  ],
+  "title": [
+    "财经数字化管理岗（2027届-惠州）",
+    "Finance digital transformation – 2027 graduates, Huizhou"
+  ],
+  "category": "domestic",
+  "status": "open",
+  "checked": "2026-12-30T10:18:00+08:00",
+  "deadline": null,
+  "deadline_note": [
+    "具体岗位未列截止；2027校招具体毕业月与申请限制待确认",
+    "No individual closing date shown; confirm exact graduation dates and application limits"
+  ],
+  "location": [
+    "广东惠州；本岗位没有海外派驻说明",
+    "Huizhou, Guangdong; this specific role does not state an overseas placement"
+  ],
+  "degree": [
+    "2027届校招页面列本科及以上；财务管理、会计、审计、工商管理、信息管理、数据科学、管理科学与工程等专业，财务+IT/数据复合背景优先",
+    "2027 graduate posting lists bachelor’s or above; financial management, accounting, audit, business administration, information management, data science, management science and engineering or related fields; a finance plus IT/data background is preferred"
+  ],
+  "work": [
+    "分析并评审财务数字化需求，协调IT资源和项目立项、设计与推进，管理目标、范围、资源、计划和风险，协助数据治理、流程优化，以及RPA、BI与财务AI工具应用。",
+    "Analyse and review finance transformation requirements, coordinate IT resources and project initiation, design and delivery, manage scope, resources, schedules and risks, and support data governance, process improvements, RPA, BI and finance AI adoption."
+  ],
+  "requirements": [
+    "会计、财务管理、报表分析基础；理解财务共享、业财融合、司库、合并报表、预算等概念，熟悉基本的数据整理与数字化趋势。财务、审计、咨询、ERP、数据分析实习或课程项目优先。",
+    "Accounting, financial management and statement-analysis fundamentals; familiarity with finance shared services, business partnering, treasury, consolidation and budgeting, plus basic data preparation and digitalisation concepts. Internships in finance, audit, consulting, ERP or analytics, or related campus projects are preferred."
+  ],
+  "caveat": [
+    "与财务+数据+项目交付结合的国内岗位；并未把精算学、金融学单独列为专业，须核对专业归类及本科门槛。雇主原招聘数2不代表剩余名额。企业在日本等有分支不代表该岗位可外派；具体工具深度、毕业日期、合同及入职时间须确认。",
+    "A domestic hybrid finance, data and project-delivery role. Actuarial science and finance are not separately listed as majors; confirm degree classification and undergraduate eligibility. The advertised headcount of two is not remaining vacancies. Company branches in Japan and elsewhere do not establish mobility for this role. Verify required technical depth, graduation date, contract and onboarding."
+  ],
+  "url": "https://yesv-desaysv.jobs.feishu.cn/campus/position/7701262775705061668/detail",
+  "evidence": "https://gdjy.hfut.edu.cn/detail/online?id=3575857",
+  "evidence_note": [
+    "2026-12-30雇主独立详情实见2027届校招、惠州、职能类、本科及以上、投递按钮；合肥工业大学9月5日企业公告确认2027届本科硕博招募及公司全球布局，未明确本岗截止或外派。另有总账和产品线规划岗位要求硕士，未计入。未提交申请。",
+    "On 30 December 2026 the employer's live detail showed Huizhou, functional category, bachelor's minimum, 2027 graduate campaign and an Apply button. Hefei University of Technology's 5 September employer notice confirms the 2027 campaign and global footprint, not this role's closing date or overseas assignment. Separate general-ledger and product-line planning roles require master's degrees and were excluded. No application was submitted."
+  ],
+  "skills": [
+    "Finance basics",
+    "Financial statement analysis",
+    "Project management",
+    "Requirements analysis",
+    "Data governance",
+    "BI",
+    "RPA / AI tools",
+    "ERP (preferred)"
+  ]
 }
 ]
