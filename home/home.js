@@ -309,7 +309,7 @@
 
   function refreshCards() {
     const list = $('#posts');
-    const firstThree = entries.slice(0, 3);
+    const firstThree = entries.filter(item => !item.series).slice(0, 3);
     // Re-render the small list when either the feed or the display language changes.
     // Titles, images and edition URLs are one record rather than independent guesses.
     const cards = firstThree.map(item => {
@@ -376,7 +376,7 @@
         const tagText = pair ? {zh:pair[0], en:pair[1]} : {zh:tag || '随笔', en:tag || 'Journal'};
         const fallback = original[(catalog.size + 3) % original.length];
         catalog.set(path, {
-          path, enPath, title:{zh:title, en:titleEn || known?.title.en || title}, date, terms,
+          path, enPath, series:field('series') || null, title:{zh:title, en:titleEn || known?.title.en || title}, date, terms,
           image: safeCover || known?.image || fallback.image,
           tag: known?.tag || (sourceDate ? {zh:tagText.zh+' · 回顾', en:tagText.en+' · Retrospective'} : tagText),
           desc: {zh:field('summaryZh') || known?.desc.zh || caption, en:$('summary',entry)?.textContent || known?.desc.en || caption}

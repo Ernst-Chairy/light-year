@@ -208,3 +208,7 @@ body[data-edition]:lang(zh) .collection .project:first-child h3{font-size:clamp(
 body[data-edition]:lang(zh) .collection .project:not(:first-child) h3{font-size:clamp(1.28rem,2.1vw,2rem)}
 body[data-edition]:lang(zh) .journal-intro h1{font-family:"Songti SC","Noto Serif CJK SC","Microsoft YaHei",serif;font-size:clamp(2.6rem,5.5vw,4.6rem);font-weight:500;line-height:1.25;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){[data-edition] *,[data-edition] *::before,[data-edition] *::after{animation:none!important;transition:none!important}}
+/* The gallery artwork belongs to its own clipping frame, above the frame fill. */
+body:is([data-edition="home"],[data-edition="projects"]) .collection .project .plate-image{isolation:isolate}
+body:is([data-edition="home"],[data-edition="projects"]) .collection .project .plate-image img{z-index:0}
+[data-edition="home"] .collection .project:not(:first-child) h3::after{content:" ↗";font:400 .8rem var(--reading);color:#e0c8a3;white-space:nowrap}
