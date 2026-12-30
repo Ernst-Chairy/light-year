@@ -13,7 +13,7 @@
     return /^zh(?:[-_]|$)/i.test(primary) ? 'zh-CN' : 'en';
   }
   function read() {
-    // Domain preference exists only after a deliberate language-button click.
+    // Domain preference exists only after deliberate language selection or entry into a legacy room.
     try {
       const stored = (document.cookie || '').split(';').map(part => part.trim())
         .find(part => part.startsWith(cookie + '='));
@@ -34,6 +34,41 @@
         cookie + '=' + value + '; Domain=light-year.space; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
     } catch {}
     try { localStorage.setItem(key, value); } catch {}
+  }
+  // A native edition must carry its language into older bilingual pages.
+  // Visiting an edition URL alone never changes the stored preference.
+  // Captured navigation also keeps legacy "back to room" links in that language.
+  if (!globalThis.LightYearLanguage && globalThis.document?.addEventListener) {
+    const rooms = new Set(['learn','career','universe','epoch','blog','explore','projects']);
+    const hosts = new Set([...rooms,'journal','atlas','finance','market']);
+    document.addEventListener('click', event => {
+      const anchor = event.target?.closest?.('a[href]');
+      if (!anchor || anchor.hasAttribute('download')) return;
+      const raw = anchor.getAttribute('href');
+      if (!raw || raw.startsWith('#')) return;
+      const url = new URL(anchor.href, location.href);
+      const publicHost = url.protocol === 'https:' && (url.hostname === 'light-year.space' || url.hostname.endsWith('.light-year.space'));
+      if (url.origin !== location.origin && !publicHost) return;
+      if (!['http:','https:'].includes(url.protocol)) return;
+      const lang = /^zh/i.test(document.documentElement.lang) ? 'zh-CN' : 'en';
+      const path = url.pathname;
+      const room = path.match(/^\/([^/]+)\/$/)?.[1];
+      const host = url.hostname.split('.')[0];
+      const roomRoot = path === '/' || (room && rooms.has(room)) || path === '/about/';
+      const nativeRoot = roomRoot || /^\/(?:zh\/|zh\/about\/|(?:learn|career|universe|epoch|blog|explore|projects)\/zh\/)$/.test(path);
+      if (lang === 'zh-CN' && roomRoot) {
+        // About lives under /zh/about/; independent rooms use /room/zh/.
+        url.pathname = path === '/about/' ? '/zh/about/' : path + 'zh/';
+        anchor.href = url.href;
+      }
+      const fromNative = document.body?.dataset?.gateway || document.body?.dataset?.edition;
+      const routeRoom = path.match(/^\/([^/]+)\//)?.[1];
+      if (fromNative && !nativeRoot && path.endsWith('/') &&
+          (['learn','career','universe','epoch','blog'].includes(routeRoom) ||
+           (publicHost && hosts.has(host) && ['learn','career','universe','epoch','journal'].includes(host)))) {
+        remember(lang);
+      }
+    }, true);
   }
   globalThis.LightYearLanguage = Object.freeze({read, remember, deviceLanguage});
 })();
