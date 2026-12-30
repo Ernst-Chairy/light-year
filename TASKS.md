@@ -28,6 +28,7 @@
 - [x] Publish four-week career skill roadmap with 24 daily outputs, two practice projects, bilingual resource links and independent weekly pages.
 - [x] Extend the fictional project delivery case into a hands-on SQL course with independent query practice (PR #54).
 - [x] Add Python/pandas lessons and reproducible local practice pack; verify the same project costs against SQLite.
+- [x] Add separate blank and reference Excel workbooks with source, exception log, summary and regional checks; no prebuilt PivotTable.
 - [x] Extend Python practice to source-backed Southeast Asian macro comparison (64 actual observations) and transparent trade evidence-gap project.
 - [x] Publish Power BI practice: model, measures, risk dashboard, downloadable synthetic data and independent reference results; Desktop verification remains learner-side.
 - [x] Extend the market project with a conditional six-month financial scenario; include month-end liquidity, one-variable sensitivity, independently reproducible Excel/Python.
