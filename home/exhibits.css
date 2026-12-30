@@ -478,3 +478,31 @@ body[data-gateway="epoch"] .epoch-cover-image{min-height:0}
  body[data-gateway="epoch"] #periods h2{font-size:clamp(2rem,3.2vw,3rem);line-height:1.05}
  body[data-gateway="epoch"] .epoch-directory{margin-top:16px}
 }
+
+/* A mobile atlas is a field guide, not a poster: show one full chapter
+   entrance before scrolling. Keep the larger composition on wide screens. */
+@media(max-width:760px){
+ body[data-gateway="universe"] .atlas-gateway{padding-block:8px;gap:7px}
+ body[data-gateway="universe"] .atlas-gateway h1,
+ html:lang(zh) body[data-gateway="universe"] .atlas-gateway h1{font-size:2.35rem;line-height:1.12;margin:.12em 0 .18em}
+ body[data-gateway="universe"] .atlas-gateway .lede{font-size:.88rem;line-height:1.45;margin:.25rem 0}
+ body[data-gateway="universe"] .atlas-gateway .hero-links{margin:.32rem 0;gap:.35rem}
+ body[data-gateway="universe"] .atlas-gateway .date{font-size:.68rem;margin:.15rem 0;line-height:1.35}
+ body[data-gateway="universe"] .atlas-cover img{height:72px}
+ body[data-gateway="universe"] .atlas-cover figcaption{padding:.22rem .45rem;line-height:1.25}
+ body[data-gateway="universe"] #topics{padding-block:10px}
+ body[data-gateway="universe"] #topics .section-head{margin-bottom:5px}
+ body[data-gateway="universe"] #topics .section-head h2{font-size:1.75rem;margin:.1rem 0;line-height:1.15}
+ body[data-gateway="universe"] #topics .section-head p{font-size:.82rem;line-height:1.4;margin:.18rem 0}
+ body[data-gateway="universe"] .atlas-directory{margin-top:5px}
+ body[data-gateway="universe"] .atlas-tile{padding:10px 0;gap:.3rem}
+ body[data-gateway="universe"] .atlas-tile h3{font-size:1.22rem;line-height:1.2}
+ body[data-gateway="universe"] .atlas-tile p{font-size:.79rem;line-height:1.43}
+}
+@media(min-width:761px){
+ body[data-gateway="universe"] .atlas-gateway{padding-block:clamp(18px,2.5vw,32px)}
+ body[data-gateway="universe"] .atlas-gateway h1{font-size:clamp(3rem,5vw,4.65rem)}
+ body[data-gateway="universe"] .atlas-cover img{max-height:300px;aspect-ratio:1.7}
+ body[data-gateway="universe"] #topics{padding-block:clamp(15px,2vw,28px)}
+ body[data-gateway="universe"] #topics .section-head h2{font-size:clamp(2rem,3.25vw,3rem);line-height:1.1}
+}
