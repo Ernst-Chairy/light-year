@@ -2530,5 +2530,113 @@
       "Market research",
       "KPI"
     ]
+  },
+  {
+    "company": [
+      "渣打银行",
+      "Standard Chartered"
+    ],
+    "status": "open",
+    "checked": "2026-12-30T23:45:00+08:00",
+    "deadline": "2026-12-31",
+    "deadline_note": [
+      "雇主职位列明12月31日结束；未给具体时刻，宜尽早提交。",
+      "Employer lists 31 December as the posting end date; exact closing time unspecified."
+    ],
+    "degree": [
+      "2027毕业生计划；毕业时间不晚于2027年7月。不限学科；应具备申请地永久合法工作权。官网未单列学位等级，具体资格须确认。",
+      "Graduate programme: final-year students graduating by July 2027, all disciplines welcomed. Permanent legal right to work in the application country required; the individual listing does not specify degree class."
+    ],
+    "requirements": [
+      "主动承担责任、商业洞察、逻辑与分析判断、快速学习、团队协作和抗压能力。官网未列单独语言证书门槛。",
+      "Ownership, commercial curiosity, analytical judgement, learning agility, collaboration and resilience. No individual language certificate threshold specified."
+    ],
+    "evidence_note": [
+      "12月30日官网职位详情HTTP 200，实际页面含两个Apply now入口，明确2027年7月到岗、两年培养、12月31日结束与六个月限投一岗；未提交申请。",
+      "Employer detail returned HTTP 200 with two Apply now links on 30 December, specifying a July 2027 start, a two-year programme, 31 December posting end, and one application per six months. No application submitted."
+    ],
+    "id": "sc-transaction-services-shanghai-2027",
+    "title": [
+      "交易服务毕业生计划（64718）",
+      "Transaction Services Graduate Programme (64718)"
+    ],
+    "category": "international",
+    "location": [
+      "上海；跨境银行业务，未承诺驻外",
+      "Shanghai; cross-border transaction banking, no promised overseas posting"
+    ],
+    "work": [
+      "两年培养，可能分配到现金管理、贸易融资、客户实施交付、交易银行销售或数字渠道；服务全球客户与跨境企业。",
+      "Two-year programme; potential teams cover cash management, trade, implementation, transaction banking sales and digital channels, working with international corporate clients."
+    ],
+    "caveat": [
+      "六个月内仅能申请一岗；2027年7月开始，毕业与到岗时间须核实。分配不保证项目交付或不涉及销售，上海并非驻外。",
+      "Only one application every six months; programme begins July 2027, so confirm graduation and availability. Placement in implementation is not guaranteed; sales is a possible track. Shanghai is the stated location."
+    ],
+    "url": "https://jobs.standardchartered.com/job/Transaction-Services-Graduate-Programme-Shanghai-2027/64718-en_GB/",
+    "evidence": "https://jobs.standardchartered.com/job/Transaction-Services-Graduate-Programme-Shanghai-2027/64718-en_GB/",
+    "skills": [
+      "Commercial analysis",
+      "Cash management",
+      "Trade finance",
+      "Project delivery",
+      "Digital banking",
+      "Problem solving",
+      "Collaboration"
+    ]
+  },
+  {
+    "company": [
+      "渣打银行",
+      "Standard Chartered"
+    ],
+    "status": "open",
+    "checked": "2026-12-30T23:45:00+08:00",
+    "deadline": "2026-12-31",
+    "deadline_note": [
+      "雇主职位列明12月31日结束；未给具体时刻，宜尽早提交。",
+      "Employer lists 31 December as the posting end date; exact closing time unspecified."
+    ],
+    "degree": [
+      "2027毕业生计划；毕业时间不晚于2027年7月。不限学科；应具备申请地永久合法工作权。官网未单列学位等级，具体资格须确认。",
+      "Graduate programme: final-year students graduating by July 2027, all disciplines welcomed. Permanent legal right to work in the application country required; the individual listing does not specify degree class."
+    ],
+    "requirements": [
+      "商业洞察、逻辑与分析判断、团队协作、快速学习；技术岗位尤其重视金融、经济、会计、数学和统计背景。未列独立语言证书门槛。",
+      "Commercial curiosity, analytical judgement, collaboration and learning agility; technical roles particularly value finance, economics, accounting, mathematics and statistics. No individual language certificate threshold specified."
+    ],
+    "evidence_note": [
+      "12月30日官网职位详情HTTP 200，实际页面含两个Apply now入口，明确2027年7月到岗、两年培养、12月31日结束与六个月限投一岗；未提交申请。",
+      "Employer detail returned HTTP 200 with two Apply now links on 30 December, specifying a July 2027 start, a two-year programme, 31 December posting end, and one application per six months. No application submitted."
+    ],
+    "id": "sc-syndicate-portfolio-management-beijing-2027",
+    "title": [
+      "承销与组合管理毕业生计划（65601）",
+      "Syndicate and Portfolio Management Graduate Programme (65601)"
+    ],
+    "category": "domestic",
+    "location": [
+      "北京；国际银行境内项目，未承诺驻外",
+      "Beijing; domestic role in an international bank, no overseas posting specified"
+    ],
+    "work": [
+      "两年培养；可能进入信用组合分析、信用组合管理或承销与融资风险团队，涉及债券贷款融资、定价、资本配置、风险收益及数据洞察。",
+      "Two-year programme with placement in credit portfolio analytics, credit portfolio management, or syndicate and financing risk; supports debt financing, pricing, capital allocation and risk-return analysis."
+    ],
+    "caveat": [
+      "与上海交易服务等渣打职位共享六个月限投一个的规则。7月到岗、最终定岗与分析技术要求需确认，部分分析岗位可能偏定量。",
+      "The one-application-per-six-months limit also applies to Shanghai Transaction Services and other bank roles. Confirm July availability, team placement and technical expectations; some tracks may be quantitative."
+    ],
+    "url": "https://jobs.standardchartered.com/job/Syndicate-and-Portfolio-Management%E2%80%AFGraduate-Programme-Beijing-2027/65601-en_GB/",
+    "evidence": "https://jobs.standardchartered.com/job/Syndicate-and-Portfolio-Management%E2%80%AFGraduate-Programme-Beijing-2027/65601-en_GB/",
+    "skills": [
+      "Credit analysis",
+      "Portfolio management",
+      "Finance",
+      "Capital allocation",
+      "Risk analysis",
+      "Data-driven analysis",
+      "Collaboration"
+    ]
   }
 ]
