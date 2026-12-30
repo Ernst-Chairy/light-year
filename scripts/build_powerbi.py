@@ -3,6 +3,7 @@ from pathlib import Path
 import csv, io, json, zipfile, tempfile, sys, argparse
 from build_python_course import h,b,p,a,section,code,facts,table
 import pandas as pd
+from learn_layout import commercial_shell
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'powerbi-src'; OUT=ROOT/'learn/power-bi'; BASE='/learn/power-bi/'
 sys.path.insert(0,str(SRC))
@@ -30,11 +31,12 @@ def packet():
     return files,rows,results,archive.getvalue()
 rooms=[('model/','数据模型','Data model'),('measures/','DAX 度量值','DAX measures'),('dashboard/','风险看板','Risk dashboard')]
 def shell(path,z,e,lead,body):
-    nav=a(BASE,'总览','Overview')+''.join(a(BASE+k,z,e) for k,z,e in rooms)
-    return f"""<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{h(z)} · Light-Year Learn</title><meta name="description" content="{h(z+' / '+e)}"><link rel="canonical" href="https://learn.light-year.space/power-bi/{path}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/excel/course.css"><link rel="stylesheet" href="/learn/python/course.css"><link rel="stylesheet" href="/learn/power-bi/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/excel/course.js"></script><script defer src="/learn/power-bi/course.js"></script></head>
-<body data-section="powerbi" data-title-zh="{h(z)}" data-title-en="{h(e)}"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a><header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{nav}</nav><button id="language" type="button" aria-label="Switch to English">EN</button></header><main class="shell excel-main sql-main python-main bi-main" id="main"><div class="excel-title"><p class="kicker">BUSINESS INTELLIGENCE / POWER BI</p>{b('h1',z,e)}{p(*lead)}</div>{body}</main><footer class="shell footer">{a('https://learn.light-year.space/','学习空间','Learning library')}{a('/learn/career-roadmap/week-4/','第四周学习路线','Week 4 pathway')}{a('/learn/python/','Python 对照课','Python practice')}</footer></body></html>
-"""
+    return commercial_shell(section='powerbi',zh=z,en=e,canonical='https://learn.light-year.space/power-bi/'+path,
+        main_classes='shell excel-main sql-main python-main bi-main',
+        nav=[(BASE,'总览','Overview')]+[(BASE+k,zh,en) for k,zh,en in rooms],
+        footer=[('https://learn.light-year.space/','学习空间','Learning library'),('/learn/career-roadmap/week-4/','第四周学习路线','Week 4 pathway'),('/learn/python/','Python 对照课','Python practice')],
+        body='<div class="excel-title"><p class="kicker">BUSINESS INTELLIGENCE / POWER BI</p>'+b('h1',z,e)+p(*lead)+'</div>'+body,
+        styles=('/learn/python/course.css','/learn/power-bi/course.css'),scripts=('/learn/power-bi/course.js',))
 def link(k,z,e):return a(BASE+k,z,e,' class="primary"')
 def nextpage(k,z,e):return '<nav class="excel-pager">'+a(BASE,'← 总览','← Overview',' class="secondary"')+link(k,z,e)+'</nav>'
 def checked(z,e,answer):return '<details>'+b('summary',z,e)+answer+'</details>'

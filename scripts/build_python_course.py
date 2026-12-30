@@ -7,6 +7,7 @@ SRC=ROOT/'python-src'; OUT=ROOT/'learn/python'; BASE='/learn/python/'
 sys.path.insert(0,str(SRC))
 from solution import analyse,reconcile,load
 import pandas as pd
+from learn_layout import commercial_shell
 
 def h(s): return html.escape(str(s),quote=True)
 def b(tag,z,e,attr=''):return f'<{tag} data-en="{h(e)}"{attr}>{h(z)}</{tag}>'
@@ -22,10 +23,12 @@ def exercise(id,z,e,prompt,steps,source,result,explanation):
     return section(z,e,p(*prompt)+'<details>'+b('summary','展开思路、代码与结果','Reveal method, code and results')+p(*steps)+'<div class="query-toolbar">'+b('button','复制 Python','Copy Python',' type="button" class="secondary copy-sql"')+'<span class="copy-feedback" role="status"></span></div>'+code(source)+result+p(*explanation)+'</details>',id)
 rooms=[('basics/','基础与读取','Foundations and import'),('quality/','数据质量与关联','Cleaning and joins'),('report/','指标、图表与导出','Metrics and reporting')]
 def shell(path,z,e,body):
-    nav=a(BASE,'总览','Overview')+''.join(a(BASE+k,z,e) for k,z,e in [('basics/','读取','Import'),('quality/','清洗关联','Clean & join'),('report/','指标导出','Report')])
-    return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{h(z)} · Light-Year Learn</title><meta name="description" content="{h(z+' / '+e)}"><link rel="canonical" href="https://learn.light-year.space/python/{path}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><style id="python-critical">body[data-section=python]{{overflow-wrap:anywhere}}.python-main .formula,.python-main .table-wrap{{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:auto}}.python-main .formula,.python-main .formula code{{white-space:pre-wrap;overflow-wrap:anywhere}}.python-main .cost-chart svg{{max-width:100%;height:auto}}</style><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/excel/course.css"><link rel="stylesheet" href="/learn/python/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/excel/course.js"></script><script defer src="/learn/python/course.js"></script></head>
-<body data-section="python" data-title-zh="{h(z)}" data-title-en="{h(e)}"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a><header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{nav}</nav><button type="button" id="language" aria-label="Switch to English">EN</button></header><main class="shell excel-main sql-main python-main" id="main">{body}</main><footer class="shell footer">{a('https://learn.light-year.space/','学习空间','Learning library')}{a('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway')}{a('https://learn.light-year.space/sql/','SQL 经营实战','SQL practice')}</footer></body></html>'''
+    return commercial_shell(section='python',zh=z,en=e,canonical='https://learn.light-year.space/python/'+path,
+        main_classes='shell excel-main sql-main python-main',
+        nav=[(BASE,'总览','Overview'),(BASE+'basics/','读取','Import'),(BASE+'quality/','清洗关联','Clean & join'),(BASE+'report/','指标导出','Report')],
+        footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway'),('https://learn.light-year.space/sql/','SQL 经营实战','SQL practice')],
+        body=body,styles=('/learn/python/course.css',),scripts=('/learn/python/course.js',),
+        critical_style=('python-critical','body[data-section=python]{overflow-wrap:anywhere}.python-main .formula,.python-main .table-wrap{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:auto}.python-main .formula,.python-main .formula code{white-space:pre-wrap;overflow-wrap:anywhere}.python-main .cost-chart svg{max-width:100%;height:auto}'))
 def pager(path,z,e):
     return '<nav class="excel-pager" aria-label="Lesson navigation">'+a(BASE,'← 课程总览','← Overview',' class="secondary"')+a(path,z,e,' class="primary"')+'</nav>'
 def downloads():
