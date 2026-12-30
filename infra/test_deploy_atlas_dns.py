@@ -19,6 +19,15 @@ class DirectDNSTests(unittest.TestCase):
         for text,want in [("301 http://atlas.light-year.space/",True),("308 https://atlas.light-year.space/",True),("200",False),("302 https://tlas.light-year.space/",False),("302 https://atlas.light-year.space.evil/",False),("301 https://atlas.light-year.space:443/",False),("301 https://atlas.light-year.space/other",False)]:
             with patch.object(d.subprocess,"run",return_value=SimpleNamespace(returncode=0,stdout=text)):
                 self.assertEqual(d.bound_to_atlas(),want)
+    def test_cached_root_requires_two_exact_known_paths(self):
+        for responses,want in [
+            (["200","301 http://atlas.light-year.space/editor.html","301 https://atlas.light-year.space/maps/world.svg"],True),
+            (["200","301 http://atlas.light-year.space/editor.html","301 https://atlas.light-year.space.evil/maps/world.svg"],False),
+            (["200","301 http://atlas.light-year.space/editor.html","404"],False),
+            (["200","301 http://atlas.light-year.space/other","301 https://atlas.light-year.space/maps/world.svg"],False),
+            (["302 http://universe.light-year.space/","301 http://atlas.light-year.space/editor.html","301 https://atlas.light-year.space/maps/world.svg"],False)]:
+            with patch.object(d,"pages_response",side_effect=responses):
+                self.assertEqual(d.bound_to_atlas(),want)
     def test_preflight(self):
         mock,trace=sim()
         with patch.object(d,"cf",side_effect=mock):self.assertEqual(d.preflight("dns"),(ZONE,[]))
