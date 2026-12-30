@@ -408,7 +408,7 @@ try:
     assert page.locator(".epoch-era-tile").count()==6
     assert page.locator(".entry").count()==0
     cover=page.locator(".epoch-cover-image img")
-    assert cover.evaluate("(img)=>img.complete && img.naturalWidth===718")
+    assert cover.evaluate("(img)=>img.complete && img.naturalWidth===1774 && img.naturalHeight===887")
     page.locator('a.epoch-era-tile[href="/epoch/chronicle/restoration/"]').click()
     assert page.url.endswith("/epoch/chronicle/restoration/")
     assert page.locator(".entry").count()==13
