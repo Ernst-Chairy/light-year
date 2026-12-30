@@ -31,6 +31,22 @@ def serve(route):
 
 def check_home(page):
     page.set_viewport_size({"width": 390, "height": 844})
+    assert page.locator('.project').count()==4
+    assert page.locator('.destination').count()==3
+    assert page.evaluate("""() => ['featured','explore','projects','journal','learning'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
+    slider = page.locator('#orbit-time')
+    assert slider.is_enabled()
+    point = page.locator('[data-orbit-point="2"]')
+    previous = point.get_attribute('cx')
+    slider.fill('45' if slider.input_value()!='45' else '60')
+    chosen = slider.input_value()
+    assert point.get_attribute('cx') != previous
+    assert chosen in page.locator('#orbit-day').inner_text()
+    page.reload()
+    assert slider.input_value() == chosen
+    assert chosen in page.locator('#orbit-day').inner_text()
+    assert page.locator('.landscape').evaluate("e=>getComputedStyle(e).transform")== 'none'
+    page.evaluate('scrollTo(0,0)')
     page.locator("#open-search").click()
     for query in ("万国图志", "Lost Land"):
         page.fill("#query", query)
