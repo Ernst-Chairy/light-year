@@ -718,6 +718,33 @@
           "historical_period": "6 March 1900 · Peking"
         }
       }
+    },
+    {
+      "title": "空下来的那张桌子：谁来培养下一代专家？",
+      "url": "/2026/12/30/the-empty-desk/",
+      "source": "blog/content/observations-the-empty-desk.html",
+      "date": "2026-12-30",
+      "published": "2026-12-30T21:06:29+08:00",
+      "updated": "2026-12-30T21:06:29+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "Society",
+        "Economics",
+        "AI"
+      ],
+      "cover": "/blog/media/observations-empty-desk.webp",
+      "summary_zh": "AI 能够完成初级工作中的重复任务，却不会自动培养下一代专家。就业存量、招聘入口与人才训练如何共同变化？",
+      "summary_en": "AI can complete many junior tasks, but it cannot automatically cultivate the next generation of experts. What happens to the entrance to a profession?",
+      "series": "observations",
+      "evidence_cutoff": "2026-12-30",
+      "cover_caption_zh": "《空下来的桌子》 · 原创 AI 编辑插画，虚构场景，非现场照片。",
+      "cover_caption_en": "The Empty Desk · Original AI editorial illustration, an imagined scene, not a documentary photograph.",
+      "translations": {
+        "en": {
+          "title": "The Empty Desk: Who Will Train the Next Generation of Experts?",
+          "source": "blog/content/en/observations-the-empty-desk.html"
+        }
+      }
     }
   ],
   "pages": [

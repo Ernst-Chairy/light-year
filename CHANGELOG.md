@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-30: Publish a bilingual social observation on junior work, AI exposure and professional apprenticeship, with a denominator-labelled OECD chart, original editorial art and verified public research.
+
 - 2026-12-30: Add three verified employer vacancy links for KPMG Singapore graduate consulting roles in insurance transformation, SAP enablement (explicit actuarial studies eligibility), and customer business analysis. Clarify overseas degree and work sponsorship are not guaranteed.
 
 - 2026-12-30: Complete the six-course shared Learn shell, including Python, Power BI and market-entry. Keep course bodies, canonical paths, style/script order, interactive controls and all download bytes intact; add standard bilingual metadata for market-entry.
