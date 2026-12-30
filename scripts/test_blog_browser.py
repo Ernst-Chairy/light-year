@@ -548,7 +548,7 @@ try:
     if page.locator('html').get_attribute('lang')=='en':page.locator('#language').click()
     finance_selector = '.project[href^="https://finance.light-year.space/"]'
     assert page.locator(finance_selector).count()==1
-    assert page.locator(finance_selector+' img').evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
+    assert page.locator(finance_selector+' img').evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===1774 && img.naturalHeight===887)}")
     page.locator('#open-search').click()
     page.locator('#query').fill('债券')
     assert page.locator('#matches a[href="https://finance.light-year.space/zh/"]').count()==1
@@ -570,13 +570,22 @@ try:
             page.set_viewport_size({"width":width,"height":900})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,project_path)
             count=page.locator(".projects").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-            if project_path=='/':
-                assert count==(1 if width==390 else 2 if width==820 else 3),(width,project_path,count)
+            # The curated collection is now a principal exhibit plus three
+            # compact entries; verify hierarchy rather than the retired uniform grid.
+            assert count==(1 if width==390 else 2),(width,project_path,count)
+            featured=page.locator('.projects .project').first
+            assert 'atlas.light-year.space' in featured.get_attribute('href')
+            assert featured.evaluate("e=>getComputedStyle(e).display")=='flex'
+            finance=page.locator(finance_selector)
+            assert finance.evaluate("e=>getComputedStyle(e).display")=='grid'
+            first_box,finance_box=featured.bounding_box(),finance.bounding_box()
+            if width==390:
+                assert first_box['y']<finance_box['y'],(width,project_path)
             else:
-                assert page.locator('.projects .project').first.evaluate("e=>getComputedStyle(e).display")==('flex' if width==390 else 'grid')
+                assert first_box['x']<finance_box['x'] and first_box['height']>finance_box['height'],(width,project_path)
             card=page.locator(finance_selector)
             card.scroll_into_view_if_needed()
-            assert card.locator('img').evaluate("(img)=>img.decode().then(()=>img.naturalWidth===718)")
+            assert card.locator('img').evaluate("(img)=>img.decode().then(()=>img.naturalWidth===1774 && img.naturalHeight===887)")
             if os.environ.get("NONLIFE_SCREENSHOTS"):
                 out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
                 page.locator(".projects").screenshot(path=str(out/f"finance-project-{'home' if project_path=='/' else 'catalogue'}-{width}.png"),animations="disabled")
@@ -591,7 +600,7 @@ try:
     assert page.locator("#about-title").is_visible()
     entry=page.locator('.about-atlas[href="https://atlas.light-year.space/zh/"]')
     assert entry.count()==1 and entry.is_visible()
-    assert entry.locator("img").evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===718)}")
+    assert entry.locator("img").evaluate("(img)=>{img.loading='eager';return img.decode().then(()=>img.naturalWidth===1774 && img.naturalHeight===887)}")
     assert page.locator("#world-title").inner_text() in ("万国图志","Lost Land Atlas")
     for width in (390,820,1440):
         page.set_viewport_size({"width":width,"height":900})
