@@ -42,6 +42,8 @@ def check_home(page):
     assert not page.locator("#finder").is_visible()
     page.locator("#menu-toggle").click()
     assert page.locator("#navigation").is_visible()
+    edition = "en" if page.locator("html").get_attribute("lang") == "en" else "zh"
+    page.screenshot(path=OUT / f"home-navigation-390-{edition}.png", animations="disabled")
     page.locator("#menu-toggle").click()
 
 
@@ -68,6 +70,8 @@ def check_edition(page, key, lang):
         if width in (390, 1440):
             page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
                             full_page=True, animations="disabled")
+            if key == "www" and width == 1440:
+                page.screenshot(path=OUT / f"home-navigation-1440-{lang.rstrip('/') or 'en'}.png", animations="disabled")
     if key == "www":
         check_home(page)
     page.locator("#language,#blog-language").click()

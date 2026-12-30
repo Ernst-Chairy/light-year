@@ -4,6 +4,17 @@ on:
   workflow_dispatch:
   push:
     branches: [design/light-year-renaissance]
+  pull_request:
+    paths:
+      - index.html
+      - zh/index.html
+      - home/**
+      - about/**
+      - zh/about/**
+      - projects/**
+      - explore/**
+      - scripts/test_portal.py
+      - .github/workflows/portal-preview.yml
 permissions:
   contents: read
 jobs:
