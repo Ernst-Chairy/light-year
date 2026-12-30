@@ -93,10 +93,10 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"] #featured p {font-size:clamp(.92rem,1.12vw,1.06rem);max-width:46ch;line-height:1.8;margin:12px 0 0}
 [data-edition="home"] #featured .invitation {color:var(--paper);font-size:.94rem;border-color:#e9d7b560}
 [data-edition="home"] .exploration-room {
-  background:radial-gradient(ellipse at 85% 48%,#2f4e8b20,transparent 69%);
+  background:none;
 }
 [data-edition="home"] .reading-room {
-  background:radial-gradient(ellipse at 22% 47%,#30275820,transparent 73%);
+  background:none;
 }
 [data-edition="home"] .explore-stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(24px,4vw,52px);align-items:center}
 [data-edition="home"] .explore-companions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,55px);margin-top:clamp(22px,3vw,40px)}
@@ -141,9 +141,28 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"] #journal .post:not(:first-child) .cover {aspect-ratio:1.65}
 [data-edition="home"] #journal .post:not(:first-child) p {grid-column:2}
 [data-edition="home"] #journal {padding-bottom:clamp(36px,5vw,72px)}
-[data-edition="home"] main,[data-edition="home"] footer {position:relative;z-index:1}
+/* Approved original star-scroll painting. It sits behind every room, never
+   covers the original hero or project art, and retains its native aspect ratio.
+   A local, transparent night veil protects the readable content. */
+[data-edition="home"] main,[data-edition="home"] footer {position:relative;z-index:2}
+[data-edition="home"] #night-backdrop {
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#06132f;
+}
+[data-edition="home"] #night-backdrop img {
+  display:block;position:absolute;left:50%;top:0;max-width:none;width:max(calc(100vw + 18px),calc(100svh * .51));height:auto;
+  transform:translate3d(calc(-50% + var(--art-x,0px)),var(--art-y,0px),0);
+  will-change:transform;
+}
+[data-edition="home"] #night-backdrop::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#04112f28 0%,#05132f0b 38%,#07163023 100%),
+    linear-gradient(90deg,#06132f0b,#06132f13 50%,#06132f0b);
+}
 [data-edition="home"] #night-atmosphere {
-  position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;
+  position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;
+}
+[data-edition="home"] :is(.section-head,.project>div:last-child,.destination>div,.post,.orbit-preview) {
+  text-shadow:0 1px 5px #020b24b8;
 }
 [data-edition="home"] .starlight-switch {
   position:absolute;right:var(--gutter);bottom:22px;z-index:3;display:inline-flex;align-items:center;
@@ -161,6 +180,7 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"][data-starlight="off"] .section-arrived {animation:none!important}
 [data-edition="home"][data-starlight="off"] .sky,
 [data-edition="home"][data-starlight="off"] .landscape {transform:none!important}
+[data-edition="home"][data-starlight="off"] #night-backdrop img {will-change:auto}
 [data-edition="home"] :is(.button,.origin,.destination,.project,.archive):active {opacity:.82}
 [data-edition="home"] .scroll-cue {position:absolute;z-index:2;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:8px;color:#e3e9f6;font:500 .74rem/1.3 var(--ly-sans);letter-spacing:.1em;min-width:48px;min-height:44px;text-align:center}
 [data-edition="home"] .scroll-cue span:last-child {height:28px;width:1px;background:linear-gradient(transparent,#e5cea2);animation:scroll-signal 2.7s ease-in-out infinite}
@@ -215,4 +235,5 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
   [data-edition="home"] .landscape {transform:none!important}
   [data-edition="home"] .sky::after,[data-edition="home"] .sky::before {display:none}
   [data-edition="home"] .sky {transform:none!important}
+  [data-edition="home"] #night-backdrop img {will-change:auto}
 }

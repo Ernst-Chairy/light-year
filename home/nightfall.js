@@ -86,7 +86,22 @@
   reduced.addEventListener('change', syncMotion);
   syncMotion();
   const fine = matchMedia('(pointer: fine)');
-  let frame = 0,x = 0,y = 0;
+  let frame = 0,x = 0,y = 0,artPointer = 0;
+  const backdrop=document.querySelector('#night-backdrop');
+  const painting=backdrop?.querySelector('img');
+  // Move a genuine painted night-sky scroll behind the foreground. Preserve
+  // the original aspect ratio, and map the page journey to the available image.
+  function positionPainting() {
+    if(!backdrop||!painting||!painting.complete||!painting.naturalHeight)return;
+    const moving=motionEnabled()&&!reduced.matches;
+    const start=hero.offsetHeight*.75;
+    const extent=Math.max(1,document.documentElement.scrollHeight-innerHeight-start);
+    const progress=Math.max(0,Math.min(1,(scrollY-start)/extent));
+    const distance=Math.max(0,painting.offsetHeight-innerHeight);
+    backdrop.style.setProperty('--art-y',(-distance*(moving?progress:0)).toFixed(2)+'px');
+    backdrop.style.setProperty('--art-x',(moving&&fine.matches?artPointer:0).toFixed(2)+'px');
+    backdrop.dataset.progress=(moving?progress:0).toFixed(3);
+  }
   const apply = () => {
     frame = 0;
     const enabled = motionEnabled() && !reduced.matches && fine.matches && innerWidth>760;
@@ -96,6 +111,7 @@
     hero.style.setProperty('--hero-scroll',(scrolling?Math.min(55,Math.max(0,scrollY)*.17):0)+'px');
     hero.style.setProperty('--sky-x',(enabled?-x*.7:0)+'px');
     hero.style.setProperty('--sky-y',(enabled?-y*.7:0)+'px');
+    positionPainting();
   };
   const schedule = () => { if (!frame) frame=requestAnimationFrame(apply); };
   hero.addEventListener('pointermove',event => {
@@ -107,6 +123,14 @@
   },{passive:true});
   hero.addEventListener('pointerleave',()=>{x=0;y=0;schedule();});
   window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  painting?.addEventListener('load',schedule);
+  document.fonts?.ready.then(schedule);
+  document.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||!motionEnabled()||reduced.matches)return;
+    artPointer=(event.clientX/Math.max(1,innerWidth)-.5)*14;schedule();
+  },{passive:true});
+  schedule();
   reduced.addEventListener('change',schedule);
   document.addEventListener('starlightchange',schedule);
   fine.addEventListener('change',schedule);
@@ -142,7 +166,7 @@
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const rand=random(112928);
-    const count=Math.min(260,Math.max(100,Math.round(width*height/4500)));
+    const count=Math.min(110,Math.max(40,Math.round(width*height/11000)));
     stars=Array.from({length:count},(_,i)=>{
       const depth=.32+rand()*.68;
       let x=rand();
