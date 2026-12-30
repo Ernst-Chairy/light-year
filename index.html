@@ -21,8 +21,8 @@
   <script defer src="/home/home.js?v=8eada5ebf8fd"></script>
 
 <link rel="stylesheet" href="/home/edition.css?v=1">
-<link rel="stylesheet" href="/home/nightfall.css?v=aab41a1b7d9c">
-<script defer src="/home/nightfall.js?v=b808452e3338"></script>
+<link rel="stylesheet" href="/home/nightfall.css?v=73184f56d98e">
+<script defer src="/home/nightfall.js?v=7b4fc0b61ad6"></script>
 <link rel="alternate" hreflang="en" href="https://www.light-year.space/">
 <link rel="alternate" hreflang="zh-Hans" href="https://www.light-year.space/zh/">
 <link rel="alternate" hreflang="x-default" href="https://www.light-year.space/">
@@ -91,6 +91,8 @@
     </div>
   </header>
 
+  <div id="night-backdrop" aria-hidden="true"><img src="/home/art/night-scroll.webp?v=1ca17149ef93" width="793" height="1983" alt="" decoding="async"></div>
+  <canvas id="night-atmosphere" aria-hidden="true"></canvas>
   <main>
     <section class="hero" id="top" aria-labelledby="site-title">
       <img class="landscape" src="/home/art/light-year.webp" width="2021" height="778" fetchpriority="high" alt="">
@@ -108,6 +110,7 @@
           </a>
         </div>
       </div>
+      <button class="starlight-switch" id="starlight-switch" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#star"/></svg><span data-en="Starlight" data-zh="星光动效">Starlight</span></button>
       <a class="scroll-cue" href="#featured"><span data-en="Look beyond" data-zh="向下探索">Look beyond</span><span aria-hidden="true"></span></a>
     </section>
 
@@ -232,14 +235,7 @@
 
     
 
-    <section id="learning" class="section wrap" aria-labelledby="learning-heading">
-      <div class="section-head"><h2 id="learning-heading"><span data-en="On my desk" data-zh="书桌">On my desk</span></h2></div>
-      <div class="desk-links">
-        <a href="https://learn.light-year.space/"><span class="desk-title" data-en="Learning library" data-zh="学习空间">Learning library</span><span class="desk-note" data-en="Languages, notes &amp; exercises" data-zh="语言、笔记与练习">Languages, notes &amp; exercises</span><span aria-hidden="true">↗</span></a>
-        <a href="https://career.light-year.space/"><span class="desk-title" data-en="Career compass" data-zh="远航">Career compass</span><span class="desk-note" data-en="Career and practical projects" data-zh="职业与实践项目">Career and practical projects</span><span aria-hidden="true">↗</span></a>
-        <a id="about" href="/about/"><span class="desk-title" data-en="About me" data-zh="关于我">About me</span><span class="desk-note" data-en="The person behind Light-year" data-zh="光年背后的我">The person behind Light-year</span><span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+
 
   </main>
   <footer class="wrap">

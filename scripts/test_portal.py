@@ -33,7 +33,11 @@ def check_home(page):
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator('.project').count()==4
     assert page.locator('.destination').count()==3
-    assert page.evaluate("""() => ['featured','explore','projects','journal','learning'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
+    assert page.evaluate("""() => ['featured','explore','projects','journal'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
+    assert page.locator('#learning,.desk-links').count()==0
+    assert page.locator('#night-backdrop img').evaluate("i=>i.decode().then(()=>i.naturalWidth===793 && i.naturalHeight===1983)")
+    assert page.locator('#night-backdrop').get_attribute('data-progress') in (None,'0.000')
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
     slider = page.locator('#orbit-time')
     assert slider.is_enabled()
     point = page.locator('[data-orbit-point="2"]')
@@ -85,6 +89,22 @@ def check_motion(browser):
     page.locator('.scroll-cue').click()
     page.wait_for_function("window.scrollY > 100")
     page.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='true'
+    page.evaluate("scrollTo({top:Math.round(document.getElementById('projects').getBoundingClientRect().top+scrollY-100),behavior:'instant'})")
+    page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress) > .1")
+    picture=page.locator('#night-backdrop img')
+    box=picture.bounding_box()
+    assert abs(box['width']/box['height']-793/1983)<.015
+    field=page.locator('#night-atmosphere')
+    before=field.evaluate("e=>e.toDataURL()")
+    page.wait_for_function("before=>document.querySelector('#night-atmosphere').toDataURL()!==before",arg=before)
+    page.locator('#starlight-switch').click()
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
+    before=field.evaluate("e=>e.toDataURL()")
+    page.wait_for_timeout(180)
+    assert field.evaluate("e=>e.toDataURL()")==before
+    page.locator('#starlight-switch').click()
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='true'
     page.close()
     tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
     tablet.route("**/*",serve)
@@ -92,6 +112,24 @@ def check_motion(browser):
     tablet.locator('.scroll-cue').tap()
     tablet.wait_for_function("window.scrollY > 100")
     tablet.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
+    tablet.set_viewport_size({'width':820,'height':850})
+    tablet.goto("https://www.light-year.space/zh/")
+    tablet.locator('#night-backdrop img').evaluate("i=>i.decode()")
+    # Actual viewport photographs of the art beside each room, with natural scroll parallax.
+    for room in ('featured','projects','journal'):
+        tablet.evaluate("(room)=>scrollTo({top:Math.round(document.getElementById(room).getBoundingClientRect().top+scrollY-88),behavior:'instant'})",room)
+        tablet.wait_for_timeout(180)
+        tablet.screenshot(path=OUT/f"artwork-tablet-{room}.png",animations="allow")
+    tablet.evaluate("scrollTo({top:Math.round(document.querySelector('#explore').getBoundingClientRect().top+scrollY-100),behavior:'instant'})")
+    tablet.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress) > 0")
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.meteorActive==='true'")
+    count=int(tablet.locator('#night-atmosphere').get_attribute('data-meteor-count'))
+    # Record the actual changing canvas in one fixed viewport, not screenshots of successive scroll offsets.
+    for frame in range(14):
+        tablet.screenshot(path=OUT/f"home-motion-{frame:02d}.png",animations="allow")
+        tablet.wait_for_timeout(90)
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.meteorActive==='false'",timeout=6000)
+    tablet.wait_for_function("n=>Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>n",arg=count,timeout=8000)
     tablet.locator('#orbit-play').tap()
     assert tablet.locator('#orbit-play').get_attribute('aria-pressed')=='true'
     before=tablet.locator('#orbit-time').input_value()
