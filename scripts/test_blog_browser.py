@@ -203,7 +203,7 @@ try:
     assert "The Two Cities" in page.locator(".article-body").inner_text()
     assert "let those spaces remain white" in page.locator(".article-body").inner_text()
     assert page.locator('.article-adjacent a[href*="fusheng-1900-the-measure-of-water"]').count()==1
-    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-old-world"]').count()==1
+    assert page.locator('.article-adjacent a[href*="fusheng-1900-lessons-by-lamplight"]').count()==1
     for language in ("en","zh-CN"):
         assert page.locator(".article-body").get_attribute("lang")==language
         assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1400 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
@@ -222,6 +222,29 @@ try:
             assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第八章")
         else:
             page.wait_for_url("**/fusheng-1900-a-boat-of-paper/en/")
+    page.locator('.article-adjacent a[href*="fusheng-1900-lessons-by-lamplight"]').click()
+    page.wait_for_url("**/fusheng-1900-lessons-by-lamplight/en/")
+    assert "A sentence, it seemed, needed two people to finish it." in page.locator(".article-body").inner_text()
+    assert page.locator('.article-adjacent a[href*="fusheng-1900-a-boat-of-paper"]').count()==1
+    assert page.locator('.article-adjacent a[href*="fusheng-1900-the-old-world"]').count()==1
+    for language in ("en","zh-CN"):
+        assert page.locator(".article-body").get_attribute("lang")==language
+        assert page.locator(".article-cover img").evaluate("(img)=>img.complete && img.naturalWidth===1400 && img.naturalHeight===933 && getComputedStyle(img).objectFit==='contain'")
+        assert page.locator(".article-body").evaluate("(e)=>getComputedStyle(e).color")=="rgb(232, 232, 231)"
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,language,"Lessons by Lamplight")
+            if os.environ.get("NONLIFE_SCREENSHOTS") and width in (390,1440):
+                out=Path(os.environ["NONLIFE_SCREENSHOTS"]);out.mkdir(parents=True,exist_ok=True)
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=str(out/f"fusheng-lamplight-{language}-{width}.png"),animations="disabled")
+        page.locator("#blog-language").click()
+        if language=="en":
+            page.wait_for_url("**/fusheng-1900-lessons-by-lamplight/")
+            assert "他蘸了墨" in page.locator(".article-body").inner_text()
+            assert page.locator(".literary-prefix").inner_text().startswith("浮生录 · 第九章")
+        else:
+            page.wait_for_url("**/fusheng-1900-lessons-by-lamplight/en/")
     page.goto(url+"/2026/12/29/the-city-and-fifteen-minutes/en/")
     assert page.locator(".article-body").get_attribute("lang")=="en"
     page.locator("#ride-demand").fill("125")

@@ -275,12 +275,12 @@
       }
     },
     {
-      "title": "浮生录 · 第九章｜十二条与一方御玺",
+      "title": "浮生录 · 第十章｜十二条与一方御玺",
       "url": "/2026/12/29/fusheng-1900-the-old-world/",
       "source": "blog/content/fusheng-1900-the-old-world.html",
       "date": "2026-12-29",
       "published": "2026-12-29T06:00:00+08:00",
-      "updated": "2026-12-30T00:04:18Z",
+      "updated": "2026-12-30T11:06:04+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -288,7 +288,7 @@
       ],
       "series": "fusheng",
       "historical_period": "1900-12-24",
-      "chapter": 9,
+      "chapter": 10,
       "cover": "/blog/media/fusheng-opening-v2.webp",
       "summary_zh": "1900年12月24日，庆亲王在西班牙使馆受领列强十二条照会。一名虚构的青年译员与一位旧式士人面对帝国困局，在一纸国书中追问国家的尊严与改制的意义。",
       "summary_en": "On 24 December 1900, Prince Qing receives the powers’ twelve demands. A fictional young interpreter and a senior scholar confront the empire’s predicament and the meaning of reform.",
@@ -298,7 +298,7 @@
       "story_order": "1900-12-24:01",
       "translations": {
         "en": {
-          "title": "Chronicle of Mortal Lives · Chapter 9 | Twelve Demands and an Imperial Seal",
+          "title": "Chronicle of Mortal Lives · Chapter 10 | Twelve Demands and an Imperial Seal",
           "source": "blog/content/en/fusheng-1900-the-old-world.html",
           "historical_period": "24 December 1900"
         }
@@ -360,12 +360,12 @@
       }
     },
     {
-      "title": "浮生录 · 第十章｜十七年之约",
+      "title": "浮生录 · 第十一章｜十七年之约",
       "url": "/2026/12/29/fusheng-1901-seventeen-years/",
       "source": "blog/content/fusheng-1901-seventeen-years.html",
       "date": "2026-12-29",
       "published": "2026-12-29T07:07:26+08:00",
-      "updated": "2026-12-30T00:04:18Z",
+      "updated": "2026-12-30T11:06:04+08:00",
       "lang": "zh-CN",
       "tags": [
         "History",
@@ -373,7 +373,7 @@
       ],
       "series": "fusheng",
       "volume": 1,
-      "chapter": 10,
+      "chapter": 11,
       "historical_period": "1901 年初至夏末",
       "cover": "/blog/media/fusheng-seventeen-years-v2.webp",
       "summary_zh": "西安行在发出变法上谕，江楚会奏提出一条漫长的育才之路。北京的陆衡与江宁的顾怀璧、程令仪，在书卷、账册和一间待开的学塾之间，试着理解未来的中国需要怎样的人。",
@@ -383,7 +383,7 @@
       "story_order": "1901-01-29:01",
       "translations": {
         "en": {
-          "title": "Chronicle of Mortal Lives · Chapter 10 | A Promise of Seventeen Years",
+          "title": "Chronicle of Mortal Lives · Chapter 11 | A Promise of Seventeen Years",
           "source": "blog/content/en/fusheng-1901-seventeen-years.html",
           "historical_period": "Early 1901 to late summer"
         }
@@ -656,6 +656,36 @@
           "title": "Chronicle of Mortal Lives · Chapter 8 | A Boat of Paper",
           "source": "blog/content/en/fusheng-1900-a-boat-of-paper.html",
           "historical_period": "18–19 February 1900 · Jiangning"
+        }
+      }
+    },
+    {
+      "title": "浮生录 · 第九章｜灯下课卷",
+      "url": "/2026/12/30/fusheng-1900-lessons-by-lamplight/",
+      "source": "blog/content/fusheng-1900-lessons-by-lamplight.html",
+      "date": "2026-12-30",
+      "published": "2026-12-30T11:06:04+08:00",
+      "updated": "2026-12-30T11:06:04+08:00",
+      "lang": "zh-CN",
+      "tags": [
+        "History",
+        "Culture"
+      ],
+      "series": "fusheng",
+      "volume": 1,
+      "chapter": 9,
+      "story_order": "1900-02-26:01",
+      "historical_period": "1900 年 2 月 26 日 · 江宁",
+      "cover": "/blog/media/fusheng-1900-lessons-by-lamplight.webp",
+      "summary_zh": "朝廷重言整顿学校的那几日，尹小川在书铺写一封家书。纸上的新学、柜里的旧账，以及家乡那头的母亲，都要等他的回答。",
+      "summary_en": "As an imperial decree calls for better schools, Yin Xiaochuan sits at his bookshop counter writing home. His employer’s ledger, a specimen essay and his mother’s reply will all have a part in what comes next.",
+      "cover_caption_zh": "《灯下课卷》 · 原创 AI 历史文学插画：虚构人物、江宁书铺及冬日巷景，非历史照片。",
+      "cover_caption_en": "Lessons by Lamplight · Original AI historical-fiction illustration of an imagined apprentice and a winter street in Jiangning, not an archival image.",
+      "translations": {
+        "en": {
+          "title": "Chronicle of Mortal Lives · Chapter 9 | Lessons by Lamplight",
+          "source": "blog/content/en/fusheng-1900-lessons-by-lamplight.html",
+          "historical_period": "26 February 1900 · Jiangning"
         }
       }
     }
