@@ -104,6 +104,13 @@ with sync_playwright() as p:
                 assert page.locator('.article-body a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")==refs
                 assert page.locator('.reading-sidebar').is_visible()
                 assert page.locator('.article-cover img').evaluate("i=>getComputedStyle(i).animationName==='none'")
+                if width<=430:
+                    assert page.locator('.data-figure .graph-row strong').evaluate_all("""values=>values.every(e=>{
+                        const r=document.createRange();r.selectNodeContents(e);
+                        const rects=[...r.getClientRects()],box=e.getBoundingClientRect();
+                        return rects.length===1&&rects[0].left>=box.left-1&&rects[0].right<=box.right+1;
+                    })"""),(target,width,'numeric value and unit must stay together')
+                    assert page.locator('.data-figure .graph-track').evaluate_all("tracks=>tracks.every(e=>e.getBoundingClientRect().width>=30)"),(target,width,'bar track width')
                 if width in (390,1440):
                     r=page.locator('.article-cover').bounding_box()
                     assert r['y']+r['height']<=height,(target,width,r)
