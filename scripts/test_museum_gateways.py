@@ -20,7 +20,7 @@ def serve(route):
         path = f'/{ROUTES[host]}{path}'
     elif host=='learn' and path.split('/')[1] in ('non-life','japanese','english','excel','project-management','sql','python','power-bi','career-roadmap','market-entry'):
         path = '/learn'+path
-    elif host=='career' and path.split('/')[1] in ('jobs','paths','cases','evidence'):
+    elif host=='career' and path.split('/')[1] in ('jobs','paths','cases','evidence','media'):
         path='/career'+path
     if path.endswith('/'):
         path += 'index.html'
@@ -89,13 +89,20 @@ with sync_playwright() as p:
                 assert page.locator('#reading-return').is_hidden()
             if host=='career':
                 assert page.locator('#career-compass-style').text_content().strip()==(ROOT/'career/compass-home.css').read_text().strip()
-                assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+                page.wait_for_function("document.body.classList.contains('voyage-enhanced')")
+                assert page.locator('.voyage-stage').evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
+                assert page.locator('.voyage-scene').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/career/media/career-night-lighthouse.webp')")
+                assert page.evaluate("""async()=>{const i=new Image();i.src='/career/media/career-night-lighthouse.webp';await i.decode();return [i.naturalWidth,i.naturalHeight]}""")==[1672,941]
                 assert page.locator('.compass').get_attribute('viewBox')=='0 0 360 360'
                 assert page.locator('.compass').evaluate("e=>getComputedStyle(e).animationName==='none'")
                 path_routes=['project','management','bi','finance']
                 assert page.locator('.path .source').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/career/paths/{s}/' for s in path_routes]
                 assert page.locator('.resource-pair .step-link').count()==2
-                assert page.locator('.header nav a').count()==5
+                assert page.locator('#voyage-nav a').count()==3
+                assert page.locator('#voyage-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/career/jobs/','#paths','#cases']
+                assert page.locator('#voyage-nav a').all_text_contents()==(['Radar','Paths','Cases'] if lang=='en' else ['雷达','航线','案例'])
+                assert page.locator('.voyage-footer a').count()==0 and 'Isaac Cheney' in page.locator('.voyage-footer').inner_text()
+                assert page.locator('#sources .voyage-learn').count()==1
             widths=(320,360,390,430,768,820,1024,1440,1920) if host in ('universe','epoch','learn','career') else (320,390,820,1440)
             for width in widths:
                 page.set_viewport_size({'width':width,'height':844 if host in ('universe','epoch','learn','career') and width<=430 else 900})
@@ -107,16 +114,66 @@ with sync_playwright() as p:
                     assert cta['y']+cta['height']<=460,(width,lang,cta)
                     if width in (390,1440):
                         assert first['y']+first['height']<=844,(width,lang,first)
-                    if width<=430:
-                        assert page.locator('.header nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,2]
+                    mast=page.locator('.voyage-navwrap').bounding_box()
+                    expected_left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
+                    assert mast['height']==(82 if width>1080 else 74 if width>760 else 66),(width,mast)
+                    assert abs(mast['x']-expected_left)<2,(width,mast)
+                    assert abs(page.locator('.voyage-brand img').bounding_box()['width']-(39 if width>850 else 34 if width>375 else 31))<.1
+                    assert page.locator('#language').bounding_box()['height']==42
+                    assert page.locator('.voyage-scene').evaluate("e=>{const r=e.getBoundingClientRect(),x=r.left+r.width*.916,y=r.top+r.height*.388;return x>=0&&x<=innerWidth&&y>=0&&y<=innerHeight}"),(width,lang,'lantern cropped')
+                    assert page.locator('#voyage-motion').is_hidden()
+                    assert page.locator('.voyage-beam').evaluate("e=>getComputedStyle(e).animationName==='none'")
+                    if width<=900:
+                        assert page.locator('#voyage-menu').is_visible() and page.locator('#voyage-nav').is_hidden()
+                        page.locator('#voyage-menu').press('Enter')
+                        assert page.locator('#voyage-nav').is_visible()
+                        assert page.locator('#voyage-nav a').evaluate_all("es=>es.every(e=>e.getBoundingClientRect().left>=0&&e.getBoundingClientRect().right<=innerWidth+1)")
+                        page.keyboard.press('Escape')
+                        assert page.locator('#voyage-nav').is_hidden()
+                    else:
+                        assert page.locator('#voyage-nav').is_visible() and page.locator('#voyage-menu').is_hidden()
+                    page.evaluate("document.activeElement.blur()")
                     if width in (390,820,1440):
                         page.evaluate("window.scrollTo(0,0)")
                         page.screenshot(path=OUT/f'career-{width}-{lang}.png',animations='disabled')
-                        page.evaluate("window.scrollTo(0,document.querySelector('#paths').offsetTop)")
+                        fixed=page.locator('.voyage-stage').bounding_box()
+                        page.evaluate("window.scrollTo({top:document.querySelector('#paths').offsetTop,behavior:'instant'})")
+                        page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        assert page.locator('.voyage-stage').bounding_box()==fixed
                         page.screenshot(path=OUT/f'career-pathways-{width}-{lang}.png',animations='disabled')
                         page.locator('#cases').scroll_into_view_if_needed()
+                        page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        assert page.locator('.voyage-stage').bounding_box()==fixed
                         page.screenshot(path=OUT/f'career-workbench-{width}-{lang}.png',animations='disabled')
-                        page.evaluate("window.scrollTo(0,0)")
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    if width==390 and lang=='zh' or width==1440 and lang=='en':
+                        page.emulate_media(reduced_motion='no-preference')
+                        toggle=page.locator('#voyage-motion')
+                        toggle.wait_for(state='visible')
+                        page.evaluate("window.scrollTo({top:Math.max(0,document.querySelector('#paths').offsetTop-110),behavior:'instant'})")
+                        page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        sky=page.locator('.voyage-stage');fixed=sky.bounding_box()
+                        layers=page.locator('.voyage-beam,.voyage-water,.voyage-reflection')
+                        phase=layers.evaluate_all("es=>es.map(e=>[getComputedStyle(e).transform,getComputedStyle(e).opacity])")
+                        a=page.screenshot(path=OUT/f'career-motion-{width}-{lang}-a.png')
+                        page.wait_for_timeout(5200)
+                        b=page.screenshot(path=OUT/f'career-motion-{width}-{lang}-b.png')
+                        assert sky.bounding_box()==fixed
+                        after=layers.evaluate_all("es=>es.map(e=>[getComputedStyle(e).transform,getComputedStyle(e).opacity])")
+                        assert all(x!=y for x,y in zip(phase,after)),(width,lang,phase,after)
+                        changed=page.evaluate("""async ([a,b])=>{
+                          const read=async data=>{const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data};
+                          const [p,q]=await Promise.all([read(a),read(b)]);let n=0;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2])>18)n++;return n/(p.length/4);
+                        }""",[base64.b64encode(a).decode(),base64.b64encode(b).decode()])
+                        assert changed>.025,(lang,width,changed)
+                        print(f'Career night sea actual 5.2s pixel change {lang} {width}: {changed:.1%}',flush=True)
+                        page.mouse.click(3,200)
+                        assert page.locator('.voyage-spark').count()>=1
+                        toggle.press('Enter');assert toggle.get_attribute('aria-pressed')=='true'
+                        assert layers.evaluate_all("es=>es.every(e=>getComputedStyle(e).animationPlayState==='paused')")
+                        toggle.press('Enter');assert toggle.get_attribute('aria-pressed')=='false'
+                        page.emulate_media(reduced_motion='reduce');toggle.wait_for(state='hidden')
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                 if host=='learn':
                     header=page.locator('.library-navwrap').bounding_box()
                     logo=page.locator('.library-brand img').bounding_box()

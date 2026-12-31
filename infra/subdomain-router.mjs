@@ -180,7 +180,7 @@ const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/c
 
 // Public practice materials only. Unknown paths must not reach the origin.
 const careerPages = new Set(["/paths/project/","/paths/management/","/paths/bi/","/paths/finance/","/cases/rollout/","/cases/margin/","/evidence/","/jobs/","/jobs/briefings/"]);
-const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md","/jobs/jobs.css","/jobs/jobs.js"]);
+const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md","/jobs/jobs.css","/jobs/jobs.js","/media/career-night-lighthouse.webp","/media/voyage-home.js"]);
 function careerResource(path) {
   const part = path.startsWith("/career/") ? path.slice("/career".length) : path;
   if (careerFiles.has(part)) return part;
@@ -226,7 +226,7 @@ export function originPath(key, pathname) {
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
   if (key === "career") {
     // The new subdomain is an exact public guide, never a private workbench.
-    if (["/home/star.svg","/home/design.css","/home/type/cormorant.woff"].includes(pathname)) return pathname;
+    if (["/home/star.svg","/home/design.css","/home/type/cormorant.woff","/home/secondary-gateway.js","/home/exhibits.css"].includes(pathname)) return pathname;
     const resource = careerResource(pathname);
     if (resource) return "/career"+resource;
     if (careerOriginPaths.has(pathname)) return pathname;
