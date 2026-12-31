@@ -369,6 +369,46 @@ body.atlas-home[data-gateway="universe"] :focus-visible { outline-color:#b1d7fa;
   body.atlas-home[data-gateway="universe"] .atlas-gateway { padding-block:24px; }
   body.atlas-home[data-gateway="universe"] #topics { padding-block-start:28px; }
 }
+
+/* Keep the compact observation deck in deep midnight blue. Localized light
+   is retained, but no broad cobalt wash competes with the panorama. */
+@media(max-width:960px){
+  body.atlas-home[data-gateway="universe"] {
+    background:
+      radial-gradient(ellipse at 95% 8%,#254f8752,transparent 28rem),
+      radial-gradient(ellipse at 0% 35%,#19396747,transparent 34rem),
+      radial-gradient(ellipse at 96% 72%,#2145793b,transparent 35rem),
+      linear-gradient(167deg,#07152e 0%,#091a36 44%,#0b2241 75%,#081831 100%);
+  }
+  body.atlas-home[data-gateway="universe"]::before {
+    /* Separate stable first-layer stars from low-opacity soft atmosphere;
+       removing broad luminous additions preserves the darkest interstices. */
+    background:
+      radial-gradient(circle at 3% 13%,#e0edffcf 0 .8px,transparent 2px),
+      radial-gradient(circle at 12% 26%,#9dcaee89 0 .65px,transparent 1.8px),
+      radial-gradient(circle at 18% 7%,#ceecffad 0 .85px,transparent 2.2px),
+      radial-gradient(circle at 26% 21%,#a0badf83 0 .5px,transparent 1.9px),
+      radial-gradient(circle at 38% 6%,#b8d9fda2 0 .6px,transparent 1.8px),
+      radial-gradient(circle at 52% 12%,#a6c6f3a2 0 .8px,transparent 2px),
+      radial-gradient(circle at 64% 4%,#c7e1ff99 0 .65px,transparent 1.8px),
+      radial-gradient(circle at 75% 13%,#e4efffb2 0 .8px,transparent 2.4px),
+      radial-gradient(circle at 83% 7%,#9ecbf8a0 0 .5px,transparent 1.7px),
+      radial-gradient(circle at 95% 17%,#dbeaffae 0 1px,transparent 3px),
+      radial-gradient(circle at 98% 39%,#93bce795 0 .7px,transparent 1.9px),
+      radial-gradient(circle at 94% 59%,#afd2faac 0 .9px,transparent 2.4px),
+      radial-gradient(circle at 82% 76%,#cbe1ff55 0 .5px,transparent 1.6px),
+      radial-gradient(circle at 96% 88%,#b5d4ffb0 0 .75px,transparent 2px),
+      radial-gradient(circle at 67% 91%,#adcbef7d 0 .65px,transparent 1.9px),
+      radial-gradient(circle at 52% 64%,#bfdcfe6f 0 .6px,transparent 1.6px),
+      radial-gradient(circle at 35% 93%,#d5e6ff8a 0 .7px,transparent 1.8px),
+      radial-gradient(circle at 18% 79%,#96c3f37c 0 .65px,transparent 1.7px),
+      radial-gradient(circle at 7% 68%,#8cb9eb9e 0 .9px,transparent 2.5px),
+      radial-gradient(circle at 4% 94%,#e6d0a7b2 0 .6px,transparent 2px),
+      radial-gradient(ellipse at 85% 10%,#5176b524,transparent 42%),
+      radial-gradient(ellipse at 0% 63%,#396fb625,transparent 43%),
+      radial-gradient(ellipse at 100% 100%,#3a629724,transparent 50%);
+  }
+}
 </style></head>
 <body class="atlas-home" data-gateway="universe"><a class="skip" href="#main"><span lang="zh-CN">跳转到内容</span><span lang="en">Skip to content</span></a>
 <header class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="切换为中文">中</button></header>
