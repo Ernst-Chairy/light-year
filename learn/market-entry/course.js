@@ -112,7 +112,7 @@
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   addEventListener('pageshow',sync);sync();
   const footer=document.querySelector('footer.shell');
-  if(footer){footer.className='shell library-footer';footer.innerHTML='<span>© <span id="year">'+new Date().getFullYear()+'</span> Isaac Cheney</span>'}
+  if(footer){footer.className='shell library-footer';footer.innerHTML='<span>© <span class="library-copyright-year">'+new Date().getFullYear()+'</span> Isaac Cheney</span>'}
   const actions=document.createElement('div');actions.className='folio-sky-actions';
   actions.innerHTML='<button class="library-sky-toggle" id="library-sky-toggle" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="sky-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="sky-play" d="M4 2l10 6L4 14z"/></svg><span>暂停星光</span></button>';
   intro.append(actions);
