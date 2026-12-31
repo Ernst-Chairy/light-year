@@ -97,7 +97,8 @@
   let magazineMode = 'front';
   const ordinaryReader = document.body.classList.contains('journal-reader');
   const observationRoom = document.body.classList.contains('observation-room');
-  const menu = (magazine || ordinaryReader || observationRoom) ? document.querySelector('#journal-menu') : null;
+  const fushengRoom = document.body.classList.contains('fusheng-room');
+  const menu = (magazine || ordinaryReader || observationRoom || fushengRoom) ? document.querySelector('#journal-menu') : null;
   if (menu) {
     const mast = menu.closest('.blog-header');
     const navigation = document.getElementById('journal-navigation');

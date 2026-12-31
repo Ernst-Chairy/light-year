@@ -29,12 +29,38 @@ def serve(route):
     return route.fulfill(path=file,content_type=mimetypes.guess_type(file.name)[0])
 
 def ensure(page):
-    assert page.locator('link[href="/blog/fusheng.css?v=2"]').count()==1
+    assert page.locator('link[href="/blog/fusheng.css?v=3"]').count()==1
     assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
     assert page.locator('#journal-reader-style,#observations-room-style').count()==0
     assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
+    assert page.locator('.blog-footer a').count()==1
+    assert page.locator('body.fusheng-room').count()==1
+    assert page.locator('#journal-navigation a').count()==4
+    assert page.locator('#journal-menu').count()==1
     page.evaluate('document.fonts.ready')
     page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}))')
+
+def mast(page,width,entry=False):
+    height=66 if width<=760 else 74 if width<=1080 else 82
+    assert abs(page.locator('.blog-header .blog-nav').bounding_box()['height']-height)<=1,(width,height)
+    assert page.locator('#journal-menu').is_visible()==(width<=900)
+    assert page.locator('#journal-navigation').is_visible()==(width>900)
+    position=page.locator('.blog-header').evaluate("e=>getComputedStyle(e).position")
+    assert (position=='sticky')==entry,(width,position,entry)
+
+def menu_test(page, filename):
+    page.evaluate("window.scrollTo(0,0)")
+    page.set_viewport_size({'width':390,'height':844})
+    menu=page.locator('#journal-menu')
+    nav=page.locator('#journal-navigation')
+    menu.focus()
+    page.keyboard.press('Enter')
+    assert menu.get_attribute('aria-expanded')=='true' and nav.is_visible()
+    assert nav.locator('a').count()==4
+    page.screenshot(path=OUT/filename,animations='disabled')
+    nav.locator('a').first.focus()
+    page.keyboard.press('Escape')
+    assert menu.get_attribute('aria-expanded')=='false' and menu.evaluate("e=>e===document.activeElement")
 
 def covers(page,selector):
     assert page.locator(selector).evaluate_all("imgs=>imgs.every(i=>i.naturalWidth>0&&i.naturalHeight>0&&Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-i.naturalWidth/i.naturalHeight)<.04&&getComputedStyle(i).objectFit==='contain')")
@@ -55,21 +81,31 @@ with sync_playwright() as p:
         ensure(page)
         if page.locator('html').get_attribute('lang')!=lang:
             page.locator('#blog-language').click()
-        assert page.locator('link[href="/blog/fusheng-series.css?v=2"]').count()==1
+        assert page.locator('link[href="/blog/fusheng-series.css?v=3"]').count()==1
         expected=[article_url(x,lang) for x in FU]
         assert links(page)==expected
-        assert page.locator('.journal-count #journal-total').inner_text()==f'{len(FU):02d}'
+        assert page.locator('.journal-count').count()==0
+        assert str(len(FU)) in page.locator('#search-status').inner_text()
+        assert page.locator('#search-status').get_attribute('role')=='status'
         assert page.locator('.chronicle-cover img').evaluate("i=>i.naturalWidth===700&&i.naturalHeight===933")
         assert page.locator('.volume-shelf-card').count()==len([x for x in FU if x.get('volume_index')])
-        for width,height in ((320,844),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
+        for width,height in ((320,844),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
             page.set_viewport_size({'width':width,'height':height})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(lang,width,'index')
+            mast(page,width,entry=True)
             covers(page,'.chronicle-cover img,.journal-card .journal-picture img')
             if width in (390,820,1440):
                 page.evaluate('window.scrollTo(0,0)')
                 page.screenshot(path=OUT/f'fusheng-{lang}-{width}.png',animations='disabled')
                 page.evaluate("window.scrollTo(0,document.querySelector('.journal-list').offsetTop)")
                 page.screenshot(path=OUT/f'fusheng-{lang}-{width}-register.png',animations='disabled')
+        menu_test(page,f'fusheng-menu-{lang}-390.png')
+        page.locator('#journal-menu').click()
+        page.locator('#journal-navigation a[href="/blog/"]').click()
+        assert urlparse(page.url).path in ('/blog/','/blog/zh/') and page.locator('.journal-list').is_visible()
+        page.goto(url)
+        page.set_viewport_size({'width':1440,'height':900})
+        assert links(page)==expected
         page.locator('#blog-sort').select_option('latest')
         assert links(page)==list(reversed(expected))
         page.locator('#blog-reset').click()
@@ -97,11 +133,18 @@ with sync_playwright() as p:
             assert page.locator('link[rel="canonical"]').get_attribute('href')==HOST+path
             assert page.locator('.article-hero time[itemprop="datePublished"]').count()==1
             assert page.locator('.reading-sidebar').is_visible()
+            if post.get('volume_index'):
+                assert page.locator('.reading-outline').is_visible()
+                assert page.locator('#article-outline a').count()==1
+            if 'seventeen-years' in path:
+                assert page.locator('.reading-outline').is_visible()
+                assert page.locator('#article-outline a').count()>=5
             txt=page.locator('.article-body').inner_text()
             hrefs=page.locator('.article-body a').evaluate_all("xs=>xs.map(e=>e.getAttribute('href'))")
-            for width,height in ((320,844),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)) if post['url'] in REP else ((390,844),):
+            for width,height in ((320,844),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)) if post['url'] in REP else ((390,844),):
                 page.set_viewport_size({'width':width,'height':height})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(path,width)
+                mast(page,width)
                 covers(page,'.article-cover img')
                 assert page.locator('.article-body').inner_text()==txt
                 assert page.locator('.article-body a').evaluate_all("xs=>xs.map(e=>e.getAttribute('href'))")==hrefs
@@ -120,6 +163,7 @@ with sync_playwright() as p:
                         page.locator('.volume-directory').scroll_into_view_if_needed()
                         page.screenshot(path=OUT/f'folio-{n}-{lang}-{width}-chapters.png',animations='disabled')
             if post['url'] in REP:
+                menu_test(page,f'folio-{REP[post["url"]]}-menu-{lang}-390.png')
                 size=page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
                 page.locator('button[data-reading-size="large"]').click()
                 assert page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>size
@@ -136,7 +180,7 @@ with sync_playwright() as p:
     page.route('**/*',serve)
     for route in ('/','/blog/observations/','/2026/12/29/light-year-a-home-on-the-web/en/'):
         assert page.goto(HOST+route).ok
-        assert page.locator('link[href="/blog/fusheng.css?v=2"]').count()==0
+        assert page.locator('link[href="/blog/fusheng.css?v=3"]').count()==0
     page.close()
     browser.close()
-print('Fusheng: 14 works / 28 real language editions, full cover art, unchanged chapter order and period links, volume navigation, reader controls, six-width representative screenshots, separate collection boundary.',flush=True)
+print('Fusheng: 14 works / 28 real language editions, full cover art, unchanged chapter order and period links, volume navigation, reader controls, seven-width representative screenshots, 82/74/66 mast and keyboard menu, non-sticky immersive readers, separate collection boundary.',flush=True)

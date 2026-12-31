@@ -219,7 +219,11 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 </div></footer>
 </body></html>
 '''
-    return observations_shell(page, listing=not article) if section == 'observations' else page
+    if section == 'observations':
+        return observations_shell(page, listing=not article)
+    if section == 'fusheng':
+        return fusheng_shell(page, listing=not article)
+    return page
 
 def chronology_date(p):
     return p["date"] if p.get("series") else p.get("source_date", p["date"])
@@ -340,6 +344,17 @@ def observations_shell(page, *, listing=False):
     """Keep the independent research journal's existing layout and shared mast."""
     page = journal_mast(page.replace("/blog/blog.js?v=7", "/blog/blog.js?v=10").replace("/blog/observations-room.css?v=1", "/blog/observations-room.css?v=2"))
     # Search status remains the sole real entry count; no duplicate statistic.
+    if listing:
+        page = re.sub(r'<div class="journal-count">.*?</div>', '', page, count=1)
+    page = page.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>', 1)
+    return page.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n', '', 1)
+
+def fusheng_shell(page, *, listing=False):
+    """Share the mast, not the atmosphere or the order of the historical folio."""
+    page = journal_mast(page.replace('<body class="blog-page"', '<body class="blog-page fusheng-room"', 1)
+        .replace("/blog/blog.js?v=7", "/blog/blog.js?v=11")
+        .replace("/blog/fusheng.css?v=2", "/blog/fusheng.css?v=3")
+        .replace("/blog/fusheng-series.css?v=2", "/blog/fusheng-series.css?v=3"))
     if listing:
         page = re.sub(r'<div class="journal-count">.*?</div>', '', page, count=1)
     page = page.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>', 1)

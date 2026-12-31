@@ -118,3 +118,22 @@ body.blog-page:has(.journal-listing[data-collection="fusheng"]) .journal-details
  body.blog-page:has(.journal-listing[data-collection="fusheng"]) .journal-details p {font-size:.81rem;line-height:1.55;}
  body.blog-page:has(.journal-listing[data-collection="fusheng"]) .journal-details .read-link {min-height:36px;font-size:.76rem;}
 }
+
+
+/* The volume shelf and live result count already describe the published
+   register; the frontispiece needs only its original cover and introduction. */
+body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .journal-intro.chronicle-frontispiece {
+  grid-template-columns:clamp(132px,17vw,183px) minmax(0,1fr);
+  grid-template-areas:"art copy";
+}
+@media(max-width:880px){
+ body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .journal-intro.chronicle-frontispiece {
+   grid-template-columns:clamp(108px,17vw,145px) minmax(0,1fr);
+ }
+}
+@media(max-width:760px){
+ body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .journal-intro.chronicle-frontispiece {
+   grid-template-columns:clamp(94px,27vw,120px) minmax(0,1fr);
+   grid-template-areas:"art copy";
+ }
+}
