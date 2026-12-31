@@ -95,7 +95,8 @@
   const front = magazine ? Array.from(list.children) : [];
   const chronological = magazine ? [...cards].sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)) : [];
   let magazineMode = 'front';
-  const menu = magazine ? document.querySelector('#journal-menu') : null;
+  const ordinaryReader = document.body.classList.contains('journal-reader');
+  const menu = (magazine || ordinaryReader) ? document.querySelector('#journal-menu') : null;
   if (menu) {
     const mast = menu.closest('.blog-header');
     const navigation = document.getElementById('journal-navigation');
@@ -224,7 +225,11 @@
       list.append(item);
       return link;
     });
-    if (links.length) {
+    // A short ordinary note should not turn into a miniature dashboard.
+    // Keep existing generated heading IDs for direct links even when its
+    // navigation outline is not needed. Series retain their own behavior.
+    const usefulOutline = !ordinaryReader || (headings.length >= 3 && Number(article.closest('.journal-article')?.dataset.readingMinutes || 0) >= 3);
+    if (links.length && usefulOutline) {
       outline.hidden = false;
       outline.open = !window.matchMedia('(max-width: 880px)').matches;
     }

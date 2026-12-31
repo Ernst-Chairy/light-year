@@ -329,6 +329,12 @@ def magazine_cards(entries):
             parts.extend(ranked(p) for p in group)
     return "".join(parts)
 
+def journal_mast(page):
+    """Shared exact native Journal header; independent series do not opt in."""
+    page = page.replace('<nav aria-label="Navigation">', '<nav id="journal-navigation" aria-label="Navigation">', 1)
+    page = page.replace('<button type="button" id="blog-language"', '<div class="journal-tools"><button type="button" id="blog-language"', 1)
+    return page.replace('</button>\n</div></header>', '</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>\n</div></header>', 1)
+
 def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     subtitle = subtitle or ("个人文章、阅读与学习记录，以及项目的回顾。", "Personal articles, reading and learning notes, and project retrospectives.")
     selected_topic = next((tag for tag in TAGS if tag_url(tag) == url), "")
@@ -387,10 +393,7 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     # Legacy filtered listings retain the same URL and static fallback; the blog is the canonical collection.
     result = layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
     if magazine:
-        result = result.replace("/blog/blog.js?v=7", "/blog/blog.js?v=8")
-        result = result.replace('<nav aria-label="Navigation">', '<nav id="journal-navigation" aria-label="Navigation">', 1)
-        result = result.replace('<button type="button" id="blog-language"', '<div class="journal-tools"><button type="button" id="blog-language"', 1)
-        result = result.replace('</button>\n</div></header>', '</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>\n</div></header>', 1)
+        result = journal_mast(result.replace("/blog/blog.js?v=7", "/blog/blog.js?v=8"))
     return result
 
 def article(p, index=None, locale=None):
@@ -512,6 +515,17 @@ def article(p, index=None, locale=None):
   </div>
 </article>'''
     page = layout(page_title, p["summary_en" if locale == "en" else "summary_zh"], page_url, content, section=p.get("series") or "blog", article=True, locale=locale if translated else "zh-CN", alternate=alternate, reading_room=index is not None and not p.get("series"))
+    if index is not None and not p.get("series"):
+        page = journal_mast(page.replace("/blog/blog.js?v=7", "/blog/blog.js?v=9").replace("/blog/journal-reader.css?v=1", "/blog/journal-reader.css?v=2"))
+        page = page.replace('<article class="journal-article"', f'<article class="journal-article" data-reading-minutes="{minutes}"', 1)
+        # The source-language article still has reversible interface labels.
+        blog_href = "/blog/" if locale == "en" else "/blog/zh/"
+        return_link = f'href="{blog_href}" data-en-href="/blog/" data-zh-href="/blog/zh/"'
+        page = page.replace('<a class="back-link" href="/blog/">', f'<a class="back-link" {return_link}>', 1)
+        # Add the existing return destination at the end of the actual reading sequence.
+        page = page.replace(other, other.replace("</nav>", f'<a class="article-return" {return_link}>{i18n("返回博客","Back to blog")}<strong>{i18n("光年手记","Light-year Journal")}</strong></a></nav>'), 1)
+        page = page.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>', 1)
+        page = page.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n', '', 1)
     if translated and locale == "en":
         # Translate generated UI spans even for browsers without JavaScript;
         # retain the Chinese label for the shared language controller.
