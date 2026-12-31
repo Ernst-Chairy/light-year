@@ -895,3 +895,94 @@ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) footer.
 @media(max-width:850px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .shell{width:calc(100% - 40px)}}
 @media(max-width:550px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .shell{width:calc(100% - 28px)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .site-header{padding:8px 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .site-nav{gap:0 12px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .site-nav a{font-size:.8rem;min-height:37px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .atlas-crumb{margin:5px 0 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .atlas-crumb a{min-height:30px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) main :is(.atlas-section,.atlas-page-heading){padding:8px 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) main h1{font-size:clamp(1.9rem,9vw,2.7rem)}html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) main h1{font-size:clamp(1.75rem,7vw,2.35rem)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .source-list{grid-template-columns:1fr;margin-bottom:12px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .source-list a{min-height:45px;font-size:.89rem;gap:8px;padding:7px 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) #sources .card>p:not(.note){margin-bottom:15px;font-size:.94rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .atlas-log{margin-top:18px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) .atlas-log p{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) *,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) *::before,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/sources/"]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Cosmic scale and light travel: the original schematic distances and interactive logarithmic chart. */
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)){
+ --cosmic-ink:#e3ebf7;--cosmic-paper:#e2ecf8;--cosmic-muted:#b6c9e2;--cosmic-rule:#8eb8e34a;
+ --cosmic-silver:#b5d7f1;--cosmic-brass:#cfb991;--cosmic-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ min-height:100vh;isolation:isolate;color:var(--cosmic-ink);
+ background:radial-gradient(ellipse at 91% 5%,#364b8e52,transparent 38rem),
+ radial-gradient(ellipse at 9% 64%,#1d477a46,transparent 45rem),
+ linear-gradient(158deg,#101831 0%,#162947 55%,#0e1b36 100%)!important;
+ background-attachment:fixed!important;
+}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader))::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 4% 13%,#d8e8fbb8 0 .7px,transparent 2px),
+ radial-gradient(circle at 13% 24%,#b0cdf07e 0 .5px,transparent 1.8px),
+ radial-gradient(circle at 24% 7%,#b3d6f7a1 0 .6px,transparent 2px),
+ radial-gradient(circle at 48% 12%,#a8c8ef9a 0 .7px,transparent 2px),
+ radial-gradient(circle at 65% 5%,#d1e2faa6 0 .6px,transparent 2px),
+ radial-gradient(circle at 86% 12%,#d4e4fc9a 0 .6px,transparent 2px),
+ radial-gradient(circle at 96% 33%,#c1d7f6a0 0 .75px,transparent 2.4px),
+ radial-gradient(circle at 91% 72%,#aecdff8b 0 .7px,transparent 2px),
+ radial-gradient(circle at 14% 79%,#a6c9ee8a 0 .6px,transparent 2px),
+ radial-gradient(circle at 5% 92%,#cedef5a8 0 .8px,transparent 2px),
+ radial-gradient(ellipse at 88% 16%,#8d96cd24,transparent 35rem),
+ radial-gradient(ellipse at 80% 25%,transparent 0 49.6%,#94b9df24 49.75%,transparent 49.9%),
+ radial-gradient(ellipse at 80% 25%,transparent 0 61.6%,#94b9df16 61.75%,transparent 61.9%);
+}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .shell{width:min(1150px,calc(100% - 72px));margin-inline:auto}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-header{padding:12px 0;border-color:var(--cosmic-rule)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .brand{color:var(--cosmic-paper)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #language{border:1px solid #a4c8ec55;border-radius:3px;background:#1432519e;color:#d8e6f7;min-height:42px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-nav{padding:3px 0;gap:0 clamp(14px,2.5vw,28px);border-color:var(--cosmic-rule);color:#bfd2e9}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-nav a{min-height:40px;font-size:.87rem}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-nav a[aria-current]{color:#d9e9fb;text-decoration:underline;text-decoration-color:#a2c8ecaa;text-underline-offset:6px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-crumb{margin:10px 0 6px;font-size:.79rem;color:var(--cosmic-muted)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-crumb a{min-height:34px;color:#b3d0ec}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main.atlas-reading{min-height:60vh}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main :is(.atlas-section,.atlas-page-heading){padding:14px 0 12px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) :is(.atlas-page-heading,.section-head){max-width:84ch;margin:0 0 13px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .section-head p,body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-page-heading p{color:var(--cosmic-muted);font-size:.94rem;line-height:1.65;margin:6px 0 7px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .eyebrow{color:#9fc8ea;font-size:.68rem;letter-spacing:.12em;font-weight:450}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main h1{color:var(--cosmic-paper);font:400 clamp(2.6rem,4.8vw,4rem)/1.12 var(--cosmic-serif);letter-spacing:-.018em;margin:4px 0 9px}
+html:lang(zh) body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main h1{font:500 clamp(2.2rem,3.8vw,3.25rem)/1.34 var(--cosmic-serif);letter-spacing:.05em}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-quiet{display:block;border:0;border-top:1px solid var(--cosmic-rule);border-radius:0;background:transparent;padding:0;margin:0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-quiet a{color:#c2ddef;line-height:1.5;font-size:.87rem;min-height:42px;padding:6px 0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-quiet a:hover{color:#ebf4ff;text-decoration:underline;text-underline-offset:3px}
+
+
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-reading .card{min-width:0;border:0;border-top:1px solid #8eb2dc51;border-radius:0;background:transparent;padding:18px 0;box-shadow:none}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale>.card:has(.orbit-strip){border:1px solid #8cb3df4d;border-radius:4px;padding:20px clamp(12px,2.5vw,28px);background:radial-gradient(ellipse at 46% 12%,#284e7949,transparent 73%),#101e38ba}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip{gap:14px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip a{position:relative;min-height:108px;justify-content:start;gap:9px;color:#dbe8f5;min-width:0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip .orb{width:clamp(38px,4vw,58px);height:clamp(38px,4vw,58px);margin:3px 0 6px;transition:filter .2s}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip a:hover .orb{filter:brightness(1.2)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip small{color:#b4cce8;white-space:nowrap;font-variant-numeric:tabular-nums}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .note{margin-top:14px;border-top:1px solid #91b4db39;padding-top:12px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale>.card:has(a[href$="/light-time/"]){padding-left:14px;border-left:2px solid #a4c9ed96;border-top:0;margin:16px 0;background:linear-gradient(90deg,#23477145,transparent 88%)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .grid.thirds{gap:22px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale h3{font:500 clamp(1.25rem,2vw,1.55rem)/1.38 var(--cosmic-serif);color:var(--cosmic-paper);margin:0 0 8px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale p{color:var(--cosmic-muted);line-height:1.68}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .source{color:#b4d7f5;text-underline-offset:4px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader{max-width:960px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-intro{padding:clamp(25px,4vw,50px) 0 18px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-intro h1{color:var(--cosmic-paper);font-family:var(--cosmic-serif);font-size:clamp(2.45rem,6vw,4.1rem);line-height:1.18;margin:8px 0 11px}
+html:lang(zh) body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-intro h1{font-size:clamp(2.1rem,5.1vw,3.6rem);letter-spacing:.04em}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .lede{font-size:clamp(1rem,1.8vw,1.14rem);line-height:1.72;color:#c6dbf0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-equation{padding:12px 0;border-top:1px solid #8db6e448;color:#bbd1eb}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-equation .equation{color:#d9eaf9}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .atlas-section{padding:20px 0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader h2{color:#dcebf8;font:500 clamp(1.65rem,3vw,2.35rem)/1.3 var(--cosmic-serif);margin:8px 0 10px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .card{background:radial-gradient(ellipse at 70% 30%,#234a7648,transparent 75%),#12243dbd;border:1px solid #8fb9e34b;border-radius:4px;padding:clamp(13px,2.5vw,25px)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-chart .light-row{border-radius:3px;min-height:48px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-chart .light-row[aria-pressed="true"]{border-color:#a1c9ec92;background:#294e795b}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-chart .light-row:hover{border-color:#a1c9ec79;background:#294e794b}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-chart .light-track{border-color:#739cc36b}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-row .time{color:#d2e9fb;white-space:nowrap}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-result{border-color:#8eb2dc51;gap:10px 16px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-result>div{min-width:0;border-top:1px solid #92b9df55;padding:8px 0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-result strong{color:#deedf9;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-result small{color:#bcd2eb;line-height:1.45}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-mars input{accent-color:#b5d7f4;min-height:44px;margin:12px 0 0}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-messages li .message-icon{border-color:#8fb1d68c;background:#172e50;color:#d5e9fb}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-messages li small{color:#c9def5}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-messages li:not(:last-child)::after{background:linear-gradient(#c6e1fa9f,#829bc847)}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-essay{border-top:1px solid #9ab9d24f;margin-top:12px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .note{color:#b9cfe8;line-height:1.65}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-essay a{color:#bedcf7;overflow-wrap:anywhere}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) :is(a,button,input):focus-visible{outline:2px solid #c1def7;outline-offset:3px}
+body:is(.atlas-page:has(main #scale),:has(main.light-reader)) footer.shell{margin-top:25px;color:var(--cosmic-muted);border-color:var(--cosmic-rule)}
+@media(max-width:850px){body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .shell{width:calc(100% - 40px)}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:550px){body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .shell{width:calc(100% - 28px)}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-header{padding:8px 0}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-nav{gap:0 12px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .site-nav a{font-size:.8rem;min-height:37px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-crumb{margin:5px 0 0}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .atlas-crumb a{min-height:30px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main :is(.atlas-section,.atlas-page-heading){padding:8px 0}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main h1{font-size:clamp(1.9rem,9vw,2.7rem)}html:lang(zh) body:is(.atlas-page:has(main #scale),:has(main.light-reader)) main h1{font-size:clamp(1.75rem,7vw,2.35rem)}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip{gap:6px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip a{min-height:91px;font-size:.73rem;gap:5px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip .orb{width:35px;height:35px;margin:3px 0 3px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale .orbit-strip small{font-size:.64rem}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) #scale>.card:has(.orbit-strip){padding:12px 8px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-intro{padding:17px 0 8px}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .atlas-section{padding:12px 0}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-intro h1{font-size:clamp(2rem,9vw,2.9rem)}html:lang(zh) body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .light-intro h1{font-size:clamp(1.9rem,8vw,2.5rem)}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .lede{font-size:.93rem}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-result strong{font-size:1.05rem}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-chart .light-row{padding:7px 5px;font-size:.83rem}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-axis{margin-inline:5px;font-size:.66rem}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader h2{font-size:1.5rem}body:is(.atlas-page:has(main #scale),:has(main.light-reader)) .light-reader .section-head p{font-size:.89rem}}
+@media(prefers-reduced-motion:reduce){body:is(.atlas-page:has(main #scale),:has(main.light-reader)) *,body:is(.atlas-page:has(main #scale),:has(main.light-reader)) *::before,body:is(.atlas-page:has(main #scale),:has(main.light-reader)) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
