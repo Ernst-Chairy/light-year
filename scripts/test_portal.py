@@ -159,6 +159,16 @@ def check_edition(page, key, lang):
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)
+        if key == "www":
+            # Regression: decorative layers must NEVER take up document flow,
+            # even when visiting an existing page with cached external assets.
+            assert page.locator('#night-backdrop').evaluate("e=>getComputedStyle(e).position")== 'fixed'
+            assert page.locator('#night-atmosphere').evaluate("e=>getComputedStyle(e).position")== 'fixed'
+            assert page.locator('.hero').evaluate("e=>e.getBoundingClientRect().top") <= 100, (url,width)
+            assert page.locator('#night-backdrop').evaluate("e=>e.getBoundingClientRect().width") == width
+            assert page.locator('#featured .section-head h2').evaluate("e=>getComputedStyle(e).color")== 'rgb(216, 181, 119)'
+            assert page.locator('#nightfall-style').count()==1 and page.locator('#nightfall-script').count()==1
+            assert page.locator('link[href*="nightfall.css"],script[src*="nightfall.js"]').count()==0
         if key == "www" and width >= 768:
             assert page.locator('#featured img').bounding_box()['width'] <= width*.66
             for picture in page.locator('#projects .project img').all():
