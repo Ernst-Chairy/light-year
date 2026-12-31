@@ -40,3 +40,50 @@
 }
 #quickSave { white-space: nowrap; margin-top: 8px }
 @media (min-width: 891px) { #quickSave { display: none } }
+
+/* Star mail writing room — surrounding stationery only, never canvas pixels. */
+body[data-lab="postcards"]{
+ --mail-paper:#e5e8ee;--white:#e5e8ee;--soft:#cbd4e2;--muted:#b8c4d4;--gold:#d8c2a1;--line:#a9b7cf42;--panel:#20334b;
+ isolation:isolate;
+ background:radial-gradient(ellipse at 88% 8%,#89715c3f,transparent 36rem),
+ radial-gradient(ellipse at 7% 59%,#50638b40,transparent 48rem),
+ linear-gradient(145deg,#111e36,#23334e 57%,#142239);background-attachment:fixed
+}
+body[data-lab="postcards"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse at 70% 2%,#e4cdb329,transparent 33rem),
+ repeating-linear-gradient(0deg,#b9c9df07 0 1px,transparent 1px 59px);
+ mask-image:linear-gradient(100deg,transparent,#0006)}
+body[data-lab="postcards"] .lab-head{background:#17243b7a;border-color:#bdb29a55}
+body[data-lab="postcards"] .lab-head .brand{color:#e6d9bf}
+body[data-lab="postcards"] .lab-links [aria-current]::after{background:#d9c1a0}
+body[data-lab="postcards"] .lab-title{border-left:1px solid #d2b78e7d;padding-left:clamp(.75rem,2.5vw,1.5rem);margin-bottom:clamp(18px,2vw,28px)}
+body[data-lab="postcards"] .lab-title h1{font:500 clamp(2.1rem,4.2vw,3.6rem)/1.2 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.08em;color:#efe2ce}
+body[data-lab="postcards"] .lab-title h1:lang(en){font:400 clamp(2.75rem,5vw,4.4rem)/1 var(--display);letter-spacing:-.02em}
+body[data-lab="postcards"] .lab-title p{color:#cbd6e3;line-height:1.72;max-width:74ch}
+body[data-lab="postcards"] .paper{border-radius:3px;box-shadow:0 15px 42px #05112475}
+body[data-lab="postcards"] .transit{border-bottom:1px solid #b5b8c54b;padding-bottom:9px}
+body[data-lab="postcards"] #duration{color:#c8d6e3;font-variant-numeric:tabular-nums}
+body[data-lab="postcards"] .studio .dim{color:#d7c39f}
+body[data-lab="postcards"] .stationery{background:linear-gradient(145deg,#3b435c89,#20354c9f 62%,#1a2c43d9);border:1px solid #a5b4c45e;border-top-color:#cfb48f9e;border-radius:4px;padding:clamp(16px,2vw,27px)}
+body[data-lab="postcards"] .stationery h2{font:500 1.2rem/1.4 "Noto Serif CJK SC","Songti SC",serif;color:#e1ceb0;letter-spacing:.04em}
+body[data-lab="postcards"] .stationery h2:lang(en){font:400 1.65rem/1.2 var(--display)}
+body[data-lab="postcards"] #sceneName{color:#c9d4df}
+body[data-lab="postcards"] #scenes button{border-radius:3px;border-color:#b5c3d477}
+body[data-lab="postcards"] #scenes button[aria-pressed=true]{outline-color:#dec49c}
+body[data-lab="postcards"] #scenes button[aria-disabled=true]{background:#1a2a41;color:#bfccd8}
+body[data-lab="postcards"] .stationery label{color:#d0dbe5;font-size:.92rem}
+body[data-lab="postcards"] .stationery :is(input,textarea,select){background:#12263eae;border-color:#a6b8ca69;border-radius:3px;color:#e4e9ef;line-height:1.5}
+body[data-lab="postcards"] .stationery textarea{min-height:91px}
+body[data-lab="postcards"] .lower{color:#b7c6d5}
+body[data-lab="postcards"] .actions .button{border-radius:3px;min-height:44px}
+body[data-lab="postcards"] .actions .primary{background:#cfb695;color:#17283f;border-color:#cfb695}
+body[data-lab="postcards"] .actions .primary:hover:enabled{background:#ead8bc}
+body[data-lab="postcards"] .actions .secondary{border-color:#a8b7c47d;color:#dde5ed}
+body[data-lab="postcards"] .note summary{color:#ddc9a7}
+body[data-lab="postcards"] :is(a,button,input,textarea,select,summary):focus-visible{outline:2px solid #e1ccab;outline-offset:3px}
+@media(max-width:490px){
+ body[data-lab="postcards"] .lab-title h1{font-size:2rem}
+ body[data-lab="postcards"] .lab-title h1:lang(en){font-size:2.7rem}
+ body[data-lab="postcards"] .stationery{padding:13px}
+ body[data-lab="postcards"] .stationery label{font-size:.87rem}
+}
