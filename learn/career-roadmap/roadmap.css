@@ -38,3 +38,80 @@
 .road-resources article{background:#152136;border:1px solid #a7bddb28;padding:.8rem 1rem;border-radius:.75rem;min-width:0}
 .road-resources p{font-size:.86rem;line-height:1.6}
 @media(max-width:650px){.week-grid,.project-pair,.road-resources{grid-template-columns:1fr}.road-day dl{grid-template-columns:1fr;gap:.25rem}.road-day dt{margin-top:.35rem}.road-day dd{margin-bottom:.3rem}.road-pager .primary,.road-pager .secondary{width:100%;justify-content:center}.road-hero h1{font-size:2.05rem}.road-hero h1:lang(zh-CN){font-size:1.93rem}.road-sheet{border-radius:12px}.roadmap-main .ly-mast nav{gap:.45rem}}
+
+/* Study ledger: applied route only, never the Learning Library or courses. */
+body[data-section="career-roadmap"]{
+ --road-paper:#e5e8ee;--ly-ink:#e5e8ee;--ly-secondary:#bdc9d9;--road-warm:#dcc5a1;--road-rule:#a4b6d23b;--road-cool:#b5d5ce;
+ min-height:100vh;isolation:isolate;color:var(--road-paper);
+ background:radial-gradient(ellipse at 85% 10%,#715e4132,transparent 35rem),
+ radial-gradient(ellipse at 10% 70%,#324b7960,transparent 45rem),
+ linear-gradient(145deg,#101d33 0%,#1a2a46 60%,#101c32 100%);background-attachment:fixed
+}
+body[data-section="career-roadmap"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ repeating-linear-gradient(0deg,transparent 0 57px,#a3b7d60a 57px 58px),
+ radial-gradient(ellipse at 75% 6%,#b3936520,transparent 30rem);mask-image:linear-gradient(90deg,#0008,transparent 65%)}
+body[data-section="career-roadmap"] .ly-mast{border-color:#bdac8d50}
+body[data-section="career-roadmap"] .ly-mast :is(.ly-brand,small){color:#e1d3bc}
+body[data-section="career-roadmap"] .ly-mast nav a{color:#bdccdc}
+body[data-section="career-roadmap"] .ly-mast nav a:hover{color:#e5d2ab}
+body[data-section="career-roadmap"] .roadmap-main{max-width:1080px;padding-block:clamp(1.1rem,3.2vw,2.8rem) 2.3rem}
+body[data-section="career-roadmap"] .road-hero{max-width:850px;margin-bottom:1.25rem;border-left:1px solid #d0b38780;padding-left:clamp(.8rem,2.5vw,1.8rem)}
+body[data-section="career-roadmap"] .road-hero .kicker{font-size:.69rem;color:#c6b191;letter-spacing:.13em}
+body[data-section="career-roadmap"] .road-hero h1{color:#eee2ce;font:400 clamp(2.1rem,4.6vw,3.65rem)/1.12 var(--ly-display);margin:.35rem 0 .65rem}
+body[data-section="career-roadmap"] .road-hero h1:lang(zh-CN){font:500 clamp(1.8rem,3.7vw,2.65rem)/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.025em}
+body[data-section="career-roadmap"] .road-hero>p:not(.kicker){font-size:1rem;color:#c5d0e0}
+body[data-section="career-roadmap"] .road-progress{background:#142841aa;border:1px solid #b4c9cf3b;border-left:2px solid #b5d5ce;border-radius:3px;padding:.8rem 1rem;margin-bottom:1.45rem}
+body[data-section="career-roadmap"] .road-progress>div{color:var(--road-paper)}
+body[data-section="career-roadmap"] #road-count{font-variant-numeric:tabular-nums;color:#cee8dd;white-space:nowrap}
+body[data-section="career-roadmap"] .road-progress progress{height:.49rem}
+body[data-section="career-roadmap"] .road-sheet{background:linear-gradient(145deg,#354b6330,#15253c8c);border:1px solid var(--road-rule);border-radius:3px;padding:clamp(.9rem,2.4vw,1.6rem);margin:1.05rem 0}
+body[data-section="career-roadmap"] .road-sheet h2{color:#e5d2b3;font:500 clamp(1.35rem,2.2vw,1.85rem)/1.35 var(--ly-display);letter-spacing:.01em}
+body[data-section="career-roadmap"] .road-sheet h2:lang(zh-CN){font:500 clamp(1.18rem,2vw,1.55rem)/1.45 "Noto Serif CJK SC","Songti SC",serif}
+body[data-section="career-roadmap"] .road-sheet h3{color:#e2e5ec;font-weight:550}
+body[data-section="career-roadmap"] .road-sheet p{color:#c4cfdd;line-height:1.75}
+body[data-section="career-roadmap"] .week-grid{gap:0 1.35rem;border-block:1px solid var(--road-rule);margin-bottom:1.15rem}
+body[data-section="career-roadmap"] .week-grid .week-card{border:0;border-bottom:1px solid var(--road-rule);border-radius:0;background:transparent;padding:1rem .3rem 1.15rem;margin:0;min-height:0}
+body[data-section="career-roadmap"] .week-grid .week-card:nth-last-child(-n+2){border-bottom:0}
+body[data-section="career-roadmap"] .week-card .kicker,body[data-section="career-roadmap"] .week-card .week-count{color:#b5d5ce;font-variant-numeric:tabular-nums}
+body[data-section="career-roadmap"] .week-card .primary{align-self:flex-start;margin-top:auto}
+body[data-section="career-roadmap"] .roadmap-main :is(.primary,.secondary){display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;min-height:44px;border-radius:3px;line-height:1.45}
+body[data-section="career-roadmap"] .roadmap-main .primary{background:#cbb18b;color:#17243a;border-color:#cbb18b}
+body[data-section="career-roadmap"] .roadmap-main .primary:hover{background:#e2ceb0}
+body[data-section="career-roadmap"] .roadmap-main .secondary{border-color:#a7b7ca66;color:#dbe4ec}
+body[data-section="career-roadmap"] .project-pair>article{background:#172c4277;border:0;border-left:1px solid #bda47b77;border-radius:0;padding:.85rem 1rem}
+body[data-section="career-roadmap"] .day-list{gap:.55rem}
+body[data-section="career-roadmap"] .road-day{background:#182b43aa;border:0;border-left:2px solid #8b9ab061;border-bottom:1px solid var(--road-rule);border-radius:0;padding:clamp(.85rem,2.2vw,1.25rem)}
+body[data-section="career-roadmap"] .road-day.done{border-left-color:#a9d5c4;background:#233e48a6}
+body[data-section="career-roadmap"] .day-number{color:#d2b990;white-space:nowrap;letter-spacing:.1em}
+body[data-section="career-roadmap"] .day-head{gap:.45rem .85rem}
+body[data-section="career-roadmap"] .day-head h3{margin:0;font-size:clamp(1.05rem,2vw,1.22rem)}
+body[data-section="career-roadmap"] .road-day dt{color:#c6ddd6;font-weight:600}
+body[data-section="career-roadmap"] .day-check{min-height:44px;padding-block:.55rem .25rem;border-top-color:#a6c3bd3c}
+body[data-section="career-roadmap"] .day-check input{accent-color:#b5d5ce}
+body[data-section="career-roadmap"] .road-resources{gap:0 1rem}
+body[data-section="career-roadmap"] .road-resources article{background:transparent;border:0;border-bottom:1px solid var(--road-rule);border-radius:0;padding:.7rem .2rem}
+body[data-section="career-roadmap"] :is(.road-resources,.project-pair) a{color:#b8dcd6;overflow-wrap:anywhere}
+body[data-section="career-roadmap"] .footer{border-color:#a7b7ca50;color:#b7c6d6}
+body[data-section="career-roadmap"] :is(a,button,input):focus-visible{outline:2px solid #e2c69b;outline-offset:3px}
+@media(max-width:700px){
+ body[data-section="career-roadmap"] .roadmap-main{padding-block:1.2rem 1.8rem}
+ body[data-section="career-roadmap"] .road-hero h1{font-size:2.15rem}
+ body[data-section="career-roadmap"] .road-hero h1:lang(zh-CN){font-size:1.78rem}
+ body[data-section="career-roadmap"] .week-grid{grid-template-columns:1fr}
+ body[data-section="career-roadmap"] .week-grid .week-card{padding:.8rem .15rem .95rem;border-bottom:1px solid var(--road-rule)}
+ body[data-section="career-roadmap"] .week-grid .week-card:last-child{border-bottom:0}
+ body[data-section="career-roadmap"] .road-sheet{padding:.85rem}
+ body[data-section="career-roadmap"] .road-day{padding:.65rem .75rem}
+ body[data-section="career-roadmap"] .road-day dl{gap:.2rem;margin:.7rem 0}
+ body[data-section="career-roadmap"] .road-day dt{margin-top:.2rem}
+ body[data-section="career-roadmap"] .road-day dd{margin-bottom:.15rem}
+ body[data-section="career-roadmap"] .road-progress{padding:.7rem .8rem}
+}
+@media(max-width:430px){
+ body[data-section="career-roadmap"] .ly-mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5rem}
+ body[data-section="career-roadmap"] .ly-mast .ly-brand{grid-column:1;grid-row:1}
+ body[data-section="career-roadmap"] .ly-mast #language{grid-column:2;grid-row:1}
+ body[data-section="career-roadmap"] .ly-mast nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ body[data-section="career-roadmap"] .ly-mast nav a{justify-content:center;font-size:.72rem;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){body[data-section="career-roadmap"] *,body[data-section="career-roadmap"] *::before,body[data-section="career-roadmap"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
