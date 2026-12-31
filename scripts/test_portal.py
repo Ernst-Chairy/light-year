@@ -35,6 +35,16 @@ def check_home(page):
     assert page.locator('.destination').count()==3
     assert page.evaluate("""() => ['featured','explore','projects','journal'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
     assert page.locator('#learning,.desk-links').count()==0
+    # Only one navigation action in the journal heading; articles loaded from
+    # Atom acquire the same warm gold and editorial rows as fallback markup.
+    assert page.locator('#journal .section-links a').count()==1
+    page.wait_for_function("document.querySelector('#posts h3').textContent.trim() !== 'Kaoyan Plan'")
+    assert page.locator('#posts .post').count()==3
+    assert page.locator('#posts .post h3').evaluate_all("els=>els.every(e=>getComputedStyle(e).color==='rgb(216, 181, 119)')")
+    assert page.locator('#posts .post:not(:first-child) p').evaluate_all("els=>els.every(e=>getComputedStyle(e).display==='none')")
+    page.mouse.click(15,180)
+    assert page.locator('.pointer-starlight').count()==0
+
     assert page.locator('#night-backdrop img').evaluate("i=>i.decode().then(()=>i.naturalWidth===793 && i.naturalHeight===1983)")
     assert page.locator('#night-backdrop').get_attribute('data-progress') in (None,'0.000')
     assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
@@ -82,6 +92,21 @@ def check_motion(browser):
     page=browser.new_page(locale='en-US',viewport={'width':1440,'height':900},reduced_motion='no-preference')
     page.route("**/*",serve)
     page.goto("https://www.light-year.space/")
+    page.mouse.click(40,180)
+    page.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
+    pulse=page.locator('.pointer-starlight')
+    assert pulse.count()==1
+    assert pulse.evaluate("e=>getComputedStyle(e).pointerEvents")=='none'
+    box=pulse.bounding_box()
+    assert abs(box['x']+box['width']/2-40)<3 and abs(box['y']+box['height']/2-180)<3
+    page.wait_for_timeout(180)
+    page.screenshot(path=OUT/'home-click-star.png',animations='allow')
+    page.mouse.click(48,240)
+    page.mouse.click(56,300)
+    assert page.locator('.pointer-starlight.with-meteor').count()==1
+    page.wait_for_timeout(180)
+    page.screenshot(path=OUT/'home-click-meteor.png',animations='allow')
+    page.wait_for_function("document.querySelectorAll('.pointer-starlight').length===0")
     page.mouse.move(200,250)
     page.wait_for_function("Math.abs(parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-x'))) > 5")
     page.mouse.move(1200,330)
@@ -100,6 +125,8 @@ def check_motion(browser):
     page.wait_for_function("before=>document.querySelector('#night-atmosphere').toDataURL()!==before",arg=before)
     page.locator('#starlight-switch').click()
     assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
+    page.mouse.click(40,300)
+    assert page.locator('.pointer-starlight').count()==0
     before=field.evaluate("e=>e.toDataURL()")
     page.wait_for_timeout(180)
     assert field.evaluate("e=>e.toDataURL()")==before
@@ -109,6 +136,11 @@ def check_motion(browser):
     tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
     tablet.route("**/*",serve)
     tablet.goto("https://www.light-year.space/zh/")
+    tablet.touchscreen.tap(24,210)
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
+    assert tablet.locator('.pointer-starlight').count()==1
+    tablet.wait_for_timeout(160)
+    tablet.screenshot(path=OUT/'home-tablet-touch-star.png',animations='allow')
     tablet.locator('.scroll-cue').tap()
     tablet.wait_for_function("window.scrollY > 100")
     tablet.wait_for_function("parseFloat(document.querySelector('.hero').style.getPropertyValue('--hero-scroll')) > 10")
