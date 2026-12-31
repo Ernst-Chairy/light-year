@@ -3634,5 +3634,57 @@
       "Warehousing",
       "Business coordination"
     ]
+  },
+  {
+    "id": "minmetals-ramu-overseas-finance-trainee-009171",
+    "company": [
+      "五矿瑞木管理有限公司",
+      "Minmetals Ramu Management Co., Ltd. (translated name)"
+    ],
+    "title": [
+      "财会类专业管培生（009171）",
+      "Finance and accounting management trainee (009171)"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2027-01-01T06:47:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "单岗未公布申请截止日；官网更新于2026年9月7日，拟招4人不代表当前剩余名额",
+      "No role-specific application deadline published; listing updated 7 September 2026. Four advertised hires does not mean four vacancies remain"
+    ],
+    "location": [
+      "巴布亚新几内亚；明确要求接受长期驻外工作",
+      "Papua New Guinea; explicitly requires willingness to undertake a long-term overseas posting"
+    ],
+    "degree": [
+      "2027届本科及以上；官网列会计、金融、审计、投融资，任职资格另列审计学、金融、会计、工商管理",
+      "2027 graduates, bachelor’s degree or above; portal lists accounting, finance, auditing and investment/financing, while the qualifications section names auditing, finance, accounting and business administration"
+    ],
+    "work": [
+      "矿山/工厂日常财务核算、财务报表；制定审计工作方案、范围与方法，参与内审、内部控制流程及风险管理体系建设。",
+      "Handle routine mine/plant accounting and financial reporting; define audit plans, scope and methods, and contribute to internal audit, control processes and risk management systems."
+    ],
+    "requirements": [
+      "大学英语六级（CET-6），接受长期海外工作；专业需满足单岗财会筛选。",
+      "College English Test Band 6 (CET-6), willingness to work overseas long-term, and a major meeting the role’s finance/accounting criteria."
+    ],
+    "caveat": [
+      "明确为长期驻外而非仅海外业务支持，但实际财会/内审轮岗方向、劳动合同、轮休、安全与具体驻地安排须确认。精算等相邻专业能否归入金融类以雇主审核为准；拟招人数并非剩余席位，官网有申请入口不保证录用。",
+      "This is an explicit long-term overseas posting rather than simply supporting foreign operations. Confirm the actual finance/audit rotation, employment contract, leave rotation, safety and site arrangements. Ask the employer whether a related major such as actuarial science qualifies as finance. The advertised headcount is not remaining capacity, and an application entry does not guarantee selection."
+    ],
+    "url": "https://wecruit.hotjob.cn/SU62f37858bef57c29ead8adab/pb/posDetail.html?postId=6a9e14995e0f494d829fb676&postType=campus",
+    "evidence": "https://career.cup.edu.cn/news/view/aid/96315/tag/xwzp",
+    "evidence_note": [
+      "1月1日五矿官网校招具体岗位（009171）仍显示投递入口、巴布亚新几内亚和本科及以上；中国石油大学（北京）转载雇主2027届校招公告确认国内2027届招聘及官网入口。",
+      "On 1 January the individual Minmetals campus posting (009171) still displayed application controls, Papua New Guinea and bachelor’s level or higher. The employer’s recruitment notice hosted by China University of Petroleum (Beijing) confirms domestic 2027 graduate hiring and the official portal."
+    ],
+    "skills": [
+      "English",
+      "Financial reporting",
+      "Accounting",
+      "Internal audit",
+      "Risk management"
+    ]
   }
 ]
