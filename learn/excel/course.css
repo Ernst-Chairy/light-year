@@ -48,3 +48,106 @@
 .study-reading{margin:1rem 0;padding-left:1.2rem}.study-reading li{padding:.35rem 0 .5rem}.study-reading li+li{border-top:1px solid #b7d2ff18}.study-reading li p{margin:.25rem 0;font-size:.95rem;line-height:1.7}
 .study-jump{margin-top:0}.study-jump .secondary{flex:1;text-align:center;white-space:normal}
 @media(max-width:650px){.study-jump .secondary{flex:1 1 43%;font-size:.88rem}.study-room{scroll-margin-top:5rem}}
+
+/* Business Excel field guide: restrained ink-blue study ledger and clear worked material. */
+body[data-section=excel]{
+ --excel-ink:#101d38;--excel-rule:#9dacd03d;--excel-warm:#e4d1b3;--excel-data:#beddd6;
+ isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 86% 8%,#3c635d34 0,transparent 49rem),
+ radial-gradient(ellipse at 6% 62%,#35547e45 0,transparent 56rem),
+ linear-gradient(148deg,#0b152c 0%,#142540 52%,#0d1932 100%)!important;
+}
+body[data-section=excel]::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 84% 0%,#d5b78916 0,transparent 42%),radial-gradient(ellipse at 6% 70%,#5c7fad17,transparent 52%);
+}
+body[data-section=excel] .excel-main{max-width:930px}
+body[data-section=excel] .excel-title{margin-bottom:1.35rem}
+body[data-section=excel] .excel-title h1{
+ color:#eee0c7;font-family:var(--ly-display),Georgia,serif;font-size:clamp(2rem,4.5vw,3.35rem);
+ letter-spacing:-.025em;
+}
+body[data-section=excel] .excel-title h1:lang(zh-CN){
+ font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:400;color:#eee0c7;
+}
+body[data-section=excel] .excel-title>p:not(.kicker){color:#c7d5e8;line-height:1.8}
+body[data-section=excel] .scope-note{
+ background:linear-gradient(100deg,#35575435,#233a5835,transparent);border-left:2px solid #a8c8bd;padding:.55rem 1rem;
+}
+body[data-section=excel] .scope-note p{color:#d1dce8}
+body[data-section=excel] .sheet{
+ background:transparent;border:0;border-top:1px solid var(--excel-rule);border-radius:0;
+ padding:clamp(1rem,2.8vw,1.8rem) 0;margin:1rem 0;
+}
+body[data-section=excel] .sheet>h2{
+ font-family:var(--ly-display),Georgia,"Noto Serif CJK SC","Songti SC",serif;font-weight:400;
+ color:var(--excel-warm);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.4;
+}
+body[data-section=excel] .sheet>h2:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
+body[data-section=excel] .sheet p{color:#cfdaeb;line-height:1.8;max-width:78ch}
+body[data-section=excel] .excel-grid{
+ display:block;border-top:1px solid var(--excel-rule);gap:0;
+}
+body[data-section=excel] .excel-grid .route-card{
+ display:grid;grid-template-columns:minmax(112px,.55fr) minmax(150px,.95fr) minmax(180px,1.45fr);
+ grid-template-rows:auto auto;gap:5px 17px;align-items:start;border:0;border-bottom:1px solid var(--excel-rule);padding:20px 3px;
+}
+body[data-section=excel] .route-card>.kicker{
+ grid-column:1;grid-row:1/3;color:#b7cfc8;line-height:1.7;margin:2px 0 0;font-size:.75rem;
+}
+body[data-section=excel] .route-card>h2{grid-column:2;grid-row:1/3;margin:0;font-size:1.42rem;line-height:1.4}
+body[data-section=excel] .route-card>p:not(.kicker){grid-column:3;grid-row:1;margin:0;font-size:.93rem;line-height:1.6}
+body[data-section=excel] .route-card>.primary{
+ grid-column:3;grid-row:2;justify-self:start;margin-top:5px;
+ border:0;border-bottom:1px solid #d0b89178;border-radius:0;background:transparent;color:#e5d0ac;
+ padding:.35rem 0;min-height:40px;
+}
+body[data-section=excel] .route-card>.primary:hover{background:none;color:#fff0cf}
+body[data-section=excel] .resource-entry{
+ background:linear-gradient(100deg,#2f46562d,#223a5420,transparent);border-top:1px solid #a0bcba4d;padding-inline:.85rem;
+}
+body[data-section=excel] .formula{
+ border:0;border-left:2px solid #8dbead8a;border-radius:0;
+ background:linear-gradient(100deg,#152b456e,#172b4361);
+ color:#e1eee7;line-height:1.9;font-size:clamp(.87rem,1.4vw,1rem);
+ overflow-x:auto;scrollbar-color:#839cbb transparent;
+}
+body[data-section=excel] .table-wrap{
+ border:1px solid var(--excel-rule);border-radius:3px;
+ background:#162a4550;scrollbar-color:#819bbe #172941;overscroll-behavior-x:contain;
+}
+body[data-section=excel] .table-wrap caption{
+ background:#253c54a6;color:#dce9e4;padding:.75rem .85rem;font-size:.93rem;
+}
+body[data-section=excel] .table-wrap th{background:#203b5680;color:#dce9ed}
+body[data-section=excel] .table-wrap td{color:#dfe8f4}
+body[data-section=excel] .table-wrap tr:nth-child(even) td{background:#2c456325}
+body[data-section=excel] .table-wrap th,body[data-section=excel] .table-wrap td{border-color:#9aafd328}
+body[data-section=excel] .sheet details{
+ border:0;border-top:1px solid #b8af9555;border-bottom:1px solid #b8af9538;border-radius:0;
+ background:linear-gradient(90deg,#514b4332,#243d5429,transparent);padding:.45rem .8rem;
+}
+body[data-section=excel] .sheet summary{color:#e2c99f;font-weight:500;min-height:44px}
+body[data-section=excel] .margin-visual{
+ background:linear-gradient(100deg,#243c565e,#1a2d4b55);border-radius:3px;border:1px solid var(--excel-rule)
+}
+body[data-section=excel] .bar-track{background:#3c526c75}
+body[data-section=excel] .bar-row strong{font-size:.92em}
+body[data-section=excel] .references a,body[data-section=excel] .step-link{color:#c6dce8}
+body[data-section=excel] .study-reading li+li{border-color:var(--excel-rule)}
+@media(max-width:650px){
+ body[data-section=excel] .excel-title h1{font-size:clamp(1.85rem,7vw,2.55rem)}
+ body[data-section=excel] .excel-title>p:not(.kicker){line-height:1.65}
+ body[data-section=excel] .excel-main{padding-top:1rem}
+ body[data-section=excel] .sheet{padding:1rem 0}
+ body[data-section=excel] .sheet p{line-height:1.75}
+ body[data-section=excel] .excel-grid .route-card{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px 10px;padding:13px 2px}
+ body[data-section=excel] .route-card>.kicker{grid-row:1/4;font-size:.65rem}
+ body[data-section=excel] .route-card>h2{grid-column:2;grid-row:1;font-size:1.17rem}
+ body[data-section=excel] .route-card>p:not(.kicker){grid-column:2;grid-row:2;font-size:.86rem}
+ body[data-section=excel] .route-card>.primary{grid-column:2;grid-row:3;min-height:36px;font-size:.82rem}
+ body[data-section=excel] .resource-entry{padding-inline:.6rem}
+ body[data-section=excel] .formula{padding:.65rem .55rem;font-size:.88rem}
+ body[data-section=excel] .table-wrap th,body[data-section=excel] .table-wrap td{padding:.55rem .65rem}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=excel] *,body[data-section=excel] *::before,body[data-section=excel] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
