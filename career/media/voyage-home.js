@@ -1,7 +1,7 @@
 /* The Career entrance only. No network, analytics, application or job-data changes. */
 (() => {
   const body=document.body, mast=document.querySelector('.voyage-mast'), menu=document.getElementById('voyage-menu'), nav=document.getElementById('voyage-nav'), toggle=document.getElementById('voyage-motion');
-  if(body.dataset.section!=='career'||body.dataset.gateway!=='career'||!mast||!menu||!nav||!toggle)return;
+  if(body.dataset.section!=='career'||!(body.dataset.gateway==='career'||body.dataset.careerRoom==='radar')||!mast||!menu||!nav||!toggle)return;
   body.classList.add('voyage-enhanced');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),storageKey='light-year.career.motion-paused.v1';
   let paused=false;try{paused=localStorage.getItem(storageKey)==='true'}catch{}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import router,{destinations,originPath,visitorUrl} from './subdomain-router.mjs';
 for (const [key, path] of Object.entries(destinations)) {
   assert.equal(originPath(key,'/'),path);
@@ -631,3 +631,52 @@ try{
  assert.equal(voyageRequests.length,8,"Denied paths must not reach origin");
 }finally{globalThis.fetch=voyageFetch;}
 console.log("Career voyage exact public assets: Worker GET/HEAD, origin bytes and MIME, versioned JS, both aliases, both HTML editions and strict other host/unknown denial passed.");
+
+// Radar's existing public CSS and shared opt-in voyage controller are
+// versioned; retain both true Worker aliases and reject unknown media.
+const radarPublicAssets=new Map([
+ ["/career/jobs/jobs.css",["text/css; charset=utf-8","?v=night-2"]],
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=2"]]
+].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const radarBriefDates=readdirSync(new URL("../career/jobs/briefings/",import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()&&/^20\d{2}-\d{2}-\d{2}$/.test(e.name)).map(e=>e.name).sort();
+for(const lesson of ["","briefings/",...radarBriefDates.map(day=>"briefings/"+day+"/")]){
+ const markup=readFileSync(new URL("../career/jobs/"+lesson+"index.html",import.meta.url),"utf8");
+ const links=[...markup.matchAll(/<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([^"]+)"/g)].map(m=>m[1]);
+ for(const ref of links){
+  const url=new URL(ref,"https://www.light-year.space/career/jobs/"+lesson);
+  assert.equal(originPath("career",url.pathname),url.pathname,lesson+ref);
+ }
+ for(const [path,asset] of radarPublicAssets){
+  assert.ok(links.includes(path+asset.query));
+  assert.equal(visitorUrl(path+asset.query,"https://www.light-year.space/career/jobs/"+lesson),"https://career.light-year.space"+path.slice("/career".length)+asset.query);
+ }
+}
+const radarFetch=globalThis.fetch,radarRequests=[];
+globalThis.fetch=async (target,options)=>{
+ const url=new URL(target),asset=radarPublicAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);
+ assert.equal(url.search,asset.query);assert.equal(options.redirect,"manual");
+ radarRequests.push([url.pathname,options.method]);
+ return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of radarPublicAssets){
+  for(const alias of [path,path.slice("/career".length)]){
+   for(const method of ["GET","HEAD"]){
+    const res=await router.fetch(new Request("https://career.light-year.space"+alias+asset.query,{method}));
+    assert.equal(res.status,200,alias);assert.equal(res.headers.get("x-light-year-subdomain"),"career");
+    assert.equal(res.headers.get("content-type"),asset.type);
+    if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);
+    else assert.equal((await res.arrayBuffer()).byteLength,0);
+   }
+   for(const key of ["journal","projects","explore","learn","universe","epoch"]){
+    assert.equal((await router.fetch(new Request("https://"+key+".light-year.space"+alias+asset.query))).status,404,key+alias);
+   }
+  }
+ }
+ for(const alias of ["/jobs/private.json","/career/jobs/jobs.css.bak","/career/media/private.js","/media/private.webp"]){
+  assert.equal((await router.fetch(new Request("https://career.light-year.space"+alias))).status,404,alias);
+ }
+ assert.equal(radarRequests.length,8);
+}finally{globalThis.fetch=radarFetch;}
+console.log("Radar versioned public CSS/controller: Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
