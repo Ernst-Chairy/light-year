@@ -3314,5 +3314,113 @@
       "English",
       "Project work"
     ]
+  },
+  {
+    "id": "anker-finance-management-trainee-2027",
+    "company": [
+      "安克创新",
+      "Anker Innovations"
+    ],
+    "title": [
+      "财经管理管培生—深圳",
+      "Finance management trainee — Shenzhen"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2027-01-01T01:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "具体职位未披露截止日；招聘公告毕业区间不是截止日期",
+      "No individual closing date stated; the campaign graduation window is not an application deadline"
+    ],
+    "location": [
+      "深圳；服务全球业务决策，未承诺海外派驻",
+      "Shenzhen; supports global business decisions, without a guaranteed overseas posting"
+    ],
+    "degree": [
+      "国内外顶尖高校本科及以上；2027届批次公告毕业期2026.09.01–2027.12.31",
+      "Bachelor’s degree or above from leading universities in China or abroad; campaign graduation window 1 Sep 2026–31 Dec 2027"
+    ],
+    "work": [
+      "应用数据分析与AI探索全球业务增长机会，参与年度预算、预实分析及滚动预测，支持成本管理、资源配置和商业模型搭建。",
+      "Use analytics and AI to identify growth opportunities across global operations; contribute to annual budgets, actual-versus-budget analysis, rolling forecasts, cost management, resource allocation and commercial modelling."
+    ],
+    "requirements": [
+      "金融、会计、统计、计算机、商业分析、数学等专业优先；逻辑分析及数据敏感度，Excel与AI工具熟练者优先；对商业AI应用有兴趣。未列英语证书要求。",
+      "Finance, accounting, statistics, computing, business analysis or mathematics preferred; analytical judgement and data literacy, with strong Excel and AI tool skills preferred; interest in applied business AI. No language certificate requirement stated."
+    ],
+    "caveat": [
+      "全球业务支持不等于外派；雇主对“顶尖高校”及专业筛选的具体标准未定义，需确认。校招公告仅提供毕业区间，不代表职位截止。",
+      "Global business support is not equivalent to relocation. Confirm the employer’s university and degree screening criteria; the announcement’s cohort window is not a vacancy deadline."
+    ],
+    "url": "https://anker-in.jobs.feishu.cn/campushirecn/position/7671174163391007018/detail",
+    "evidence": "https://career.nankai.edu.cn/correcruit/content/id/116865.html",
+    "evidence_note": [
+      "1月1日雇主具体职位显示深圳正式校招及投递按钮；南开大学2027届全球校园招聘公告补充整体毕业区间。",
+      "On 1 January the employer’s individual vacancy showed permanent campus recruitment in Shenzhen and an application button; Nankai University's 2027 global campus notice supplies the overall graduation window."
+    ],
+    "skills": [
+      "Excel",
+      "AI tools",
+      "Business analysis",
+      "Budgeting",
+      "Financial analysis",
+      "Forecasting",
+      "Cost management"
+    ]
+  },
+  {
+    "id": "anker-software-project-manager-2027",
+    "company": [
+      "安克创新",
+      "Anker Innovations"
+    ],
+    "title": [
+      "软件项目经理—深圳",
+      "Software project manager — Shenzhen"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2027-01-01T01:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "具体职位未披露截止日；招聘公告毕业区间不是截止日期",
+      "No individual closing date stated; the campaign graduation window is not an application deadline"
+    ],
+    "location": [
+      "深圳；智能影音软件迭代与交付，未承诺境外任职",
+      "Shenzhen; smart audio/video software releases and delivery, no overseas posting specified"
+    ],
+    "degree": [
+      "2027届本科及以上；计算机、软件工程、信息管理、电子信息等相关专业优先；批次公告毕业期2026.09.01–2027.12.31",
+      "2027 graduates, bachelor's degree or above; computer science, software engineering, information management or electronics-related majors preferred; campaign graduation window 1 Sep 2026–31 Dec 2027"
+    ],
+    "work": [
+      "在导师指导下协调APP、Web、嵌入式与算法版本开发，参与迭代会议、版本排期、进度质量风险跟踪、交付复盘，并探索AI协同和流程自动化。",
+      "Under a mentor, coordinate app, web, embedded and algorithm teams; support sprint meetings, release scheduling, progress and risk tracking, delivery reviews and AI-assisted workflow automation."
+    ],
+    "requirements": [
+      "必须具备软件研发流程基本认知、数据统计意识、熟练Office/飞书及AI工具实际使用经验；Scrum、组织项目经历、PMP/ACP学习、开发基础等优先。未列独立语言要求。",
+      "Basic understanding of software development workflows, statistical awareness, proficiency in Office or Lark and hands-on AI tool experience; Scrum, project organisation, PMP/ACP study or software development foundations are preferred. No separate language requirement stated."
+    ],
+    "caveat": [
+      "这是研发交付型项目管理，不是一般经营分析岗；专业存在技术偏好，非优先专业需确认筛选并具备研发流程知识。未承诺境外项目或常驻。",
+      "This is R&D delivery project management rather than general business analysis. The role favours technical majors; applicants outside those fields should confirm screening and demonstrate software-process knowledge. Overseas projects or relocation are not promised."
+    ],
+    "url": "https://anker-in.jobs.feishu.cn/campushirecn/position/7695959551010834751/detail",
+    "evidence": "https://career.nankai.edu.cn/correcruit/content/id/116865.html",
+    "evidence_note": [
+      "1月1日实际雇主详情显示深圳、正式、2027届本科及以上和投递按钮；南开大学校招公告补充毕业范围。",
+      "On 1 January the individual employer page showed Shenzhen, permanent employment, 2027 bachelor’s-or-above eligibility and Apply; Nankai University's campaign announcement provides the broader graduation window."
+    ],
+    "skills": [
+      "Project delivery",
+      "Scrum",
+      "Schedule tracking",
+      "Cross-functional coordination",
+      "AI tools",
+      "Project reporting",
+      "Office"
+    ]
   }
 ]
