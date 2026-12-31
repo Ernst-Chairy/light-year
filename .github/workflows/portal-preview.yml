@@ -13,6 +13,9 @@ on:
       - zh/about/**
       - projects/**
       - explore/**
+      - universe/index.html
+      - universe/zh/index.html
+      - universe/observatory-home.css
       - scripts/test_portal.py
       - scripts/sync_portal_assets.py
       - scripts/test_museum_gateways.py
@@ -59,6 +62,10 @@ jobs:
             changed="$(git diff --name-only HEAD^1 HEAD)"
             if printf '%s\n' "$changed" | grep -qE '^(about/|zh/about/)' && ! printf '%s\n' "$changed" | grep -qvE '^(about/|zh/about/|scripts/(test_portal|sync_portal_assets)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               PORTAL_SCOPE=about python scripts/test_portal.py
+              exit 0
+            fi
+            if printf '%s\n' "$changed" | grep -qE '^universe/(index\.html|zh/index\.html|observatory-home\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(universe/(index\.html|zh/index\.html|observatory-home\.css)$|scripts/(test_museum_gateways|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
+              MUSEUM_SCOPE=universe python scripts/test_museum_gateways.py
               exit 0
             fi
           fi
