@@ -291,7 +291,7 @@ def check_edition(page, key, lang):
         if key == "www":assert page.locator('footer a').count()==0
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width, page.evaluate("() => [...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)&&!e.closest('#night-backdrop,#night-atmosphere,svg')}).slice(0,10).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])"))
         if key == "www":
             # Regression: decorative layers must NEVER take up document flow,
             # even when visiting an existing page with cached external assets.

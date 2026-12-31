@@ -64,7 +64,8 @@ def embed_explore_walk(text):
     shared_css=(ROOT/'home/nightfall.css').read_text()
     layers=shared_css[shared_css.index('/* Approved original star-scroll painting.'):shared_css.index('[data-edition="home"] :is(.section-head')]
     spark=shared_css[shared_css.index('/* Touch and pointer feedback'):].rstrip()
-    css=(ROOT/'home/explore-walk.css').read_text().rstrip()+'\n'+(layers+spark).replace('[data-edition="home"]','[data-edition="explore"]')
+    showers=shared_css[shared_css.index('/* Two independent showers'):shared_css.index('[data-edition="home"] main>.section')]
+    css=(ROOT/'home/explore-walk.css').read_text().rstrip()+'\n'+(layers+spark+showers.replace('.sky','.walk-sky')).replace('[data-edition="home"]','[data-edition="explore"]')
     shared_js=(ROOT/'home/nightfall.js').read_text()
     motion=shared_js[shared_js.index('  const reduced = matchMedia'):shared_js.index('  const fine = matchMedia')]
     canvas=shared_js[shared_js.index('  // A continuous, independent star layer'):].rstrip()
