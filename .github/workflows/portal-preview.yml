@@ -22,6 +22,9 @@ on:
       - learn/index.html
       - learn/zh/index.html
       - learn/lamplit-library.css
+      - career/index.html
+      - career/zh/index.html
+      - career/compass-home.css
       - scripts/test_portal.py
       - scripts/sync_portal_assets.py
       - scripts/test_museum_gateways.py
@@ -80,6 +83,10 @@ jobs:
             fi
             if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css)$|scripts/(test_museum_gateways|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
+              exit 0
+            fi
+            if printf '%s\n' "$changed" | grep -qE '^career/(index\.html|zh/index\.html|compass-home\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(career/(index\.html|zh/index\.html|compass-home\.css)$|scripts/(test_museum_gateways|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
+              MUSEUM_SCOPE=career python scripts/test_museum_gateways.py
               exit 0
             fi
           fi
