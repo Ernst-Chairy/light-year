@@ -346,3 +346,129 @@ button.active{background:#2c3b514f}
  .toplinks{gap:5px}.toplinks button{min-width:47px;padding:5px 8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Non-life actuarial science: an illustrated night folio and quiet reader.
+   Only the dedicated course controller sets this scope on its 54 pages. */
+/* Same Learn mast proportions, with the existing course navigation below. */
+body[data-learn-sky="non-life"]{--library-gutter:max(7.8vw,(100vw - 1250px)/2);--library-bar:82px;--library-serif:var(--folio-serif);--ly-sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body[data-learn-sky="non-life"] :is(.library-navwrap,.library-footer){width:calc(100% - 2 * var(--library-gutter));max-width:none;margin-inline:auto}
+body[data-learn-sky="non-life"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border-bottom:1px solid #8faacb30;background:#071531ef;backdrop-filter:blur(18px)}
+body[data-learn-sky="non-life"] .library-navwrap{height:var(--library-bar);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
+body[data-learn-sky="non-life"] .library-brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;font:400 1.94rem/1 var(--library-serif);letter-spacing:-.045em;color:#f4f6ff;white-space:nowrap;-webkit-text-stroke:.35px}
+body[data-learn-sky="non-life"] .library-brand img{width:39px;height:auto;margin-left:-3px}
+body[data-learn-sky="non-life"] .library-mast nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,38px);padding:0;flex-wrap:nowrap}
+body[data-learn-sky="non-life"] .library-mast nav a{font:500 .9rem/1.35 var(--ly-sans);letter-spacing:.005em;color:#d5dff3;min-height:44px;padding:10px 1px;display:flex;align-items:center;white-space:nowrap}
+body[data-learn-sky="non-life"] .library-mast nav a:hover{color:#eace9d}
+body[data-learn-sky="non-life"] .library-tools{display:flex;align-items:center;justify-self:end;gap:6px;margin-right:-7px}
+body[data-learn-sky="non-life"] #language,body[data-learn-sky="non-life"] #library-menu{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#f0f4ff;font-weight:500;font-size:.875rem;min-height:42px;height:42px;padding:0;gap:8px;border-radius:0}
+body[data-learn-sky="non-life"] #language{min-width:78px;padding-right:6px}
+body[data-learn-sky="non-life"] #language::before{content:"";display:inline-block;width:21px;height:21px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-learn-sky="non-life"] #library-menu{display:none;width:42px}
+body[data-learn-sky="non-life"] #library-menu svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+body[data-learn-sky="non-life"] .library-footer{border-top:1px solid #9eb2cc38;padding:22px 0 30px;font-size:.85rem;color:#b9c5d5;display:flex;justify-content:center;background:transparent}
+body[data-learn-sky="non-life"] #main :is(.primary,.outline,button,input,progress,.day-check){text-shadow:none}
+body[data-learn-sky="non-life"] :is(a,summary,button):focus-visible{outline:2px solid #e1d0a8;outline-offset:3px}
+@media(max-width:1080px){body[data-learn-sky="non-life"]{--library-gutter:6vw;--library-bar:74px}}
+@media(max-width:850px){body[data-learn-sky="non-life"]{--library-gutter:5vw}body[data-learn-sky="non-life"] .library-brand{font-size:1.65rem;gap:6px}body[data-learn-sky="non-life"] .library-brand img{width:34px}body[data-learn-sky="non-life"] .library-tools{gap:1px}}
+@media(max-width:900px){
+ body[data-learn-sky="non-life"] .library-navwrap{display:flex;justify-content:space-between}
+ body[data-learn-sky="non-life"].library-enhanced #library-menu{display:inline-flex}
+ body[data-learn-sky="non-life"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f5;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
+ body[data-learn-sky="non-life"].library-enhanced .library-mast nav{display:none}
+ body[data-learn-sky="non-life"].library-enhanced .library-mast.menu-open nav{display:flex}
+}
+@media(max-width:760px){
+ body[data-learn-sky="non-life"]{--library-gutter:5.6vw;--library-bar:66px}
+ body[data-learn-sky="non-life"] .library-tools{margin-right:-8px}
+ body[data-learn-sky="non-life"] #language{min-width:51px;padding:0 5px;gap:5px}
+ body[data-learn-sky="non-life"] #language::before{width:17px;height:19px}
+ body[data-learn-sky="non-life"] #library-menu{width:37px}
+ body[data-learn-sky="non-life"] #library-menu svg{width:19px;height:19px}
+}
+@media(max-width:375px){
+ body[data-learn-sky="non-life"] .library-brand{font-size:1.48rem}
+ body[data-learn-sky="non-life"] .library-brand img{width:31px}
+ body[data-learn-sky="non-life"] #language{min-width:43px;padding:0 3px}
+ body[data-learn-sky="non-life"] #language::before{display:none}
+ body[data-learn-sky="non-life"] #library-menu{width:34px}
+}
+
+body[data-learn-sky="non-life"] .library-brand>span{font:inherit;letter-spacing:inherit;color:inherit}
+body[data-learn-sky="non-life"] .library-brand{min-width:0}
+body[data-learn-sky="non-life"] .library-tools button{box-shadow:none;text-shadow:none}
+body[data-learn-sky="non-life"] .library-footer{border:0;border-top:1px solid #9eb2cc38}
+body[data-learn-sky="non-life"] .skip:focus{z-index:16}
+body[data-learn-sky="non-life"] #main,body[data-learn-sky="non-life"] #main [id]{scroll-margin-top:calc(var(--library-bar) + 12px)}
+body[data-learn-sky="non-life"] .course-subnav{width:calc(100% - 2 * var(--library-gutter));max-width:none}
+body[data-learn-sky="non-life"] .course-nav{
+  display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,3vw,32px);
+  flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;
+  white-space:nowrap;border:0;border-bottom:1px solid #97acd13f;padding:0;margin:0;
+  color:#d2dced;font-size:.85rem;scroll-snap-type:x proximity;background:transparent;
+}
+body[data-learn-sky="non-life"] .course-nav a{flex:none;min-height:44px;padding:9px 2px;display:flex;align-items:center;scroll-snap-align:start;border-bottom:1px solid transparent}
+body[data-learn-sky="non-life"] .course-nav a[aria-current="page"]{color:#e8d6b5;border-bottom-color:#d4ba8b}
+body[data-learn-sky="non-life"] .course-nav a:hover{color:#ead5ac}
+body[data-learn-sky="non-life"] .breadcrumbs{margin-block:18px 7px}
+body[data-learn-sky="non-life"] {background:#091630;isolation:isolate}
+body[data-learn-sky="non-life"]::before{content:none}
+body[data-learn-sky="non-life"][data-page] .library-sky::after{
+  background:linear-gradient(90deg,#06142e4a,#08172c2c 50%,#07152f48),
+  linear-gradient(180deg,#07162b2e,#07152d38 72%,#06132a52);
+}
+body[data-learn-sky="non-life"]:has(main.reader) .library-sky::after{
+  background:linear-gradient(90deg,#06142e58,#08172c38 50%,#07152f55),
+  linear-gradient(180deg,#07162b32,#07152d42 72%,#06132a57);
+}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-nebula{animation-name:nonlife-folio-drift;animation-duration:20s;animation-timing-function:cubic-bezier(.22,.48,.58,1)}
+@keyframes nonlife-folio-drift{from{transform:translate3d(-5.5%,2.2%,0) scale(1.04)}to{transform:translate3d(5.5%,-2.2%,0) scale(1.11)}}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-cloudlight{animation-duration:14s;animation-timing-function:linear}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-starlight{animation-duration:5.8s}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-nearstars{animation-duration:12s;animation-timing-function:linear}
+body[data-learn-sky="non-life"] :is(.landing,.directory,.reader){background:transparent}
+body[data-learn-sky="non-life"] :is(.page-intro,.landing,.directory,.reader) :is(p,h1,h2,h3,h4,li):not(.chart-stats){
+  text-shadow:0 1px 5px #030b20bc,0 2px 12px #06112b83;
+}
+body[data-learn-sky="non-life"] .folio-sky-actions{margin:5px 0 7px;display:flex;justify-content:flex-start}
+body[data-learn-sky="non-life"] .folio-sky-actions .library-sky-toggle{min-height:44px;font-size:.74rem;color:#d3ddeb;border-color:#a1b6d351;background:#0b1c3473;padding:6px 10px}
+body[data-learn-sky="non-life"] .landing .unit-grid{border-block:1px solid #b8c7e447}
+body[data-learn-sky="non-life"] .landing .unit-card:last-child{border-bottom:0}
+body[data-learn-sky="non-life"] .landing .unit-card{
+  background:radial-gradient(ellipse at 4% 12%,#8f7cbd19,transparent 70%);transition:background .25s;
+}
+body[data-learn-sky="non-life"] .landing .unit-card:nth-child(2){background:radial-gradient(ellipse at 4% 12%,#6b9ac421,transparent 68%)}
+body[data-learn-sky="non-life"] .landing .unit-card:nth-child(3){background:radial-gradient(ellipse at 4% 12%,#ba915421,transparent 70%)}
+body[data-learn-sky="non-life"] .landing .unit-card:nth-child(4){background:radial-gradient(ellipse at 4% 12%,#829db31e,transparent 70%)}
+body[data-learn-sky="non-life"] .landing .unit-card .unit-line{
+  width:min(100%,85px);min-height:64px;justify-items:center;place-content:center;align-self:center;
+  padding:7px 6px;border:1px solid #dfc8a14b;border-left:3px solid #c1a574a6;border-radius:1px 3px 3px 1px;
+  background:linear-gradient(90deg,#08132b75 0 8%,transparent 8% 12%,#e1cfb42b 12% 14%,transparent 14%),linear-gradient(135deg,#4148669c,#172947c2);
+  box-shadow:2px 3px 9px #02091565;transition:transform .25s,filter .25s;white-space:nowrap;
+}
+body[data-learn-sky="non-life"] .landing .unit-card .unit-line .eyebrow{font-size:.64rem;letter-spacing:.08em}
+body[data-learn-sky="non-life"] .landing .unit-card .unit-weight{color:#e3ceb0;font-size:1.75rem}
+body[data-learn-sky="non-life"] .landing .unit-card:is(:hover,:focus-visible) .unit-line{transform:translateY(-3px) rotate(-.8deg);filter:brightness(1.14)}
+body[data-learn-sky="non-life"] .landing .unit-card:active .unit-line{transform:translateX(2px) rotateY(-8deg)}
+body[data-learn-sky="non-life"] .directory-progress{background:radial-gradient(ellipse at 9% 2%,#aaa0d527,transparent 72%)}
+body[data-learn-sky="non-life"] .module-row{background:radial-gradient(ellipse at 0 0,#7b92c010,transparent 62%)}
+body[data-learn-sky="non-life"] .module-row .number{color:#d7c4a1;font-family:var(--folio-serif);font-size:1.4rem}
+body[data-learn-sky="non-life"] .reader .lesson-section .lead-question,body[data-learn-sky="non-life"] .tip{background:radial-gradient(ellipse at 0 4%,#8f7fa12e,transparent 76%);border-color:#bba47b64}
+body[data-learn-sky="non-life"] .reader .equation{background:linear-gradient(90deg,#1b2e4b53,#21395830,transparent);text-shadow:none}
+body[data-learn-sky="non-life"] .reader .katex{color:#f4f5fb;text-shadow:none}
+body[data-learn-sky="non-life"] .reader .practice-card summary{background:radial-gradient(ellipse at 0 0,#8e769d37,transparent 73%)}
+body[data-learn-sky="non-life"] .reader .solution-result{background:radial-gradient(ellipse at 0 0,#60958e3a,transparent 72%)}
+body[data-learn-sky="non-life"] .reader .review-card{background:radial-gradient(ellipse at 5% 2%,#7089a62e,transparent 74%)}
+body[data-learn-sky="non-life"] .reader .teaching-steps>li::before{background:#23344b9c}
+body[data-learn-sky="non-life"] .visual-chart{border-color:#adc6df50}
+body[data-learn-sky="non-life"] .card{background:radial-gradient(ellipse at 10% 0%,#8294bb27,transparent 70%)}
+body[data-learn-sky="non-life"] :is(.category-card,.practice-index .card){background:transparent}
+body[data-learn-sky="non-life"] .chart-stats{color:#c7dff1!important}
+@media(max-width:650px){
+ body[data-learn-sky="non-life"] .course-nav{gap:15px;font-size:.78rem}
+ body[data-learn-sky="non-life"] .breadcrumbs{margin-block:12px 5px}
+ body[data-learn-sky="non-life"] .landing .unit-card .unit-line{min-height:61px;padding:6px 3px}
+ body[data-learn-sky="non-life"] .landing .unit-card .unit-weight{font-size:1.52rem}
+ body[data-learn-sky="non-life"] .landing .unit-card .unit-line .eyebrow{font-size:.59rem}
+ body[data-learn-sky="non-life"] .folio-sky-actions{margin-block:4px 5px}
+ body[data-learn-sky="non-life"] .reader .equation{padding:7px 2px;overflow-x:auto}
+}

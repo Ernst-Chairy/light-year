@@ -1,7 +1,7 @@
 /* Entrance sky: compositor-only animation and one ephemeral decorative spark. */
 (() => {
   const body=document.body, toggle=document.getElementById('library-sky-toggle');
-  if(!toggle||!['library','roadmap','roadmap-week'].includes(body.dataset.learnSky))return;
+  if(!toggle||!['library','roadmap','roadmap-week','non-life'].includes(body.dataset.learnSky))return;
   if(body.dataset.learnSky!=='library'){
     const menu=document.getElementById('library-menu'),mast=document.querySelector('.library-mast'),nav=document.getElementById('library-nav'),year=document.getElementById('year');
     if(year)year.textContent=String(new Date().getFullYear());
