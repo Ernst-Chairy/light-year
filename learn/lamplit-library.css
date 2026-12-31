@@ -284,3 +284,6 @@ body[data-section="catalogue"][data-gateway="learn"] .library-priority{scroll-ma
   body[data-section="catalogue"][data-gateway="learn"] .bookmark-collections{grid-template-columns:1fr;gap:7px}
   body[data-section="catalogue"][data-gateway="learn"] .library-bookmarks{padding-bottom:17px;margin-bottom:19px}
 }
+
+/* Gold link labels remain crisp, without the surrounding text glow. */
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-hero,.library-priority) .primary{text-shadow:none}

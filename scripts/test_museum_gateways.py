@@ -125,6 +125,7 @@ with sync_playwright() as p:
                     expected_left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
                     assert abs(header['x']-expected_left)<2,(width,header['x'],expected_left)
                     assert page.locator('#language').bounding_box()['height']==42
+                    assert page.locator('.library-priority .primary').evaluate("e=>getComputedStyle(e).textShadow==='none'")
                     assert page.locator('.library-hero .library-landscape').bounding_box()['width']==width
                     assert page.locator('.available-courses .course-visual .visual-mark').evaluate_all("""marks=>marks.every(m=>{
                         const r=document.createRange();r.selectNodeContents(m);
@@ -387,6 +388,11 @@ with sync_playwright() as p:
                     page.screenshot(path=OUT/f'learn-roadmap-{w}-{lang}.png',animations='disabled')
                     page.locator('.week-card').last.scroll_into_view_if_needed()
                     assert page.locator('.library-sky').bounding_box()==fixed
+                    header=page.locator('.library-navwrap').bounding_box()
+                    assert header['height']==(82 if w>1080 else 74 if w>760 else 66)
+                    assert page.locator('#language').bounding_box()['height']==42
+                    assert page.locator('.library-footer a').count()==0
+                    assert page.locator('.roadmap-main .primary').first.evaluate("e=>getComputedStyle(e).textShadow==='none'")
                     page.screenshot(path=OUT/f'learn-roadmap-scroll-{w}-{lang}.png',animations='disabled')
                 page.locator('#routine summary').click()
                 assert page.locator('#routine').get_attribute('open') is not None
@@ -418,8 +424,22 @@ with sync_playwright() as p:
                     if chapter=='career-roadmap/week-2/':
                         page.locator('#learn-bookmark-action').click()
                         assert page.locator('#learn-bookmark-action').get_attribute('aria-pressed')=='true'
+                        if not page.locator('html').get_attribute('lang').startswith(lang):page.locator('#language').click()
+                        assert page.locator('html').get_attribute('lang').startswith(lang)
+                        assert page.locator('body').get_attribute('data-learn-sky')=='roadmap-week'
+                        for w in (390,820,1440):
+                            page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
+                            page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            assert page.locator('.library-navwrap').bounding_box()['height']==(82 if w>1080 else 74 if w>760 else 66)
+                            assert page.locator('.library-footer a').count()==0 and page.locator('.road-day').count()==6
+                            sky=page.locator('.library-sky').bounding_box()
+                            page.screenshot(path=OUT/f'learn-roadmap-week2-{w}-{lang}.png',animations='disabled')
+                            page.locator('.road-day').first.scroll_into_view_if_needed()
+                            assert page.locator('.library-sky').bounding_box()==sky
+                            page.screenshot(path=OUT/f'learn-roadmap-week2-scroll-{w}-{lang}.png',animations='disabled')
                         page.set_viewport_size({'width':390,'height':844})
-                        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                        page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
                         page.screenshot(path=OUT/f'learn-chapter-bookmark-390-{lang}.png',animations='disabled')
                 assert len(page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.recent.v1'))"))==10
                 assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.recent.v1')).every(p=>!p.includes('?')&&!p.includes('#'))")
