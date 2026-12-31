@@ -680,3 +680,50 @@ try{
  assert.equal(radarRequests.length,8);
 }finally{globalThis.fetch=radarFetch;}
 console.log("Radar versioned public CSS/controller: Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
+
+// Existing Career stylesheet and explicit opt-in controller are versioned
+// for the four pathways. No public allowlist expands in this change.
+const pathPublicAssets=new Map([
+ ["/career/career.css",["text/css; charset=utf-8","?v=night-3"]],
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=3"]]
+].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
+for(const lesson of ["project","management","bi","finance"]){
+ const markup=readFileSync(new URL("../career/paths/"+lesson+"/index.html",import.meta.url),"utf8");
+ const links=[...markup.matchAll(/<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([^"]+)"/g)].map(m=>m[1]);
+ for(const ref of links){
+  const url=new URL(ref,"https://www.light-year.space/career/paths/"+lesson+"/");
+  assert.equal(originPath("career",url.pathname),url.pathname,lesson+ref);
+ }
+ for(const [path,asset] of pathPublicAssets)assert.ok(links.includes(path+asset.query));
+}
+const pathFetch=globalThis.fetch,pathRequests=[];
+globalThis.fetch=async (target,options)=>{
+ const url=new URL(target),asset=pathPublicAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");
+ if(!asset){assert.ok(!url.pathname.startsWith("/career/"),"Unrelated request reached Career origin");return new Response("Not found",{status:404});}
+ assert.equal(url.search,asset.query);assert.equal(options.redirect,"manual");
+ pathRequests.push([url.pathname,options.method]);
+ return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of pathPublicAssets){
+  for(const alias of [path,path.slice("/career".length)]){
+   for(const method of ["GET","HEAD"]){
+    const res=await router.fetch(new Request("https://career.light-year.space"+alias+asset.query,{method}));
+    assert.equal(res.status,200,alias);assert.equal(res.headers.get("x-light-year-subdomain"),"career");
+    assert.equal(res.headers.get("content-type"),asset.type);
+    if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);
+    else assert.equal((await res.arrayBuffer()).byteLength,0);
+   }
+   for(const key of ["journal","projects","explore","learn","universe","epoch"]){
+    assert.notEqual(originPath(key,alias),path,key+alias);
+    assert.equal((await router.fetch(new Request("https://"+key+".light-year.space"+alias+asset.query))).status,404,key+alias);
+   }
+  }
+ }
+ for(const alias of ["/career/career.css.bak","/career/media/private.js","/paths/private.json","/media/private.webp"]){
+  assert.equal((await router.fetch(new Request("https://career.light-year.space"+alias))).status,404,alias);
+ }
+ assert.equal(pathRequests.length,8);
+}finally{globalThis.fetch=pathFetch;}
+console.log("Career pathways versioned public CSS/controller: actual Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");

@@ -1,7 +1,7 @@
 """Verify Career's original pathways, synthetic cases and ephemeral evidence checklist."""
 from pathlib import Path
 from urllib.parse import urlparse
-import mimetypes, re, html
+import base64, mimetypes, re, html
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/desk-views"); OUT.mkdir(exist_ok=True)
@@ -11,7 +11,7 @@ def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("career.light-year.space","light-year.space","www.light-year.space"):return r.abort()
     path=url.path
-    if path.startswith(("/paths/","/cases/","/jobs/","/evidence/","/files/")):path="/career"+path
+    if path.startswith(("/paths/","/cases/","/jobs/","/evidence/","/files/","/media/")):path="/career"+path
     if path=="/":path="/career/"
     if path.endswith("/"):path+="index.html"
     f=ROOT/path.lstrip("/")
@@ -24,13 +24,44 @@ def run():
             for width in (320,390,430,820,1440,1920):
                 ctx=browser.new_context(viewport={"width":width,"height":900 if width>=820 else 844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce",accept_downloads=True)
                 ctx.route("**/*",route)
-                page=ctx.new_page()
+                page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 for name,path in PAGES.items():
                     page.goto(HOST+"/"+path,wait_until="domcontentloaded")
                     page.wait_for_function("document.documentElement.lang === "+repr(lang))
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
-                    assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
+                    pathway=name in ("project","management","bi","finance")
+                    if pathway:
+                        page.wait_for_function("document.body.classList.contains('voyage-enhanced')")
+                        assert page.locator("#voyage-nav a").all_text_contents()==(["Radar","Paths","Cases"] if lang=="en" else ["雷达","航线","案例"])
+                        assert page.locator("#voyage-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/career/jobs/","/career/#paths","/career/#cases"]
+                        assert page.locator(".voyage-footer a").count()==0 and "Isaac Cheney" in page.locator(".voyage-footer").inner_text()
+                        assert page.locator(".voyage-utility a[href='/career/#evidence']").count()==1
+                        sky=page.locator(".voyage-stage")
+                        assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
+                        assert page.locator(".voyage-scene").evaluate("e=>getComputedStyle(e).backgroundImage.includes('/career/media/career-night-lighthouse.webp')")
+                        assert page.evaluate("""async()=>{const i=new Image();i.src='/career/media/career-night-lighthouse.webp';await i.decode();return [i.naturalWidth,i.naturalHeight]}""")==[1672,941]
+                        assert page.locator(".voyage-beam").evaluate("e=>getComputedStyle(e).animationName==='none'")
+                        assert page.locator("#voyage-motion").is_hidden()
+                        header=page.locator(".voyage-navwrap").bounding_box()
+                        expected_left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
+                        assert header["height"]==(82 if width>1080 else 74 if width>760 else 66),(width,header)
+                        assert abs(header["x"]-expected_left)<2,(width,header)
+                        assert abs(page.locator(".voyage-brand img").bounding_box()["width"]-(39 if width>850 else 34 if width>375 else 31))<.1
+                        assert page.locator("#language").bounding_box()["height"]==42
+                        if width<=900:
+                            assert page.locator("#voyage-menu").is_visible() and page.locator("#voyage-nav").is_hidden()
+                            page.locator("#voyage-menu").press("Enter")
+                            assert page.locator("#voyage-nav").is_visible()
+                            assert page.locator("#voyage-nav a").evaluate_all("es=>es.every(e=>e.getBoundingClientRect().left>=0&&e.getBoundingClientRect().right<=innerWidth+1)")
+                            page.keyboard.press("Escape")
+                            assert page.locator("#voyage-nav").is_hidden()
+                        else:
+                            assert page.locator("#voyage-nav").is_visible() and page.locator("#voyage-menu").is_hidden()
+                        page.evaluate("document.activeElement.blur()")
+                    else:
+                        assert page.locator(".voyage-stage").count()==0
+                        assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
                     assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--desk-paper').trim()==='#eadfcb'")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(name,lang,width,page.evaluate("document.documentElement.scrollWidth"))
                     source=(ROOT/"career"/path/"index.html").read_text(encoding="utf-8")
@@ -38,6 +69,37 @@ def run():
                     assert page.locator("a[href]").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==href
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"desk-{name}-{lang}-{width}.png"),animations="disabled")
+                    if pathway and width in (390,820,1440):
+                        fixed=sky.bounding_box()
+                        page.locator(".reader section.lesson").nth(1).scroll_into_view_if_needed()
+                        page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        assert sky.bounding_box()==fixed
+                        page.screenshot(path=str(OUT/f"desk-{name}-route-{lang}-{width}.png"),animations="disabled")
+                        if (name,width,lang) in (("project",1440,"en"),("bi",390,"zh-CN")):
+                            page.emulate_media(reduced_motion="no-preference")
+                            toggle=page.locator("#voyage-motion");toggle.wait_for(state="visible")
+                            page.evaluate("window.scrollTo({top:Math.max(0,document.querySelector('.reader section.lesson:nth-of-type(2)').getBoundingClientRect().top+scrollY-150),behavior:'instant'})")
+                            page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                            fixed=sky.bounding_box()
+                            layers=page.locator(".voyage-water,.voyage-reflection,.voyage-beam")
+                            phase=layers.evaluate_all("es=>es.map(e=>[getComputedStyle(e).transform,getComputedStyle(e).opacity])")
+                            a=page.screenshot(path=str(OUT/f"desk-path-motion-{lang}-{width}-a.png"))
+                            page.wait_for_timeout(5200)
+                            b=page.screenshot(path=str(OUT/f"desk-path-motion-{lang}-{width}-b.png"))
+                            changed=page.evaluate("""async ([a,b])=>{
+                                const read=async data=>{const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data};
+                                const [p,q]=await Promise.all([read(a),read(b)]);let n=0;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2])>18)n++;return n/(p.length/4);
+                            }""",[base64.b64encode(a).decode(),base64.b64encode(b).decode()])
+                            assert changed>.018,(lang,width,changed)
+                            after=layers.evaluate_all("es=>es.map(e=>[getComputedStyle(e).transform,getComputedStyle(e).opacity])")
+                            assert all(x!=y for x,y in zip(phase,after)) and sky.bounding_box()==fixed
+                            print(f"Career pathway sea actual 5.2s pixel change {lang} {width}: {changed:.1%}",flush=True)
+                            page.mouse.click(3,200);assert page.locator(".voyage-spark").count()>=1
+                            toggle.press("Enter");assert toggle.get_attribute("aria-pressed")=="true"
+                            assert layers.evaluate_all("es=>es.every(e=>getComputedStyle(e).animationPlayState==='paused')")
+                            toggle.press("Enter");assert toggle.get_attribute("aria-pressed")=="false"
+                            page.emulate_media(reduced_motion="reduce");toggle.wait_for(state="hidden")
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                     if name=="evidence":
                         assert page.locator("#count").inner_text()=="0 / 4"
                         assert page.locator("#checks input").count()==4
@@ -110,7 +172,8 @@ def run():
                     for unaffected in ("","jobs/","jobs/briefings/"):
                         page.goto(HOST+"/"+unaffected,wait_until="domcontentloaded")
                         assert page.evaluate("!getComputedStyle(document.body).getPropertyValue('--desk-paper').trim()")
+                assert not errors,errors
                 ctx.close()
         browser.close()
-    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists.")
+    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; four pathways unified mast and genuine fixed sea motion.")
 if __name__=="__main__":run()
