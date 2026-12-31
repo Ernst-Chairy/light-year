@@ -391,3 +391,204 @@ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) :focus-
  body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-track>span{font-size:.68rem;padding-right:3px}
 }
 @media(max-width:350px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav a{font-size:.74rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter button{font-size:.72rem;padding-inline:6px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux strong{font-size:.95rem}}
+
+/* Beyond the planets alone: lunar and heliophysical field notes, intact original diagrams and controls. */
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]){
+ --world-ink:#e3ebf7;--world-paper:#dce5f6;--world-muted:#b6c9e2;--world-rule:#8eb8e34a;
+ --world-silver:#b5d7f1;--world-brass:#cfb991;--world-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ min-height:100vh;isolation:isolate;color:var(--world-ink);
+ background:radial-gradient(ellipse at 91% 5%,#3c457b4c,transparent 38rem),
+ radial-gradient(ellipse at 9% 64%,#293c763e,transparent 45rem),
+ linear-gradient(158deg,#101831 0%,#172746 55%,#0e1b36 100%)!important;
+ background-attachment:fixed!important;
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"])::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 4% 13%,#d8e8fbb8 0 .7px,transparent 2px),
+ radial-gradient(circle at 13% 24%,#b0cdf07e 0 .5px,transparent 1.8px),
+ radial-gradient(circle at 24% 7%,#b3d6f7a1 0 .6px,transparent 2px),
+ radial-gradient(circle at 48% 12%,#a8c8ef9a 0 .7px,transparent 2px),
+ radial-gradient(circle at 65% 5%,#d1e2faa6 0 .6px,transparent 2px),
+ radial-gradient(circle at 86% 12%,#d4e4fc9a 0 .6px,transparent 2px),
+ radial-gradient(circle at 96% 33%,#c1d7f6a0 0 .75px,transparent 2.4px),
+ radial-gradient(circle at 91% 72%,#aecdff8b 0 .7px,transparent 2px),
+ radial-gradient(circle at 14% 79%,#a6c9ee8a 0 .6px,transparent 2px),
+ radial-gradient(circle at 5% 92%,#cedef5a8 0 .8px,transparent 2px),
+ radial-gradient(ellipse at 88% 16%,#8d96cd24,transparent 35rem),
+ radial-gradient(ellipse at 80% 25%,transparent 0 49.6%,#94b9df24 49.75%,transparent 49.9%),
+ radial-gradient(ellipse at 80% 25%,transparent 0 61.6%,#94b9df16 61.75%,transparent 61.9%);
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .shell{width:min(1150px,calc(100% - 72px));margin-inline:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-header{padding:12px 0;border-color:var(--world-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .brand{color:var(--world-paper)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #language{border:1px solid #a4c8ec55;border-radius:3px;background:#1432519e;color:#d8e6f7;min-height:42px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav{padding:3px 0;gap:0 clamp(14px,2.5vw,28px);border-color:var(--world-rule);color:#bfd2e9}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav a{min-height:40px;font-size:.87rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav a[aria-current]{color:#d9e9fb;text-decoration:underline;text-decoration-color:#a2c8ecaa;text-underline-offset:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-crumb{margin:10px 0 6px;font-size:.79rem;color:var(--world-muted)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-crumb a{min-height:34px;color:#b3d0ec}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main.atlas-reading{min-height:60vh}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main :is(.atlas-section,.atlas-page-heading){padding:14px 0 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) :is(.atlas-page-heading,.section-head){max-width:84ch;margin:0 0 13px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-page-heading p{color:var(--world-muted);font-size:.94rem;line-height:1.65;margin:6px 0 7px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .eyebrow{color:#9fc8ea;font-size:.68rem;letter-spacing:.12em;font-weight:450}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main h1{color:var(--world-paper);font:400 clamp(2.6rem,4.8vw,4rem)/1.12 var(--world-serif);letter-spacing:-.018em;margin:4px 0 9px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main h1{font:500 clamp(2.2rem,3.8vw,3.25rem)/1.34 var(--world-serif);letter-spacing:.05em}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-quiet{display:block;border:0;border-top:1px solid var(--world-rule);border-radius:0;background:transparent;padding:0;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-quiet a{color:#c2ddef;line-height:1.5;font-size:.87rem;min-height:42px;padding:6px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-quiet a:hover{color:#ebf4ff;text-decoration:underline;text-underline-offset:3px}
+
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-reading .card{border:0;border-radius:0;background:none;padding:12px 0;color:var(--world-ink)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-reading .card p{color:#d0dbe9;font-size:.91rem;line-height:1.68;margin:5px 0 9px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-reading .card h3{font:400 clamp(1.4rem,2.25vw,1.86rem)/1.27 var(--world-serif);color:var(--world-paper);margin:3px 0 6px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-reading .card h3{font:500 clamp(1.22rem,1.8vw,1.56rem)/1.45 var(--world-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .section-head h2{font:400 clamp(1.7rem,3vw,2.36rem)/1.25 var(--world-serif);color:var(--world-paper);margin:5px 0 8px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .section-head h2{font:500 clamp(1.42rem,2.3vw,1.88rem)/1.4 var(--world-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .source{color:#b9d8f3;font-size:.82rem;min-height:37px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .note{color:var(--world-muted);font-size:.8rem;line-height:1.65}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds>.grid.thirds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;border-top:1px solid var(--world-rule);margin:12px 0 18px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact{display:grid;grid-template-columns:minmax(0,121px) minmax(0,1fr);grid-template-areas:"kind intro" "title intro" "title source";gap:3px 14px;align-items:start;border-bottom:1px solid var(--world-rule);padding:13px 5px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact .eyebrow{grid-area:kind}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact h3{grid-area:title;margin:3px 0 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact p{grid-area:intro;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact .source{grid-area:source;justify-self:start}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact:nth-child(2n){background:linear-gradient(90deg,#485b9220,transparent 92%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact#sun{background:radial-gradient(ellipse at 4% 38%,#b7956024,transparent 70%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .moon-panel{margin:10px 0;gap:25px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .moon-panel .card{border-top:1px solid #a3bde06b;padding:13px 2px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites>.filter{margin:8px 0;padding:9px 0;border-block:1px solid var(--world-rule);gap:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .filter button{min-height:41px;border-radius:3px;background:#23365684;border:1px solid #8cb2db55;color:#ccdcf1;padding:7px 12px;font-size:.82rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .filter button[aria-pressed=true]{background:#becfe9;border-color:#c6dbf3;color:#142740}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites>.grid.thirds{display:block;border-top:1px solid var(--world-rule);margin:9px 0 14px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card{display:grid;grid-template-columns:minmax(190px,.66fr) minmax(0,1.22fr);grid-template-areas:"group context" "name context" "values mission" "bar mission";gap:3px 34px;align-items:start;border-bottom:1px solid var(--world-rule);padding:13px 8px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card:nth-child(even){background:linear-gradient(105deg,#354c7624,transparent 95%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>.eyebrow{grid-area:group}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>h3{grid-area:name;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-data{grid-area:values;margin:5px 0 4px;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:5px 9px;color:#b8cae2;line-height:1.4}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-data strong{font:400 1rem/1.45 var(--world-serif);font-variant-numeric:tabular-nums;color:#dce9f9;white-space:nowrap;overflow-wrap:normal}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-size{grid-area:bar;background:#172c4b;border-radius:1px;height:6px;margin:3px 0 2px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-size span{background:#acbfe5;border-radius:1px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>p:not(.note){grid-area:context;color:#d2deed;margin:2px 0 0;line-height:1.68}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>.note{grid-area:mission;font-size:.8rem;color:#b9cbe4;margin:0;line-height:1.6}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-reference{border-top:1px solid var(--world-rule);padding:11px 0;gap:5px 15px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-guide{border-block:1px solid var(--world-rule);background:linear-gradient(105deg,#293f643d,transparent 92%);padding:12px 14px;margin:10px 0 17px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-legend{gap:7px 14px;font-size:.81rem;color:#cad7e8}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card{border-top:1px solid #b0c7e279;padding:13px 2px 10px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card header{align-items:center;gap:6px 14px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card header h3{font-size:1.7rem;margin:0;color:var(--world-paper)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-evidence{border-radius:2px;font-size:.76rem;padding:4px 8px;background:#23455930}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-evidence.contested{background:#67543c20;border-color:#c8b19a80;color:#e2c3a5}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-profile{background:radial-gradient(ellipse at 20% 10%,#315d8d27,transparent 85%);border:0;border-block:1px solid var(--world-rule);border-radius:0;padding:10px 6px;margin:10px 0 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-profile .ocean-model-title{color:#c4d6ec;font-size:.81rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-column{border-radius:2px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-layer{font-size:.83rem;min-height:44px;padding:7px 9px;line-height:1.45}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card h4{font-size:.94rem;font-weight:600;color:#b6d7ee;margin:6px 0 1px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-references{border-color:var(--world-rule);gap:3px 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds :is(.ocean-titan-note,.ocean-conclusion){border-block:1px solid var(--world-rule);background:linear-gradient(112deg,#30496b33,transparent 93%);padding:15px 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-titan-facts{gap:0;border-block:1px solid var(--world-rule);padding:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-titan-facts>div{border:0;border-right:1px solid var(--world-rule);background:none;border-radius:0;padding:12px 10px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-titan-facts>div:nth-child(even){border-right:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-titan-facts strong{font:400 1.52rem/1.2 var(--world-serif);color:#e2eafa;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-missions .grid{gap:18px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-mission{border-top:1px solid var(--world-rule);padding:13px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-layout{gap:clamp(20px,3vw,44px);align-items:center;border-block:1px solid var(--world-rule);margin:12px 0;padding:10px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-figure{background:radial-gradient(ellipse at 49% 45%,#8a59403a,transparent 68%);border:0;padding:5px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-figure svg{width:100%;height:auto;max-height:none;display:block}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-figure figcaption{font-size:.78rem;line-height:1.55;color:#bacce3;max-width:62ch}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-layer-key li{border-color:var(--world-rule);color:#c6d6e9;padding-bottom:8px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-layer-key li::before{background:#172b4d;border-color:#c1b395a0;color:#eedab4}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-layer-key li strong{color:#e1e8f9}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts{border:0;border-block:1px solid var(--world-rule);background:none;border-radius:0;margin:13px 0 23px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts>div{padding:12px;border-color:var(--world-rule);color:#bdd0e7}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts strong{color:#dfd0a9;font:400 clamp(1.65rem,3vw,2.45rem)/1.24 var(--world-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts strong small{color:#c6d6e7;font-size:.85rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather :is(.sun-phenomena,.sun-missions){gap:22px;margin:8px 0 16px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather :is(.sun-phenomena,.sun-missions) .card{border-top:1px solid var(--world-rule);padding:12px 2px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-tag{border-color:#b6b9d08c;color:#d7d5df;border-radius:2px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-lab{border-block:1px solid #a3c0e183;background:linear-gradient(115deg,#213e6563,transparent 94%);border-radius:0;padding:16px 18px;margin:16px 0 22px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-control label{font-size:.86rem;color:#c9d9ed}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-control input{accent-color:#b4d0ee}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-actions button{border-radius:2px;border-color:#8eb7df6b;background:#1b385b8c;color:#d3e1f3;font-size:.83rem;min-height:43px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-actions button[aria-pressed=true]{background:#c1d8ee;color:#142b47;border-color:#bad7f0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results{gap:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 12px;border-block:1px solid var(--world-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results>div{border:0;border-right:1px solid var(--world-rule);border-radius:0;background:none;padding:10px 13px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results>div:last-child{border-right:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results strong{font:400 clamp(1.3rem,2.7vw,1.85rem)/1.35 var(--world-serif);color:#dceafd;white-space:nowrap}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-chart{border:0;border-block:1px solid var(--world-rule);border-radius:0;background:linear-gradient(90deg,#10274565,#263d6234);padding:12px 10px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-track{border:1px solid #7d9ec55a;border-radius:1px;background:repeating-linear-gradient(90deg,#769ac335 0 1px,transparent 1px 25%),#183152}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-bar{border-radius:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-reference summary{color:#c0d8f3;font-size:.85rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .table-wrap{overflow-x:auto;max-width:100%;scrollbar-color:#81a5ca #132841}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .table-wrap table{min-width:0;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .table-wrap th,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .table-wrap td{border-color:var(--world-rule);padding:8px 10px;color:#cfdeef;font-size:.84rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .table-wrap thead{background:#32567966}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-earth{border-top:1px solid var(--world-rule);padding:13px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) footer.shell{border-color:var(--world-rule);margin-top:30px;padding:16px 0 25px;color:var(--world-muted);gap:8px 18px;font-size:.78rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) footer a{color:#bcd4ee}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) :focus-visible{outline:2px solid #bbdbf9;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) :is(a,button){transition:background .18s,color .18s,border-color .18s}}
+@media(prefers-reduced-motion:reduce){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .sun-log-bar{transition:none}}
+@media(max-width:920px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .shell{width:calc(100% - 48px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds>.grid.thirds{gap:0 16px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact{grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:3px 10px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card{grid-template-columns:minmax(170px,.75fr) minmax(0,1fr);column-gap:18px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-grid{gap:14px 22px}
+}
+@media(max-width:650px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .shell{width:calc(100% - 32px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-header{padding:8px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px;padding:3px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav a{min-height:35px;font-size:.79rem;white-space:nowrap}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-crumb{margin:6px 0 3px;font-size:.74rem;gap:0 6px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-crumb a{min-height:33px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main :is(.atlas-section,.atlas-page-heading){padding:6px 0 9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) :is(.section-head,.atlas-page-heading){margin:0 0 8px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main h1{font-size:2.38rem;line-height:1.15;margin:4px 0 7px}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) main h1{font-size:1.98rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-page-heading p{font-size:.87rem;line-height:1.57;margin:5px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .atlas-quiet a{font-size:.79rem;min-height:38px;padding:5px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds>.grid.thirds{grid-template-columns:minmax(0,1fr);gap:0;margin:8px 0 13px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact{grid-template-columns:minmax(0,95px) minmax(0,1fr);gap:3px 10px;padding:11px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact p{font-size:.85rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact h3{font-size:1.36rem}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact h3{font-size:1.21rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .moon-panel{grid-template-columns:1fr;gap:12px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites>.filter{gap:5px;padding:6px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .filter button{font-size:.77rem;min-height:39px;padding:6px 9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"group" "name" "values" "bar" "context" "mission";row-gap:3px;padding:11px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>h3{font-size:1.5rem}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>h3{font-size:1.25rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-data{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:2px 7px;font-size:.76rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .moon-data strong{font-size:.97rem;white-space:nowrap}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>p:not(.note){font-size:.85rem;line-height:1.58}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #satellites .satellite-card>.note{font-size:.76rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-guide{padding:9px 7px;margin:8px 0 12px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-grid{grid-template-columns:1fr;gap:15px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card header h3{font-size:1.56rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-legend{font-size:.75rem;gap:5px 9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card .ocean-layer{min-height:41px;font-size:.79rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-missions .grid{grid-template-columns:1fr;gap:12px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-card p{font-size:.86rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-titan-note{padding:12px 5px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #ocean-worlds .ocean-titan-facts strong{font-size:1.26rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-layout{gap:8px;padding:6px 0;margin:8px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-figure{padding:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-layer-key{padding:9px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts{margin:9px 0 14px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts>div{padding:9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-facts strong{font-size:1.62rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather :is(.sun-phenomena,.sun-missions){gap:12px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-lab{padding:10px 5px;margin:11px 0 17px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-actions button{font-size:.73rem;padding:6px 9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results{grid-template-columns:1fr}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 11px;border:0;border-bottom:1px solid var(--world-rule);padding:9px 7px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results>div:last-child{border-bottom:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-results strong{font-size:1.25rem;text-align:right}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather #sun-hours{grid-column:2;text-align:right}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-chart{padding:9px 5px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-axis{margin-left:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-row{grid-template-columns:1fr;gap:2px;min-height:0;margin:6px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-track{height:12px}
+}
+@media(max-width:350px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav a{font-size:.74rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact{grid-template-columns:minmax(0,84px) minmax(0,1fr)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-actions button{padding-inline:6px}}
