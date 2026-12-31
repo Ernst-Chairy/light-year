@@ -1,0 +1,47 @@
+name: Power BI viewport checks
+# Dedicated Power BI course only; never publish.
+on:
+  pull_request:
+    paths:
+      - learn/power-bi/**
+      - scripts/test_powerbi_view.py
+      - .github/workflows/powerbi-preview.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore CJK font cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/fonts/light-year-ci
+          key: ${{ runner.os }}-noto-cjk-sc-otf-sans2.004-serif2.003-v2
+      - name: Prepare verified Chinese review fonts (no apt mirror)
+        shell: bash
+        run: |
+          font_dir="$HOME/.local/share/fonts/light-year-ci"
+          mkdir -p "$font_dir"
+          cd "$font_dir"
+          if ! test -s sans.otf || ! test -s serif.otf; then
+            curl -fsSL --connect-timeout 8 --max-time 45 --retry 1 https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf -o sans.otf & p1=$!
+            curl -fsSL --connect-timeout 8 --max-time 45 --retry 1 https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.003/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf -o serif.otf & p2=$!
+            wait "$p1"
+            wait "$p2"
+          fi
+          printf '%s\n' '2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b  sans.otf' '2a2eae2628df83556c54018c41e20fa532c1b862c5256ae8b3f23feb918d12ca  serif.otf' | sha256sum -c -
+          fc-cache -f "$font_dir"
+          fc-match -f '%{family}\n' "Noto Sans CJK SC"
+      - run: python -m pip install playwright==1.51.0
+      - run: python scripts/test_powerbi_view.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: powerbi-views
+          path: /tmp/powerbi-views/
+          retention-days: 3

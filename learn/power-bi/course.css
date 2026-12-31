@@ -21,3 +21,122 @@
 .bi-main .table-wrap table{min-width:540px}
 @media(max-width:650px){.bi-main .bi-model{grid-template-columns:1fr;gap:.4rem}.bi-arrow{font-size:.9rem}.bi-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.bi-metrics>div{padding:.7rem}.bi-main .formula,.bi-main .formula code{white-space:pre-wrap;overflow-wrap:anywhere}body[data-section=powerbi] .ly-mast nav{min-width:0;max-width:100%;gap:0 .8rem}body[data-section=powerbi] .ly-mast nav a{overflow-wrap:anywhere;min-width:0}.bi-chart{padding:.75rem}.bi-task{grid-template-columns:1rem minmax(0,1fr) 3.8rem;gap:.25rem .4rem}}
 .bi-main .delayed-row td:last-child{color:#f2b6a2;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+
+/* Business-intelligence study ledger: cool moonlit ink, actual data and clear marks. */
+body[data-section=powerbi]{
+ --bi-rule:#a1b6d543;--bi-cream:#e7dbc7;
+ isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 88% 5%,#356c7841 0,transparent 48rem),
+ radial-gradient(ellipse at 7% 68%,#4156793a 0,transparent 52rem),
+ linear-gradient(151deg,#0b142b 0%,#142641 51%,#0d1931 100%)!important;
+}
+body[data-section=powerbi]::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 86% 0%,#8bc4c41d 0,transparent 43%),radial-gradient(ellipse at 4% 70%,#b8a37c16,transparent 50%);
+}
+body[data-section=powerbi] .bi-main{max-width:1010px}
+body[data-section=powerbi] .excel-title h1{font:400 clamp(2rem,4.5vw,3.35rem)/1.2 var(--ly-display),Georgia,serif;color:#ecdfc9}
+body[data-section=powerbi] .excel-title h1:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:400}
+body[data-section=powerbi] .excel-title>p:not(.kicker){color:#cbd8e9}
+body[data-section=powerbi] .sheet{
+ background:transparent;border:0;border-top:1px solid var(--bi-rule);border-radius:0;
+ padding:clamp(1rem,2.5vw,1.7rem) 0;margin:1rem 0;
+}
+body[data-section=powerbi] .sheet>h2{
+ color:var(--bi-cream);font:400 clamp(1.35rem,2.5vw,1.85rem)/1.45 var(--ly-display),Georgia,"Noto Serif CJK SC",serif
+}
+body[data-section=powerbi] .sheet>h2:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
+body[data-section=powerbi] .sheet p{color:#cfdaeb;line-height:1.8;max-width:83ch}
+body[data-section=powerbi] .sql-facts,body[data-section=powerbi] .bi-metrics{
+ gap:0;border-top:1px solid var(--bi-rule);border-bottom:1px solid var(--bi-rule);
+}
+body[data-section=powerbi] .sql-facts>div,body[data-section=powerbi] .bi-metrics>div{
+ background:linear-gradient(150deg,#38546925,transparent);border:0;border-right:1px solid var(--bi-rule);
+ border-radius:0;padding:.85rem 1.1rem;min-width:0;
+}
+body[data-section=powerbi] .sql-facts>div:last-child,body[data-section=powerbi] .bi-metrics>div:nth-child(3n){border-right:0}
+body[data-section=powerbi] .bi-metrics>div:nth-child(-n+3){border-bottom:1px solid var(--bi-rule)}
+body[data-section=powerbi] .sql-facts strong,body[data-section=powerbi] .bi-metrics strong{
+ color:#cde4e7;font-size:clamp(1.3rem,3vw,2rem);font-weight:600;font-variant-numeric:tabular-nums;
+ white-space:nowrap;line-height:1.2
+}
+body[data-section=powerbi] .bi-metrics>div:nth-child(4) strong{color:#e9bc9d}
+body[data-section=powerbi] .sql-facts span,body[data-section=powerbi] .bi-metrics span{color:#cbd6e6;line-height:1.5;font-size:.82rem}
+body[data-section=powerbi] .sql-lessons{display:block;border-top:1px solid var(--bi-rule)}
+body[data-section=powerbi] .sql-lessons .route-card{
+ display:grid;grid-template-columns:105px minmax(140px,1fr) minmax(170px,1.5fr) auto;
+ gap:5px 16px;align-items:center;border:0;border-bottom:1px solid var(--bi-rule);padding:16px 2px;
+}
+body[data-section=powerbi] .route-card>.kicker{grid-column:1;color:#aeced4;font-size:.72rem;margin:0}
+body[data-section=powerbi] .route-card>h3{
+ grid-column:2;color:var(--bi-cream);font:400 1.3rem/1.45 var(--ly-display),Georgia,"Noto Serif CJK SC",serif;margin:0;
+}
+body[data-section=powerbi] .route-card>h3:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
+body[data-section=powerbi] .route-card>p:not(.kicker){grid-column:3;margin:0;font-size:.93rem;line-height:1.6}
+body[data-section=powerbi] .sql-lessons .route-card>a{
+ grid-column:4;justify-self:start;background:transparent;color:#cbe1e4;border:0;border-bottom:1px solid #a4c5cc70;
+ border-radius:0;padding:.35rem 0;margin:0;min-height:40px;white-space:nowrap
+}
+body[data-section=powerbi] .sql-lessons .route-card>a:hover{background:none;color:#efe0bd}
+body[data-section=powerbi] .bi-model>div:not(.bi-arrow){
+ border-radius:3px;background:linear-gradient(150deg,#29476275,#162b464a);border-color:var(--bi-rule)
+}
+body[data-section=powerbi] .bi-model strong{color:#dde9e6;font-size:1.18rem;overflow-wrap:anywhere}
+body[data-section=powerbi] .bi-model span{color:#c5d8e8}
+body[data-section=powerbi] .bi-arrow{color:#c7d9ba}
+body[data-section=powerbi] .sheet details{
+ background:linear-gradient(95deg,#344b6544,#1b304b45,transparent);border:0;border-top:1px solid #a2bfd452;border-bottom:1px solid #a2bfd431;border-radius:0;padding:.5rem .75rem
+}
+body[data-section=powerbi] .sheet summary{color:#d2e3e6;font-weight:500;min-height:44px}
+body[data-section=powerbi] .bi-main .sheet pre.formula,body[data-section=powerbi] .bi-main .sheet pre.formula code{
+ white-space:pre;overflow-wrap:normal;word-break:normal;tab-size:4;
+}
+body[data-section=powerbi] .bi-main .sheet pre.formula{
+ max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;
+ border:0;border-left:2px solid #95c7c57c;border-radius:0;background:linear-gradient(90deg,#162e476e,#192f495e);
+ color:#e0ebf2;font:500 clamp(.87rem,1.4vw,1rem)/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;
+ scrollbar-color:#8caac1 #192e48;
+}
+body[data-section=powerbi] .bi-main .sheet pre.formula code{font:inherit;color:inherit}
+body[data-section=powerbi] .table-wrap{border-color:var(--bi-rule);border-radius:3px;background:#26394c43;scrollbar-color:#88a4bd #192d47;overscroll-behavior-x:contain}
+body[data-section=powerbi] .table-wrap th{background:#293f5c99;color:#e0edf4}
+body[data-section=powerbi] .table-wrap td{color:#dce6f2}
+body[data-section=powerbi] .table-wrap tr:nth-child(even) td{background:#38547029}
+body[data-section=powerbi] .table-wrap th,body[data-section=powerbi] .table-wrap td{border-color:#a8c1df29}
+body[data-section=powerbi] .table-wrap caption{background:#223d569a;color:#dbe7ed}
+body[data-section=powerbi] .bi-label{color:#dce5ed}
+body[data-section=powerbi] #status{border-radius:4px;background:#1f3850a1;color:#e7eef6;border-color:#91b5c681}
+body[data-section=powerbi] .bi-chart{
+ background:linear-gradient(150deg,#213a5270,#15294161);border:1px solid var(--bi-rule);border-radius:3px
+}
+body[data-section=powerbi] .bi-chart figcaption{color:#e3eaf0;font-weight:500}
+body[data-section=powerbi] .bi-legend{color:#cbdbe7}
+body[data-section=powerbi] .bi-value{white-space:nowrap;color:#e3ebf3}
+body[data-section=powerbi] .bi-track{background:#40597165}
+body[data-section=powerbi] .bi-chart .bi-track.forecast i,body[data-section=powerbi] .bi-legend .forecast-key::before{background:#8bc9ba}
+body[data-section=powerbi] .bi-chart .bi-track.budget i,body[data-section=powerbi] .bi-legend span:not(.forecast-key)::before{background:#92b7db}
+@media(max-width:650px){
+ body[data-section=powerbi] .excel-title h1{font-size:clamp(1.85rem,7vw,2.55rem)}
+ body[data-section=powerbi] .sheet{padding:1rem 0}
+ body[data-section=powerbi] .sheet p{line-height:1.75}
+ body[data-section=powerbi] .sql-facts>div,body[data-section=powerbi] .bi-metrics>div{padding:.6rem .55rem}
+ body[data-section=powerbi] .sql-facts strong,body[data-section=powerbi] .bi-metrics strong{font-size:clamp(1.1rem,5vw,1.5rem)}
+ body[data-section=powerbi] .sql-facts span,body[data-section=powerbi] .bi-metrics span{font-size:.76rem}
+ body[data-section=powerbi] .bi-metrics>div{border-right:0;border-bottom:1px solid var(--bi-rule)}
+ body[data-section=powerbi] .bi-metrics>div:nth-child(odd){border-right:1px solid var(--bi-rule)}
+ body[data-section=powerbi] .bi-metrics>div:nth-last-child(-n+2){border-bottom:0}
+ body[data-section=powerbi] .sql-lessons .route-card{grid-template-columns:67px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 9px;padding:12px 2px}
+ body[data-section=powerbi] .route-card>.kicker{grid-row:1/3;font-size:.65rem;align-self:start}
+ body[data-section=powerbi] .route-card>h3{grid-column:2;grid-row:1;font-size:1.1rem}
+ body[data-section=powerbi] .route-card>p:not(.kicker){grid-column:2;grid-row:2;font-size:.85rem}
+ body[data-section=powerbi] .sql-lessons .route-card>a{grid-column:3;grid-row:1/3;font-size:.78rem;min-height:36px}
+ body[data-section=powerbi] .bi-main .sheet pre.formula{font-size:.86rem;padding:.65rem .5rem}
+ body[data-section=powerbi] .bi-chart{padding:.7rem}
+ body[data-section=powerbi] .bi-legend{gap:.5rem .8rem;font-size:.78rem}
+}
+@media(max-width:355px){
+ body[data-section=powerbi] .sql-lessons .route-card{grid-template-columns:56px minmax(0,1fr)}
+ body[data-section=powerbi] .sql-lessons .route-card>a{grid-column:2;grid-row:3}
+ body[data-section=powerbi] .route-card>.kicker{grid-row:1/4}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=powerbi] *,body[data-section=powerbi] *::before,body[data-section=powerbi] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
