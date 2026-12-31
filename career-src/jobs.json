@@ -3422,5 +3422,57 @@
       "Project reporting",
       "Office"
     ]
+  },
+  {
+    "id": "smic-finance-zhangjiang-j13255-2027",
+    "company": [
+      "中芯国际",
+      "SMIC"
+    ],
+    "title": [
+      "财务—张江（2027届校招）",
+      "Finance — Zhangjiang (2027 graduate recruitment)"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2027-01-01T02:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "未披露具体职位截止日；毕业区间并非投递期限",
+      "No individual closing date stated; the graduation window is not an application deadline"
+    ],
+    "location": [
+      "上海张江；国内财务支持，未承诺外派",
+      "Zhangjiang, Shanghai; domestic finance support, no overseas posting specified"
+    ],
+    "degree": [
+      "2027届本科或硕士；国内院校毕业时间2027.01.01–2027.12.31（校招公告）",
+      "2027 bachelor’s or master’s graduates; domestic graduation window 1 Jan–31 Dec 2027 (campaign announcement)"
+    ],
+    "work": [
+      "参与总账、成本与资金结算、财务分析，编制和复核合并及单体报表，分析制造成本和资本性支出，进行预算编制及预实分析，为业务部门提供财务支持。",
+      "Support general ledger, manufacturing cost accounting, settlements and financial analysis; prepare and review entity and consolidated statements, analyse capital expenditure and budget variances, and advise business teams."
+    ],
+    "requirements": [
+      "经济学院或管理学院财经类、信息系统相关专业；CPA持证优先，非必需；需理解中国会计准则或国际财务报告准则及财务办公软件。职位未列语言证书要求。",
+      "Finance or economics-related disciplines in economics or management schools, or related information systems majors; CPA preferred, not mandatory. Knowledge of Chinese accounting standards or IFRS and accounting and office software. No language certificate specified."
+    ],
+    "caveat": [
+      "本岗是制造企业财务支持，非海外项目或驻外岗；专业筛选及剩余名额需雇主确认。",
+      "Manufacturing finance support rather than an overseas project or expatriate assignment; confirm major classification and remaining positions with the employer."
+    ],
+    "url": "https://smics.zhiye.com/campusxq?jc=2&jobId=390852446&p=1%5E-1%2C3%5E-1",
+    "evidence": "https://career.nankai.edu.cn/recruitment/content/type/2/id/6070.html",
+    "evidence_note": [
+      "1月1日雇主具体页面显示2027届校招、上海、本科或硕士及“我要申请”入口；南开大学刊载的雇主校招简章提供毕业区间。",
+      "On 1 January the employer’s individual 2027 vacancy displayed Shanghai, bachelor’s/master’s eligibility and an application entry; the employer’s campus notice hosted by Nankai University provides the graduation window."
+    ],
+    "skills": [
+      "Financial accounting",
+      "Financial analysis",
+      "Budget analysis",
+      "Cost management",
+      "IFRS"
+    ]
   }
 ]
