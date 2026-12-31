@@ -36,7 +36,7 @@ def shell(path,z,e,lead,body):
         nav=[(BASE,'总览','Overview')]+[(BASE+k,zh,en) for k,zh,en in rooms],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('/learn/career-roadmap/week-4/','第四周学习路线','Week 4 pathway'),('/learn/python/','Python 对照课','Python practice')],
         body='<div class="excel-title"><p class="kicker">BUSINESS INTELLIGENCE / POWER BI</p>'+b('h1',z,e)+p(*lead)+'</div>'+body,
-        styles=('/learn/python/course.css','/learn/power-bi/course.css'),scripts=('/learn/power-bi/course.js',))
+        styles=('/learn/python/course.css','/home/learn-sky.css','/learn/power-bi/course.css?v=library-2'),scripts=('/learn/power-bi/course.js?v=library-2',))
 def link(k,z,e):return a(BASE+k,z,e,' class="primary"')
 def nextpage(k,z,e):return '<nav class="excel-pager">'+a(BASE,'← 总览','← Overview',' class="secondary"')+link(k,z,e)+'</nav>'
 def checked(z,e,answer):return '<details>'+b('summary',z,e)+answer+'</details>'
