@@ -31,12 +31,13 @@ def run():
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
                     pathway=name in ("project","management","bi","finance")
-                    if pathway:
+                    if name in PAGES:
                         page.wait_for_function("document.body.classList.contains('voyage-enhanced')")
                         assert page.locator("#voyage-nav a").all_text_contents()==(["Radar","Paths","Cases"] if lang=="en" else ["雷达","航线","案例"])
                         assert page.locator("#voyage-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/career/jobs/","/career/#paths","/career/#cases"]
                         assert page.locator(".voyage-footer a").count()==0 and "Isaac Cheney" in page.locator(".voyage-footer").inner_text()
-                        assert page.locator(".voyage-utility a[href='/career/#evidence']").count()==1
+                        if name=="evidence":assert page.locator(".voyage-utility a[href='https://learn.light-year.space/']").count()==1
+                        else:assert page.locator(".voyage-utility a[href='/career/#evidence']").count()==1
                         sky=page.locator(".voyage-stage")
                         assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
                         assert page.locator(".voyage-scene").evaluate("e=>getComputedStyle(e).backgroundImage.includes('/career/media/career-night-lighthouse.webp')")
@@ -100,7 +101,41 @@ def run():
                             toggle.press("Enter");assert toggle.get_attribute("aria-pressed")=="false"
                             page.emulate_media(reduced_motion="reduce");toggle.wait_for(state="hidden")
                         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    if not pathway and width in (390,820,1440):
+                        fixed=sky.bounding_box()
+                        page.locator(".lab-form,.lab-work").first.scroll_into_view_if_needed()
+                        page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                        assert sky.bounding_box()==fixed
+                        page.screenshot(path=str(OUT/f"desk-{name}-workbench-{lang}-{width}.png"),animations="disabled")
+                        if (name,width,lang) in (("rollout",1440,"en"),("evidence",390,"zh-CN")):
+                            page.emulate_media(reduced_motion="no-preference")
+                            toggle=page.locator("#voyage-motion");toggle.wait_for(state="visible")
+                            page.evaluate("window.scrollTo({top:Math.max(0,document.querySelector('.lab-form,.lab-work').getBoundingClientRect().top+scrollY-150),behavior:'instant'})")
+                            page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                            fixed=sky.bounding_box()
+                            layers=page.locator(".voyage-water,.voyage-reflection,.voyage-beam")
+                            phase=layers.evaluate_all("es=>es.map(e=>[getComputedStyle(e).transform,getComputedStyle(e).opacity])")
+                            a=page.screenshot(path=str(OUT/f"desk-case-motion-{lang}-{width}-a.png"))
+                            page.wait_for_timeout(5200)
+                            b=page.screenshot(path=str(OUT/f"desk-case-motion-{lang}-{width}-b.png"))
+                            changed=page.evaluate("""async ([a,b])=>{
+                                const read=async data=>{const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data};
+                                const [p,q]=await Promise.all([read(a),read(b)]);let n=0;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2])>18)n++;return n/(p.length/4);
+                            }""",[base64.b64encode(a).decode(),base64.b64encode(b).decode()])
+                            assert changed>.018,(lang,width,changed)
+                            after=layers.evaluate_all("es=>es.map(e=>[getComputedStyle(e).transform,getComputedStyle(e).opacity])")
+                            assert all(x!=y for x,y in zip(phase,after)) and sky.bounding_box()==fixed
+                            print(f"Career case/evidence sea actual 5.2s pixel change {lang} {width}: {changed:.1%}",flush=True)
+                            page.mouse.click(3,200);assert page.locator(".voyage-spark").count()>=1
+                            toggle.press("Enter");assert toggle.get_attribute("aria-pressed")=="true"
+                            assert layers.evaluate_all("es=>es.every(e=>getComputedStyle(e).animationPlayState==='paused')")
+                            toggle.press("Enter");assert toggle.get_attribute("aria-pressed")=="false"
+                            page.emulate_media(reduced_motion="reduce");toggle.wait_for(state="hidden")
+                        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                     if name=="evidence":
+                        storage=page.evaluate("Object.keys(localStorage).sort()")
+                        session=page.evaluate("JSON.stringify(sessionStorage)")
+                        assert page.locator("input:not([type=checkbox]),textarea,input[type=file]").count()==0
                         assert page.locator("#count").inner_text()=="0 / 4"
                         assert page.locator("#checks input").count()==4
                         for route_name in ("project","management","bi","finance"):
@@ -109,6 +144,8 @@ def run():
                             page.locator("#checks input").nth(0).check()
                             assert page.locator("#count").inner_text()=="1 / 4"
                             assert page.locator("#progress").evaluate("e=>e.value===1 && e.max===4")
+                            assert page.evaluate("Object.keys(localStorage).sort()")==storage
+                            assert page.evaluate("JSON.stringify(sessionStorage)")==session
                         if width in (390,820,1440):
                             page.locator(".lab-work").scroll_into_view_if_needed()
                             page.screenshot(path=str(OUT/f"desk-evidence-checked-{lang}-{width}.png"),animations="disabled")
@@ -122,6 +159,8 @@ def run():
                         page.locator("#clear").click()
                         assert page.locator("#count").inner_text()=="0 / 4"
                         assert page.locator("#checks input:checked").count()==0
+                        assert set(page.evaluate("Object.keys(localStorage)"))-set(storage)<= {"light-year.language"}
+                        assert page.evaluate("JSON.stringify(sessionStorage)")==session
                         page.locator("#checks input").first.check()
                         page.reload(wait_until="domcontentloaded")
                         assert page.locator("#count").inner_text()=="0 / 4"
@@ -154,10 +193,15 @@ def run():
                                 page.locator(selector).select_option(v)
                                 result=page.locator(output).inner_text()
                                 assert all(n in result for n in numbers),(v,result,numbers)
+                                if width==390 and lang=="zh-CN" and v in ("hold","95"):
+                                    page.locator(".lab-form").scroll_into_view_if_needed()
+                                    page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+                                    page.screenshot(path=str(OUT/f"desk-{name}-{v}-{lang}-{width}.png"),animations="disabled")
                             page.locator(selector).select_option(selected)
                             result=page.locator(output).inner_text()
                             if width in (390,820,1440):
                                 page.locator(".lab-form").scroll_into_view_if_needed()
+                                page.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
                                 page.screenshot(path=str(OUT/f"desk-{name}-decision-{lang}-{width}.png"),animations="disabled")
                             page.locator(".lab-form button[type=reset]").click()
                             assert page.locator(selector).input_value()==default
@@ -175,5 +219,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; four pathways unified mast and genuine fixed sea motion.")
+    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; all four pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
 if __name__=="__main__":run()
