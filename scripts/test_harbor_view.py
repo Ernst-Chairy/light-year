@@ -29,7 +29,7 @@ def run():
                 page.wait_for_function('document.documentElement.lang === '+repr(lang))
                 page.evaluate('document.fonts.ready')
                 assert page.locator('h1').is_visible()
-                assert page.locator('header nav a').count()==0 or page.locator('.lab-links a').count()==4
+                assert page.locator('.lab-links a').count()==4
                 assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--harbor-paper').trim()")=='#e8e5e2'
                 assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
                 assert page.locator('.port-scene').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/lab/art/harbor.webp') && getComputedStyle(e).backgroundSize.includes('cover')")
@@ -78,6 +78,7 @@ def run():
                 page.locator('#confirm button[value="no"]').click()
                 assert page.locator('#history details').count()==12
                 page.locator('#reset').click();page.locator('#confirm button[value="yes"]').click()
+                page.wait_for_function("document.querySelector('#coins').textContent==='34' && document.querySelectorAll('#history details').length===0")
                 assert page.locator('#coins').inner_text()=='34'
                 assert page.locator('#history details').count()==0
                 assert page.locator('[data-passport] b').inner_text()=='1/3'
