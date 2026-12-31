@@ -3261,5 +3261,58 @@
       "ERP",
       "Business partnering"
     ]
+  },
+  {
+    "id": "lilly-china-finance-trainee-r91657",
+    "company": [
+      "礼来中国",
+      "Eli Lilly China"
+    ],
+    "title": [
+      "2027校园招聘—财务管培生",
+      "2027 Campus Program — Finance Trainee (R-91657)"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2027-01-01T00:47:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "原计划2026年12月发放录用通知；1月1日仍见投递入口，但是否受理新申请待核，未列单岗截止",
+      "Offers were scheduled for December 2026. Apply was still visible on 1 January, but acceptance of new applications is unconfirmed; no individual closing date shown"
+    ],
+    "location": [
+      "上海；国内财务轮岗，不承诺派驻海外",
+      "Shanghai; domestic finance rotations, no overseas posting promised"
+    ],
+    "degree": [
+      "2027届应届毕业生，全日制本科及以上，不限专业；未说明具体毕业月份",
+      "2027 fresh graduates with a full-time bachelor’s degree or above in any discipline; graduation months not specified"
+    ],
+    "work": [
+      "三年轮岗涵盖财务计划与分析、财务控制及内控等方向，参与实际业务项目，理解财务如何支持医药商业经营与发展。安排取决于业务需求与个人兴趣。",
+      "A three-year rotational programme covering financial planning and analysis, controllership and internal control, with business projects exploring how finance supports pharmaceutical commercial operations and development. Rotations depend on business needs and individual interests."
+    ],
+    "requirements": [
+      "良好沟通与英语流利表达、批判性思维、分析能力、快速学习及长期财务发展意愿；未列独立英语等级证书要求。",
+      "Strong communication and fluent English, critical thinking, analytical ability, learning agility and motivation to pursue finance long term. No separate language certificate is specified."
+    ],
+    "caveat": [
+      "职位页仍见Apply，但原招聘流程已排至12月录用，不能保证仍有名额或会受理新申请；请先确认补招、7月毕业入职安排及轮岗定岗。未承诺海外派驻。",
+      "Apply was still visible, but the original timetable had reached the December offer stage. Remaining openings or acceptance of new applications are not assured. Confirm any reopened intake, July graduation/start-date compatibility and rotation placement; no overseas assignment is promised."
+    ],
+    "url": "https://lilly.wd115.myworkdayjobs.com/cmp/job/china-shang-hai-/xmlname-2026-campus-program-lilly-finance-trainee_r-91657",
+    "evidence": "https://lilly.wd115.myworkdayjobs.com/cmp/job/china-shang-hai-/xmlname-2026-campus-program-lilly-finance-trainee_r-91657",
+    "evidence_note": [
+      "1月1日雇主Workday独立详情显示2027校招标题、R-91657、上海全职及Apply；URL仍保留旧的2026字段，页面保留9月至12月的招聘排期。未发起投递。",
+      "On 1 January the employer’s Workday detail displayed the 2027 campus title, requisition R-91657, full-time employment in Shanghai and Apply. The URL retains an old 2026 slug and the page retains the September-to-December timetable. No application was initiated."
+    ],
+    "skills": [
+      "Financial planning and analysis",
+      "Financial control",
+      "Internal control",
+      "Business analysis",
+      "English",
+      "Project work"
+    ]
   }
 ]
