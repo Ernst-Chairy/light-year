@@ -184,7 +184,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
     )
     series_styles = '\n<link rel="stylesheet" href="/blog/fusheng-series.css?v=2">' if section == "fusheng" and not article else ""
-    return f'''<!doctype html>
+    page = f'''<!doctype html>
 <html lang="{locale}">
 <head>
 <meta charset="utf-8">
@@ -219,6 +219,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 </div></footer>
 </body></html>
 '''
+    return observations_shell(page, listing=not article) if section == 'observations' else page
 
 def chronology_date(p):
     return p["date"] if p.get("series") else p.get("source_date", p["date"])
@@ -334,6 +335,15 @@ def journal_mast(page):
     page = page.replace('<nav aria-label="Navigation">', '<nav id="journal-navigation" aria-label="Navigation">', 1)
     page = page.replace('<button type="button" id="blog-language"', '<div class="journal-tools"><button type="button" id="blog-language"', 1)
     return page.replace('</button>\n</div></header>', '</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>\n</div></header>', 1)
+
+def observations_shell(page, *, listing=False):
+    """Keep the independent research journal's existing layout and shared mast."""
+    page = journal_mast(page.replace("/blog/blog.js?v=7", "/blog/blog.js?v=10").replace("/blog/observations-room.css?v=1", "/blog/observations-room.css?v=2"))
+    # Search status remains the sole real entry count; no duplicate statistic.
+    if listing:
+        page = re.sub(r'<div class="journal-count">.*?</div>', '', page, count=1)
+    page = page.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>', 1)
+    return page.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n', '', 1)
 
 def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     subtitle = subtitle or ("个人文章、阅读与学习记录，以及项目的回顾。", "Personal articles, reading and learning notes, and project retrospectives.")
@@ -476,6 +486,10 @@ def article(p, index=None, locale=None):
         if separator:
             if p.get("revision_pending"): prefix="旧版试写稿 · "+prefix
             heading = f'<span class="literary-prefix">{esc(prefix)}<span class="visually-hidden">｜</span></span><span class="literary-main-title">{esc(main_title)}</span>'
+    if (theme=="observations" and locale=="zh-CN" and p["url"]=="/2026/12/29/the-city-and-fifteen-minutes/"
+            and page_title=="城市的平均值，等车人的十五分钟"):
+        first, comma, second = page_title.partition("，")
+        heading = f'<span class="headline-phrase">{esc(first+comma)}</span><span class="headline-phrase">{esc(second)}</span>'
     art_caption = i18n(p["cover_caption_zh"], p["cover_caption_en"]) if p.get("cover_caption_zh") and p.get("cover_caption_en") else ""
     content = f'''<article class="journal-article" data-article-theme="{esc(theme)}" itemscope itemtype="https://schema.org/BlogPosting">
 {f'<a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>' if not p.get("series") else ""}
