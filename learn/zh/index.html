@@ -161,6 +161,57 @@ body[data-section="catalogue"][data-gateway="learn"] :is(a,summary,button):focus
  body[data-section="catalogue"][data-gateway="learn"] .available-courses .visual-mark{font-size:1.15rem}
 }
 @media(prefers-reduced-motion:reduce){body[data-section="catalogue"][data-gateway="learn"] *,body[data-section="catalogue"][data-gateway="learn"] *::before,body[data-section="catalogue"][data-gateway="learn"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Final night-room polish. Keep the original painting's final midnight
+   blue continuous with the shelves; tiny stars remain behind the type. */
+body[data-section="catalogue"][data-gateway="learn"]{
+  background:radial-gradient(ellipse at 7% 41%,#4d3e8422,transparent 44rem),
+    radial-gradient(ellipse at 92% 60%,#28558129,transparent 45rem),
+    radial-gradient(ellipse at 75% 90%,#8a60351c,transparent 39rem),
+    linear-gradient(166deg,#0a1936 0%,#0a1936 35%,#112440 64%,#0a1832 100%);
+}
+body[data-section="catalogue"][data-gateway="learn"]::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.45;
+  background:
+    radial-gradient(circle 1px at 18px 32px,#d4dbff86 0 .62px,transparent 1.45px),
+    radial-gradient(circle 1px at 91px 112px,#bbc9eb59 0 .55px,transparent 1.4px),
+    radial-gradient(circle 1px at 68px 15px,#d8c6b65a 0 .65px,transparent 1.5px),
+    radial-gradient(circle 1px at 132px 69px,#9bb9ec59 0 .45px,transparent 1.25px);
+  background-size:197px 233px,263px 179px,181px 307px,337px 251px;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{
+  background:linear-gradient(90deg,#071831bf 0%,#0a1a3a78 38%,transparent 72%),
+    linear-gradient(to top,#0a1936 0%,#0a1936e8 6%,#0a193640 19%,transparent 34%);
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf{
+  --shelf-tint:#7566aa35;
+  background:radial-gradient(ellipse at 12% 4%,var(--shelf-tint),transparent 77%),linear-gradient(140deg,#14264425,#0b193122);
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[data-shelf="disciplines"]{--shelf-tint:#427ba63b}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[data-shelf="practice"]{--shelf-tint:#ac794b32}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-books{align-content:start;align-items:start}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card.featured{
+  grid-column:auto;display:block;grid-template-columns:none;align-self:start;
+}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card.featured .course-visual{
+  width:57px;height:58px;min-height:58px;max-height:58px;align-self:center;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-motto{text-wrap:balance}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-motto{
+  max-width:23em;line-break:strict;word-break:normal;overflow-wrap:normal;text-wrap:balance;
+}
+@media(max-width:760px){
+  body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{
+    background:linear-gradient(90deg,#06162fba 0%,#0a1a3a75 51%,transparent 91%),
+      linear-gradient(to top,#0a1936 0%,#0a1936e8 6%,#0a193640 18%,transparent 33%);
+  }
+  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-motto{max-width:16.5em}
+}
+@media(max-width:375px){
+ body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card.featured .course-visual{
+   width:47px;height:53px;min-height:53px;max-height:53px;
+ }
+}
 </style></head>
 <body data-section="catalogue" data-gateway="learn">
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">跳到内容</a>

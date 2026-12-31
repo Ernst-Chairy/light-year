@@ -126,6 +126,14 @@ with sync_playwright() as p:
                         const glyphs=[...r.getClientRects()],g=m.parentElement.getBoundingClientRect();
                         return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
                     })"""),(width,lang,'wrapped book spine')
+                    assert page.locator('.course-visual').evaluate_all("es=>es.every(e=>Math.abs(e.getBoundingClientRect().height-(innerWidth<=375?53:58))<1)"),(width,lang,'nonuniform spine height')
+                    assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
+                    if lang=='zh':
+                        assert page.locator('.library-motto').evaluate("""e=>{
+                          const node=e.firstChild,chars=[...node.textContent],bounds=chars.map((c,i)=>{const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+1);return r.getBoundingClientRect()});
+                          const i=node.textContent.indexOf('自己'),y=bounds.at(-1).top,last=bounds.filter(r=>Math.abs(r.top-y)<1);
+                          return Math.abs(bounds[i].top-bounds[i+1].top)<1 && last.length>=4;
+                        }"""),(width,lang,'orphan quote or broken 自己')
                     if width<=900:
                         assert page.locator('#library-menu').is_visible() and page.locator('#library-nav').is_hidden()
                         page.locator('#library-menu').press('Enter')
@@ -141,6 +149,7 @@ with sync_playwright() as p:
                     first.locator('summary').press('Enter')
                     assert first.get_attribute('open') is not None
                     assert page.locator('.course-visual').first.evaluate("e=>getComputedStyle(e).transitionDuration==='0s'")
+                    page.evaluate('document.activeElement.blur()')
                     if width in (390,820,1440):
                         page.evaluate("window.scrollTo(0,0)")
                         page.screenshot(path=OUT/f'learn-{width}-{lang}.png',animations='disabled')
