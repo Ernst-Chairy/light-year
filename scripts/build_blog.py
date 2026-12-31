@@ -183,7 +183,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
         f'<a href="{href}"' + (' aria-current="page"' if active == section else '') +
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
     )
-    series_styles = '\n<link rel="stylesheet" href="/blog/fusheng-series.css?v=1">' if section == "fusheng" and not article else ""
+    series_styles = '\n<link rel="stylesheet" href="/blog/fusheng-series.css?v=2">' if section == "fusheng" and not article else ""
     return f'''<!doctype html>
 <html lang="{locale}">
 <head>
@@ -199,7 +199,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 {localized_links}<link rel="icon" type="image/svg+xml" href="/home/star.svg">
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
-<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}{series_styles}
+<link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=2">' if section=="fusheng" else ""}{series_styles}
 {'<link rel="stylesheet" id="journal-reader-style" href="/blog/journal-reader.css?v=1">' + chr(10) if reading_room else ""}{'<link rel="stylesheet" id="observations-room-style" href="/blog/observations-room.css?v=1">' + chr(10) if section == "observations" else ""}<script src="/blog/blog.js?v=7" defer></script>
 </head>
 <body class="blog-page{' journal-reader' if reading_room else ' observation-room' if section=='observations' else ''}"{locale_attrs}>

@@ -8,6 +8,10 @@ on:
       - blog/journal-room.css
       - blog/journal-reader.css
       - blog/observations-room.css
+      - blog/fusheng.css
+      - blog/fusheng-series.css
+      - blog/fusheng/index.html
+      - scripts/test_fusheng_view.py
       - blog/observations/index.html
       - scripts/test_observations_view.py
       - scripts/build_blog.py
@@ -49,6 +53,7 @@ jobs:
       - run: python scripts/test_journal_view.py
       - run: python scripts/test_journal_articles.py
       - run: python scripts/test_observations_view.py
+      - run: python scripts/test_fusheng_view.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
