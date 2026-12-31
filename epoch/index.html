@@ -300,6 +300,22 @@ body.epoch-home[data-gateway="epoch"] :focus-visible { outline:2px solid #e2b88f
   body.epoch-home[data-gateway="epoch"] .epoch-directory { --year-width:72px; }
   body.epoch-home[data-gateway="epoch"] #periods .epoch-era-tile>.eyebrow { font-size:.98rem; }
 }
+
+/* On phones retain the complete print, but size it like a folio plate
+   rather than a full poster so the first actual era is within the fold. */
+@media(max-width:520px){
+  body.epoch-home[data-gateway="epoch"] .epoch-cover-image {
+    width:min(100%,268px); justify-self:center;
+  }
+  body.epoch-home[data-gateway="epoch"] .epoch-cover-image figcaption {
+    font-size:.61rem; line-height:1.28; padding:3px 2px 1px;
+  }
+  body.epoch-home[data-gateway="epoch"] .epoch-gateway { gap:7px; padding-block:11px 12px; }
+  body.epoch-home[data-gateway="epoch"] .cover-identity { padding-bottom:5px; }
+  body.epoch-home[data-gateway="epoch"] #periods { padding-block:13px 15px; }
+  body.epoch-home[data-gateway="epoch"] #periods .root-lede { margin-bottom:8px; }
+  body.epoch-home[data-gateway="epoch"] .epoch-era-tile { padding-block:9px; row-gap:3px; }
+}
 </style></head>
 <body class="epoch-hierarchy epoch-home" data-section="history" data-gateway="epoch"><a class="skip" href="#main"><span data-en="Skip to content" data-zh="跳到正文">Skip to content</span></a>
 <header class="mast ly-mast"><a class="brand ly-brand" href="https://light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small>/ EPOCH</small></a><nav aria-label="Historical atlas"><a href="/epoch/" aria-current="page"><span data-en="Overview" data-zh="总览">Overview</span></a><a href="/epoch/chronicle/"><span data-en="Chronicle" data-zh="历史纪事">Chronicle</span></a><a href="/epoch/dossiers/"><span data-en="Dossiers" data-zh="专题档案">Dossiers</span></a><a href="/epoch/method/"><span data-en="Approach" data-zh="方法">Approach</span></a><a href="/epoch/sources/"><span data-en="Sources" data-zh="资料">Sources</span></a></nav><button id="language" type="button" aria-label="切换为中文">中</button></header>
