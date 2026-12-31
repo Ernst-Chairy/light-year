@@ -66,6 +66,50 @@ def check_home(page):
         page.fill("#query", query)
         suffix='' if page.locator("html").get_attribute("lang")=="en" else 'zh/'
         assert page.locator(f'#matches a[href="https://atlas.light-year.space/{suffix}"]').count() == 1
+    # Each of the ten actual Learn entries is searchable in either language,
+    # without inventing separate edition URLs for the shared course reader.
+    learn_queries = (
+        ("excel", "商业分析 Excel", "Excel for commercial analysis"),
+        ("sql", "SQL 经营分析实战", "SQL for business analysis"),
+        ("python", "Python 经营分析实战", "Python for business analysis"),
+        ("power-bi", "Power BI 经营分析实战", "Power BI for business analysis"),
+        ("project-management", "海外项目管理实战", "Managing an overseas rollout"),
+        ("market-entry", "东南亚市场进入：证据实验室", "Southeast Asian market entry: evidence lab"),
+        ("english", "自然英语", "English in practice"),
+        ("japanese", "日语入门", "Japanese foundations"),
+        ("career-roadmap", "四周求职技能路线", "Four weeks towards commercial competence"),
+    )
+    is_english = page.locator("html").get_attribute("lang") == "en"
+    for route, zh_title, en_title in learn_queries:
+        url = f"https://learn.light-year.space/{route}/"
+        target = (ROOT / "learn" / route / "index.html").read_text()
+        assert f'data-title-zh="{zh_title}"' in target and f'data-title-en="{en_title}"' in target
+        for query in (zh_title, en_title):
+            page.fill("#query", query)
+            link = page.locator(f'#matches a[href="{url}"]')
+            assert link.count() == 1, (query, url)
+            assert link.locator("span").inner_text().startswith(en_title if is_english else zh_title)
+    for query, route in (("Excel", "excel"), ("SQL", "sql"), ("Python", "python"),
+                         ("PowerBI", "power-bi"), ("项目管理", "project-management"),
+                         ("市场进入", "market-entry"), ("English", "english"),
+                         ("日语", "japanese"), ("学习路线", "career-roadmap"),
+                         ("非寿险", "non-life")):
+        page.fill("#query", query)
+        assert page.locator(f'#matches a[href="https://learn.light-year.space/{route}/"]').count() == 1
+    page.fill("#query", "Excel")
+    search_edition = "en" if is_english else "zh"
+    page.screenshot(path=OUT / f"home-search-excel-390-{search_edition}.png", animations="disabled")
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.fill("#query", "项目管理")
+    page.screenshot(path=OUT / f"home-search-project-management-1440-{search_edition}.png", animations="disabled")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.fill("#query", "Excel for commercial analysis")
+    page.keyboard.press("ArrowDown")
+    assert page.locator('#matches a[href="https://learn.light-year.space/excel/"]').evaluate("a=>document.activeElement===a")
+    page.keyboard.press("ArrowUp")
+    assert page.locator("#query").evaluate("e=>document.activeElement===e")
+    page.fill("#query", "Hello World")
+    assert page.locator('#matches a[href="https://journal.light-year.space/2025/03/12/hello-world/"]').count() == 1
     page.fill("#query", "浮生录")
     assert page.locator("#matches a").count()
     page.keyboard.press("Escape")
