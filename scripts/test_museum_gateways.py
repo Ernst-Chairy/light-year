@@ -19,6 +19,8 @@ def serve(route):
         path = f'/{ROUTES[host]}{path}'
     elif host=='learn' and path.split('/')[1] in ('non-life','japanese','english','excel','project-management','sql','python','power-bi','career-roadmap','market-entry'):
         path = '/learn'+path
+    elif host=='career' and path.split('/')[1] in ('jobs','paths','cases','evidence'):
+        path='/career'+path
     if path.endswith('/'):
         path += 'index.html'
     file = (ROOT / path.lstrip('/')).resolve()
@@ -30,7 +32,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome')
     OUT.mkdir(parents=True,exist_ok=True)
     scope=os.getenv('MUSEUM_SCOPE')
-    for host in ((scope,) if scope in ('universe','epoch','learn') else ROUTES):
+    for host in ((scope,) if scope in ('universe','epoch','learn','career') else ROUTES):
         for lang in ('en','zh'):
             page = browser.new_page(locale='zh-CN',reduced_motion='reduce')
             errors=[]
@@ -77,11 +79,36 @@ with sync_playwright() as p:
                 assert page.locator('.career-route-banner').count()==2
                 assert page.locator('.steps article').count()==4
                 assert page.locator('.rhythm li').count()==4
-            widths=(320,360,390,430,768,820,1024,1440,1920) if host in ('universe','epoch','learn') else (320,390,820,1440)
+            if host=='career':
+                assert page.locator('#career-compass-style').text_content().strip()==(ROOT/'career/compass-home.css').read_text().strip()
+                assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+                assert page.locator('.compass').get_attribute('viewBox')=='0 0 360 360'
+                assert page.locator('.compass').evaluate("e=>getComputedStyle(e).animationName==='none'")
+                path_routes=['project','management','bi','finance']
+                assert page.locator('.path .source').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/career/paths/{s}/' for s in path_routes]
+                assert page.locator('.resource-pair .step-link').count()==2
+                assert page.locator('.header nav a').count()==5
+            widths=(320,360,390,430,768,820,1024,1440,1920) if host in ('universe','epoch','learn','career') else (320,390,820,1440)
             for width in widths:
-                page.set_viewport_size({'width':width,'height':844 if host in ('universe','epoch','learn') and width<=430 else 900})
+                page.set_viewport_size({'width':width,'height':844 if host in ('universe','epoch','learn','career') and width<=430 else 900})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(host,lang,width)
                 assert page.locator('h1').first.is_visible()
+                if host=='career':
+                    cta=page.locator('.hero .primary').bounding_box()
+                    first=page.locator('.path').first.bounding_box()
+                    assert cta['y']+cta['height']<=460,(width,lang,cta)
+                    if width in (390,1440):
+                        assert first['y']+first['height']<=844,(width,lang,first)
+                    if width<=430:
+                        assert page.locator('.header nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,2]
+                    if width in (390,820,1440):
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.screenshot(path=OUT/f'career-{width}-{lang}.png',animations='disabled')
+                        page.evaluate("window.scrollTo(0,document.querySelector('#paths').offsetTop)")
+                        page.screenshot(path=OUT/f'career-pathways-{width}-{lang}.png',animations='disabled')
+                        page.locator('#cases').scroll_into_view_if_needed()
+                        page.screenshot(path=OUT/f'career-workbench-{width}-{lang}.png',animations='disabled')
+                        page.evaluate("window.scrollTo(0,0)")
                 if host=='learn':
                     assert page.locator('.study-cover img').evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-718/356)<.025 && getComputedStyle(i).objectFit==='contain'")
                     assert page.locator('.study-cover figcaption').is_visible()
@@ -156,7 +183,7 @@ with sync_playwright() as p:
                         assert first['y']+first['height']<=844,(width,lang,first)
                     if width<=520 and lang=='en':
                         assert page.locator('.site-nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,3]
-                elif host not in ('epoch','learn') and width in (390,1440):
+                elif host not in ('epoch','learn','career') and width in (390,1440):
                     page.screenshot(path=OUT/f'museum-{host}-{width}-{lang}.png',full_page=True,animations='disabled')
             if host=='journal':
                 page.locator('#blog-search').fill('plan')
@@ -279,6 +306,55 @@ with sync_playwright() as p:
                 page.goto(url)
                 page.locator('nav a[href="#routine"]').click()
                 assert page.url.endswith('#routine')
+                assert not errors,errors
+            if host=='career':
+                page.goto(url+'?ref=review')
+                page.locator('#language').click()
+                other='zh' if lang=='en' else 'en'
+                assert page.url=='https://career.light-year.space/'+('zh/' if other=='zh' else '')+'?ref=review'
+                assert page.locator('html').get_attribute('lang').startswith(other)
+                page.reload()
+                assert page.locator('html').get_attribute('lang').startswith(other)
+                page.goto(url)
+                page.locator('.hero .primary').click()
+                assert page.url.endswith('/jobs/') and page.locator('#career-compass-style').count()==0
+                total=page.locator('.job-card').count()
+                assert total>=54
+                page.locator('#job-state').select_option('all')
+                assert page.locator('.job-card:visible').count()==total
+                page.locator('#job-cat').select_option('overseas')
+                assert 0<page.locator('.job-card:visible').count()<total
+                assert page.locator('.job-card:visible').evaluate_all("a=>a.every(e=>e.dataset.cat==='overseas')")
+                page.locator('#job-order').select_option('recent')
+                assert page.locator('.job-card').evaluate_all("a=>a.every((e,i)=>!i||a[i-1].dataset.checked>=e.dataset.checked)")
+                page.locator('#job-cat').select_option('all')
+                page.locator('#job-search').fill('Roborock')
+                assert page.locator('#roborock-latam-gtm-2027').is_visible()
+                assert 0<page.locator('.job-card:visible').count()<total
+                page.locator('#reset-jobs').click()
+                assert page.locator('#job-search').input_value()=='' and page.locator('#job-state').input_value()=='current'
+                page.locator('.radar-meta a').click()
+                assert page.url.endswith('/jobs/briefings/') and page.locator('h1').is_visible()
+                for path in path_routes:
+                    page.goto(url)
+                    page.locator(f'.path .source[href="/career/paths/{path}/"]').click()
+                    assert page.url.endswith(f'/paths/{path}/') and page.locator('h1').is_visible()
+                    assert page.locator('#career-compass-style').count()==0
+                page.goto(url)
+                page.locator('#cases a[href="/career/cases/rollout/"]').click()
+                baseline=page.locator('#rollout-result').inner_text()
+                page.locator('#recovery').select_option('vendor')
+                assert page.locator('#rollout-result').inner_text()!=baseline
+                page.goto(url)
+                page.locator('#cases a[href="/career/cases/margin/"]').click()
+                assert page.url.endswith('/cases/margin/') and page.locator('h1').is_visible()
+                page.goto(url)
+                page.locator('#evidence a').click()
+                assert page.url.endswith('/evidence/') and page.locator('#count').inner_text()=='0 / 4'
+                page.locator('#checks input').first.check()
+                assert page.locator('#count').inner_text()=='1 / 4'
+                page.locator('#clear').click()
+                assert page.locator('#count').inner_text()=='0 / 4'
                 assert not errors,errors
             print('Reviewed',host,lang,flush=True)
             page.close()

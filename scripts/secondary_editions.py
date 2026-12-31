@@ -73,6 +73,13 @@ def edition(source,section,zh=False):
             raise ValueError('Unsafe closing style tag in Learning Library source')
         source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#101a34">',1)
         source=source.replace('</head>','<style id="learn-library-style">\n'+css+'\n</style></head>',1)
+    if section=='career':
+        source=re.sub(r'<style id="career-compass-style">[\s\S]*?</style>','',source,count=1)
+        css=(ROOT/'career/compass-home.css').read_text(encoding='utf-8').rstrip()
+        if '</style' in css.lower():
+            raise ValueError('Unsafe closing style tag in Career Compass source')
+        source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#101c38">',1)
+        source=source.replace('</head>','<style id="career-compass-style">\n'+css+'\n</style></head>',1)
     return source
 if __name__=='__main__':
     for section in ('learn','career'):
