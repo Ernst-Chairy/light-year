@@ -33,7 +33,8 @@ with sync_playwright() as p,serve(ROOT) as url:
                     assert page.locator('.course-visual .visual-mark').first.is_hidden()
                 if section=='blog':
                     card=page.locator('.journal-card').first
-                    assert card.locator('.journal-picture').bounding_box()['width'] < card.bounding_box()['width']*.45
+                    assert card.locator('.journal-picture').bounding_box()['width'] >= card.bounding_box()['width']*.85
+                    assert card.locator('.journal-picture img').evaluate("(i)=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025")
                     assert card.locator('.journal-details p').is_visible()
                 print(f'{section} mobile document height: {page.evaluate("document.documentElement.scrollHeight")}')
             if os.environ.get('DESIGN_SHOTS') and width in (390,1440):
