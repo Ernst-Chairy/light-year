@@ -137,7 +137,7 @@ def check(browser,base,live=False,out=None):
             with page.expect_download() as file:page.locator('a[download]').first.click()
             name=file.value.suggested_filename
             assert file.value.path().read_bytes()==(ROOT/'career/files'/name).read_bytes()
-            page.locator('footer a').first.click()
+            page.locator('.reader .crumb a').first.click()
         page.locator('#evidence .step-link').click();page.locator('#track').select_option('bi');page.locator('.check input').first.check()
         assert page.locator('#count').inner_text()=='1 / 4'
         page.reload();assert page.locator('#count').inner_text()=='0 / 4'
