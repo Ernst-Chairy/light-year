@@ -257,3 +257,12 @@ body.journal-reader .reading-outline[hidden] {display:none;}
   body.journal-reader .article-adjacent .article-return strong {font-size:.95rem;}
   body.journal-reader .reading-size button {min-height:40px;}
 }
+
+/* Keep the whole title and uncropped plate in a typical desktop opening
+   even when an English title, deck and publication metadata need more lines. */
+@media(min-width:881px) {
+  body.journal-reader .article-cover {width:min(100%,480px);}
+  body.journal-reader .article-hero h1 {font-size:clamp(2.25rem,4.1vw,3.35rem);margin-bottom:8px;}
+  body.journal-reader .article-hero h1:lang(zh) {font-size:clamp(1.95rem,3.5vw,3.05rem);}
+  body.journal-reader .article-estimate {margin-bottom:10px;}
+}
