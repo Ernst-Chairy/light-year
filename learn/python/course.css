@@ -56,3 +56,124 @@
   body[data-section=python] .ly-mast nav{min-width:0;max-width:100%;gap:0 .85rem}
   body[data-section=python] .ly-mast nav a{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
+/* Python study desk: a code-and-output folio within the midnight library. */
+body[data-section=python]{
+ --py-rule:#9eafd13e;--py-warm:#e5d8c2;--py-blue:#c7e2ea;
+ isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 85% 4%,#5149634b 0,transparent 47rem),
+ radial-gradient(ellipse at 12% 70%,#315d7a3d 0,transparent 56rem),
+ linear-gradient(151deg,#0b142c 0%,#152641 52%,#0d1933 100%)!important;
+}
+body[data-section=python]::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 88% 0%,#bca47f1a 0,transparent 42%),radial-gradient(ellipse at 3% 70%,#658aac20,transparent 52%)
+}
+body[data-section=python] .sql-main{max-width:930px}
+body[data-section=python] .excel-title h1{color:#ede2ce;font-size:clamp(2rem,4.5vw,3.35rem);font-family:var(--ly-display),Georgia,serif;font-weight:400}
+body[data-section=python] .excel-title h1:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:400}
+body[data-section=python] .excel-title>p:not(.kicker){color:#cbd7e9}
+body[data-section=python] .scope-note{
+ background:linear-gradient(90deg,#2f506a38,#263a5830,transparent);border-left:2px solid #8fbacd85
+}
+body[data-section=python] .sql-facts{
+ gap:0;border-top:1px solid var(--py-rule);border-bottom:1px solid var(--py-rule)
+}
+body[data-section=python] .sql-facts>div{
+ background:transparent;border:0;border-right:1px solid var(--py-rule);border-radius:0;padding:.85rem 1.25rem
+}
+body[data-section=python] .sql-facts>div:last-child{border-right:0}
+body[data-section=python] .sql-facts strong{color:#c5dbe7;font-weight:500;font-size:1.9rem}
+body[data-section=python] .sql-facts span{color:#c6d4e8}
+body[data-section=python] .sheet{
+ background:transparent;border:0;border-top:1px solid var(--py-rule);border-radius:0;
+ padding:clamp(1rem,2.75vw,1.7rem) 0;margin:1rem 0
+}
+body[data-section=python] .sheet>h2{color:var(--py-warm);font:400 clamp(1.35rem,2.5vw,1.85rem)/1.4 var(--ly-display),Georgia,"Noto Serif CJK SC",serif}
+body[data-section=python] .sheet>h2:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
+body[data-section=python] .sheet p{color:#cfdaeb;line-height:1.8}
+body[data-section=python] .sql-lessons{display:block;border-top:1px solid var(--py-rule)}
+body[data-section=python] .sql-lessons .route-card{
+ display:grid;grid-template-columns:minmax(104px,.55fr) minmax(140px,1fr) minmax(170px,1.5fr);
+ grid-template-rows:auto auto;gap:4px 16px;align-items:start;border:0;border-bottom:1px solid var(--py-rule);padding:16px 2px;
+}
+body[data-section=python] .route-card>.kicker{grid-column:1;grid-row:1/3;color:#adcddb;margin:3px 0 0;font-size:.72rem}
+body[data-section=python] .route-card>h2{grid-column:2;grid-row:1/3;font-size:1.33rem;margin:0}
+body[data-section=python] .route-card>p:not(.kicker){grid-column:3;grid-row:1;margin:0;font-size:.93rem;line-height:1.6}
+body[data-section=python] .sql-lessons .route-card>a{
+ grid-column:3;grid-row:2;justify-self:start;border:0;border-bottom:1px solid #a7c8d55e;border-radius:0;
+ background:transparent;color:#c9e1ef;padding:.35rem 0;min-height:39px;margin:0
+}
+body[data-section=python] .sql-lessons .route-card>a:hover{background:none;color:#f0dfc2}
+body[data-section=python] .sheet details{
+ background:linear-gradient(95deg,#25476341,#1b304c49,transparent);border:0;border-top:1px solid #9cbed65c;
+ border-bottom:1px solid #9cbed631;border-radius:0;padding:.5rem .75rem
+}
+body[data-section=python] .sheet details[open]{padding-bottom:1.05rem}
+body[data-section=python] .sheet summary{color:#c9e2ed;font-weight:500;min-height:44px}
+body[data-section=python] .sheet details[open] summary{border-color:#a6bdcf42}
+body[data-section=python] .formula{
+ border:0;border-left:2px solid #8fbad079;border-radius:0;background:linear-gradient(90deg,#132843aa,#182d476a);
+ color:#dcebf3;font:500 clamp(.86rem,1.4vw,1rem)/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;
+ overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#7e9abb transparent;
+}
+body[data-section=python] .formula code{font:inherit;color:inherit}
+body[data-section=python] .table-wrap{
+ border-color:#a5bed143;border-radius:3px;background:#24364c3c;scrollbar-color:#88a0ba #192d48;overscroll-behavior-x:contain
+}
+body[data-section=python] .table-wrap caption{background:#253d5699;color:#dbe7ee}
+body[data-section=python] .table-wrap th{background:#2b45617d;color:#e2ebf3}
+body[data-section=python] .table-wrap td{color:#dce7f2}
+body[data-section=python] .table-wrap th,body[data-section=python] .table-wrap td{border-color:#a8c1df29}
+body[data-section=python] .table-wrap tr:nth-child(even) td{background:#38547027}
+body[data-section=python] .sql-schema{gap:0 .9rem;border-top:1px solid var(--py-rule)}
+body[data-section=python] .sql-schema>div{border:0;border-bottom:1px solid var(--py-rule);border-radius:0;background:transparent;padding:.75rem 0}
+body[data-section=python] .sql-schema strong{color:#d4e6ea}
+body[data-section=python] .sql-schema span{color:#c1d2e5}
+body[data-section=python] .query-toolbar{gap:.6rem}
+body[data-section=python] .copy-sql{border-color:#a3c0d36e;border-radius:4px;background:#15283e;color:#e2edf4;min-height:44px}
+body[data-section=python] .copy-sql:hover{background:#3a5875}
+body[data-section=python] .copy-feedback,body[data-section=python] .query-sheet .result-count{color:#c5d9e7}
+body[data-section=python] .sql-fanout>div{background:linear-gradient(120deg,#314b6550,#1e314b30);border:1px solid var(--py-rule);border-radius:3px}
+@media(max-width:700px){
+ body[data-section=python] .excel-title h1{font-size:clamp(1.85rem,7vw,2.55rem)}
+ body[data-section=python] .sql-facts>div{padding:.65rem .4rem}
+ body[data-section=python] .sql-facts strong{font-size:1.45rem}
+ body[data-section=python] .sql-facts span{font-size:.75rem;overflow-wrap:normal}
+ body[data-section=python] .sheet{padding:1rem 0}
+ body[data-section=python] .sheet p{line-height:1.75}
+ body[data-section=python] .sql-lessons .route-card{grid-template-columns:77px minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px 10px;padding:13px 2px}
+ body[data-section=python] .route-card>.kicker{grid-row:1/4;font-size:.65rem}
+ body[data-section=python] .route-card>h2{grid-column:2;grid-row:1;font-size:1.18rem}
+ body[data-section=python] .route-card>p:not(.kicker){grid-column:2;grid-row:2;font-size:.86rem}
+ body[data-section=python] .sql-lessons .route-card>a{grid-column:2;grid-row:3;min-height:35px;font-size:.82rem}
+ body[data-section=python] .sheet details{padding:.45rem .5rem}
+ body[data-section=python] .formula{padding:.7rem .5rem;font-size:.86rem}
+ body[data-section=python] .sheet .formula,body[data-section=python] .sheet .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
+ body[data-section=python] .table-wrap th,body[data-section=python] .table-wrap td{padding:.5rem .55rem}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=python] *,body[data-section=python] *::before,body[data-section=python] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body[data-section=python] .python-main .cost-chart{margin:1.45rem 0;max-width:100%}
+body[data-section=python] .python-main .cost-chart svg{
+ background:linear-gradient(145deg,#24385287,#172b46b3);border:1px solid var(--py-rule);border-radius:3px
+}
+body[data-section=python] .python-main .cost-chart figcaption{color:#d0dbea;line-height:1.65}
+body[data-section=python] .python-main .cost-chart .baseline{color:#e9decc}
+body[data-section=python] .python-main .cost-chart .actual{color:#a0dac8}
+body[data-section=python] .python-main .cost-chart .remaining{color:#a5c0e0}
+body[data-section=python] .python-main .sheet details pre,body[data-section=python] .python-main .sheet details pre code{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+body[data-section=python] .python-main .formula{
+ tab-size:4;line-height:1.85;font-size:clamp(.86rem,1.4vw,.97rem)
+}
+body[data-section=python] .python-main .sheet details summary{color:#dfc9aa}
+body[data-section=python] .python-main .sheet details{
+ background:linear-gradient(95deg,#51496032,#243b5749,transparent);border-color:#afadc85c
+}
+body[data-section=python] .python-main .download-pair>a{max-width:100%;min-width:0}
+@media(max-width:650px){
+ body[data-section=python] .python-main .formula{font-size:.85rem;line-height:1.75}
+ body[data-section=python] .python-main .cost-chart figcaption{gap:.45rem;font-size:.78rem}
+ body[data-section=python] .python-main .download-pair>a{margin-inline-end:0;flex:0 1 100%;width:100%}
+}
