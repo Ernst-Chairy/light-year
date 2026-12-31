@@ -249,6 +249,20 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
   html:lang(zh) body[data-edition="about"] .about-atlas strong { font-size:1.25rem; }
   body[data-edition="about"] .blog-footer .blog-wrap { padding-block:18px; gap:8px 15px; }
 }
+
+/* Preserve all seven destinations on phones. English labels form two
+   intentionally centered rows, rather than leaving About alone on a line. */
+@media(max-width:520px){
+  html:lang(en) body[data-edition="about"] .blog-nav nav {
+    display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:0;
+  }
+  html:lang(en) body[data-edition="about"] .blog-nav nav a {
+    grid-column:span 6; justify-content:center; text-align:center;
+    white-space:nowrap; min-height:40px; font-size:clamp(.75rem,3.15vw,.84rem);
+  }
+  html:lang(en) body[data-edition="about"] .blog-nav nav a:nth-child(5) { grid-column:4/span 6; }
+  html:lang(zh) body[data-edition="about"] .blog-nav nav { gap:0 8px; }
+}
 </style>
 </head>
 <body data-alt-url="/zh/about/" data-edition="about" class="blog-page">
@@ -292,6 +306,6 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
 </a>
 </section>
 </main>
-<footer class="blog-footer"><div class="blog-wrap"><span>Light-year Space · Isaac Cheney</span><a href="https://www.light-year.space/" data-en="Home" data-zh="返回首页">Home</a><a href="https://learn.light-year.space/" data-en="Learn" data-zh="学习">Learn</a><a href="https://career.light-year.space/" data-en="Career" data-zh="远航">Career</a><a href="https://www.light-year.space/atom.xml">RSS</a><a href="https://github.com/Ernst-Chairy">GitHub</a></div></footer>
+<footer class="blog-footer"><div class="blog-wrap"><span>Light-year Space · Isaac Cheney</span></div></footer>
 </body>
 </html>

@@ -322,7 +322,8 @@ def check_edition(page, key, lang):
         assert page.locator('.about-atlas img').evaluate("i=>i.naturalWidth>0 && i.src.includes('/home/art/lost-land-atlas-cover.webp')")
         assert page.locator('.about-first').get_attribute('href')=='https://journal.light-year.space/2025/03/12/First-Day/'
         assert page.locator('.about-atlas').get_attribute('href')==f'https://atlas.light-year.space/{lang}'
-        assert page.locator('footer a').count()==5
+        assert page.locator('footer a').count()==0
+        assert page.locator('footer').inner_text().strip()=='Light-year Space · Isaac Cheney'
         assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
         assert page.locator('.about-cover').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
         assert page.locator('.about-portrait img').evaluate("e=>getComputedStyle(e).animationName")=='none'
@@ -377,6 +378,10 @@ def check_edition(page, key, lang):
             assert page.locator('.about-portrait img, .about-atlas img').evaluate_all("els=>els.every(i=>getComputedStyle(i).objectFit==='contain' && Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025)")
             if width<=760:
                 assert page.locator('.about-portrait').bounding_box()['width']<=190
+            if width<=520 and not lang:
+                assert page.locator('.blog-nav nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[4,3]
+            if width==390 and lang:
+                assert page.locator('.blog-nav nav a').evaluate_all("links=>new Set(links.map(a=>Math.round(a.getBoundingClientRect().y))).size")==1
             if width>=768:
                 assert page.locator('.about-intro').bounding_box()['x'] < page.locator('.about-portrait').bounding_box()['x']
                 assert page.locator('.about-copy h2').first.bounding_box()['x'] < page.locator('.about-copy>p:not(.eyebrow)').first.bounding_box()['x']
