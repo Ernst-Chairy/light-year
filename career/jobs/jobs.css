@@ -1,3 +1,146 @@
 .radar{padding-bottom:2rem}.radar .radar-intro{padding:1.45rem 0 1.2rem;max-width:70rem}.radar h1{font:clamp(2.3rem,4.7vw,4rem)/1.14 var(--display);margin:.2rem 0 .5rem}.radar-intro .lead{margin:.5rem 0 .8rem}.radar-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
 .radar-controls{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;align-items:end;gap:.65rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--ly-radius);padding:.85rem}.radar-controls label{display:grid;gap:.25rem;color:var(--muted);font-size:.82rem;min-width:0}.radar-controls input,.radar-controls select{background:#0c1424;border:1px solid var(--line);border-radius:.55rem;color:var(--text);font:inherit;padding:.7rem;min-height:2.8rem;width:100%;min-width:0}.radar-controls button{min-height:2.8rem;white-space:nowrap}.radar-controls input:focus-visible{outline:2px solid var(--ly-focus)}#job-count{color:var(--muted);font-size:.88rem;margin:1.1rem 0 .6rem}.job-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}.job-card{border:1px solid var(--line);border-radius:var(--ly-radius);padding:clamp(.9rem,2vw,1.35rem);background:linear-gradient(140deg,#17253a,var(--panel));display:flex;flex-direction:column;min-width:0}.job-card[hidden],#job-empty[hidden]{display:none!important}.job-top{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center;justify-content:space-between}.chip,.job-status{font-size:.78rem;font-weight:650;padding:.18rem .48rem;border-radius:99px;border:1px solid var(--line);color:var(--muted)}.job-card[data-effective="open"] .job-status{color:#a3e3c4;border-color:#436f67}.job-card[data-effective="verify"] .job-status{color:#f1d9ab}.job-card[data-effective="closed"] .job-status{color:#e0aaaa}.job-card .company{margin-top:.75rem;font-size:.89rem;color:var(--muted)}.job-card h2{font:600 clamp(1.15rem,2.5vw,1.55rem)/1.32 var(--body);margin:.25rem 0}.job-meta{display:flex;flex-wrap:wrap;gap:.28rem;font-size:.78rem;color:var(--muted)}.job-card dl{margin:.9rem 0 .4rem;display:grid;gap:.23rem .6rem;grid-template-columns: minmax(5.5rem,.35fr) minmax(0,1fr);font-size:.88rem}.job-card dt{color:var(--muted);font-weight:600}.job-card dd{margin:0 0 .35rem;color:var(--text);line-height:1.5}.caveat{background:#0d192b;border-left:2px solid #d9be91;border-radius:0 .3rem .3rem 0;padding:.5rem .65rem;margin:.45rem 0 .65rem;font-size:.83rem;color:var(--text)}.skills{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:auto;margin-bottom:.6rem}.skills span{font-size:.73rem;padding:.12rem .35rem;color:var(--muted);background:#0e1a2c;border:1px solid var(--line);border-radius:.25rem}.job-actions{display:flex;flex-wrap:wrap;gap:.5rem}.job-actions .primary,.job-actions .step-link{margin:0;padding:.53rem .7rem;font-size:.85rem;border-radius:.55rem}.job-actions .primary{background:#fae4bd;color:#142033}.job-card .small{font-size:.76rem;margin-top:.6rem}.job-card .divider{opacity:.6}
 @media(max-width:850px){.radar-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-controls label:first-child{grid-column:1/-1}.radar-controls .reset{justify-self:start}.job-list{grid-template-columns:1fr}}@media(max-width:450px){.radar-controls{gap:.5rem;padding:.65rem}.radar-intro{padding-top:1rem!important}.job-card dl{grid-template-columns:1fr;gap:.1rem}.job-card dd{margin-bottom:.35rem}.job-actions{display:grid;grid-template-columns:1fr 1fr}.job-actions a{text-align:center}}
+
+/* Radar and daily briefing register: one navigable, compact set of public records. */
+body[data-section="career"] {
+ --radar-paper:#eadfc9;--radar-ink:#e1e8ed;--radar-muted:#b7c9d8;--radar-line:#86acb73b;
+ --radar-coord:#9bc8c0;--radar-brass:#d0b58b;--radar-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ min-height:100vh;isolation:isolate;color:var(--radar-ink);
+ background:radial-gradient(ellipse at 90% 3%,#28585f38,transparent 35rem),
+ radial-gradient(ellipse at 9% 65%,#1b3b6840,transparent 42rem),
+ linear-gradient(153deg,#101c35 0%,#132c46 52%,#102138 100%)!important;
+ background-attachment:fixed!important;
+}
+body[data-section="career"]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 93% 18%,#72a6ad22,transparent 35rem),
+ repeating-linear-gradient(90deg,transparent 0 63px,#92abb508 64px),
+ repeating-linear-gradient(0deg,transparent 0 63px,#92abb508 64px);
+ mask-image:linear-gradient(110deg,#0004,#000 70%,#0008);
+}
+body[data-section="career"] .shell{width:min(1160px,calc(100% - 72px));margin-inline:auto}
+body[data-section="career"] .header{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:9px 0;border-color:var(--radar-line)}
+body[data-section="career"] .header .brand{color:var(--radar-paper);font-size:1.45rem}
+body[data-section="career"] .header .brand small{color:var(--radar-coord);font-size:.64rem}
+body[data-section="career"] .header nav{display:flex;gap:4px clamp(12px,2vw,24px);align-items:center;justify-content:center;font-size:.86rem}
+body[data-section="career"] .header nav a{color:#cad7e3;display:inline-flex;min-height:40px;align-items:center;white-space:nowrap}
+body:has(.radar) .header nav a:nth-child(2),body:has(.reader) .header nav a:nth-child(3){color:#bbdfd4;border-bottom:1px solid #9dc9c275}
+body[data-section="career"] #language{background:#142d4277;border:1px solid #80adba55;border-radius:2px;color:#e2eadb;min-height:42px;min-width:43px;padding:6px 10px}
+body[data-section="career"] .radar-intro{position:relative;padding:20px 0 18px;max-width:none}
+body[data-section="career"] .radar-intro::after{content:"";position:absolute;right:0;bottom:8px;width:clamp(90px,21vw,275px);height:1px;background:linear-gradient(90deg,transparent,#a9c8ba70);pointer-events:none}
+body[data-section="career"] .kicker{color:var(--radar-coord);font-size:.69rem;font-weight:500;letter-spacing:.105em;margin:0 0 .3rem}
+body[data-section="career"] :is(.radar,.reader) h1{margin:0 0 9px;color:var(--radar-paper);font:400 clamp(2.3rem,4.1vw,3.45rem)/1.14 var(--radar-serif);letter-spacing:-.018em}
+html:lang(zh) body[data-section="career"] :is(.radar,.reader) h1{font:500 clamp(2rem,3.6vw,3.1rem)/1.35 var(--radar-serif);letter-spacing:.055em}
+body[data-section="career"] :is(.radar,.reader) .lead{font-size:clamp(.91rem,1.3vw,1.08rem);max-width:83ch;color:var(--radar-ink);line-height:1.65}
+body[data-section="career"] .radar-intro .lead{margin:0 0 6px}
+body[data-section="career"] .radar-meta{gap:5px 14px;font-size:.79rem;color:var(--radar-muted)}
+body[data-section="career"] .radar-meta .step-link{display:inline-flex;align-items:center;min-height:37px;margin:0;padding:3px 0;border:0;border-bottom:1px solid #95bcb870;border-radius:0;color:#c1e0d5;font-size:.86rem;font-weight:500}
+body[data-section="career"] .radar-controls{background:linear-gradient(108deg,#172b44aa,#1b394744 80%);border:0;border-top:1px solid #8cb6b790;border-bottom:1px solid var(--radar-line);border-radius:0;padding:12px 14px;gap:10px;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr)) auto}
+body[data-section="career"] .radar-controls label{font-size:.78rem;color:#c5d5df;font-weight:500;gap:3px}
+body[data-section="career"] .radar-controls input,body[data-section="career"] .radar-controls select{background:#102239;color:#e3eaf0;border:1px solid #82a7b757;border-radius:2px;min-height:42px;padding:6px 9px;font-size:.85rem}
+body[data-section="career"] .radar-controls .reset{border:1px solid #81afae70;border-radius:2px;color:#d2e6dc;background:#23434a77;min-height:42px;font-size:.83rem;padding:7px 13px}
+body[data-section="career"] .radar>p.small{font-size:.76rem;color:var(--radar-muted);line-height:1.55;margin:9px 0 0}
+body[data-section="career"] #job-count{font-size:.88rem;font-variant-numeric:tabular-nums;font-weight:600;color:#bfdcd2;margin:13px 0 6px}
+body[data-section="career"] .job-list{display:block;border-top:1px solid #89b0b76b}
+body[data-section="career"] .job-card{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.65fr);grid-template-areas:"top details" "company details" "title details" "meta details" "skills caveat" "actions note";align-content:start;align-items:start;column-gap:clamp(22px,3.2vw,48px);row-gap:5px;min-width:0;border:0;border-bottom:1px solid #85acb746;border-left:2px solid #8fb8b54c;border-radius:0;padding:15px 15px 17px 17px;background:transparent}
+body[data-section="career"] .job-card:nth-child(even){background:linear-gradient(90deg,#1b3c5041,transparent 85%)}
+body[data-section="career"] .job-card[data-effective="open"]{border-left-color:#8fbeb4}
+body[data-section="career"] .job-card[data-effective="verify"]{border-left-color:#c5a76a}
+body[data-section="career"] .job-card[data-effective="closed"]{border-left-color:#b18a88}
+body[data-section="career"] .job-top{grid-area:top;display:flex;justify-content:flex-start;gap:6px 10px;font-size:.77rem}
+body[data-section="career"] .chip,body[data-section="career"] .job-status{border:0;border-radius:0;padding:0;font-size:.73rem;line-height:1.55;font-weight:500;color:var(--radar-muted)}
+body[data-section="career"] .job-status{display:inline-flex;gap:5px;align-items:center;font-size:.75rem}
+body[data-section="career"] .job-status::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%;flex:none}
+body[data-section="career"] .job-card[data-effective="open"] .job-status{color:#ace0c7}
+body[data-section="career"] .job-card[data-effective="verify"] .job-status{color:#e1c48d}
+body[data-section="career"] .job-card[data-effective="closed"] .job-status{color:#dfb5b0}
+body[data-section="career"] .company{grid-area:company;font-size:.91rem;color:var(--radar-coord);margin:4px 0 0;font-weight:500}
+body[data-section="career"] .job-card h2{grid-area:title;color:var(--radar-paper);font:400 clamp(1.3rem,2vw,1.65rem)/1.28 var(--radar-serif);margin:0;letter-spacing:-.008em}
+html:lang(zh) body[data-section="career"] .job-card h2{font:500 clamp(1.05rem,1.65vw,1.34rem)/1.48 var(--radar-serif);letter-spacing:.015em}
+body[data-section="career"] .job-meta{grid-area:meta;font-size:.79rem;line-height:1.55;gap:3px;color:#b9c8d6}
+body[data-section="career"] .job-card dl{grid-area:details;display:grid;grid-template-columns:minmax(7rem,.32fr) minmax(0,1fr);gap:5px 13px;font-size:.86rem;line-height:1.5;margin:0;min-width:0}
+body[data-section="career"] .job-card dt{color:#a8c9cd;font-size:.79rem;font-weight:500;min-width:0}
+body[data-section="career"] .job-card dd{color:var(--radar-ink);margin:0;min-width:0;line-height:1.6}
+body[data-section="career"] .job-card dd:last-child{color:#e0cbab;font-variant-numeric:tabular-nums}
+body[data-section="career"] .job-card .caveat{grid-area:caveat;border-left:2px solid #c4ae80;border-radius:0;background:linear-gradient(90deg,#ac936415,transparent);color:#e0d6c4;padding:7px 10px;font-size:.79rem;line-height:1.52;margin:2px 0 0}
+body[data-section="career"] .skills{grid-area:skills;gap:3px 7px;margin:5px 0 0;align-self:start}
+body[data-section="career"] .skills span{font-size:.72rem;color:#b0c8cb;padding:0 0 1px;background:none;border:0;border-bottom:1px solid #7aa6b748;border-radius:0}
+body[data-section="career"] .job-actions{grid-area:actions;display:flex;align-items:start;gap:4px 11px;flex-wrap:wrap;margin-top:4px}
+body[data-section="career"] .job-actions :is(.primary,.step-link){display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;min-height:37px;font-size:.77rem;line-height:1.4;border-radius:2px;margin:0;font-weight:600;text-decoration:none;min-width:0}
+body[data-section="career"] .job-actions .primary{background:#b8dcd0;color:#10263b;border:1px solid #bee0d3}
+body[data-section="career"] .job-actions .step-link{background:none;color:#c6ded3;padding-inline:0;border:0;border-bottom:1px solid #8cbeb16e}
+body[data-section="career"] .job-card>.small{grid-area:note;color:#abbccd;font-size:.74rem;line-height:1.55;margin:3px 0 0;align-self:center}
+body[data-section="career"] .job-card:focus-within{background:linear-gradient(90deg,#346a6b22,transparent 90%)}
+body[data-section="career"] #job-empty{color:#e4d4ba;border-block:1px solid var(--radar-line);padding:22px 0}
+body[data-section="career"] .reader{max-width:850px!important;padding-bottom:30px}
+body[data-section="career"] .reader .crumb{font-size:.82rem;color:var(--radar-muted);margin:20px 0 10px}
+body[data-section="career"] .reader .intro{max-width:none;padding:0 0 22px;border-bottom:1px solid var(--radar-line)}
+body[data-section="career"] .reader .intro .lead{max-width:none;margin:12px 0 0;color:#cfdae2;line-height:1.79}
+body[data-section="career"] .reader section.lesson{padding:22px 0;border-top:0;border-bottom:1px solid var(--radar-line);margin:0}
+body[data-section="career"] .reader .lesson h2{font:400 clamp(1.48rem,2.7vw,2.12rem)/1.3 var(--radar-serif);color:#dfceaf;margin:0 0 10px}
+html:lang(zh) body[data-section="career"] .reader .lesson h2{font:500 clamp(1.3rem,2.2vw,1.7rem)/1.5 var(--radar-serif)}
+body[data-section="career"] .reader .lesson p,body[data-section="career"] .reader .lesson li{max-width:none;font-size:1rem;line-height:1.79;color:#dae2e8}
+body[data-section="career"] .reader .lesson p{margin:.5em 0}
+body[data-section="career"] .reader .lesson li{margin:8px 0;font-size:.88rem}
+body[data-section="career"] .reader .lesson a,body[data-section="career"] .reader .crumb a{color:#bce2d7;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#8ab4ae82;overflow-wrap:anywhere}
+body[data-section="career"] .reader .resource-pair{display:block;margin:0}
+body[data-section="career"] .reader .resource-pair a{display:flex;align-items:center;justify-content:space-between;min-height:65px;gap:14px;padding:14px 0;margin:0;color:#e1d7c2;background:none;border:0;border-bottom:1px solid var(--radar-line);border-radius:0;font:400 1.18rem/1.5 var(--radar-serif)}
+body[data-section="career"] .reader .resource-pair a::after{content:"↗";color:var(--radar-coord);font-size:.9rem;flex:none}
+body[data-section="career"] .footer{border-color:var(--radar-line);padding:16px 0 22px;color:var(--radar-muted);font-size:.78rem;gap:8px 16px}
+body[data-section="career"] .footer a{color:#bdd9d0}
+body[data-section="career"] :is(a,button,input,select):focus-visible{outline:2px solid #bce2d1;outline-offset:3px}
+body[data-section="career"] :is(.primary,.step-link,.reset,.header nav a):hover{filter:brightness(1.12)}
+@media(prefers-reduced-motion:no-preference){body[data-section="career"] :is(.primary,.step-link,.reset,.header nav a){transition:color .15s,background .15s,filter .15s}}
+@media(max-width:940px){
+ body[data-section="career"] .shell{width:calc(100% - 48px)}
+ body[data-section="career"] .radar-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px 9px;padding:10px}
+ body[data-section="career"] .radar-controls label:first-child{grid-column:1/-1}
+ body[data-section="career"] .radar-controls .reset{grid-column:3;grid-row:3;justify-self:stretch}
+ body[data-section="career"] .radar-controls label:nth-child(4){grid-column:1/3}
+ body[data-section="career"] .job-card{grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);gap:5px 20px;padding:13px 10px 15px 13px}
+ body[data-section="career"] .job-card dl{grid-template-columns:minmax(5.5rem,.35fr) minmax(0,1fr);gap:4px 10px}
+}
+@media(max-width:650px){
+ body[data-section="career"] .shell{width:calc(100% - 32px)}
+ body[data-section="career"] .header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 0}
+ body[data-section="career"] .header .brand{grid-area:1/1;font-size:1.34rem}
+ body[data-section="career"] .header .brand img{width:28px;height:28px}
+ body[data-section="career"] #language{grid-area:1/2;min-height:38px;min-width:39px}
+ body[data-section="career"] .header nav{grid-area:2/1/3/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start;width:100%;gap:0 7px}
+ body[data-section="career"] .header nav a{font-size:.81rem;min-height:32px;line-height:1.35}
+ body[data-section="career"] .radar-intro{padding:13px 0 10px!important}
+ body[data-section="career"] .radar-intro::after{display:none}
+ body[data-section="career"] :is(.radar,.reader) h1{font-size:2.02rem;line-height:1.19;margin:0 0 7px}
+ html:lang(zh) body[data-section="career"] :is(.radar,.reader) h1{font-size:1.87rem;line-height:1.35;letter-spacing:.025em}
+ body[data-section="career"] .radar-intro .lead{font-size:.86rem;line-height:1.53;margin:0 0 4px}
+ body[data-section="career"] .radar-meta{font-size:.73rem;gap:3px 8px}
+ body[data-section="career"] .radar-meta .step-link{font-size:.79rem;min-height:34px}
+ body[data-section="career"] .radar-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px 0}
+ body[data-section="career"] .radar-controls label{font-size:.75rem}
+ body[data-section="career"] .radar-controls label:nth-child(4){grid-column:1}
+ body[data-section="career"] .radar-controls .reset{grid-column:2;grid-row:3;justify-self:stretch}
+ body[data-section="career"] .radar-controls input,body[data-section="career"] .radar-controls select,body[data-section="career"] .radar-controls .reset{min-height:42px}
+ body[data-section="career"] .radar>p.small{font-size:.72rem;line-height:1.5;margin-top:7px}
+ body[data-section="career"] #job-count{font-size:.81rem;margin:9px 0 5px}
+ body[data-section="career"] .job-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "company" "title" "meta" "details" "caveat" "skills" "actions" "note";row-gap:4px;padding:12px 0 15px 10px}
+ body[data-section="career"] .job-top{gap:4px 10px}
+ body[data-section="career"] .job-card .company{font-size:.83rem;margin-top:0}
+ body[data-section="career"] .job-card h2{font-size:1.35rem}
+ html:lang(zh) body[data-section="career"] .job-card h2{font-size:1.15rem}
+ body[data-section="career"] .job-meta{font-size:.75rem}
+ body[data-section="career"] .job-card dl{grid-template-columns:minmax(54px,.27fr) minmax(0,1fr);gap:4px 8px;font-size:.83rem;margin:6px 0 0}
+ body[data-section="career"] .job-card dt{font-size:.75rem}
+ body[data-section="career"] .job-card .caveat{font-size:.77rem}
+ body[data-section="career"] .job-actions{gap:7px 11px;display:flex;flex-wrap:wrap}
+ body[data-section="career"] .job-actions :is(.primary,.step-link){min-height:43px;font-size:.78rem}
+ body[data-section="career"] .job-card>.small{font-size:.72rem}
+ body[data-section="career"] .reader .crumb{margin:12px 0 8px}
+ body[data-section="career"] .reader .intro{padding-bottom:16px}
+ body[data-section="career"] .reader .intro .lead{font-size:.9rem;line-height:1.65;margin-top:7px}
+ body[data-section="career"] .reader section.lesson{padding:17px 0}
+ body[data-section="career"] .reader .lesson h2{font-size:1.42rem}
+ html:lang(zh) body[data-section="career"] .reader .lesson h2{font-size:1.29rem;line-height:1.5}
+ body[data-section="career"] .reader .lesson p{font-size:.94rem;line-height:1.75}
+ body[data-section="career"] .reader .lesson li{font-size:.83rem;line-height:1.7}
+ body[data-section="career"] .reader .resource-pair a{font-size:1.03rem;min-height:61px}
+}
