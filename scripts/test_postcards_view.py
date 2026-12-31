@@ -68,7 +68,7 @@ def run():
                     page.screenshot(path=OUT/f'postcards-{name}-{lang}-{width}.png',animations='disabled')
                 capture('opening')
                 capture('stationery','.stationery')
-                page.locator('#scenes [aria-disabled=true]').click()
+                page.locator('#scenes [aria-disabled=true]').click(force=True) # Existing locked art opens the passport explanation.
                 assert page.locator('.passport-dialog').is_visible()
                 page.locator('.passport-dialog button').first.click()
                 assert not page.locator('.passport-dialog').is_visible()
