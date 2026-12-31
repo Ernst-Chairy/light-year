@@ -95,8 +95,9 @@ def run():
                     else:
                         f=ROOT/"career"/path/"index.html"
                         src=f.read_text(encoding="utf-8")
-                        source_href=[html.unescape(x) for x in re.findall(r'<a href="([^"]+)"',src)]
-                        assert page.locator("a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==source_href
+                        source_href=[html.unescape(x) for x in re.findall(r'<a\b[^>]*\bhref="([^"]+)"',src)]
+                        actual_href=page.locator("a[href]").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")
+                        assert actual_href==source_href,(name,lang,width,actual_href,source_href)
                         if name=="briefings":
                             assert page.locator(".reader .resource-pair a").count()==2
                             if width==390:
