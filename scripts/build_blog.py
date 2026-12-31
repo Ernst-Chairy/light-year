@@ -303,6 +303,32 @@ def card(p, hidden=False):
   </div>
 </article>'''
 
+# One front page, not three separate article collections. An article appears
+# once, within the first applicable editorial desk. Future unfamiliar tags
+# fall back to the open-ended notes desk, never to an invented empty section.
+MAGAZINE_DESKS = (
+    ("work", "项目与技术", "Projects & technology", {"Projects", "Technology", "History"}),
+    ("study", "学习", "Learning", {"Study", "Kaoyan", "Languages", "Economics", "task"}),
+    ("notes", "生活与文化", "Life & culture", set()),
+)
+
+def magazine_desk(p):
+    return next(key for key, _, _, tags in MAGAZINE_DESKS if not tags or tags.intersection(p["tags"]))
+
+def magazine_cards(entries):
+    if not entries:
+        return ""
+    ranks = {p["url"]: i for i, p in enumerate(entries)}
+    def ranked(p):
+        return card(p).replace('<article class="journal-card"', f'<article class="journal-card" data-rank="{ranks[p["url"]]}"', 1)
+    parts = [ranked(entries[0])]
+    for key, zh, en, _ in MAGAZINE_DESKS:
+        group = [p for p in entries[1:] if magazine_desk(p) == key]
+        if group:
+            parts.append(f'<h2 class="journal-desk" data-desk="{key}">{i18n(zh,en)}</h2>')
+            parts.extend(ranked(p) for p in group)
+    return "".join(parts)
+
 def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     subtitle = subtitle or ("个人文章、阅读与学习记录，以及项目的回顾。", "Personal articles, reading and learning notes, and project retrospectives.")
     selected_topic = next((tag for tag in TAGS if tag_url(tag) == url), "")
@@ -334,6 +360,8 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     shelf = volume_shelf() if series == "fusheng" else ""
     illustrated = series == "fusheng"
     series_cover = (f'<figure class="chronicle-cover"><img src="{esc(SERIES[series]["cover"])}" width="700" height="933" alt="浮生录——盛世长歌 · Chronicle of Mortal Lives, illustrated series cover" fetchpriority="high"><figcaption>{i18n("全书封面 · 原创 AI 插画","Series cover · Original AI artwork")}</figcaption></figure>' if illustrated else "")
+    magazine = not series and url == "/blog/"
+    cards = magazine_cards(scoped_posts) if magazine else ''.join(card(p, p["url"] not in selected_urls) for p in scoped_posts)
     content = f"""<section class="journal-intro{' chronicle-frontispiece' if illustrated else ''}">
   <div>{back}<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>{series_intro}<h1>{i18n(zh,en)}</h1>
   <p class="lead">{i18n(*subtitle)}</p></div>
@@ -354,10 +382,11 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     <noscript><p class="micro">{i18n("搜索与排序需要 JavaScript；你仍可直接阅读下方文章。","Search and sorting require JavaScript; every article remains available below.")}</p></noscript>
   </div>
   <p id="blog-empty" role="status" hidden>{i18n("没有符合条件的文章，请调整筛选。","No articles match. Try adjusting the filters.")}</p>
-  <div class="journal-list">{''.join(card(p, p["url"] not in selected_urls) for p in scoped_posts)}</div>
+  <div class="journal-list"{' data-magazine="front"' if magazine else ''}>{cards}</div>
 </section>"""
     # Legacy filtered listings retain the same URL and static fallback; the blog is the canonical collection.
-    return layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
+    result = layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
+    return result.replace("/blog/blog.js?v=7", "/blog/blog.js?v=8") if magazine else result
 
 def article(p, index=None, locale=None):
     locale = locale or p["lang"]
@@ -560,6 +589,33 @@ def legacy_listing(target):
 
 from secondary_editions import edition
 
+def home_latest(page, locale):
+    """Render the same published ordinary-post index before any client JS."""
+    def attr(zh, en):
+        return f'data-en="{esc(en)}" data-zh="{esc(zh)}"'
+    def value(zh,en):
+        return esc(en if locale == "en" else zh)
+    cards=[]
+    for p in BLOG_POSTS[:3]:
+        t=translation(p)
+        title=(p["title"], t["title"] if t else p["title"])
+        zh_url=JOURNAL+article_url(p,"zh-CN")
+        en_url=JOURNAL+article_url(p,"en")
+        tag=TAG_NAMES.get(p["tags"][0],(p["tags"][0],p["tags"][0])) if p["tags"] else ("生活随笔","Journal")
+        date=chronology_date(p)
+        summary=(p["summary_zh"],p["summary_en"])
+        cards.append(f'''        <a class="post" href="{esc(en_url if locale=="en" else zh_url)}" data-zh-href="{esc(zh_url)}" data-en-href="{esc(en_url)}">
+          <div class="cover"><img src="{esc(p["cover"])}" width="718" height="356" alt=""></div>
+          <div class="meta"><time datetime="{esc(date)}">{esc(date.replace("-","."))}</time><span {attr(*tag)}>{value(*tag)}</span></div>
+          <h3 {attr(*title)}>{value(*title)}</h3>
+          <p {attr(*summary)}>{value(*summary)}</p>
+        </a>''')
+    rendered='<div class="posts" id="posts">\n'+"\n".join(cards)+'\n      </div>'
+    page,n=re.subn(r'<div class="posts" id="posts">.*?\n      </div>',lambda _:rendered,page,count=1,flags=re.S)
+    if n!=1:
+        raise ValueError("Expected exactly one Home journal index")
+    return page
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check",action="store_true")
@@ -596,6 +652,8 @@ def main():
         if p["url"] in routes: raise ValueError("Duplicate page route")
         routes[p["url"]]=article(p)
     routes["/atom.xml"]=atom()
+    for path,locale in (("/","en"),("/zh/","zh-CN")):
+        routes[path]=home_latest(output_path(path).read_text(encoding="utf-8"),locale)
     changed=[]
     for url,contents in routes.items():
         file=output_path(url)

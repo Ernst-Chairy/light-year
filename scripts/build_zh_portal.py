@@ -34,6 +34,7 @@ def translate(source, url, target, title, description):
     for host in ('journal','learn','career','universe','epoch','finance','atlas'):
         root=f'https://{host}.light-year.space/'
         page=page.replace(f'href="{root}"',f'href="{root}zh/"')
+    page = re.sub(r'<a class="post" href="[^"]+" data-zh-href="([^"]+)"',lambda m:f'<a class="post" href="{m[1]}" data-zh-href="{m[1]}"',page)
     return page
 
 for filename, info in EDITION.items():
