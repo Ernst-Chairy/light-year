@@ -107,9 +107,11 @@ def run():
                             toggle=page.locator("#library-sky-toggle")
                             toggle.wait_for(state="visible")
                             page.evaluate("window.scrollTo({top:Math.max(0,document.querySelector('.equation').getBoundingClientRect().top+scrollY-180),behavior:'instant'})")
+                            initial_matrix=page.locator(".library-nebula").evaluate("e=>getComputedStyle(e).transform")
                             a=page.screenshot(path=str(OUT/f"nonlife-motion-{lang}-{width}-a.png"))
                             page.wait_for_timeout(5200)
                             b=page.screenshot(path=str(OUT/f"nonlife-motion-{lang}-{width}-b.png"))
+                            assert page.locator(".library-nebula").evaluate("e=>getComputedStyle(e).transform")!=initial_matrix
                             changed=page.evaluate("""async ([a,b])=>{
                                 const read=async data=>{const i=new Image();i.src='data:image/png;base64,'+data;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data};
                                 const [p,q]=await Promise.all([read(a),read(b)]);let n=0;for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2])>18)n++;return n/(p.length/4);

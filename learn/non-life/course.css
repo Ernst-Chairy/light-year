@@ -413,17 +413,18 @@ body[data-learn-sky="non-life"] .breadcrumbs{margin-block:18px 7px}
 body[data-learn-sky="non-life"] {background:#091630;isolation:isolate}
 body[data-learn-sky="non-life"]::before{content:none}
 body[data-learn-sky="non-life"][data-page] .library-sky::after{
-  background:linear-gradient(90deg,#06142e62,#08172c42 50%,#07152f61),
-  linear-gradient(180deg,#07162b38,#07152d4e 72%,#06132a68);
+  background:linear-gradient(90deg,#06142e4a,#08172c2c 50%,#07152f48),
+  linear-gradient(180deg,#07162b2e,#07152d38 72%,#06132a52);
 }
 body[data-learn-sky="non-life"]:has(main.reader) .library-sky::after{
-  background:linear-gradient(90deg,#06142e78,#08172c50 50%,#07152f70),
-  linear-gradient(180deg,#07162b48,#07152d58 72%,#06132a70);
+  background:linear-gradient(90deg,#06142e58,#08172c38 50%,#07152f55),
+  linear-gradient(180deg,#07162b32,#07152d42 72%,#06132a57);
 }
-body[data-learn-sky="non-life"][data-page].library-sky-ready .library-nebula{animation-duration:24s}
-body[data-learn-sky="non-life"][data-page].library-sky-ready .library-cloudlight{animation-duration:17s}
-body[data-learn-sky="non-life"][data-page].library-sky-ready .library-starlight{animation-duration:6.5s}
-body[data-learn-sky="non-life"][data-page].library-sky-ready .library-nearstars{animation-duration:14s}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-nebula{animation-name:nonlife-folio-drift;animation-duration:20s;animation-timing-function:cubic-bezier(.22,.48,.58,1)}
+@keyframes nonlife-folio-drift{from{transform:translate3d(-5.5%,2.2%,0) scale(1.04)}to{transform:translate3d(5.5%,-2.2%,0) scale(1.11)}}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-cloudlight{animation-duration:14s;animation-timing-function:linear}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-starlight{animation-duration:5.8s}
+body[data-learn-sky="non-life"][data-page].library-sky-ready .library-nearstars{animation-duration:12s;animation-timing-function:linear}
 body[data-learn-sky="non-life"] :is(.landing,.directory,.reader){background:transparent}
 body[data-learn-sky="non-life"] :is(.page-intro,.landing,.directory,.reader) :is(p,h1,h2,h3,h4,li):not(.chart-stats){
   text-shadow:0 1px 5px #030b20bc,0 2px 12px #06112b83;
