@@ -203,3 +203,191 @@ html[lang="zh-CN"] :is(.atlas-gateway,.atlas-page-heading,.atlas-reading .sectio
 #water-data th:nth-child(2){width:32%}
 #water-data .water-track{min-width:0}
 @media(max-width:520px){#water-data th,#water-data td{font-size:.76rem;padding:9px 4px}}
+
+/* The Planets chapter alone: observational register, field profiles, comparative
+   instruments. Existing disks, scales, geometry and numerical models stay intact. */
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]){
+ --planet-ink:#e3ebf7;--planet-paper:#dce8f6;--planet-muted:#b6c9e2;--planet-rule:#8eb8e34a;
+ --planet-silver:#b5d7f1;--planet-brass:#cfb991;--planet-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ min-height:100vh;isolation:isolate;color:var(--planet-ink);
+ background:radial-gradient(ellipse at 91% 5%,#2b54884c,transparent 38rem),
+ radial-gradient(ellipse at 9% 64%,#1b437352,transparent 45rem),
+ linear-gradient(158deg,#091831 0%,#10294a 55%,#0b1d39 100%)!important;
+ background-attachment:fixed!important;
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"])::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 4% 13%,#d8e8fbb8 0 .7px,transparent 2px),
+ radial-gradient(circle at 13% 24%,#b0cdf07e 0 .5px,transparent 1.8px),
+ radial-gradient(circle at 24% 7%,#b3d6f7a1 0 .6px,transparent 2px),
+ radial-gradient(circle at 48% 12%,#a8c8ef9a 0 .7px,transparent 2px),
+ radial-gradient(circle at 65% 5%,#d1e2faa6 0 .6px,transparent 2px),
+ radial-gradient(circle at 86% 12%,#d4e4fc9a 0 .6px,transparent 2px),
+ radial-gradient(circle at 96% 33%,#c1d7f6a0 0 .75px,transparent 2.4px),
+ radial-gradient(circle at 91% 72%,#aecdff8b 0 .7px,transparent 2px),
+ radial-gradient(circle at 14% 79%,#a6c9ee8a 0 .6px,transparent 2px),
+ radial-gradient(circle at 5% 92%,#cedef5a8 0 .8px,transparent 2px),
+ radial-gradient(ellipse at 88% 16%,#749dc521,transparent 35rem),
+ radial-gradient(ellipse at 80% 25%,transparent 0 49.6%,#94b9df24 49.75%,transparent 49.9%),
+ radial-gradient(ellipse at 80% 25%,transparent 0 61.6%,#94b9df16 61.75%,transparent 61.9%);
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .shell{width:min(1150px,calc(100% - 72px));margin-inline:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-header{padding:12px 0;border-color:var(--planet-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .brand{color:var(--planet-paper)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #language{border:1px solid #a4c8ec55;border-radius:3px;background:#1432519e;color:#d8e6f7;min-height:42px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav{padding:3px 0;gap:0 clamp(14px,2.5vw,28px);border-color:var(--planet-rule);color:#bfd2e9}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav a{min-height:40px;font-size:.87rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav a[aria-current]{color:#d9e9fb;text-decoration:underline;text-decoration-color:#a2c8ecaa;text-underline-offset:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-crumb{margin:10px 0 6px;font-size:.79rem;color:var(--planet-muted)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-crumb a{min-height:34px;color:#b3d0ec}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main.atlas-reading{min-height:60vh}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main :is(.atlas-section,.atlas-page-heading){padding:14px 0 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) :is(.atlas-page-heading,.section-head){max-width:84ch;margin:0 0 13px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-page-heading p{color:var(--planet-muted);font-size:.94rem;line-height:1.65;margin:6px 0 7px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .eyebrow{color:#9fc8ea;font-size:.68rem;letter-spacing:.12em;font-weight:450}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main h1{color:var(--planet-paper);font:400 clamp(2.6rem,4.8vw,4rem)/1.12 var(--planet-serif);letter-spacing:-.018em;margin:4px 0 9px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main h1{font:500 clamp(2.2rem,3.8vw,3.25rem)/1.34 var(--planet-serif);letter-spacing:.05em}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-quiet{display:block;border:0;border-top:1px solid var(--planet-rule);border-radius:0;background:transparent;padding:0;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-quiet a{color:#c2ddef;line-height:1.5;font-size:.87rem;min-height:42px;padding:6px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-quiet a:hover{color:#ebf4ff;text-decoration:underline;text-underline-offset:3px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets>.filter{margin:10px 0 0;padding:9px 0;border-block:1px solid var(--planet-rule);gap:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter button{border:1px solid #85b0df55;border-radius:3px;color:#c9dbee;background:#15325165;padding:8px 12px;min-height:41px;font-size:.84rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter button[aria-pressed=true]{border-color:#b9d9f4;color:#0c2645;background:#bfd9ee}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter .search{font-size:.76rem;color:#b7cbe1;margin-left:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter .search input,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) :is(.compare-selects,.energy-controls) select{background:#102943a6;color:#e3edf9;border:1px solid #85b0df67;border-radius:3px;min-height:43px;padding:8px 11px;font-size:.86rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid{display:block;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card{display:grid;grid-template-columns:minmax(205px,.83fr) minmax(0,1.2fr) minmax(115px,.55fr);align-items:center;gap:15px 27px;padding:15px 5px;border:0;border-bottom:1px solid var(--planet-rule);border-radius:0;background:none;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card:nth-child(even){background:linear-gradient(90deg,#264c791b,transparent 90%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading{gap:18px;margin:0;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .orb{width:clamp(52px,6.3vw,78px);height:auto;aspect-ratio:1;flex:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading h3{color:var(--planet-paper);font:400 clamp(1.6rem,2.4vw,2.03rem)/1.18 var(--planet-serif);margin:4px 0 0}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading h3{font:500 clamp(1.32rem,2.1vw,1.72rem)/1.36 var(--planet-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card p{color:#d0dceb;font-size:.9rem;line-height:1.64;margin:0;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .profile-link{justify-self:start;align-self:center;color:#bdd8ee;font-size:.82rem;min-height:42px;line-height:1.45;margin:0;padding:4px 0;border-bottom:1px solid #92b9de59}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card:hover{background:linear-gradient(90deg,#4e80b621,transparent 90%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .profile-link:hover{border-color:#d1e6ff;color:#f1f7ff}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail{width:min(900px,100%);max-width:none;margin:6px auto 10px;padding:0;border:0;border-radius:0;background:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading{position:relative;min-height:clamp(176px,20vw,245px);gap:clamp(28px,6vw,80px);padding:16px 22px 18px;overflow:visible;margin:0 0 12px;border-block:1px solid #9fc3e144;background:radial-gradient(ellipse at 19% 52%,#6897c637,transparent 58%),radial-gradient(ellipse at 20% 53%,transparent 49.5%,#8db6df25 49.8%,transparent 50%);border-radius:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading .orb{width:clamp(124px,16vw,195px);height:auto;aspect-ratio:1;display:block;flex:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading .eyebrow{color:#b4d4ef}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading h1{font-size:clamp(3.25rem,6vw,5.25rem);margin:6px 0 0}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading h1{font-size:clamp(2.55rem,4.8vw,4.4rem)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail>p{font-size:1.04rem;line-height:1.73;color:#d5e1f1;margin:10px 0 15px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--planet-rule);margin:0 0 5px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts>div{padding:14px 13px;border-right:1px solid var(--planet-rule);border-radius:0;background:none;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts>div:last-child{border-right:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts dt{color:#b7cde4;font-size:.76rem;line-height:1.45}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts dd{font:400 clamp(1.15rem,2.1vw,1.66rem)/1.35 var(--planet-serif);color:#e1edf9;font-variant-numeric:tabular-nums;margin:5px 0 0;overflow-wrap:normal}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .source,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading .source{color:#b3d6f4;font-size:.81rem;min-height:38px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile{margin:13px 0 4px;padding:6px 0 0;border-top:1px solid var(--planet-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile summary{color:#c3dcf0;font-size:.93rem;padding:8px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile>div{padding:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile h4{color:#d7e6f8;font:400 1.38rem/1.38 var(--planet-serif);margin:12px 0 6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile p{font-size:.96rem;max-width:80ch;line-height:1.75;color:#d1ddeb;margin:0 0 10px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-related{max-width:900px;border-top:1px solid var(--planet-rule);margin:12px auto 0;padding-top:8px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-related a{color:#bdd7ee;font-size:.84rem;line-height:1.5}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading :is(.comparison,.planet-lab,.energy-study>.card){border:0;border-block:1px solid var(--planet-rule);border-radius:0;background:linear-gradient(105deg,#17365242,transparent 90%);padding:clamp(13px,2.1vw,23px) clamp(9px,1.8vw,22px);margin:12px 0 19px;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading :is(.comparison,.planet-lab) h3,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study h2{color:#d9e8f8;font:400 clamp(1.58rem,2.7vw,2.26rem)/1.26 var(--planet-serif);margin:0 0 10px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading :is(.comparison,.planet-lab) h3,html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study h2{font:500 clamp(1.35rem,2.1vw,1.8rem)/1.45 var(--planet-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#7298c2 #122943;margin:8px 0 9px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap table{border-collapse:collapse;width:100%;color:#dae7f7;line-height:1.5}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap th,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap td{border-color:#8dbce240;padding:10px 11px;font-size:.86rem;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap thead th{color:#c6e1f7;background:#254b6973}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap tbody tr:nth-child(even){background:#1f41643b}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap caption{color:var(--planet-muted);font-size:.8rem;margin-bottom:7px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap .bar{background:#a9c9ed;height:4px;border-radius:1px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-selects{gap:12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-selects label{color:var(--planet-muted);font-size:.8rem;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-visual{background:radial-gradient(ellipse at 65% 45%,#355c8b60,transparent 70%),linear-gradient(135deg,#0d2546,#112d50);border:0;border-block:1px solid #98bce758;border-radius:0;margin:12px 0;padding:14px;min-width:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-visual .compare-world{color:#dbe9f7}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-world small{font-size:.83rem;color:#bcd1ea}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-table th:first-child{width:50%}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-table td{white-space:nowrap;text-align:right}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-table th:not(:first-child){text-align:right}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading .note{font-size:.8rem;color:var(--planet-muted);line-height:1.65}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study .section-head{margin-bottom:8px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study h3{font:500 1.2rem/1.45 var(--planet-serif);color:#d4e5f6}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study p{font-size:.92rem;line-height:1.72;color:#d0ddeb}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study .note{font-size:.81rem;color:var(--planet-muted)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-controls{margin:12px 0;gap:12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-controls label{font-size:.83rem;color:#c0d8ec}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-controls input{accent-color:#afcef3}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-controls button{min-height:44px;border-radius:3px;background:#23486667;border:1px solid #9bbfe46c;color:#dbe8fa;font-size:.82rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux{gap:0;border-block:1px solid var(--planet-rule);margin:12px 0 14px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux>div{border:0;border-right:1px solid var(--planet-rule);border-radius:0;background:none;padding:11px 13px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux>div:last-child{border-right:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux>div>span{font-size:.77rem;color:#b9cde2;line-height:1.45}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux strong{color:#e3effc;white-space:nowrap;font:400 clamp(.97rem,2.1vw,1.55rem)/1.35 var(--planet-serif);font-variant-numeric:tabular-nums;margin:4px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux small{color:#bdd2e9;font-size:.76rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-split{border-radius:2px;height:1.1rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-key{color:#c1d2e8;font-size:.8rem;gap:5px 15px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-formula{border:0;border-block:1px solid var(--planet-rule);border-radius:0;background:#132b4a70;padding:8px 4px;color:#e3edfa;font-size:1.15rem;overflow-x:auto;overscroll-behavior-x:contain}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-geometry{width:min(100%,320px);height:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-pairs{gap:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-pair h3{margin:6px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-track{height:27px;border-radius:2px;background:linear-gradient(90deg,transparent 49.85%,#98b9d277 50%,transparent 50.15%),#142c48}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-track>span{line-height:27px;border-radius:1px;font-size:.73rem;padding-right:4px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study .energy-comparison .grid{gap:11px 25px;margin-top:16px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study .energy-comparison .grid article{border-top:1px solid var(--planet-rule);padding:8px 0 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) footer.shell{border-color:var(--planet-rule);margin-top:30px;padding:16px 0 25px;color:var(--planet-muted);gap:8px 18px;font-size:.78rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) footer a{color:#bdd6ef}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) :focus-visible{outline:2px solid #bbdbf9;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) :is(a,button,.world-card){transition:background .18s,color .18s,border-color .18s}}
+@media(max-width:920px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .shell{width:calc(100% - 48px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card{grid-template-columns:minmax(160px,.75fr) minmax(0,1fr);gap:7px 20px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading{grid-row:1/3}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .profile-link{grid-column:2}
+}
+@media(max-width:650px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .shell{width:calc(100% - 32px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-header{padding-block:8px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px;padding:3px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav a{min-height:35px;font-size:.79rem;white-space:nowrap}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-crumb{margin:6px 0 3px;font-size:.74rem;gap:0 6px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-crumb a{min-height:33px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main :is(.atlas-section,.atlas-page-heading){padding:6px 0 9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) :is(.section-head,.atlas-page-heading){margin:0 0 8px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main h1{font-size:2.55rem;margin:4px 0 7px}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) main h1{font-size:2.02rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-page-heading p{font-size:.87rem;line-height:1.57;margin:5px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-quiet a{font-size:.79rem;min-height:38px;padding:5px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets>.filter{gap:5px;margin-top:3px;padding:8px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter button{padding:5px 8px;min-height:39px;font-size:.77rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter .search{margin-left:0;flex:1 1 100%;width:auto;font-size:.74rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter .search input{min-height:41px;width:100%;max-width:none}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading{grid-row:auto;gap:17px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .orb{width:56px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading h3{font-size:1.62rem}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .planet-heading h3{font-size:1.3rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .world-card p{font-size:.86rem;line-height:1.58}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) #planets-grid .profile-link{grid-column:1;min-height:36px;font-size:.79rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading{min-height:146px;padding:12px;gap:22px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading .orb{width:clamp(95px,29vw,128px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading h1{font-size:clamp(2.35rem,8.8vw,3.25rem)}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading h1{font-size:2.2rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail>p{font-size:.92rem;line-height:1.68;margin:8px 0 11px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 5px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts>div{padding:9px 9px;border-bottom:1px solid var(--planet-rule)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts>div:nth-child(even){border-right:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts>div:nth-child(n+3){border-bottom:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .facts dd{font-size:1.22rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile h4{font-size:1.22rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .deep-profile p{font-size:.9rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading :is(.comparison,.planet-lab,.energy-study>.card){padding:11px 4px;margin:8px 0 13px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading :is(.comparison,.planet-lab) h3,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study h2{font-size:1.55rem}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-reading :is(.comparison,.planet-lab) h3,html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study h2{font-size:1.34rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap th,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .table-wrap td{padding:8px 7px;font-size:.77rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-visual{padding:8px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .compare-table td{white-space:nowrap}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-controls{gap:8px;margin:8px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux>div{padding:10px 8px;border-bottom:1px solid var(--planet-rule)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux>div:nth-child(2n){border-right:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux>div:nth-child(n+3){border-bottom:0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux strong{font-size:1.05rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study p{font-size:.86rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study .note{font-size:.77rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-study h3{font-size:1.13rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-track>span{font-size:.68rem;padding-right:3px}
+}
+@media(max-width:350px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .site-nav a{font-size:.74rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .filter button{font-size:.72rem;padding-inline:6px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .energy-flux strong{font-size:.95rem}}
