@@ -592,3 +592,148 @@ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) :focus-v
  body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-log-track{height:12px}
 }
 @media(max-width:350px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) .site-nav a{font-size:.74rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #worlds .compact{grid-template-columns:minmax(0,84px) minmax(0,1fr)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/worlds/"]) #sun-weather .sun-actions button{padding-inline:6px}}
+
+/* Spaceflight chapter only: a mission register, public milestones and observed histories. */
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]){
+ --flight-ink:#e3ebf7;--flight-paper:#dce9f4;--flight-muted:#b6c9e2;--flight-rule:#8eb8e34a;
+ --flight-silver:#b5d7f1;--flight-brass:#cfb991;--flight-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ min-height:100vh;isolation:isolate;color:var(--flight-ink);
+ background:radial-gradient(ellipse at 91% 5%,#284e6749,transparent 38rem),
+ radial-gradient(ellipse at 9% 64%,#1e3a654b,transparent 45rem),
+ linear-gradient(158deg,#101e35 0%,#102c47 55%,#102138 100%)!important;
+ background-attachment:fixed!important;
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"])::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 4% 13%,#d8e8fbb8 0 .7px,transparent 2px),
+ radial-gradient(circle at 13% 24%,#b0cdf07e 0 .5px,transparent 1.8px),
+ radial-gradient(circle at 24% 7%,#b3d6f7a1 0 .6px,transparent 2px),
+ radial-gradient(circle at 48% 12%,#a8c8ef9a 0 .7px,transparent 2px),
+ radial-gradient(circle at 65% 5%,#d1e2faa6 0 .6px,transparent 2px),
+ radial-gradient(circle at 86% 12%,#d4e4fc9a 0 .6px,transparent 2px),
+ radial-gradient(circle at 96% 33%,#c1d7f6a0 0 .75px,transparent 2.4px),
+ radial-gradient(circle at 91% 72%,#aecdff8b 0 .7px,transparent 2px),
+ radial-gradient(circle at 14% 79%,#a6c9ee8a 0 .6px,transparent 2px),
+ radial-gradient(circle at 5% 92%,#cedef5a8 0 .8px,transparent 2px),
+ radial-gradient(ellipse at 88% 16%,#88accb1f,transparent 35rem),
+ radial-gradient(ellipse at 80% 25%,transparent 0 49.6%,#94b9df24 49.75%,transparent 49.9%),
+ radial-gradient(ellipse at 80% 25%,transparent 0 61.6%,#94b9df16 61.75%,transparent 61.9%);
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .shell{width:min(1150px,calc(100% - 72px));margin-inline:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-header{padding:12px 0;border-color:var(--flight-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .brand{color:var(--flight-paper)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #language{border:1px solid #a4c8ec55;border-radius:3px;background:#1432519e;color:#d8e6f7;min-height:42px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav{padding:3px 0;gap:0 clamp(14px,2.5vw,28px);border-color:var(--flight-rule);color:#bfd2e9}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav a{min-height:40px;font-size:.87rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav a[aria-current]{color:#d9e9fb;text-decoration:underline;text-decoration-color:#a2c8ecaa;text-underline-offset:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-crumb{margin:10px 0 6px;font-size:.79rem;color:var(--flight-muted)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-crumb a{min-height:34px;color:#b3d0ec}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main.atlas-reading{min-height:60vh}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main :is(.atlas-section,.atlas-page-heading){padding:14px 0 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.atlas-page-heading,.section-head){max-width:84ch;margin:0 0 13px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-page-heading p{color:var(--flight-muted);font-size:.94rem;line-height:1.65;margin:6px 0 7px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .eyebrow{color:#9fc8ea;font-size:.68rem;letter-spacing:.12em;font-weight:450}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main h1{color:var(--flight-paper);font:400 clamp(2.6rem,4.8vw,4rem)/1.12 var(--flight-serif);letter-spacing:-.018em;margin:4px 0 9px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main h1{font:500 clamp(2.2rem,3.8vw,3.25rem)/1.34 var(--flight-serif);letter-spacing:.05em}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-quiet{display:block;border:0;border-top:1px solid var(--flight-rule);border-radius:0;background:transparent;padding:0;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-quiet a{color:#c2ddef;line-height:1.5;font-size:.87rem;min-height:42px;padding:6px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-quiet a:hover{color:#ebf4ff;text-decoration:underline;text-underline-offset:3px}
+
+
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-directory-four{display:block;margin:12px 0 0;border-top:1px solid var(--flight-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-directory-four .atlas-tile{display:grid;grid-template-columns:45px minmax(0,.92fr) minmax(0,1.2fr) auto;grid-template-areas:"n title desc link";gap:16px 28px;padding:19px 4px;align-items:center;border:0;border-bottom:1px solid var(--flight-rule);border-radius:0;background:none;transform:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile .tile-number{grid-area:n;font:400 1.7rem/1.15 var(--flight-serif);color:#cbb995;position:relative;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile h3{grid-area:title;min-width:0;color:var(--flight-paper);font:400 clamp(1.52rem,2.4vw,2rem)/1.3 var(--flight-serif);margin:0}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile h3{font:500 clamp(1.28rem,1.95vw,1.62rem)/1.45 var(--flight-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile p{grid-area:desc;font-size:.91rem;line-height:1.62;color:#ccdbed;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile .tile-link{grid-area:link;white-space:nowrap;font-size:.84rem;color:#b8d9f0;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile:hover,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile:focus-visible{background:linear-gradient(90deg,#3e6b9b28,transparent 93%);border-bottom-color:#aacde58a}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile:hover .tile-link{color:#e2f1fd;text-decoration:underline;text-underline-offset:4px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter{gap:6px;margin:8px 0 0;padding:9px 0;border-block:1px solid var(--flight-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter button{padding:8px 13px;min-height:41px;font-size:.83rem;border-radius:2px;color:#c5d9ed;background:#1e3a555e;border:1px solid #82add05d}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter button[aria-pressed=true]{background:#b9d6ed;color:#132a41;border-color:#c2dbee}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter .search{font-size:.76rem;color:#b6cde6}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter .search input{background:#102943a6;color:#e4edf6;border:1px solid #8cb8db66;border-radius:2px;min-height:42px;font-size:.86rem;padding:7px 11px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading :is(.rocket,.update-card,.mission,.history-entry){border:0;border-radius:0;background:none;min-width:0;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .source{color:#b7d9ee;font-size:.82rem;min-height:39px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge{display:inline-flex;align-items:center;gap:5px;justify-self:start;align-self:start;border:0;border-radius:0;padding:1px 0;min-width:0;font-size:.75rem;font-weight:500;line-height:1.45;color:#a9d4e4;background:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge.test{color:#e0c191}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge.flight{color:#afd9d6}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge.plan{color:#c4c7f5}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge.done{color:#a8debc}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading :is(.rocket,.update-card,.mission,.history-entry) h3{color:var(--flight-paper);font:400 clamp(1.34rem,2.04vw,1.75rem)/1.29 var(--flight-serif);letter-spacing:-.01em;margin:0}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading :is(.rocket,.update-card,.mission,.history-entry) h3{font:500 clamp(1.22rem,1.8vw,1.55rem)/1.45 var(--flight-serif)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading :is(.rocket,.update-card,.mission,.history-entry) p{color:#d0deed;font-size:.91rem;line-height:1.65;margin:0 0 3px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch>.grid.thirds{display:block;border-top:1px solid var(--flight-rule);margin:10px 0 14px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.5fr);grid-template-areas:"status desc" "date desc" "title desc" "owner source";gap:4px 28px;align-items:start;border-bottom:1px solid var(--flight-rule);padding:14px 9px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket:nth-child(even){background:linear-gradient(100deg,#294c6827,transparent 94%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket>.badge{grid-area:status}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket>.date{grid-area:date;color:#b6c9df;font-size:.78rem;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket h3{grid-area:title}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket>small{grid-area:owner;font-size:.78rem;color:#abc3da}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket>p{grid-area:desc}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket>.source{grid-area:source;justify-self:start}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates>.grid.thirds{display:block;border-top:1px solid var(--flight-rule);margin:10px 0 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card{display:grid;grid-template-columns:minmax(120px,.42fr) minmax(0,.67fr) minmax(0,1.6fr);grid-template-areas:"date title desc" "status title source";gap:4px 23px;align-items:start;border-bottom:1px solid var(--flight-rule);padding:14px 5px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card:nth-child(even){background:linear-gradient(100deg,#294c6820,transparent 92%)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card time{grid-area:date;display:block;color:#ccba96;font:400 1.05rem/1.4 var(--flight-serif);font-variant-numeric:tabular-nums;white-space:nowrap;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card .badge{grid-area:status}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card h3{grid-area:title}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card p{grid-area:desc}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card .source{grid-area:source;justify-self:start}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .note{color:#b7cce3;font-size:.81rem;line-height:1.6}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.timeline,.history-timeline){display:block;position:relative;border:0;border-left:1px solid #82acd36a;padding:4px 0 0;margin:14px 0 0 7px;list-style:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry){position:relative;display:grid;grid-template-columns:minmax(105px,.45fr) minmax(0,1.6fr);gap:12px 24px;margin:0 0 0 18px;padding:15px 5px 16px;border-bottom:1px solid var(--flight-rule);align-items:start}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry)::before{content:"";position:absolute;left:-24px;top:21px;width:7px;height:7px;border-radius:50%;background:#a5c8e8;border:2px solid #142b44;box-shadow:0 0 0 1px #9cbedd75}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .mission[data-mission-status=done]::before{background:#b1ddbf}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .mission[data-mission-status=plan]::before{background:#c6c5eb;box-shadow:0 0 0 1px #c6c5eb85}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .mission .mission-date,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .history-entry time{font:400 1.19rem/1.38 var(--flight-serif);font-variant-numeric:tabular-nums;color:#d7c39e;white-space:nowrap;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .mission .mission-date{display:flex;flex-direction:column;align-items:start;gap:5px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .mission .mission-date .badge{white-space:normal}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry) h3{margin:0 0 5px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry) p{margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) footer.shell{border-color:var(--flight-rule);margin-top:30px;padding:16px 0 25px;color:var(--flight-muted);gap:8px 18px;font-size:.78rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) footer a{color:#bdd6ef}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :focus-visible{outline:2px solid #bbdbf9;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(a,button){transition:background .18s,color .18s,border-color .18s}}
+@media(max-width:920px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .shell{width:calc(100% - 48px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-directory-four .atlas-tile{grid-template-columns:38px minmax(0,.8fr) minmax(0,1fr);grid-template-areas:"n title desc" "n link desc";gap:5px 17px;padding:15px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile .tile-link{justify-self:start;min-height:35px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card{grid-template-columns:minmax(100px,.45fr) minmax(0,1.45fr);grid-template-areas:"date title" "status desc" "status source";gap:4px 14px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket{gap:4px 17px}
+}
+@media(max-width:650px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .shell{width:calc(100% - 32px)}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-header{padding-block:8px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 5px;padding:3px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav a{min-height:35px;font-size:.79rem;white-space:nowrap}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-crumb{margin:6px 0 3px;font-size:.74rem;gap:0 6px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-crumb a{min-height:33px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main :is(.atlas-section,.atlas-page-heading){padding:6px 0 9px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.section-head,.atlas-page-heading){margin:0 0 8px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main h1{font-size:2.42rem;line-height:1.14;margin:4px 0 7px}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) main h1{font-size:1.98rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-page-heading p{font-size:.87rem;line-height:1.57;margin:5px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-directory-four .atlas-tile{grid-template-columns:31px minmax(0,1fr);grid-template-areas:"n title" ". desc" ". link";gap:4px 12px;padding:12px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile .tile-number{font-size:1.32rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile h3{font-size:1.55rem}
+ html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile h3{font-size:1.25rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile p{font-size:.86rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-tile .tile-link{min-height:36px;font-size:.8rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter{gap:5px;margin:5px 0;padding:7px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter button{padding:5px 9px;font-size:.77rem;min-height:39px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter .search{margin-left:0;flex:1 1 100%;width:auto;font-size:.73rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter .search input{width:100%;max-width:none;min-height:41px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket{grid-template-columns:minmax(0,1fr);grid-template-areas:"status" "date" "title" "owner" "desc" "source";row-gap:3px;padding:11px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"date" "status" "title" "desc" "source";row-gap:4px;padding:11px 0}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card time{font-size:.96rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #updates .update-card p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) #launch .rocket p{font-size:.87rem;line-height:1.58}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry){grid-template-columns:minmax(0,1fr);gap:5px;padding:11px 0;margin-left:15px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry)::before{top:16px;left:-21px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .mission .mission-date{flex-direction:row;align-items:baseline;gap:5px 11px;flex-wrap:wrap;font-size:1.06rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .history-entry time{font-size:1.06rem}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :is(.mission,.history-entry) p{font-size:.86rem;line-height:1.59}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge{font-size:.74rem}
+}
+@media(max-width:350px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav a{font-size:.74rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter button{padding-inline:6px;font-size:.73rem}}
