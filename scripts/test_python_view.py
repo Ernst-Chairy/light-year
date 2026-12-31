@@ -40,7 +40,7 @@ def run():
                         page.screenshot(path=str(OUT/f"python-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":
                         assert page.locator(".route-card").count()==3
-                        assert page.locator(".sql-facts strong").all_text_contents()==["3","5","4"]
+                        assert page.locator(".sql-facts strong").all_text_contents()==["3","5","4","6","5","3"]
                     else:
                         assert page.locator("details").count()==COUNTS[name]
                         for detail in page.locator("details").all():
