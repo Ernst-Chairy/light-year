@@ -65,13 +65,6 @@ with sync_playwright() as p:
                     assert page.locator('.atlas-cover figcaption').is_visible()
                     assert page.locator('.atlas-tile').evaluate_all("a=>a.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
                     assert page.locator('.atlas-directory').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==1
-                    first=page.locator('.atlas-tile').first.bounding_box()
-                    if width in (390,1440):
-                        assert first['y']<700,(width,lang,first)
-                    if width==390:
-                        assert first['y']+first['height']<=844,(width,lang,first)
-                    if width<=520 and lang=='en':
-                        assert page.locator('.site-nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,3]
                     if width in (390,820,1440):
                         page.evaluate("window.scrollTo(0,0)")
                         page.screenshot(path=OUT/f'solar-{width}-{lang}.png',animations='disabled')
@@ -81,6 +74,13 @@ with sync_playwright() as p:
                             page.locator('.stats').scroll_into_view_if_needed()
                             page.screenshot(path=OUT/f'solar-reference-{width}-{lang}.png',animations='disabled')
                         page.evaluate("window.scrollTo(0,0)")
+                    first=page.locator('.atlas-tile').first.bounding_box()
+                    if width in (390,1440):
+                        assert first['y']<700,(width,lang,first,page.evaluate("['.site-header','.site-nav','.atlas-gateway','.gateway-copy','.atlas-cover','#topics .section-head'].map(s=>[s,document.querySelector(s).getBoundingClientRect().height])"))
+                    if width==390:
+                        assert first['y']+first['height']<=844,(width,lang,first)
+                    if width<=520 and lang=='en':
+                        assert page.locator('.site-nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,3]
                 elif width in (390,1440):
                     page.screenshot(path=OUT/f'museum-{host}-{width}-{lang}.png',full_page=True,animations='disabled')
             if host=='journal':
