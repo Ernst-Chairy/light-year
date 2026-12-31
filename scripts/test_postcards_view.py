@@ -47,7 +47,7 @@ def run():
         for lang in ('en','zh-CN'):
             for width in (320,390,430,768,820,1024,1440,1920):
                 args={'viewport':{'width':width,'height':900 if width>=768 else 844},'locale':'zh-CN' if lang=='zh-CN' else 'en-US','reduced_motion':'reduce','accept_downloads':True}
-                ctx=browser.new_context(**args);ctx.route('**/*',route)
+                ctx=browser.new_context(**args);ctx.route('**/*',lambda r:route(r,False))
                 page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 load(page,lang)
                 assert page.locator('h1').is_visible()
