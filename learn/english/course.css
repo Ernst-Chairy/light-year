@@ -73,3 +73,121 @@ body[data-section=english]{min-height:100vh;background-repeat:no-repeat}
 .en-main .primary{background:#fae4bd;border-color:#fae4bd;color:#18243a}
 .en-main .primary:hover{background:#fff3dc}
 .en-directory-card:hover{border-color:#fae4bd}
+
+/* Dedicated English reading and practice folio: evening ink, warm type, focused exercises. */
+body[data-section=english]{
+ --en-rule:#9aafd344;--en-cream:#eddfc8;isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 85% 6%,#6350413c 0,transparent 46rem),
+ radial-gradient(ellipse at 5% 62%,#31537e48 0,transparent 55rem),
+ linear-gradient(148deg,#0b142b 0%,#142541 52%,#0d1832 100%)!important;
+}
+body[data-section=english]::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 90% 3%,#e1c29919 0,transparent 43%),
+ radial-gradient(ellipse at 3% 65%,#6f91bd18 0,transparent 50%);
+}
+body[data-section=english] .en-main{max-width:1030px}
+body[data-section=english] :is(.en-page-head h1,.lesson-head h1,.en-home-directory h2,.en-check h2,.route h3){
+ font-family:var(--ly-display),Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ font-weight:400;color:var(--en-cream);letter-spacing:-.025em
+}
+body[data-section=english] :is(.en-page-head h1,.lesson-head h1):lang(zh-CN){
+ font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:400
+}
+body[data-section=english] .en-home-hero h1{color:#f1e7d5}
+body[data-section=english] .en-home-hero .lead{color:#e5ceb0}
+body[data-section=english] .hero-notes{
+ border:0;border-left:1px solid #cdb38a75;border-radius:0;
+ background:linear-gradient(90deg,#56473535,#24395826,transparent);
+ padding:1rem 1.3rem;box-shadow:none
+}
+body[data-section=english] .hero-notes .note-mark{color:#ddc4a1}
+body[data-section=english] .hero-notes .note-number{color:#d6c4ac}
+body[data-section=english] .hero-notes .note-number small{color:#e1e8f2}
+body[data-section=english] .en-directory{
+ display:block;gap:0;border-top:1px solid var(--en-rule);max-width:100%;
+}
+body[data-section=english] .en-directory-card{
+ display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.2fr) auto;
+ align-items:center;gap:5px 16px;padding:18px 3px;
+ background:none;border:0;border-bottom:1px solid var(--en-rule);border-radius:0;
+}
+body[data-section=english] .en-directory-card:hover,body[data-section=english] .en-directory-card:focus-visible{
+ background:linear-gradient(90deg,#5265872d,transparent)
+}
+body[data-section=english] .en-directory-card .card-num{color:#cdb89a;font-size:1.4rem}
+body[data-section=english] .en-directory-card h3{
+ font-family:var(--ly-display),Georgia,"Noto Serif CJK SC",serif;font-weight:400;color:#e8d8bd;
+ font-size:1.28rem;line-height:1.4
+}
+body[data-section=english] .en-directory-card h3:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-size:1.13rem}
+body[data-section=english] .en-directory-card p{font-size:.91rem;line-height:1.65;color:#c7d5e8}
+body[data-section=english] .en-directory-card .card-cta{font-weight:500;color:#e2c79f;white-space:nowrap}
+body[data-section=english] .en-main>.lesson{
+ max-width:795px;margin:1rem auto 1.2rem;padding:1.15rem 0 1.55rem;
+ border:0;border-top:1px solid var(--en-rule);border-bottom:1px solid var(--en-rule);
+ background:transparent;border-radius:0;font-size:1.04rem;line-height:1.85;
+}
+body[data-section=english] .lesson-head{
+ gap:1rem;padding:0 0 .8rem;border-bottom:1px solid var(--en-rule)
+}
+body[data-section=english] .lesson-head .step-no{color:#cbb496}
+body[data-section=english] .lesson-head h1{font-size:clamp(1.8rem,3.7vw,2.65rem)}
+body[data-section=english] .lesson>p{max-width:72ch;color:#cbd6e7}
+body[data-section=english] .phrase-grid{
+ display:block;border-top:1px solid var(--en-rule);margin:1.2rem 0 1.4rem
+}
+body[data-section=english] .phrase-grid>div{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;
+ align-items:baseline;padding:15px 2px;
+ background:transparent;border:0;border-bottom:1px solid var(--en-rule);border-radius:0;
+}
+body[data-section=english] .phrase-grid p[lang=en]{
+ font:400 clamp(1.2rem,2.3vw,1.4rem)/1.45 var(--ly-display),Georgia,serif;
+ color:#efe2cb;margin:0
+}
+body[data-section=english] .phrase-grid p:not([lang=en]){font-size:.95rem;line-height:1.7;color:#bdcde4}
+body[data-section=english] .en-main>.lesson .task{
+ border:0;border-left:2px solid #d0b28a85;border-radius:0;
+ background:linear-gradient(102deg,#52433435,#263c5b69,transparent);padding:1rem 1.25rem
+}
+body[data-section=english] .en-main>.lesson .task summary,body[data-section=english] .en-check summary{color:#e1c39b}
+body[data-section=english] .task p[lang=en],body[data-section=english] .en-check details p[lang=en]{
+ color:#e9edf6;line-height:1.8
+}
+body[data-section=english] :is(.en-check,.en-example){
+ border-radius:0;border-color:var(--en-rule);background:linear-gradient(115deg,#2c3e5e66,#172a4470);
+}
+body[data-section=english] .en-example th,body[data-section=english] .en-example td{border-color:var(--en-rule)}
+body[data-section=english] .en-pager{max-width:795px}
+body[data-section=english] .practice-box{
+ max-width:795px;background:linear-gradient(145deg,#263b5880,#172b4668);
+ border-color:#9db6d746;border-radius:4px
+}
+body[data-section=english] .answers button,body[data-section=english] .quiz-actions button{border-radius:4px}
+body[data-section=english] .answers button:not(.correct):not(.incorrect){background:#172b46b8}
+body[data-section=english] .route-grid{gap:0;border-top:1px solid var(--en-rule)}
+body[data-section=english] .route{border:0;border-bottom:1px solid var(--en-rule);border-radius:0;background:transparent}
+body[data-section=english] .route a{color:#e2c6a1}
+@media(max-width:760px){
+ body[data-section=english] .en-directory-card{grid-template-columns:29px minmax(0,1fr) auto;gap:3px 9px;padding:12px 2px}
+ body[data-section=english] .en-directory-card .card-num{grid-column:1;grid-row:1/3;align-self:start;font-size:1.12rem}
+ body[data-section=english] .en-directory-card h3{grid-column:2;grid-row:1;font-size:1.13rem}
+ body[data-section=english] .en-directory-card p{grid-column:2;grid-row:2;font-size:.85rem}
+ body[data-section=english] .en-directory-card .card-cta{grid-column:3;grid-row:1/3;font-size:.78rem}
+ body[data-section=english] .hero-notes{border-left:0;border-top:1px solid #cdb38a60;padding:.7rem .1rem;background:linear-gradient(180deg,#56473522,transparent)}
+ body[data-section=english] .en-main>.lesson{padding:.9rem 0;font-size:1rem;line-height:1.8}
+ body[data-section=english] .lesson-head{gap:.6rem}
+ body[data-section=english] .lesson-head .step-no{font-size:1.45rem}
+ body[data-section=english] .lesson-head h1{font-size:clamp(1.55rem,6.1vw,2.15rem)}
+ body[data-section=english] .phrase-grid>div{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 2px}
+ body[data-section=english] .phrase-grid p[lang=en]{font-size:1.23rem}
+ body[data-section=english] .phrase-grid p:not([lang=en]){font-size:.92rem}
+ body[data-section=english] .en-main>.lesson .task{padding:.85rem .8rem}
+}
+@media(max-width:355px){
+ body[data-section=english] .en-directory-card{grid-template-columns:24px minmax(0,1fr)}
+ body[data-section=english] .en-directory-card .card-num{grid-row:1/4}
+ body[data-section=english] .en-directory-card .card-cta{grid-column:2;grid-row:3}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=english] *,body[data-section=english] *::before,body[data-section=english] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
