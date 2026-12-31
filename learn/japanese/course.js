@@ -189,3 +189,8 @@
  $('language').addEventListener('click',render);addEventListener('pagehide',stop);
  render();
 })();
+
+/* Load the local-only reading marker on published Learn pages; no course logic changes. */
+if(location.protocol==='https:'&&location.hostname==='learn.light-year.space'){
+  const marker=document.createElement('script');marker.src='/home/learn-reading.js';document.head.append(marker);
+}

@@ -29,8 +29,8 @@ with sync_playwright() as p,serve(ROOT) as url:
             if width==390:
                 if section=='learn':
                     assert page.locator('.available-courses .course-link').count()==8
-                    assert page.locator('.course-visual .status').first.is_visible()
-                    assert page.locator('.course-visual .visual-mark').first.is_hidden()
+                    assert page.locator('.library-shelf[open]').count()==3
+                    assert page.locator('.course-visual .visual-mark').first.is_visible()
                 if section=='blog':
                     card=page.locator('.journal-card').first
                     assert card.locator('.journal-picture').bounding_box()['width'] >= card.bounding_box()['width']*.65
