@@ -43,6 +43,7 @@ def run():
                     if name=="method":
                         assert page.locator(".principles article").count()==4
                         assert page.locator(".principles b").all_text_contents()==["01","02","03","04"]
+                        assert page.locator(".principles article").evaluate_all("""es=>es.every(e=>{const b=e.querySelector('b'),h=e.querySelector('h3'),r=document.createRange();r.selectNodeContents(b);const rr=r.getBoundingClientRect(),br=b.getBoundingClientRect(),hr=h.getBoundingClientRect();return r.getClientRects().length===1&&rr.width<=br.width+1&&rr.right<=hr.left+1&&getComputedStyle(b).whiteSpace==='nowrap'})"""),(lang,width)
                         assert page.locator(".method .action").get_attribute("href")=="https://github.com/Ernst-Chairy/victoria-epoch"
                         if width in (390,820,1440):
                             page.locator(".principles").scroll_into_view_if_needed()
