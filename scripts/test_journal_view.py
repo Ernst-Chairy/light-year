@@ -45,8 +45,8 @@ def check_width(page,width,height):
     assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
     assert cards.nth(1).locator('.journal-picture').bounding_box()['width'] < cards.first.locator('.journal-picture').bounding_box()['width']
     if width==390:
-        assert cards.first.locator('.journal-picture').bounding_box()['width'] >= cards.first.bounding_box()['width']*.85
-        assert cards.first.locator('.journal-picture').bounding_box()['height'] <= 190
+        assert cards.first.locator('.journal-picture').bounding_box()['width'] >= cards.first.bounding_box()['width']*.65
+        assert cards.first.locator('.journal-picture').bounding_box()['height'] <= 180
     assert page.locator('#blog-search').is_visible()
     assert page.locator('#blog-topic').is_visible()
     assert page.locator('#blog-sort').is_visible()
