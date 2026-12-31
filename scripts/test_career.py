@@ -91,7 +91,7 @@ def check(browser,base,live=False,out=None):
             assert page.locator('main .lesson').count()>=3
             assert page.locator('h1').inner_text().isascii()
             capture(key)
-            page.locator('footer a').first.click()
+            page.locator('.reader .crumb a').first.click()
         for key in CASES:
             page.locator(f'#cases a[href*="/{key}/"]').click()
             assert page.url.rstrip('/').endswith('/cases/'+key)

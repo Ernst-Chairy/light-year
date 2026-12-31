@@ -90,6 +90,10 @@ jobs:
               MUSEUM_SCOPE=career python scripts/test_museum_gateways.py
               exit 0
             fi
+            if printf '%s\n' "$changed" | grep -qE '^career/paths/(project|management|bi|finance)/index\.html$' && ! printf '%s\n' "$changed" | grep -qvE '^(career/(paths/(project|management|bi|finance)/index\.html|career\.css|media/voyage-home\.js)$|scripts/(test_career|test_career_desk_view)\.py$|infra/subdomain-router\.test\.mjs$|\.github/workflows/portal-preview\.yml$)'; then
+              MUSEUM_SCOPE=career python scripts/test_museum_gateways.py
+              exit 0
+            fi
             if printf '%s\n' "$changed" | grep -qE '^career/(index\.html|zh/index\.html|compass-home\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(career/(index\.html|zh/index\.html|compass-home\.css|media/(career-night-lighthouse\.webp|voyage-home\.js))$|scripts/(test_museum_gateways|secondary_editions)\.py$|infra/subdomain-router(\.test)?\.mjs$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=career python scripts/test_museum_gateways.py
               exit 0
