@@ -421,14 +421,37 @@ def check_edition(page, key, lang):
             assert page.locator('.about-portrait img, .about-atlas img').evaluate_all("els=>els.every(i=>getComputedStyle(i).objectFit==='contain' && Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025)")
             if width<=760:
                 assert page.locator('.about-portrait').bounding_box()['width']<=190
-            if width<=520 and not lang:
-                assert page.locator('.blog-nav nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[4,3]
-            if width==390 and lang:
-                assert page.locator('.blog-nav nav a').evaluate_all("links=>new Set(links.map(a=>Math.round(a.getBoundingClientRect().y))).size")==1
+            assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).position")=='relative'
+            assert page.locator('.blog-nav').bounding_box()['height']==(66 if width<=760 else 74 if width<=1080 else 82)
+            assert page.locator('.blog-brand img').bounding_box()['width']==(31 if width<=760 else 34 if width<=1080 else 39)
+            assert page.locator('#blog-language').evaluate("e=>getComputedStyle(e,'::before').display!=='none' && getComputedStyle(e,'::before').maskImage!=='none'")
+            assert page.locator('#about-navigation a').count()==7
+            menu=page.locator('#about-menu')
+            nav=page.locator('#about-navigation')
+            if width<=900:
+                assert menu.is_visible() and not nav.is_visible()
+                menu.press("Enter")
+                assert menu.get_attribute('aria-expanded')=='true' and nav.is_visible()
+                assert nav.locator('a').evaluate_all("els=>els.every(a=>{let r=a.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth})")
+                if width in (390,820):
+                    page.screenshot(path=OUT/f"about-menu-{width}-{lang.rstrip('/') or 'en'}.png",animations="disabled")
+                menu.press("Escape")
+                assert not nav.is_visible() and menu.get_attribute('aria-expanded')=='false'
+                assert menu.evaluate("e=>document.activeElement===e")
+                menu.press("Space")
+                page.locator('.back-link').focus()
+                assert not nav.is_visible() and menu.get_attribute('aria-expanded')=='false'
+            else:
+                assert not menu.is_visible() and nav.is_visible()
+            if lang:
+                paragraph=page.locator('.about-copy:not(.about-world)>p:not(.eyebrow)')
+                assert paragraph.inner_text()=='我喜欢技术，也喜欢遥远的星空。选第一个域名时，我把这两个爱好放在了一起。这里有我的学习随笔，也有一些从好奇心开始的小项目。'
+                lines=paragraph.evaluate("""e=>{const n=e.firstChild,rows=new Map();for(let i=0;i<n.length;i++){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const y=Math.round(r.getBoundingClientRect().top);rows.set(y,(rows.get(y)||'')+n.textContent[i]);}return [...rows.values()]}""")
+                assert lines and len(lines[-1].strip())>=3, (width,lines)
             if width>=768:
                 assert page.locator('.about-intro').bounding_box()['x'] < page.locator('.about-portrait').bounding_box()['x']
                 assert page.locator('.about-copy h2').first.bounding_box()['x'] < page.locator('.about-copy>p:not(.eyebrow)').first.bounding_box()['x']
-            if width in (390,820,1440):
+            if width in (360,390,820,1440):
                 edition=lang.rstrip('/') or 'en'
                 page.evaluate("window.scrollTo(0,0)")
                 page.screenshot(path=OUT/f"about-{width}-{edition}.png",animations="disabled")
