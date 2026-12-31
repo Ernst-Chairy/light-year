@@ -81,7 +81,7 @@ jobs:
               MUSEUM_SCOPE=epoch python scripts/test_museum_gateways.py
               exit 0
             fi
-            if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css|(non-life|english|japanese|excel)/course\.js|career-roadmap/(roadmap\.js|roadmap\.css|index\.html|week-[1-4]/index\.html))$|home/(learn-reading\.js|learn-sky\.(js|css)|art/library-(night|nebula)\.webp)$|roadmap-src/learning-appendix\.html$|scripts/(test_museum_gateways|test_secondary_gateways|test_career_roadmap_browser|build_career_roadmap|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
+            if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css|(non-life|english|japanese|excel)/course\.js|career-roadmap/(roadmap\.js|roadmap\.css|index\.html|week-[1-4]/index\.html))$|home/(learn-reading\.js|learn-sky\.(js|css)|art/library-(night|nebula)\.webp)$|roadmap-src/learning-appendix\.html$|scripts/(test_museum_gateways|test_secondary_gateways|test_career_roadmap_browser|test_roadmap_view|build_career_roadmap|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0
             fi
