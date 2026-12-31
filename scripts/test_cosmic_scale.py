@@ -42,7 +42,7 @@ def run():
                     if name=="scale":
                         assert page.locator(".orbit-strip a").count()==8
                         assert page.locator(".orbit-strip small").all_text_contents()==["0.387 AU","0.723 AU","1 AU","1.524 AU","5.203 AU","9.537 AU","19.19 AU","30.07 AU"]
-                        assert page.locator(".orbit-strip a").evaluate_all("es=>es.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)")
+                        assert page.locator(".orbit-strip a").evaluate_all("es=>es.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)"),(lang,width,page.locator(".orbit-strip a").evaluate_all("es=>es.map(e=>[e.innerText,e.clientWidth,e.scrollWidth,e.clientHeight])"))
                         if width==390:
                             page.locator('#scale a[href$="/light-time/"]').click()
                             assert page.url.endswith("/light-time/")
