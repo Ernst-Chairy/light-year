@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - epoch/atlas.css
+      - home/exhibits.css
       - epoch/chronicle/**
       - scripts/test_epoch_chronicle.py
       - .github/workflows/epoch-chronicle-preview.yml
