@@ -3474,5 +3474,59 @@
       "Cost management",
       "IFRS"
     ]
+  },
+  {
+    "id": "70mai-overseas-gtm-2027",
+    "company": [
+      "七十迈",
+      "70mai"
+    ],
+    "title": [
+      "海外市场GTM（2027届）",
+      "Overseas go-to-market (2027 graduates)"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2027-01-01T03:47:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "未披露具体截止日；校招公告毕业区间并非申请期限",
+      "No individual closing date stated; the graduation window is not an application deadline"
+    ],
+    "location": [
+      "上海；全球消费电子业务，未承诺驻外",
+      "Shanghai; global consumer electronics remit, without a guaranteed overseas posting"
+    ],
+    "degree": [
+      "2027届本科及以上；校招公告毕业范围2026.09.01–2027.08.31",
+      "2027 graduates with a bachelor’s degree or above; campaign graduation window 1 Sep 2026–31 Aug 2027"
+    ],
+    "work": [
+      "参与新品商业化和上市项目，结合市场、竞品、用户及销售数据分析产品定位和价格；协调研发、市场、供应链推动交付，参与预测、库存、产品生命周期与经营结果复盘。",
+      "Support product commercialisation and launch projects; use market, competitor, customer and sales data for positioning and pricing; coordinate R&D, marketing and supply-chain delivery, and review forecasts, inventory, product lifecycles and commercial outcomes."
+    ],
+    "requirements": [
+      "理工、数理、经济金融、数据分析等定量专业优先；具备结构化分析、跨部门协作能力；英语可作为工作语言，能独立处理英文资料、书面输出及日常业务沟通。相关项目、实习或海外学习生活经历优先。",
+      "Quantitative disciplines such as engineering, mathematics, economics, finance and data analytics preferred; structured analysis and cross-functional collaboration. English must serve as a working language, including independent reading, writing and everyday business communication. Related project, internship or overseas experience is preferred."
+    ],
+    "caveat": [
+      "官网列上海，全球市场职责不代表驻外；岗位重在产品上市及经营分析，是否承担个人销售指标仍需确认。工作英语需实际证明，公告没有指定语言考试分数。",
+      "Shanghai is the listed base; global market responsibilities do not imply relocation. The role focuses on launches and commercial performance, but confirm whether individual sales targets apply. Demonstrate working English; no test score is specified."
+    ],
+    "url": "https://70mai.zhiye.com/campus/detail?jobAdId=f81ce3e0-c556-4e25-adfa-2dec43d6afd7",
+    "evidence": "https://ejob.dhu.edu.cn/single/2026/11/02/2611021546354061066019111514160682210002.html",
+    "evidence_note": [
+      "1月1日雇主当前上海校招列表及对应具体岗位页面均显示全职、2027届和立即投递；11月2日东华大学发布的校招公告补充毕业区间。",
+      "On 1 January the current employer’s Shanghai graduate listing and its individual vacancy showed full-time employment, the 2027 cohort and Apply; Donghua University’s 2 November recruitment notice provides the graduation window."
+    ],
+    "skills": [
+      "Business analysis",
+      "Market research",
+      "Product launch",
+      "Project coordination",
+      "Forecasting",
+      "Inventory analysis",
+      "English"
+    ]
   }
 ]
