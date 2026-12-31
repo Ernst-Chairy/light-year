@@ -1,0 +1,101 @@
+"""Check all existing historical dossiers, charts, bilingual reading and source navigation."""
+from pathlib import Path
+from urllib.parse import urlparse
+import mimetypes, re, html, math
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+OUT=Path("/tmp/dossier-views"); OUT.mkdir(exist_ok=True)
+HOST="https://epoch.light-year.space"
+PAGES={"index": "","citizenship": "citizenship/","east-asia": "east-asia/","fiscal-power": "fiscal-power/","haiti-sovereignty": "haiti-sovereignty/","infrastructure-and-empire": "infrastructure-and-empire/","institutions-of-peace": "institutions-of-peace/","labor-and-insurance": "labor-and-insurance/","meiji-land-tax": "meiji-land-tax/","parliamentary-power": "parliamentary-power/","postal-union": "postal-union/","zollverein": "zollverein/"}
+def route(r):
+    url=urlparse(r.request.url)
+    if url.hostname not in ("epoch.light-year.space","light-year.space","www.light-year.space"):return r.abort()
+    path=url.path
+    if path.startswith(("/chronicle/","/dossiers/","/method/","/sources/","/zh/")):path="/epoch"+path
+    if path=="/":path="/epoch/"
+    if path.endswith("/"):path+="index.html"
+    f=ROOT/path.lstrip("/")
+    if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
+    return r.fulfill(status=404,body="Not found")
+def run():
+    with sync_playwright() as p:
+        browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        for lang in ("en","zh-CN"):
+            for width in (320,390,430,820,1440,1920):
+                ctx=browser.new_context(viewport={"width":width,"height":900 if width>=820 else 844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce")
+                ctx.route("**/*",route)
+                page=ctx.new_page()
+                for name,path in PAGES.items():
+                    page.goto(HOST+"/dossiers/"+path,wait_until="domcontentloaded")
+                    page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                    page.evaluate("document.fonts.ready")
+                    assert page.locator("h1").is_visible()
+                    assert page.locator(".mast nav a").count()==5
+                    assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
+                    assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--dossier-paper').trim()==='#eee4d2'")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(name,lang,width,page.evaluate("document.documentElement.scrollWidth"))
+                    source=(ROOT/"epoch/dossiers"/path/"index.html").read_text(encoding="utf-8")
+                    href=[html.unescape(x) for x in re.findall(r'<a\b[^>]*\bhref="([^"]+)"',source)]
+                    assert page.locator("a[href]").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==href
+                    if width in (390,820,1440) and name in ("index","meiji-land-tax","haiti-sovereignty","zollverein","postal-union","fiscal-power"):
+                        page.screenshot(path=str(OUT/f"dossier-{name}-{lang}-{width}.png"),animations="disabled")
+                    assert page.locator("[data-en]").evaluate_all("(es,lang)=>es.every(e=>e.textContent===(lang==='en'?e.dataset.en:e.dataset.zh))",lang)
+                    if name=="index":
+                        assert page.locator(".dossier-directory a").count()==11
+                        assert page.locator(".dossier-directory a").evaluate_all("es=>es.every(e=>e.clientHeight>=44&&e.scrollWidth<=e.clientWidth+1)")
+                        if width==390:
+                            page.locator('.dossier-directory a[href$="/meiji-land-tax/"]').click()
+                            assert page.url.endswith("/dossiers/meiji-land-tax/")
+                            assert page.locator("#d10").is_visible()
+                    else:
+                        article_id=re.search(r'class="dossier dossier-article" id="([^"]+)"',source).group(1)
+                        assert page.locator("#"+article_id).is_visible()
+                        assert page.locator(".dossier-body").is_visible()
+                        assert page.locator(".dossier-body>p").count()>=2
+                        assert page.locator(".dossier-refs a").count()>=2
+                        if width in (390,820,1440) and name in ("meiji-land-tax","haiti-sovereignty","zollverein","postal-union"):
+                            page.locator(".dossier-body").first.scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"dossier-{name}-reading-{lang}-{width}.png"),animations="disabled")
+                        if name=="meiji-land-tax":
+                            assert page.locator(".meiji-flow li").count()==4
+                            assert page.locator(".meiji-rate").all_text_contents()==["3%","2.5%"]
+                            assert page.locator(".meiji-burden-row>strong").all_text_contents()==["25.00%","50.00%","20.83%","41.67%"]
+                            assert page.locator(".meiji-track i").evaluate_all("es=>es.map(e=>parseFloat(e.style.width))")==[25,50,20.8333,41.6667]
+                            target=page.locator(".meiji-burden")
+                        elif name=="haiti-sovereignty":
+                            assert page.locator(".epoch-debt-equation strong").all_text_contents()==["24","6","30"]
+                            assert page.locator(".epoch-debt-bar").count()==6
+                            assert page.locator(".epoch-debt-track i").evaluate_all("es=>es.map(e=>parseFloat(e.style.width))")==[50,53.3333,56.6667,60,80,100]
+                            target=page.locator(".epoch-debt-schedule")
+                        elif name=="zollverein":
+                            assert page.locator(".zoll-table tbody tr").count()==4
+                            assert page.locator(".zoll-table tbody tr[data-settlement]").evaluate_all("es=>es.map(e=>e.dataset.settlement)")==["-16","7","9"]
+                            assert page.locator(".zoll-vote-bar").count()==7
+                            assert page.locator(".zoll-area-bar").count()==4
+                            target=page.locator(".zoll-table")
+                        elif name=="postal-union":
+                            assert page.locator(".postal-card[data-charge]").evaluate_all("es=>es.map(e=>e.dataset.charge)")==["25","50","50","75"]
+                            assert page.locator(".postal-ledger-row").evaluate_all("es=>es.map(e=>e.dataset.balance)")==["23","2","0"]
+                            target=page.locator(".postal-ledger")
+                        else: target=None
+                        if target is not None:
+                            assert target.evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
+                            if width in (390,820,1440):
+                                target.scroll_into_view_if_needed()
+                                page.screenshot(path=str(OUT/f"dossier-{name}-evidence-{lang}-{width}.png"),animations="disabled")
+                        if width==390:
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr("en" if lang=="zh-CN" else "zh-CN"))
+                            assert page.locator("#"+article_id).is_visible()
+                            assert page.locator("a[href]").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==href
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(name,lang,width)
+                if width==390:
+                    for excluded in ("","chronicle/","method/","sources/"):
+                        page.goto(HOST+"/"+excluded,wait_until="domcontentloaded")
+                        assert not page.evaluate("getComputedStyle(document.body).getPropertyValue('--dossier-paper').trim()")
+                ctx.close()
+        browser.close()
+    print("Dossiers: 144 bilingual page/viewport combinations; 11 original readers, translated text, all links, financial evidence and bar proportions, directory and language interactions.")
+if __name__=="__main__":run()
