@@ -1,0 +1,141 @@
+"""Offline social Observations issue and reader acceptance; never publish."""
+import mimetypes
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+from build_blog import POSTS, article_url
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=Path('/tmp/journal-views')
+HOST='https://journal.light-year.space'
+OBS=[x for x in POSTS if x.get('series')=='observations']
+
+def serve(route):
+    url=urlparse(route.request.url)
+    if url.hostname!='journal.light-year.space':
+        return route.abort()
+    path=url.path
+    if path in ('/','/zh/'):
+        path='/blog'+path
+    if path.endswith('/'):
+        path+='index.html'
+    file=(ROOT/path.lstrip('/')).resolve()
+    if not file.is_relative_to(ROOT) or not file.is_file():
+        return route.fulfill(status=404,body='Not found')
+    return route.fulfill(path=file,content_type=mimetypes.guess_type(file.name)[0])
+
+def ensure(page):
+    assert page.locator('body.observation-room').count()==1
+    assert page.locator('#observations-room-style').count()==1
+    assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+    assert page.locator('#journal-reader-style').count()==0
+    assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
+    page.evaluate('document.fonts.ready')
+    page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}))')
+
+def covers(page, selector):
+    assert page.locator(selector).evaluate_all("imgs=>imgs.every(i=>i.naturalWidth>0&&i.naturalHeight>0&&Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-i.naturalWidth/i.naturalHeight)<.04&&getComputedStyle(i).objectFit==='contain')")
+
+def links(page):
+    return page.locator('.journal-card:visible h2 a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
+
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='chrome')
+    OUT.mkdir(parents=True,exist_ok=True)
+    for lang in ('en','zh-CN'):
+        page=browser.new_page(locale='en-US' if lang=='en' else 'zh-CN',reduced_motion='reduce')
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        errors=[]
+        page.route('**/*',serve)
+        url=HOST+'/blog/observations/'
+        assert page.goto(url).ok
+        ensure(page)
+        if not page.locator('html').get_attribute('lang').startswith(lang):
+            page.locator('#blog-language').click()
+        expected=[article_url(x,lang) for x in OBS]
+        assert links(page)==expected
+        assert page.locator('.journal-count #journal-total').inner_text()==f'{len(OBS):02d}'
+        assert page.locator('.journal-card .journal-picture img').evaluate_all("imgs=>imgs.map(i=>i.getAttribute('src'))")==[x['cover'] for x in OBS]
+        for width,height in ((320,844),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
+            page.set_viewport_size({'width':width,'height':height})
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(lang,width,'listing')
+            covers(page,'.journal-card .journal-picture img')
+            assert links(page)==expected
+            if width in (390,820,1440):
+                page.evaluate('window.scrollTo(0,0)')
+                page.screenshot(path=OUT/f'observations-{lang}-{width}.png',animations='disabled')
+                page.evaluate("window.scrollTo(0,document.querySelector('.journal-list').offsetTop)")
+                page.screenshot(path=OUT/f'observations-{lang}-{width}-issues.png',animations='disabled')
+        page.locator('#blog-sort').select_option('oldest')
+        assert links(page)==list(reversed(expected))
+        page.locator('#blog-search').fill('OECD')
+        assert len(links(page))==1 and 'the-empty-desk' in links(page)[0]
+        page.locator('#blog-reset').click()
+        assert links(page)==expected
+        page.locator('#blog-topic').select_option('AI')
+        assert len(links(page))==1 and 'the-empty-desk' in links(page)[0]
+        page.locator('#blog-language').click()
+        other='zh-CN' if lang=='en' else 'en'
+        assert page.locator('html').get_attribute('lang').startswith(other) and len(links(page))==1
+        page.reload()
+        assert page.locator('#blog-topic').input_value()=='AI' and len(links(page))==1
+        page.locator('#blog-reset').click()
+        page.locator('#blog-language').click()
+        assert links(page)==expected
+        for post,target in zip(OBS,expected):
+            page.goto(url)
+            page.locator(f'.journal-card h2 a[href="{target}"]').click()
+            assert urlparse(page.url).path==target
+            ensure(page)
+            assert page.locator('.article-body').get_attribute('lang')==lang
+            assert page.locator('.article-hero h1').inner_text().strip()==(post['translations']['en']['title'] if lang=='en' else post['title'])
+            assert page.locator('.article-cover img').get_attribute('src')==post['cover']
+            assert page.locator('.article-hero time').count()==2
+            assert page.locator('.article-hero time').last.inner_text()==post['evidence_cutoff']
+            assert page.locator('.article-body #source-1 a').count()==1
+            texts=page.locator('.article-body').inner_text()
+            refs=page.locator('.article-body a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
+            name='desk' if 'empty' in target else 'city'
+            for width,height in ((320,844),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
+                page.set_viewport_size({'width':width,'height':height})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(target,width)
+                covers(page,'.article-cover img')
+                assert page.locator('.article-body').inner_text()==texts
+                assert page.locator('.article-body a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")==refs
+                assert page.locator('.reading-sidebar').is_visible()
+                assert page.locator('.article-cover img').evaluate("i=>getComputedStyle(i).animationName==='none'")
+                if width in (390,1440):
+                    r=page.locator('.article-cover').bounding_box()
+                    assert r['y']+r['height']<=height,(target,width,r)
+                if width in (390,820,1440):
+                    page.evaluate('window.scrollTo(0,0)')
+                    page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}.png',animations='disabled')
+                    page.evaluate("window.scrollTo(0,window.scrollY+document.querySelector('.article-body').getBoundingClientRect().top-65)")
+                    page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-text.png',animations='disabled')
+                    page.locator('.article-body .data-figure').first.scroll_into_view_if_needed()
+                    page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-figure.png',animations='disabled')
+            page.locator('.article-body details summary').first.click()
+            assert page.locator('.article-body details[open]').count()>0
+            size=page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
+            page.locator('button[data-reading-size="large"]').click()
+            assert page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>size
+            page.locator('button[data-reading-size="medium"]').click()
+            if name=='city':
+                old=page.locator('.queue-result').inner_text()
+                page.locator('#ride-demand').evaluate("e=>{e.value=140;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+                assert page.locator('.queue-result').inner_text()!=old
+            page.locator('.locale-edition-link').click()
+            assert page.locator('.article-body').get_attribute('lang')==other
+            assert urlparse(page.url).path==article_url(post,other)
+            page.locator('.locale-edition-link').click()
+            assert page.locator('.article-body').get_attribute('lang')==lang
+        assert not errors,errors
+        page.close()
+    page=browser.new_page()
+    page.route('**/*',serve)
+    for target in ('/','/blog/fusheng/','/2026/12/29/light-year-a-home-on-the-web/en/'):
+        assert page.goto(HOST+target).ok
+        assert page.locator('#observations-room-style').count()==0,target
+    page.close()
+    browser.close()
+print('Observations: real native paired articles and index language, six widths, evidence/source labels, full illustrations, existing search/tag/sort/reset, reading size, details, queue thought experiment, independent collections.',flush=True)

@@ -7,6 +7,9 @@ on:
       - blog/zh/index.html
       - blog/journal-room.css
       - blog/journal-reader.css
+      - blog/observations-room.css
+      - blog/observations/index.html
+      - scripts/test_observations_view.py
       - scripts/build_blog.py
       - scripts/test_journal_articles.py
       - scripts/test_journal_view.py
@@ -45,6 +48,7 @@ jobs:
       - run: python -m pip install playwright==1.51.0
       - run: python scripts/test_journal_view.py
       - run: python scripts/test_journal_articles.py
+      - run: python scripts/test_observations_view.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:

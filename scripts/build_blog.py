@@ -200,9 +200,9 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}{series_styles}
-{'<link rel="stylesheet" id="journal-reader-style" href="/blog/journal-reader.css?v=1">' + chr(10) if reading_room else ""}<script src="/blog/blog.js?v=7" defer></script>
+{'<link rel="stylesheet" id="journal-reader-style" href="/blog/journal-reader.css?v=1">' + chr(10) if reading_room else ""}{'<link rel="stylesheet" id="observations-room-style" href="/blog/observations-room.css?v=1">' + chr(10) if section == "observations" else ""}<script src="/blog/blog.js?v=7" defer></script>
 </head>
-<body class="blog-page{' journal-reader' if reading_room else ''}"{locale_attrs}>
+<body class="blog-page{' journal-reader' if reading_room else ' observation-room' if section=='observations' else ''}"{locale_attrs}>
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="{SITE}/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
