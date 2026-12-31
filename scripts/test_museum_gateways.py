@@ -127,7 +127,11 @@ with sync_playwright() as p:
                         return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
                     })"""),(width,lang,'wrapped book spine')
                     assert page.locator('.course-visual').evaluate_all("es=>es.every(e=>Math.abs(e.getBoundingClientRect().height-(innerWidth<=375?53:58))<1)"),(width,lang,'nonuniform spine height')
-                    assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
+                    assert page.locator('.library-sky').evaluate("(e)=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().height===innerHeight && e.getBoundingClientRect().width===innerWidth")
+                    assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+                    assert page.locator('#library-sky-toggle').is_hidden()
+                    assert page.locator('.library-shelf').evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+                    assert page.evaluate("()=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>1000&&i.naturalHeight>600);i.onerror=reject;i.src='/home/art/library-nebula.webp'})")
                     if lang=='zh':
                         assert page.locator('.library-motto').evaluate("""e=>{
                           const node=e.firstChild,chars=[...node.textContent],bounds=chars.map((c,i)=>{const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+1);return r.getBoundingClientRect()});
@@ -153,8 +157,31 @@ with sync_playwright() as p:
                     if width in (390,820,1440):
                         page.evaluate("window.scrollTo(0,0)")
                         page.screenshot(path=OUT/f'learn-{width}-{lang}.png',animations='disabled')
+                        page.emulate_media(reduced_motion='no-preference')
+                        toggle=page.locator('#library-sky-toggle')
+                        toggle.wait_for(state='visible')
+                        sky=page.locator('.library-sky')
+                        nebula=page.locator('.library-nebula')
+                        sky_initial=sky.bounding_box()
+                        catalogue_y=page.locator('#courses').bounding_box()['y']
+                        a=nebula.evaluate("e=>getComputedStyle(e).transform")
+                        page.wait_for_function("a=>getComputedStyle(document.querySelector('.library-nebula')).transform!==a",arg=a)
+                        toggle.press('Enter')
+                        assert toggle.get_attribute('aria-pressed')=='true'
+                        assert nebula.evaluate("e=>getComputedStyle(e).animationPlayState==='paused'")
+                        toggle.press('Enter')
+                        assert toggle.get_attribute('aria-pressed')=='false'
+                        page.evaluate('document.activeElement.blur()')
                         page.evaluate("window.scrollTo(0,document.querySelector('#courses').offsetTop - document.querySelector('.library-mast').offsetHeight)")
-                        page.screenshot(path=OUT/f'learn-catalogue-{width}-{lang}.png',animations='disabled')
+                        page.wait_for_function("y=>document.querySelector('#courses').getBoundingClientRect().y < y-200",arg=catalogue_y)
+                        assert sky.bounding_box()==sky_initial,(width,lang,'sky moved with scrolling')
+                        page.screenshot(path=OUT/f'learn-catalogue-{width}-{lang}.png')
+                        page.mouse.click(5,round(page.viewport_size['height']*.51))
+                        assert page.locator('.library-spark').count()==1,(width,lang,'empty-space click feedback')
+                        page.locator('.library-spark').wait_for(state='detached')
+                        page.emulate_media(reduced_motion='reduce')
+                        assert nebula.evaluate("e=>getComputedStyle(e).animationName==='none'")
+                        toggle.wait_for(state='hidden')
                         page.locator('#open-sql').scroll_into_view_if_needed()
                         page.screenshot(path=OUT/f'learn-business-{width}-{lang}.png',animations='disabled')
                         page.evaluate("window.scrollTo(0,0)")
