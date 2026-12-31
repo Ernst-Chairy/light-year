@@ -6,6 +6,9 @@ on:
       - blog/index.html
       - blog/zh/index.html
       - blog/journal-room.css
+      - blog/journal-reader.css
+      - scripts/build_blog.py
+      - scripts/test_journal_articles.py
       - scripts/test_journal_view.py
       - .github/workflows/journal-preview.yml
   workflow_dispatch:
@@ -41,6 +44,7 @@ jobs:
           fc-match -f '%{family}\n' "Noto Sans CJK SC"
       - run: python -m pip install playwright==1.51.0
       - run: python scripts/test_journal_view.py
+      - run: python scripts/test_journal_articles.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
