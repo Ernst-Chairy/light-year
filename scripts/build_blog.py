@@ -173,7 +173,7 @@ def plain(markup):
     reader.feed(markup)
     return " ".join(" ".join(reader.parts).split())
 
-def layout(title, description, url, content, *, section="blog", article=False, locale="zh-CN", alternate=None):
+def layout(title, description, url, content, *, section="blog", article=False, locale="zh-CN", alternate=None, reading_room=False):
     canonical = JOURNAL + ("/" if url == "/blog/" else url)
     locale_attrs = f' data-article-locale="{locale}" data-alt-url="{esc(alternate)}"' if alternate else ""
     localized_links = (f'<link rel="alternate" hreflang="{locale}" href="{esc(canonical)}">\n<link rel="alternate" hreflang="{"en" if locale == "zh-CN" else "zh-CN"}" href="{JOURNAL}{esc(alternate)}">\n' if alternate else "")
@@ -200,9 +200,9 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=1">' if section=="fusheng" else ""}{series_styles}
-<script src="/blog/blog.js?v=7" defer></script>
+{'<link rel="stylesheet" id="journal-reader-style" href="/blog/journal-reader.css?v=1">' + chr(10) if reading_room else ""}<script src="/blog/blog.js?v=7" defer></script>
 </head>
-<body class="blog-page"{locale_attrs}>
+<body class="blog-page{' journal-reader' if reading_room else ''}"{locale_attrs}>
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="{SITE}/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
@@ -477,7 +477,7 @@ def article(p, index=None, locale=None):
     </div>
   </div>
 </article>'''
-    page = layout(page_title, p["summary_en" if locale == "en" else "summary_zh"], page_url, content, section=p.get("series") or "blog", article=True, locale=locale if translated else "zh-CN", alternate=alternate)
+    page = layout(page_title, p["summary_en" if locale == "en" else "summary_zh"], page_url, content, section=p.get("series") or "blog", article=True, locale=locale if translated else "zh-CN", alternate=alternate, reading_room=index is not None and not p.get("series"))
     if translated and locale == "en":
         # Translate generated UI spans even for browsers without JavaScript;
         # retain the Chinese label for the shared language controller.
