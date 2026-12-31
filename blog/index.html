@@ -393,13 +393,94 @@ body[data-gateway="blog"][data-edition="native"] .journal-list[data-magazine]:no
 @media(prefers-reduced-motion:reduce) {
   body[data-gateway="blog"][data-edition="native"] .journal-picture img { transition:none; }
 }
+
+
+/* The native Journal mast has the exact accepted Light-year header scale;
+   article and specialist-series shells do not opt into this rule. */
+body[data-gateway="blog"][data-edition="native"] {
+  --journal-gutter:max(7.8vw,(100vw - 1250px)/2); --journal-bar:82px;
+}
+body[data-gateway="blog"][data-edition="native"] .blog-header {
+  position:sticky; top:0; z-index:20; width:100%; margin:0;
+  background:#101a32ed; border:0; border-bottom:1px solid #8faacb30; backdrop-filter:blur(16px);
+}
+body[data-gateway="blog"][data-edition="native"] .blog-header .blog-nav {
+  height:var(--journal-bar); min-height:0; width:calc(100% - 2 * var(--journal-gutter)); max-width:none;
+  margin:auto; padding:0; display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center; gap:clamp(8px,1.5vw,24px);
+}
+body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand {
+  display:inline-flex; align-items:center; gap:9px; font:400 1.94rem/1 var(--ly-display),Georgia,serif;
+  letter-spacing:-.045em; white-space:nowrap; color:#f4f6ff; -webkit-text-stroke:.35px; min-width:0;
+  margin:0;
+}
+body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand img { width:39px; height:auto; margin-left:-3px; }
+body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand>span { font:inherit; color:inherit; letter-spacing:inherit; }
+body[data-gateway="blog"][data-edition="native"] .blog-header nav {
+  display:flex; justify-content:center; align-items:center; gap:clamp(18px,2.6vw,38px); padding:0; flex-wrap:nowrap; order:0; width:auto;
+}
+body[data-gateway="blog"][data-edition="native"] .blog-header nav a {
+  font:500 .9rem/1.35 var(--ly-sans); letter-spacing:.005em; color:#d5dff3; min-height:44px; padding:10px 1px;
+  border:0; white-space:nowrap; display:flex; align-items:center;
+}
+body[data-gateway="blog"][data-edition="native"] .blog-header nav a[aria-current] { color:#ddc39f; }
+body[data-gateway="blog"][data-edition="native"] .journal-tools { display:flex; align-items:center; justify-self:end; gap:6px; margin-right:-7px; }
+body[data-gateway="blog"][data-edition="native"] #blog-language,
+body[data-gateway="blog"][data-edition="native"] #journal-menu {
+  display:inline-flex; align-items:center; justify-content:center; background:none; border:0; color:#f0f4ff;
+  font-weight:500; font-size:.875rem; min-height:42px; height:42px; padding:0; gap:8px;
+  border-radius:0; box-shadow:none; text-shadow:none;
+}
+body[data-gateway="blog"][data-edition="native"] #blog-language { min-width:78px; padding-right:6px; }
+body[data-gateway="blog"][data-edition="native"] #blog-language::before {
+  content:""; display:inline-block; width:21px; height:21px; background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body[data-gateway="blog"][data-edition="native"] #journal-menu { display:none; width:42px; }
+body[data-gateway="blog"][data-edition="native"] #journal-menu svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; }
+@media(max-width:1080px) {
+  body[data-gateway="blog"][data-edition="native"] { --journal-gutter:6vw; --journal-bar:74px; }
+}
+@media(max-width:850px) {
+  body[data-gateway="blog"][data-edition="native"] { --journal-gutter:5vw; }
+  body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand { font-size:1.65rem; gap:6px; }
+  body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand img { width:34px; }
+  body[data-gateway="blog"][data-edition="native"] .journal-tools { gap:1px; }
+}
+@media(max-width:900px) {
+  body[data-gateway="blog"][data-edition="native"] .blog-header .blog-nav { display:flex; justify-content:space-between; flex-wrap:nowrap; }
+  body[data-gateway="blog"][data-edition="native"].journal-menu-ready #journal-menu { display:inline-flex; }
+  body[data-gateway="blog"][data-edition="native"] .blog-header nav {
+    position:absolute; top:100%; inset-inline:0; width:auto; background:#101a32f8;
+    border-bottom:1px solid #b2a17b48; gap:12px 26px; padding:8px 16px 14px; flex-wrap:wrap;
+  }
+  body[data-gateway="blog"][data-edition="native"].journal-menu-ready .blog-header nav { display:none; }
+  body[data-gateway="blog"][data-edition="native"].journal-menu-ready .blog-header.menu-open nav { display:flex; }
+  body[data-gateway="blog"][data-edition="native"]:not(.journal-menu-ready) .blog-header .blog-nav { height:auto; min-height:var(--journal-bar); flex-wrap:wrap; }
+  body[data-gateway="blog"][data-edition="native"]:not(.journal-menu-ready) .blog-header nav { position:static; order:3; width:100%; }
+}
+@media(max-width:760px) {
+  body[data-gateway="blog"][data-edition="native"] { --journal-gutter:5.6vw; --journal-bar:66px; }
+  body[data-gateway="blog"][data-edition="native"] .journal-tools { margin-right:-8px; }
+  body[data-gateway="blog"][data-edition="native"] #blog-language { min-width:51px; padding:0 5px; gap:5px; }
+  body[data-gateway="blog"][data-edition="native"] #blog-language::before { width:17px; height:19px; }
+  body[data-gateway="blog"][data-edition="native"] #journal-menu { width:37px; }
+  body[data-gateway="blog"][data-edition="native"] #journal-menu svg { width:19px; height:19px; }
+}
+@media(max-width:375px) {
+  body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand { font-size:1.48rem; }
+  body[data-gateway="blog"][data-edition="native"] .blog-header .blog-brand img { width:31px; }
+  body[data-gateway="blog"][data-edition="native"] #blog-language { min-width:43px; padding:0 3px; }
+  body[data-gateway="blog"][data-edition="native"] #blog-language::before { display:none; }
+  body[data-gateway="blog"][data-edition="native"] #journal-menu { width:34px; }
+}
 </style></head>
 <body class="blog-page" data-gateway="blog" data-edition="native">
 <a class="skip" href="#main"><span data-en="Skip to content" data-zh="跳到内容">Skip to content</span></a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
-  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home" data-zh="主站">Home</span></a><a href="/blog/" aria-current="page"><span data-en="Blog" data-zh="博客">Blog</span></a><a href="/blog/observations/"><span data-en="Observations" data-zh="社会观察">Observations</span></a><a href="/blog/fusheng/"><span data-en="Fusheng" data-zh="浮生录">Fusheng</span></a></nav>
-  <button type="button" id="blog-language" aria-label="切换为中文">中</button>
+  <nav id="journal-navigation" aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home" data-zh="主站">Home</span></a><a href="/blog/" aria-current="page"><span data-en="Blog" data-zh="博客">Blog</span></a><a href="/blog/observations/"><span data-en="Observations" data-zh="社会观察">Observations</span></a><a href="/blog/fusheng/"><span data-en="Fusheng" data-zh="浮生录">Fusheng</span></a></nav>
+  <div class="journal-tools"><button type="button" id="blog-language" aria-label="切换为中文">中</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 <main id="main" class="blog-wrap">
 <section class="journal-intro">

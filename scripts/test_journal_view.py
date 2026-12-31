@@ -56,6 +56,10 @@ def check_width(page,width,height):
     assert page.locator('#blog-topic').is_visible()
     assert page.locator('#blog-sort').is_visible()
     assert page.locator('#blog-reset').is_visible()
+    expected=66 if width<=760 else 74 if width<=1080 else 82
+    assert abs(page.locator('.blog-header .blog-nav').bounding_box()['height']-expected)<=1,(width,expected)
+    assert page.locator('#journal-menu').is_visible()==(width<=900)
+    assert page.locator('#journal-navigation').is_visible()==(width>900)
 
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
@@ -78,10 +82,28 @@ with sync_playwright() as p:
         assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
         page.evaluate('document.fonts.ready')
         page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}))')
-        for width,height in ((320,900),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
+        for width,height in ((320,900),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
             check_width(page,width,height)
             if width in (390,820,1440):
                 page.screenshot(path=OUT/f'journal-{lang}-{width}.png',animations='disabled')
+        # Check the real responsive menu (not a second tall navigation row).
+        page.set_viewport_size({'width':390,'height':844})
+        menu=page.locator('#journal-menu')
+        nav=page.locator('#journal-navigation')
+        assert menu.get_attribute('aria-expanded')=='false' and not nav.is_visible()
+        menu.focus()
+        page.keyboard.press('Enter')
+        assert menu.get_attribute('aria-expanded')=='true' and nav.is_visible()
+        assert nav.locator('a').count()==4
+        page.screenshot(path=OUT/f'journal-{lang}-menu-390.png',animations='disabled')
+        nav.locator('a').first.focus()
+        page.keyboard.press('Escape')
+        assert menu.get_attribute('aria-expanded')=='false' and menu.evaluate("e=>e===document.activeElement")
+        menu.click()
+        nav.locator('a[href="/blog/observations/"]').click()
+        assert urlparse(page.url).path=='/blog/observations/' and page.locator('.journal-intro').is_visible()
+        page.goto(url)
+        assert not page.locator('#journal-navigation').is_visible()
         page.set_viewport_size({'width':1440,'height':900})
         for key,_ in DESKS:
             heading=page.locator(f'.journal-desk[data-desk="{key}"]')
@@ -134,7 +156,7 @@ with sync_playwright() as p:
             assert page.locator('.journal-intro').is_visible()
             assert page.locator('#journal-room-style').count()==0
         assert not errors,errors
-        print(f'Journal {lang}: 6 widths, all original posts and cover assets, search/tag/sort, switching language with query and reload, article, independent series, RSS link.',flush=True)
+        print(f'Journal {lang}: 7 widths, unified masthead and mobile keyboard menu, all original posts and cover assets, search/tag/sort, switching language with query and reload, article, independent series, RSS link.',flush=True)
         page.close()
     # The three Home entries must already be correct with scripts and feed disabled.
     for lang in ('en','zh'):

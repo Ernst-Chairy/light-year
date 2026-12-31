@@ -386,7 +386,12 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
 </section>"""
     # Legacy filtered listings retain the same URL and static fallback; the blog is the canonical collection.
     result = layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
-    return result.replace("/blog/blog.js?v=7", "/blog/blog.js?v=8") if magazine else result
+    if magazine:
+        result = result.replace("/blog/blog.js?v=7", "/blog/blog.js?v=8")
+        result = result.replace('<nav aria-label="Navigation">', '<nav id="journal-navigation" aria-label="Navigation">', 1)
+        result = result.replace('<button type="button" id="blog-language"', '<div class="journal-tools"><button type="button" id="blog-language"', 1)
+        result = result.replace('</button>\n</div></header>', '</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>\n</div></header>', 1)
+    return result
 
 def article(p, index=None, locale=None):
     locale = locale or p["lang"]
