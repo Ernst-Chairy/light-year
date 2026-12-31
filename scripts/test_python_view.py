@@ -81,7 +81,8 @@ def run():
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                     if name=="quality" and width in (320,390):
                         panels=page.locator("details[open] pre.formula")
-                        assert panels.evaluate_all("""els=>els.every(e=>getComputedStyle(e).whiteSpace==='pre' && getComputedStyle(e.querySelector('code')).whiteSpace==='pre' && e.getBoundingClientRect().right<=innerWidth+1)""")
+                        layout=panels.evaluate_all("""els=>els.map(e=>[getComputedStyle(e).whiteSpace,getComputedStyle(e.querySelector('code')).whiteSpace,e.getBoundingClientRect().right,innerWidth,e.scrollWidth,e.clientWidth])""")
+                        assert all(x[0]==x[1]=="pre" and x[2]<=x[3]+1 for x in layout),(lang,width,layout)
                         assert panels.evaluate_all("""els=>els.some(e=>e.scrollWidth>e.clientWidth+1)""")
                         long_panel=panels.filter(has_text="assert").first
                         assert long_panel.evaluate("e=>e.querySelector('code').textContent.includes('assert')")

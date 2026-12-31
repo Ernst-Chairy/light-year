@@ -180,10 +180,10 @@ body[data-section=python] .python-main .download-pair>a{max-width:100%;min-width
 
 /* Code must read like Python: retain original line breaks and indentation.
    A long line scrolls in its own panel; the page remains width-contained. */
-body[data-section=python] .python-main pre.formula{
+body[data-section=python] .python-main .sheet pre.formula{
  white-space:pre;overflow-wrap:normal;word-break:normal;min-width:0;max-width:100%;
  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#8ca6c6 #192c48;
 }
-body[data-section=python] .python-main pre.formula code{
+body[data-section=python] .python-main .sheet pre.formula code{
  white-space:pre;overflow-wrap:normal;word-break:normal;
 }
