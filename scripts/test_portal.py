@@ -313,7 +313,20 @@ def check_edition(page, key, lang):
         for room in ("learn", "career"):
             assert page.locator(f'nav a[href="https://{room}.light-year.space/{lang}"]').count() == 1
         if key == "www":assert page.locator('footer a').count()==0
-    for width in WIDTHS:
+    if key == "about":
+        assert page.locator('#about-room-style').text_content().strip()==(ROOT/'about/about.css').read_text().strip()
+        assert page.locator('link[href*="/about/about.css"]').count()==0
+        assert page.locator('h1').inner_text()==("你好，我是 Isaac。" if lang else "Hello, I’m Isaac.")
+        assert page.locator('.about-copy').count()==2
+        assert page.locator('.about-portrait img').evaluate("i=>i.naturalWidth>0 && i.src.endsWith('/about/isaac-avatar.webp')")
+        assert page.locator('.about-atlas img').evaluate("i=>i.naturalWidth>0 && i.src.includes('/home/art/lost-land-atlas-cover.webp')")
+        assert page.locator('.about-first').get_attribute('href')=='https://journal.light-year.space/2025/03/12/First-Day/'
+        assert page.locator('.about-atlas').get_attribute('href')==f'https://atlas.light-year.space/{lang}'
+        assert page.locator('footer a').count()==5
+        assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+        assert page.locator('.about-cover').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
+        assert page.locator('.about-portrait img').evaluate("e=>getComputedStyle(e).animationName")=='none'
+    for width in ((320,*WIDTHS) if key == "about" else WIDTHS):
         page.set_viewport_size({"width": width, "height": 850})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width, page.evaluate("() => [...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)&&!e.closest('#night-backdrop,#night-atmosphere,svg')}).slice(0,10).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])"))
         if key == "www":
@@ -360,7 +373,21 @@ def check_edition(page, key, lang):
             for picture in page.locator('#projects .project img').all():
                 box=picture.bounding_box()
                 assert box['width'] <= width*.42 and abs(box['width']/box['height']-2)<.03
-        if width in (390, 1440) or (key in ("www","projects","explore") and width == 820):
+        if key=="about":
+            assert page.locator('.about-portrait img, .about-atlas img').evaluate_all("els=>els.every(i=>getComputedStyle(i).objectFit==='contain' && Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025)")
+            if width<=760:
+                assert page.locator('.about-portrait').bounding_box()['width']<=190
+            if width>=768:
+                assert page.locator('.about-intro').bounding_box()['x'] < page.locator('.about-portrait').bounding_box()['x']
+                assert page.locator('.about-copy h2').first.bounding_box()['x'] < page.locator('.about-copy>p:not(.eyebrow)').first.bounding_box()['x']
+            if width in (390,820,1440):
+                edition=lang.rstrip('/') or 'en'
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=OUT/f"about-{width}-{edition}.png",animations="disabled")
+                page.locator('.about-world').scroll_into_view_if_needed()
+                page.screenshot(path=OUT/f"about-world-{width}-{edition}.png",animations="disabled")
+                page.evaluate("window.scrollTo(0,0)")
+        elif width in (390, 1440) or (key in ("www","projects","explore") and width == 820):
             page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
                             full_page=True, animations="disabled")
             if key == "www" and width == 1440:
@@ -387,11 +414,13 @@ if __name__ == "__main__":
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
-        for key in ("www", "projects", "explore", "about"):
+        about_only=os.getenv("PORTAL_SCOPE")=="about"
+        for key in (("about",) if about_only else ("www", "projects", "explore", "about")):
             for lang in ("", "zh/"):
                 check_edition(page, key, lang)
-        check_motion(browser)
-        check_project_motion(browser)
-        check_explore_motion(browser)
+        if not about_only:
+            check_motion(browser)
+            check_project_motion(browser)
+            check_explore_motion(browser)
         browser.close()
         assert not errors, errors

@@ -11,6 +11,7 @@ PORTAL=ROOT/'index.html'
 HOME_EDITIONS=(PORTAL,ROOT/'zh/index.html')
 PROJECT_EDITIONS=(ROOT/'projects/index.html',ROOT/'projects/zh/index.html')
 EXPLORE_EDITIONS=(ROOT/'explore/index.html',ROOT/'explore/zh/index.html')
+ABOUT_EDITIONS=(ROOT/'about/index.html',ROOT/'zh/about/index.html')
 ASSETS=('home/home.css','lab/shared.css','home/home.js')
 
 def render(text):
@@ -77,6 +78,20 @@ def embed_explore_walk(text):
     if count!=1:raise ValueError(f'Expected one exploration bundle; got {count}')
     return text
 
+def embed_about_room(text):
+    # Keep the personal folio independent of the portal's reused hero art.
+    # The matching style and markup travel together in both About editions.
+    css=(ROOT/'about/about.css').read_text(encoding='utf-8').rstrip()
+    if '</style' in css.lower():raise ValueError('Unsafe closing tag in About source')
+    block='<style id="about-room-style">\n'+css+'\n</style>'
+    if '<style id="about-room-style">' not in text:
+        text,count=re.subn(r'<link rel="stylesheet" href="/about/about\.css[^"]*">','',text)
+        if count!=1:raise ValueError(f'Expected one About stylesheet; got {count}')
+        return text.replace('</head>',block+'\n</head>',1)
+    text,count=re.subn(r'<style id="about-room-style">.*?</style>',lambda _:block,text,flags=re.S)
+    if count!=1:raise ValueError(f'Expected one About room bundle; got {count}')
+    return text
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('--check',action='store_true');args=cli.parse_args()
     for portal in HOME_EDITIONS:
@@ -95,4 +110,9 @@ if __name__=='__main__':
         if old!=new:
             if args.check:raise SystemExit(f'{portal.relative_to(ROOT)} walk stale; run python scripts/sync_portal_assets.py')
             portal.write_text(new)
-    print('Home, Projects and Explore share the matched atmosphere and page-specific styles.')
+    for portrait in ABOUT_EDITIONS:
+        old=portrait.read_text();new=embed_about_room(old)
+        if old!=new:
+            if args.check:raise SystemExit(f'{portrait.relative_to(ROOT)} About room stale; run python scripts/sync_portal_assets.py')
+            portrait.write_text(new)
+    print('Home, Projects, Explore and About share matched page-specific styles.')
