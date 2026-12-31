@@ -208,5 +208,42 @@ document.querySelectorAll("[data-learn-home]").forEach(a=>a.setAttribute("href",
 
 /* Load the local-only reading marker on published Learn pages; no course logic changes. */
 if(location.protocol==='https:'&&location.hostname==='learn.light-year.space'){
-  const marker=document.createElement('script');marker.src='/home/learn-reading.js';document.head.append(marker);
+  const marker=document.createElement('script');marker.src='/home/learn-reading.js?v=library-2';document.head.append(marker);
 }
+
+/* Non-life presentation shell only. Reuse the existing live language control
+   and exact course navigation nodes; original syllabus and computations stay intact. */
+(() => {
+  const body=document.body, old=document.querySelector('.site-header'), course=old?.querySelector('.course-nav'), language=document.getElementById('language');
+  if(!old||!course||!language||!document.querySelector('#main h1')||body.dataset.learnSky)return;
+  body.dataset.learnSky='non-life';
+  const sky=document.createElement('div');sky.className='library-sky';sky.setAttribute('aria-hidden','true');
+  sky.innerHTML='<div class="library-nebula"></div><div class="library-cloudlight"></div><div class="library-starlight"></div><div class="library-nearstars"></div>';
+  body.prepend(sky);
+  const mast=document.createElement('header');mast.className='library-mast';
+  mast.innerHTML='<div class="library-navwrap"><a class="brand library-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a><nav id="library-nav" aria-label="Learning navigation"><a data-library-link="bookmarks"><span lang="zh-CN">书签</span><span lang="en">Bookmarks</span></a><a data-library-link="roadmap"><span lang="zh-CN">路线</span><span lang="en">Roadmap</span></a><a data-library-link="courses"><span lang="zh-CN">藏书</span><span lang="en">Library</span></a></nav><div class="library-tools"><button id="library-menu" type="button" aria-controls="library-nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button></div></div>';
+  mast.querySelector('.library-tools').prepend(language);
+  const sub=document.createElement('div');sub.className='shell course-subnav';sub.append(course);
+  old.replaceWith(mast,sub);
+  const publicLearn=location.hostname==='learn.light-year.space', root=publicLearn?'/':'/learn/';
+  const norm=p=>p.replace(/^\/learn\//,'/').replace(/index\.html$/,'');
+  for(const a of course.querySelectorAll('a[href]'))if(norm(new URL(a.href).pathname)===norm(location.pathname))a.setAttribute('aria-current','page');
+  function sync(){
+    const zh=document.documentElement.lang.startsWith('zh'), edition=root+(zh?'zh/':'');
+    language.textContent=zh?'EN':'中';
+    language.setAttribute('aria-label',zh?'Switch to English':'切换为中文');
+    mast.querySelector('[data-library-link="bookmarks"]').href=edition+'#bookmarks';
+    mast.querySelector('[data-library-link="roadmap"]').href=root+'career-roadmap/';
+    mast.querySelector('[data-library-link="courses"]').href=edition+'#courses';
+    mast.querySelector('#library-nav').setAttribute('aria-label',zh?'学习导航':'Learning navigation');
+  }
+  document.addEventListener('course-language-change',sync);addEventListener('pageshow',sync);sync();
+  const footer=document.querySelector('footer.shell');
+  if(footer){footer.classList.add('library-footer');footer.innerHTML='<span>© <span id="year">'+new Date().getFullYear()+'</span> Isaac Cheney</span>'}
+  const actions=document.createElement('div');actions.className='folio-sky-actions';
+  actions.innerHTML='<button class="library-sky-toggle" id="library-sky-toggle" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="sky-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="sky-play" d="M4 2l10 6L4 14z"/></svg><span>暂停星光</span></button>';
+  const intro=document.querySelector('#main .page-intro')||document.querySelector('#main h1').parentElement;
+  intro.append(actions);
+  const style=document.createElement('link');style.rel='stylesheet';style.href='/home/learn-sky.css';document.head.append(style);
+  const motion=document.createElement('script');motion.src='/home/learn-sky.js?v=non-life-1';document.head.append(motion);
+})();
