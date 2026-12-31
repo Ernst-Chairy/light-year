@@ -35,10 +35,9 @@ def check_home(page):
     assert page.locator('.destination').count()==3
     assert page.evaluate("""() => ['featured','explore','projects','journal'].every((id,i,a) => !i || document.getElementById(a[i-1]).compareDocumentPosition(document.getElementById(id)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
     assert page.locator('#learning,.desk-links').count()==0
-    # Only one navigation action in the journal heading; articles loaded from
-    # Atom acquire the same warm gold and editorial rows as fallback markup.
+    # The same published index produces the server-rendered Home journal shelf.
     assert page.locator('#journal .section-links a').count()==1
-    page.wait_for_function("document.querySelector('#posts h3').textContent.trim() !== 'Kaoyan Plan'")
+    assert page.locator("#posts .post").first.get_attribute("data-zh-href")
     assert page.locator('#posts .post').count()==3
     assert page.locator('#posts .post:first-child h3').evaluate("e=>getComputedStyle(e).color==='rgb(216, 181, 119)'")
     assert page.locator('#posts .post:not(:first-child) h3').evaluate_all("els=>els.every(e=>getComputedStyle(e).color==='rgb(226, 207, 167)')")
@@ -419,12 +418,15 @@ if __name__ == "__main__":
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
-        about_only=os.getenv("PORTAL_SCOPE")=="about"
-        for key in (("about",) if about_only else ("www", "projects", "explore", "about")):
+        scope=os.getenv("PORTAL_SCOPE")
+        about_only=scope=="about"
+        journal_only=scope=="journal"
+        for key in (("about",) if about_only else ("www",) if journal_only else ("www", "projects", "explore", "about")):
             for lang in ("", "zh/"):
                 check_edition(page, key, lang)
         if not about_only:
             check_motion(browser)
+        if not about_only and not journal_only:
             check_project_motion(browser)
             check_explore_motion(browser)
         browser.close()

@@ -92,6 +92,21 @@ def main():
     assert len({p["cover"] for p in ordinary})==len(ordinary)
     assert all(p.get("cover_caption_zh") and p.get("cover_caption_en") for p in ordinary)
     assert all(card.get("data-date") and card.get("data-topics") and "hidden" not in card for card in listing.cards)
+    assert sorted(int(card["data-rank"]) for card in listing.cards)==list(range(len(ordinary)))
+    assert builder.magazine_desk({"tags":["Technology"]})=="work"
+    assert builder.magazine_desk({"tags":["Languages"]})=="study"
+    assert builder.magazine_desk({"tags":["New-topic"]})=="notes"
+    assert builder.magazine_desk({"tags":[]})=="notes"
+    # A future imported ordinary article replaces the first Home entry while
+    # the catalogue's independent series remain excluded by construction.
+    original=builder.BLOG_POSTS
+    try:
+        future=dict(original[0],url="/2030/01/01/future-test/",title="Future test",date="2030-01-01",source_date="2030-01-01")
+        builder.BLOG_POSTS=[future,*original]
+        assert '/2030/01/01/future-test/' in builder.home_latest((ROOT/"index.html").read_text(),"en")
+        assert builder.magazine_desk(dict(future,tags=["Future unknown topic"]))=="notes"
+    finally:
+        builder.BLOG_POSTS=original
     journal=(ROOT/"blog/index.html").read_text(encoding="utf-8")
     for series in ("observations","fusheng"):
         assert all(p["url"] not in journal for p in catalogue["posts"] if p.get("series")==series)

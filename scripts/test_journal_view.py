@@ -14,12 +14,17 @@ POSTS = sorted(
     key=lambda p:(p.get('source_date',p['date']),p['published']), reverse=True,
 )
 
+DESKS = (("work", {"Projects","Technology","History"}), ("study", {"Study","Kaoyan","Languages","Economics","task"}), ("notes", set()))
+def desk(post):
+    return next(key for key,tags in DESKS if not tags or tags.intersection(post["tags"]))
+FRONT = POSTS[:1] + [post for key,_ in DESKS for post in POSTS[1:] if desk(post)==key]
+
 def serve(route):
     url = urlparse(route.request.url)
-    if url.hostname != 'journal.light-year.space':
+    if url.hostname not in ('journal.light-year.space','www.light-year.space','light-year.space'):
         return route.abort()
     path=url.path
-    if path in ('/','/zh/'):
+    if url.hostname == 'journal.light-year.space' and path in ('/','/zh/'):
         path='/blog'+path
     if path.endswith('/'):
         path+='index.html'
@@ -51,6 +56,10 @@ def check_width(page,width,height):
     assert page.locator('#blog-topic').is_visible()
     assert page.locator('#blog-sort').is_visible()
     assert page.locator('#blog-reset').is_visible()
+    expected=66 if width<=760 else 74 if width<=1080 else 82
+    assert abs(page.locator('.blog-header .blog-nav').bounding_box()['height']-expected)<=1,(width,expected)
+    assert page.locator('#journal-menu').is_visible()==(width<=900)
+    assert page.locator('#journal-navigation').is_visible()==(width>900)
 
 with sync_playwright() as p:
     browser=p.chromium.launch(channel='chrome')
@@ -67,28 +76,59 @@ with sync_playwright() as p:
         assert page.evaluate("getComputedStyle(document.body).colorScheme")== 'dark'
         assert page.evaluate("getComputedStyle(document.body).backgroundImage.includes('radial-gradient')")
         assert page.locator('.journal-details .editorial').first.is_visible()
-        assert visible_links(page)==[href(x,lang) for x in POSTS]
+        assert visible_links(page)==[href(x,lang) for x in FRONT]
+        assert page.locator('.journal-desk').evaluate_all("(items)=>items.map(e=>e.dataset.desk)")==[key for key,_ in DESKS if any(desk(p)==key for p in POSTS[1:])]
+        assert page.locator('.journal-card').evaluate_all("(a)=>a.map(e=>Number(e.dataset.rank))")==[POSTS.index(p) for p in FRONT]
         assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
         page.evaluate('document.fonts.ready')
         page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}))')
-        for width,height in ((320,900),(390,844),(820,1180),(1440,900),(1920,1080)):
+        for width,height in ((320,900),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
             check_width(page,width,height)
             if width in (390,820,1440):
                 page.screenshot(path=OUT/f'journal-{lang}-{width}.png',animations='disabled')
+        # Check the real responsive menu (not a second tall navigation row).
+        page.set_viewport_size({'width':390,'height':844})
+        menu=page.locator('#journal-menu')
+        nav=page.locator('#journal-navigation')
+        assert menu.get_attribute('aria-expanded')=='false' and not nav.is_visible()
+        menu.focus()
+        page.keyboard.press('Enter')
+        assert menu.get_attribute('aria-expanded')=='true' and nav.is_visible()
+        assert nav.locator('a').count()==4
+        page.screenshot(path=OUT/f'journal-{lang}-menu-390.png',animations='disabled')
+        nav.locator('a').first.focus()
+        page.keyboard.press('Escape')
+        assert menu.get_attribute('aria-expanded')=='false' and menu.evaluate("e=>e===document.activeElement")
+        menu.click()
+        nav.locator('a[href="/blog/observations/"]').click()
+        assert urlparse(page.url).path=='/blog/observations/' and page.locator('.journal-intro').is_visible()
+        page.goto(url)
+        assert not page.locator('#journal-navigation').is_visible()
         page.set_viewport_size({'width':1440,'height':900})
-        page.locator('.journal-card:visible').nth(2).scroll_into_view_if_needed()
-        page.screenshot(path=OUT/f'journal-{lang}-archive.png',animations='disabled')
+        for key,_ in DESKS:
+            heading=page.locator(f'.journal-desk[data-desk="{key}"]')
+            if heading.count():
+                heading.scroll_into_view_if_needed()
+                page.screenshot(path=OUT/f'journal-{lang}-{key}-1440.png',animations='disabled')
+        page.set_viewport_size({'width':390,'height':844})
+        page.locator('.journal-desk').first.scroll_into_view_if_needed()
+        page.screenshot(path=OUT/f'journal-{lang}-desk-390.png',animations='disabled')
+        page.set_viewport_size({'width':1440,'height':900})
         page.locator('#blog-search').fill('no-article-journal-smoke-987654321')
         assert page.locator('#blog-empty').is_visible() and not visible_links(page)
         page.locator('#blog-reset').click()
         expected=[href(x,lang) for x in POSTS]
-        assert visible_links(page)==expected
+        assert visible_links(page)==[href(x,lang) for x in FRONT]
+        assert page.locator('.journal-desk').count() > 0
         page.locator('#blog-sort').select_option('oldest')
         assert visible_links(page)==list(reversed(expected))
+        assert page.locator('.journal-desk').count()==0
         page.reload()
         assert page.locator('#blog-sort').input_value()=='oldest'
         page.locator('#blog-topic').select_option('Projects')
         assert visible_links(page)==[href(x,lang) for x in reversed(POSTS) if 'Projects' in x['tags']]
+        page.locator('#blog-sort').select_option('latest')
+        assert visible_links(page)==[href(x,lang) for x in POSTS if 'Projects' in x['tags']]
         page.locator('#blog-reset').click()
         page.locator('#blog-search').fill('plan')
         n=len(visible_links(page))
@@ -116,6 +156,28 @@ with sync_playwright() as p:
             assert page.locator('.journal-intro').is_visible()
             assert page.locator('#journal-room-style').count()==0
         assert not errors,errors
-        print(f'Journal {lang}: 5 widths, all original posts and cover assets, search/tag/sort, switching language with query and reload, article, independent series, RSS link.',flush=True)
+        print(f'Journal {lang}: 7 widths, unified masthead and mobile keyboard menu, all original posts and cover assets, search/tag/sort, switching language with query and reload, article, independent series, RSS link.',flush=True)
         page.close()
+    # The three Home entries must already be correct with scripts and feed disabled.
+    for lang in ('en','zh'):
+        for js in (False,True):
+            context=browser.new_context(java_script_enabled=js, viewport={'width':390,'height':844}, locale='zh-CN')
+            page=context.new_page()
+            def offline_feed(route):
+                if urlparse(route.request.url).path=='/atom.xml':
+                    return route.abort()
+                return serve(route)
+            page.route('**/*',offline_feed)
+            home='https://www.light-year.space'+('/zh/' if lang=='zh' else '/')
+            assert page.goto(home).ok
+            links=page.locator('#posts .post')
+            expected=[HOST+href(p,lang) for p in POSTS[:3]]
+            assert links.evaluate_all("(a)=>a.map(e=>e.getAttribute('href'))")==expected
+            assert links.locator('h3').all_text_contents()==[(p.get('translations',{}).get('en',{}).get('title',p['title']) if lang=='en' else p['title']) for p in POSTS[:3]]
+            assert links.locator('img').evaluate_all("a=>a.map(e=>e.getAttribute('src'))")==[p['cover'] for p in POSTS[:3]]
+            if js:
+                page.locator('#journal').scroll_into_view_if_needed()
+                page.screenshot(path=OUT/f'home-journal-initial-{lang}-390.png',animations='disabled')
+            context.close()
+    print('Home both editions: latest three exact before JavaScript, with unavailable Atom; existing dedicated covers and native URL.',flush=True)
     browser.close()

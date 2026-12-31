@@ -91,12 +91,43 @@
   const empty = document.querySelector('#blog-empty');
   const panel = document.querySelector('.filter-panel');
   const cards = Array.from(document.querySelectorAll('.journal-card[data-search]'));
+  const magazine = list?.dataset.magazine === 'front';
+  const front = magazine ? Array.from(list.children) : [];
+  const chronological = magazine ? [...cards].sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)) : [];
+  let magazineMode = 'front';
+  const menu = magazine ? document.querySelector('#journal-menu') : null;
+  if (menu) {
+    const mast = menu.closest('.blog-header');
+    const navigation = document.getElementById('journal-navigation');
+    const close = () => { menu.setAttribute('aria-expanded','false'); mast.classList.remove('menu-open'); };
+    menu.addEventListener('click', () => {
+      const open = menu.getAttribute('aria-expanded') !== 'true';
+      menu.setAttribute('aria-expanded', String(open));
+      mast.classList.toggle('menu-open', open);
+    });
+    document.addEventListener('click', event => { if (!mast.contains(event.target)) close(); });
+    document.addEventListener('focusin', event => { if (!mast.contains(event.target)) close(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); }
+    });
+    navigation.addEventListener('click', event => { if (event.target.closest('a[href]')) close(); });
+    matchMedia('(max-width:900px)').addEventListener('change', close);
+    document.body.classList.add('journal-menu-ready');
+  }
   let english = false;
   let legacyDate = '';
   let renderedOrder = panel?.dataset.defaultOrder || 'latest';
   function filter(sync = false) {
     if (!input || !topic || !order || !list) return;
-    if (renderedOrder !== order.value) {
+    if (magazine) {
+      const mode = input.value.trim() || topic.value || legacyDate || order.value !== panel.dataset.defaultOrder
+        ? order.value : 'front';
+      if (mode !== magazineMode) {
+        list.replaceChildren(...(mode === 'front' ? front : mode === 'oldest' ? [...chronological].reverse() : chronological));
+        list.dataset.magazine = mode;
+        magazineMode = mode;
+      }
+    } else if (renderedOrder !== order.value) {
       const sorted = order.value === panel.dataset.defaultOrder ? cards : [...cards].reverse();
       list.append(...sorted);
       renderedOrder = order.value;
@@ -143,6 +174,7 @@
       button.textContent = en ? '中' : 'EN';
       button.setAttribute('aria-label', en ? '切换为中文' : 'Switch to English');
     }
+    if (menu) menu.setAttribute('aria-label', en ? 'Navigation menu' : '导航菜单');
     if (input) input.placeholder = en ? input.dataset.placeholderEn : '标题、正文、日期…';
     filter();
     document.dispatchEvent(new Event('lylanguage'));

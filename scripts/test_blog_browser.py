@@ -139,13 +139,14 @@ try:
     assert page.locator("#blog-date").count()==0
     assert page.locator(".search-combined #blog-topic").count()==1
     initial=page.locator(".journal-card .journal-details h2 a").all_text_contents()
+    chronological=page.locator(".journal-card").evaluate_all("(cards)=>cards.sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)).map(c=>c.querySelector('h2 a').textContent)")
     assert page.locator("#blog-sort").input_value()=="latest"
     page.locator("#blog-sort").select_option("oldest")
-    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(initial))
+    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(chronological))
     assert "sort=oldest" in page.url
     page.reload()
     assert page.locator("#blog-sort").input_value()=="oldest"
-    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(initial))
+    assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(chronological))
     page.locator("#blog-topic").select_option("journal")
     assert page.locator(".journal-card:visible").count()==sum("journal" in p["tags"] for p in blog_posts)
     page.locator("#blog-reset").click()

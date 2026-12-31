@@ -105,7 +105,6 @@
       el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelZh);
     });
     input.placeholder = english ? 'Try “light” or “Victoria”' : '输入关键词，例如「光年」';
-    refreshCards();
     if (dialog.open) updateResults();
     document.dispatchEvent(new Event('lylanguage'));
   }
@@ -171,9 +170,11 @@
     return english ? pair.en : pair.zh;
   }
 
-  // Preserve the curated artwork and translations when newer entries arrive via the Atom feed.
+  // The Home article shelf is pre-rendered from the ordinary published index.
+  // Atom remains a search source, never a second renderer for the shelf.
   const original = $$('.post').map(link => ({
-    path: link.pathname,
+    path: new URL(link.dataset.zhHref || link.href).pathname,
+    enPath: new URL(link.dataset.enHref || link.href).pathname,
     title: copy($('h3', link)),
     date: $('time', link).dateTime,
     tag: copy($('.meta span', link)),
@@ -301,33 +302,6 @@
     }
   });
 
-  function translated(element, pair) {
-    element.dataset.zh ??= pair.zh;
-    element.dataset.en = pair.en;
-    element.textContent = localized(pair);
-  }
-
-  function refreshCards() {
-    const list = $('#posts');
-    const firstThree = entries.filter(item => !item.series).slice(0, 3);
-    // Re-render the small list when either the feed or the display language changes.
-    // Titles, images and edition URLs are one record rather than independent guesses.
-    const cards = firstThree.map(item => {
-      const card = list.firstElementChild.cloneNode(true);
-      card.href = editionHref(item);
-      $('img', card).src = item.image;
-      $('time', card).dateTime = item.date;
-      $('time', card).textContent = item.date.replaceAll('-', '.');
-      translated($('.meta span', card), item.tag);
-      const h3 = $('h3', card);
-      h3.removeAttribute('lang');
-      translated(h3, item.title);
-      translated($('p', card), item.desc);
-      return card;
-    });
-    list.replaceChildren(...cards);
-  }
-
   // Never inject feed HTML. Only permit site-local links, including in local previews.
   function localPath(raw) {
     if (!raw) return null;
@@ -383,7 +357,6 @@
         });
       }
       entries = Array.from(catalog.values()).sort((a,b) => b.date.localeCompare(a.date) || (byTime.get(b.path) || 0) - (byTime.get(a.path) || 0));
-      refreshCards();
       if (dialog.open) updateResults();
     } catch { /* The pre-rendered links remain usable while offline. */ }
   }
