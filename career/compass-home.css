@@ -254,3 +254,18 @@ body[data-section="career"][data-gateway="career"] #voyage-motion[aria-pressed=t
 }
 @media(max-width:375px){body[data-section="career"][data-gateway="career"] .voyage-mast .voyage-brand{font-size:1.48rem}body[data-section="career"][data-gateway="career"] .voyage-mast .voyage-brand img{width:31px}body[data-section="career"][data-gateway="career"] #language{min-width:43px;padding:0 3px}body[data-section="career"][data-gateway="career"] #language::before{display:none}body[data-section="career"][data-gateway="career"] #voyage-menu{width:34px}}
 @media(prefers-reduced-motion:reduce){body[data-section="career"][data-gateway="career"] .voyage-scene>*,body[data-section="career"][data-gateway="career"] .voyage-spark,body[data-section="career"][data-gateway="career"] .compass{animation:none!important;transition:none!important}body[data-section="career"][data-gateway="career"] #voyage-motion{display:none!important}}
+
+/* Narrow screens keep the real lantern and reflected water in view. A more
+   legible, slow local sweep compensates for their small screen area without
+   changing the still painting or moving the content itself. */
+@media(max-width:760px){
+ body[data-section="career"][data-gateway="career"].voyage-ready .voyage-water{animation-name:voyage-tide-mobile;animation-duration:13s}
+ body[data-section="career"][data-gateway="career"] .voyage-water{opacity:.92;mask-image:linear-gradient(180deg,transparent 0 56%,#0004 58%,#000e 63%,#000 100%)}
+ body[data-section="career"][data-gateway="career"] .voyage-beam{background:linear-gradient(90deg,#fff1cfcb 0%,#ecc4898d 18%,#e9bd795d 43%,#d3b37831 76%,transparent 100%)}
+ body[data-section="career"][data-gateway="career"].voyage-ready .voyage-beam{animation-name:voyage-sweep-mobile;animation-duration:8.8s}
+ body[data-section="career"][data-gateway="career"] .voyage-reflection{left:81%;width:21%;background:radial-gradient(ellipse at 50% 5%,#ffe1aa88,transparent 83%),repeating-linear-gradient(178deg,transparent 0 19px,#edb56a58 21px,transparent 24px 34px)}
+ body[data-section="career"][data-gateway="career"].voyage-ready .voyage-reflection{animation-name:voyage-reflect-mobile;animation-duration:6.7s}
+}
+@keyframes voyage-tide-mobile{from{transform:translate3d(-1.25%,.35%,0) scale(1.035)}to{transform:translate3d(1.25%,-.3%,0) scale(1.035)}}
+@keyframes voyage-sweep-mobile{from{transform:rotate(158deg);opacity:.25}to{transform:rotate(178deg);opacity:.9}}
+@keyframes voyage-reflect-mobile{from{opacity:.16;transform:scale(.74,.96)}to{opacity:.92;transform:scale(1.22,1.06)}}
