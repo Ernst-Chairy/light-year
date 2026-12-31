@@ -331,3 +331,23 @@ body[data-section="career"][data-career-room="radar"] .voyage-utility a{color:#c
  body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-reflection{animation-duration:8s}
 }
 @media(prefers-reduced-motion:reduce){body[data-section="career"][data-career-room="radar"] #voyage-motion{display:none!important}}
+
+/* The table's own dark ink keeps text stable; allow the genuine painted
+   far-right lantern and reflected water a more readable independent breath. */
+body[data-section="career"][data-career-room="radar"] .voyage-shade{
+ background:linear-gradient(90deg,#06142dc2,#08162f9e 28%,#08162f75 65%,#08162d37),
+ linear-gradient(180deg,#08162b1c,#07142b1b 50%,#06132a43 100%);
+}
+body[data-section="career"][data-career-room="radar"] .voyage-scene{filter:saturate(.88)}
+body[data-section="career"][data-career-room="radar"] .voyage-water{opacity:.88;mask-image:linear-gradient(180deg,transparent 0 56%,#0004 58%,#000e 63%,#000 100%)}
+body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-water{animation-name:voyage-tide-mobile;animation-duration:15s}
+body[data-section="career"][data-career-room="radar"] .voyage-beam{background:linear-gradient(90deg,#fff1cfad 0%,#ecc4897d 18%,#e9bd7950 43%,#d3b37825 76%,transparent 100%)}
+body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-beam{animation-name:voyage-sweep-mobile;animation-duration:10.8s}
+body[data-section="career"][data-career-room="radar"] .voyage-reflection{left:82%;width:20%;background:radial-gradient(ellipse at 50% 5%,#ffe1aa83,transparent 83%),repeating-linear-gradient(178deg,transparent 0 19px,#edb56a56 21px,transparent 24px 34px)}
+body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-reflection{animation-name:voyage-reflect-mobile;animation-duration:8.7s}
+@media(max-width:760px){
+ body[data-section="career"][data-career-room="radar"] .voyage-shade{background:linear-gradient(90deg,#06142dd4,#08162f9e 65%,#08162d68),linear-gradient(180deg,#08162c1b,#06142b36)}
+ body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-water{animation-duration:13s}
+ body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-beam{animation-duration:8.8s}
+ body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-reflection{animation-duration:6.7s}
+}
