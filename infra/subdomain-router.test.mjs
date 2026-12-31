@@ -331,3 +331,63 @@ try{
   assert.equal(observedExcelRequests.length,8,"Denied paths must not fetch the origin");
 }finally{globalThis.fetch=savedFetch;}
 console.log("Excel release assets: actual Worker GET/HEAD, version query, both aliases, origin bytes, all four HTML references and strict host/unknown denials passed.");
+
+// Existing SQL assets receive versioned references; keep production routing verified.
+const sqlAssetNames=["course.css","course.js"];
+const expectedSQLAssets=new Map(sqlAssetNames.map(name=>{
+  const path="/learn/sql/"+name;
+  return [path,{body:readFileSync(new URL(".."+path,import.meta.url)),
+    type:name.endsWith(".css")?"text/css; charset=utf-8":"application/javascript; charset=utf-8"}];
+}));
+for(const lesson of ["","basics/","joins/","analysis/"]){
+  const markup=readFileSync(new URL("../learn/sql/"+lesson+"index.html",import.meta.url),"utf8");
+  const references=[...markup.matchAll(/<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([^"]+)"/g)].map(m=>m[1]);
+  // Match the assetRewrite calculation in the actual Worker, not a permissive
+  // preview filesystem. All existing local CSS/JS and the new two assets
+  // must map to an explicit origin path when requested on learn.light-year.space.
+  for(const ref of references){
+    const canonical=new URL(ref,"https://www.light-year.space/learn/sql/"+lesson);
+    if(canonical.hostname!=="www.light-year.space")continue;
+    assert.equal(originPath("learn",canonical.pathname),canonical.pathname,lesson+ref);
+  }
+  for(const name of sqlAssetNames){
+    const path="/learn/sql/"+name;
+    assert.ok(references.includes(path+"?v=library-2"),lesson+path);
+    assert.equal(visitorUrl(path+"?v=library-2","https://www.light-year.space/learn/sql/"+lesson),
+      "https://learn.light-year.space/sql/"+name+"?v=library-2");
+  }
+}
+const observedSQLRequests=[];
+const savedSQLFetch=globalThis.fetch;
+globalThis.fetch=async (target,options)=>{
+  const url=new URL(target), asset=expectedSQLAssets.get(url.pathname);
+  assert.equal(url.origin,"https://www.light-year.space");
+  assert.equal(url.search,"?v=library-2");
+  assert.ok(asset,"Unexpected origin fetch "+target);
+  assert.equal(options.redirect,"manual");
+  observedSQLRequests.push([url.pathname,options.method]);
+  return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+  for(const [name,asset] of expectedSQLAssets){
+    for(const requestPath of [name,name.slice("/learn".length)]){
+      for(const method of ["GET","HEAD"]){
+        const result=await router.fetch(new Request("https://learn.light-year.space"+requestPath+"?v=library-2",{method}));
+        assert.equal(result.status,200,requestPath);
+        assert.equal(result.headers.get("x-light-year-subdomain"),"learn");
+        assert.equal(result.headers.get("content-type"),asset.type);
+        if(method==="GET")assert.deepEqual(Buffer.from(await result.arrayBuffer()),asset.body);
+        else assert.equal((await result.arrayBuffer()).byteLength,0);
+      }
+      for(const key of ["journal","projects","explore","universe","epoch","career"]){
+        const denied=await router.fetch(new Request("https://"+key+".light-year.space"+requestPath+"?v=library-2"));
+        assert.equal(denied.status,404,key+requestPath);
+      }
+    }
+  }
+  for(const path of ["/sql/course-private.js","/learn/sql/course.css.bak","/sql/course.js/private","/sql/folio.js"]){
+    assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path+"?v=library-2"))).status,404,path);
+  }
+  assert.equal(observedSQLRequests.length,8,"Denied paths must not fetch the origin");
+}finally{globalThis.fetch=savedSQLFetch;}
+console.log("SQL release assets: actual Worker GET/HEAD, version query, both aliases, origin bytes, all four HTML references and strict host/unknown denials passed.");

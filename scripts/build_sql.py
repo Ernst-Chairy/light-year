@@ -111,7 +111,7 @@ def shell(path,z,e,body):
         main_classes='shell excel-main sql-main',
         nav=[(BASE,'总览','Overview'),(BASE+'basics/','基础查询','Basics'),(BASE+'joins/','汇总关联','Joins'),(BASE+'analysis/','经营分析','Analysis')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-2/','第二周学习路线','Week 2 pathway'),('https://learn.light-year.space/project-management/','项目管理实战','Project delivery case')],
-        body=body,styles=('/learn/sql/course.css',),scripts=('/learn/sql/course.js',))
+        body=body,styles=('/home/learn-sky.css','/learn/sql/course.css?v=library-2'),scripts=('/learn/sql/course.js?v=library-2',))
 home=title('FIELD GUIDE','SQL 经营分析实战','SQL for business analysis',('用之前的海外设备交付案例从表格进入数据库。理解数据粒度、独立写查询，最后核对项目进度、成本与风险。','Move the overseas rollout case from spreadsheets into a database. Understand row grain, write queries independently, and reconcile schedule, costs and risks.'))
 home+='<div class="scope-note">'+p('所有数据均为原创模拟。网页展示实际经过 SQLite 执行核对的查询结果，但不会在浏览器执行你输入的 SQL；使用下方可下载的本地练习器运行查询。没有账户、远程服务或个人数据记录。','All data is original and fictional. The page shows results verified by actual SQLite execution; it does not run your own SQL in the browser. Use the downloadable local runner to execute queries. No account, remote service or personal-data recording is required.')+'</div>'
 home+='<div class="sql-facts">'+''.join('<div><strong>'+n+'</strong>'+b('span',z,e)+'</div>' for n,z,e in [('6','关系表','Relational tables'),('16','可运行查询','Executable queries'),('3','独立实战课','Lessons')])+'</div>'
