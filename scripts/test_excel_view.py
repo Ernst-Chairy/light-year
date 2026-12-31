@@ -83,6 +83,7 @@ def run():
                 assert page.locator(".formula").count()>=3
                 page.locator("header nav a").nth(2).click()
                 page.wait_for_url("**/excel/analysis/")
+                page.locator("details").filter(has=page.locator(".margin-visual")).locator("summary").click()
                 assert page.locator(".margin-visual").is_visible()
                 ctx.close()
         browser.close()
