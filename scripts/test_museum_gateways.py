@@ -348,6 +348,7 @@ with sync_playwright() as p:
                 assert touch.locator('.library-shelf').first.get_attribute('open') is None
                 touch.locator('.library-shelf').first.locator('summary').tap()
                 touch.locator('#open-english').tap()
+                touch.wait_for_url('**/english/')
                 assert touch.url.endswith('/english/')
                 touch.close()
                 assert not errors,errors
