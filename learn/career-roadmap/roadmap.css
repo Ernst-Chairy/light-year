@@ -115,3 +115,39 @@ body[data-section="career-roadmap"] :is(a,button,input):focus-visible{outline:2p
  body[data-section="career-roadmap"] .ly-mast nav a{justify-content:center;font-size:.72rem;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){body[data-section="career-roadmap"] *,body[data-section="career-roadmap"] *::before,body[data-section="career-roadmap"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* The overview shares the approved library sky, never the four lesson pages. */
+body[data-section="career-roadmap"][data-learn-sky="roadmap"]{background:#091630;--road-rule:#b8c7e64a}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"]::before{content:none}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] :is(.roadmap-main,.footer){background:transparent;text-shadow:0 1px 6px #02091be6,0 2px 16px #02091ba6}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .ly-mast{background:#071531ae;border-color:#cbb18b5c;backdrop-filter:blur(8px)}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-hero .road-motto{color:#e7cfab;font:400 clamp(1.1rem,2.1vw,1.55rem)/1.45 var(--ly-display);letter-spacing:.02em;margin:.35rem 0 .6rem}
+html:lang(zh) body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-hero .road-motto{font-family:"Noto Serif CJK SC","Songti SC",serif}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-sky-actions{margin:.55rem 0 0}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-progress{background:radial-gradient(ellipse at left,#54868129,transparent 75%);border-color:#bad3d263;border-left:2px solid #b5d5ce}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-progress p,
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-hero>p:not(.road-motto):not(.kicker),
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-sheet p{color:#dce3ef}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-sheet{background:radial-gradient(ellipse at 8% 4%,#a184b321,transparent 67%);border:0;border-block:1px solid var(--road-rule);border-radius:0}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .week-grid .week-card{background:transparent;border-block-start:0}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .project-pair>article{background:radial-gradient(ellipse at 0 0,#bd976d20,transparent 72%)}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix{border-bottom:1px solid var(--road-rule);margin-top:1.6rem;padding-bottom:.9rem}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix details{border-top:1px solid var(--road-rule);padding:7px 0;scroll-margin-top:32px}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;list-style:none;color:#e7d6bd;font:400 1.3rem/1.5 var(--ly-display);cursor:pointer}
+html:lang(zh) body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix summary{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:1.08rem}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix summary::-webkit-details-marker{display:none}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix summary::after{content:"+";font:400 1.1rem var(--ly-sans)}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix details[open] summary::after{content:"−"}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix :is(.steps,.planned-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix :is(.steps,.planned-grid) article{min-width:0;background:transparent;border:0;border-top:1px solid var(--road-rule);border-radius:0;margin:0;padding:10px 0}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix h2{font:500 1.6rem/1.45 var(--ly-display);color:#e7d6bd}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix h3{font:500 1.15rem/1.45 var(--ly-display);color:#e7d6bd;margin:.3rem 0}
+html:lang(zh) body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix :is(h2,h3){font-family:"Noto Serif CJK SC","Songti SC",serif}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix p{font-size:.87rem;line-height:1.7;color:#d7dfed}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix .outcome{font-size:.8rem;color:#d7d4c8;display:grid;gap:2px}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix :is(.step-no,.status){color:#c7d4e6;font:.74rem var(--ly-sans);position:static;background:none;border:0;padding:0}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix .plan-icon{display:none}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix .rhythm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;list-style:none}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix .rhythm li{background:none;border:0;border-top:1px solid var(--road-rule);border-radius:0;display:flex;align-items:center;gap:8px;min-width:0;color:#dce3ed;font-size:.84rem;padding:8px 0}
+body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix .rhythm strong{color:#e4d0ac;white-space:nowrap}
+@media(max-width:700px){body[data-section="career-roadmap"][data-learn-sky="roadmap"] .road-appendix :is(.steps,.planned-grid,.rhythm){grid-template-columns:1fr}}
