@@ -28,7 +28,7 @@ with sync_playwright() as p,serve(ROOT) as url:
             if section=='blog':page.locator('#blog-reset').click()
             if width==390:
                 if section=='learn':
-                    assert page.locator('.available-courses .course-link').count()==8
+                    assert page.locator('.available-courses .course-link').count()==9
                     assert page.locator('.library-shelf[open]').count()==3
                     assert page.locator('.course-visual .visual-mark').first.is_visible()
                 if section=='blog':

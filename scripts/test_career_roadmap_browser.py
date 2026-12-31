@@ -11,6 +11,30 @@ def check(browser,origin,out):
         def audit(name):
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,name)
             assert page.locator('h1').count()==1
+            header=page.locator('.library-navwrap').bounding_box()
+            logo=page.locator('.library-brand img').bounding_box()
+            assert header['height']==(82 if width>1080 else 74 if width>760 else 66),(width,name,header)
+            assert abs(logo['width']-(39 if width>850 else 34 if width>375 else 31))<.1
+            left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
+            assert abs(header['x']-left)<2,(width,name,header)
+            assert page.locator('#language').bounding_box()['height']==42
+            assert page.locator('.library-brand').inner_text()=='Light-year'
+            assert page.locator('#library-nav a').count()==5
+            assert page.locator('#library-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/learn/career-roadmap/']+[f'/learn/career-roadmap/week-{i}/' for i in range(1,5)]
+            assert page.locator('.library-footer a').count()==0
+            assert page.locator('.library-footer').inner_text()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
+            assert page.locator('.library-sky').evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth")
+            assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+            assert page.locator('.roadmap-main .primary').first.evaluate("e=>getComputedStyle(e).textShadow==='none'")
+            if width<=900:
+                assert page.locator('#library-menu').is_visible() and page.locator('#library-nav').is_hidden()
+                page.locator('#library-menu').press('Enter')
+                assert page.locator('#library-nav').is_visible()
+                page.keyboard.press('Escape')
+                assert page.locator('#library-nav').is_hidden()
+            else:
+                assert page.locator('#library-nav').is_visible() and page.locator('#library-menu').is_hidden()
+            page.evaluate('document.activeElement.blur()')
             if out and width in (390,1440):page.screenshot(path=str(out/f'roadmap-{name}-{width}.png'),animations='disabled')
         page.goto(origin+'/learn/zh/')
         if page.locator('#library-menu').is_visible():page.locator('#library-menu').click()

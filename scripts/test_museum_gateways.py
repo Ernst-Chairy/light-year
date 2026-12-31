@@ -1,4 +1,5 @@
 """Browser review of the five native exhibit entrances, preserving routes and controls."""
+import base64
 import mimetypes
 import os
 from pathlib import Path
@@ -71,14 +72,18 @@ with sync_playwright() as p:
                 assert page.locator('#learn-library-style').text_content().strip()==(ROOT/'learn/lamplit-library.css').read_text().strip()
                 assert page.locator('.library-landscape').evaluate("i=>i.naturalWidth===1672 && i.naturalHeight===941 && i.src.includes('/home/art/library-night.webp')")
                 assert page.locator('.library-landscape').evaluate("i=>getComputedStyle(i).objectFit==='cover' && getComputedStyle(i).position==='absolute'")
-                course_paths=['english','japanese','non-life','excel','sql','python','power-bi','project-management']
+                course_paths=['english','japanese','non-life','excel','sql','python','power-bi','project-management','market-entry']
                 assert page.locator('.available-courses .course-link').evaluate_all("links=>links.map(a=>a.href)")==[f'https://learn.light-year.space/{s}/' for s in course_paths]
-                assert page.locator('.available-courses .course-card').count()==8
+                assert page.locator('.available-courses .course-card').count()==9
+                assert page.locator('[data-shelf="practice"] .course-card').count()==6
+                assert page.locator('#library-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['#bookmarks','/learn/career-roadmap/','#courses']
+                assert page.locator('#library-nav a').all_text_contents()==(['Bookmarks','Roadmap','Library'] if lang=='en' else ['书签','路线','藏书'])
+                assert page.locator('#bookmarks').evaluate("e=>e.compareDocumentPosition(document.querySelector('#roadmap')) & Node.DOCUMENT_POSITION_FOLLOWING")
+                assert page.locator('#roadmap').evaluate("e=>e.compareDocumentPosition(document.querySelector('#courses')) & Node.DOCUMENT_POSITION_FOLLOWING")
+                assert page.locator('#saved-empty').is_visible()
                 assert page.locator('.library-shelf').count()==3
                 assert page.locator('.library-shelf[open]').count()==3
-                assert page.locator('.planned-grid .planned').count()==3
-                assert page.locator('.steps article').count()==4
-                assert page.locator('.rhythm li').count()==4
+                assert page.locator('.planned-grid .planned,.steps article,.rhythm li').count()==0
                 assert page.locator('.library-footer a').count()==0
                 assert page.locator('.library-footer').inner_text()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
                 assert page.locator('#reading-return').is_hidden()
@@ -120,6 +125,7 @@ with sync_playwright() as p:
                     expected_left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
                     assert abs(header['x']-expected_left)<2,(width,header['x'],expected_left)
                     assert page.locator('#language').bounding_box()['height']==42
+                    assert page.locator('.library-priority .primary').evaluate("e=>getComputedStyle(e).textShadow==='none'")
                     assert page.locator('.library-hero .library-landscape').bounding_box()['width']==width
                     assert page.locator('.available-courses .course-visual .visual-mark').evaluate_all("""marks=>marks.every(m=>{
                         const r=document.createRange();r.selectNodeContents(m);
@@ -176,6 +182,23 @@ with sync_playwright() as p:
                         page.wait_for_function("y=>document.querySelector('#courses').getBoundingClientRect().y < y-200",arg=catalogue_y)
                         assert sky.bounding_box()==sky_initial,(width,lang,'sky moved with scrolling')
                         page.screenshot(path=OUT/f'learn-catalogue-{width}-{lang}.png')
+                        # Actual stable viewport, five-second separation; measure visible pixels,
+                        # not merely an animation name or a changing computed matrix.
+                        page.evaluate("window.scrollTo({top:document.querySelector('#courses').offsetTop - document.querySelector('.library-mast').offsetHeight,behavior:'instant'})")
+                        frame_a=page.screenshot(path=OUT/f'learn-motion-{width}-{lang}-a.png')
+                        initial=nebula.evaluate("e=>getComputedStyle(e).transform")
+                        page.wait_for_timeout(5200)
+                        frame_b=page.screenshot(path=OUT/f'learn-motion-{width}-{lang}-b.png')
+                        assert nebula.evaluate("e=>getComputedStyle(e).transform")!=initial
+                        changed=page.evaluate("""async ([a,b])=>{
+                            const read=async data=>{const im=new Image();im.src='data:image/png;base64,'+data;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);return x.getImageData(0,0,c.width,c.height).data};
+                            const [p,q]=await Promise.all([read(a),read(b)]);let n=0;
+                            for(let i=0;i<p.length;i+=4)if(Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2])>18)n++;
+                            return n/(p.length/4);
+                        }""",[base64.b64encode(frame_a).decode(),base64.b64encode(frame_b).decode()])
+                        assert changed>.035,(width,lang,'insufficient visible change in five seconds',changed)
+                        print(f'Learn sky actual 5.2s pixel change {width} {lang}: {changed:.1%}')
+                        assert sky.bounding_box()==sky_initial
                         page.mouse.click(5,round(page.viewport_size['height']*.51))
                         assert page.locator('.library-spark').count()==1,(width,lang,'empty-space click feedback')
                         page.locator('.library-spark').wait_for(state='detached')
@@ -348,30 +371,111 @@ with sync_playwright() as p:
                 assert page.url.endswith('/market-entry/') and page.locator('h1').is_visible()
                 page.goto(url)
                 if page.locator('#library-menu').is_visible():page.locator('#library-menu').click()
-                page.locator('nav a[href="#routine"]').click()
-                assert page.url.endswith('#routine') and page.locator('#routine').get_attribute('open') is not None
+                page.locator('nav a[href="#bookmarks"]').click()
+                assert page.url.endswith('#bookmarks')
+                page.goto(url)
+                page.locator('#open-career-roadmap').click()
+                assert page.locator('body').get_attribute('data-learn-sky')=='roadmap'
+                assert page.locator('.road-motto').inner_text()==('From understanding to creation' if lang=='en' else '从理解走向创造')
+                assert page.locator('.week-card').count()==4 and page.locator('#road-count').inner_text()=='0 / 24'
+                assert page.locator('.planned-grid .planned').count()==3
+                assert page.locator('.steps article').count()==4 and page.locator('.rhythm li').count()==4
+                for w in (390,820,1440):
+                    page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
+                    page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                    fixed=page.locator('.library-sky').bounding_box()
+                    page.screenshot(path=OUT/f'learn-roadmap-{w}-{lang}.png',animations='disabled')
+                    page.locator('.week-card').last.scroll_into_view_if_needed()
+                    assert page.locator('.library-sky').bounding_box()==fixed
+                    header=page.locator('.library-navwrap').bounding_box()
+                    assert header['height']==(82 if w>1080 else 74 if w>760 else 66)
+                    assert page.locator('#language').bounding_box()['height']==42
+                    assert page.locator('.library-footer a').count()==0
+                    assert page.locator('.roadmap-main .primary').first.evaluate("e=>getComputedStyle(e).textShadow==='none'")
+                    page.screenshot(path=OUT/f'learn-roadmap-scroll-{w}-{lang}.png',animations='disabled')
+                page.locator('#routine summary').click()
+                assert page.locator('#routine').get_attribute('open') is not None
                 # Reading marker remembers one exact public route, no query or fragment.
                 page.goto('https://learn.light-year.space/excel/cleaning/?ref=private#content')
                 page.wait_for_function("localStorage.getItem('light-year.learn.last-route.v1') === '/excel/cleaning/'")
+                page.locator('#learn-bookmark-action').wait_for(state='visible')
+                page.locator('#learn-bookmark-action').click()
+                assert page.locator('#learn-bookmark-action').get_attribute('aria-pressed')=='true'
+                assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")==['/excel/cleaning/']
+                page.reload()
+                page.locator('#learn-bookmark-action').wait_for(state='visible')
+                assert page.locator('#learn-bookmark-action').get_attribute('aria-pressed')=='true'
                 page.goto(url)
                 assert page.locator('#reading-return').is_visible()
                 assert page.locator('#reading-link').get_attribute('href')=='/excel/cleaning/'
+                assert page.locator('#saved-routes a').get_attribute('href')=='/excel/cleaning/'
                 page.locator('#language').click()
                 assert page.locator('#reading-link').get_attribute('href')=='/excel/cleaning/'
+                assert page.locator('#saved-routes a').get_attribute('href')=='/excel/cleaning/'
                 page.locator('#reading-link').click()
                 assert page.url.endswith('/excel/cleaning/')
                 # Each course uses one of the five existing public controllers.
                 for chapter in ['non-life/models/frequency/','japanese/lessons/greetings/','english/lessons/introduction/','sql/joins/','python/quality/','power-bi/measures/','project-management/control/','market-entry/macro/','career-roadmap/week-2/']:
                     page.goto('https://learn.light-year.space/'+chapter)
                     page.wait_for_function("path=>localStorage.getItem('light-year.learn.last-route.v1')===path",arg='/'+chapter)
+                    page.locator('#learn-bookmark-action').wait_for(state='visible')
+                    assert page.locator('#learn-bookmark-return').get_attribute('href') in ('/#bookmarks','/zh/#bookmarks')
+                    if chapter=='career-roadmap/week-2/':
+                        page.locator('#learn-bookmark-action').click()
+                        assert page.locator('#learn-bookmark-action').get_attribute('aria-pressed')=='true'
+                        if not page.locator('html').get_attribute('lang').startswith(lang):page.locator('#language').click()
+                        assert page.locator('html').get_attribute('lang').startswith(lang)
+                        assert page.locator('body').get_attribute('data-learn-sky')=='roadmap-week'
+                        for w in (390,820,1440):
+                            page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
+                            page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            assert page.locator('.library-navwrap').bounding_box()['height']==(82 if w>1080 else 74 if w>760 else 66)
+                            assert page.locator('.library-footer a').count()==0 and page.locator('.road-day').count()==6
+                            sky=page.locator('.library-sky').bounding_box()
+                            page.screenshot(path=OUT/f'learn-roadmap-week2-{w}-{lang}.png',animations='disabled')
+                            page.locator('.road-day').first.scroll_into_view_if_needed()
+                            assert page.locator('.library-sky').bounding_box()==sky
+                            page.screenshot(path=OUT/f'learn-roadmap-week2-scroll-{w}-{lang}.png',animations='disabled')
+                        page.set_viewport_size({'width':390,'height':844})
+                        page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+                        page.screenshot(path=OUT/f'learn-chapter-bookmark-390-{lang}.png',animations='disabled')
+                assert len(page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.recent.v1'))"))==10
+                assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.recent.v1')).every(p=>!p.includes('?')&&!p.includes('#'))")
                 page.goto(url)
+                page.locator('#recent-shelf summary').click()
+                assert page.locator('#recent-routes li').count()==10
+                assert page.locator('#saved-routes li').count()==2
+                for w in (390,820,1440):
+                    page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
+                    page.locator('#bookmarks').scroll_into_view_if_needed()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                    page.screenshot(path=OUT/f'learn-bookmarks-{w}-{lang}.png',animations='disabled')
+                page.locator('#saved-routes button[data-remove-route="/excel/cleaning/"]').click()
+                assert page.locator('#saved-routes li').count()==1
+                page.locator('#saved-routes a').click()
+                page.locator('#learn-bookmark-action').wait_for(state='visible')
+                assert page.locator('#learn-bookmark-action').get_attribute('aria-pressed')=='true'
+                page.locator('#learn-bookmark-action').click()
+                assert page.locator('#learn-bookmark-action').get_attribute('aria-pressed')=='false'
+                page.goto(url)
+                assert page.locator('#saved-routes li').count()==0
                 assert page.locator('#reading-link').get_attribute('href')=='/career-roadmap/week-2/'
                 page.locator('#reading-clear').click()
                 assert page.locator('#reading-return').is_hidden()
                 assert page.evaluate("localStorage.getItem('light-year.learn.last-route.v1')") is None
-                page.evaluate("localStorage.setItem('light-year.learn.last-route.v1','https://example.org/private')")
+                page.locator('#recent-shelf summary').click()
+                page.locator('#recent-clear').click()
+                assert page.locator('#recent-routes li').count()==0
+                assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.recent.v1'))")==[]
+                page.evaluate("localStorage.setItem('light-year.learn.last-route.v1','https://example.org/private');localStorage.setItem('light-year.learn.bookmarks.v1',JSON.stringify(['https://example.org/private','/private/','/excel/cleaning/?ref=private']))")
                 page.reload()
-                assert page.locator('#reading-return').is_hidden()
+                assert page.locator('#reading-return').is_hidden() and page.locator('#saved-routes li').count()==0
+                page.evaluate("localStorage.setItem('light-year.learn.last-route.v1','/excel/cleaning/');localStorage.removeItem('light-year.learn.recent.v1')")
+                page.reload()
+                assert page.locator('#reading-link').get_attribute('href')=='/excel/cleaning/'
+                assert page.locator('#recent-routes a').get_attribute('href')=='/excel/cleaning/'
                 page.evaluate("localStorage.removeItem('light-year.learn.last-route.v1')")
                 touch=browser.new_page(viewport={'width':390,'height':844},locale='zh-CN' if lang=='zh' else 'en-US',has_touch=True,reduced_motion='no-preference')
                 touch.route('**/*',serve)

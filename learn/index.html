@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/learn/portal.css">
 <script defer src="/learn/portal.js"></script>
 <link rel="stylesheet" href="/home/design.css">
-<script defer src="/home/learn-reading.js"></script><script defer src="/home/learn-sky.js"></script><link rel="canonical" href="https://learn.light-year.space/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
+<script defer src="/home/learn-reading.js?v=library-2"></script><link rel="stylesheet" href="/home/learn-sky.css"><script defer src="/home/learn-sky.js?v=library-3"></script><link rel="canonical" href="https://learn.light-year.space/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
 /* Private nocturnal library entrance; course documents retain their own style. */
 body[data-section="catalogue"][data-gateway="learn"] {
   --library-ink:#e9e9f0;--library-night:#0a1936;--gold:#d8b98c;--white:#eeeaf0;--muted:#c8d2e4;--line:#9db5d238;
@@ -219,41 +219,6 @@ body[data-section="catalogue"][data-gateway="learn"]{
   background:#091630;
 }
 body[data-section="catalogue"][data-gateway="learn"]::before{content:none}
-body[data-section="catalogue"][data-gateway="learn"] .library-sky{
-  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
-  background:#091630;isolation:isolate;
-}
-body[data-section="catalogue"][data-gateway="learn"] .library-nebula{
-  position:absolute;inset:-4%;background:url('/home/art/library-nebula.webp') center center/cover no-repeat;
-  transform:scale(1.025);opacity:.94;
-}
-body[data-section="catalogue"][data-gateway="learn"] .library-sky::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,#07132f38,#09193619 50%,#07142d42),
-    linear-gradient(180deg,#07162d33,#05122b42 70%,#08162f63);
-}
-body[data-section="catalogue"][data-gateway="learn"] .library-starlight{
-  position:absolute;inset:0;opacity:.54;z-index:1;
-  background:
-    radial-gradient(circle 1.4px at 19% 22%,#f2edffbd 0 1px,transparent 1.7px),
-    radial-gradient(circle 1px at 75% 37%,#bbc9ffb2 0 .7px,transparent 1.4px),
-    radial-gradient(circle 1.3px at 35% 75%,#f9e7d59e 0 .9px,transparent 1.8px);
-  background-size:437px 397px,349px 293px,521px 471px;
-}
-body[data-section="catalogue"][data-gateway="learn"].library-sky-ready .library-nebula{
-  animation:library-cloud-drift 34s ease-in-out infinite alternate;
-}
-body[data-section="catalogue"][data-gateway="learn"].library-sky-ready .library-starlight{
-  animation:library-star-breathe 6s ease-in-out infinite alternate;
-}
-@keyframes library-cloud-drift{
-  from{transform:translate3d(-1.5%,1%,0) scale(1.025)}
-  to{transform:translate3d(1.5%,-1%,0) scale(1.075)}
-}
-@keyframes library-star-breathe{from{opacity:.28}to{opacity:.78}}
-body[data-section="catalogue"][data-gateway="learn"].library-sky-paused :is(.library-nebula,.library-starlight){
-  animation-play-state:paused;
-}
 body[data-section="catalogue"][data-gateway="learn"] :is(#main,.library-floor,.library-footer){background:transparent}
 body[data-section="catalogue"][data-gateway="learn"] .library-floor{
   text-shadow:0 1px 5px #02091bd9,0 1px 17px #02091b9c;
@@ -288,25 +253,7 @@ body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle svg{wid
 body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle .sky-play{display:none}
 body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle[aria-pressed="true"] .sky-play{display:block}
 body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle[aria-pressed="true"] .sky-pause{display:none}
-body[data-section="catalogue"][data-gateway="learn"] .library-spark{
-  position:fixed;z-index:14;pointer-events:none;width:28px;height:28px;
-  margin:-14px 0 0 -14px;border-radius:50%;
-  background:radial-gradient(circle,#fff6df 0 5%,#e9d9ff9c 9%,transparent 46%),
-    linear-gradient(90deg,transparent 42%,#e8d8fdcc 49% 51%,transparent 58%),
-    linear-gradient(0deg,transparent 42%,#e8d8fdcc 49% 51%,transparent 58%);
-  transform-origin:center;animation:library-spark 650ms ease-out forwards;
-}
-@keyframes library-spark{
-  0%{opacity:0;transform:scale(.15) rotate(20deg)}
-  23%{opacity:.95;transform:scale(.8) rotate(35deg)}
-  100%{opacity:0;transform:scale(1.45) rotate(55deg)}
-}
 @media(max-width:760px){
-  body[data-section="catalogue"][data-gateway="learn"] .library-nebula{background-position:53% center;inset:-5%}
-  body[data-section="catalogue"][data-gateway="learn"] .library-sky::after{
-    background:linear-gradient(90deg,#06142c50,#09173130 50%,#07142d49),
-      linear-gradient(180deg,#07162d33,#05122b45 75%,#08162f65);
-  }
   body[data-section="catalogue"][data-gateway="learn"] .library-landscape{
     mask-image:linear-gradient(to bottom,#000 0%,#000 61%,#000c 73%,transparent 100%);
   }
@@ -317,15 +264,48 @@ body[data-section="catalogue"][data-gateway="learn"] .library-spark{
 }
 @media(prefers-reduced-motion:reduce){
   body[data-section="catalogue"][data-gateway="learn"] .library-hero .library-sky-toggle{display:none}
-  body[data-section="catalogue"][data-gateway="learn"] .library-spark{display:none}
 }
+
+/* A real local reading workspace, before the route and catalogue. */
+body[data-section="catalogue"][data-gateway="learn"] .library-bookmarks{
+  scroll-margin-top:calc(var(--library-bar) + 12px);padding:8px 0 21px;margin:0 0 22px;
+  border-bottom:1px solid #bfa37b70;
+}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:5px}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-heading h2{font:400 clamp(2.15rem,4vw,3rem)/1.2 var(--library-serif);color:#e7d6bd;margin:0}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .bookmark-heading h2{font:500 clamp(1.6rem,2.7vw,2.15rem)/1.4 var(--library-cn)}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-heading>span{font-size:.76rem;color:#c7d3e5}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-collections{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf{min-width:0;border-block-start:1px solid #bbc6eb45;padding:0 3px 5px;background:radial-gradient(ellipse at 5% 0%,#726ba61d,transparent 67%)}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;color:#dfd5c5;gap:8px;font:500 1.1rem/1.4 var(--library-serif)}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf summary{font:500 1rem/1.45 var(--library-cn)}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf summary::-webkit-details-marker{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf summary::after{content:"+";font:400 1.15rem/1 var(--ly-sans);color:#c7c9dc}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf[open] summary::after{content:"−"}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-shelf>p{color:#cbd5e5;font-size:.84rem;margin:4px 0 0;line-height:1.5}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-routes{margin:0;padding:0;list-style:none;max-height:300px;overflow:auto;scrollbar-width:thin}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-routes li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid #a9bdd52e;padding:3px 0;min-width:0}
+body[data-section="catalogue"][data-gateway="learn"] .bookmark-routes a{display:inline-flex;align-items:center;min-height:44px;flex:1;min-width:0;color:#e1d1b5;line-height:1.45;font-size:.86rem;overflow-wrap:anywhere}
+body[data-section="catalogue"][data-gateway="learn"] :is(.bookmark-routes button,#recent-clear){min-height:44px;color:#c9d5e6;background:transparent;border:0;border-radius:0;padding:4px 8px;font-size:.76rem;flex:none}
+body[data-section="catalogue"][data-gateway="learn"] :is(.bookmark-routes button,#recent-clear):hover{color:#f2d8ad}
+body[data-section="catalogue"][data-gateway="learn"] :is(.bookmark-routes a,.bookmark-shelf summary):hover{color:#fff0d7}
+body[data-section="catalogue"][data-gateway="learn"] :is(#recent-clear,#recent-empty,#saved-empty)[hidden]{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .library-bookmarks .reading-return{border-bottom:0;margin:3px 0 7px;padding:2px 0 11px}
+body[data-section="catalogue"][data-gateway="learn"] .library-priority{scroll-margin-top:calc(var(--library-bar) + 12px)}
+@media(max-width:760px){
+  body[data-section="catalogue"][data-gateway="learn"] .bookmark-collections{grid-template-columns:1fr;gap:7px}
+  body[data-section="catalogue"][data-gateway="learn"] .library-bookmarks{padding-bottom:17px;margin-bottom:19px}
+}
+
+/* Gold link labels remain crisp, without the surrounding text glow. */
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-hero,.library-priority) .primary{text-shadow:none}
 </style></head>
-<body data-section="catalogue" data-gateway="learn">
-<div class="library-sky" aria-hidden="true"><div class="library-nebula"></div><div class="library-starlight"></div></div>
+<body data-section="catalogue" data-learn-sky="library" data-gateway="learn">
+<div class="library-sky" aria-hidden="true"><div class="library-nebula"></div><div class="library-cloudlight"></div><div class="library-starlight"></div><div class="library-nearstars"></div></div>
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">Skip to content</a>
 <header class="header library-mast"><div class="library-navwrap">
 <a class="brand library-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
-<nav id="library-nav" aria-label="Learning navigation"><a href="#courses" data-en="Courses" data-zh="课程">Courses</a><a href="/learn/career-roadmap/" data-en="Roadmap" data-zh="学习路线">Roadmap</a><a href="#routine" data-en="Study rhythm" data-zh="学习方法">Study rhythm</a></nav>
+<nav id="library-nav" aria-label="Learning navigation"><a href="#bookmarks" data-en="Bookmarks" data-zh="书签">Bookmarks</a><a href="/learn/career-roadmap/" data-en="Roadmap" data-zh="路线">Roadmap</a><a href="#courses" data-en="Library" data-zh="藏书">Library</a></nav>
 <div class="library-tools"><button id="language" aria-label="切换为中文" type="button">中</button><button id="library-menu" type="button" aria-controls="library-nav" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button></div>
 </div></header>
 <main id="main">
@@ -338,7 +318,13 @@ body[data-section="catalogue"][data-gateway="learn"] .library-spark{
 <button class="library-sky-toggle" id="library-sky-toggle" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="sky-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="sky-play" d="M4 2l10 6L4 14z"/></svg><span data-en="Pause starlight" data-zh="暂停星光">Pause starlight</span></button>
 </section>
 <div class="shell library-floor">
+<section class="library-bookmarks" id="bookmarks" aria-labelledby="bookmarks-heading">
+<div class="bookmark-heading"><h2 id="bookmarks-heading" data-en="Bookmarks" data-zh="书签">Bookmarks</h2><span data-en="On this device" data-zh="仅保存在本机">On this device</span></div>
 <section id="reading-return" class="reading-return" hidden aria-live="polite"><div><span class="return-label" data-en="Continue reading" data-zh="继续阅读">Continue reading</span><a id="reading-link" href="#courses"><span id="reading-name"></span><span aria-hidden="true"> →</span></a></div><button type="button" id="reading-clear"><span data-en="Forget" data-zh="清除">Forget</span></button></section>
+<div class="bookmark-collections">
+<details id="saved-shelf" class="bookmark-shelf" open><summary><span data-en="Saved chapters" data-zh="收藏章节">Saved chapters</span></summary><p id="saved-empty" data-en="Bookmark a chapter while reading." data-zh="在阅读章节时即可收藏。">Bookmark a chapter while reading.</p><ul class="bookmark-routes" id="saved-routes"></ul></details>
+<details id="recent-shelf" class="bookmark-shelf"><summary><span data-en="Recently visited" data-zh="最近访问">Recently visited</span></summary><p id="recent-empty" data-en="Your last ten chapters will appear here." data-zh="最近访问的十个章节会留在这里。">Your last ten chapters will appear here.</p><ul class="bookmark-routes" id="recent-routes"></ul><button id="recent-clear" type="button" hidden data-en="Clear history" data-zh="清除历史">Clear history</button></details>
+</div></section>
 <section class="library-priority" id="roadmap" aria-labelledby="roadmap-heading">
 <div class="priority-copy"><p class="priority-kicker" data-en="YOUR READING PATH" data-zh="学习路线">YOUR READING PATH</p><h2 id="roadmap-heading" data-en="Four weeks towards commercial competence" data-zh="四周求职技能路线">Four weeks towards commercial competence</h2><p data-en="Excel, SQL, Python and Power BI — from study to independent practice." data-zh="Excel、SQL、Python 与 Power BI，从学习走向独立实战。">Excel, SQL, Python and Power BI — from study to independent practice.</p></div>
 <a class="primary" href="/learn/career-roadmap/" id="open-career-roadmap" data-en="Open the four-week pathway →" data-zh="打开四周学习路线 →">Open the four-week pathway →</a>
@@ -353,25 +339,10 @@ body[data-section="catalogue"][data-gateway="learn"] .library-spark{
 <article class="featured course-card" data-status="available"><a class="course-link" id="open-sql" href="https://learn.light-year.space/sql/" data-sql-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">SQL</span></span><div class="course-main"><h3 data-en="SQL for business analysis" data-zh="SQL 经营分析实战">SQL for business analysis</h3><span class="book-note" data-en="Querying and reconciling data" data-zh="数据查询与对账">Querying and reconciling data</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
 <article class="featured course-card" data-status="available"><a class="course-link" id="open-python" href="https://learn.light-year.space/python/" data-python-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">Py</span></span><div class="course-main"><h3 data-en="Python for business analysis" data-zh="Python 经营分析实战">Python for business analysis</h3><span class="book-note" data-en="Reproducible analytical workflows" data-zh="可复现的分析流程">Reproducible analytical workflows</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
 <article class="featured course-card" data-status="available"><a class="course-link" id="open-powerbi" href="https://learn.light-year.space/power-bi/" data-powerbi-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">BI</span></span><div class="course-main"><h3 data-en="Power BI for business analysis" data-zh="Power BI 经营分析实战">Power BI for business analysis</h3><span class="book-note" data-en="Data models, DAX and reports" data-zh="数据模型、DAX 与报告">Data models, DAX and reports</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
-<article class="featured course-card" data-status="available"><a class="course-link" id="open-pm" href="https://learn.light-year.space/project-management/" data-pm-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">▤</span></span><div class="course-main"><h3 data-en="Managing an overseas rollout" data-zh="海外项目管理实战">Managing an overseas rollout</h3><span class="book-note" data-en="Planning, delivery and risk" data-zh="计划、交付与风险">Planning, delivery and risk</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article></div></details>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-pm" href="https://learn.light-year.space/project-management/" data-pm-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">▤</span></span><div class="course-main"><h3 data-en="Managing an overseas rollout" data-zh="海外项目管理实战">Managing an overseas rollout</h3><span class="book-note" data-en="Planning, delivery and risk" data-zh="计划、交付与风险">Planning, delivery and risk</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-market-entry" href="https://learn.light-year.space/market-entry/"><span class="course-visual" aria-hidden="true"><span class="visual-mark">SEA</span></span><div class="course-main"><h3 data-en="Southeast Asian market entry" data-zh="东南亚市场进入">Southeast Asian market entry</h3><span class="book-note" data-en="An evidence lab with real data and clearly marked assumptions." data-zh="真实数据与清晰标注的假设。">An evidence lab with real data and clearly marked assumptions.</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article></div></details>
 </div>
-<div class="library-evidence"><div><h3 data-en="Southeast Asian market entry" data-zh="东南亚市场进入">Southeast Asian market entry</h3><p data-en="An evidence lab with real data and clearly marked assumptions." data-zh="真实数据与清晰标注的假设。">An evidence lab with real data and clearly marked assumptions.</p></div><a class="secondary" id="open-market-entry" href="/learn/market-entry/" data-en="Open the evidence lab →" data-zh="进入证据实验室 →">Open the evidence lab →</a></div>
-<details class="library-planned"><summary><span data-en="Planned learning areas" data-zh="未来建设方向">Planned learning areas</span></summary><p data-en="Topics and sequence are indicative; no course content has been published yet." data-zh="仅为计划中的主题和顺序，尚未发布正式课程内容。">Topics and sequence are indicative; no course content has been published yet.</p><div class="planned-grid">
-
-
-<article class="course-card planned"><div class="plan-icon" aria-hidden="true">↗</div><span class="status" data-en="Planned" data-zh="计划中">Planned</span><h3 data-en="Data analysis" data-zh="数据分析">Data analysis</h3><p data-en="Data cleaning → statistics → visualization → business questions and reports." data-zh="数据清洗 → 统计分析 → 可视化 → 商业问题与报告。">Data cleaning → statistics → visualization → business questions and reports.</p></article>
-<article class="course-card planned"><div class="plan-icon" aria-hidden="true">σ</div><span class="status" data-en="Planned" data-zh="计划中">Planned</span><h3 data-en="Quantitative foundations" data-zh="概率与数量基础">Quantitative foundations</h3><p data-en="Probability → statistical inference → economics and finance applications." data-zh="概率论 → 统计推断 → 经济金融方向应用。">Probability → statistical inference → economics and finance applications.</p></article>
-<article class="course-card planned"><div class="plan-icon" aria-hidden="true">≡</div><span class="status" data-en="Planned" data-zh="计划中">Planned</span><h3 data-en="Academic methods" data-zh="学术与研究方法">Academic methods</h3><p data-en="Reading papers → reproducible analysis → clear evidence and writing." data-zh="文献阅读 → 可复现分析 → 证据整理与写作。">Reading papers → reproducible analysis → clear evidence and writing.</p></article>
-</div>
-</details>
 </section>
-<details class="library-rhythm" id="routine"><summary><span data-en="A path from understanding to creation" data-zh="从理解走向创造">A path from understanding to creation</span></summary><div class="library-rhythm-body"><div class="steps">
-<article><span class="step-no">01</span><h3 data-en="Build a foundation" data-zh="建立基础">Build a foundation</h3><p data-en="Learn the core terms, symbols and simple examples. Keep a short list of gaps rather than trying to study everything at once." data-zh="掌握核心概念、符号和简单例子。记录薄弱点，不必一次覆盖所有内容。">Learn the core terms, symbols and simple examples. Keep a short list of gaps rather than trying to study everything at once.</p><div class="outcome"><b data-en="Evidence" data-zh="成果">Evidence</b><span data-en="Explain a concept in your own words" data-zh="用自己的话讲清概念">Explain a concept in your own words</span></div></article>
-<article><span class="step-no">02</span><h3 data-en="Practise actively" data-zh="主动练习">Practise actively</h3><p data-en="Close the notes, solve or speak without prompts, then compare with feedback. Revisit what went wrong." data-zh="合上资料，尝试独立解题或表达，再根据反馈检查错误。">Close the notes, solve or speak without prompts, then compare with feedback. Revisit what went wrong.</p><div class="outcome"><b data-en="Evidence" data-zh="成果">Evidence</b><span data-en="Complete a short exercise independently" data-zh="独立完成小练习">Complete a short exercise independently</span></div></article>
-<article><span class="step-no">03</span><h3 data-en="Apply to a project" data-zh="应用到项目">Apply to a project</h3><p data-en="Choose a real, bounded problem such as an analysis, a simple query, a presentation or a short article." data-zh="选择一个明确的真实问题，例如一次分析、一个查询、一份演示或一篇短文。">Choose a real, bounded problem such as an analysis, a simple query, a presentation or a short article.</p><div class="outcome"><b data-en="Evidence" data-zh="成果">Evidence</b><span data-en="Produce an understandable deliverable" data-zh="完成可理解的成果">Produce an understandable deliverable</span></div></article>
-<article><span class="step-no">04</span><h3 data-en="Review and improve" data-zh="复盘迭代">Review and improve</h3><p data-en="Review mistakes after a gap, revise the deliverable and record the next skill. Progress is repeatable, not just a completed checkbox." data-zh="间隔复习错误，优化成果并记录下一项能力。进步来自可持续重复，而非仅勾选任务。">Review mistakes after a gap, revise the deliverable and record the next skill. Progress is repeatable, not just a completed checkbox.</p><div class="outcome"><b data-en="Evidence" data-zh="成果">Evidence</b><span data-en="Explain what improved and what comes next" data-zh="明确改进与下一步">Explain what improved and what comes next</span></div></article>
-</div>
-<h2 data-en="One small session at a time" data-zh="把学习拆成小步">One small session at a time</h2><ol class="rhythm"><li><strong>05 <small data-en="min" data-zh="分钟">min</small></strong><span data-en="Recall — review yesterday without notes" data-zh="回忆：不看资料复述上次内容">Recall — review yesterday without notes</span></li><li><strong>15 <small data-en="min" data-zh="分钟">min</small></strong><span data-en="Focus — work on one concept" data-zh="专注：学习一个核心概念">Focus — work on one concept</span></li><li><strong>08 <small data-en="min" data-zh="分钟">min</small></strong><span data-en="Practise — solve or express independently" data-zh="实践：独立解题或表达">Practise — solve or express independently</span></li><li><strong>02 <small data-en="min" data-zh="分钟">min</small></strong><span data-en="Reflect — record one mistake and next step" data-zh="复盘：记下一个错误和下一步">Reflect — record one mistake and next step</span></li></ol></div></details>
 </div></main>
 <footer class="shell library-footer"><span>© <span id="year">2026</span> Isaac Cheney</span></footer>
 </body>

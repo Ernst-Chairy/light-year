@@ -34,11 +34,33 @@ def run():
                     assert page.locator('h1').is_visible()
                     assert page.locator('header nav a').count()==5
                     assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--road-paper').trim()")== '#e5e8ee'
-                    assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+                    assert page.locator('.library-sky').evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
+                    assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+                    assert page.locator('body').get_attribute('data-learn-sky')==('roadmap' if idx==0 else 'roadmap-week')
+                    assert page.locator('.library-footer a').count()==0
+                    assert page.locator('.library-footer').inner_text()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
+                    assert page.locator('.library-navwrap').bounding_box()['height']==(82 if width>1080 else 74 if width>760 else 66)
+                    assert abs(page.locator('.library-brand img').bounding_box()['width']-(39 if width>850 else 34 if width>375 else 31))<.1
+                    assert page.locator('#language').bounding_box()['height']==42
+                    left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
+                    assert abs(page.locator('.library-navwrap').bounding_box()['x']-left)<2
+                    assert page.locator('.roadmap-main .primary').first.evaluate("e=>getComputedStyle(e).textShadow==='none'")
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(idx,lang,width)
                     assert page.locator('#road-count').inner_text()=='0 / 24'
                     assert page.locator('#road-meter').get_attribute('max')=='24'
+                    if width<=900:
+                        assert page.locator('#library-menu').is_visible()
+                        assert page.locator('#library-nav').is_hidden()
+                        page.locator('#library-menu').press('Enter')
+                        assert page.locator('#library-nav').is_visible()
+                    else:
+                        assert page.locator('#library-menu').is_hidden()
+                        assert page.locator('#library-nav').is_visible()
                     assert page.locator('header nav a').evaluate_all("a=>a.every(e=>e.getBoundingClientRect().width>0 && e.getBoundingClientRect().right<=innerWidth+1)")
+                    if width<=900:
+                        page.keyboard.press('Escape')
+                        assert page.locator('#library-nav').is_hidden()
+                    page.evaluate('document.activeElement.blur()')
                     if idx==0:
                         assert page.locator('.week-card').count()==4
                         assert page.locator('.week-count').all_text_contents()==['0 / 6']*4
@@ -49,8 +71,10 @@ def run():
                         assert page.locator('.day-check').evaluate_all('a=>a.every(e=>e.getBoundingClientRect().height>=44)')
                     if width in (390,820,1440):
                         page.screenshot(path=OUT/f'roadmap-{slug}-{lang}-{width}.png',animations='disabled')
-                        if idx in (1,4):
+                        if idx in (1,2,4):
+                            sky=page.locator('.library-sky').bounding_box()
                             page.locator('.road-day').first.scroll_into_view_if_needed()
+                            assert sky==page.locator('.library-sky').bounding_box()
                             page.screenshot(path=OUT/f'roadmap-{slug}-day-{lang}-{width}.png',animations='disabled')
                     if idx==1:
                         first=page.locator('input[data-day="1"]')
