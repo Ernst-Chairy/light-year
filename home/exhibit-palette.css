@@ -1,0 +1,14 @@
+/* A single colour vocabulary for the portal entrances. Home borrows the
+   hues; the Projects gallery gives each work its own distinct instrument. */
+[data-exhibit="solar"]{
+  --exhibit-title:#d7e8ff;--exhibit-light:#8cbbff;--exhibit-core:#386cbf;--exhibit-edge:#577eb6
+}
+[data-exhibit="epoch"]{
+  --exhibit-title:#f0c797;--exhibit-light:#db9f71;--exhibit-core:#91634c;--exhibit-edge:#77516c
+}
+[data-exhibit="market"]{
+  --exhibit-title:#e0e2f4;--exhibit-light:#b1b7e8;--exhibit-core:#4e56a7;--exhibit-edge:#9587b8
+}
+[data-exhibit="atlas"]{
+  --exhibit-title:#ead2a4;--exhibit-light:#e3b984;--exhibit-core:#987453;--exhibit-edge:#7054a0
+}

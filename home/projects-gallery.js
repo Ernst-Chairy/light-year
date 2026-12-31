@@ -34,3 +34,15 @@
   }
   addEventListener('hashchange',categorySelection);
   categorySelection();schedulePainting();
+  // Each instrument is ornamental and moves only in its own visible exhibit.
+  // Offscreen work and background tabs stay quiet; hover/focus lifts opacity.
+  const exhibitRooms=[...document.querySelectorAll('#projects .project[data-exhibit]')];
+  if('IntersectionObserver' in window){
+    const visible=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      entry.target.classList.toggle('exhibit-in-view',entry.isIntersecting);
+    }),{threshold:.11});
+    exhibitRooms.forEach(room=>visible.observe(room));
+  }else exhibitRooms.forEach(room=>room.classList.add('exhibit-in-view'));
+  function pauseHiddenExhibits(){document.body.classList.toggle('gallery-motion-paused',document.hidden);}
+  document.addEventListener('visibilitychange',pauseHiddenExhibits);
+  pauseHiddenExhibits();

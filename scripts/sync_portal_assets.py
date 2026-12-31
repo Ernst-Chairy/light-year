@@ -25,7 +25,7 @@ def embed_atmosphere(text):
     # The home atmosphere must be delivered atomically with its markup.
     # An older cached CSS file can otherwise turn the 1983px artwork into
     # a normal block above the hero, even though the HTML is up to date.
-    css=(ROOT/'home/nightfall.css').read_text().rstrip()
+    css=(ROOT/'home/nightfall.css').read_text().rstrip()+'\n'+(ROOT/'home/exhibit-palette.css').read_text().rstrip()+'\n'+(ROOT/'home/home-exhibit-light.css').read_text().rstrip()
     js=(ROOT/'home/nightfall.js').read_text().rstrip()
     if '</style' in css.lower() or '</script' in js.lower():
         raise ValueError('Unsafe closing tag in atmosphere source')
@@ -45,7 +45,7 @@ def embed_project_gallery(text):
     shared_css=(ROOT/'home/nightfall.css').read_text()
     layers=shared_css[shared_css.index('/* Approved original star-scroll painting.'):shared_css.index('[data-edition="home"] :is(.section-head')]
     spark=shared_css[shared_css.index('/* Touch and pointer feedback'):].rstrip()
-    css=(ROOT/'home/projects-gallery.css').read_text().rstrip()+'\n'+(layers+spark).replace('[data-edition="home"]','[data-edition="projects"]')
+    css=(ROOT/'home/exhibit-palette.css').read_text().rstrip()+'\n'+(ROOT/'home/projects-gallery.css').read_text().rstrip()+'\n'+(layers+spark).replace('[data-edition="home"]','[data-edition="projects"]')
     css+='\n@media(prefers-reduced-motion:reduce){[data-edition="projects"] #night-backdrop img{will-change:auto}}'
     shared_js=(ROOT/'home/nightfall.js').read_text()
     motion=shared_js[shared_js.index('  const reduced = matchMedia'):shared_js.index('  const fine = matchMedia')]

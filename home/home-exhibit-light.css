@@ -1,0 +1,54 @@
+/* A personal evening journal, not a second exhibition. Preserve its original
+   composition and warm-gold editorial titles, while entrances gently reflect
+   the destination's light. These fields contain no new data or interaction. */
+[data-edition="home"] #explore [data-destination="orrery"]{
+  --exhibit-title:#dceaff;--exhibit-light:#8cb9ff;--exhibit-core:#3e76c4;--exhibit-edge:#557eb2
+}
+[data-edition="home"] #explore [data-destination="harbor"]{
+  --exhibit-title:#f0ca9b;--exhibit-light:#e7ae78;--exhibit-core:#9b665d;--exhibit-edge:#6f54aa
+}
+[data-edition="home"] #explore [data-destination="postcards"]{
+  --exhibit-title:#f3e3ba;--exhibit-light:#e6c68b;--exhibit-core:#b5a37a;--exhibit-edge:#8199c7
+}
+[data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit],#explore .destination[data-destination]){
+  position:relative;isolation:isolate;overflow:visible;
+}
+[data-edition="home"] #featured .atlas-plate[data-exhibit]::before,
+[data-edition="home"] #projects .project[data-exhibit]::before,
+[data-edition="home"] #explore .destination[data-destination]::before{
+  content:"";display:block;position:absolute;inset:-15px -16px;z-index:-1;pointer-events:none;border-radius:0;box-shadow:none;
+  background:
+    radial-gradient(ellipse 60% 82% at 28% 48%,color-mix(in srgb,var(--exhibit-core) 23%,transparent),transparent 80%),
+    radial-gradient(ellipse 56% 85% at 76% 54%,color-mix(in srgb,var(--exhibit-edge) 20%,transparent),transparent 80%);
+  mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  mask-composite:intersect;opacity:.84;transition:opacity .7s;
+}
+[data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit],#explore .destination[data-destination]):is(:hover,:focus-visible)::before{opacity:1}
+[data-edition="home"] #featured .atlas-plate[data-exhibit] h3,
+[data-edition="home"] #projects .project[data-exhibit] h3,
+[data-edition="home"] #explore .destination[data-destination] h3{
+  color:var(--exhibit-title);text-shadow:0 1px 9px #06132f,0 0 22px color-mix(in srgb,var(--exhibit-light) 19%,transparent)
+}
+[data-edition="home"] #featured .atlas-plate[data-exhibit] .invitation,
+[data-edition="home"] #explore .destination[data-destination] h3::after,
+[data-edition="home"] #projects .project[data-exhibit] h3::after{color:var(--exhibit-light)}
+[data-edition="home"] #featured .atlas-plate[data-exhibit] .invitation{border-color:color-mix(in srgb,var(--exhibit-light) 45%,transparent)}
+[data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit]) .plate-image{
+  box-shadow:0 0 26px color-mix(in srgb,var(--exhibit-light) 12%,transparent)
+}
+[data-edition="home"] #explore .destination[data-destination] img{box-shadow:0 0 24px color-mix(in srgb,var(--exhibit-light) 12%,transparent)}
+/* The real orrery remains usable; only the silver-blue visual frame changes. */
+[data-edition="home"] #explore .orbit-preview{
+  background:radial-gradient(ellipse at 50% 43%,#2848798c,transparent 76%);
+}
+[data-edition="home"] #explore .orbit-rings{stroke:#a5c9f877}
+[data-edition="home"] #explore #orbit-day{color:#dceaff}
+[data-edition="home"] #explore #orbit-time{accent-color:#b6d1f4}
+@media(max-width:720px){
+ [data-edition="home"] #featured .atlas-plate[data-exhibit]::before,
+ [data-edition="home"] #projects .project[data-exhibit]::before,
+ [data-edition="home"] #explore .destination[data-destination]::before{inset:-9px -8px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit],#explore .destination[data-destination])::before{transition:none}
+}
