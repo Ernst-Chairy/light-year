@@ -283,58 +283,58 @@
   ]
 },
 {
-  "id": "sany-international-operations-management-2027",
-  "company": [
-    "三一集团",
-    "SANY"
-  ],
-  "title": [
-    "国际运营管理专员",
-    "International operations management specialist"
-  ],
-  "category": "overseas",
-  "status": "verify",
-  "checked": "2026-12-29T22:48:00+08:00",
-  "deadline": null,
-  "deadline_note": [
-    "未披露，当前开放状态待核",
-    "Not disclosed; current availability unconfirmed"
-  ],
-  "location": [
-    "德国／欧洲、沙特、俄罗斯业务方向；可驻外或出差，具体工作地点及培养安排待核",
-    "Germany/Europe, Saudi Arabia and Russia business tracks; overseas assignment or travel, exact base and training to confirm"
-  ],
-  "degree": [
-    "本科及以上；三一2027届校招批次覆盖2026.09–2027.08毕业生",
-    "Bachelor’s degree or higher; SANY’s 2027 graduate campaign covers Sep 2026–Aug 2027 graduates"
-  ],
-  "work": [
-    "分解海外区域经营目标，跟踪预算、费用、人效、销售和运营指标，识别项目风险及偏差，协调责任部门处理并向管理层报告。",
-    "Translate regional business targets into tasks, monitor budget, expenses, workforce productivity, sales and operational metrics, identify project risks and variances, and coordinate corrective action and reporting."
-  ],
-  "requirements": [
-    "经济、统计、工商管理或国际商务等专业优先；Excel、PPT，经营分析、预算、项目跟踪与报告；数据可视化或经营分析实习优先。欧洲和沙特方向商务英语，德语或阿语优先；俄罗斯方向要求工作俄语。",
-    "Economics, statistics, management or international business preferred; Excel and PowerPoint, performance and budget analysis, project tracking and reporting. Visualisation or operating-analysis internships preferred. Business English for Europe and Saudi tracks, German or Arabic preferred respectively; working Russian required for Russia."
-  ],
-  "caveat": [
-    "官网职位内容有搜索索引与校招公告支持，但实测详情页两次加载失败，未见当前投递按钮；须确认名额、地点、合同和派驻安排；不将俄罗斯方向视作英语单语可报。",
-    "The official listing is indexed and its campaign corroborated, but two live detail loads failed; no active Apply button confirmed. Verify vacancy, location, contract and posting. The Russia track is not English-only."
-  ],
-  "url": "https://sanycampus.zhiye.com/campus/detail?jobAdId=a7bfae2a-95a3-45c3-bdce-acab96dd963f",
-  "evidence": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=fd04543a10414290b022bc4b7142019b",
-  "evidence_note": [
-    "雇主精确职位的搜索索引与10月8日高校校招公告；详情实测加载失败，状态标为待核，不视为当前在招。",
-    "Search-indexed employer listing and Oct 8 university-hosted graduate announcement. Live detail failed to load; status remains unconfirmed."
-  ],
-  "skills": [
-    "Excel",
-    "PowerPoint",
-    "English",
-    "Budget analysis",
-    "Project coordination",
-    "Business analysis"
-  ]
-},
+    "id": "sany-international-operations-management-2027",
+    "company": [
+      "三一集团",
+      "SANY"
+    ],
+    "title": [
+      "国际运营管理专员",
+      "International operations management specialist"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-31T20:51:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "详情未披露截止日",
+      "No closing date stated in employer detail"
+    ],
+    "location": [
+      "广州、沙特、俄罗斯或其他海外；德国／欧洲、沙特、俄罗斯业务方向，驻外或出差，具体分配待核",
+      "Guangzhou, Saudi Arabia, Russia or other foreign locations; Germany/Europe, Saudi and Russia tracks require overseas posting or travel depending on assignment"
+    ],
+    "degree": [
+      "本科及以上；三一2027届校招批次覆盖2026.09–2027.08毕业生",
+      "Bachelor’s degree or higher; SANY’s 2027 graduate campaign covers Sep 2026–Aug 2027 graduates"
+    ],
+    "work": [
+      "分解海外区域经营目标，跟踪预算、费用、人效、销售和运营指标，识别项目风险及偏差，协调责任部门处理并向管理层报告。",
+      "Translate regional business targets into tasks, monitor budget, expenses, workforce productivity, sales and operational metrics, identify project risks and variances, and coordinate corrective action and reporting."
+    ],
+    "requirements": [
+      "经济、统计、工商管理或国际商务等专业优先；Excel、PPT，经营分析、预算、项目跟踪与报告；数据可视化或经营分析实习优先。欧洲和沙特方向商务英语，德语或阿语优先；俄罗斯方向要求工作俄语。",
+      "Economics, statistics, management or international business preferred; Excel and PowerPoint, performance and budget analysis, project tracking and reporting. Visualisation or operating-analysis internships preferred. Business English for Europe and Saudi tracks, German or Arabic preferred respectively; working Russian required for Russia."
+    ],
+    "caveat": [
+      "现已见官网投递入口，地点与定岗仍需确认；俄语方向明确要求工作俄语，不作为英语单语岗位。",
+      "An application control has now been observed. Confirm location and team placement; Russian is explicitly required for the Russia track."
+    ],
+    "url": "https://sanycampus.zhiye.com/campus/detail?jobAdId=a7bfae2a-95a3-45c3-bdce-acab96dd963f",
+    "evidence": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=fd04543a10414290b022bc4b7142019b",
+    "evidence_note": [
+      "12月31日雇主详情已加载，显示全职校招、工作地点、岗位要求及立即投递；先前的待核状态更新。",
+      "On 31 December the employer detail loaded and showed full-time campus recruitment, locations, requirements and an application control; prior unconfirmed status updated."
+    ],
+    "skills": [
+      "Excel",
+      "PowerPoint",
+      "English",
+      "Budget analysis",
+      "Project coordination",
+      "Business analysis"
+    ]
+  },
 {
   "id": "sinotrans-dubai-contract-logistics-2027",
   "company": [
@@ -2943,6 +2943,112 @@
       "Supply chain analytics",
       "Shipping data",
       "Project coordination"
+    ]
+  },
+  {
+    "id": "transsion-india-new-business-product-manager-j20663",
+    "company": [
+      "传音控股",
+      "Transsion Holdings"
+    ],
+    "title": [
+      "新业务产品经理（J20663）",
+      "New business product manager (J20663)"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2026-12-31T20:51:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "雇主详情未披露截止日",
+      "No closing date stated in employer detail"
+    ],
+    "location": [
+      "印度常驻；对接国内团队，具体城市与派驻合同待核",
+      "Based in India; works with China teams; confirm city and posting contract"
+    ],
+    "degree": [
+      "本科及以上应届生；工科或商科专业优先；2027届校招",
+      "New graduates with a bachelor’s degree or above; engineering or business studies preferred; 2027 graduate recruitment"
+    ],
+    "work": [
+      "负责家电及手机配件的本地市场和竞品调研、产品规格与规划；协调中国研发供应链与印度团队促进新品交付，并分析销量、毛利、库存及用户反馈。",
+      "Research local markets for appliances and phone accessories, define product specifications and roadmap, coordinate China-based R&D and supply-chain teams with India staff, and review sales, gross margin, inventory and user feedback."
+    ],
+    "requirements": [
+      "英语工作沟通与中英文报告（CET-6及以上）、Excel/PPT、逻辑和数据分析、适应跨文化工作；产品调研/市场分析经历优先。",
+      "Working English and bilingual reporting (CET-6 or higher), Excel/PPT, analytical ability and cross-cultural adaptability; research or market-analysis project experience preferred."
+    ],
+    "caveat": [
+      "常驻印度明示；岗位涉及产品与经营分析，并非明列个人销售指标；核实专业归类、毕业/到岗时间、实际城市、签证及派驻合同。",
+      "India placement is explicit. Product and commercial analysis rather than a stated individual sales quota; confirm major classification, graduation/start date, city, visa support and posting contract."
+    ],
+    "url": "https://transsion.zhiye.com/campus/detail?jobAdId=a5567e1f-9292-4a63-b1ca-f76175020eef",
+    "evidence": "https://jdjywpt.jlu.edu.cn/portal/jyzp/recruit/details?id=11e64dcddcae4e61af9b333ad73f2685",
+    "evidence_note": [
+      "官网实时J20663详情显示全职校招、印度和立即投递，11月11日发布；高校发布2027届雏鹰计划公告。",
+      "Live employer detail J20663 showed full-time campus recruitment in India, published Nov 11 with Apply; university-hosted notice corroborates 2027 graduate campaign."
+    ],
+    "skills": [
+      "English",
+      "Excel",
+      "PowerPoint",
+      "Market research",
+      "Product planning",
+      "Project coordination",
+      "Margin analysis"
+    ]
+  },
+  {
+    "id": "fii-international-site-cost-analysis-2027",
+    "company": [
+      "工业富联",
+      "FII / Foxconn Industrial Internet"
+    ],
+    "title": [
+      "成本（经营管理处）",
+      "Cost analysis (business management)"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2026-12-31T20:51:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "岗位详情未披露截止日",
+      "No closing date stated"
+    ],
+    "location": [
+      "深圳龙华；为墨西哥或美国厂区提供支持，未承诺海外派驻",
+      "Shenzhen, Longhua; supports sites in Mexico or the US, no overseas posting promised"
+    ],
+    "degree": [
+      "2027届本科及以上毕业生；未列特定专业",
+      "2027 graduates, bachelor’s degree or above; no specific major named"
+    ],
+    "work": [
+      "协助管理固定资产与库存，检查工单成本与耗用异常，进行内部往来核对、成本结账和损益预估及分析。",
+      "Support fixed-asset and inventory management, investigate work-order costs and material variances, reconcile internal balances, close costs and analyse forecast profit and loss."
+    ],
+    "requirements": [
+      "具备岗位基础专业素养和学习能力；英语能力较好优先。",
+      "Foundational professional competence and learning ability; stronger English preferred."
+    ],
+    "caveat": [
+      "这是境内支持海外厂区的经营成本岗位，雇主未说明驻外；应确认财务基础要求、合同安排、外派可能性及具体地点。",
+      "Domestic cost-analysis role supporting overseas sites; foreign placement not stated. Confirm accounting skills, contract, posting prospects and exact location."
+    ],
+    "url": "https://fii-foxconn.zhiye.com/campus/detail?jobAdId=20a4e848-4f0a-4f25-b1a7-c5ce19140c68",
+    "evidence": "https://fii-foxconn.zhiye.com/campus/detail?jobAdId=20a4e848-4f0a-4f25-b1a7-c5ce19140c68",
+    "evidence_note": [
+      "雇主实时详情显示深圳龙华全职校招、2027本科及以上要求与立即投递；9月22日发布。",
+      "Live employer detail showed full-time campus recruitment in Shenzhen Longhua for 2027 bachelor’s graduates or above, published Sep 22 with Apply."
+    ],
+    "skills": [
+      "Cost analysis",
+      "Financial accounting",
+      "Inventory analysis",
+      "Variance analysis",
+      "English"
     ]
   }
 ]
