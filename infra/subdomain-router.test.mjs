@@ -580,3 +580,54 @@ try{
 console.log(course+" release assets: actual Worker GET/HEAD, version query, both aliases, origin bytes, all four HTML references and strict host/unknown denials passed.");
 
 }
+
+// The approved Career lighthouse is a public asset, not a media directory
+// permission. Test real Worker routing instead of a permissive preview server.
+const voyageAssets=new Map([
+ ["/career/media/career-night-lighthouse.webp",["image/webp",""]],
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=1"]]
+].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
+for(const lesson of ["","zh/"]){
+ const markup=readFileSync(new URL("../career/"+lesson+"index.html",import.meta.url),"utf8");
+ const references=[...markup.matchAll(/<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([^"]+)"/g)].map(m=>m[1]);
+ for(const ref of references){
+  const url=new URL(ref,"https://www.light-year.space/career/"+lesson);
+  if(url.hostname!=="www.light-year.space")continue;
+  assert.equal(originPath("career",url.pathname),url.pathname,lesson+ref);
+ }
+ assert.ok(references.includes("/career/media/voyage-home.js?v=1"));
+ assert.ok(markup.includes("url('/career/media/career-night-lighthouse.webp')"));
+ for(const [path,asset] of voyageAssets){
+  assert.equal(visitorUrl(path+asset.query,"https://www.light-year.space/career/"+lesson),"https://career.light-year.space"+path.slice("/career".length)+asset.query);
+ }
+}
+const voyageFetch=globalThis.fetch, voyageRequests=[];
+globalThis.fetch=async (target,options)=>{
+ const url=new URL(target),asset=voyageAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");
+ assert.ok(asset,"Unexpected origin fetch "+target);
+ assert.equal(url.search,asset.query);assert.equal(options.redirect,"manual");
+ voyageRequests.push([url.pathname,options.method]);
+ return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of voyageAssets){
+  for(const alias of [path,path.slice("/career".length)]){
+   for(const method of ["GET","HEAD"]){
+    const res=await router.fetch(new Request("https://career.light-year.space"+alias+asset.query,{method}));
+    assert.equal(res.status,200,alias);assert.equal(res.headers.get("x-light-year-subdomain"),"career");
+    assert.equal(res.headers.get("content-type"),asset.type);
+    if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);
+    else assert.equal((await res.arrayBuffer()).byteLength,0);
+   }
+   for(const key of ["journal","projects","explore","learn","universe","epoch"]){
+    assert.equal((await router.fetch(new Request("https://"+key+".light-year.space"+alias+asset.query))).status,404,key+alias);
+   }
+  }
+ }
+ for(const alias of ["/media/private.webp","/career/media/career-night-lighthouse.webp.bak","/media/","/career/media/private.json","/home/art/library-nebula.webp","/home/private.js"]){
+  assert.equal((await router.fetch(new Request("https://career.light-year.space"+alias))).status,404,alias);
+ }
+ assert.equal(voyageRequests.length,8,"Denied paths must not reach origin");
+}finally{globalThis.fetch=voyageFetch;}
+console.log("Career voyage exact public assets: Worker GET/HEAD, origin bytes and MIME, versioned JS, both aliases, both HTML editions and strict other host/unknown denial passed.");
