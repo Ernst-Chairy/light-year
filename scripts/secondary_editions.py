@@ -64,6 +64,15 @@ def edition(source,section,zh=False):
         source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#1e1d31">',1)
         source=source.replace('<meta name="description" content="Victoria Epoch · Victoria Epoch | Victoria Epoch">','<meta name="description" content="Victoria Epoch · Light-year Space">',1)
         source=source.replace('</head>','<style id="epoch-illuminated-style">\n'+css+'\n</style></head>',1)
+    if section=='learn':
+        # The editable English Learn index is also a generated edition;
+        # replace its own style rather than accumulating duplicated copies.
+        source=re.sub(r'<style id="learn-library-style">[\s\S]*?</style>','',source,count=1)
+        css=(ROOT/'learn/lamplit-library.css').read_text(encoding='utf-8').rstrip()
+        if '</style' in css.lower():
+            raise ValueError('Unsafe closing style tag in Learning Library source')
+        source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#101a34">',1)
+        source=source.replace('</head>','<style id="learn-library-style">\n'+css+'\n</style></head>',1)
     return source
 if __name__=='__main__':
     for section in ('learn','career'):
