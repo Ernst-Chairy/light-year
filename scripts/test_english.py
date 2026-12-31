@@ -14,6 +14,9 @@ for slug,(z,n,body) in pages.items():
  t=(OUT/slug/'index.html').read_text();i=Inspect();i.feed(t)
  assert i.h1==1 and len(i.ids)==len(set(i.ids)),slug
  assert body in t
+ assert '<script defer src="/learn/english/course.js?v=library-2">' in t
+ assert '<link rel="stylesheet" href="/learn/english/course.css?v=library-2">' in t
+ assert '<link rel="stylesheet" href="/home/learn-sky.css">' in t
  assert 'https://learn.light-year.space/english/'+(slug+'/' if slug else '') in i.href
  assert ('quiz-progress' in i.ids)==(slug=='practice'),slug
  if slug.startswith('lessons/'):assert lesson_fragment(slug.split('/')[1]) in t and i.lang

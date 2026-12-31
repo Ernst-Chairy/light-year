@@ -40,7 +40,7 @@ def shell(slug,zh,en,content):
  return f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080e1d"><title>{e(title)}</title><meta name="description" content="{e(zh+' · '+en)}"><link rel="canonical" href="{canonical}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/learn/japanese/course.css"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/japanese/course.js"></script>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/home/learn-sky.css"><link rel="stylesheet" href="/learn/japanese/course.css?v=library-2"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/japanese/course.js?v=library-2"></script>
 </head><body data-section="japanese" data-jp-page="{e(slug or 'home')}" data-title-zh="{e(zh,quote=True)}" data-title-en="{e(en,quote=True)}">
 <a class="skip" href="#main" data-en="Skip to content">跳到内容</a>
 <header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{nav}</nav><button id="language" aria-label="Switch to English" type="button">EN</button></header>

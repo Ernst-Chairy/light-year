@@ -21,7 +21,9 @@ for slug,(zh,en,body) in pages.items():
  assert i.h1==1,(slug,'h1')
  assert len(i.ids)==len(set(i.ids)),(slug,'duplicate id')
  assert body in t,slug
- assert '<script defer src="/learn/japanese/course.js">' in t
+ assert '<script defer src="/learn/japanese/course.js?v=library-2">' in t
+ assert '<link rel="stylesheet" href="/learn/japanese/course.css?v=library-2">' in t
+ assert '<link rel="stylesheet" href="/home/learn-sky.css">' in t
  assert 'https://learn.light-year.space/japanese/'+(slug+'/' if slug else '') in i.hrefs
  assert ('id="kana-grid"' in t)==(slug=='kana')
  assert (i.quiz==['starter'])==(slug=='practice')
