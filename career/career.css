@@ -16,3 +16,132 @@ main>section:not(.hero){padding:var(--ly-section) 0}.path,.method article{border
 .reader .sheet table:has(th:nth-child(6)){min-width:30rem}
 .reader .scroll-hint{display:none}
 @media(max-width:600px){.reader .scroll-hint{display:block;color:var(--muted);font-size:.84rem;margin-bottom:.35rem}.reader .sheet{margin-top:.35rem}.reader .sheet td,.reader .sheet th{padding-inline:.52rem}}
+
+/* Existing field cases, pathways and the local-only evidence workbench.
+   The entrance, job ledger, daily briefs and all other site rooms are excluded. */
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) {
+ --desk-paper:#eadfcb;--desk-ink:#e1e7ed;--desk-muted:#b9c9d8;--desk-rule:#83abb644;
+ --desk-aqua:#a6cec5;--desk-brass:#d0b88c;--desk-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ isolation:isolate;min-height:100vh;color:var(--desk-ink);
+ background:radial-gradient(ellipse at 88% 6%,#214f5f3d,transparent 35rem),
+ radial-gradient(ellipse at 13% 63%,#1b376942,transparent 41rem),
+ linear-gradient(157deg,#101c36 0%,#142b47 54%,#10213b 100%)!important;
+ background-attachment:fixed!important;
+}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track)::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 90% 15%,#76aeb51b,transparent 29rem),
+ repeating-linear-gradient(90deg,transparent 0 63px,#92adba08 64px),
+ repeating-linear-gradient(0deg,transparent 0 63px,#92adba08 64px);
+ mask-image:linear-gradient(115deg,#0003,#000 70%,#0008)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .shell{width:min(1140px,calc(100% - 72px));margin-inline:auto}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding:9px 0;border-color:var(--desk-rule)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header .brand{color:var(--desk-paper);font-size:1.47rem}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header .brand small{color:var(--desk-aqua);font-size:.64rem}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header nav{display:flex;gap:4px clamp(12px,2vw,24px);align-items:center;justify-content:center;font-size:.87rem}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header nav a{color:#c7d6e1;display:inline-flex;align-items:center;min-height:40px;white-space:nowrap}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language{background:#142d4277;border:1px solid #80adba55;border-radius:2px;color:#e2eadb;min-height:42px;min-width:43px;padding:6px 10px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader{width:min(940px,calc(100% - 72px));max-width:none!important;padding-bottom:24px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .crumb{font-size:.8rem;color:var(--desk-muted);font-variant-numeric:tabular-nums;margin:18px 0 8px;letter-spacing:.02em}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .crumb a{color:var(--desk-aqua)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro{max-width:none;margin:0;padding:0 0 20px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) main h1{font:400 clamp(2.35rem,4.5vw,3.45rem)/1.13 var(--desk-serif);color:var(--desk-paper);letter-spacing:-.025em;margin:0 0 9px}
+html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) main h1{font:500 clamp(2.05rem,3.75vw,3.05rem)/1.35 var(--desk-serif);letter-spacing:.045em}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) main:not(.reader)>h1{margin:20px 0 12px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro p{font-size:1.04rem;line-height:1.65;color:#c9dce1;max-width:82ch;margin:4px 0 0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson{border-color:var(--desk-rule);padding:20px 0;margin:0;display:grid;grid-template-columns:minmax(160px,.55fr) minmax(0,1.65fr);gap:0 26px;align-content:start;align-items:start}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>*{grid-column:2;min-width:0;max-width:none}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2{grid-column:1;grid-row:1/span 20;font:400 clamp(1.32rem,2.1vw,1.74rem)/1.33 var(--desk-serif);color:#dccbad;margin:0 0 8px;letter-spacing:-.008em}
+html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2{font:500 clamp(1.18rem,1.9vw,1.6rem)/1.46 var(--desk-serif);letter-spacing:.015em}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson p,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson li{font-size:.95rem;line-height:1.72;color:var(--desk-ink);margin:0 0 8px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson ol{line-height:1.7;margin:0;padding-left:1.45em}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson ol li{padding-left:.3em;margin:0 0 .6em}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson ol li::marker{color:var(--desk-brass);font-variant-numeric:tabular-nums;font-weight:650}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .callout{padding:10px 13px;border-left:2px solid #b2cec2;background:linear-gradient(90deg,#467f7830,#243c4a15);border-radius:0;color:#e2e6da}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet{grid-column:2;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:6px 0 9px;border-block:1px solid #89b0b66b;scrollbar-color:#80acb3 #122640}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet table{width:100%;font-size:.85rem;border-collapse:collapse;font-variant-numeric:tabular-nums;color:var(--desk-ink);background:#112d4138}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet th{color:#c0ddd1;font-weight:600;background:#2445547b}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet td,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet th{padding:.54rem .71rem;border-color:#8ab0b73d;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet tr:nth-child(even) td{background:#1c425338}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson .scroll-hint{font-size:.76rem;color:#b8cacf;margin:3px 0 0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson :is(a.step-link,a.download){justify-self:start;max-width:100%;display:inline-flex;align-items:center;min-height:41px;padding:5px 0;margin:0 0 3px;border:0;border-bottom:1px solid #92c4b779;border-radius:0;background:none;color:#c2e3d5;font-size:.84rem;font-weight:550}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson a.download:before{color:var(--desk-brass);margin-right:.4em}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader>.small{font-size:.82rem;color:var(--desk-muted);margin:10px 0 0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 12px;align-items:end;grid-column:2;width:100%;max-width:none;margin:5px 0 0;padding:13px 15px;background:linear-gradient(135deg,#1c495869,#172e474f);border:0;border-block:1px solid #8bb4b76b}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form label{grid-column:1;min-width:0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form label span{font-size:.82rem;color:#b6d4ce;font-weight:550}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) :is(.lab-form,.lab-select) select{min-height:45px;background:#10273d;border:1px solid #83aeb47a;color:#ecf0e8;border-radius:2px;padding:9px 12px;font-size:.89rem;width:100%;max-width:none}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .decision{grid-column:1/-1;grid-row:2;display:block;margin:0;padding:12px 13px;min-height:46px;border-left:2px solid #c8b58b;border-radius:0;background:#102438a6;color:#e8d6ac;font-size:.96rem;line-height:1.63;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) :is(.reset,#clear){min-height:45px;padding:8px 13px;background:#1c3b497a;border:1px solid #8db8b67a;border-radius:2px;color:#d8e7dc;font-size:.83rem}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form .reset{grid-row:1;grid-column:2}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence{padding:15px 0 24px;border-color:var(--desk-rule)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head{margin:0 0 19px;max-width:900px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .kicker{font-size:.68rem;color:var(--desk-aqua);font-weight:500}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head h2{font:400 clamp(1.55rem,2.85vw,2.22rem)/1.35 var(--desk-serif);color:var(--desk-paper);margin:0 0 4px}
+html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head h2{font:500 clamp(1.4rem,2.5vw,1.95rem)/1.5 var(--desk-serif)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head p:not(.kicker){font-size:.91rem;line-height:1.65;color:var(--desk-muted);margin:0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .lab{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:25px;padding:19px 0;border:0;border-block:1px solid #96babc72;border-radius:0;background:linear-gradient(110deg,#1e4c5a25,transparent)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select{padding:0 25px 0 0;border-color:var(--desk-rule);min-width:0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select label{font-size:.85rem;color:var(--desk-aqua);font-weight:550}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select .progress-block{margin:18px 0 15px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select .progress-label{font-size:.81rem;color:var(--desk-muted)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select .progress-label strong{color:#e7d6b1;font:400 1.4rem/1.3 var(--desk-serif);font-variant-numeric:tabular-nums}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select progress{height:9px;accent-color:#b5d7c8}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select .small{font-size:.77rem;color:#b9cad6;line-height:1.6;margin:9px 0 0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work{min-width:0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work h3{color:var(--desk-paper);font:400 clamp(1.38rem,2.2vw,1.78rem)/1.35 var(--desk-serif);margin:0 0 7px}
+html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work h3{font:500 clamp(1.24rem,1.9vw,1.6rem)/1.45 var(--desk-serif)}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .check{align-items:center;min-height:47px;padding:10px 7px;margin:0;border:0;border-bottom:1px solid var(--desk-rule);border-radius:0;gap:10px;color:var(--desk-ink);font-size:.92rem;line-height:1.55}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .check input{accent-color:#b7dccc;flex:none;width:19px;height:19px;margin:0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .check:has(input:checked){background:linear-gradient(90deg,#4c8b7f3b,transparent);color:#e1eddb}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .check:hover{background:#3a697520}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .next{border-left:2px solid #cab58b;border-radius:0;background:linear-gradient(90deg,#615d432d,transparent);margin:15px 0 0;padding:10px 13px;color:#e5dcbe}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .next b{font-size:.78rem;color:var(--desk-brass);font-weight:650}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .next p{font-size:.9rem;line-height:1.63;margin:4px 0 0}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .footer{border-color:var(--desk-rule);padding:16px 0 24px;color:var(--desk-muted);font-size:.78rem;gap:8px 16px}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .footer a{color:#bddbd1}
+body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) :is(a,button,select,input,.sheet):focus-visible{outline:2px solid #bee4d1;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) :is(.step-link,.download,.reset,.check,.header nav a){transition:background .15s,color .15s,border-color .15s}}
+@media(max-width:940px){
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .shell,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader{width:calc(100% - 48px)}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson{grid-template-columns:minmax(135px,.48fr) minmax(0,1.5fr);column-gap:19px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet td,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet th{padding:.47rem .58rem}
+}
+@media(max-width:650px){
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .shell,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader{width:calc(100% - 32px)}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 0}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header .brand{grid-area:1/1;font-size:1.33rem}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header .brand img{width:28px;height:28px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language{grid-area:1/2;min-height:38px;min-width:39px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header nav{grid-area:2/1/3/3;display:flex;justify-content:space-between;gap:1px 7px;width:100%;flex-wrap:wrap}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .header nav a{min-height:35px;font-size:.78rem;line-height:1.3}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track):has(.header nav a:nth-child(4)) .header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:start}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .crumb{margin:11px 0 7px;font-size:.74rem}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) main h1{font-size:2.1rem;line-height:1.18;margin:0 0 8px}
+ html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) main h1{font-size:1.86rem;line-height:1.35}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) main:not(.reader)>h1{margin:14px 0 9px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro{padding-bottom:14px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro p{font-size:.91rem;line-height:1.57}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson{display:block;padding:16px 0}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2{font-size:1.46rem;line-height:1.3;margin:0 0 7px}
+ html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2{font-size:1.29rem;line-height:1.46}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson p,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson li{font-size:.91rem;line-height:1.7}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .callout{padding:9px 11px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet td,body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .sheet th{padding:.53rem .56rem;min-width:0;font-size:.83rem}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form{margin-top:7px;padding:11px 10px;gap:8px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form label span{font-size:.79rem}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lab-form .reset{font-size:.8rem;padding:6px 8px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .decision{font-size:.87rem;line-height:1.6;padding:10px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson :is(a.step-link,a.download){display:inline-flex;min-height:42px;font-size:.83rem;margin-right:12px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence{padding:10px 0 20px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head{margin-bottom:12px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head h2{font-size:1.55rem}
+ html:lang(zh) body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head h2{font-size:1.39rem}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .section-head p:not(.kicker){font-size:.86rem}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) #evidence .lab{grid-template-columns:minmax(0,1fr);padding:12px 0;gap:13px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select{padding:0 0 11px;border:0;border-bottom:1px solid var(--desk-rule)}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select .progress-block{margin:11px 0 9px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-select .small{font-size:.74rem;margin-top:5px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .check{font-size:.89rem;min-height:45px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .next{margin-top:11px}
+ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,main #track) .lab-work .next p{font-size:.84rem}
+}
