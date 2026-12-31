@@ -30,8 +30,30 @@ def ensure(page):
     assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
     assert page.locator('#journal-reader-style').count()==0
     assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
+    assert page.locator('.blog-footer a').count()==1
+    assert page.locator('#journal-menu').count()==1
+    assert page.locator('#journal-navigation a').count()==4
     page.evaluate('document.fonts.ready')
     page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}))')
+
+def mast(page,width):
+    height=66 if width<=760 else 74 if width<=1080 else 82
+    assert abs(page.locator('.blog-header .blog-nav').bounding_box()['height']-height)<=1,(width,height)
+    assert page.locator('#journal-menu').is_visible()==(width<=900)
+    assert page.locator('#journal-navigation').is_visible()==(width>900)
+
+def menu_test(page, lang, filename):
+    page.set_viewport_size({'width':390,'height':844})
+    menu=page.locator('#journal-menu')
+    nav=page.locator('#journal-navigation')
+    menu.focus()
+    page.keyboard.press('Enter')
+    assert menu.get_attribute('aria-expanded')=='true' and nav.is_visible()
+    assert nav.locator('a').count()==4
+    page.screenshot(path=OUT/filename,animations='disabled')
+    nav.locator('a').first.focus()
+    page.keyboard.press('Escape')
+    assert menu.get_attribute('aria-expanded')=='false' and menu.evaluate("e=>e===document.activeElement")
 
 def covers(page, selector):
     assert page.locator(selector).evaluate_all("imgs=>imgs.every(i=>i.naturalWidth>0&&i.naturalHeight>0&&Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-i.naturalWidth/i.naturalHeight)<.04&&getComputedStyle(i).objectFit==='contain')")
@@ -54,11 +76,14 @@ with sync_playwright() as p:
             page.locator('#blog-language').click()
         expected=[article_url(x,lang) for x in OBS]
         assert links(page)==expected
-        assert page.locator('.journal-count #journal-total').inner_text()==f'{len(OBS):02d}'
+        assert page.locator('.journal-count').count()==0
+        assert str(len(OBS)) in page.locator('#search-status').inner_text()
+        assert page.locator('#search-status').get_attribute('role')=='status'
         assert page.locator('.journal-card .journal-picture img').evaluate_all("imgs=>imgs.map(i=>i.getAttribute('src'))")==[x['cover'] for x in OBS]
-        for width,height in ((320,844),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
+        for width,height in ((320,844),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
             page.set_viewport_size({'width':width,'height':height})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(lang,width,'listing')
+            mast(page,width)
             covers(page,'.journal-card .journal-picture img')
             assert links(page)==expected
             if width in (390,820,1440):
@@ -66,10 +91,18 @@ with sync_playwright() as p:
                 page.screenshot(path=OUT/f'observations-{lang}-{width}.png',animations='disabled')
                 page.evaluate("window.scrollTo(0,document.querySelector('.journal-list').offsetTop)")
                 page.screenshot(path=OUT/f'observations-{lang}-{width}-issues.png',animations='disabled')
+        menu_test(page,lang,f'observations-menu-{lang}-390.png')
+        page.locator('#journal-menu').click()
+        page.locator('#journal-navigation a[href="/blog/"]').click()
+        assert urlparse(page.url).path in ('/blog/','/blog/zh/') and page.locator('.journal-list').is_visible()
+        page.goto(url)
+        page.set_viewport_size({'width':1440,'height':900})
+        assert links(page)==expected
         page.locator('#blog-sort').select_option('oldest')
         assert links(page)==list(reversed(expected))
         page.locator('#blog-search').fill('OECD')
         assert len(links(page))==1 and 'the-empty-desk' in links(page)[0]
+        assert '1' in page.locator('#search-status').inner_text()
         page.locator('#blog-reset').click()
         assert links(page)==expected
         page.locator('#blog-topic').select_option('AI')
@@ -96,10 +129,16 @@ with sync_playwright() as p:
             texts=page.locator('.article-body').inner_text()
             refs=page.locator('.article-body a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
             name='desk' if 'empty' in target else 'city'
-            for width,height in ((320,844),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
+            for width,height in ((320,844),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
                 page.set_viewport_size({'width':width,'height':height})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(target,width)
+                mast(page,width)
                 covers(page,'.article-cover img')
+                assert page.locator('.article-body').bounding_box()['width']<=701
+                if lang=='zh-CN':
+                    assert page.locator('.article-hero h1').evaluate("e=>getComputedStyle(e).textWrapStyle==='balance'")
+                if width>=1440:
+                    assert page.locator('.article-body').bounding_box()['width']>=690
                 assert page.locator('.article-body').inner_text()==texts
                 assert page.locator('.article-body a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")==refs
                 assert page.locator('.reading-sidebar').is_visible()
@@ -117,10 +156,11 @@ with sync_playwright() as p:
                 if width in (390,820,1440):
                     page.evaluate('window.scrollTo(0,0)')
                     page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}.png',animations='disabled')
-                    page.evaluate("window.scrollTo(0,window.scrollY+document.querySelector('.article-body').getBoundingClientRect().top-65)")
+                    page.evaluate("window.scrollTo(0,window.scrollY+document.querySelector('.article-body').getBoundingClientRect().top-document.querySelector('.blog-header').offsetHeight-12)")
                     page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-text.png',animations='disabled')
                     page.locator('.article-body .data-figure').first.scroll_into_view_if_needed()
                     page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-figure.png',animations='disabled')
+            menu_test(page,lang,f'observation-{name}-menu-{lang}-390.png')
             page.locator('.article-body details summary').first.click()
             assert page.locator('.article-body details[open]').count()>0
             size=page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
@@ -128,9 +168,17 @@ with sync_playwright() as p:
             assert page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>size
             page.locator('button[data-reading-size="medium"]').click()
             if name=='city':
-                old=page.locator('.queue-result').inner_text()
+                assert page.locator('.article-body .data-figure').count()==3
+                def result():
+                    return [page.locator(f'[data-{key}]').inner_text() for key in ('backlog-one','backlog-two','spare-capacity')]
+                assert result()==['0','0','5']
                 page.locator('#ride-demand').evaluate("e=>{e.value=140;e.dispatchEvent(new Event('input',{bubbles:true}))}")
-                assert page.locator('.queue-result').inner_text()!=old
+                assert result()==['35','70','0']
+                page.locator('#ride-supply').evaluate("e=>{e.value=140;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+                assert result()==['0','0','0']
+                page.locator('#ride-demand').evaluate("e=>{e.value=100;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+                page.locator('#ride-supply').evaluate("e=>{e.value=105;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+                assert result()==['0','0','5']
             page.locator('.locale-edition-link').click()
             assert page.locator('.article-body').get_attribute('lang')==other
             assert urlparse(page.url).path==article_url(post,other)
@@ -145,4 +193,4 @@ with sync_playwright() as p:
         assert page.locator('#observations-room-style').count()==0,target
     page.close()
     browser.close()
-print('Observations: real native paired articles and index language, six widths, evidence/source labels, full illustrations, existing search/tag/sort/reset, reading size, details, queue thought experiment, independent collections.',flush=True)
+print('Observations: real native paired articles and index language, seven widths, shared 82/74/66 mast and keyboard menu, single actual entry count, evidence/source labels, full illustrations, existing search/tag/sort/reset, reading size, details, queue thought experiment, independent collections.',flush=True)
