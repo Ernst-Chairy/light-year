@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/learn/portal.css">
 <script defer src="/learn/portal.js"></script>
 <link rel="stylesheet" href="/home/design.css">
-<script defer src="/home/learn-reading.js"></script><link rel="canonical" href="https://learn.light-year.space/zh/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
+<script defer src="/home/learn-reading.js"></script><script defer src="/home/learn-sky.js"></script><link rel="canonical" href="https://learn.light-year.space/zh/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
 /* Private nocturnal library entrance; course documents retain their own style. */
 body[data-section="catalogue"][data-gateway="learn"] {
   --library-ink:#e9e9f0;--library-night:#0a1936;--gold:#d8b98c;--white:#eeeaf0;--muted:#c8d2e4;--line:#9db5d238;
@@ -212,8 +212,116 @@ html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-mott
    width:47px;height:53px;min-height:53px;max-height:53px;
  }
 }
+
+/* The approved library nebula is a viewport, not a scrolling panel.
+   A fixed composited layer works on touch browsers without background-attachment:fixed. */
+body[data-section="catalogue"][data-gateway="learn"]{
+  background:#091630;
+}
+body[data-section="catalogue"][data-gateway="learn"]::before{content:none}
+body[data-section="catalogue"][data-gateway="learn"] .library-sky{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:#091630;isolation:isolate;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-nebula{
+  position:absolute;inset:-4%;background:url('/home/art/library-nebula.webp') center center/cover no-repeat;
+  transform:scale(1.025);opacity:.94;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-sky::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#07132f38,#09193619 50%,#07142d42),
+    linear-gradient(180deg,#07162d33,#05122b42 70%,#08162f63);
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-starlight{
+  position:absolute;inset:0;opacity:.54;z-index:1;
+  background:
+    radial-gradient(circle 1.4px at 19% 22%,#f2edffbd 0 1px,transparent 1.7px),
+    radial-gradient(circle 1px at 75% 37%,#bbc9ffb2 0 .7px,transparent 1.4px),
+    radial-gradient(circle 1.3px at 35% 75%,#f9e7d59e 0 .9px,transparent 1.8px);
+  background-size:437px 397px,349px 293px,521px 471px;
+}
+body[data-section="catalogue"][data-gateway="learn"].library-sky-ready .library-nebula{
+  animation:library-cloud-drift 34s ease-in-out infinite alternate;
+}
+body[data-section="catalogue"][data-gateway="learn"].library-sky-ready .library-starlight{
+  animation:library-star-breathe 6s ease-in-out infinite alternate;
+}
+@keyframes library-cloud-drift{
+  from{transform:translate3d(-1.5%,1%,0) scale(1.025)}
+  to{transform:translate3d(1.5%,-1%,0) scale(1.075)}
+}
+@keyframes library-star-breathe{from{opacity:.28}to{opacity:.78}}
+body[data-section="catalogue"][data-gateway="learn"].library-sky-paused :is(.library-nebula,.library-starlight){
+  animation-play-state:paused;
+}
+body[data-section="catalogue"][data-gateway="learn"] :is(#main,.library-floor,.library-footer){background:transparent}
+body[data-section="catalogue"][data-gateway="learn"] .library-floor{
+  text-shadow:0 1px 5px #02091bd9,0 1px 17px #02091b9c;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero{background:transparent}
+body[data-section="catalogue"][data-gateway="learn"] .library-landscape{
+  mask-image:linear-gradient(to bottom,#000 0%,#000 65%,#000c 76%,transparent 100%);
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{
+  background:linear-gradient(90deg,#071831c7 0%,#0a1a3a75 38%,transparent 72%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf{
+  background:radial-gradient(ellipse at 9% 12%,var(--shelf-tint),transparent 66%);
+  --shelf-tint:#8170bd23;
+  border-block-color:#bbc6eb43;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[data-shelf="disciplines"]{--shelf-tint:#6bafdf26}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[data-shelf="practice"]{--shelf-tint:#cb965c24}
+body[data-section="catalogue"][data-gateway="learn"] .library-priority p:not(.priority-kicker),
+body[data-section="catalogue"][data-gateway="learn"] .book-note,
+body[data-section="catalogue"][data-gateway="learn"] .shelf-subtitle{color:#dae0eb}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero .library-sky-toggle{
+  position:absolute;bottom:15px;right:var(--library-gutter);z-index:2;
+  display:inline-flex;min-height:44px;align-items:center;gap:7px;
+  border:1px solid #ced9ef38;background:#0a18337d;border-radius:3px;
+  color:#e1e6f0;padding:7px 10px;font-size:.74rem;
+  backdrop-filter:blur(5px);text-shadow:0 1px 5px #05112c;
+}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero .library-sky-toggle[hidden]{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle svg{width:14px;height:14px;fill:currentColor}
+body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle .sky-play{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle[aria-pressed="true"] .sky-play{display:block}
+body[data-section="catalogue"][data-gateway="learn"] .library-sky-toggle[aria-pressed="true"] .sky-pause{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .library-spark{
+  position:fixed;z-index:14;pointer-events:none;width:28px;height:28px;
+  margin:-14px 0 0 -14px;border-radius:50%;
+  background:radial-gradient(circle,#fff6df 0 5%,#e9d9ff9c 9%,transparent 46%),
+    linear-gradient(90deg,transparent 42%,#e8d8fdcc 49% 51%,transparent 58%),
+    linear-gradient(0deg,transparent 42%,#e8d8fdcc 49% 51%,transparent 58%);
+  transform-origin:center;animation:library-spark 650ms ease-out forwards;
+}
+@keyframes library-spark{
+  0%{opacity:0;transform:scale(.15) rotate(20deg)}
+  23%{opacity:.95;transform:scale(.8) rotate(35deg)}
+  100%{opacity:0;transform:scale(1.45) rotate(55deg)}
+}
+@media(max-width:760px){
+  body[data-section="catalogue"][data-gateway="learn"] .library-nebula{background-position:53% center;inset:-5%}
+  body[data-section="catalogue"][data-gateway="learn"] .library-sky::after{
+    background:linear-gradient(90deg,#06142c50,#09173130 50%,#07142d49),
+      linear-gradient(180deg,#07162d33,#05122b45 75%,#08162f65);
+  }
+  body[data-section="catalogue"][data-gateway="learn"] .library-landscape{
+    mask-image:linear-gradient(to bottom,#000 0%,#000 61%,#000c 73%,transparent 100%);
+  }
+  body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{
+    background:linear-gradient(90deg,#06162fba 0%,#0a1a3a75 51%,transparent 91%);
+  }
+  body[data-section="catalogue"][data-gateway="learn"] .library-hero .library-sky-toggle{bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-section="catalogue"][data-gateway="learn"] .library-hero .library-sky-toggle{display:none}
+  body[data-section="catalogue"][data-gateway="learn"] .library-spark{display:none}
+}
 </style></head>
 <body data-section="catalogue" data-gateway="learn">
+<div class="library-sky" aria-hidden="true"><div class="library-nebula"></div><div class="library-starlight"></div></div>
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">跳到内容</a>
 <header class="header library-mast"><div class="library-navwrap">
 <a class="brand library-brand" href="https://www.light-year.space/zh/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
@@ -227,6 +335,7 @@ html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-mott
 <div class="hero-copy"><h1 data-en="The learning library" data-zh="学习空间">学习空间</h1><p class="library-motto" data-en="In a boundless world, slowly discovering all that I do not yet know." data-zh="在无尽的世界里，逐渐理解自己所不知的一切。">在无尽的世界里，逐渐理解自己所不知的一切。</p>
 <a class="primary library-browse" href="#courses" data-en="Browse the shelves ↓" data-zh="浏览藏书 ↓">浏览藏书 ↓</a>
 </div></div>
+<button class="library-sky-toggle" id="library-sky-toggle" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="sky-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="sky-play" d="M4 2l10 6L4 14z"/></svg><span>暂停星光</span></button>
 </section>
 <div class="shell library-floor">
 <section id="reading-return" class="reading-return" hidden aria-live="polite"><div><span class="return-label" data-en="Continue reading" data-zh="继续阅读">继续阅读</span><a id="reading-link" href="#courses"><span id="reading-name"></span><span aria-hidden="true"> →</span></a></div><button type="button" id="reading-clear"><span data-en="Forget" data-zh="清除">清除</span></button></section>
