@@ -133,3 +133,134 @@ body[data-section=japanese] .primary:hover,body[data-section=japanese] .primary:
 .schedule-drill #sch-next:disabled{background:#233348;color:#91a6ba;border:1px solid #59708766;cursor:not-allowed;opacity:1}
 .schedule-drill #sch-reset{background:#15283d;color:#edf3f8;border:1px solid #607d965e}
 .schedule-options button:disabled:not(.correct):not(.incorrect){cursor:not-allowed;background:#101b2b;color:#92a2b2;border-color:#54687c44;opacity:.75}
+
+/* Japanese study folio: indigo evening light, Japanese text as the focal point. */
+body[data-section=japanese]{
+ --jp-ink:#111b36;--jp-paper:#eddfc6;--jp-rule:#9aaed344;
+ isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 84% 6%,#59435654 0,transparent 48rem),
+ radial-gradient(ellipse at 7% 57%,#2f4c7444 0,transparent 55rem),
+ linear-gradient(151deg,#0b142b 0%,#162748 46%,#0d1831 100%) !important;
+}
+body[data-section=japanese]::before{
+ content:"";z-index:-1;pointer-events:none;position:fixed;inset:0;
+ background:radial-gradient(ellipse at 88% 7%,#d8b58a21 0,transparent 45%),
+ radial-gradient(ellipse at 2% 70%,#5680aa1c 0,transparent 50%);
+}
+body[data-section=japanese] .jp-main{max-width:1030px}
+body[data-section=japanese] :is(.jp-page-head h1,.jp-home-directory h2,.lesson-head h1,.mini-section h3,.jp-sounds h2,.grammar-lesson h2){
+ font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ font-weight:400;color:var(--jp-paper);letter-spacing:-.02em;
+}
+body[data-section=japanese] .jp-home-hero{
+ padding-top:clamp(1.7rem,4vw,3.2rem);padding-bottom:clamp(1.2rem,3vw,2.4rem)!important;
+ grid-template-columns:minmax(0,1.7fr) minmax(0,.7fr);
+}
+body[data-section=japanese] .jp-home-hero h1{
+ font-family:"Noto Serif CJK JP","Noto Serif CJK SC","Yu Mincho",Georgia,serif;font-weight:400;color:#ede3d1;
+}
+body[data-section=japanese] .jp-home-hero .lead{color:#e2c9a4}
+body[data-section=japanese] .jp-art{
+ max-width:14rem;background:radial-gradient(ellipse at 45% 32%,#b79c7040,transparent 72%),linear-gradient(135deg,#182d4b,#1e2942);
+ border-color:#b6a88b65;box-shadow:0 0 90px #c1a17113;color:#f0e0c2
+}
+body[data-section=japanese] .jp-directory{
+ display:block;gap:0;border-top:1px solid var(--jp-rule);
+}
+body[data-section=japanese] .jp-directory-card{
+ display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.25fr) auto;grid-template-rows:auto auto;
+ align-items:center;gap:5px 15px;padding:15px 3px;
+ background:none;border:0;border-bottom:1px solid var(--jp-rule);border-radius:0;
+}
+body[data-section=japanese] .jp-directory-card:hover,body[data-section=japanese] .jp-directory-card:focus-visible{
+ background:linear-gradient(90deg,#4863882c,transparent)
+}
+body[data-section=japanese] .jp-directory-card .card-num{
+ grid-column:1;grid-row:1/3;align-self:start;padding-top:3px;color:#cfb89b;
+ font:400 1.35rem/1.3 Georgia,serif;
+}
+body[data-section=japanese] .jp-directory-card h3{
+ grid-column:2;grid-row:1/3;font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;font-weight:400;color:#e5d6bf;
+ font-size:1.15rem;line-height:1.45;
+}
+body[data-section=japanese] .jp-directory-card .card-ja{
+ grid-column:3;grid-row:1;color:#e0e6f4;font-size:1.05rem;line-height:1.7;
+}
+body[data-section=japanese] .jp-directory-card p{grid-column:3;grid-row:2;color:#c2d1e6;line-height:1.6}
+body[data-section=japanese] .jp-directory-card .card-cta{
+ grid-column:4;grid-row:1/3;white-space:nowrap;align-self:center;margin:0;padding:0;color:#ddc5a1;
+}
+body[data-section=japanese] .jp-home-directory{padding-top:1.3rem}
+body[data-section=japanese] .jp-main>.lesson{
+ background:transparent;border:0;border-top:1px solid var(--jp-rule);border-bottom:1px solid var(--jp-rule);border-radius:0;
+ max-width:775px;padding:clamp(1.1rem,2.6vw,1.6rem) 0;margin:1rem auto 1.4rem;
+ font-size:1.03rem;line-height:1.85;
+}
+body[data-section=japanese] .lesson-head{
+ align-items:center;gap:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--jp-rule);
+}
+body[data-section=japanese] .lesson-head .step-no{color:#ccb496;font-size:1.9rem}
+body[data-section=japanese] .lesson-head h1{font-size:clamp(1.65rem,3.4vw,2.55rem);line-height:1.3}
+body[data-section=japanese] .lesson>p,body[data-section=japanese] .dialogue details p{color:#d1daec}
+body[data-section=japanese] .phrase-grid{
+ gap:0 18px;border-top:1px solid var(--jp-rule);margin:1.15rem 0 1.4rem
+}
+body[data-section=japanese] .phrase-grid>div{
+ border:0;border-bottom:1px solid var(--jp-rule);border-radius:0;background:none;padding:12px 3px;
+}
+body[data-section=japanese] .phrase-grid b{font-size:clamp(1.1rem,2.1vw,1.3rem);font-weight:500;color:#f0e7d9;line-height:1.75}
+body[data-section=japanese] .phrase-grid span{color:#b8c8df}
+body[data-section=japanese] .dialogue{
+ border:0;border-left:2px solid #d1b1838c;border-radius:0;
+ background:linear-gradient(105deg,#51425332,#243b5970,transparent);padding:1rem 1.2rem
+}
+body[data-section=japanese] .dialogue p:lang(ja){color:#edf0f5;font-size:1.21rem}
+body[data-section=japanese] .dialogue p:lang(ja) span{background:#354766;color:#e0c6a3}
+body[data-section=japanese] .dialogue summary,body[data-section=japanese] .reveal summary{color:#e6cb9f}
+body[data-section=japanese] .lesson .task{
+ border-left:1px solid #d2b28285;padding-left:1rem;color:#e2d5bf!important;
+}
+body[data-section=japanese] :is(.reveal,.jp-note){
+ border-radius:0;background:linear-gradient(90deg,#3443654d,#1a2c4933);border-color:#b4a3895e
+}
+body[data-section=japanese] :is(.sentence-map>div,.grammar-cards>div,.verb-matrix>section,.contrast-grid>div,.schedule-timeline>div,.schedule-readings>div){
+ background:linear-gradient(140deg,#263a5a8a,#1b2d4966);border-color:var(--jp-rule);border-radius:3px;
+}
+body[data-section=japanese] .kana-cell{
+ background:linear-gradient(140deg,#23375785,#15274685);border-color:#a2b8d13c;border-radius:3px;
+}
+body[data-section=japanese] .kana-cell b{font-family:"Noto Sans CJK JP","Noto Sans CJK SC",system-ui,sans-serif;color:#f1e9db;font-size:clamp(1.4rem,3vw,2rem)}
+body[data-section=japanese] .kana-cell small{color:#b9c9e0}
+body[data-section=japanese] .quiz,body[data-section=japanese] .schedule-drill{
+ background:linear-gradient(145deg,#21355280,#19294468);border-color:#99afce42;border-radius:4px;
+}
+body[data-section=japanese] .answers button{border-radius:4px}
+body[data-section=japanese] .answers button:not(.correct):not(.incorrect){background:#162945b8}
+body[data-section=japanese] :is(.kana-controls button,.quiz-controls button,.schedule-options button,.schedule-audio button,.schedule-audio select){border-radius:4px}
+body[data-section=japanese] .jp-pager:not(.jp-quiz-nav){max-width:775px}
+@media(max-width:670px){
+ body[data-section=japanese] .jp-home-hero{grid-template-columns:1fr;padding-top:1.3rem!important}
+ body[data-section=japanese] .jp-art{max-width:3.5rem}
+ body[data-section=japanese] .jp-directory-card{
+ grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:2px 10px;padding:13px 2px
+ }
+ body[data-section=japanese] .jp-directory-card .card-num{grid-row:1/4;font-size:1.1rem}
+ body[data-section=japanese] .jp-directory-card h3{grid-row:1;font-size:1.04rem}
+ body[data-section=japanese] .jp-directory-card .card-ja{grid-column:2;grid-row:2;font-size:.97rem}
+ body[data-section=japanese] .jp-directory-card p{grid-column:2;grid-row:3;font-size:.85rem}
+ body[data-section=japanese] .jp-directory-card .card-cta{grid-column:3;grid-row:1/4;font-size:.78rem}
+ body[data-section=japanese] .lesson-head{gap:.65rem}
+ body[data-section=japanese] .lesson-head .step-no{font-size:1.45rem}
+ body[data-section=japanese] .lesson-head h1{font-size:clamp(1.45rem,6vw,2.05rem)}
+ body[data-section=japanese] .jp-main>.lesson{font-size:1rem;line-height:1.8;padding:.85rem 0}
+ body[data-section=japanese] .phrase-grid{margin:.9rem 0 1rem}
+ body[data-section=japanese] .phrase-grid>div{padding:9px 2px}
+ body[data-section=japanese] .dialogue{padding:.9rem .8rem}
+ body[data-section=japanese] .dialogue p:lang(ja){font-size:1.1rem}
+}
+@media(max-width:355px){
+ body[data-section=japanese] .jp-directory-card{grid-template-columns:27px minmax(0,1fr)}
+ body[data-section=japanese] .jp-directory-card .card-cta{grid-column:2;grid-row:4}
+ body[data-section=japanese] .jp-directory-card .card-num{grid-row:1/5}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=japanese] *,body[data-section=japanese] *::before,body[data-section=japanese] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
