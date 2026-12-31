@@ -56,6 +56,14 @@ def edition(source,section,zh=False):
             raise ValueError('Unsafe closing style tag in Solar Atlas source')
         source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#091a37">',1)
         source=source.replace('</head>','<style id="solar-observatory-style">\n'+css+'\n</style></head>',1)
+    if section=='epoch':
+        # Only the historical register entrance, not chronicle or dossier readers.
+        css=(ROOT/'epoch/illuminated-home.css').read_text(encoding='utf-8').rstrip()
+        if '</style' in css.lower():
+            raise ValueError('Unsafe closing style tag in Epoch source')
+        source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#1e1d31">',1)
+        source=source.replace('<meta name="description" content="Victoria Epoch · Victoria Epoch | Victoria Epoch">','<meta name="description" content="Victoria Epoch · Light-year Space">',1)
+        source=source.replace('</head>','<style id="epoch-illuminated-style">\n'+css+'\n</style></head>',1)
     return source
 if __name__=='__main__':
     for section in ('learn','career'):

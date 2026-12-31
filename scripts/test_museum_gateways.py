@@ -28,7 +28,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome')
     OUT.mkdir(parents=True,exist_ok=True)
     scope=os.getenv('MUSEUM_SCOPE')
-    for host in (('universe',) if scope=='universe' else ROUTES):
+    for host in ((scope,) if scope in ('universe','epoch') else ROUTES):
         for lang in ('en','zh'):
             page = browser.new_page(locale='zh-CN',reduced_motion='reduce')
             errors=[]
@@ -52,14 +52,42 @@ with sync_playwright() as p:
                 assert page.locator('.atlas-quiet a[href="/universe/sources/"]').count()==1
                 assert page.locator('footer a[href="https://light-year.space/orrery/"]').count()==1
                 assert page.locator('.site-nav a').count()==6
-            widths=(320,360,390,430,768,820,1024,1440,1920) if host=='universe' else (320,390,820,1440)
+            if host=='epoch':
+                assert page.locator('#epoch-illuminated-style').text_content().strip()==(ROOT/'epoch/illuminated-home.css').read_text().strip()
+                assert page.title()=='Victoria Epoch · Light-year Space'
+                assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+                assert page.locator('.epoch-cover-image img').evaluate("i=>i.naturalWidth===1774 && i.naturalHeight===887 && getComputedStyle(i).animationName==='none' && i.src.includes('/home/art/victoria-epoch-cover.webp')")
+                era_paths=['revolution','restoration','nations','global-capital','great-war','fragile-peace']
+                assert page.locator('.epoch-era-tile').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/epoch/chronicle/{s}/' for s in era_paths]
+                assert page.locator('.epoch-era-tile>.eyebrow').all_text_contents()==['1789–1815','1815–1848','1848–1871','1871–1914','1914–1919','1919–1939']
+                assert page.locator('.epoch-hero-actions a').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/epoch/chronicle/','/epoch/dossiers/']
+                assert page.locator('.epoch-home-summary .stats strong').all_text_contents()==['6','66','11']
+                assert page.locator('.mast nav a').count()==5
+            widths=(320,360,390,430,768,820,1024,1440,1920) if host in ('universe','epoch') else (320,390,820,1440)
             for width in widths:
-                page.set_viewport_size({'width':width,'height':844 if host=='universe' and width<=430 else 900})
+                page.set_viewport_size({'width':width,'height':844 if host in ('universe','epoch') and width<=430 else 900})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(host,lang,width)
                 assert page.locator('h1').first.is_visible()
                 if host=='epoch':
                     assert page.locator('.epoch-era-tile>.eyebrow').first.is_visible()
                     assert page.locator('.epoch-era-tile>.eyebrow').count()==6
+                    assert page.locator('.epoch-cover-image img').evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-2)<.025 && getComputedStyle(i).objectFit==='contain'")
+                    assert page.locator('.epoch-cover-image figcaption').is_visible()
+                    assert page.locator('.epoch-directory').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length===1")
+                    first=page.locator('.epoch-era-tile').first.bounding_box()
+                    if width==390:
+                        assert first['y']+first['height']<=844,(width,lang,first,page.evaluate("['.mast','.epoch-gateway','.cover-identity','.epoch-cover-image','.cover-note','.epoch-hero-actions','#periods h2','#periods .root-lede'].map(s=>[s,document.querySelector(s).getBoundingClientRect().height])"))
+                    if width==1440:
+                        assert first['y']+first['height']<=900,(width,lang,first)
+                    if width in (390,820,1440):
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.screenshot(path=OUT/f'epoch-{width}-{lang}.png',animations='disabled')
+                        page.evaluate("window.scrollTo(0,document.querySelector('#periods').offsetTop)")
+                        page.screenshot(path=OUT/f'epoch-register-{width}-{lang}.png',animations='disabled')
+                        if width in (390,1440):
+                            page.locator('.epoch-home-summary .stats').scroll_into_view_if_needed()
+                            page.screenshot(path=OUT/f'epoch-reference-{width}-{lang}.png',animations='disabled')
+                        page.evaluate("window.scrollTo(0,0)")
                 if host=='universe':
                     assert page.locator('.atlas-cover img').evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-2)<.025 && getComputedStyle(i).objectFit==='contain'")
                     assert page.locator('.atlas-cover figcaption').is_visible()
@@ -81,7 +109,7 @@ with sync_playwright() as p:
                         assert first['y']+first['height']<=844,(width,lang,first)
                     if width<=520 and lang=='en':
                         assert page.locator('.site-nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,3]
-                elif width in (390,1440):
+                elif host!='epoch' and width in (390,1440):
                     page.screenshot(path=OUT/f'museum-{host}-{width}-{lang}.png',full_page=True,animations='disabled')
             if host=='journal':
                 page.locator('#blog-search').fill('plan')
@@ -123,6 +151,46 @@ with sync_playwright() as p:
                         assert page.locator('#mars-two').inner_text()!=old
                 page.goto(url)
                 page.locator('.atlas-quiet a').click()
+                assert page.url.endswith('/sources/') and page.locator('h1').is_visible()
+                assert not errors,errors
+            if host=='epoch':
+                page.goto(url+'?ref=review')
+                page.locator('#language').click()
+                other='zh' if lang=='en' else 'en'
+                assert page.url=='https://epoch.light-year.space/'+('zh/' if other=='zh' else '')+'?ref=review'
+                assert page.locator('html').get_attribute('lang').startswith(other)
+                page.reload()
+                assert page.locator('html').get_attribute('lang').startswith(other)
+                page.goto(url)
+                page.locator('.epoch-hero-actions .action').click()
+                assert page.url.endswith('/chronicle/')
+                assert page.locator('#epoch-illuminated-style').count()==0
+                assert page.locator('article.entry:visible').count()==66
+                page.locator('.era-btn[data-era="0"]').click()
+                assert page.locator('article.entry:visible').count()==4
+                page.locator('#region').select_option('france')
+                assert 0<page.locator('article.entry:visible').count()<=4
+                page.locator('#reset').click()
+                page.locator('#search').fill('Zollverein')
+                assert 0<page.locator('article.entry:visible').count()<66
+                assert page.locator('#e62').is_visible()
+                page.locator('#e62 .entry-open a').click()
+                assert page.url.endswith('/restoration/#e62') and page.locator('#e62').count()==1
+                assert page.locator('#e62 .references a').count()>0
+                page.goto(url)
+                page.locator('.epoch-hero-actions .epoch-secondary').click()
+                assert page.url.endswith('/dossiers/') and page.locator('h1').is_visible()
+                for era in era_paths:
+                    page.goto(url)
+                    page.locator(f'.epoch-era-tile[href="/epoch/chronicle/{era}/"]').click()
+                    assert page.url.endswith(f'/{era}/'),(era,page.url)
+                    assert page.locator('h1').is_visible() and page.locator('article.entry').count()>0
+                    assert page.locator('#epoch-illuminated-style').count()==0
+                page.goto(url)
+                page.locator('.epoch-home-summary a[href="/epoch/method/"]').click()
+                assert page.url.endswith('/method/') and page.locator('h1').is_visible()
+                page.goto(url)
+                page.locator('.epoch-home-summary a[href="/epoch/sources/"]').click()
                 assert page.url.endswith('/sources/') and page.locator('h1').is_visible()
                 assert not errors,errors
             print('Reviewed',host,lang,flush=True)
