@@ -69,16 +69,19 @@ with sync_playwright() as p:
                 assert page.locator('.mast nav a').count()==5
             if host=='learn':
                 assert page.locator('#learn-library-style').text_content().strip()==(ROOT/'learn/lamplit-library.css').read_text().strip()
-                assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
-                assert page.locator('.study-cover img').evaluate("i=>i.naturalWidth===718 && i.naturalHeight===356 && getComputedStyle(i).animationName==='none' && i.src.includes('/home/art/study.webp')")
-                course_paths=['non-life','japanese','english','excel','project-management','sql','python','power-bi']
+                assert page.locator('.library-landscape').evaluate("i=>i.naturalWidth===1672 && i.naturalHeight===941 && i.src.includes('/home/art/library-night.webp')")
+                assert page.locator('.library-landscape').evaluate("i=>getComputedStyle(i).objectFit==='cover' && getComputedStyle(i).position==='absolute'")
+                course_paths=['english','japanese','non-life','excel','sql','python','power-bi','project-management']
                 assert page.locator('.available-courses .course-link').evaluate_all("links=>links.map(a=>a.href)")==[f'https://learn.light-year.space/{s}/' for s in course_paths]
                 assert page.locator('.available-courses .course-card').count()==8
-                assert page.locator('#courses .count-label strong').inner_text()=='08'
+                assert page.locator('.library-shelf').count()==3
+                assert page.locator('.library-shelf[open]').count()==3
                 assert page.locator('.planned-grid .planned').count()==3
-                assert page.locator('.career-route-banner').count()==2
                 assert page.locator('.steps article').count()==4
                 assert page.locator('.rhythm li').count()==4
+                assert page.locator('.library-footer a').count()==0
+                assert page.locator('.library-footer').inner_text()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
+                assert page.locator('#reading-return').is_hidden()
             if host=='career':
                 assert page.locator('#career-compass-style').text_content().strip()==(ROOT/'career/compass-home.css').read_text().strip()
                 assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
@@ -110,37 +113,41 @@ with sync_playwright() as p:
                         page.screenshot(path=OUT/f'career-workbench-{width}-{lang}.png',animations='disabled')
                         page.evaluate("window.scrollTo(0,0)")
                 if host=='learn':
-                    assert page.locator('.study-cover img').evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-718/356)<.025 && getComputedStyle(i).objectFit==='contain'")
-                    assert page.locator('.study-cover figcaption').is_visible()
-                    if width<=430:
-                        assert page.locator('.available-courses .course-visual .visual-mark').evaluate_all("""marks=>marks.every(m=>{
-                            const r=document.createRange();r.selectNodeContents(m);
-                            const glyphs=[...r.getClientRects()],g=m.parentElement.getBoundingClientRect();
-                            return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
-                        })"""),(width,lang,'course visual mark wraps or overflows')
-                        if lang=='zh':
-                            assert page.locator('.available-courses .course-visual .status').evaluate_all("""marks=>marks.every(m=>{
-                                const r=document.createRange();r.selectNodeContents(m);
-                                const glyphs=[...r.getClientRects()],g=m.parentElement.getBoundingClientRect();
-                                return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
-                            })"""),(width,lang,'course status wraps or overflows')
-                    first=page.locator('.available-courses .course-card').first.bounding_box()
-                    if width==390:
-                        assert first['y']+first['height']<=844,(width,lang,first,page.evaluate("['.header','.hero','.hero-copy','.study-cover','#courses .section-head'].map(s=>[s,document.querySelector(s).getBoundingClientRect().height])"))
-                    if width==1440:
-                        assert first['y']+first['height']<=900,(width,lang,first)
+                    header=page.locator('.library-navwrap').bounding_box()
+                    logo=page.locator('.library-brand img').bounding_box()
+                    assert header['height']==(82 if width>1080 else 74 if width>760 else 66),(width,header)
+                    assert abs(logo['width']-(39 if width>850 else 34 if width>375 else 31))<.1
+                    expected_left=max(.078*width,(width-1250)/2) if width>1080 else (.06 if width>850 else .05 if width>760 else .056)*width
+                    assert abs(header['x']-expected_left)<2,(width,header['x'],expected_left)
+                    assert page.locator('#language').bounding_box()['height']==42
+                    assert page.locator('.library-hero .library-landscape').bounding_box()['width']==width
+                    assert page.locator('.available-courses .course-visual .visual-mark').evaluate_all("""marks=>marks.every(m=>{
+                        const r=document.createRange();r.selectNodeContents(m);
+                        const glyphs=[...r.getClientRects()],g=m.parentElement.getBoundingClientRect();
+                        return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
+                    })"""),(width,lang,'wrapped book spine')
+                    if width<=900:
+                        assert page.locator('#library-menu').is_visible() and page.locator('#library-nav').is_hidden()
+                        page.locator('#library-menu').press('Enter')
+                        assert page.locator('#library-nav').is_visible()
+                        assert page.locator('#library-menu').get_attribute('aria-expanded')=='true'
+                        page.keyboard.press('Escape')
+                        assert page.locator('#library-nav').is_hidden()
+                    else:
+                        assert page.locator('#library-nav').is_visible() and page.locator('#library-menu').is_hidden()
+                    first=page.locator('.library-shelf').first
+                    first.locator('summary').press('Enter')
+                    assert first.get_attribute('open') is None and first.locator('.course-link').first.is_hidden()
+                    first.locator('summary').press('Enter')
+                    assert first.get_attribute('open') is not None
+                    assert page.locator('.course-visual').first.evaluate("e=>getComputedStyle(e).transitionDuration==='0s'")
                     if width in (390,820,1440):
                         page.evaluate("window.scrollTo(0,0)")
                         page.screenshot(path=OUT/f'learn-{width}-{lang}.png',animations='disabled')
-                        page.evaluate("window.scrollTo(0,document.querySelector('#courses').offsetTop)")
+                        page.evaluate("window.scrollTo(0,document.querySelector('#courses').offsetTop - document.querySelector('.library-mast').offsetHeight)")
                         page.screenshot(path=OUT/f'learn-catalogue-{width}-{lang}.png',animations='disabled')
-                        if width in (390,1440):
-                            page.locator('#open-sql').scroll_into_view_if_needed()
-                            page.screenshot(path=OUT/f'learn-business-{width}-{lang}.png',animations='disabled')
-                            page.evaluate("window.scrollTo(0,document.querySelector('#roadmap').offsetTop)")
-                            page.screenshot(path=OUT/f'learn-roadmap-{width}-{lang}.png',animations='disabled')
-                            page.locator('#routine').scroll_into_view_if_needed()
-                            page.screenshot(path=OUT/f'learn-rhythm-{width}-{lang}.png',animations='disabled')
+                        page.locator('#open-sql').scroll_into_view_if_needed()
+                        page.screenshot(path=OUT/f'learn-business-{width}-{lang}.png',animations='disabled')
                         page.evaluate("window.scrollTo(0,0)")
                 if host=='epoch':
                     assert page.locator('.epoch-era-tile>.eyebrow').first.is_visible()
@@ -276,7 +283,7 @@ with sync_playwright() as p:
                 page.reload()
                 assert page.locator('html').get_attribute('lang').startswith(other)
                 page.goto(url)
-                page.locator('.hero a[href="#courses"]').click()
+                page.locator('.library-hero a[href="#courses"]').click()
                 assert page.url.endswith('#courses')
                 page.locator('#open-course').click()
                 assert page.url.endswith('/non-life/') and page.locator('h1').is_visible()
@@ -304,8 +311,45 @@ with sync_playwright() as p:
                 page.locator('#open-market-entry').click()
                 assert page.url.endswith('/market-entry/') and page.locator('h1').is_visible()
                 page.goto(url)
+                if page.locator('#library-menu').is_visible():page.locator('#library-menu').click()
                 page.locator('nav a[href="#routine"]').click()
-                assert page.url.endswith('#routine')
+                assert page.url.endswith('#routine') and page.locator('#routine').get_attribute('open') is not None
+                # Reading marker remembers one exact public route, no query or fragment.
+                page.goto('https://learn.light-year.space/excel/cleaning/?ref=private#content')
+                page.wait_for_function("localStorage.getItem('light-year.learn.last-route.v1') === '/excel/cleaning/'")
+                page.goto(url)
+                assert page.locator('#reading-return').is_visible()
+                assert page.locator('#reading-link').get_attribute('href')=='/excel/cleaning/'
+                page.locator('#language').click()
+                assert page.locator('#reading-link').get_attribute('href')=='/excel/cleaning/'
+                page.locator('#reading-link').click()
+                assert page.url.endswith('/excel/cleaning/')
+                # Each course uses one of the five existing public controllers.
+                for chapter in ['non-life/models/frequency/','japanese/lessons/greetings/','english/lessons/introduction/','sql/joins/','python/quality/','power-bi/measures/','project-management/control/','market-entry/macro/','career-roadmap/week-2/']:
+                    page.goto('https://learn.light-year.space/'+chapter)
+                    page.wait_for_function("path=>localStorage.getItem('light-year.learn.last-route.v1')===path",arg='/'+chapter)
+                page.goto(url)
+                assert page.locator('#reading-link').get_attribute('href')=='/career-roadmap/week-2/'
+                page.locator('#reading-clear').click()
+                assert page.locator('#reading-return').is_hidden()
+                assert page.evaluate("localStorage.getItem('light-year.learn.last-route.v1')") is None
+                page.evaluate("localStorage.setItem('light-year.learn.last-route.v1','https://example.org/private')")
+                page.reload()
+                assert page.locator('#reading-return').is_hidden()
+                page.evaluate("localStorage.removeItem('light-year.learn.last-route.v1')")
+                touch=browser.new_page(viewport={'width':390,'height':844},locale='zh-CN' if lang=='zh' else 'en-US',has_touch=True,reduced_motion='no-preference')
+                touch.route('**/*',serve)
+                touch.goto(url)
+                touch.locator('#library-menu').tap()
+                assert touch.locator('#library-nav').is_visible()
+                touch.locator('nav a[href="#courses"]').tap()
+                assert touch.locator('#library-nav').is_hidden()
+                touch.locator('.library-shelf').first.locator('summary').tap()
+                assert touch.locator('.library-shelf').first.get_attribute('open') is None
+                touch.locator('.library-shelf').first.locator('summary').tap()
+                touch.locator('#open-english').tap()
+                assert touch.url.endswith('/english/')
+                touch.close()
                 assert not errors,errors
             if host=='career':
                 page.goto(url+'?ref=review')

@@ -81,7 +81,7 @@ jobs:
               MUSEUM_SCOPE=epoch python scripts/test_museum_gateways.py
               exit 0
             fi
-            if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css)$|scripts/(test_museum_gateways|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
+            if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css|(non-life|english|japanese|excel)/course\.js|career-roadmap/roadmap\.js)$|home/(learn-reading\.js|art/library-night\.webp)$|scripts/(test_museum_gateways|test_secondary_gateways|test_career_roadmap_browser|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0
             fi

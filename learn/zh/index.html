@@ -9,433 +9,210 @@
 <link rel="stylesheet" href="/learn/portal.css">
 <script defer src="/learn/portal.js"></script>
 <link rel="stylesheet" href="/home/design.css">
-<link rel="canonical" href="https://learn.light-year.space/zh/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
-/* The Learning Library entrance: a quiet lamplit book catalogue.
-   Course pages, exercises, formula tools and progression controls retain
-   their existing independent styles and functionality. */
+<script defer src="/home/learn-reading.js"></script><link rel="canonical" href="https://learn.light-year.space/zh/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
+/* Private nocturnal library entrance; course documents retain their own style. */
 body[data-section="catalogue"][data-gateway="learn"] {
-  --bg:#0d1832; --surface:#14213b; --surface2:#192941;
-  --white:#f0e9de; --muted:#d1d6e2; --gold:#ddbf93; --mint:#d7bf9c; --line:#a6b5d13f;
-  --library-serif:var(--ly-display),Georgia,"Times New Roman",serif;
-  --library-cn:"Songti SC","Noto Serif CJK SC","SimSun",serif;
-  isolation:isolate; color:var(--white); color-scheme:dark;
-  background:
-    radial-gradient(ellipse at 87% 7%,#573a4b34,transparent 37rem),
-    radial-gradient(ellipse at 12% 35%,#23447345,transparent 47rem),
-    radial-gradient(ellipse at 88% 74%,#2947702e,transparent 46rem),
-    linear-gradient(154deg,#101a34 0%,#12203b 43%,#0d1b34 74%,#0d1830 100%);
-}
-body[data-section="catalogue"][data-gateway="learn"]::before {
-  position:fixed; inset:0; z-index:-1; pointer-events:none; content:"";
-  background:
-    radial-gradient(ellipse at 85% 11%,#cc926c20,transparent 39%),
-    radial-gradient(ellipse at 12% 66%,#567ba51c,transparent 49%),
-    repeating-linear-gradient(135deg,transparent 0 6px,#e0cdc005 6px 7px,transparent 7px 13px);
-  mask-image:linear-gradient(115deg,#000 0%,#0004 50%,#000 100%);
-}
-body[data-section="catalogue"][data-gateway="learn"] .shell {
-  width:min(1180px,calc(100% - clamp(34px,10vw,136px))); max-width:none;
-}
-body[data-section="catalogue"][data-gateway="learn"] .header {
-  padding-block:10px; border-color:#b5a78948; gap:15px;
-}
-body[data-section="catalogue"][data-gateway="learn"] .header .brand { color:#ece4d7; }
-body[data-section="catalogue"][data-gateway="learn"] .header .brand small { color:#d2b994; }
-body[data-section="catalogue"][data-gateway="learn"] .header nav {
-  gap:clamp(15px,3.2vw,38px); color:#d6d9e3;
-}
-body[data-section="catalogue"][data-gateway="learn"] .header nav a {
-  display:inline-flex; align-items:center; min-height:44px; padding:5px 0; font-size:.89rem;
-}
-body[data-section="catalogue"][data-gateway="learn"] .header nav a:hover {
-  color:#f0d6ac; text-decoration:underline; text-underline-offset:5px;
-}
-body[data-section="catalogue"][data-gateway="learn"] #language {
-  background:#13233d; color:#e7d2b2; border:1px solid #b4a28c58; border-radius:2px;
-  min-height:43px; min-width:43px;
-}
-/* The existing study painting is a full little print beside the invitation,
-   not a viewport-consuming billboard. Courses follow immediately. */
-body[data-section="catalogue"][data-gateway="learn"] .hero {
-  display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
-  gap:clamp(24px,4.2vw,59px); align-items:center; padding:22px 0 23px;
-  background:none; border-bottom:1px solid #bca68a65;
-}
-body[data-section="catalogue"][data-gateway="learn"] .hero-copy { min-width:0; }
-body[data-section="catalogue"][data-gateway="learn"] .hero .kicker { display:none; }
-body[data-section="catalogue"][data-gateway="learn"] .hero h1 {
-  color:#f0e4d3; font:400 clamp(3.1rem,5.2vw,4.85rem)/1.05 var(--library-serif);
-  letter-spacing:-.025em; margin:0 0 12px; max-width:none; text-wrap:balance;
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .hero h1 {
-  font:500 clamp(2.5rem,4.15vw,3.95rem)/1.3 var(--library-cn); letter-spacing:.055em;
-}
-body[data-section="catalogue"][data-gateway="learn"] .hero .intro {
-  color:#e0ddda; font-size:clamp(.96rem,1.2vw,1.08rem); line-height:1.65;
-  max-width:48ch; margin:0 0 14px;
-}
-body[data-section="catalogue"][data-gateway="learn"] :is(.hero .primary,.hero .secondary,.career-route-banner .primary,.career-route-banner .secondary) {
-  min-height:44px; color:#17243a; background:#d9c0a0; border:1px solid #d9c0a0; border-radius:2px;
-  padding:8px 13px; font-size:.85rem; line-height:1.3; font-weight:550; gap:6px; margin:0 8px 5px 0;
-}
-body[data-section="catalogue"][data-gateway="learn"] :is(.hero .secondary,.career-route-banner .secondary) {
-  background:none; color:#e4cfad; border-color:#bfa78980;
-}
-body[data-section="catalogue"][data-gateway="learn"] :is(.hero .primary,.career-route-banner .primary):hover { background:#f0d9b8; color:#17243a; }
-body[data-section="catalogue"][data-gateway="learn"] :is(.hero .secondary,.career-route-banner .secondary):hover { border-color:#e6c9a0; color:#fae6c7; }
-body[data-section="catalogue"][data-gateway="learn"] .study-cover {
-  min-width:0; overflow:visible; margin:0; padding:0; border:none; border-radius:0;
-  width:min(100%,455px); justify-self:end; background:none; box-shadow:none;
-}
-body[data-section="catalogue"][data-gateway="learn"] .study-cover img {
-  display:block; width:100%; height:auto; max-height:none; aspect-ratio:auto;
-  object-fit:contain; object-position:center; border:0; border-radius:0;
-  outline:1px solid #bfa88a4a; box-shadow:0 15px 35px #07122760,0 0 32px #c99b6920;
-}
-body[data-section="catalogue"][data-gateway="learn"] .study-cover figcaption {
-  display:flex; align-items:center; gap:8px; padding:7px 0 0; color:#d2c6b7;
-  font-size:.7rem; letter-spacing:.025em; background:none;
-}
-body[data-section="catalogue"][data-gateway="learn"] .cover-rule { background:#d0b087; width:22px; height:1px; }
-body[data-section="catalogue"][data-gateway="learn"] .section {
-  border:0; border-bottom:1px solid #bca68a49;
-  padding-block:clamp(26px,3.8vw,45px); scroll-margin-top:12px;
-}
-body[data-section="catalogue"][data-gateway="learn"] .section-head {
-  margin:0 0 17px; gap:14px;
-}
-body[data-section="catalogue"][data-gateway="learn"] .section-head .kicker { display:none; }
-body[data-section="catalogue"][data-gateway="learn"] .section :is(h2,.section-head h2) {
-  color:#f0e5d3; font:400 clamp(2.25rem,3.5vw,3.25rem)/1.13 var(--library-serif);
-  letter-spacing:-.012em; margin:0 0 7px;
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .section :is(h2,.section-head h2) {
-  font:500 clamp(1.75rem,2.7vw,2.4rem)/1.42 var(--library-cn); letter-spacing:.035em;
-}
-body[data-section="catalogue"][data-gateway="learn"] :is(.section-head,.routine) p:not(.kicker) {
-  color:#d1d7e1; font-size:.92rem; line-height:1.6; margin:0; max-width:74ch;
-}
-body[data-section="catalogue"][data-gateway="learn"] .section-head .count-label {
-  color:#d4c6b0; font-size:.72rem; font-variant-numeric:lining-nums tabular-nums; line-height:1.2;
-  text-align:right;
-}
-body[data-section="catalogue"][data-gateway="learn"] .section-head .count-label strong {
-  font:400 2.45rem/.95 var(--library-serif); color:#e4cda8; margin:0 0 4px;
-}
-/* Open library folios: the actuarial reference leads, the two language
-   volumes sit as a pair, then business courses form a compact serial shelf. */
-body[data-section="catalogue"][data-gateway="learn"] .available-courses {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(23px,4.4vw,53px);
-  border-top:1px solid #bca68a73; margin:0;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card {
-  display:grid; grid-template-columns:80px minmax(0,1fr); align-items:start;
-  gap:22px; min-width:0; padding:15px 0; border:0; border-bottom:1px solid #bca68a38;
-  border-radius:0; background:none; margin:0; overflow:visible;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child,
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:nth-child(n+4) { grid-column:1/-1; }
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child { padding-block:19px; }
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual {
-  background:none; color:#d1b899; border:0; border-right:1px solid #bca68a49; border-radius:0;
-  position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
-  height:auto; min-height:0; padding:7px 6px 10px 0; gap:5px; margin:0;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .visual-mark {
-  display:block; order:0; position:static; color:#dfc6a4; font:400 clamp(1.7rem,3.8vw,2.8rem)/1 var(--library-serif);
-  text-shadow:none; letter-spacing:-.028em; opacity:1;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .japanese-visual .visual-mark,
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .english-visual .visual-mark { color:#c5d5e6; }
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .status {
-  display:block; order:1; position:static; color:#cdd9c9; background:none; border:0; padding:0;
-  font:500 .62rem/1.25 var(--ly-sans),sans-serif; text-align:center; max-width:100%; border-radius:0;
-  overflow-wrap:normal;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual :is(.grid-pattern,.visual-caption) { display:none; }
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main {
-  min-width:0; padding:0; gap:0; display:grid; grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"tag" "title" "summary" "meta" "action"; align-items:start;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main,
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:nth-child(n+4) .course-main {
-  grid-template-columns:minmax(0,1fr) minmax(225px,.59fr);
-  grid-template-areas:"tag meta" "title meta" "summary action";
-  column-gap:clamp(18px,3vw,40px); row-gap:0;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-tag {
-  grid-area:tag; color:#c0cce0; font-size:.72rem; font-weight:500; margin:0 0 4px; letter-spacing:.035em;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main h3 {
-  grid-area:title; color:#ead7ba; font:400 clamp(1.55rem,2.5vw,2.2rem)/1.16 var(--library-serif);
-  margin:0 0 6px; text-wrap:pretty; letter-spacing:0;
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main h3 {
-  font:500 clamp(1.23rem,2.05vw,1.65rem)/1.4 var(--library-cn); letter-spacing:.02em;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main h3 {
-  font-size:clamp(1.83rem,3.1vw,2.65rem);
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main h3 {
-  font-size:clamp(1.4rem,2.4vw,1.9rem);
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main p:not(.course-tag) {
-  grid-area:summary; color:#d5dce8; font-size:.9rem; line-height:1.65; margin:0 0 4px; max-width:66ch;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .meta-list {
-  grid-area:meta; align-self:center; display:flex; flex-wrap:wrap; gap:3px 7px; margin:7px 0 3px;
-  color:#c7cbd6;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .meta-list span {
-  color:#c9cbd4; font-size:.74rem; line-height:1.48; border:none; border-radius:0;
-  padding:0; font-weight:400; background:none;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .meta-list span:not(:last-child)::after { color:#a98d6d; content:" ·"; }
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-link {
-  grid-area:action; align-self:start; justify-self:start; min-height:40px;
-  display:inline-flex; padding:5px 0; margin:3px 0 0; color:#e2c59b;
-  background:none; border:0; border-bottom:1px solid #c6af8866; border-radius:0;
-  font-size:.84rem; font-weight:500; gap:7px; max-width:100%; line-height:1.25;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-link:hover {
-  color:#fff0d2; background:none; border-bottom-color:#ead1ab;
-}
-body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:focus-within {
-  background:linear-gradient(90deg,transparent,#c5a57d0d 22%,transparent 90%);
-}
-body[data-section="catalogue"][data-gateway="learn"] .planned-head { margin:30px 0 13px; }
-body[data-section="catalogue"][data-gateway="learn"] .planned-head h3 {
-  color:#e4d7c3; font:400 1.7rem/1.3 var(--library-serif); margin:0 0 6px;
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .planned-head h3 { font:500 1.3rem/1.5 var(--library-cn); }
-body[data-section="catalogue"][data-gateway="learn"] .planned-grid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px;
-}
-body[data-section="catalogue"][data-gateway="learn"] .planned {
-  min-height:0; position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto;
-  gap:4px 10px; align-items:start; background:none; border:0; border-top:1px solid #bca68a45;
-  padding:11px 0; border-radius:0; overflow:visible;
-}
-body[data-section="catalogue"][data-gateway="learn"] .planned .plan-icon { display:none; }
-body[data-section="catalogue"][data-gateway="learn"] .planned .status {
-  color:#b9c5d8; background:none; position:static; grid-column:2; grid-row:1; padding:2px 4px;
-  border:0; border-bottom:1px solid #b5c5d94d; border-radius:0; font-weight:500;
-  font-size:.68rem; margin:0;
-}
-body[data-section="catalogue"][data-gateway="learn"] .planned h3 {
-  grid-column:1; grid-row:1; margin:0; color:#e1d0b8; font:400 1.35rem/1.35 var(--library-serif);
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .planned h3 { font:500 1.03rem/1.4 var(--library-cn); }
-body[data-section="catalogue"][data-gateway="learn"] .planned p { grid-column:1/-1; color:#cbd3e1; font-size:.84rem; line-height:1.6; margin:0; }
-body[data-section="catalogue"][data-gateway="learn"] .career-route-banner {
-  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:15px 20px; align-items:center;
-  padding:14px 0; margin:0; background:none; border:0; border-top:1px solid #bca68a52;
-  border-radius:0;
-}
-body[data-section="catalogue"][data-gateway="learn"] .career-route-banner .kicker {
-  color:#c4ae8f; font-size:.66rem; font-weight:500; letter-spacing:.105em; margin:0 0 4px;
-}
-body[data-section="catalogue"][data-gateway="learn"] .career-route-banner h3 {
-  color:#e6d4ba; font:400 clamp(1.55rem,2.35vw,2.05rem)/1.24 var(--library-serif); margin:0 0 5px;
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .career-route-banner h3 {
-  font:500 1.4rem/1.45 var(--library-cn); color:#e6d4ba;
-}
-body[data-section="catalogue"][data-gateway="learn"] .career-route-banner p:not(.kicker) {
-  color:#d0d6e2; font-size:.87rem; line-height:1.65; margin:0; max-width:76ch;
-}
-body[data-section="catalogue"][data-gateway="learn"] .career-route-banner :is(.primary,.secondary) {
-  justify-self:end; font-size:.82rem; margin:0; max-width:100%; text-align:center;
-}
-body[data-section="catalogue"][data-gateway="learn"] .steps {
-  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px 26px; margin:25px 0 0;
-  background:none; border:0; border-radius:0; overflow:visible;
-}
-body[data-section="catalogue"][data-gateway="learn"] .steps article {
-  display:flex; flex-direction:column; min-width:0; padding:11px 0 0;
-  border:0; border-top:1px solid #b9a48765; border-radius:0; background:none;
-}
-body[data-section="catalogue"][data-gateway="learn"] .steps .step-no {
-  color:#c6ac88; font:400 2rem/1 var(--library-serif);
-}
-body[data-section="catalogue"][data-gateway="learn"] .steps h3 {
-  color:#e8d5b9; font:400 1.46rem/1.25 var(--library-serif); margin:6px 0;
-}
-html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .steps h3 { font:500 1.15rem/1.4 var(--library-cn); }
-body[data-section="catalogue"][data-gateway="learn"] .steps p { color:#d1d6e2; font-size:.85rem; line-height:1.65; margin:0 0 8px; flex:1; }
-body[data-section="catalogue"][data-gateway="learn"] .steps .outcome {
-  color:#dbc4a2; font-size:.77rem; line-height:1.5; padding-top:8px; border-color:#bca68a38;
-}
-body[data-section="catalogue"][data-gateway="learn"] .steps .outcome b { color:#b9c8db; margin-bottom:4px; font-weight:500; }
-body[data-section="catalogue"][data-gateway="learn"] .routine {
-  grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); gap:clamp(20px,5vw,60px); align-items:start;
-}
-body[data-section="catalogue"][data-gateway="learn"] .routine .kicker {
-  display:none;
-}
-body[data-section="catalogue"][data-gateway="learn"] .rhythm {
-  display:grid; grid-template-columns:minmax(0,1fr); gap:0; border-top:1px solid #bca68a59;
-}
-body[data-section="catalogue"][data-gateway="learn"] .rhythm li {
-  display:grid; grid-template-columns:95px minmax(0,1fr); gap:12px; min-width:0;
-  background:none; border:0; border-bottom:1px solid #bca68a38; border-radius:0;
-  padding:9px 0; color:#d1d7e3; font-size:.86rem; align-items:center;
-}
-body[data-section="catalogue"][data-gateway="learn"] .rhythm strong {
-  color:#dec29c; font:400 1.55rem/1.1 var(--library-serif); font-variant-numeric:tabular-nums;
-}
-body[data-section="catalogue"][data-gateway="learn"] .rhythm small {
-  color:#b8c5d9; font:.68rem/1.2 var(--ly-sans),sans-serif;
-}
-body[data-section="catalogue"][data-gateway="learn"] .footer { border:0; color:#c4cddd; padding:20px 0 28px; }
-body[data-section="catalogue"][data-gateway="learn"] .footer a { color:#d9c2a3; }
-body[data-section="catalogue"][data-gateway="learn"] :focus-visible { outline:2px solid #e1caa7; outline-offset:4px; }
-@media(prefers-reduced-motion:no-preference){
-  body[data-section="catalogue"][data-gateway="learn"] .study-cover img { animation:library-print .5s ease-out both; }
-  body[data-section="catalogue"][data-gateway="learn"] :is(.course-link,.hero a,.career-route-banner a,.header nav a){transition:color .18s ease,border-color .18s ease,background .18s ease;}
-  @keyframes library-print {from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
-}
-@media(prefers-reduced-motion:reduce){
-  body[data-section="catalogue"][data-gateway="learn"] .study-cover img { animation:none; }
-}
-@media(max-width:940px){
-  body[data-section="catalogue"][data-gateway="learn"] .hero { gap:20px; padding-block:17px 20px; }
-  body[data-section="catalogue"][data-gateway="learn"] .hero h1 { font-size:clamp(2.8rem,5vw,4rem); }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card {
-    grid-template-columns:57px minmax(0,1fr); gap:15px;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main,
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:nth-child(n+4) .course-main {
-    grid-template-columns:minmax(0,1fr) minmax(185px,.6fr); column-gap:20px;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .planned-grid{gap:0 14px;}
-  body[data-section="catalogue"][data-gateway="learn"] .steps { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-}
-@media(max-width:700px){
-  body[data-section="catalogue"][data-gateway="learn"] {
-    background:
-      radial-gradient(ellipse at 90% 12%,#67465725,transparent 26rem),
-      radial-gradient(ellipse at 7% 58%,#294c7c32,transparent 30rem),
-      linear-gradient(157deg,#101a33,#11213c 51%,#0d1931);
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .shell { width:calc(100% - 34px); }
-  body[data-section="catalogue"][data-gateway="learn"] .header {
-    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; padding-block:6px 3px;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .header .brand { grid-area:1/1; font-size:1.3rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .header .brand img { width:29px;height:29px; }
-  body[data-section="catalogue"][data-gateway="learn"] .header #language { grid-area:1/2; min-width:39px;min-height:39px;padding:4px; }
-  body[data-section="catalogue"][data-gateway="learn"] .header nav {
-    grid-area:2/1/3/3; width:100%; justify-content:space-between; gap:0 10px; margin:0;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .header nav a { min-height:39px;font-size:.81rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .hero {
-    display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:14px 0 15px;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .hero h1 {
-    font-size:clamp(2.68rem,9vw,3.9rem); margin:0 0 7px;
-  }
-  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .hero h1 { font-size:clamp(2.08rem,7.6vw,3.3rem); }
-  body[data-section="catalogue"][data-gateway="learn"] .hero .intro { font-size:.86rem; line-height:1.53; margin:0 0 8px; }
-  body[data-section="catalogue"][data-gateway="learn"] .hero-copy :is(.primary,.secondary) {
-    padding:6px 10px; font-size:.77rem; min-height:42px; gap:3px; margin:0 4px 3px 0;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .study-cover { width:min(100%,330px); justify-self:center; }
-  body[data-section="catalogue"][data-gateway="learn"] .study-cover img { width:100%;height:auto;max-height:none;aspect-ratio:auto; }
-  body[data-section="catalogue"][data-gateway="learn"] .study-cover figcaption { font-size:.64rem; padding-top:5px; }
-  body[data-section="catalogue"][data-gateway="learn"] .section { padding-block:17px 22px; }
-  body[data-section="catalogue"][data-gateway="learn"] .section-head { margin-bottom:12px; }
-  body[data-section="catalogue"][data-gateway="learn"] .section :is(h2,.section-head h2) { font-size:1.9rem; margin:0 0 4px; }
-  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .section :is(h2,.section-head h2) { font-size:1.58rem; }
-  body[data-section="catalogue"][data-gateway="learn"] :is(.section-head,.routine) p:not(.kicker) { font-size:.83rem;line-height:1.5; }
-  body[data-section="catalogue"][data-gateway="learn"] .section-head .count-label { font-size:.65rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .section-head .count-label strong { font-size:1.95rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses { grid-template-columns:minmax(0,1fr); gap:0; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card {
-    grid-column:1; grid-template-columns:48px minmax(0,1fr); gap:7px; padding:12px 0;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child { padding-block:14px; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual {
-    padding:4px 3px 6px 0; gap:4px;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .visual-mark { font-size:1.25rem; white-space:nowrap; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .status { font-size:.53rem; line-height:1.2; }
-  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .status { white-space:nowrap; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main,
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:nth-child(n+4) .course-main {
-    grid-template-columns:minmax(0,1fr); grid-template-areas:"tag" "title" "summary" "meta" "action"; gap:0;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-tag { font-size:.66rem; margin-bottom:3px; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main h3 { font-size:1.47rem; margin-bottom:4px; }
-  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main h3 { font-size:1.16rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main h3 { font-size:1.6rem; }
-  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main h3 { font-size:1.25rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main p:not(.course-tag) { font-size:.83rem;line-height:1.55;margin:0 0 2px;}
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .meta-list { margin:4px 0 0; gap:2px 6px; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .meta-list span { font-size:.69rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-link { min-height:39px;font-size:.77rem; margin-top:2px; }
-  body[data-section="catalogue"][data-gateway="learn"] .planned-head { margin-top:22px; }
-  body[data-section="catalogue"][data-gateway="learn"] .planned-grid { grid-template-columns:minmax(0,1fr);gap:0; }
-  body[data-section="catalogue"][data-gateway="learn"] .career-route-banner { grid-template-columns:minmax(0,1fr);gap:7px; padding-block:12px; }
-  body[data-section="catalogue"][data-gateway="learn"] .career-route-banner h3 { font-size:1.42rem; }
-  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .career-route-banner h3 { font-size:1.19rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .career-route-banner p:not(.kicker) { font-size:.83rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .career-route-banner :is(.primary,.secondary) { justify-self:start;font-size:.77rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .steps { grid-template-columns:minmax(0,1fr);gap:0;margin-top:15px; }
-  body[data-section="catalogue"][data-gateway="learn"] .steps article {
-    display:grid; grid-template-columns:34px minmax(0,1fr); gap:3px 11px; padding:10px 0;
-  }
-  body[data-section="catalogue"][data-gateway="learn"] .steps .step-no { grid-column:1;grid-row:1/4;font-size:1.7rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .steps :is(h3,p,.outcome) { grid-column:2; margin:0; }
-  body[data-section="catalogue"][data-gateway="learn"] .steps h3 { font-size:1.37rem; }
-  body[data-section="catalogue"][data-gateway="learn"] .steps .outcome { padding-top:4px; }
-  body[data-section="catalogue"][data-gateway="learn"] .routine { grid-template-columns:minmax(0,1fr);gap:17px; }
-  body[data-section="catalogue"][data-gateway="learn"] .rhythm li { grid-template-columns:76px minmax(0,1fr);font-size:.81rem; }
-}
-@media(max-width:520px){
-  body[data-section="catalogue"][data-gateway="learn"] .study-cover { width:min(100%,245px); }
-}
+  --library-ink:#e9e9f0;--library-night:#0a1936;--gold:#d8b98c;--white:#eeeaf0;--muted:#c8d2e4;--line:#9db5d238;
+  --library-serif:var(--ly-display),Georgia,serif;--library-cn:"Noto Serif CJK SC","Songti SC",serif;
+  --library-gutter:max(7.8vw,(100vw - 1250px)/2);--library-bar:82px;
+  color:var(--library-ink);color-scheme:dark;isolation:isolate;
+  background:radial-gradient(ellipse at 8% 35%,#61588a24,transparent 45rem),
+    radial-gradient(ellipse at 92% 66%,#7662482b,transparent 45rem),linear-gradient(155deg,#0a1936 0%,#172745 55%,#0e1c36 100%);
+}
+body[data-section="catalogue"][data-gateway="learn"] .shell,
+body[data-section="catalogue"][data-gateway="learn"] .library-navwrap {width:calc(100% - 2 * var(--library-gutter));max-width:none;margin-inline:auto}
+body[data-section="catalogue"][data-gateway="learn"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border-bottom:1px solid #8faacb30;background:#071531ef;backdrop-filter:blur(18px)}
+body[data-section="catalogue"][data-gateway="learn"] .library-navwrap{height:var(--library-bar);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
+body[data-section="catalogue"][data-gateway="learn"] .library-brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;font:400 1.94rem/1 var(--library-serif);letter-spacing:-.045em;color:#f4f6ff;white-space:nowrap;-webkit-text-stroke:.35px}
+body[data-section="catalogue"][data-gateway="learn"] .library-brand img{width:39px;height:auto;margin-left:-3px}
+body[data-section="catalogue"][data-gateway="learn"] .library-mast nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,38px);padding:0;flex-wrap:nowrap}
+body[data-section="catalogue"][data-gateway="learn"] .library-mast nav a{font:500 .9rem/1.35 var(--ly-sans);letter-spacing:.005em;color:#d5dff3;min-height:44px;padding:10px 1px;display:flex;align-items:center;white-space:nowrap}
+body[data-section="catalogue"][data-gateway="learn"] .library-mast nav a:hover{color:#eace9d}
+body[data-section="catalogue"][data-gateway="learn"] .library-tools{display:flex;align-items:center;justify-self:end;gap:6px;margin-right:-7px}
+body[data-section="catalogue"][data-gateway="learn"] #language,body[data-section="catalogue"][data-gateway="learn"] #library-menu{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#f0f4ff;font-weight:500;font-size:.875rem;min-height:42px;height:42px;padding:0;gap:8px;border-radius:0}
+body[data-section="catalogue"][data-gateway="learn"] #language{min-width:78px;padding-right:6px}
+body[data-section="catalogue"][data-gateway="learn"] #language::before{content:"";display:inline-block;width:21px;height:21px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-section="catalogue"][data-gateway="learn"] #library-menu{display:none;width:42px}
+body[data-section="catalogue"][data-gateway="learn"] #library-menu svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+body[data-section="catalogue"][data-gateway="learn"] #main{margin:0;max-width:none}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero{position:relative;min-height:clamp(420px,36.5vw,595px);display:grid;align-items:center;isolation:isolate;overflow:hidden;background:#0a1936}
+body[data-section="catalogue"][data-gateway="learn"] .library-landscape{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 51%;display:block}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#071831bf 0%,#0a1a3a78 38%,transparent 72%),linear-gradient(to top,#0a1936 0%,#0a1936b8 5%,transparent 31%)}
+body[data-section="catalogue"][data-gateway="learn"] .library-hero-inner{position:relative;padding-block:clamp(42px,6vw,85px);display:flex;align-items:center}
+body[data-section="catalogue"][data-gateway="learn"] .hero-copy{width:min(100%,580px);margin:0}
+body[data-section="catalogue"][data-gateway="learn"] .hero-copy h1{font:400 clamp(3.5rem,6.5vw,6.15rem)/.98 var(--library-serif);letter-spacing:-.025em;color:#ead8b9;margin:0 0 16px;max-width:100%;text-wrap:balance;text-shadow:0 2px 22px #081428}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .hero-copy h1{font:500 clamp(2.65rem,5.6vw,4.7rem)/1.3 var(--library-cn);letter-spacing:.085em}
+body[data-section="catalogue"][data-gateway="learn"] .library-motto{font:400 clamp(1.06rem,1.7vw,1.42rem)/1.65 var(--library-serif);color:#e3e2e6;max-width:31ch;margin:0 0 23px;letter-spacing:.015em;text-shadow:0 2px 8px #05122a}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-motto{font:400 clamp(.97rem,1.4vw,1.16rem)/1.9 var(--library-cn);max-width:26ch;letter-spacing:.045em}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-hero,.library-priority,.library-evidence) a{display:inline-flex;align-items:center;min-height:44px;border-radius:2px;font-size:.88rem;font-weight:500;line-height:1.4;padding:9px 14px;margin:0}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-hero,.library-priority) .primary{background:#dbbf96;color:#14243a;border:1px solid #dbbf96}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-hero,.library-priority) .primary:hover{background:#ead4b1}
+body[data-section="catalogue"][data-gateway="learn"] .library-floor{padding:clamp(14px,2.5vw,32px) 0 clamp(38px,5vw,64px)}
+body[data-section="catalogue"][data-gateway="learn"] .reading-return[hidden]{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .reading-return{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0 16px;margin-bottom:14px;border-bottom:1px solid #a8bbd73f}
+body[data-section="catalogue"][data-gateway="learn"] .return-label{display:block;color:#b6c2d7;font-size:.74rem;letter-spacing:.045em}
+body[data-section="catalogue"][data-gateway="learn"] #reading-link{display:inline-flex;gap:6px;color:#e2c79f;font-size:.94rem;min-height:38px;align-items:center;max-width:100%;overflow-wrap:anywhere}
+body[data-section="catalogue"][data-gateway="learn"] #reading-clear{background:none;border:0;color:#b6c2d7;font-size:.76rem;min-height:44px;min-width:48px}
+body[data-section="catalogue"][data-gateway="learn"] .library-priority{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;border-bottom:1px solid #bfa37b70;padding:10px 0 24px;margin:0 0 28px}
+body[data-section="catalogue"][data-gateway="learn"] .priority-kicker{margin:0 0 4px;color:#d7b586;font-size:.69rem;letter-spacing:.13em}
+body[data-section="catalogue"][data-gateway="learn"] .library-priority h2{font:400 clamp(2rem,3.4vw,3rem)/1.18 var(--library-serif);margin:0 0 6px;color:#e4d4ba}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-priority h2{font:500 clamp(1.45rem,2.5vw,2.15rem)/1.45 var(--library-cn);letter-spacing:.035em}
+body[data-section="catalogue"][data-gateway="learn"] .library-priority p:not(.priority-kicker){margin:0;color:#c6cfdd;font-size:.94rem;line-height:1.7}
+body[data-section="catalogue"][data-gateway="learn"] .library-catalogue{scroll-margin-top:calc(var(--library-bar) + 12px)}
+body[data-section="catalogue"][data-gateway="learn"] .catalogue-heading{font:400 clamp(2.55rem,4.6vw,3.65rem)/1.13 var(--library-serif);color:#e9dec8;margin:0 0 18px}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .catalogue-heading{font:500 clamp(1.8rem,3vw,2.6rem)/1.4 var(--library-cn);letter-spacing:.08em}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses{display:grid;grid-template-columns:1.1fr .9fr;gap:18px 24px;margin:0;background:none;border:0}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf{--shelf-ink:#dcd9ec;--shelf-light:#bdb4db;--shelf-spine:#4b456f;--shelf-tint:#5144712b;min-width:0;border-block:1px solid #b4b9d34d;background:linear-gradient(125deg,var(--shelf-tint),#172a413d);padding:4px 15px 6px}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[data-shelf="disciplines"]{--shelf-ink:#dbe5f1;--shelf-light:#adcade;--shelf-spine:#344b6d;--shelf-tint:#365b8130}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[data-shelf="practice"]{--shelf-ink:#ead8bb;--shelf-light:#d3b68f;--shelf-spine:#6c5140;--shelf-tint:#71553629;grid-column:1/-1}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf summary{display:flex;align-items:center;gap:clamp(11px,2vw,19px);list-style:none;cursor:pointer;padding:10px 3px;min-height:64px;color:var(--shelf-ink)}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf summary::-webkit-details-marker{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-chapter{font:400 1.9rem/1 var(--library-serif);color:var(--shelf-light);min-width:1.2em;white-space:nowrap;text-align:center}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-title{flex:1;min-width:0}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-title h2{font:400 clamp(1.75rem,2.6vw,2.3rem)/1.16 var(--library-serif);margin:0;color:var(--shelf-ink)}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .shelf-title h2{font:500 clamp(1.35rem,2vw,1.75rem)/1.4 var(--library-cn);letter-spacing:.035em}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-subtitle{display:block;color:#c6cddd;font-size:.77rem;margin-top:2px}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-chevron{width:11px;height:11px;border-right:1px solid var(--shelf-light);border-bottom:1px solid var(--shelf-light);transform:rotate(45deg);flex:none;margin-right:8px;transition:transform .25s}
+body[data-section="catalogue"][data-gateway="learn"] .library-shelf[open] .shelf-chevron{transform:rotate(225deg)}
+body[data-section="catalogue"][data-gateway="learn"] .shelf-books{display:grid;grid-template-columns:1fr;gap:0;min-width:0;border-top:1px solid #a9afc43b}
+body[data-section="catalogue"][data-gateway="learn"] [data-shelf="practice"] .shelf-books{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card{display:block;min-width:0;border:0;border-bottom:1px solid #9fb4d02e;background:none;border-radius:0;padding:0;margin:0;overflow:visible;box-shadow:none}
+body[data-section="catalogue"][data-gateway="learn"] .course-card:last-child{border-bottom:0}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-link{display:grid;grid-template-columns:57px minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.8vw,18px);padding:10px 4px;min-height:78px;max-width:none;width:100%;margin:0;border:0;background:none;border-radius:0;color:var(--shelf-ink);font-weight:400;line-height:1.35}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual{position:relative;display:grid;place-items:center;height:58px;min-height:58px;width:57px;margin:0;overflow:hidden;border:1px solid #d4d2da49;border-radius:1px 3px 3px 1px;background:linear-gradient(90deg,#080f296e 0 8%,transparent 8% 12%,#e5e0f521 12% 14%,transparent 14% 88%,#070d1c3c 88%),linear-gradient(135deg,var(--shelf-spine),#152743);padding:0;box-shadow:2px 3px 6px #050b1e4d;transition:transform .27s,box-shadow .27s,filter .27s}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual::before,body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual::after{content:"";position:absolute;left:9px;right:5px;height:1px;background:var(--shelf-light);opacity:.5}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual::before{top:5px}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual::after{bottom:5px}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .visual-mark{display:block;position:static;color:var(--shelf-ink);font:500 1.4rem/1 var(--library-serif);white-space:nowrap;letter-spacing:0;opacity:1;text-shadow:none}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main{min-width:0;padding:0;display:block}
+body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main h3{font:400 clamp(1.28rem,2vw,1.72rem)/1.25 var(--library-serif);color:var(--shelf-ink);margin:0;overflow-wrap:normal}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-main h3{font:500 clamp(1.07rem,1.8vw,1.35rem)/1.45 var(--library-cn)}
+body[data-section="catalogue"][data-gateway="learn"] .book-note{display:block;color:#c6d0de;font-size:.78rem;line-height:1.5;margin-top:5px}
+body[data-section="catalogue"][data-gateway="learn"] .book-arrow{color:var(--shelf-light);font:400 1.25rem/1 var(--library-serif);transition:transform .25s}
+body[data-section="catalogue"][data-gateway="learn"] .course-link:is(:hover,:focus-visible) .course-visual{transform:translateY(-3px) rotate(-1.2deg);filter:brightness(1.12);box-shadow:3px 6px 12px #060f244f}
+body[data-section="catalogue"][data-gateway="learn"] .course-link:is(:hover,:focus-visible) .book-arrow{transform:translateX(4px)}
+body[data-section="catalogue"][data-gateway="learn"] .course-link:active .course-visual{transform:rotateY(-12deg) translateX(2px)}
+body[data-section="catalogue"][data-gateway="learn"] .library-evidence{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #bca78955;padding:18px 0 20px;margin:12px 0 0}
+body[data-section="catalogue"][data-gateway="learn"] .library-evidence h3{font:400 1.75rem/1.25 var(--library-serif);color:#e2d0b1;margin:0 0 5px}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-evidence h3{font:500 1.3rem/1.4 var(--library-cn)}
+body[data-section="catalogue"][data-gateway="learn"] .library-evidence p{font-size:.86rem;color:#c4d1e0;margin:0}
+body[data-section="catalogue"][data-gateway="learn"] .library-evidence .secondary{background:none;border:1px solid #c5ab8070;color:#e2c99f}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-planned,.library-rhythm){border-bottom:1px solid #9eafc449;padding:9px 0;scroll-margin-top:calc(var(--library-bar) + 12px)}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-planned,.library-rhythm)>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;color:#d8c6ab;font:400 1.2rem var(--library-serif);list-style:none}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-planned,.library-rhythm)>summary::before{content:"+";font:400 1.15rem var(--ly-sans)}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-planned,.library-rhythm)[open]>summary::before{content:"−"}
+body[data-section="catalogue"][data-gateway="learn"] :is(.library-planned,.library-rhythm)>summary::-webkit-details-marker{display:none}
+html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] :is(.library-planned,.library-rhythm)>summary{font:500 1.035rem var(--library-cn)}
+body[data-section="catalogue"][data-gateway="learn"] .library-planned>p{color:#c6d1de;font-size:.87rem}
+body[data-section="catalogue"][data-gateway="learn"] .planned-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body[data-section="catalogue"][data-gateway="learn"] .planned-grid .planned{display:block;background:none;border:0;border-top:1px solid #9fb2cb40;border-radius:0;padding:12px 0;min-height:0}
+body[data-section="catalogue"][data-gateway="learn"] .planned .plan-icon{display:none}
+body[data-section="catalogue"][data-gateway="learn"] .planned .status{position:static;display:block;color:#b8c6da;background:none;border:0;border-radius:0;padding:0;font-size:.7rem}
+body[data-section="catalogue"][data-gateway="learn"] .planned h3{color:#d8c6ab;font-weight:500;font-size:1.03rem;margin:4px 0}
+body[data-section="catalogue"][data-gateway="learn"] .planned p{color:#c3d0df;font-size:.86rem}
+body[data-section="catalogue"][data-gateway="learn"] .library-rhythm-body .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:14px 0}
+body[data-section="catalogue"][data-gateway="learn"] .library-rhythm-body .steps article{background:none;border:0;border-top:1px solid #a7b9d33b;border-radius:0;padding:10px 0;color:#ccd4df}
+body[data-section="catalogue"][data-gateway="learn"] .library-rhythm-body h2{font:400 1.6rem/1.4 var(--library-serif);color:#d8c6ab}
+body[data-section="catalogue"][data-gateway="learn"] .rhythm{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;list-style:none}
+body[data-section="catalogue"][data-gateway="learn"] .rhythm li{background:none;border:0;border-top:1px solid #9fabbd45;display:flex;align-items:center;gap:10px;color:#cbd5e4;padding:8px 0}
+body[data-section="catalogue"][data-gateway="learn"] .rhythm strong{color:#ddc6a3;white-space:nowrap}
+body[data-section="catalogue"][data-gateway="learn"] .library-footer{border-top:1px solid #9eb2cc38;padding:22px 0 30px;font-size:.85rem;color:#b9c5d5;display:flex;justify-content:center}
+body[data-section="catalogue"][data-gateway="learn"] :is(a,summary,button):focus-visible{outline:2px solid #e1d0a8;outline-offset:3px}
+@media(max-width:1080px){body[data-section="catalogue"][data-gateway="learn"]{--library-gutter:6vw;--library-bar:74px}}
+@media(max-width:850px){body[data-section="catalogue"][data-gateway="learn"]{--library-gutter:5vw}body[data-section="catalogue"][data-gateway="learn"] .library-brand{font-size:1.65rem;gap:6px}body[data-section="catalogue"][data-gateway="learn"] .library-brand img{width:34px}body[data-section="catalogue"][data-gateway="learn"] .library-tools{gap:1px}}
+@media(max-width:900px){
+ body[data-section="catalogue"][data-gateway="learn"] .library-navwrap{display:flex;justify-content:space-between}
+ body[data-section="catalogue"][data-gateway="learn"].library-enhanced #library-menu{display:inline-flex}
+ body[data-section="catalogue"][data-gateway="learn"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f5;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
+ body[data-section="catalogue"][data-gateway="learn"].library-enhanced .library-mast nav{display:none}
+ body[data-section="catalogue"][data-gateway="learn"].library-enhanced .library-mast.menu-open nav{display:flex}
+ body[data-section="catalogue"][data-gateway="learn"] .library-hero{min-height:430px}
+}
+@media(max-width:760px){
+ body[data-section="catalogue"][data-gateway="learn"]{--library-gutter:5.6vw;--library-bar:66px}
+ body[data-section="catalogue"][data-gateway="learn"] .library-tools{margin-right:-8px}
+ body[data-section="catalogue"][data-gateway="learn"] #language{min-width:51px;padding:0 5px;gap:5px}
+ body[data-section="catalogue"][data-gateway="learn"] #language::before{width:17px;height:19px}
+ body[data-section="catalogue"][data-gateway="learn"] #library-menu{width:37px}
+ body[data-section="catalogue"][data-gateway="learn"] #library-menu svg{width:19px;height:19px}
+ body[data-section="catalogue"][data-gateway="learn"] .available-courses{grid-template-columns:1fr;gap:14px}
+ body[data-section="catalogue"][data-gateway="learn"] [data-shelf="practice"] .shelf-books{grid-template-columns:1fr}
+ body[data-section="catalogue"][data-gateway="learn"] .library-shelf{padding-inline:11px}
+ body[data-section="catalogue"][data-gateway="learn"] .library-hero{min-height:390px}
+ body[data-section="catalogue"][data-gateway="learn"] .library-landscape{object-position:66% center}
+ body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{background:linear-gradient(90deg,#06162fa9 0%,#0a1a3a60 42%,transparent 90%),linear-gradient(to top,#0a1936,#0a1936a3 8%,transparent 32%)}
+ body[data-section="catalogue"][data-gateway="learn"] .hero-copy h1{font-size:clamp(2.65rem,8vw,3.8rem);max-width:9ch;margin-bottom:13px}
+ html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .hero-copy h1{font-size:clamp(2.15rem,7vw,3.4rem)}
+ body[data-section="catalogue"][data-gateway="learn"] .library-motto{max-width:23ch}
+ html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .library-motto{max-width:19ch}
+ body[data-section="catalogue"][data-gateway="learn"] .library-priority{grid-template-columns:1fr;gap:11px;padding-bottom:17px;margin-bottom:22px}
+ body[data-section="catalogue"][data-gateway="learn"] .library-priority a{justify-self:start}
+ body[data-section="catalogue"][data-gateway="learn"] .library-evidence{align-items:flex-start;flex-direction:column}
+ body[data-section="catalogue"][data-gateway="learn"] .library-rhythm-body .steps,body[data-section="catalogue"][data-gateway="learn"] .rhythm,body[data-section="catalogue"][data-gateway="learn"] .planned-grid{grid-template-columns:1fr}
+}
+@media(max-width:375px){
+ body[data-section="catalogue"][data-gateway="learn"] .library-brand{font-size:1.48rem}
+ body[data-section="catalogue"][data-gateway="learn"] .library-brand img{width:31px}
+ body[data-section="catalogue"][data-gateway="learn"] #language{min-width:43px;padding:0 3px}
+ body[data-section="catalogue"][data-gateway="learn"] #language::before{display:none}
+ body[data-section="catalogue"][data-gateway="learn"] #library-menu{width:34px}
+ body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-link{grid-template-columns:47px minmax(0,1fr) auto;gap:9px}
+ body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual{width:47px;height:53px;min-height:53px}
+ body[data-section="catalogue"][data-gateway="learn"] .available-courses .visual-mark{font-size:1.15rem}
+}
+@media(prefers-reduced-motion:reduce){body[data-section="catalogue"][data-gateway="learn"] *,body[data-section="catalogue"][data-gateway="learn"] *::before,body[data-section="catalogue"][data-gateway="learn"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body data-section="catalogue" data-gateway="learn">
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">跳到内容</a>
-<header class="header shell ly-mast"><a class="brand ly-brand" href="https://www.light-year.space/zh/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Learning navigation"><a href="#courses" data-en="Courses" data-zh="课程">课程</a><a href="/learn/career-roadmap/" data-en="Roadmap" data-zh="学习路线">学习路线</a><a href="#routine" data-en="Study rhythm" data-zh="学习方法">学习方法</a></nav><button id="language" aria-label="Switch to English" type="button">EN</button></header>
-<main class="shell" id="main">
-<section class="hero">
-<div class="hero-copy"><p class="kicker">LIGHT-YEAR / LEARNING LIBRARY</p><h1 data-en="The learning library" data-zh="学习空间">学习空间</h1><p class="intro" data-en="Learn at your own pace. Understand, practise, and create something of your own." data-zh="每天向前一点点。先理解，再实践，最后把知识变成自己的能力。从基础学习，到独立创造。">每天向前一点点。先理解，再实践，最后把知识变成自己的能力。从基础学习，到独立创造。</p><a class="primary" href="#courses"><span data-en="Browse courses" data-zh="浏览课程">浏览课程</span> ↓</a><a class="secondary" href="/learn/career-roadmap/" id="open-career-roadmap"><span data-en="Four-week career pathway" data-zh="四周求职技能路线">四周求职技能路线</span> ↗</a></div>
-<figure class="study-cover"><img src="/home/art/study.webp" width="718" height="356" alt=""><figcaption><span class="cover-rule" aria-hidden="true"></span><span data-en="A room for curious minds" data-zh="星空下的书房">星空下的书房</span></figcaption></figure>
+<header class="header library-mast"><div class="library-navwrap">
+<a class="brand library-brand" href="https://www.light-year.space/zh/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
+<nav id="library-nav" aria-label="Learning navigation"><a href="#courses" data-en="Courses" data-zh="课程">课程</a><a href="/learn/career-roadmap/" data-en="Roadmap" data-zh="学习路线">学习路线</a><a href="#routine" data-en="Study rhythm" data-zh="学习方法">学习方法</a></nav>
+<div class="library-tools"><button id="language" aria-label="Switch to English" type="button">EN</button><button id="library-menu" type="button" aria-controls="library-nav" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="library-hero">
+<img class="library-landscape" src="/home/art/library-night.webp" width="1672" height="941" alt="" decoding="async" fetchpriority="high">
+<div class="shell library-hero-inner">
+<div class="hero-copy"><h1 data-en="The learning library" data-zh="学习空间">学习空间</h1><p class="library-motto" data-en="In a boundless world, slowly discovering all that I do not yet know." data-zh="在无尽的世界里，逐渐理解自己所不知的一切。">在无尽的世界里，逐渐理解自己所不知的一切。</p>
+<a class="primary library-browse" href="#courses" data-en="Browse the shelves ↓" data-zh="浏览藏书 ↓">浏览藏书 ↓</a>
+</div></div>
 </section>
-<section class="section" id="courses" aria-labelledby="courses-heading">
-<div class="section-head"><div><p class="kicker">01 / COURSE CATALOGUE</p><h2 id="courses-heading" data-en="Choose a course" data-zh="课程目录">课程目录</h2><p data-en="Eight open courses with independent lessons and practice." data-zh="八门已开放课程，各有独立教材与练习。更多学习方向列在下方路线图。">八门已开放课程，各有独立教材与练习。更多学习方向列在下方路线图。</p></div><div class="count-label"><strong>08</strong><span data-en="courses available" data-zh="门已开放">门已开放</span></div></div>
-<div class="available-courses"><article class="featured course-card" data-status="available"><div class="course-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark">∑</span><span class="visual-caption">ACTUARIAL SCIENCE / 01</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Quantitative studies · Course 01" data-zh="数量学科 · 课程 01">数量学科 · 课程 01</p><h3 data-en="Non-life actuarial science" data-zh="非寿险精算学">非寿险精算学</h3><p data-en="Study claim frequency, severity, aggregate models, statistical inference, insurance pricing and credibility through bilingual notes, exercises and working calculators." data-zh="从损失次数、损失程度、总损失模型到统计推断、费率厘定与信度理论，配合双语知识体系、练习与计算工具开展系统复习。">从损失次数、损失程度、总损失模型到统计推断、费率厘定与信度理论，配合双语知识体系、练习与计算工具开展系统复习。</p><div class="meta-list"><span data-en="Formula library" data-zh="公式库">公式库</span><span data-en="36 worked exercises" data-zh="36 道逐步详解题">36 道逐步详解题</span><span data-en="6 visual demos" data-zh="6 个交互图解">6 个交互图解</span><span data-en="3 calculators" data-zh="3 个计算器">3 个计算器</span><span data-en="Local progress" data-zh="本机进度">本机进度</span></div><a class="primary course-link" id="open-course" href="https://learn.light-year.space/non-life/" data-course-link><span data-en="Open course" data-zh="进入课程">进入课程</span> →</a></div></article>
-<article class="featured course-card japanese-feature" data-status="available"><div class="course-visual japanese-visual"><span class="status ready" data-en="Starter now available" data-zh="入门已开放">入门已开放</span><span class="visual-mark" lang="ja">あ</span><span class="visual-caption">JAPANESE / 02</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Languages · Course 02" data-zh="语言 · 课程 02">语言 · 课程 02</p><h3 data-en="Japanese foundations" data-zh="日语入门">日语入门</h3><p data-en="Review kana and timing, then work through six independent lessons on conversation, grammar and daily schedules. Two separate practice rooms and a gradual path toward JLPT N1." data-zh="复习假名与音拍，独立学习六节会话、语法和日程小课。两个练习室与逐级走向 JLPT N1 的路线。">复习假名与音拍，独立学习六节会话、语法和日程小课。两个练习室与逐级走向 JLPT N1 的路线。</p><div class="meta-list"><span data-en="Kana chart" data-zh="假名表">假名表</span><span data-en="6 starter lessons" data-zh="6 节入门课">6 节入门课</span><span data-en="20 + 6 practice prompts" data-zh="20 + 6 道练习题">20 + 6 道练习题</span><span data-en="Chinese / English explanations" data-zh="中英释义">中英释义</span></div><a class="primary course-link" id="open-japanese" href="https://learn.light-year.space/japanese/" data-japanese-link><span data-en="Open Japanese course" data-zh="进入日语课程">进入日语课程</span> →</a></div></article>
-<article class="featured course-card english-feature" data-status="available"><div class="course-visual english-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark" lang="en">Aa</span><span class="visual-caption">ENGLISH / 03</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Languages · Course 03" data-zh="语言 · 课程 03">语言 · 课程 03</p><h3 data-en="English in practice" data-zh="自然英语">自然英语</h3><p data-en="Move beyond textbook sentences into everyday discussions, evidence-based opinions, project updates and data briefings. Learn reusable patterns, speak independently and compare your answer with a model." data-zh="从课本句子走进真实对话、基于证据的观点、职场汇报与数据表达。掌握可迁移的表达，独立开口后再对比示范。">从课本句子走进真实对话、基于证据的观点、职场汇报与数据表达。掌握可迁移的表达，独立开口后再对比示范。</p><div class="meta-list"><span data-en="4 communication lessons" data-zh="4 节沟通课">4 节沟通课</span><span data-en="12 original questions" data-zh="12 道原创题">12 道原创题</span><span data-en="Speaking prompts" data-zh="口语任务">口语任务</span><span data-en="Official exam resources" data-zh="考试官方资源">考试官方资源</span></div><a class="primary course-link" id="open-english" href="https://learn.light-year.space/english/" data-english-link><span data-en="Open English course" data-zh="进入英语课程">进入英语课程</span> →</a></div></article>
-<article class="featured course-card excel-feature" data-status="available"><div class="course-visual excel-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark" aria-hidden="true">▦</span><span class="visual-caption">BUSINESS EXCEL / 04</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Business skills · Course 04" data-zh="商业技能 · 课程 04">商业技能 · 课程 04</p><h3 data-en="Excel for commercial analysis" data-zh="商业分析 Excel">商业分析 Excel</h3><p data-en="A practical overseas trading case. Import original data, resolve duplicate orders and missing costs, use lookups and SUMIFS, then reconcile a PivotTable and write an analytical brief." data-zh="从虚构海外经营订单出发，自己导入、清洗数据、匹配成本、用 SUMIFS 和透视表汇总并撰写经营简报。">从虚构海外经营订单出发，自己导入、清洗数据、匹配成本、用 SUMIFS 和透视表汇总并撰写经营简报。</p><div class="meta-list"><span data-en="2 worked lessons" data-zh="2 节实战课">2 节实战课</span><span data-en="2 data files" data-zh="2 份练习数据">2 份练习数据</span><span data-en="Step-by-step answers" data-zh="逐步解答">逐步解答</span></div><a class="primary course-link" id="open-excel" href="https://learn.light-year.space/excel/" data-excel-link><span data-en="Open Excel course" data-zh="进入 Excel 课程">进入 Excel 课程</span> →</a></div></article>
-<article class="featured course-card pm-feature" data-status="available"><div class="course-visual pm-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark" aria-hidden="true">▤</span><span class="visual-caption">PROJECT DELIVERY / 05</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Business skills · Course 05" data-zh="商业技能 · 课程 05">商业技能 · 课程 05</p><h3 data-en="Managing an overseas rollout" data-zh="海外项目管理实战">海外项目管理实战</h3><p data-en="Plan a fictional equipment rollout from scope, WBS and responsibilities to a Gantt chart, budget, risk register and recovery decision." data-zh="从虚构海外设备交付项目出发，学习范围、WBS、RACI、甘特图、关键路径、预算风险以及纠偏决策。">从虚构海外设备交付项目出发，学习范围、WBS、RACI、甘特图、关键路径、预算风险以及纠偏决策。</p><div class="meta-list"><span data-en="2 worked lessons" data-zh="2 节实战课">2 节实战课</span><span data-en="4 practice CSVs" data-zh="4 份练习数据">4 份练习数据</span><span data-en="Interactive scenario" data-zh="交互决策台">交互决策台</span></div><a class="primary course-link" id="open-pm" href="https://learn.light-year.space/project-management/" data-pm-link><span data-en="Open project delivery course" data-zh="进入项目管理课">进入项目管理课</span> →</a></div></article>
-<article class="featured course-card sql-feature" data-status="available"><div class="course-visual sql-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark" aria-hidden="true">SQL</span><span class="visual-caption">BUSINESS SQL / 06</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Business skills · Course 06" data-zh="商业技能 · 课程 06">商业技能 · 课程 06</p><h3 data-en="SQL for business analysis" data-zh="SQL 经营分析实战">SQL 经营分析实战</h3><p data-en="Build a real SQLite workflow using the rollout data: filters, joins, aggregation, CTEs, window functions and reconciled reporting." data-zh="用项目交付数据建立真实 SQLite 练习环境，掌握筛选、关联、聚合、CTE、窗口函数和经营对账。">用项目交付数据建立真实 SQLite 练习环境，掌握筛选、关联、聚合、CTE、窗口函数和经营对账。</p><div class="meta-list"><span data-en="3 worked lessons" data-zh="3 节实战课">3 节实战课</span><span data-en="16 verified queries" data-zh="16 条已核查询">16 条已核查询</span><span data-en="Local practice runner" data-zh="本地练习器">本地练习器</span></div><a class="primary course-link" id="open-sql" href="https://learn.light-year.space/sql/" data-sql-link><span data-en="Open SQL course" data-zh="进入 SQL 课程">进入 SQL 课程</span> →</a></div></article>
-<article class="featured course-card python-feature" data-status="available"><div class="course-visual python-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark" aria-hidden="true">Py</span><span class="visual-caption">BUSINESS PYTHON / 07</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Business skills · Course 07" data-zh="商业技能 · 课程 07">商业技能 · 课程 07</p><h3 data-en="Python for business analysis" data-zh="Python 经营分析实战">Python 经营分析实战</h3><p data-en="Progress from Python foundations to pandas cleaning, groupby, validated joins, Matplotlib reporting and exact reconciliation with the existing SQL case." data-zh="从 Python 基础走向 pandas 清洗、分组、验证关联、Matplotlib 图表与现有 SQL 案例逐行对账。">从 Python 基础走向 pandas 清洗、分组、验证关联、Matplotlib 图表与现有 SQL 案例逐行对账。</p><div class="meta-list"><span data-en="3 practical lessons" data-zh="3 节实战课">3 节实战课</span><span data-en="7 worked exercises" data-zh="7 道逐步练习">7 道逐步练习</span><span data-en="Runnable practice pack" data-zh="可运行实践包">可运行实践包</span></div><a class="primary course-link" id="open-python" href="https://learn.light-year.space/python/" data-python-link><span data-en="Open Python course" data-zh="进入 Python 课程">进入 Python 课程</span> →</a></div></article>
-<article class="featured course-card python-feature" data-status="available"><div class="course-visual python-visual"><span class="status ready" data-en="Available now" data-zh="已开放">已开放</span><span class="visual-mark" aria-hidden="true">BI</span><span class="visual-caption">BUSINESS INTELLIGENCE / 08</span><div class="grid-pattern"></div></div><div class="course-main"><p class="course-tag" data-en="Business skills · Course 08" data-zh="商业技能 · 课程 08">商业技能 · 课程 08</p><h3 data-en="Power BI for business analysis" data-zh="Power BI 经营分析实战">Power BI 经营分析实战</h3><p data-en="Translate the delivery case into a simple data model, DAX measures and a risk dashboard. Reconcile filters before you present your own report." data-zh="沿用交付案例，掌握数据模型、DAX 度量值和风险看板，先核对筛选和数字，再制作自己的报告。">沿用交付案例，掌握数据模型、DAX 度量值和风险看板，先核对筛选和数字，再制作自己的报告。</p><div class="meta-list"><span data-en="3 independent lessons" data-zh="3 节独立课程">3 节独立课程</span><span data-en="8 DAX measures" data-zh="8 个 DAX 度量值">8 个 DAX 度量值</span><span data-en="Interactive risk dashboard" data-zh="互动风险看板">互动风险看板</span></div><a class="primary course-link" id="open-powerbi" href="https://learn.light-year.space/power-bi/" data-powerbi-link><span data-en="Open Power BI course" data-zh="进入 Power BI 课程">进入 Power BI 课程</span> →</a></div></article>
-</div><div class="section-head planned-head"><div><h3 data-en="Planned learning areas" data-zh="未来建设方向">未来建设方向</h3><p data-en="Topics and sequence are indicative; these are plans, with no published course content yet." data-zh="仅为计划中的主题和顺序，尚未发布正式课程内容。">仅为计划中的主题和顺序，尚未发布正式课程内容。</p></div></div>
-<div class="planned-grid">
+<div class="shell library-floor">
+<section id="reading-return" class="reading-return" hidden aria-live="polite"><div><span class="return-label" data-en="Continue reading" data-zh="继续阅读">继续阅读</span><a id="reading-link" href="#courses"><span id="reading-name"></span><span aria-hidden="true"> →</span></a></div><button type="button" id="reading-clear"><span data-en="Forget" data-zh="清除">清除</span></button></section>
+<section class="library-priority" id="roadmap" aria-labelledby="roadmap-heading">
+<div class="priority-copy"><p class="priority-kicker" data-en="YOUR READING PATH" data-zh="学习路线">学习路线</p><h2 id="roadmap-heading" data-en="Four weeks towards commercial competence" data-zh="四周求职技能路线">四周求职技能路线</h2><p data-en="Excel, SQL, Python and Power BI — from study to independent practice." data-zh="Excel、SQL、Python 与 Power BI，从学习走向独立实战。">Excel、SQL、Python 与 Power BI，从学习走向独立实战。</p></div>
+<a class="primary" href="/learn/career-roadmap/" id="open-career-roadmap" data-en="Open the four-week pathway →" data-zh="打开四周学习路线 →">打开四周学习路线 →</a>
+</section>
+<section class="library-catalogue" id="courses" aria-labelledby="courses-heading">
+<h2 id="courses-heading" class="catalogue-heading" data-en="The shelves" data-zh="图书目录">图书目录</h2>
+<div class="available-courses">
+<details class="library-shelf" data-shelf="languages" open><summary><span class="shelf-chapter">I</span><span class="shelf-title"><h2 data-en="Languages" data-zh="语言">语言</h2><span class="shelf-subtitle" data-en="Speak and understand" data-zh="理解与表达">理解与表达</span></span><span class="shelf-chevron" aria-hidden="true"></span></summary><div class="shelf-books"><article class="featured course-card" data-status="available"><a class="course-link" id="open-english" href="https://learn.light-year.space/english/" data-english-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">Aa</span></span><div class="course-main"><h3 data-en="English in practice" data-zh="自然英语">自然英语</h3><span class="book-note" data-en="Conversation and workplace communication" data-zh="对话与职场表达">对话与职场表达</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-japanese" href="https://learn.light-year.space/japanese/" data-japanese-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">あ</span></span><div class="course-main"><h3 data-en="Japanese foundations" data-zh="日语入门">日语入门</h3><span class="book-note" data-en="Kana, grammar and conversation" data-zh="假名、语法与会话">假名、语法与会话</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article></div></details>
+<details class="library-shelf" data-shelf="disciplines" open><summary><span class="shelf-chapter">II</span><span class="shelf-title"><h2 data-en="Disciplines" data-zh="学科">学科</h2><span class="shelf-subtitle" data-en="Study a field in depth" data-zh="系统学习">系统学习</span></span><span class="shelf-chevron" aria-hidden="true"></span></summary><div class="shelf-books"><article class="featured course-card" data-status="available"><a class="course-link" id="open-course" href="https://learn.light-year.space/non-life/" data-course-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">∑</span></span><div class="course-main"><h3 data-en="Non-life actuarial science" data-zh="非寿险精算学">非寿险精算学</h3><span class="book-note" data-en="Claim models, inference and insurance pricing" data-zh="损失模型、统计推断与费率厘定">损失模型、统计推断与费率厘定</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article></div></details>
+<details class="library-shelf" data-shelf="practice" open><summary><span class="shelf-chapter">III</span><span class="shelf-title"><h2 data-en="Practical skills" data-zh="实践技能">实践技能</h2><span class="shelf-subtitle" data-en="Build and apply" data-zh="动手与应用">动手与应用</span></span><span class="shelf-chevron" aria-hidden="true"></span></summary><div class="shelf-books"><article class="featured course-card" data-status="available"><a class="course-link" id="open-excel" href="https://learn.light-year.space/excel/" data-excel-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">▦</span></span><div class="course-main"><h3 data-en="Excel for commercial analysis" data-zh="商业分析 Excel">商业分析 Excel</h3><span class="book-note" data-en="Spreadsheets and commercial analysis" data-zh="表格与经营分析">表格与经营分析</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-sql" href="https://learn.light-year.space/sql/" data-sql-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">SQL</span></span><div class="course-main"><h3 data-en="SQL for business analysis" data-zh="SQL 经营分析实战">SQL 经营分析实战</h3><span class="book-note" data-en="Querying and reconciling data" data-zh="数据查询与对账">数据查询与对账</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-python" href="https://learn.light-year.space/python/" data-python-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">Py</span></span><div class="course-main"><h3 data-en="Python for business analysis" data-zh="Python 经营分析实战">Python 经营分析实战</h3><span class="book-note" data-en="Reproducible analytical workflows" data-zh="可复现的分析流程">可复现的分析流程</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-powerbi" href="https://learn.light-year.space/power-bi/" data-powerbi-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">BI</span></span><div class="course-main"><h3 data-en="Power BI for business analysis" data-zh="Power BI 经营分析实战">Power BI 经营分析实战</h3><span class="book-note" data-en="Data models, DAX and reports" data-zh="数据模型、DAX 与报告">数据模型、DAX 与报告</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article>
+<article class="featured course-card" data-status="available"><a class="course-link" id="open-pm" href="https://learn.light-year.space/project-management/" data-pm-link><span class="course-visual" aria-hidden="true"><span class="visual-mark">▤</span></span><div class="course-main"><h3 data-en="Managing an overseas rollout" data-zh="海外项目管理实战">海外项目管理实战</h3><span class="book-note" data-en="Planning, delivery and risk" data-zh="计划、交付与风险">计划、交付与风险</span></div><span class="book-arrow" aria-hidden="true">→</span></a></article></div></details>
+</div>
+<div class="library-evidence"><div><h3 data-en="Southeast Asian market entry" data-zh="东南亚市场进入">东南亚市场进入</h3><p data-en="An evidence lab with real data and clearly marked assumptions." data-zh="真实数据与清晰标注的假设。">真实数据与清晰标注的假设。</p></div><a class="secondary" id="open-market-entry" href="/learn/market-entry/" data-en="Open the evidence lab →" data-zh="进入证据实验室 →">进入证据实验室 →</a></div>
+<details class="library-planned"><summary><span data-en="Planned learning areas" data-zh="未来建设方向">未来建设方向</span></summary><p data-en="Topics and sequence are indicative; no course content has been published yet." data-zh="仅为计划中的主题和顺序，尚未发布正式课程内容。">仅为计划中的主题和顺序，尚未发布正式课程内容。</p><div class="planned-grid">
 
 
 <article class="course-card planned"><div class="plan-icon" aria-hidden="true">↗</div><span class="status" data-en="Planned" data-zh="计划中">计划中</span><h3 data-en="Data analysis" data-zh="数据分析">数据分析</h3><p data-en="Data cleaning → statistics → visualization → business questions and reports." data-zh="数据清洗 → 统计分析 → 可视化 → 商业问题与报告。">数据清洗 → 统计分析 → 可视化 → 商业问题与报告。</p></article>
 <article class="course-card planned"><div class="plan-icon" aria-hidden="true">σ</div><span class="status" data-en="Planned" data-zh="计划中">计划中</span><h3 data-en="Quantitative foundations" data-zh="概率与数量基础">概率与数量基础</h3><p data-en="Probability → statistical inference → economics and finance applications." data-zh="概率论 → 统计推断 → 经济金融方向应用。">概率论 → 统计推断 → 经济金融方向应用。</p></article>
 <article class="course-card planned"><div class="plan-icon" aria-hidden="true">≡</div><span class="status" data-en="Planned" data-zh="计划中">计划中</span><h3 data-en="Academic methods" data-zh="学术与研究方法">学术与研究方法</h3><p data-en="Reading papers → reproducible analysis → clear evidence and writing." data-zh="文献阅读 → 可复现分析 → 证据整理与写作。">文献阅读 → 可复现分析 → 证据整理与写作。</p></article>
 </div>
+</details>
 </section>
-<section class="section" id="roadmap" aria-labelledby="roadmap-heading">
-<div class="section-head"><div><p class="kicker">02 / LEARNING ROADMAP</p><h2 id="roadmap-heading" data-en="A path from understanding to creation" data-zh="从理解走向创造">从理解走向创造</h2><p data-en="Different subjects follow the same principle: build a foundation, test your understanding, then produce something independently." data-zh="不同学科遵循相同的原则：建立基础、检验理解，然后独立产出。">不同学科遵循相同的原则：建立基础、检验理解，然后独立产出。</p></div></div>
-<article class="career-route-banner"><div><p class="kicker">01 / FOUR-WEEK PRACTICE</p><h3 data-en="From spreadsheet to business decision" data-zh="求职实战：从表格走向业务判断">求职实战：从表格走向业务判断</h3><p data-en="A 24-session, four-week progression in Excel, SQL, Python, Power BI and commercial decision-making. Two hands-on projects, published lessons, selected resources and clear milestones." data-zh="四周 24 次学习：Excel、SQL、Python、Power BI 与商业分析和项目管理。两个实战项目、已上线课程、精选资源和验收标准。">四周 24 次学习：Excel、SQL、Python、Power BI 与商业分析和项目管理。两个实战项目、已上线课程、精选资源和验收标准。</p></div><a class="primary" href="/learn/career-roadmap/"><span data-en="Open career learning pathway" data-zh="打开四周学习路线">打开四周学习路线</span> →</a></article>
-<article class="career-route-banner"><div><p class="kicker">PROJECT 02 / EVIDENCE LAB</p><h3 data-en="Southeast Asian market entry" data-zh="东南亚市场进入">东南亚市场进入</h3><p data-en="Compare four markets with 64 authentic World Bank observations, a runnable data project and transparent product-trade evidence gaps." data-zh="用四国64个真实世界银行数据点，开展可复现数据项目与市场筛选，明确产品贸易证据缺口。">用四国64个真实世界银行数据点，开展可复现数据项目与市场筛选，明确产品贸易证据缺口。</p></div><a class="secondary" id="open-market-entry" href="/learn/market-entry/" data-en="Open evidence lab →" data-zh="进入项目二 →">进入项目二 →</a></article>
-<div class="steps">
+<details class="library-rhythm" id="routine"><summary><span data-en="A path from understanding to creation" data-zh="从理解走向创造">从理解走向创造</span></summary><div class="library-rhythm-body"><div class="steps">
 <article><span class="step-no">01</span><h3 data-en="Build a foundation" data-zh="建立基础">建立基础</h3><p data-en="Learn the core terms, symbols and simple examples. Keep a short list of gaps rather than trying to study everything at once." data-zh="掌握核心概念、符号和简单例子。记录薄弱点，不必一次覆盖所有内容。">掌握核心概念、符号和简单例子。记录薄弱点，不必一次覆盖所有内容。</p><div class="outcome"><b data-en="Evidence" data-zh="成果">成果</b><span data-en="Explain a concept in your own words" data-zh="用自己的话讲清概念">用自己的话讲清概念</span></div></article>
 <article><span class="step-no">02</span><h3 data-en="Practise actively" data-zh="主动练习">主动练习</h3><p data-en="Close the notes, solve or speak without prompts, then compare with feedback. Revisit what went wrong." data-zh="合上资料，尝试独立解题或表达，再根据反馈检查错误。">合上资料，尝试独立解题或表达，再根据反馈检查错误。</p><div class="outcome"><b data-en="Evidence" data-zh="成果">成果</b><span data-en="Complete a short exercise independently" data-zh="独立完成小练习">独立完成小练习</span></div></article>
 <article><span class="step-no">03</span><h3 data-en="Apply to a project" data-zh="应用到项目">应用到项目</h3><p data-en="Choose a real, bounded problem such as an analysis, a simple query, a presentation or a short article." data-zh="选择一个明确的真实问题，例如一次分析、一个查询、一份演示或一篇短文。">选择一个明确的真实问题，例如一次分析、一个查询、一份演示或一篇短文。</p><div class="outcome"><b data-en="Evidence" data-zh="成果">成果</b><span data-en="Produce an understandable deliverable" data-zh="完成可理解的成果">完成可理解的成果</span></div></article>
 <article><span class="step-no">04</span><h3 data-en="Review and improve" data-zh="复盘迭代">复盘迭代</h3><p data-en="Review mistakes after a gap, revise the deliverable and record the next skill. Progress is repeatable, not just a completed checkbox." data-zh="间隔复习错误，优化成果并记录下一项能力。进步来自可持续重复，而非仅勾选任务。">间隔复习错误，优化成果并记录下一项能力。进步来自可持续重复，而非仅勾选任务。</p><div class="outcome"><b data-en="Evidence" data-zh="成果">成果</b><span data-en="Explain what improved and what comes next" data-zh="明确改进与下一步">明确改进与下一步</span></div></article>
 </div>
-</section>
-<section class="section routine" id="routine" aria-labelledby="routine-heading"><div><p class="kicker">03 / THE STUDY RHYTHM</p><h2 id="routine-heading" data-en="One small session at a time" data-zh="把学习拆成小步">把学习拆成小步</h2><p data-en="A 30-minute session is enough to start. Adjust the time to the subject; keep the rhythm consistent." data-zh="30 分钟足够迈出第一步。根据学科调整时间，让节奏保持稳定。">30 分钟足够迈出第一步。根据学科调整时间，让节奏保持稳定。</p></div><ol class="rhythm"><li><strong>05 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Recall — review yesterday without notes" data-zh="回忆：不看资料复述上次内容">回忆：不看资料复述上次内容</span></li><li><strong>15 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Focus — work on one concept" data-zh="专注：学习一个核心概念">专注：学习一个核心概念</span></li><li><strong>08 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Practise — solve or express independently" data-zh="实践：独立解题或表达">实践：独立解题或表达</span></li><li><strong>02 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Reflect — record one mistake and next step" data-zh="复盘：记下一个错误和下一步">复盘：记下一个错误和下一步</span></li></ol></section>
-</main>
-<footer class="shell footer"><a href="https://www.light-year.space/zh/">✦ Light-Year Space</a><span data-en="Learn · One step at a time." data-zh="学习 · 一步一个脚印。">学习 · 一步一个脚印。</span><a href="#main" data-en="Back to top ↑" data-zh="返回顶部 ↑">返回顶部 ↑</a></footer>
+<h2 data-en="One small session at a time" data-zh="把学习拆成小步">把学习拆成小步</h2><ol class="rhythm"><li><strong>05 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Recall — review yesterday without notes" data-zh="回忆：不看资料复述上次内容">回忆：不看资料复述上次内容</span></li><li><strong>15 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Focus — work on one concept" data-zh="专注：学习一个核心概念">专注：学习一个核心概念</span></li><li><strong>08 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Practise — solve or express independently" data-zh="实践：独立解题或表达">实践：独立解题或表达</span></li><li><strong>02 <small data-en="min" data-zh="分钟">分钟</small></strong><span data-en="Reflect — record one mistake and next step" data-zh="复盘：记下一个错误和下一步">复盘：记下一个错误和下一步</span></li></ol></div></details>
+</div></main>
+<footer class="shell library-footer"><span>© <span id="year">2026</span> Isaac Cheney</span></footer>
 </body>
 </html>

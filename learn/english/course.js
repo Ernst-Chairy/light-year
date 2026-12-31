@@ -123,3 +123,8 @@
  function lang(){document.documentElement.lang=tr('zh-CN','en');labels.forEach(([el,zh,en])=>el.textContent=tr(zh,en));$('language').textContent=tr('EN','中');$('language').setAttribute('aria-label',tr('Switch to English','切换中文'));if(quiz)render();document.title=tr(document.body.dataset.titleZh,document.body.dataset.titleEn)+' · Light-Year Learn'}
  $('language').onclick=()=>{english=!english;LightYearLanguage.remember(tr('zh-CN','en'));lang()};lang();
 })();
+
+/* Load the local-only reading marker on published Learn pages; no course logic changes. */
+if(location.protocol==='https:'&&location.hostname==='learn.light-year.space'){
+  const marker=document.createElement('script');marker.src='/home/learn-reading.js';document.head.append(marker);
+}
