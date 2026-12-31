@@ -737,3 +737,96 @@ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) :fo
  body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .atlas-reading .badge{font-size:.74rem}
 }
 @media(max-width:350px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .site-nav a{font-size:.74rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/spaceflight/"]) .filter button{padding-inline:6px;font-size:.73rem}}
+
+/* Future settlement: nocturnal habitation laboratory; keep measurements and model semantics unchanged. */
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]){
+ --settle-ink:#e3ebf7;--settle-paper:#dcece9;--settle-muted:#b6c9e2;--settle-rule:#8eb8e34a;
+ --settle-silver:#b5d7f1;--settle-brass:#cfb991;--settle-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ min-height:100vh;isolation:isolate;color:var(--settle-ink);
+ background:radial-gradient(ellipse at 91% 5%,#32716e36,transparent 38rem),
+ radial-gradient(ellipse at 9% 64%,#244d7445,transparent 45rem),
+ linear-gradient(158deg,#101831 0%,#142b43 55%,#0e1b36 100%)!important;
+ background-attachment:fixed!important;
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"])::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(circle at 4% 13%,#d8e8fbb8 0 .7px,transparent 2px),
+ radial-gradient(circle at 13% 24%,#b0cdf07e 0 .5px,transparent 1.8px),
+ radial-gradient(circle at 24% 7%,#b3d6f7a1 0 .6px,transparent 2px),
+ radial-gradient(circle at 48% 12%,#a8c8ef9a 0 .7px,transparent 2px),
+ radial-gradient(circle at 65% 5%,#d1e2faa6 0 .6px,transparent 2px),
+ radial-gradient(circle at 86% 12%,#d4e4fc9a 0 .6px,transparent 2px),
+ radial-gradient(circle at 96% 33%,#c1d7f6a0 0 .75px,transparent 2.4px),
+ radial-gradient(circle at 91% 72%,#aecdff8b 0 .7px,transparent 2px),
+ radial-gradient(circle at 14% 79%,#a6c9ee8a 0 .6px,transparent 2px),
+ radial-gradient(circle at 5% 92%,#cedef5a8 0 .8px,transparent 2px),
+ radial-gradient(ellipse at 88% 16%,#74b4ae1a,transparent 35rem),
+ radial-gradient(ellipse at 80% 25%,transparent 0 49.6%,#94b9df24 49.75%,transparent 49.9%),
+ radial-gradient(ellipse at 80% 25%,transparent 0 61.6%,#94b9df16 61.75%,transparent 61.9%);
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .shell{width:min(1150px,calc(100% - 72px));margin-inline:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-header{padding:12px 0;border-color:var(--settle-rule)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .brand{color:var(--settle-paper)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) #language{border:1px solid #a4c8ec55;border-radius:3px;background:#1432519e;color:#d8e6f7;min-height:42px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-nav{padding:3px 0;gap:0 clamp(14px,2.5vw,28px);border-color:var(--settle-rule);color:#bfd2e9}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-nav a{min-height:40px;font-size:.87rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-nav a[aria-current]{color:#d9e9fb;text-decoration:underline;text-decoration-color:#a2c8ecaa;text-underline-offset:6px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-crumb{margin:10px 0 6px;font-size:.79rem;color:var(--settle-muted)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-crumb a{min-height:34px;color:#b3d0ec}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main.atlas-reading{min-height:60vh}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main :is(.atlas-section,.atlas-page-heading){padding:14px 0 12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) :is(.atlas-page-heading,.section-head){max-width:84ch;margin:0 0 13px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .section-head p,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-page-heading p{color:var(--settle-muted);font-size:.94rem;line-height:1.65;margin:6px 0 7px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .eyebrow{color:#9fc8ea;font-size:.68rem;letter-spacing:.12em;font-weight:450}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main h1{color:var(--settle-paper);font:400 clamp(2.6rem,4.8vw,4rem)/1.12 var(--settle-serif);letter-spacing:-.018em;margin:4px 0 9px}
+html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main h1{font:500 clamp(2.2rem,3.8vw,3.25rem)/1.34 var(--settle-serif);letter-spacing:.05em}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-quiet{display:block;border:0;border-top:1px solid var(--settle-rule);border-radius:0;background:transparent;padding:0;margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-quiet a{color:#c2ddef;line-height:1.5;font-size:.87rem;min-height:42px;padding:6px 0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-quiet a:hover{color:#ebf4ff;text-decoration:underline;text-underline-offset:3px}
+
+
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .card{border:1px solid #659caa38;border-radius:4px;background:linear-gradient(145deg,#132c43bf,#101e36df);padding:clamp(14px,2.5vw,25px);min-width:0;box-shadow:none}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .card h2,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .card h3,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .card h4{color:var(--settle-paper);font-family:var(--settle-serif);font-weight:500;line-height:1.36}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading p{color:#c3d3df;line-height:1.72}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .note{color:#b5ccd8;font-size:.83rem;line-height:1.65}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .source{color:#b0d8d5;text-decoration-color:#91c7c379;text-underline-offset:4px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading #future>.grid.two{gap:0 28px;margin-top:14px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .future{border:0;border-top:1px solid #77b7b66b;border-radius:0;background:transparent;padding:18px 0 12px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:5px 16px;align-content:start}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .future .large-num{color:#a0c9c6;grid-row:1/3;font-size:2.15rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .future h3,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .future p{margin:0}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .hazards li{border-color:#82afc03c}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .hazards li strong{color:#d0e7e1}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .compare-future{border-left:2px solid #c6b58a!important}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .settlement-evidence>.grid{gap:14px 26px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .evidence{background:transparent;border:0;border-top:1px solid #7fb0b34c;border-radius:0;padding:15px 0 8px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .evidence strong{color:#c6e4dc;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .badge{border-radius:2px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-layout{gap:18px;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-chart{background:radial-gradient(ellipse at 54% 45%,#2753653b,transparent 75%),#12273dde!important}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-inspector{background:radial-gradient(ellipse at 88% 14%,#3276773b,transparent 68%),#12263de0!important}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-controls button,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-world,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-controls select,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-controls button{border:1px solid #80aab54c;background:#10233b;color:#d7e6eb;border-radius:3px;min-height:44px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-controls button[aria-pressed=true]{background:#23545b;color:#d8f5ee;border-color:#8dd0c5}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-row{border-radius:3px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-row.chosen{background:#23535a42;border-color:#82c7bd73}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-track{background:linear-gradient(90deg,#20394e,#224e53);border-color:#83bdba4c}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-track.no-data{background:repeating-linear-gradient(135deg,#23374e 0 3px,#18273c 3px 8px)}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-measure{color:#d4e8e7;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-insight{color:#b6ded8;border-color:#80bcb44d}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-reference summary{color:#bfe5de}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .table-wrap{max-width:100%;overflow-x:auto;scrollbar-color:#82b7b3 #142b43}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) table th,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) table td{border-color:#8cb9c039;color:#d9e8e8}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) table caption{color:#c0d3de}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-flux>div{border:0;border-top:2px solid #81bcb789;background:linear-gradient(145deg,#193c4c87,#10243ce0);border-radius:0;padding:12px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-flux strong{font-size:clamp(1rem,2vw,1.5rem);white-space:nowrap;overflow-wrap:normal;color:#d5f0e8;font-variant-numeric:tabular-nums}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-controls input{accent-color:#99d0c6}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-controls output{color:#bce5dc}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-split{border-radius:3px;height:1.25rem}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-split span:first-child,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-swatch.water-reuse{background:#8bc8bb}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-split span:last-child,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-swatch.water-loss,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-track span{background:#c8ac90}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-flow>div{background:#153a49;border-color:#7ab5b27a;border-radius:3px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .water-return{border-color:#8bc8bb}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-formula{background:#0d2036;border:1px solid #649d9d46;border-radius:3px;color:#dbe9e5;white-space:nowrap;text-align:center;overflow-x:auto}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) :is(a,button,input,select,summary):focus-visible{outline:2px solid #b6ded6;outline-offset:3px}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) footer.shell{border-color:var(--settle-rule);color:var(--settle-muted);margin-top:34px}
+@media(max-width:850px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .shell{width:calc(100% - 40px)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-layout{grid-template-columns:1fr}}
+@media(max-width:550px){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .shell{width:calc(100% - 28px)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-header{padding:8px 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-nav{gap:0 12px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .site-nav a{font-size:.8rem;min-height:37px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-crumb{margin:5px 0 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-crumb a{min-height:30px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main :is(.atlas-section,.atlas-page-heading){padding:8px 0}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main h1{font-size:clamp(1.85rem,9vw,2.7rem)}html:lang(zh) body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) main h1{font-size:clamp(1.75rem,7vw,2.35rem)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .section-head p{font-size:.89rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .card{padding:12px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .atlas-reading .future{padding:13px 0;grid-template-columns:36px minmax(0,1fr);gap:3px 12px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .future .large-num{font-size:1.8rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-flux{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-flux>div{padding:8px}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-flux strong{font-size:clamp(.93rem,4.3vw,1.15rem)}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-chart h3{font-size:1.12rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .energy-formula{font-size:.96rem}body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) .habitat-measure{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) *,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) *::before,body.atlas-page:has(.site-nav a[aria-current="page"][href$="/settlement/"]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
