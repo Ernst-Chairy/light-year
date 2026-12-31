@@ -3528,5 +3528,59 @@
       "Inventory analysis",
       "English"
     ]
+  },
+  {
+    "id": "iwhalecloud-international-product-trainee-j18086-2027",
+    "company": [
+      "浩鲸科技",
+      "iWhaleCloud"
+    ],
+    "title": [
+      "国际产品经理管培生（J18086）",
+      "International product manager trainee (J18086)"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2027-01-01T04:44:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "未披露单岗截止日；毕业时间区间并非投递期限",
+      "No individual closing date stated; the graduation window is not an application deadline"
+    ],
+    "location": [
+      "南京；可接受海外出差，未承诺长期驻外",
+      "Nanjing; overseas business trips expected, no promise of a permanent overseas assignment"
+    ],
+    "degree": [
+      "2027届本科及以上、专业不限；批次公告毕业时期2026.09.01–2027.07.31",
+      "2027 graduates with a bachelor’s degree or above, any major; campaign graduation window 1 Sep 2026–31 Jul 2027"
+    ],
+    "work": [
+      "研究用户需求及竞品，协助编写产品需求文档和原型；协调研发、测试、上线项目的全流程交付；根据上线后的数据与效果优化产品，配合市场和运营改善增长、留存及转化。",
+      "Research user needs and competitors, prepare product requirements and prototypes, coordinate engineering, testing and launch delivery, evaluate post-launch metrics and refine products, and work with market and operations teams to improve growth, retention and conversion."
+    ],
+    "requirements": [
+      "产品、互联网、经管、计算机相关专业优先；英语口语好且能接受海外出差；需具备产品思维、跨部门协作、项目推进能力及Axure、XMind、墨刀等基础产品工具和Office技能；产品实习、PRD或原型及相关项目经历优先。",
+      "Product, Internet, business/economics or computing-related majors preferred. Strong spoken English and willingness to travel overseas required, plus product thinking, cross-team delivery capabilities, proficiency with product tools such as Axure, XMind or MockingBot and Office. Product internships, PRDs/prototypes and relevant projects are preferred."
+    ],
+    "caveat": [
+      "本岗正式全职、南京，涉及海外出差但非保证海外派驻；产品交付与增长指标不等于一般经营分析。雇主校招公告每人仅2个意向志愿，投递成功后不可修改。",
+      "Full-time in Nanjing, with overseas travel but no guaranteed expatriate assignment. This is product delivery and growth, not a general business analysis role. The employer’s campaign allows only two applications and they cannot be edited once submitted."
+    ],
+    "url": "https://iwhalecloud1.zhiye.com/campus/detail?jobAdId=18cac91c-8b76-4a93-a063-4e44617a72e6",
+    "evidence": "https://career.cup.edu.cn/news/view/aid/96654/tag/tzgg",
+    "evidence_note": [
+      "1月1日雇主当前校招列表及具体职位均见全职、2027届与立即投递；中国石油大学发布的雇主校招公告补充毕业时间及投递限制。",
+      "On 1 January the current employer’s campus vacancy list and individual listing showed full-time recruitment for 2027 and Apply. The employer’s notice hosted by China University of Petroleum provides the cohort window and two-application restriction."
+    ],
+    "skills": [
+      "English",
+      "User research",
+      "Product requirements",
+      "Prototyping",
+      "Project coordination",
+      "Data analysis",
+      "Office"
+    ]
   }
 ]
