@@ -333,3 +333,6 @@ body.observation-room .reading-sidebar {top:calc(var(--journal-bar) + 16px);}
 body.observation-room .article-body :is(h2,h3,h4,h5,h6) {scroll-margin-top:calc(var(--journal-bar) + 18px);}
 body.observation-room .blog-footer .blog-wrap {justify-content:space-between;align-items:center;}
 body.observation-room .article-hero h1:lang(zh),body.observation-room .journal-details h2:lang(zh) {text-wrap:balance;}
+
+/* Preserve the two meaning-bearing phrases of this already published Chinese headline. */
+body.observation-room .article-hero h1:lang(zh) .headline-phrase {display:block;max-width:100%;white-space:nowrap;}

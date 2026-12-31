@@ -121,7 +121,7 @@ with sync_playwright() as p:
             assert urlparse(page.url).path==target
             ensure(page)
             assert page.locator('.article-body').get_attribute('lang')==lang
-            assert page.locator('.article-hero h1').inner_text().strip()==(post['translations']['en']['title'] if lang=='en' else post['title'])
+            assert page.locator('.article-hero h1').text_content().strip()==(post['translations']['en']['title'] if lang=='en' else post['title'])
             assert page.locator('.article-cover img').get_attribute('src')==post['cover']
             assert page.locator('.article-hero time').count()==2
             assert page.locator('.article-hero time').last.inner_text()==post['evidence_cutoff']
@@ -137,6 +137,10 @@ with sync_playwright() as p:
                 assert page.locator('.article-body').bounding_box()['width']<=701
                 if lang=='zh-CN':
                     assert page.locator('.article-hero h1').evaluate("e=>getComputedStyle(e).textWrapStyle==='balance'")
+                    if name=='city':
+                        phrases=page.locator('.article-hero h1 .headline-phrase')
+                        assert phrases.all_text_contents()==["城市的平均值，","等车人的十五分钟"]
+                        assert phrases.evaluate_all("""items=>items.length===2 && items[1].getBoundingClientRect().top>items[0].getBoundingClientRect().top && items.every(e=>e.scrollWidth<=e.clientWidth+1)"""),(target,width)
                 if width>=1440:
                     assert page.locator('.article-body').bounding_box()['width']>=690
                 assert page.locator('.article-body').inner_text()==texts

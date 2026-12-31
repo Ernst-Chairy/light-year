@@ -486,6 +486,10 @@ def article(p, index=None, locale=None):
         if separator:
             if p.get("revision_pending"): prefix="旧版试写稿 · "+prefix
             heading = f'<span class="literary-prefix">{esc(prefix)}<span class="visually-hidden">｜</span></span><span class="literary-main-title">{esc(main_title)}</span>'
+    if (theme=="observations" and locale=="zh-CN" and p["url"]=="/2026/12/29/the-city-and-fifteen-minutes/"
+            and page_title=="城市的平均值，等车人的十五分钟"):
+        first, comma, second = page_title.partition("，")
+        heading = f'<span class="headline-phrase">{esc(first+comma)}</span><span class="headline-phrase">{esc(second)}</span>'
     art_caption = i18n(p["cover_caption_zh"], p["cover_caption_en"]) if p.get("cover_caption_zh") and p.get("cover_caption_en") else ""
     content = f'''<article class="journal-article" data-article-theme="{esc(theme)}" itemscope itemtype="https://schema.org/BlogPosting">
 {f'<a class="back-link" href="/blog/">← {i18n("返回博客","Back to blog")}</a>' if not p.get("series") else ""}
