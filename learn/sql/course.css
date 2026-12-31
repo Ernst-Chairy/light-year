@@ -28,3 +28,100 @@
   .query-sheet .formula,.query-sheet .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
   .query-sheet .sql-scroll-hint{display:block;font-size:.76rem;color:#a9bdd2;margin:.5rem 0}
 }
+
+/* SQL study desk: a query-first midnight workbench, distinct from the general spreadsheet guide. */
+body[data-section=sql]{
+ --sql-rule:#9eafd13e;--sql-warm:#e5d8c2;--sql-blue:#c7e2ea;
+ isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 85% 4%,#32617b3b 0,transparent 47rem),
+ radial-gradient(ellipse at 12% 70%,#4b416044 0,transparent 56rem),
+ linear-gradient(151deg,#0b142c 0%,#152641 52%,#0d1933 100%)!important;
+}
+body[data-section=sql]::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 88% 0%,#5e87a321 0,transparent 42%),radial-gradient(ellipse at 3% 70%,#9f8bb018,transparent 52%)
+}
+body[data-section=sql] .sql-main{max-width:930px}
+body[data-section=sql] .excel-title h1{color:#ede2ce;font-size:clamp(2rem,4.5vw,3.35rem);font-family:var(--ly-display),Georgia,serif;font-weight:400}
+body[data-section=sql] .excel-title h1:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:400}
+body[data-section=sql] .excel-title>p:not(.kicker){color:#cbd7e9}
+body[data-section=sql] .scope-note{
+ background:linear-gradient(90deg,#2f506a38,#263a5830,transparent);border-left:2px solid #8fbacd85
+}
+body[data-section=sql] .sql-facts{
+ gap:0;border-top:1px solid var(--sql-rule);border-bottom:1px solid var(--sql-rule)
+}
+body[data-section=sql] .sql-facts>div{
+ background:transparent;border:0;border-right:1px solid var(--sql-rule);border-radius:0;padding:.85rem 1.25rem
+}
+body[data-section=sql] .sql-facts>div:last-child{border-right:0}
+body[data-section=sql] .sql-facts strong{color:#c5dbe7;font-weight:500;font-size:1.9rem}
+body[data-section=sql] .sql-facts span{color:#c6d4e8}
+body[data-section=sql] .sheet{
+ background:transparent;border:0;border-top:1px solid var(--sql-rule);border-radius:0;
+ padding:clamp(1rem,2.75vw,1.7rem) 0;margin:1rem 0
+}
+body[data-section=sql] .sheet>h2{color:var(--sql-warm);font:400 clamp(1.35rem,2.5vw,1.85rem)/1.4 var(--ly-display),Georgia,"Noto Serif CJK SC",serif}
+body[data-section=sql] .sheet>h2:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
+body[data-section=sql] .sheet p{color:#cfdaeb;line-height:1.8}
+body[data-section=sql] .sql-lessons{display:block;border-top:1px solid var(--sql-rule)}
+body[data-section=sql] .sql-lessons .route-card{
+ display:grid;grid-template-columns:minmax(104px,.55fr) minmax(140px,1fr) minmax(170px,1.5fr);
+ grid-template-rows:auto auto;gap:4px 16px;align-items:start;border:0;border-bottom:1px solid var(--sql-rule);padding:16px 2px;
+}
+body[data-section=sql] .route-card>.kicker{grid-column:1;grid-row:1/3;color:#adcddb;margin:3px 0 0;font-size:.72rem}
+body[data-section=sql] .route-card>h2{grid-column:2;grid-row:1/3;font-size:1.33rem;margin:0}
+body[data-section=sql] .route-card>p:not(.kicker){grid-column:3;grid-row:1;margin:0;font-size:.93rem;line-height:1.6}
+body[data-section=sql] .sql-lessons .route-card>a{
+ grid-column:3;grid-row:2;justify-self:start;border:0;border-bottom:1px solid #a7c8d55e;border-radius:0;
+ background:transparent;color:#c9e1ef;padding:.35rem 0;min-height:39px;margin:0
+}
+body[data-section=sql] .sql-lessons .route-card>a:hover{background:none;color:#f0dfc2}
+body[data-section=sql] .query-sheet details{
+ background:linear-gradient(95deg,#25476341,#1b304c49,transparent);border:0;border-top:1px solid #9cbed65c;
+ border-bottom:1px solid #9cbed631;border-radius:0;padding:.5rem .75rem
+}
+body[data-section=sql] .query-sheet details[open]{padding-bottom:1.05rem}
+body[data-section=sql] .query-sheet summary{color:#c9e2ed;font-weight:500;min-height:44px}
+body[data-section=sql] .query-sheet details[open] summary{border-color:#a6bdcf42}
+body[data-section=sql] .formula{
+ border:0;border-left:2px solid #8fbad079;border-radius:0;background:linear-gradient(90deg,#132843aa,#182d476a);
+ color:#dcebf3;font:500 clamp(.86rem,1.4vw,1rem)/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;
+ overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#7e9abb transparent;
+}
+body[data-section=sql] .formula code{font:inherit;color:inherit}
+body[data-section=sql] .table-wrap{
+ border-color:#a5bed143;border-radius:3px;background:#24364c3c;scrollbar-color:#88a0ba #192d48;overscroll-behavior-x:contain
+}
+body[data-section=sql] .table-wrap caption{background:#253d5699;color:#dbe7ee}
+body[data-section=sql] .table-wrap th{background:#2b45617d;color:#e2ebf3}
+body[data-section=sql] .table-wrap td{color:#dce7f2}
+body[data-section=sql] .table-wrap th,body[data-section=sql] .table-wrap td{border-color:#a8c1df29}
+body[data-section=sql] .table-wrap tr:nth-child(even) td{background:#38547027}
+body[data-section=sql] .sql-schema{gap:0 .9rem;border-top:1px solid var(--sql-rule)}
+body[data-section=sql] .sql-schema>div{border:0;border-bottom:1px solid var(--sql-rule);border-radius:0;background:transparent;padding:.75rem 0}
+body[data-section=sql] .sql-schema strong{color:#d4e6ea}
+body[data-section=sql] .sql-schema span{color:#c1d2e5}
+body[data-section=sql] .query-toolbar{gap:.6rem}
+body[data-section=sql] .copy-sql{border-color:#a3c0d36e;border-radius:4px;background:#15283e;color:#e2edf4;min-height:44px}
+body[data-section=sql] .copy-sql:hover{background:#3a5875}
+body[data-section=sql] .copy-feedback,body[data-section=sql] .query-sheet .result-count{color:#c5d9e7}
+body[data-section=sql] .sql-fanout>div{background:linear-gradient(120deg,#314b6550,#1e314b30);border:1px solid var(--sql-rule);border-radius:3px}
+@media(max-width:700px){
+ body[data-section=sql] .excel-title h1{font-size:clamp(1.85rem,7vw,2.55rem)}
+ body[data-section=sql] .sql-facts>div{padding:.65rem .4rem}
+ body[data-section=sql] .sql-facts strong{font-size:1.45rem}
+ body[data-section=sql] .sql-facts span{font-size:.75rem;overflow-wrap:normal}
+ body[data-section=sql] .sheet{padding:1rem 0}
+ body[data-section=sql] .sheet p{line-height:1.75}
+ body[data-section=sql] .sql-lessons .route-card{grid-template-columns:77px minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px 10px;padding:13px 2px}
+ body[data-section=sql] .route-card>.kicker{grid-row:1/4;font-size:.65rem}
+ body[data-section=sql] .route-card>h2{grid-column:2;grid-row:1;font-size:1.18rem}
+ body[data-section=sql] .route-card>p:not(.kicker){grid-column:2;grid-row:2;font-size:.86rem}
+ body[data-section=sql] .sql-lessons .route-card>a{grid-column:2;grid-row:3;min-height:35px;font-size:.82rem}
+ body[data-section=sql] .query-sheet details{padding:.45rem .5rem}
+ body[data-section=sql] .formula{padding:.7rem .5rem;font-size:.86rem}
+ body[data-section=sql] .query-sheet .formula,body[data-section=sql] .query-sheet .formula code{white-space:pre-wrap;overflow-wrap:anywhere}
+ body[data-section=sql] .table-wrap th,body[data-section=sql] .table-wrap td{padding:.5rem .55rem}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=sql] *,body[data-section=sql] *::before,body[data-section=sql] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
