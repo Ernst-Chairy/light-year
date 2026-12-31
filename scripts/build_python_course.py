@@ -27,7 +27,7 @@ def shell(path,z,e,body):
         main_classes='shell excel-main sql-main python-main',
         nav=[(BASE,'总览','Overview'),(BASE+'basics/','读取','Import'),(BASE+'quality/','清洗关联','Clean & join'),(BASE+'report/','指标导出','Report')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway'),('https://learn.light-year.space/sql/','SQL 经营实战','SQL practice')],
-        body=body,styles=('/learn/python/course.css',),scripts=('/learn/python/course.js',),
+        body=body,styles=('/home/learn-sky.css','/learn/python/course.css?v=library-2',),scripts=('/learn/python/course.js?v=library-2',),
         critical_style=('python-critical','body[data-section=python]{overflow-wrap:anywhere}.python-main .formula,.python-main .table-wrap{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:auto}.python-main .formula,.python-main .formula code{white-space:pre-wrap;overflow-wrap:anywhere}.python-main .cost-chart svg{max-width:100%;height:auto}'))
 def pager(path,z,e):
     return '<nav class="excel-pager" aria-label="Lesson navigation">'+a(BASE,'← 课程总览','← Overview',' class="secondary"')+a(path,z,e,' class="primary"')+'</nav>'
