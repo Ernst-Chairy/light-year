@@ -150,55 +150,55 @@ body[data-section="career"]:not([data-gateway]):has(main.reader>header.intro,mai
    in viewport coordinates. Content is independently scrolled above it.
    The optical beam's origin is the actual lantern (91.6%, 38.8%); masks
    keep all water motion at and below the original horizon (56%). */
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro){background:#0a1731!important;background-attachment:scroll!important;isolation:isolate;--voyage-gutter:max(7.8vw,(100vw - 1250px)/2);--voyage-bar:82px}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro)::before{content:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-stage{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate;background:#0a1731}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-scene{
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track){background:#0a1731!important;background-attachment:scroll!important;isolation:isolate;--voyage-gutter:max(7.8vw,(100vw - 1250px)/2);--voyage-bar:82px}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track)::before{content:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-stage{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;isolation:isolate;background:#0a1731}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-scene{
  position:absolute;right:0;top:50%;width:max(100vw,177.683vh);height:max(100vh,56.28vw);transform:translateY(-50%);
  background:url('/career/media/career-night-lighthouse.webp') center/100% 100% no-repeat;
 }
-@supports(height:100dvh){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-scene{width:max(100vw,177.683dvh);height:max(100dvh,56.28vw)}}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-water{
+@supports(height:100dvh){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-scene{width:max(100vw,177.683dvh);height:max(100dvh,56.28vw)}}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-water{
  position:absolute;inset:0;background:inherit;opacity:.72;
  mask-image:linear-gradient(180deg,transparent 0 56%,#0004 60%,#000b 67%,#000 100%);
  transform:translateX(0);
 }
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-wash{position:absolute;inset:56% 0 0;opacity:.24;
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-wash{position:absolute;inset:56% 0 0;opacity:.24;
  background:repeating-linear-gradient(177deg,transparent 0 24px,#96b7d822 26px,transparent 31px 43px,#7da9c51b 46px,transparent 54px);
  mask-image:radial-gradient(ellipse at 67% 55%,#000 10%,#0008 52%,transparent 86%);mix-blend-mode:screen;transform-origin:bottom}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-reflection{
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-reflection{
  position:absolute;left:83%;top:57%;width:17%;height:35%;
  background:radial-gradient(ellipse at 50% 5%,#ffd39d65,transparent 83%),
  repeating-linear-gradient(178deg,transparent 0 19px,#edb56a46 21px,transparent 24px 34px);
  mask-image:radial-gradient(ellipse at 51% 12%,#000c 0%,#0005 37%,transparent 72%);
  mix-blend-mode:screen;transform-origin:50% 0;opacity:.65
 }
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-beam{
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-beam{
  position:absolute;left:91.6%;top:32.3%;width:43%;height:13%;transform-origin:0 50%;
  background:linear-gradient(90deg,#fff1cf95 0%,#ecc48961 18%,#e9bd7942 43%,#d3b37820 76%,transparent 100%);
  clip-path:polygon(0 49%,100% 12%,100% 88%,0 51%);mix-blend-mode:screen;
  transform:rotate(168deg);opacity:.56;filter:blur(3px)
 }
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-lantern{position:absolute;left:91.6%;top:38.8%;width:8%;height:14%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#ffe5b467 0%,#efc37d2f 18%,transparent 63%);mix-blend-mode:screen;opacity:.7}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-stars{position:absolute;inset:0 0 53%;opacity:.5;mix-blend-mode:screen;background:
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-lantern{position:absolute;left:91.6%;top:38.8%;width:8%;height:14%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#ffe5b467 0%,#efc37d2f 18%,transparent 63%);mix-blend-mode:screen;opacity:.7}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-stars{position:absolute;inset:0 0 53%;opacity:.5;mix-blend-mode:screen;background:
  radial-gradient(circle at 72% 12%,#d5e8ffbd 0 1px,#9cbce52c 2px,transparent 5px),
  radial-gradient(circle at 85% 20%,#e8ebff9e 0 1.2px,#9cbce530 2.8px,transparent 6px),
  radial-gradient(circle at 57% 33%,#d5e8ff9e 0 1px,transparent 4px),
  radial-gradient(circle at 91% 8%,#f8dfbdbb 0 1px,transparent 4px),
  radial-gradient(circle at 43% 17%,#c5d6efa0 0 1.1px,transparent 4px),
  radial-gradient(circle at 67% 44%,#c5dbffb0 0 1.1px,transparent 4px)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-meteor{position:absolute;left:86%;top:11%;width:clamp(70px,8vw,130px);height:1.4px;transform:rotate(-32deg);opacity:0;background:linear-gradient(90deg,#e5f3ff, #b5d8ee75 18%,transparent);transform-origin:left center;filter:drop-shadow(0 0 5px #b6d8ef7a)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-shade{position:absolute;inset:0;background:
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-meteor{position:absolute;left:86%;top:11%;width:clamp(70px,8vw,130px);height:1.4px;transform:rotate(-32deg);opacity:0;background:linear-gradient(90deg,#e5f3ff, #b5d8ee75 18%,transparent);transform-origin:left center;filter:drop-shadow(0 0 5px #b6d8ef7a)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-shade{position:absolute;inset:0;background:
  linear-gradient(90deg,#07152cbd 0%,#09162fa3 26%,#08162e62 53%,#07162d17 78%,#08132924),
  linear-gradient(180deg,#08172b1c 0%,#06132d16 28%,#06132e54 56%,#06132963 100%);
 }
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-water{animation:voyage-tide 15s ease-in-out infinite alternate}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-wash{animation:voyage-swells 11s ease-in-out infinite alternate}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-reflection{animation:voyage-reflect 7.7s ease-in-out infinite alternate}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-beam{animation:voyage-sweep 9.8s ease-in-out infinite alternate}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-lantern{animation:voyage-lens 5.3s ease-in-out infinite alternate}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-stars{animation:voyage-breath 5.1s ease-in-out infinite alternate}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-meteor{animation:voyage-fall 21s linear infinite;animation-delay:2s}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-water{animation:voyage-tide 15s ease-in-out infinite alternate}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-wash{animation:voyage-swells 11s ease-in-out infinite alternate}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-reflection{animation:voyage-reflect 7.7s ease-in-out infinite alternate}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-beam{animation:voyage-sweep 9.8s ease-in-out infinite alternate}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-lantern{animation:voyage-lens 5.3s ease-in-out infinite alternate}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-stars{animation:voyage-breath 5.1s ease-in-out infinite alternate}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-meteor{animation:voyage-fall 21s linear infinite;animation-delay:2s}
 @keyframes voyage-tide{from{transform:translate3d(-.7%,.2%,0) scale(1.008)}to{transform:translate3d(.7%,-.2%,0) scale(1.015)}}
 @keyframes voyage-swells{from{transform:translate3d(-2.5%,0,0) scaleY(1);opacity:.12}to{transform:translate3d(2.5%,0,0) scaleY(1.07);opacity:.42}}
 @keyframes voyage-reflect{from{opacity:.24;transform:scale(.78,.98)}to{opacity:.72;transform:scale(1.17,1.05)}}
@@ -206,64 +206,64 @@ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(ma
 @keyframes voyage-lens{from{opacity:.45}to{opacity:.9}}
 @keyframes voyage-breath{from{opacity:.22}to{opacity:.86}}
 @keyframes voyage-fall{0%,10%{opacity:0;transform:translate(10vw,-5vh) rotate(-32deg)}11%{opacity:.8}17%{opacity:0;transform:translate(-7vw,8vh) rotate(-32deg)}18%,100%{opacity:0;transform:translate(-7vw,8vh) rotate(-32deg)}}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-paused .voyage-scene>*,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-hidden .voyage-scene>*{animation-play-state:paused!important}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-spark{
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-paused .voyage-scene>*,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-hidden .voyage-scene>*{animation-play-state:paused!important}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-spark{
  position:fixed;z-index:12;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
  background:radial-gradient(circle,#fff4d6 0 5%,#e5ddfb8f 8%,transparent 46%),linear-gradient(90deg,transparent 44%,#e7e0f3dd 48%,#f8e8d4 51%,transparent 56%),linear-gradient(0deg,transparent 44%,#e5d8efde 48% 51%,transparent 56%);
  animation:voyage-spark 680ms ease-out forwards
 }
 @keyframes voyage-spark{0%{opacity:0;transform:scale(.25)}23%{opacity:.9}100%{opacity:0;transform:scale(1.22) rotate(13deg)}}
 /* Same threshold as the already accepted main and Learn landing pages. */
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast{position:sticky;top:0;z-index:20;display:block;width:100%;max-width:none;margin:0;padding:0;background:#081630e9;border:0;border-bottom:1px solid #8faacb30;backdrop-filter:blur(16px)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-navwrap{height:var(--voyage-bar);width:calc(100% - 2 * var(--voyage-gutter));max-width:none;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.5vw,24px)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast .voyage-brand{display:inline-flex;align-items:center;gap:9px;font:400 1.94rem/1 var(--ly-display),Georgia,serif;letter-spacing:-.045em;white-space:nowrap;color:#f4f6ff;-webkit-text-stroke:.35px;min-width:0}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast .voyage-brand img{width:39px;height:auto;margin-left:-3px}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-brand>span{font:inherit;color:inherit;letter-spacing:inherit}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,38px);padding:0;flex-wrap:nowrap}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast nav a{font:500 .9rem/1.35 var(--ly-sans);letter-spacing:.005em;color:#d5dff3;min-height:44px;padding:10px 1px;border:0;white-space:nowrap;display:flex;align-items:center}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast nav a:hover{color:#ead6b6}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-tools{display:flex;align-items:center;justify-self:end;gap:6px;margin-right:-7px}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-menu{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#f0f4ff;font-weight:500;font-size:.875rem;min-height:42px;height:42px;padding:0;gap:8px;border-radius:0;box-shadow:none;text-shadow:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language{min-width:78px;padding-right:6px}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language::before{content:"";display:inline-block;width:21px;height:21px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-menu{display:none;width:42px}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-menu svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-footer{width:calc(100% - 2 * var(--voyage-gutter));max-width:none;border-top:1px solid #9eb2cc38;padding:22px 0 30px;font-size:.85rem;color:#bdc8d6;display:flex;justify-content:center;background:none}
-@media(max-width:1080px){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro){--voyage-gutter:6vw;--voyage-bar:74px}}
-@media(max-width:850px){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro){--voyage-gutter:5vw}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast .voyage-brand{font-size:1.65rem;gap:6px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast .voyage-brand img{width:34px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-tools{gap:1px}}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast{position:sticky;top:0;z-index:20;display:block;width:100%;max-width:none;margin:0;padding:0;background:#081630e9;border:0;border-bottom:1px solid #8faacb30;backdrop-filter:blur(16px)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-navwrap{height:var(--voyage-bar);width:calc(100% - 2 * var(--voyage-gutter));max-width:none;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.5vw,24px)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast .voyage-brand{display:inline-flex;align-items:center;gap:9px;font:400 1.94rem/1 var(--ly-display),Georgia,serif;letter-spacing:-.045em;white-space:nowrap;color:#f4f6ff;-webkit-text-stroke:.35px;min-width:0}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast .voyage-brand img{width:39px;height:auto;margin-left:-3px}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-brand>span{font:inherit;color:inherit;letter-spacing:inherit}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,38px);padding:0;flex-wrap:nowrap}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast nav a{font:500 .9rem/1.35 var(--ly-sans);letter-spacing:.005em;color:#d5dff3;min-height:44px;padding:10px 1px;border:0;white-space:nowrap;display:flex;align-items:center}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast nav a:hover{color:#ead6b6}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-tools{display:flex;align-items:center;justify-self:end;gap:6px;margin-right:-7px}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-menu{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#f0f4ff;font-weight:500;font-size:.875rem;min-height:42px;height:42px;padding:0;gap:8px;border-radius:0;box-shadow:none;text-shadow:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language{min-width:78px;padding-right:6px}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language::before{content:"";display:inline-block;width:21px;height:21px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-menu{display:none;width:42px}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-menu svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-footer{width:calc(100% - 2 * var(--voyage-gutter));max-width:none;border-top:1px solid #9eb2cc38;padding:22px 0 30px;font-size:.85rem;color:#bdc8d6;display:flex;justify-content:center;background:none}
+@media(max-width:1080px){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track){--voyage-gutter:6vw;--voyage-bar:74px}}
+@media(max-width:850px){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track){--voyage-gutter:5vw}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast .voyage-brand{font-size:1.65rem;gap:6px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast .voyage-brand img{width:34px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-tools{gap:1px}}
 @media(max-width:900px){
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-navwrap{display:flex;justify-content:space-between}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-enhanced #voyage-menu{display:inline-flex}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f4;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap;width:auto}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-enhanced .voyage-mast nav{display:none}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-enhanced .voyage-mast.menu-open nav{display:flex}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-navwrap{display:flex;justify-content:space-between}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-enhanced #voyage-menu{display:inline-flex}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f4;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap;width:auto}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-enhanced .voyage-mast nav{display:none}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-enhanced .voyage-mast.menu-open nav{display:flex}
 }
 @media(max-width:760px){
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro){--voyage-gutter:5.6vw;--voyage-bar:66px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-tools{margin-right:-8px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language{min-width:51px;padding:0 5px;gap:5px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language::before{width:17px;height:19px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-menu{width:37px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-menu svg{width:19px;height:19px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-shade{background:linear-gradient(90deg,#06142dbe,#07172e87 58%,#08162b3c),linear-gradient(180deg,#07162c15,#08162970 70%,#06142a66)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .hero{min-height:255px;padding-block:25px 22px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .hero h1{max-width:calc(100% - 44px)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .compass{width:59px;opacity:.38}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .path{min-height:0}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track){--voyage-gutter:5.6vw;--voyage-bar:66px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-tools{margin-right:-8px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language{min-width:51px;padding:0 5px;gap:5px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language::before{width:17px;height:19px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-menu{width:37px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-menu svg{width:19px;height:19px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-shade{background:linear-gradient(90deg,#06142dbe,#07172e87 58%,#08162b3c),linear-gradient(180deg,#07162c15,#08162970 70%,#06142a66)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .hero{min-height:255px;padding-block:25px 22px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .hero h1{max-width:calc(100% - 44px)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .compass{width:59px;opacity:.38}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .path{min-height:0}
 }
-@media(max-width:375px){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast .voyage-brand{font-size:1.48rem}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast .voyage-brand img{width:31px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language{min-width:43px;padding:0 3px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #language::before{display:none}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-menu{width:34px}}
-@media(prefers-reduced-motion:reduce){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-scene>*,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-spark,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .compass{animation:none!important;transition:none!important}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion{display:none!important}}
+@media(max-width:375px){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast .voyage-brand{font-size:1.48rem}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast .voyage-brand img{width:31px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language{min-width:43px;padding:0 3px}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #language::before{display:none}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-menu{width:34px}}
+@media(prefers-reduced-motion:reduce){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-scene>*,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-spark,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .compass{animation:none!important;transition:none!important}body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion{display:none!important}}
 
 /* Narrow screens keep the real lantern and reflected water in view. A more
    legible, slow local sweep compensates for their small screen area without
    changing the still painting or moving the content itself. */
 @media(max-width:760px){
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-water{animation-name:voyage-tide-mobile;animation-duration:13s}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-water{opacity:.92;mask-image:linear-gradient(180deg,transparent 0 56%,#0004 58%,#000e 63%,#000 100%)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-beam{background:linear-gradient(90deg,#fff1cfcb 0%,#ecc4898d 18%,#e9bd795d 43%,#d3b37831 76%,transparent 100%)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-beam{animation-name:voyage-sweep-mobile;animation-duration:8.8s}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-reflection{left:81%;width:21%;background:radial-gradient(ellipse at 50% 5%,#ffe1aa88,transparent 83%),repeating-linear-gradient(178deg,transparent 0 19px,#edb56a58 21px,transparent 24px 34px)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-reflection{animation-name:voyage-reflect-mobile;animation-duration:6.7s}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-water{animation-name:voyage-tide-mobile;animation-duration:13s}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-water{opacity:.92;mask-image:linear-gradient(180deg,transparent 0 56%,#0004 58%,#000e 63%,#000 100%)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-beam{background:linear-gradient(90deg,#fff1cfcb 0%,#ecc4898d 18%,#e9bd795d 43%,#d3b37831 76%,transparent 100%)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-beam{animation-name:voyage-sweep-mobile;animation-duration:8.8s}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-reflection{left:81%;width:21%;background:radial-gradient(ellipse at 50% 5%,#ffe1aa88,transparent 83%),repeating-linear-gradient(178deg,transparent 0 19px,#edb56a58 21px,transparent 24px 34px)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-reflection{animation-name:voyage-reflect-mobile;animation-duration:6.7s}
 }
 @keyframes voyage-tide-mobile{from{transform:translate3d(-1.25%,.35%,0) scale(1.035)}to{transform:translate3d(1.25%,-.3%,0) scale(1.035)}}
 @keyframes voyage-sweep-mobile{from{transform:rotate(158deg);opacity:.25}to{transform:rotate(178deg);opacity:.9}}
@@ -273,56 +273,56 @@ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(ma
 /* The four navigational field guides remain independent reading pages.
    Their original lessons unfold as a short sequence of headings and
    deliverables, with no new claims or portfolio material. */
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-shade{
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-shade{
  background:linear-gradient(90deg,#06142dbd,#08162f97 28%,#08162f5f 65%,#08162d32),
  linear-gradient(180deg,#08162b1c,#07142b22 50%,#06132a39 100%);
 }
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-scene{filter:saturate(.9)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-water{opacity:.88;mask-image:linear-gradient(180deg,transparent 0 56%,#0004 58%,#000e 63%,#000 100%)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-water{animation-name:voyage-tide-mobile;animation-duration:17s}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-beam{background:linear-gradient(90deg,#fff1cfa8 0%,#ecc48979 18%,#e9bd794d 43%,#d3b37823 76%,transparent 100%)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-beam{animation-name:voyage-sweep-mobile;animation-duration:12s}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-reflection{left:82%;width:20%}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-reflection{animation-name:voyage-reflect-mobile;animation-duration:9s}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-stars{animation-duration:7s}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-meteor{animation-duration:30s}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-mast nav a[aria-current="page"]{color:#e5d5b6;border-bottom:1px solid #cbb58b6f}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-room-actions{width:min(940px,calc(100% - 72px));position:relative;height:0;z-index:1}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-room-actions:has([hidden]){display:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion{position:absolute;right:0;top:8px;display:inline-flex;align-items:center;gap:7px;padding:6px 9px;min-height:44px;font-size:.74rem;color:#e3e9f3;border:1px solid #b6cce04e;border-radius:3px;background:#06152d6b;box-shadow:none;text-shadow:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion[hidden]{display:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion svg{width:14px;height:14px;fill:currentColor}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion .motion-play,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion[aria-pressed=true] .motion-pause{display:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion[aria-pressed=true] .motion-play{display:inline}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #main{background:transparent;position:relative;counter-reset:route-leg}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #main :is(h1,h2,p,li){text-shadow:0 1px 5px #030b20c5,0 2px 12px #06112b7f}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #main :is(.step-link,.download,a,button){text-shadow:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .intro{padding-bottom:23px;border-bottom:1px solid #94acbe5d}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .intro h1{color:#f0e3cb}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .intro p{color:#d7e2eb;max-width:72ch}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson{counter-increment:route-leg;padding-block:24px;border-top:0;border-bottom:1px solid #91b1c15b;background:radial-gradient(ellipse at 0 0,#2e4b6340,transparent 75%)}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson>h2{color:#e2cba9;line-height:1.38}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson>h2::before{content:counter(route-leg, decimal-leading-zero);display:block;font:500 .76rem/1.2 var(--ly-sans);letter-spacing:.16em;color:#acc5d3;margin:0 0 .55em;text-shadow:none}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .lesson p,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .lesson li{line-height:1.82;color:#e2e9f4;font-size:1rem}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .callout{padding:11px 14px;background:linear-gradient(90deg,#486b6f4b,#13294320);border-left-color:#bfccb0;color:#e5e7db}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson ol li::marker{color:#dfc294}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .lesson :is(a.step-link,a.download){min-height:44px;color:#d3e4d6}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .lesson a:hover{color:#efdcaf}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-utility{width:min(940px,calc(100% - 72px));padding:8px 0 18px;display:flex;justify-content:flex-end;font-size:.83rem}
-body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-utility a{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid #a7bdbb5c;color:#d3e1d8}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-scene{filter:saturate(.9)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-water{opacity:.88;mask-image:linear-gradient(180deg,transparent 0 56%,#0004 58%,#000e 63%,#000 100%)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-water{animation-name:voyage-tide-mobile;animation-duration:17s}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-beam{background:linear-gradient(90deg,#fff1cfa8 0%,#ecc48979 18%,#e9bd794d 43%,#d3b37823 76%,transparent 100%)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-beam{animation-name:voyage-sweep-mobile;animation-duration:12s}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-reflection{left:82%;width:20%}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-reflection{animation-name:voyage-reflect-mobile;animation-duration:9s}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-stars{animation-duration:7s}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-meteor{animation-duration:30s}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-mast nav a[aria-current="page"]{color:#e5d5b6;border-bottom:1px solid #cbb58b6f}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-room-actions{width:min(940px,calc(100% - 72px));position:relative;height:0;z-index:1}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-room-actions:has([hidden]){display:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion{position:absolute;right:0;top:8px;display:inline-flex;align-items:center;gap:7px;padding:6px 9px;min-height:44px;font-size:.74rem;color:#e3e9f3;border:1px solid #b6cce04e;border-radius:3px;background:#06152d6b;box-shadow:none;text-shadow:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion[hidden]{display:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion svg{width:14px;height:14px;fill:currentColor}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion .motion-play,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion[aria-pressed=true] .motion-pause{display:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion[aria-pressed=true] .motion-play{display:inline}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #main{background:transparent;position:relative;counter-reset:route-leg}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #main :is(h1,h2,p,li){text-shadow:0 1px 5px #030b20c5,0 2px 12px #06112b7f}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #main :is(.step-link,.download,a,button){text-shadow:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro{padding-bottom:23px;border-bottom:1px solid #94acbe5d}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro h1{color:#f0e3cb}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro p{color:#d7e2eb;max-width:72ch}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson{counter-increment:route-leg;padding-block:24px;border-top:0;border-bottom:1px solid #91b1c15b;background:radial-gradient(ellipse at 0 0,#2e4b6340,transparent 75%)}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2{color:#e2cba9;line-height:1.38}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2::before{content:counter(route-leg, decimal-leading-zero);display:block;font:500 .76rem/1.2 var(--ly-sans);letter-spacing:.16em;color:#acc5d3;margin:0 0 .55em;text-shadow:none}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson p,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson li{line-height:1.82;color:#e2e9f4;font-size:1rem}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .callout{padding:11px 14px;background:linear-gradient(90deg,#486b6f4b,#13294320);border-left-color:#bfccb0;color:#e5e7db}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson ol li::marker{color:#dfc294}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson :is(a.step-link,a.download){min-height:44px;color:#d3e4d6}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .lesson a:hover{color:#efdcaf}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-utility{width:min(940px,calc(100% - 72px));padding:8px 0 18px;display:flex;justify-content:flex-end;font-size:.83rem}
+body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-utility a{min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid #a7bdbb5c;color:#d3e1d8}
 @media(max-width:900px){
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-room-actions{width:calc(100% - 48px);height:auto;display:flex;justify-content:flex-end;padding-top:6px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion{position:static}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-room-actions{width:calc(100% - 48px);height:auto;display:flex;justify-content:flex-end;padding-top:6px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion{position:static}
 }
 @media(max-width:760px){
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-shade{background:linear-gradient(90deg,#06142dd4,#08162f96 65%,#08162d58),linear-gradient(180deg,#08162c1b,#06142b36)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader .intro{padding-bottom:16px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson{padding-block:18px}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson>h2::before{display:inline;margin:0 .7em 0 0}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson p,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .reader section.lesson li{font-size:.94rem;line-height:1.79}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-room-actions,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) .voyage-utility{width:calc(100% - 32px)}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-water{animation-duration:14s}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-beam{animation-duration:9.8s}
- body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro).voyage-ready .voyage-reflection{animation-duration:7.5s}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-shade{background:linear-gradient(90deg,#06142dd4,#08162f96 65%,#08162d58),linear-gradient(180deg,#08162c1b,#06142b36)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader .intro{padding-bottom:16px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson{padding-block:18px}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson>h2::before{display:inline;margin:0 .7em 0 0}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson p,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .reader section.lesson li{font-size:.94rem;line-height:1.79}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-room-actions,body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) .voyage-utility{width:calc(100% - 32px)}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-water{animation-duration:14s}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-beam{animation-duration:9.8s}
+ body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track).voyage-ready .voyage-reflection{animation-duration:7.5s}
 }
-@media(prefers-reduced-motion:reduce){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro) #voyage-motion{display:none!important}}
+@media(prefers-reduced-motion:reduce){body[data-section="career"][data-career-room="paths"]:not([data-gateway]):has(main.reader>header.intro,main #track) #voyage-motion{display:none!important}}
