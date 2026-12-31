@@ -363,6 +363,12 @@ body.atlas-home[data-gateway="universe"] :focus-visible { outline-color:#b1d7fa;
   body.atlas-home[data-gateway="universe"] .atlas-tile { padding:11px 0; row-gap:3px; }
   body.atlas-home[data-gateway="universe"] .atlas-tile .tile-link { min-height:28px; }
 }
+
+@media(min-width:1024px){
+  /* Keep the actual first chapter visible alongside the complete horizon. */
+  body.atlas-home[data-gateway="universe"] .atlas-gateway { padding-block:24px; }
+  body.atlas-home[data-gateway="universe"] #topics { padding-block-start:28px; }
+}
 </style></head>
 <body class="atlas-home" data-gateway="universe"><a class="skip" href="#main"><span lang="zh-CN">跳转到内容</span><span lang="en">Skip to content</span></a>
 <header class="shell site-header"><a class="brand" href="https://light-year.space/zh/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="Switch to English">EN</button></header>
