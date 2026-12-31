@@ -201,6 +201,22 @@
   projects.push({path:root.lang==='en'?'https://career.light-year.space/':'https://career.light-year.space/zh/',title:{zh:'远航 · 职业探索',en:'Career Compass'},tag:{zh:'职业',en:'Career'},terms:'职业 项目管理 经营分析 数据分析 商业智能 金融 职业方向 career business analysis project management finance',desc:{zh:'职业方向与可验证的成果清单',en:'Career paths and evidence-based practice'},image:'/home/art/study.webp'});
   projects.push({ path: root.lang==='en'?'https://learn.light-year.space/':'https://learn.light-year.space/zh/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'课程 学习路线 英语 日语 数据技能 programming SQL language courses roadmap', desc:{zh:'课程展馆与学习路线',en:'Course collection and learning pathways'},image:'/home/art/study.webp' });
   projects.push({ path:'https://learn.light-year.space/non-life/', title:{zh:'非寿险精算',en:'Non-life actuarial science'}, tag:{zh:'课程',en:'Course'}, terms:'精算 保险 损失模型 概率 贝叶斯 免赔额 统计 信度 actuarial insurance probability credibility Bayesian', desc:{zh:'图解、公式与逐步习题',en:'Visual explanations, formulas and worked exercises'},image:'/home/art/study.webp' });
+  // The remaining eight courses and four-week pathway are public Learn entry points. Their interior language
+  // is shared: native Home clicks carry the selected language across the subdomain.
+  for (const [route, zh, en, descZh, descEn, terms, tagZh='课程', tagEn='Course'] of [
+    ["excel","商业分析 Excel","Excel for commercial analysis","表格与经营分析","Spreadsheets and commercial analysis","电子表格 数据透视表 公式 工作簿 spreadsheet pivot table workbook formulas"],
+    ["sql","SQL 经营分析实战","SQL for business analysis","数据查询与对账","Querying and reconciling data","数据库 查询 联表 连接 聚合 database queries JOIN SQLite"],
+    ["python","Python 经营分析实战","Python for business analysis","可复现的分析流程","Reproducible analytical workflows","编程 数据清洗 数据分析 pandas programming analytics data cleaning"],
+    ["power-bi","Power BI 经营分析实战","Power BI for business analysis","数据模型、DAX 与报告","Data models, DAX and reports","PowerBI 商业智能 看板 仪表板 可视化 dashboard business intelligence data visualization"],
+    ["project-management","海外项目管理实战","Managing an overseas rollout","计划、交付与风险","Planning, delivery and risk","项目管理 海外项目 甘特图 预算 供应商 project management Gantt WBS budget"],
+    ["market-entry","东南亚市场进入：证据实验室","Southeast Asian market entry: evidence lab","真实数据与清晰标注的假设","An evidence lab with real data and clearly marked assumptions","市场进入 海外市场 东南亚 ASEAN financial model market research working capital 风险 财务模型"],
+    ["english","自然英语","English in practice","对话与职场表达","Conversation and workplace communication","英语 英文 口语 听力 面试 English speaking listening language"],
+    ["japanese","日语入门","Japanese foundations","假名、语法与会话","Kana, grammar and conversation","日语 日文 日本語 五十音 JLPT ひらがな katakana hiragana Japanese language"],
+    ["career-roadmap","四周求职技能路线","Four weeks towards commercial competence","四周求职学习与实践计划","Four weeks of career-oriented study and practice","四周 学习路线 求职路线 学习计划 职业技能 roadmap four-week career skills study plan","路线","Roadmap"]
+  ]) {
+    projects.push({path:'https://learn.light-year.space/'+route+'/',title:{zh,en},
+      tag:{zh:tagZh,en:tagEn},desc:{zh:descZh,en:descEn},terms,image:'/home/art/study.webp'});
+  }
   projects.push({path:root.lang === 'en' ? '/about/' : '/zh/about/',title:{zh:'关于我',en:'About me'},tag:{zh:'光年',en:'Light-year'},terms:'Isaac 光年 About',desc:{zh:'从好奇心开始',en:'A name made of curiosity'},image:'/home/art/dawn.webp'});
   projects.push({path:'https://journal.light-year.space/blog/observations/', title:{zh:'社会观察',en:'Social observations'},tag:{zh:'专栏',en:'Series'},terms:'时事 新闻 社会 经济 制度 城市 governance society news',desc:{zh:'对当代社会与制度的观察',en:'Reflections on contemporary society and institutions'},image:'/home/art/train.webp'});
   projects.push({path:'https://journal.light-year.space/blog/fusheng/',title:{zh:'浮生录——盛世长歌',en:'Chronicle of Mortal Lives'},tag:{zh:'专栏',en:'Series'},terms:'中国 历史 1900 普通人 文学 China history literature',desc:{zh:'自1900年开始的中国历史长歌',en:'A historical and literary chronicle of China since 1900'},image:'/home/art/dawn.webp'});
