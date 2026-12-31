@@ -169,11 +169,15 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"] #journal .section-links {flex-wrap:nowrap;flex-shrink:0}
 [data-edition="home"] #journal .meta {font-size:.76rem;margin:12px 0 5px}
 [data-edition="home"] #journal .meta span {display:none}
-[data-edition="home"] #journal .post:not(:first-child) p {display:none}
+[data-edition="home"] #journal .post:not(:first-child) p {
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;
+  grid-column:2;margin:5px 0 0;font-size:clamp(.82rem,.95vw,.94rem);line-height:1.62;color:#dce2ee;
+}
 [data-edition="home"] #journal .post:not(:first-child) {display:grid;grid-template-columns:29% minmax(0,1fr);gap:3px 15px;align-content:start;border-top:var(--rule);padding-top:18px}
-[data-edition="home"] #journal .post:not(:first-child) .cover {grid-row:span 2;align-self:start}
+[data-edition="home"] #journal .post:not(:first-child) .cover {grid-row:span 3;align-self:start}
 [data-edition="home"] #journal .post:not(:first-child) .meta {margin:0}
-[data-edition="home"] #journal .post:not(:first-child) h3 {font-size:clamp(1.35rem,2.05vw,1.8rem);line-height:1.25}
+[data-edition="home"] #journal .post:not(:first-child) h3 {color:#e2cfa7;font-size:clamp(1.35rem,2.05vw,1.8rem);line-height:1.25}
+[data-edition="home"] #journal .post:not(:first-child):hover h3 {color:#f0d8ab}
 
 [data-edition="home"] #journal .post {border-radius:0;background:none}
 [data-edition="home"] #journal .cover {border-radius:2px}
@@ -181,7 +185,6 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 [data-edition="home"] #journal .post:first-child h3 {font-size:clamp(2rem,3vw,3.1rem);line-height:1.17}
 [data-edition="home"] #journal .post p {line-height:1.7;color:var(--muted)}
 [data-edition="home"] #journal .post:not(:first-child) .cover {aspect-ratio:1.65}
-[data-edition="home"] #journal .post:not(:first-child) p {grid-column:2}
 [data-edition="home"] #journal {padding-bottom:clamp(36px,5vw,72px)}
 /* Approved original star-scroll painting. It sits behind every room, never
    covers the original hero or project art, and retains its native aspect ratio.

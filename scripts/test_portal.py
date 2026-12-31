@@ -40,8 +40,9 @@ def check_home(page):
     assert page.locator('#journal .section-links a').count()==1
     page.wait_for_function("document.querySelector('#posts h3').textContent.trim() !== 'Kaoyan Plan'")
     assert page.locator('#posts .post').count()==3
-    assert page.locator('#posts .post h3').evaluate_all("els=>els.every(e=>getComputedStyle(e).color==='rgb(216, 181, 119)')")
-    assert page.locator('#posts .post:not(:first-child) p').evaluate_all("els=>els.every(e=>getComputedStyle(e).display==='none')")
+    assert page.locator('#posts .post:first-child h3').evaluate("e=>getComputedStyle(e).color==='rgb(216, 181, 119)'")
+    assert page.locator('#posts .post:not(:first-child) h3').evaluate_all("els=>els.every(e=>getComputedStyle(e).color==='rgb(226, 207, 167)')")
+    assert page.locator('#posts .post:not(:first-child) p').evaluate_all("els=>els.every(e=>e.textContent.trim()&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).color==='rgb(220, 226, 238)'&&e.getBoundingClientRect().height>0)")
     page.mouse.click(15,180)
     assert page.locator('.pointer-starlight').count()==0
 
