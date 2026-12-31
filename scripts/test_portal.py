@@ -324,7 +324,7 @@ def check_edition(page, key, lang):
             assert page.locator('.walk-scene img').evaluate_all("els=>els.every(e=>e.naturalWidth>0 && Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-e.naturalWidth/e.naturalHeight)<.03)")
             assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
             assert page.locator('.walk-copy h2').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(220, 234, 255)','rgb(240, 202, 155)','rgb(243, 227, 186)']
-            assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e,'::before').backgroundImage.includes('radial-gradient') && getComputedStyle(e,'::before').display==='block')")
+            assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e,'::before').backgroundImage.includes('radial-gradient') && getComputedStyle(e,'::before').display==='block' && getComputedStyle(e,'::before').maskImage.includes('linear-gradient'))")
             assert page.locator('.walk-node svg').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=18)")
 
             if width>=768:

@@ -56,6 +56,9 @@ body[data-edition="explore"]{
   display:block;content:"";position:absolute;inset:-34px -35px;z-index:-1;border-radius:0;box-shadow:none;pointer-events:none;
   background:radial-gradient(ellipse 53% 79% at var(--image-aura-x) var(--image-aura-y),color-mix(in srgb,var(--aura-core) 40%,transparent) 0%,transparent 77%),
     radial-gradient(ellipse 52% 78% at var(--copy-aura-x) var(--copy-aura-y),color-mix(in srgb,var(--aura-edge) 34%,transparent) 0%,transparent 79%);
+  /* Feather the entire light field in both axes: no rectangular glow panels. */
+  mask-image:linear-gradient(to bottom,transparent,#000 23%,#000 77%,transparent),linear-gradient(to right,transparent,#000 13%,#000 87%,transparent);
+  mask-composite:intersect;
   opacity:.9;transition:opacity .7s
 }
 [data-edition="explore"] .walk-scene::after{display:none}
