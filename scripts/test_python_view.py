@@ -79,6 +79,22 @@ def run():
                         assert download.path().read_bytes()==(ROOT/"learn/python/files/python-practice.zip").read_bytes()
                         with zipfile.ZipFile(download.path()) as z:assert len(z.namelist())==9 and z.testzip() is None
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                    if name=="quality" and width in (320,390):
+                        panels=page.locator("details[open] pre.formula")
+                        assert panels.evaluate_all("""els=>els.every(e=>getComputedStyle(e).whiteSpace==='pre' && getComputedStyle(e.querySelector('code')).whiteSpace==='pre' && e.getBoundingClientRect().right<=innerWidth+1)""")
+                        assert panels.evaluate_all("""els=>els.some(e=>e.scrollWidth>e.clientWidth+1)""")
+                        long_panel=panels.filter(has_text="assert").first
+                        assert long_panel.evaluate("e=>e.querySelector('code').textContent.includes('assert')")
+                        source=(ROOT/"learn/python/quality/index.html").read_text(encoding="utf-8")
+                        import re,html
+                        original=[html.unescape(x) for x in re.findall(r'<pre class="formula"[^>]*><code>(.*?)</code></pre>',source,re.S)]
+                        assert panels.locator("code").all_text_contents()==original
+                        assert any("\n    " in code for code in original)
+                        assert long_panel.evaluate("""e=>{e.scrollLeft=e.scrollWidth;return e.scrollLeft>0}""")
+                        if width==390:
+                            long_panel.scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"python-quality-code-scrolled-{lang}-{width}.png"),animations="disabled")
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                 page.goto(HOST+"/python/")
                 page.locator("#language").click()
                 assert page.locator("html").get_attribute("lang")!=lang
