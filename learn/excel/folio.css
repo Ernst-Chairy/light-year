@@ -1,0 +1,117 @@
+/* Excel field guide: a quiet, illustrated night ledger. No commercial
+   course outside this opt-in receives these styles. */
+/* Same Learn mast proportions. Only Excel opts into this stylesheet. */
+body[data-section="excel"][data-learn-sky="course"]{--library-gutter:max(7.8vw,(100vw - 1250px)/2);--library-bar:82px;--library-serif:var(--ly-display),Georgia,serif}
+body[data-section="excel"][data-learn-sky="course"] :is(.library-navwrap,.library-footer){width:calc(100% - 2 * var(--library-gutter));max-width:none;margin-inline:auto}
+body[data-section="excel"][data-learn-sky="course"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border-bottom:1px solid #8faacb30;background:#071531ef;backdrop-filter:blur(18px)}
+body[data-section="excel"][data-learn-sky="course"] .library-navwrap{height:var(--library-bar);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
+body[data-section="excel"][data-learn-sky="course"] .library-brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;font:400 1.94rem/1 var(--library-serif);letter-spacing:-.045em;color:#f4f6ff;white-space:nowrap;-webkit-text-stroke:.35px}
+body[data-section="excel"][data-learn-sky="course"] .library-brand img{width:39px;height:auto;margin-left:-3px}
+body[data-section="excel"][data-learn-sky="course"] .library-mast nav{display:flex;justify-content:center;align-items:center;gap:clamp(20px,3vw,38px);padding:0;flex-wrap:nowrap}
+body[data-section="excel"][data-learn-sky="course"] .library-mast nav a{font:500 .9rem/1.35 var(--ly-sans);letter-spacing:.005em;color:#d5dff3;min-height:44px;padding:10px 1px;display:flex;align-items:center;white-space:nowrap}
+body[data-section="excel"][data-learn-sky="course"] .library-mast nav a:hover{color:#eace9d}
+body[data-section="excel"][data-learn-sky="course"] .library-tools{display:flex;align-items:center;justify-self:end;gap:6px;margin-right:-7px}
+body[data-section="excel"][data-learn-sky="course"] #language,body[data-section="excel"][data-learn-sky="course"] #library-menu{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#f0f4ff;font-weight:500;font-size:.875rem;min-height:42px;height:42px;padding:0;gap:8px;border-radius:0}
+body[data-section="excel"][data-learn-sky="course"] #language{min-width:78px;padding-right:6px}
+body[data-section="excel"][data-learn-sky="course"] #language::before{content:"";display:inline-block;width:21px;height:21px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat}
+body[data-section="excel"][data-learn-sky="course"] #library-menu{display:none;width:42px}
+body[data-section="excel"][data-learn-sky="course"] #library-menu svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+body[data-section="excel"][data-learn-sky="course"] .library-footer{border-top:1px solid #9eb2cc38;padding:22px 0 30px;font-size:.85rem;color:#b9c5d5;display:flex;justify-content:center;background:transparent}
+body[data-section="excel"][data-learn-sky="course"] #main :is(.primary,.secondary,button,input,progress){text-shadow:none}
+body[data-section="excel"][data-learn-sky="course"] :is(a,summary,button):focus-visible{outline:2px solid #e1d0a8;outline-offset:3px}
+@media(max-width:1080px){body[data-section="excel"][data-learn-sky="course"]{--library-gutter:6vw;--library-bar:74px}}
+@media(max-width:850px){body[data-section="excel"][data-learn-sky="course"]{--library-gutter:5vw}body[data-section="excel"][data-learn-sky="course"] .library-brand{font-size:1.65rem;gap:6px}body[data-section="excel"][data-learn-sky="course"] .library-brand img{width:34px}body[data-section="excel"][data-learn-sky="course"] .library-tools{gap:1px}}
+@media(max-width:900px){
+ body[data-section="excel"][data-learn-sky="course"] .library-navwrap{display:flex;justify-content:space-between}
+ body[data-section="excel"][data-learn-sky="course"].library-enhanced #library-menu{display:inline-flex}
+ body[data-section="excel"][data-learn-sky="course"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f5;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
+ body[data-section="excel"][data-learn-sky="course"].library-enhanced .library-mast nav{display:none}
+ body[data-section="excel"][data-learn-sky="course"].library-enhanced .library-mast.menu-open nav{display:flex}
+}
+@media(max-width:760px){
+ body[data-section="excel"][data-learn-sky="course"]{--library-gutter:5.6vw;--library-bar:66px}
+ body[data-section="excel"][data-learn-sky="course"] .library-tools{margin-right:-8px}
+ body[data-section="excel"][data-learn-sky="course"] #language{min-width:51px;padding:0 5px;gap:5px}
+ body[data-section="excel"][data-learn-sky="course"] #language::before{width:17px;height:19px}
+ body[data-section="excel"][data-learn-sky="course"] #library-menu{width:37px}
+ body[data-section="excel"][data-learn-sky="course"] #library-menu svg{width:19px;height:19px}
+}
+@media(max-width:375px){
+ body[data-section="excel"][data-learn-sky="course"] .library-brand{font-size:1.48rem}
+ body[data-section="excel"][data-learn-sky="course"] .library-brand img{width:31px}
+ body[data-section="excel"][data-learn-sky="course"] #language{min-width:43px;padding:0 3px}
+ body[data-section="excel"][data-learn-sky="course"] #language::before{display:none}
+ body[data-section="excel"][data-learn-sky="course"] #library-menu{width:34px}
+}
+
+
+body[data-section="excel"][data-learn-sky="course"] .library-brand>span{font:inherit;letter-spacing:inherit;color:inherit}
+body[data-section="excel"][data-learn-sky="course"] .library-brand{min-width:0}
+body[data-section="excel"][data-learn-sky="course"] .library-footer{border:0;border-top:1px solid #9eb2cc38}
+body[data-section="excel"][data-learn-sky="course"] .library-tools button{box-shadow:none;text-shadow:none}
+body[data-section="excel"][data-learn-sky="course"] .skip:focus{z-index:16}
+body[data-section="excel"][data-learn-sky="course"] .course-subnav{width:calc(100% - 2 * var(--library-gutter));max-width:none}
+body[data-section="excel"][data-learn-sky="course"] .course-nav{
+  display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,3vw,32px);flex-wrap:nowrap;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap;
+  border:0;border-bottom:1px solid #97acd13f;padding:0;margin:0;color:#d2dced;font-size:.85rem;
+}
+body[data-section="excel"][data-learn-sky="course"] .course-nav a{flex:none;min-height:44px;padding:9px 2px;display:flex;align-items:center;border-bottom:1px solid transparent}
+body[data-section="excel"][data-learn-sky="course"] .course-nav a[aria-current="page"]{color:#e8d6b5;border-bottom-color:#d4ba8b}
+body[data-section="excel"][data-learn-sky="course"] .course-nav a:hover{color:#ead5ac}
+body[data-section="excel"][data-learn-sky="course"] {background:#091630!important;isolation:isolate;--excel-warm:#e8d5b7;--excel-rule:#b2c5e247}
+body[data-section="excel"][data-learn-sky="course"]::before{content:none}
+body[data-section="excel"][data-learn-sky="course"] .library-sky::after{
+  background:linear-gradient(90deg,#06142e58,#08172c38 50%,#07152f55),
+  linear-gradient(180deg,#07162b32,#07152d42 72%,#06132a57);
+}
+body[data-section="excel"][data-learn-sky="course"].library-sky-ready .library-nebula{animation-name:excel-folio-drift;animation-duration:20s;animation-timing-function:cubic-bezier(.22,.48,.58,1)}
+@keyframes excel-folio-drift{from{transform:translate3d(-5.5%,2.2%,0) scale(1.04)}to{transform:translate3d(5.5%,-2.2%,0) scale(1.11)}}
+body[data-section="excel"][data-learn-sky="course"].library-sky-ready .library-cloudlight{animation-duration:14s;animation-timing-function:linear}
+body[data-section="excel"][data-learn-sky="course"].library-sky-ready .library-starlight{animation-duration:5.8s}
+body[data-section="excel"][data-learn-sky="course"].library-sky-ready .library-nearstars{animation-duration:12s;animation-timing-function:linear}
+body[data-section="excel"][data-learn-sky="course"] .excel-main{background:transparent;padding-top:clamp(1rem,3.4vw,2.5rem)}
+body[data-section="excel"][data-learn-sky="course"] #main,body[data-section="excel"][data-learn-sky="course"] #main [id]{scroll-margin-top:calc(var(--library-bar) + 12px)}
+body[data-section="excel"][data-learn-sky="course"] :is(.excel-title,.sheet,.scope-note) :is(p,h1,h2,h3,li):not(.kicker){text-shadow:0 1px 5px #030b20bf,0 2px 12px #06112b76}
+body[data-section="excel"][data-learn-sky="course"] .excel-title h1{color:#ebdcc1}
+body[data-section="excel"][data-learn-sky="course"] .excel-title p{color:#d6dfef}
+body[data-section="excel"][data-learn-sky="course"] .folio-sky-actions{margin:5px 0 7px;display:flex;justify-content:flex-start}
+body[data-section="excel"][data-learn-sky="course"] .folio-sky-actions .library-sky-toggle{min-height:44px;font-size:.74rem;color:#d3ddeb;border-color:#a1b6d351;background:#0b1c3473;padding:6px 10px}
+body[data-section="excel"][data-learn-sky="course"] .scope-note{background:radial-gradient(ellipse at 3% 5%,#779e9530,transparent 76%);border-left:2px solid #b5d1c3}
+body[data-section="excel"][data-learn-sky="course"] .sheet{background:transparent;border-top-color:var(--excel-rule)}
+body[data-section="excel"][data-learn-sky="course"] .excel-grid{border-block:1px solid var(--excel-rule)}
+body[data-section="excel"][data-learn-sky="course"] .excel-grid .route-card{background:radial-gradient(ellipse at 0 0,#739f9c23,transparent 67%);transition:background .25s}
+body[data-section="excel"][data-learn-sky="course"] .excel-grid .route-card:last-child{border-bottom:0;background:radial-gradient(ellipse at 0 0,#bc9c7020,transparent 70%)}
+body[data-section="excel"][data-learn-sky="course"] .route-card>.kicker{
+  width:min(100%,96px);min-height:66px;display:grid;place-content:center;justify-items:center;
+  margin:3px 0 0;padding:7px 6px;line-height:1.45;letter-spacing:.065em;text-align:center;
+  border:1px solid #bfd9c64a;border-left:3px solid #a2c6b6a6;border-radius:1px 3px 3px 1px;
+  background:linear-gradient(90deg,#08132b75 0 8%,transparent 8% 12%,#c5e3cb29 12% 14%,transparent 14%),linear-gradient(135deg,#405c629c,#172947bd);
+  color:#dae6d6;box-shadow:2px 3px 8px #02091565;transition:transform .25s,filter .25s;
+}
+body[data-section="excel"][data-learn-sky="course"] .route-card:last-child>.kicker{border-left-color:#d4b887b0;border-color:#d4b8876a;color:#e5d7bd;background:linear-gradient(90deg,#10152e75 0 8%,transparent 8% 12%,#e5d3bf33 12% 14%,transparent 14%),linear-gradient(135deg,#675a619c,#172947c9)}
+body[data-section="excel"][data-learn-sky="course"] .route-card:is(:hover,:focus-within)>.kicker{transform:translateY(-3px) rotate(-.8deg);filter:brightness(1.12)}
+body[data-section="excel"][data-learn-sky="course"] .route-card .primary{min-height:44px;text-shadow:none}
+body[data-section="excel"][data-learn-sky="course"] .resource-entry{background:radial-gradient(ellipse at 2% 4%,#7388af22,transparent 71%);border-top-color:#adbfce55}
+body[data-section="excel"][data-learn-sky="course"] .formula{
+  max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;white-space:pre;
+  border-left-color:#9ccebd9c;background:linear-gradient(100deg,#142d3d9c,#13264055,transparent);
+  color:#e6f1e9;text-shadow:none;scrollbar-color:#94adca transparent;
+}
+body[data-section="excel"][data-learn-sky="course"] .formula code{white-space:pre;text-shadow:none}
+body[data-section="excel"][data-learn-sky="course"] .table-wrap{background:linear-gradient(135deg,#162a436e,#17264335);overscroll-behavior-x:contain;text-shadow:none}
+body[data-section="excel"][data-learn-sky="course"] .table-wrap caption{background:linear-gradient(100deg,#294650a0,#243c5465);color:#e0ebe3}
+body[data-section="excel"][data-learn-sky="course"] .table-wrap th{background:#203b5680;color:#e4edf0}
+body[data-section="excel"][data-learn-sky="course"] .table-wrap td{color:#e5ecf7}
+body[data-section="excel"][data-learn-sky="course"] .table-wrap tbody tr:nth-child(even) td{background:#5b729127}
+body[data-section="excel"][data-learn-sky="course"] .sheet details{background:radial-gradient(ellipse at 0 0,#9d8c712b,transparent 70%);border-top-color:#bdab8b75}
+body[data-section="excel"][data-learn-sky="course"] .sheet summary{color:#ead4b2}
+body[data-section="excel"][data-learn-sky="course"] .margin-visual{background:radial-gradient(ellipse at 0 0,#53788834,transparent 76%);border-color:var(--excel-rule)}
+body[data-section="excel"][data-learn-sky="course"] :is(.formula,.table-wrap,.margin-visual,.bar-row,.download-pair a,.excel-pager a){text-shadow:none}
+@media(max-width:650px){
+ body[data-section="excel"][data-learn-sky="course"] .course-nav{font-size:.78rem;gap:16px}
+ body[data-section="excel"][data-learn-sky="course"] .excel-grid .route-card{grid-template-columns:78px minmax(0,1fr);padding-block:13px}
+ body[data-section="excel"][data-learn-sky="course"] .route-card>.kicker{font-size:.64rem;padding:6px 3px;min-height:64px}
+ body[data-section="excel"][data-learn-sky="course"] .folio-sky-actions{margin-block:4px 5px}
+ body[data-section="excel"][data-learn-sky="course"] .formula{padding:.65rem .55rem}
+}

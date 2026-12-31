@@ -24,7 +24,8 @@ def shell(path,zh,en,body):
         main_classes='shell excel-main',
         nav=[(BASE,'课程总览','Overview'),(BASE+'cleaning/','数据整理','Clean data'),(BASE+'analysis/','经营分析','Analyse')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://career.light-year.space/','求职工作台','Career Compass'),('#main','返回顶部 ↑','Back to top ↑')],
-        body=body,spacious_markup=True)
+        body=body,styles=('/home/learn-sky.css','/learn/excel/folio.css?v=1'),
+        scripts=('/learn/excel/folio.js?v=1',),spacious_markup=True)
 def title(n,z,e,lead):return '<div class="excel-title"><p class="kicker">BUSINESS EXCEL / '+n+'</p>'+bi('h1',z,e)+p(*lead)+'</div>'
 def nav(prev,next=None):
     return '<nav class="excel-pager" aria-label="Lesson navigation">'+a(BASE,'← 课程总览','← Overview',' class="secondary"')+(a(BASE+next,'下一课：经营分析 →','Next: business analysis →',' class="primary"') if next else a(BASE+prev,'← 数据整理','← Data cleaning',' class="secondary"'))+'</nav>'
