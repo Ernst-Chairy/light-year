@@ -172,6 +172,35 @@ def check_motion(browser):
     tablet.close()
 
 
+def check_project_motion(browser):
+    page=browser.new_page(locale='en-US',viewport={'width':1440,'height':900},reduced_motion='no-preference')
+    page.route("**/*",serve)
+    page.goto("https://projects.light-year.space/")
+    assert page.locator('#night-backdrop img').evaluate("i=>i.decode().then(()=>i.naturalWidth===793 && i.naturalHeight===1983)")
+    page.mouse.click(26,180)
+    page.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
+    assert page.locator('.pointer-starlight').count()==1
+    page.wait_for_timeout(170)
+    page.screenshot(path=OUT/'projects-click-star.png',animations='allow')
+    page.locator('nav a[href="#finance"]').click()
+    page.wait_for_function("location.hash==='#finance'")
+    assert page.locator('nav a[href="#finance"]').get_attribute('aria-current')=='location'
+    page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress)>.2")
+    page.screenshot(path=OUT/'projects-scrolled-1440.png',animations='allow')
+    page.wait_for_function("Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>=1")
+    page.locator('#starlight-switch').click()
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
+    page.close()
+    tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
+    tablet.route("**/*",serve)
+    tablet.goto("https://projects.light-year.space/zh/")
+    tablet.touchscreen.tap(16,185)
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
+    tablet.wait_for_timeout(170)
+    tablet.screenshot(path=OUT/'projects-tablet-star.png',animations='allow')
+    tablet.close()
+
+
 def check_edition(page, key, lang):
     host = "www" if key == "about" else key
     origin = f"https://{host}.light-year.space/"
@@ -186,9 +215,19 @@ def check_edition(page, key, lang):
     }""")
     assert page.locator("html").get_attribute("lang") == ("zh-Hans" if lang else "en")
     assert page.locator('link[rel="canonical"]').get_attribute("href") == url
-    assert page.locator("nav a").count() == 7
-    for room in ("learn", "career"):
-        assert page.locator(f'nav a[href="https://{room}.light-year.space/{lang}"]').count() == 1
+    if key == "projects":
+        assert page.locator("nav a").count()==4
+        for cat,host in (("science","universe"),("history","epoch"),("finance","finance"),("worldbuilding","atlas")):
+            assert page.locator(f'nav a[href="#{cat}"]').count()==1
+            assert page.locator(f'#{cat} .project[href="https://{host}.light-year.space/{lang}"]').count()==1
+        assert page.locator('footer a').count()==0
+        assert page.locator('#project-gallery-style').count()==1
+        assert page.locator('#project-gallery-script').count()==1
+    else:
+        assert page.locator("nav a").count() == 7
+        for room in ("learn", "career"):
+            assert page.locator(f'nav a[href="https://{room}.light-year.space/{lang}"]').count() == 1
+        if key == "www":assert page.locator('footer a').count()==0
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)
@@ -202,12 +241,21 @@ def check_edition(page, key, lang):
             assert page.locator('#featured .section-head h2').evaluate("e=>getComputedStyle(e).color")== 'rgb(216, 181, 119)'
             assert page.locator('#nightfall-style').count()==1 and page.locator('#nightfall-script').count()==1
             assert page.locator('link[href*="nightfall.css"],script[src*="nightfall.js"]').count()==0
+        if key == "projects":
+            assert page.locator('#night-backdrop').evaluate("e=>getComputedStyle(e).position")=='fixed'
+            assert page.locator('#night-atmosphere').evaluate("e=>getComputedStyle(e).position")=='fixed'
+            assert page.locator('h1').evaluate("e=>getComputedStyle(e).color")=='rgb(231, 198, 136)'
+            assert page.locator('#projects .project img').evaluate_all("els=>els.every(e=>e.naturalWidth===1774 && Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-2)<.025 && getComputedStyle(e).objectFit==='contain')")
+            assert page.locator('#projects .project').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+            if width>=768:
+                assert page.locator('#science img').bounding_box()['x']<page.locator('#science h3').bounding_box()['x']
+                assert page.locator('#history img').bounding_box()['x']>page.locator('#history h3').bounding_box()['x']
         if key == "www" and width >= 768:
             assert page.locator('#featured img').bounding_box()['width'] <= width*.66
             for picture in page.locator('#projects .project img').all():
                 box=picture.bounding_box()
                 assert box['width'] <= width*.42 and abs(box['width']/box['height']-2)<.03
-        if width in (390, 1440) or (key == "www" and width == 820):
+        if width in (390, 1440) or (key in ("www","projects") and width == 820):
             page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
                             full_page=True, animations="disabled")
             if key == "www" and width == 1440:
@@ -233,5 +281,6 @@ if __name__ == "__main__":
             for lang in ("", "zh/"):
                 check_edition(page, key, lang)
         check_motion(browser)
+        check_project_motion(browser)
         browser.close()
         assert not errors, errors

@@ -1,0 +1,82 @@
+/* The Projects waystation: the main site's own night sky, with a smaller
+   navigation vocabulary and quiet illustrated catalogue. */
+body[data-edition="projects"]{
+  --night:#06132f;--white:#eff1f7;--paper:#e7c688;--muted:#d2d8e4;--caption:#c0c9dc;
+  --gold:#d8b577;--line:#96b1d334;--rule:1px solid var(--line);
+  position:relative;isolation:isolate;background:#06132f;color:var(--white);
+}
+[data-edition="projects"] .blog-wrap{width:min(1240px,88vw)}
+[data-edition="projects"] .blog-header{
+  position:sticky;top:0;z-index:10;background:#071531e9;border-color:var(--line);
+  backdrop-filter:blur(14px)
+}
+[data-edition="projects"] .blog-nav{min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding-block:9px}
+[data-edition="projects"] .blog-brand{font:400 1.8rem/1 var(--display);display:flex;gap:9px;align-items:center;margin:0;white-space:nowrap}
+[data-edition="projects"] .blog-brand small{font:400 .8rem/1.2 var(--reading);color:var(--caption);border-left:1px solid var(--line);padding-left:9px}
+[data-edition="projects"] .blog-nav nav{justify-content:center;gap:clamp(16px,3vw,36px);flex-wrap:wrap}
+[data-edition="projects"] .blog-nav nav a{color:#d9e2f2;white-space:nowrap;font-size:.94rem;text-underline-offset:5px}
+[data-edition="projects"] .blog-nav nav a:hover,[data-edition="projects"] .blog-nav nav a[aria-current]{color:var(--paper);text-decoration:underline}
+[data-edition="projects"] .blog-nav #blog-language{color:var(--paper);min-width:44px;min-height:44px}
+[data-edition="projects"] main,[data-edition="projects"] footer{position:relative;z-index:2}
+[data-edition="projects"] main.landing{flex:1;padding-block:clamp(30px,4.3vw,64px) clamp(42px,5vw,72px)}
+[data-edition="projects"] .journal-intro{border-bottom:var(--rule);margin:0;padding:0 0 clamp(16px,2.4vw,30px)}
+[data-edition="projects"] .journal-intro>div{width:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(12px,4vw,56px);align-items:end}
+[data-edition="projects"] .journal-intro h1{font:400 clamp(3.2rem,6vw,5.7rem)/1.06 var(--book);color:#e7c688;letter-spacing:-.035em;margin:0;text-shadow:0 2px 12px #06132f}
+[data-edition="projects"]:lang(zh) .journal-intro h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(2.5rem,4.8vw,4.5rem);letter-spacing:.04em;line-height:1.2}
+[data-edition="projects"] .journal-intro .lead{color:#e1e6ef;max-width:42ch;font-size:clamp(.94rem,1.12vw,1.09rem);line-height:1.75;margin:0 0 3px}
+[data-edition="projects"] .project-motion{position:relative;display:flex;justify-content:flex-end;align-items:center;height:44px}
+[data-edition="projects"] .project-motion .starlight-switch{min-height:44px;color:var(--caption);font-size:.76rem;display:flex;gap:6px;align-items:center}
+[data-edition="projects"] .project-motion .starlight-switch[hidden]{display:none}
+[data-edition="projects"] .project-motion .starlight-switch svg{width:13px;height:13px;color:#a9bdd9}
+[data-edition="projects"] .project-motion .starlight-switch[aria-pressed="true"] svg {color:#e8d2a6;filter:drop-shadow(0 0 6px #e9d5b8)}
+[data-edition="projects"] #projects{padding:0}
+[data-edition="projects"] #projects .collection{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+[data-edition="projects"] .gallery-category{scroll-margin-top:92px;padding:clamp(22px,3.2vw,45px) 0;border-bottom:var(--rule);min-width:0}
+[data-edition="projects"] .gallery-category:first-child{padding-top:5px}
+[data-edition="projects"] .gallery-category:last-child{border-bottom:0;padding-bottom:0}
+[data-edition="projects"] .gallery-category h2{font:400 clamp(1.55rem,2.4vw,2.25rem)/1.15 var(--book);color:#d8b577;letter-spacing:.015em;margin:0 0 16px}
+[data-edition="projects"]:lang(zh) .gallery-category h2{font:500 clamp(1.3rem,2.05vw,1.9rem)/1.4 "Songti SC","Noto Serif CJK SC",serif}
+[data-edition="projects"] #projects .gallery-category .project{
+  display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(20px,5vw,68px);align-items:center;
+  padding:0;min-height:0;border:0;border-radius:0;background:none;overflow:visible;text-decoration:none;isolation:auto;min-width:0
+}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .project{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .plate-image{grid-column:2;grid-row:1}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .project>div:not(.plate-image){grid-column:1;grid-row:1}
+[data-edition="projects"] #projects .project::before,[data-edition="projects"] #projects .project::after{display:none}
+[data-edition="projects"] #projects .project>div{padding:0;min-width:0}
+[data-edition="projects"] #projects .plate-image{position:relative;overflow:hidden;aspect-ratio:2/1;background:#071731;border:1px solid #dbcaab2b;border-radius:2px;box-shadow:0 12px 36px #010b2655}
+[data-edition="projects"] #projects .plate-image img{
+  position:static;inset:auto;z-index:auto;display:block;width:100%;height:100%;margin:0;object-fit:contain;aspect-ratio:2/1;transform:none;border-radius:0;transition:filter .3s,transform .55s
+}
+[data-edition="projects"] #projects .project:is(:hover,:focus-visible) img{filter:brightness(1.1);transform:scale(1.018)}
+[data-edition="projects"] #projects .project h3{font:400 clamp(2rem,3.7vw,3.65rem)/1.12 var(--book);color:#e7c688;letter-spacing:-.025em;text-wrap:balance;}
+[data-edition="projects"]:lang(zh) #projects .project h3:not([lang="en"]){font:500 clamp(1.65rem,2.75vw,2.6rem)/1.35 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.02em}
+[data-edition="projects"] #projects .project .kind{font-size:.78rem;color:var(--caption);margin-bottom:6px;letter-spacing:.025em}
+[data-edition="projects"] #projects .project .kind::before{content:none}
+[data-edition="projects"] #projects .project p{color:#e1e6ef;line-height:1.73;font-size:clamp(.93rem,1.12vw,1.08rem);margin:9px 0 0;max-width:48ch;text-shadow:0 1px 5px #06132f}
+[data-edition="projects"] #projects .invitation{color:#e2cfa7;border-bottom:1px solid #d8b57767;margin-top:15px;font-size:.91rem;line-height:1.5}
+[data-edition="projects"] #projects .project:is(:hover,:focus-visible) .invitation{color:#f6dfb4;border-color:#f6dfb4}
+[data-edition="projects"] .blog-footer{border-color:var(--line);color:var(--muted);background:none}
+[data-edition="projects"] .blog-footer .blog-wrap{justify-content:flex-start;padding-block:25px}
+@media(max-width:899px){
+  [data-edition="projects"] .blog-nav{grid-template-columns:1fr auto;gap:3px 10px}
+  [data-edition="projects"] .blog-nav nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:3px 8px;padding:0}
+  [data-edition="projects"] .blog-nav nav a{padding:5px 1px;font-size:.83rem}
+  [data-edition="projects"] .gallery-category{scroll-margin-top:125px}
+}
+@media(max-width:720px){
+  [data-edition="projects"] .blog-wrap{width:89vw}
+  [data-edition="projects"] .blog-brand{font-size:1.55rem}
+  [data-edition="projects"] .journal-intro>div{display:block}
+  [data-edition="projects"] .journal-intro h1{font-size:clamp(2.8rem,10vw,4rem)}
+  [data-edition="projects"]:lang(zh) .journal-intro h1{font-size:clamp(2.25rem,8vw,3rem)}
+  [data-edition="projects"] .journal-intro .lead{margin-top:12px}
+  [data-edition="projects"] #projects .gallery-category .project,[data-edition="projects"] #projects .gallery-category:nth-child(even) .project{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+  [data-edition="projects"] #projects .gallery-category:nth-child(even) .plate-image,[data-edition="projects"] #projects .gallery-category:nth-child(even) .project>div:not(.plate-image){grid-column:auto;grid-row:auto}
+  [data-edition="projects"] #projects .project h3{font-size:2.35rem}
+  [data-edition="projects"]:lang(zh) #projects .project h3:not([lang="en"]){font-size:1.85rem}
+  [data-edition="projects"] #projects .project .kind{margin-bottom:4px}
+  [data-edition="projects"] #projects .project p{font-size:.94rem;line-height:1.65}
+  [data-edition="projects"] #projects .invitation{margin-top:10px}
+}
