@@ -1,10 +1,54 @@
 [
   {
-    "id": "roborock-latam-gtm-2027", "company": ["石头科技","Roborock"], "title": ["海外GTM岗（拉美）","Latin America go-to-market (GTM)"], "category": "international", "status": "open", "checked": "2026-12-29T21:23:00+08:00", "deadline": "2026-12-31", "deadline_note": ["公告称12月底，未给具体时刻","Announcement says end of December; exact hour not stated"], "location": ["深圳；拉美业务，未承诺常驻海外","Shenzhen; Latin American remit, no guaranteed overseas assignment"], "degree": ["本科及以上应届生；校招公告毕业区间2026.09–2027.08","New graduates with a bachelor’s degree or higher; campaign covers Sep 2026–Aug 2027"],
-    "work": ["跨部门推进新品上市，研究消费者、竞品与区域渠道，规划价格、合规及上市进度，跟踪销量和复盘。","Coordinate launches across teams, research consumers, competitors and channels, plan pricing and compliance, and review sales outcomes."],
-    "requirements": ["流利英语、商业洞察、结构化研究与项目协作；西语及GTM实习优先。","Fluent English, commercial insight, structured research and cross-functional coordination; Spanish or GTM internship is helpful."],
-    "caveat": ["中台轮岗后深入一线，但公告仍写深圳；海外派驻及是否接受特定专业以HR为准。","Training rotates across central teams; base remains Shenzhen. Confirm any eventual overseas posting and major classification with HR."],
-    "url":"https://roborock.zhiye.com/campus/detail?jobAdId=c6efc8e7-d1f6-40ee-b861-d1e6f163abbf","evidence":"https://career.nankai.edu.cn/correcruit/content/id/120661.html","evidence_note":["官网职位详情显示立即投递；高校12月8日公告给出批次截止。","Employer detail displayed an application option; Dec 8 university announcement gives campaign deadline."],"skills":["English","Market research","Project coordination","Data reporting"]
+    "id": "roborock-latam-gtm-2027",
+    "company": [
+      "石头科技",
+      "Roborock"
+    ],
+    "title": [
+      "海外GTM岗（拉美）",
+      "Latin America go-to-market (GTM)"
+    ],
+    "category": "international",
+    "status": "closed",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": "2026-12-31",
+    "deadline_note": [
+      "公告称12月底，未给具体时刻",
+      "Announcement says end of December; exact hour not stated"
+    ],
+    "location": [
+      "深圳；拉美业务，未承诺常驻海外",
+      "Shenzhen; Latin American remit, no guaranteed overseas assignment"
+    ],
+    "degree": [
+      "本科及以上应届生；校招公告毕业区间2026.09–2027.08",
+      "New graduates with a bachelor’s degree or higher; campaign covers Sep 2026–Aug 2027"
+    ],
+    "work": [
+      "跨部门推进新品上市，研究消费者、竞品与区域渠道，规划价格、合规及上市进度，跟踪销量和复盘。",
+      "Coordinate launches across teams, research consumers, competitors and channels, plan pricing and compliance, and review sales outcomes."
+    ],
+    "requirements": [
+      "流利英语、商业洞察、结构化研究与项目协作；西语及GTM实习优先。",
+      "Fluent English, commercial insight, structured research and cross-functional coordination; Spanish or GTM internship is helpful."
+    ],
+    "caveat": [
+      "中台轮岗后深入一线，但公告仍写深圳；海外派驻及是否接受特定专业以HR为准。",
+      "Training rotates across central teams; base remains Shenzhen. Confirm any eventual overseas posting and major classification with HR."
+    ],
+    "url": "https://roborock.zhiye.com/campus/detail?jobAdId=c6efc8e7-d1f6-40ee-b861-d1e6f163abbf",
+    "evidence": "https://career.nankai.edu.cn/correcruit/content/id/120661.html",
+    "evidence_note": [
+      "12月31日官网原职位链接跳转至 /job/empty，明确显示该职位停止招聘；此前高校公告所列批次截止日保留。",
+      "On 31 December the original employer detail redirected to /job/empty and stated that recruitment for this role had stopped. The originally announced campaign deadline is retained."
+    ],
+    "skills": [
+      "English",
+      "Market research",
+      "Project coordination",
+      "Data reporting"
+    ]
   },
   {
     "id":"jt-finance-trainee-2027","company":["极兔速递","J&T Express"],"title":["集团财务管培生（海外储备）","Group finance trainee (overseas reserve)"],"category":"overseas","status":"open","checked":"2026-12-29T21:23:00+08:00","deadline":null,"deadline_note":["未披露","Not disclosed"],"location":["上海轮岗；后续可外派，时间及国家未定","Shanghai rotations; subsequent overseas posting possible, no timing or country specified"],"degree":["全日制本科及以上，2026.09–2027.07毕业","Full-time bachelor’s or above, graduating Sep 2026–Jul 2027"],
@@ -2537,11 +2581,11 @@
       "Standard Chartered"
     ],
     "status": "open",
-    "checked": "2026-12-30T23:45:00+08:00",
-    "deadline": "2026-12-31",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": "2027-01-31",
     "deadline_note": [
-      "雇主职位列明12月31日结束；未给具体时刻，宜尽早提交。",
-      "Employer lists 31 December as the posting end date; exact closing time unspecified."
+      "官网显示2026年12月31日为发布开始日，2027年1月31日为结束日；时刻未披露。",
+      "Employer lists 31 December 2026 as posting start and 31 January 2027 as posting end; exact hour not stated."
     ],
     "degree": [
       "2027毕业生计划；毕业时间不晚于2027年7月。不限学科；应具备申请地永久合法工作权。官网未单列学位等级，具体资格须确认。",
@@ -2552,8 +2596,8 @@
       "Ownership, commercial curiosity, analytical judgement, learning agility, collaboration and resilience. No individual language certificate threshold specified."
     ],
     "evidence_note": [
-      "12月30日官网职位详情HTTP 200，实际页面含两个Apply now入口，明确2027年7月到岗、两年培养、12月31日结束与六个月限投一岗；未提交申请。",
-      "Employer detail returned HTTP 200 with two Apply now links on 30 December, specifying a July 2027 start, a two-year programme, 31 December posting end, and one application per six months. No application submitted."
+      "12月31日复核官方职位HTML：HTTP 200，两个Apply now入口，开始12月31日、结束2027年1月31日。此前截止记录订正；未提交申请。",
+      "On 31 December, official detail HTML returned HTTP 200, two Apply now controls, posting start 31 Dec and end 31 Jan 2027. Corrected the prior date; no application submitted."
     ],
     "id": "sc-transaction-services-shanghai-2027",
     "title": [
@@ -2591,11 +2635,11 @@
       "Standard Chartered"
     ],
     "status": "open",
-    "checked": "2026-12-30T23:45:00+08:00",
-    "deadline": "2026-12-31",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": "2027-01-31",
     "deadline_note": [
-      "雇主职位列明12月31日结束；未给具体时刻，宜尽早提交。",
-      "Employer lists 31 December as the posting end date; exact closing time unspecified."
+      "官网显示2026年12月31日为发布开始日，2027年1月31日为结束日；时刻未披露。",
+      "Employer lists 31 December 2026 as posting start and 31 January 2027 as posting end; exact hour not stated."
     ],
     "degree": [
       "2027毕业生计划；毕业时间不晚于2027年7月。不限学科；应具备申请地永久合法工作权。官网未单列学位等级，具体资格须确认。",
@@ -2606,8 +2650,8 @@
       "Commercial curiosity, analytical judgement, collaboration and learning agility; technical roles particularly value finance, economics, accounting, mathematics and statistics. No individual language certificate threshold specified."
     ],
     "evidence_note": [
-      "12月30日官网职位详情HTTP 200，实际页面含两个Apply now入口，明确2027年7月到岗、两年培养、12月31日结束与六个月限投一岗；未提交申请。",
-      "Employer detail returned HTTP 200 with two Apply now links on 30 December, specifying a July 2027 start, a two-year programme, 31 December posting end, and one application per six months. No application submitted."
+      "12月31日复核官方职位HTML：HTTP 200，两个Apply now入口，开始12月31日、结束2027年1月31日。此前截止记录订正；未提交申请。",
+      "On 31 December, official detail HTML returned HTTP 200, two Apply now controls, posting start 31 Dec and end 31 Jan 2027. Corrected the prior date; no application submitted."
     ],
     "id": "sc-syndicate-portfolio-management-beijing-2027",
     "title": [
@@ -2637,6 +2681,268 @@
       "Risk analysis",
       "Data-driven analysis",
       "Collaboration"
+    ]
+  },
+  {
+    "id": "xiaomi-international-retail-field-force-2027",
+    "company": [
+      "小米",
+      "Xiaomi"
+    ],
+    "title": [
+      "渠道零售FF主管",
+      "Channel retail field-force supervisor"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "职位详情未披露截止日",
+      "No closing date stated in the individual listing"
+    ],
+    "location": [
+      "北京；国际零售项目，未明确外派",
+      "Beijing; international retail projects, no overseas posting stated"
+    ],
+    "degree": [
+      "2027届本科及以上；不限专业，集团公告毕业区间2026.09–2027.08",
+      "2027 graduate recruitment, bachelor’s or higher; all majors, campaign covers Sep 2026–Aug 2027"
+    ],
+    "work": [
+      "协助制定国际零售人员与供应商协作标准，分析人员效率和费用，维护经营看板并跟进跨国项目进度。",
+      "Help standardise international retail workforce and vendor processes, analyse staffing productivity and costs, maintain dashboards and track cross-border projects."
+    ],
+    "requirements": [
+      "英语可用于工作；熟练Excel、PowerPoint，数据分析与结构化问题解决；SQL、Power BI或Python优先。",
+      "Working English, Excel and PowerPoint proficiency, analytical and structured problem-solving skills; SQL, Power BI or Python preferred."
+    ],
+    "caveat": [
+      "官网归类销售类；职责偏人员体系、经营分析和项目交付，但仍需核实个人销售考核、零售现场安排与工作地点。",
+      "Classified as sales by the employer. Duties centre on workforce systems, performance analysis and delivery; confirm whether the role carries individual sales quotas, shop-floor responsibilities or foreign placement."
+    ],
+    "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7670885141824178458/detail",
+    "evidence": "https://hr.xiaomi.com/website/campus.html",
+    "evidence_note": [
+      "雇主官网详情标注2027届正式校招、热招并显示投递按钮。",
+      "Employer detail showed a formal 2027 graduate role, marked actively recruiting, with an application button."
+    ],
+    "skills": [
+      "English",
+      "Excel",
+      "Project coordination",
+      "Performance analysis",
+      "PowerPoint",
+      "SQL"
+    ]
+  },
+  {
+    "id": "jt-terminal-management-trainee-2027",
+    "company": [
+      "极兔速递",
+      "J&T Express"
+    ],
+    "title": [
+      "集团营运管培生–终端站点管理方向",
+      "Group operations graduate trainee — last-mile network management"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "职位详情未披露截止日",
+      "No closing date stated in the individual listing"
+    ],
+    "location": [
+      "上海；要求周期性海外出差，未承诺长期外派",
+      "Shanghai; periodic overseas travel required, no guaranteed foreign posting"
+    ],
+    "degree": [
+      "本科及以上，不限专业；2026.09–2027.07毕业",
+      "Bachelor’s or higher; all majors; graduating Sep 2026–Jul 2027"
+    ],
+    "work": [
+      "参与全球末端网络拓展与标准化、数据监测、用户体验改善及数字产品落地；培养期约1–2年。",
+      "Support global last-mile network expansion, standardisation, performance monitoring, service improvement and digital product implementation during roughly one to two years of training."
+    ],
+    "requirements": [
+      "熟练Excel，CET-6或同等英语水平且可用英语工作；SQL、Python或可视化工具优先，物流、统计等背景或中台实习亦优先。",
+      "Excel proficiency, CET-6 or equivalent and working English; SQL, Python or visualisation tools preferred, alongside relevant logistics/statistics studies or central operations internships."
+    ],
+    "caveat": [
+      "虽属营运类，岗位含网络战略项目和经营指标分析，不是单一纯运营；可能分派拓展、数据或门店支持，须确认具体定岗及工作强度；总部批次最多限投2岗。",
+      "Network development and performance analysis make this broader than routine operations, but assignments could prioritise expansion, data or store support. Confirm placement and workload; the group/China headquarters campaign permits at most two applications."
+    ],
+    "url": "https://jtexpress.jobs.feishu.cn/478610/position/7680126473981888806/detail",
+    "evidence": "https://jtexpress.jobs.feishu.cn/478610/position/7680126473981888806/detail",
+    "evidence_note": [
+      "雇主官网显示上海正式岗、热招及投递入口。",
+      "Employer detail showed permanent employment in Shanghai, active recruitment and an application button."
+    ],
+    "skills": [
+      "Excel",
+      "English",
+      "Project delivery",
+      "Business analysis",
+      "SQL",
+      "Python"
+    ]
+  },
+  {
+    "id": "innolight-functional-suzhou-2027",
+    "company": [
+      "中际旭创",
+      "ZJ Innolight"
+    ],
+    "title": [
+      "职能类（苏州）",
+      "Corporate functions (Suzhou)"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "职位详情未披露截止日",
+      "No closing date stated in the individual listing"
+    ],
+    "location": [
+      "苏州；无驻外说明",
+      "Suzhou; no overseas assignment stated"
+    ],
+    "degree": [
+      "2027届本科及以上；理工、文科、金融类别；211/双一流优先",
+      "2027 graduates with bachelor’s or higher; STEM, humanities or finance; 211/Double First-Class institutions preferred"
+    ],
+    "work": [
+      "职能大类包括财务、采购、计划等，也有HR、法务、品牌和部门运营等方向；支持数据分析、项目协调与业务推进。",
+      "Broad intake includes finance, procurement and planning, alongside HR, legal, branding and departmental operations; support data analysis, projects and cross-team business work."
+    ],
+    "requirements": [
+      "逻辑分析、沟通协作、执行力与解决问题；英语达到CET-6及以上，较好英文工作及阅读能力优先（具体证书门槛应确认）。",
+      "Logical and data analysis, communication, execution and problem solving; the description favours CET-6 or above and good English for daily work and reading. Confirm certificate screening."
+    ],
+    "caveat": [
+      "这是通用职能岗位而非承诺财务或项目岗，须确认最终分配、专业归类，尤其避免纯行政、运营方向。",
+      "This is a pooled intake rather than a guaranteed finance or project role. Confirm assignment and major classification, especially to avoid routine administrative or operations placements."
+    ],
+    "url": "https://zj-innolight.jobs.feishu.cn/300308/position/7675285155251357995/detail",
+    "evidence": "https://zj-innolight.jobs.feishu.cn/300308/position/7675285155251357995/detail",
+    "evidence_note": [
+      "雇主官网显示苏州2027届正式岗与投递入口。",
+      "Employer detail showed a formal 2027 intake in Suzhou and an application button."
+    ],
+    "skills": [
+      "Data analysis",
+      "Project support",
+      "Financial analysis",
+      "Procurement",
+      "English"
+    ]
+  },
+  {
+    "id": "innolight-functional-chengdu-2027",
+    "company": [
+      "中际旭创",
+      "ZJ Innolight"
+    ],
+    "title": [
+      "职能类（成都）",
+      "Corporate functions (Chengdu)"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "职位详情未披露截止日",
+      "No closing date stated in the individual listing"
+    ],
+    "location": [
+      "成都；无驻外说明",
+      "Chengdu; no overseas assignment stated"
+    ],
+    "degree": [
+      "2027届本科及以上；理工与文科类别内不限专业；211/双一流优先",
+      "2027 graduates with bachelor’s or higher; broad STEM and humanities intake; 211/Double First-Class institutions preferred"
+    ],
+    "work": [
+      "通用职能方向包括项目、采购、产品定制及企业文化；支持业务协调、分析和跨团队事务。",
+      "Pooled roles include project management, procurement, product customisation and corporate culture; support analytics and cross-team coordination."
+    ],
+    "requirements": [
+      "CET-4及以上、逻辑判断、执行力、沟通与协作。",
+      "CET-4 or above, logical reasoning, execution, communication and teamwork."
+    ],
+    "caveat": [
+      "职位未明确金融或精算专业是否归入认可类别；项目与采购方向需确认实际分配，成都不是驻外。",
+      "The listing does not explicitly classify finance or actuarial science; confirm eligibility and placement into project or procurement work. Chengdu is domestic."
+    ],
+    "url": "https://zj-innolight.jobs.feishu.cn/300308/position/7675279544819927322/detail",
+    "evidence": "https://zj-innolight.jobs.feishu.cn/300308/position/7675279544819927322/detail",
+    "evidence_note": [
+      "雇主官网显示成都2027届正式岗与投递入口。",
+      "Employer detail showed a formal 2027 intake in Chengdu and an application button."
+    ],
+    "skills": [
+      "English",
+      "Project support",
+      "Procurement",
+      "Coordination",
+      "Data analysis"
+    ]
+  },
+  {
+    "id": "xpeng-overseas-production-sales-planning-2027",
+    "company": [
+      "小鹏汽车",
+      "XPENG"
+    ],
+    "title": [
+      "海外产销计划培训生",
+      "Overseas production and sales planning graduate trainee"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2026-12-31T19:50:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "职位详情未披露截止日",
+      "No closing date stated in the individual listing"
+    ],
+    "location": [
+      "广州；海外产销业务，不保证派驻",
+      "Guangzhou; overseas planning remit, no guaranteed posting abroad"
+    ],
+    "degree": [
+      "2027届正式校招；全日制本科及以上，未列具体毕业区间或专业限制",
+      "Formal 2027 graduate recruitment; full-time bachelor’s or higher; no precise graduation window or major restriction stated"
+    ],
+    "work": [
+      "汇总各国生产、销量、出口及船运数据，跟进跨国交付进度；参与月度产销计划、评审和排产流程优化。",
+      "Consolidate production, sales, export and shipping data across markets, track delivery progress and support monthly volume planning, order reviews and scheduling improvements."
+    ],
+    "requirements": [
+      "英语可作为工作语言；规划能力、自驱力与细致可靠，新能源行业兴趣；可提前实习优先，非硬性要求。",
+      "Working English, planning skills, initiative, reliability and interest in electric vehicles; ability to start an internship early is preferred, not compulsory."
+    ],
+    "caveat": [
+      "归属汽车销售与服务大类但职责主要为供应链计划协调与分析，并未明确个人销售指标；需核实定岗、出差外派与毕业到岗安排。",
+      "Listed within automotive sales and service, but duties focus on planning, coordination and analytics. Confirm placement, travel and start date; there is no stated individual sales quota."
+    ],
+    "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7675298796684118308/detail",
+    "evidence": "https://xiaopeng.jobs.feishu.cn/campus/position/7675298796684118308/detail",
+    "evidence_note": [
+      "雇主官网显示27届广州正式岗与投递入口。",
+      "Employer detail showed a formal 2027 graduate role in Guangzhou and an application button."
+    ],
+    "skills": [
+      "English",
+      "Planning",
+      "Supply chain analytics",
+      "Shipping data",
+      "Project coordination"
     ]
   }
 ]
