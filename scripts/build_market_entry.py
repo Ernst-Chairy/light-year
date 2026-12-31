@@ -25,7 +25,7 @@ def shell(path,z,e,body):
         main_classes='shell excel-main market-main',nav_label='Project navigation',
         nav=[(BASE,'总览','Overview'),(BASE+'macro/','宏观数据','Macro data'),(BASE+'trade/','贸易证据','Trade evidence'),(BASE+'financial-model/','财务模型','Financial model')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway'),('https://learn.light-year.space/python/','Python 实战','Python practice')],
-        body=body,styles=('/learn/market-entry/course.css',),scripts=('/learn/market-entry/course.js',))
+        body=body,styles=('/home/learn-sky.css','/learn/market-entry/course.css?v=library-2',),scripts=('/learn/market-entry/course.js?v=library-2',))
 def pager(path,z,e):return '<nav class="excel-pager" aria-label="Project navigation">'+a(BASE,'← 总览','← Overview',' class="secondary"')+a(path,z,e,' class="primary"')+'</nav>'
 def download():return a(BASE+'files/market-entry-practice.zip','下载可复现练习包（ZIP）','Download reproducible practice pack (ZIP)',' class="primary" download')
 def facts(items):return '<div class="market-facts">'+''.join('<div><strong>'+h(n)+'</strong>'+b('span',z,e)+'</div>' for n,z,e in items)+'</div>'

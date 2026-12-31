@@ -67,8 +67,8 @@ def shell(path,z,e,body,interactive=False):
         main_classes='shell excel-main pm-main',
         nav=[(BASE,'课程总览','Overview'),(BASE+'planning/','范围与进度','Scope & schedule'),(BASE+'control/','预算与风险','Cost & risk')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-1/','返回第一周路线','Return to week 1'),('https://career.light-year.space/cases/rollout/','原设备交付案例','Original rollout case'),('#main','返回顶部 ↑','Back to top ↑')],
-        body=body,styles=('/learn/project-management/course.css',),
-        scripts=('/learn/project-management/course.js',) if interactive else ())
+        body=body,styles=('/home/learn-sky.css','/learn/project-management/course.css?v=library-2',),
+        scripts=('/learn/project-management/course.js?v=library-2',))
 home=title('FIELD GUIDE','海外项目管理实战','Managing an overseas rollout',('练习从目标、验收和工作包出发，在进度出现危机后用可核算的数据向负责人提出决策。','Start with the outcome, deliverables and acceptance criteria. When a schedule slips, use audited numbers to recommend a decision.'))
 home+='<div class="scope-note">'+p('本课沿用 Career 的虚构设备交付案例，所有费用为人民币，时间为自启动0时刻起算的工作日。数据用于学习，不是真实履历；忽略假日、资源冲突及跨时区沟通。','This fictional exercise extends the Career rollout case. Costs are in CNY; time is elapsed workdays from time zero. It is training, not employment history. Holidays, shared-resource conflicts and time zones are omitted.')+'</div>'
 home+='<div class="pm-facts">'+''.join('<div><strong>'+n+'</strong>'+b('span',z,e)+'</div>' for n,z,e in [('10','交付截止 · 工作日','Workday deadline'),('55,000','执行预算上限 · 元','Execution cap · CNY'),('4,000','每日迟交损失 · 元','Loss per late day · CNY')])+'</div>'
@@ -113,6 +113,41 @@ JS='''/* Generated from the same schedule and expense inputs as the lesson. */
   }
   select.addEventListener('change',render);
   render();
+})();
+'''
+JS+=r'''
+/* Project management's opt-in study folio. The shared commercial course controller,
+   authored lesson content and translated course links remain intact. */
+(() => {
+  const body=document.body, old=document.querySelector('header.ly-mast'), course=old?.querySelector('nav'), language=document.getElementById('language'),intro=document.querySelector('#main .excel-title');
+  if(body.dataset.section!=='project-management'||!old||!course||!language||!intro||body.dataset.learnSky)return;
+  body.dataset.learnSky='course';
+  const sky=document.createElement('div');sky.className='library-sky';sky.setAttribute('aria-hidden','true');
+  sky.innerHTML='<div class="library-nebula"></div><div class="library-cloudlight"></div><div class="library-starlight"></div><div class="library-nearstars"></div>';
+  body.prepend(sky);
+  const mast=document.createElement('header');mast.className='library-mast';
+  mast.innerHTML='<div class="library-navwrap"><a class="brand library-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a><nav id="library-nav" aria-label="Learning navigation"><a data-library-link="bookmarks"></a><a data-library-link="roadmap"></a><a data-library-link="courses"></a></nav><div class="library-tools"><button id="library-menu" type="button" aria-controls="library-nav" aria-expanded="false" aria-label="导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button></div></div>';
+  mast.querySelector('.library-tools').prepend(language);
+  const sub=document.createElement('div');sub.className='shell course-subnav';course.classList.add('course-nav');sub.append(course);
+  old.replaceWith(mast,sub);
+  const publicLearn=location.hostname==='learn.light-year.space',root=publicLearn?'/':'/learn/';
+  const norm=p=>p.replace(/^\/learn\//,'/').replace(/index\.html$/,'');
+  for(const a of course.querySelectorAll('a[href]'))if(norm(new URL(a.href).pathname)===norm(location.pathname))a.setAttribute('aria-current','page');
+  function sync(){
+    const zh=document.documentElement.lang.startsWith('zh'),edition=root+(zh?'zh/':'');
+    const links=[['bookmarks',zh?'书签':'Bookmarks',edition+'#bookmarks'],['roadmap',zh?'路线':'Roadmap',root+'career-roadmap/'],['courses',zh?'藏书':'Library',edition+'#courses']];
+    for(const [id,label,href] of links){const a=mast.querySelector('[data-library-link="'+id+'"]');a.textContent=label;a.href=href}
+    mast.querySelector('#library-nav').setAttribute('aria-label',zh?'学习导航':'Learning navigation');
+    course.setAttribute('aria-label',zh?'课程导航':'Course navigation');
+  }
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  addEventListener('pageshow',sync);sync();
+  const footer=document.querySelector('footer.shell');
+  if(footer){footer.className='shell library-footer';footer.innerHTML='<span>© <span id="year">'+new Date().getFullYear()+'</span> Isaac Cheney</span>'}
+  const actions=document.createElement('div');actions.className='folio-sky-actions';
+  actions.innerHTML='<button class="library-sky-toggle" id="library-sky-toggle" type="button" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="sky-pause" d="M4 2h3v12H4zM9 2h3v12H9z"/><path class="sky-play" d="M4 2l10 6L4 14z"/></svg><span>暂停星光</span></button>';
+  intro.append(actions);
+  const motion=document.createElement('script');motion.src='/home/learn-sky.js?v=course-1';document.head.append(motion);
 })();
 '''
 def main():
