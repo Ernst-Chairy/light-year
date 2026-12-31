@@ -188,8 +188,19 @@ def check_project_motion(browser):
     page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress)>.2")
     page.screenshot(path=OUT/'projects-scrolled-1440.png',animations='allow')
     page.wait_for_function("Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>=1")
+    # Review each artwork in a stationary, actually scrolled viewport rather
+    # than a full-page capture that only paints the fixed sky in its first screen.
+    for cat,name in (("science","orbit"),("history","clock"),("finance","capital"),("worldbuilding","compass")):
+        page.evaluate("(cat)=>scrollTo({top:Math.max(0,Math.round(document.querySelector('#'+cat).getBoundingClientRect().top+scrollY-85)),behavior:'instant'})",arg=cat)
+        sel=f'#{cat} .exhibit-motion'
+        page.wait_for_function("(s)=>getComputedStyle(document.querySelector(s)).animationPlayState==='running'",arg=sel)
+        assert page.locator(sel).evaluate("e=>getComputedStyle(e).animationName")==f'exhibit-{name}'
+        page.locator(f'#{cat} .project h3').hover()
+        page.wait_for_timeout(500)
+        page.screenshot(path=OUT/f'gallery-{cat}-1440.png',animations='allow')
     page.locator('#starlight-switch').click()
     assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
+    assert page.locator('.exhibit-motion').evaluate_all("els=>els.every(e=>getComputedStyle(e).animationPlayState==='paused')")
     page.close()
     tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
     tablet.route("**/*",serve)
@@ -198,6 +209,9 @@ def check_project_motion(browser):
     tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
     tablet.wait_for_timeout(170)
     tablet.screenshot(path=OUT/'projects-tablet-star.png',animations='allow')
+    tablet.evaluate("scrollTo({top:Math.round(document.querySelector('#history').getBoundingClientRect().top+scrollY-85),behavior:'instant'})")
+    tablet.wait_for_function("getComputedStyle(document.querySelector('#history .exhibit-motion')).animationPlayState==='running'")
+    tablet.screenshot(path=OUT/'gallery-tablet-zh.png',animations='allow')
     tablet.close()
 
 
@@ -279,6 +293,11 @@ def check_edition(page, key, lang):
         assert page.locator('footer a').count()==0
         assert page.locator('#project-gallery-style').count()==1
         assert page.locator('#project-gallery-script').count()==1
+        assert page.locator('.exhibit-motif').count()==4
+        assert page.locator('.exhibit-motif').evaluate_all("els=>els.every(e=>e.getAttribute('aria-hidden')==='true' && getComputedStyle(e).pointerEvents==='none')")
+        assert page.locator('.exhibit-motion').evaluate_all("els=>els.every(e=>getComputedStyle(e).animationName==='none')")
+        assert page.locator('#projects .project h3').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(215, 232, 255)','rgb(240, 199, 151)','rgb(224, 226, 244)','rgb(234, 210, 164)']
+
     elif key == "explore":
         assert page.locator('nav a').count()==1
         assert page.locator('footer a').count()==0
@@ -305,6 +324,11 @@ def check_edition(page, key, lang):
             assert page.locator('.hero').evaluate("e=>e.getBoundingClientRect().top") <= 100, (url,width)
             assert page.locator('#night-backdrop').evaluate("e=>e.getBoundingClientRect().width") == width
             assert page.locator('#featured .section-head h2').evaluate("e=>getComputedStyle(e).color")== 'rgb(216, 181, 119)'
+            assert page.locator('#featured .atlas-plate h3').evaluate("e=>getComputedStyle(e).color")=='rgb(234, 210, 164)'
+            assert page.locator('#projects .project h3').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(215, 232, 255)','rgb(240, 199, 151)','rgb(224, 226, 244)']
+            assert page.locator('#explore .destination h3').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(220, 234, 255)','rgb(240, 202, 155)','rgb(243, 227, 186)']
+            assert page.locator('.exhibit-motif').count()==0
+
             assert page.locator('#nightfall-style').count()==1 and page.locator('#nightfall-script').count()==1
             assert page.locator('link[href*="nightfall.css"],script[src*="nightfall.js"]').count()==0
         if key == "projects":

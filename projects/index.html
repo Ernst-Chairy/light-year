@@ -8,6 +8,20 @@
 <script defer src="/blog/blog.js?v=edition1"></script>
 <link rel="stylesheet" href="/home/edition.css?v=1">
 <style id="project-gallery-style">
+/* A single colour vocabulary for the portal entrances. Home borrows the
+   hues; the Projects gallery gives each work its own distinct instrument. */
+[data-exhibit="solar"]{
+  --exhibit-title:#d7e8ff;--exhibit-light:#8cbbff;--exhibit-core:#386cbf;--exhibit-edge:#577eb6
+}
+[data-exhibit="epoch"]{
+  --exhibit-title:#f0c797;--exhibit-light:#db9f71;--exhibit-core:#91634c;--exhibit-edge:#77516c
+}
+[data-exhibit="market"]{
+  --exhibit-title:#e0e2f4;--exhibit-light:#b1b7e8;--exhibit-core:#4e56a7;--exhibit-edge:#9587b8
+}
+[data-exhibit="atlas"]{
+  --exhibit-title:#ead2a4;--exhibit-light:#e3b984;--exhibit-core:#987453;--exhibit-edge:#7054a0
+}
 /* The Projects waystation: the main site's own night sky, with a smaller
    navigation vocabulary and quiet illustrated catalogue. */
 body[data-edition="projects"]{
@@ -90,6 +104,75 @@ body[data-edition="projects"]{
   [data-edition="projects"] #projects .project p{font-size:.94rem;line-height:1.65}
   [data-edition="projects"] #projects .invitation{margin-top:10px}
 }
+
+/* Each work is a separate exhibition space, with one small original motif
+   suggesting its subject. Gradients fade in both axes, rather than making
+   four coloured boxes. Nothing is drawn over or cropped from the paintings. */
+[data-edition="projects"] #projects .project[data-exhibit]{
+  --art-x:26%;--copy-x:77%;position:relative;isolation:isolate;
+}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .project[data-exhibit]{--art-x:77%;--copy-x:25%}
+[data-edition="projects"] #projects .project[data-exhibit]::before{
+  display:block;position:absolute;inset:-30px -24px;content:"";z-index:-2;pointer-events:none;border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse 57% 83% at var(--art-x) 48%,color-mix(in srgb,var(--exhibit-core) 34%,transparent),transparent 79%),
+    radial-gradient(ellipse 54% 82% at var(--copy-x) 53%,color-mix(in srgb,var(--exhibit-edge) 28%,transparent),transparent 82%);
+  mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  mask-composite:intersect;opacity:.9;transition:opacity .7s;
+}
+[data-edition="projects"] #projects .project[data-exhibit]:is(:hover,:focus-visible,:active)::before{opacity:1}
+[data-edition="projects"] #projects .project[data-exhibit] .plate-image{
+  border-color:color-mix(in srgb,var(--exhibit-light) 31%,transparent);
+  box-shadow:0 12px 36px #010b2655,0 0 38px color-mix(in srgb,var(--exhibit-light) 17%,transparent)
+}
+[data-edition="projects"] #projects .project[data-exhibit] h3{
+  color:var(--exhibit-title);text-shadow:0 1px 6px #06132f,0 0 28px color-mix(in srgb,var(--exhibit-light) 28%,transparent)
+}
+[data-edition="projects"] #projects .project[data-exhibit] .kind{color:color-mix(in srgb,var(--exhibit-title) 58%,#c0c9dc)}
+[data-edition="projects"] #projects .project[data-exhibit] .invitation{
+  color:var(--exhibit-title);border-color:color-mix(in srgb,var(--exhibit-light) 44%,transparent)
+}
+[data-edition="projects"] #projects .project[data-exhibit]:is(:hover,:focus-visible) .invitation{color:#fff;border-color:var(--exhibit-light)}
+[data-edition="projects"] #projects .gallery-category:has([data-exhibit]) h2{
+  color:var(--gold)
+}
+/* Delicate vector instruments sit beyond the image in the air, on the
+   same sky. The cover and all actual content are above these accents. */
+[data-edition="projects"] #projects .exhibit-motif{
+  color:var(--exhibit-light);position:absolute;width:min(44%,540px);height:auto;max-height:100%;
+  top:50%;right:0;transform:translateY(-50%);z-index:-1;overflow:visible;pointer-events:none;
+  opacity:.31;transition:opacity .8s;fill:none;stroke:currentColor;stroke-width:.9;
+  mask-image:radial-gradient(ellipse 73% 71%,#000 27%,transparent 97%);
+}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .exhibit-motif{right:auto;left:0}
+[data-edition="projects"] #projects .exhibit-motif .ornament{opacity:.68;stroke-width:.7}
+[data-edition="projects"] #projects .exhibit-motif .luminous{fill:currentColor;stroke:none;filter:drop-shadow(0 0 4px currentColor)}
+[data-edition="projects"] #projects .exhibit-motif .exhibit-motion{animation-play-state:paused}
+[data-edition="projects"][data-starlight="on"] #projects .project:has(.exhibit-motif):is(:hover,:focus-visible,:active) .exhibit-motif{opacity:.66}
+[data-edition="projects"][data-starlight="on"] #projects .project:is(:hover,:focus-visible,:active) .exhibit-motion{animation-play-state:running}
+[data-edition="projects"] #projects .motif-solar .exhibit-motion{animation:exhibit-orbit 13s linear infinite;animation-play-state:paused;offset-path:path("M 180 35 A 120 75 0 1 1 180 185 A 120 75 0 1 1 180 35");offset-rotate:0deg}
+@keyframes exhibit-orbit{from{offset-distance:0%}to{offset-distance:100%}}
+[data-edition="projects"] #projects .motif-epoch .exhibit-motion{transform-box:view-box;transform-origin:180px 110px;animation:exhibit-clock 24s steps(60,end) infinite;animation-play-state:paused}
+@keyframes exhibit-clock{to{transform:rotate(360deg)}}
+[data-edition="projects"] #projects .motif-market .exhibit-motion{stroke-dasharray:4 120;stroke-width:2;stroke-linecap:round;animation:exhibit-capital 5.8s linear infinite;animation-play-state:paused;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes exhibit-capital{to{stroke-dashoffset:-124}}
+[data-edition="projects"] #projects .motif-atlas .exhibit-motion{transform-box:view-box;transform-origin:180px 110px;animation:exhibit-compass 5.6s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes exhibit-compass{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
+[data-edition="projects"][data-starlight="off"] #projects .exhibit-motion{animation-play-state:paused!important}
+@media(max-width:720px){
+  [data-edition="projects"] #projects .project[data-exhibit]::before{inset:-13px -12px}
+  [data-edition="projects"] #projects .exhibit-motif,[data-edition="projects"] #projects .gallery-category:nth-child(even) .exhibit-motif{
+    top:auto;right:0;bottom:0;left:auto;transform:none;max-height:55%;width:min(57%,255px);opacity:.23;
+  }
+  [data-edition="projects"][data-starlight="on"] #projects .project:has(.exhibit-motif):is(:hover,:focus-visible,:active) .exhibit-motif{opacity:.45}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-edition="projects"] #projects .exhibit-motion{animation:none!important}
+  [data-edition="projects"] #projects .exhibit-motif,[data-edition="projects"] #projects .project[data-exhibit]::before{transition:none}
+}
+[data-edition="projects"][data-starlight="on"]:not(.gallery-motion-paused) #projects .project.exhibit-in-view .exhibit-motion{
+  animation-play-state:running
+}
+[data-edition="projects"].gallery-motion-paused #projects .exhibit-motion{animation-play-state:paused!important}
 /* Approved original star-scroll painting. It sits behind every room, never
    covers the original hero or project art, and retains its native aspect ratio.
    A local, transparent night veil protects the readable content. */
@@ -210,6 +293,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   addEventListener('hashchange',categorySelection);
   categorySelection();schedulePainting();
+  // Each instrument is ornamental and moves only in its own visible exhibit.
+  // Offscreen work and background tabs stay quiet; hover/focus lifts opacity.
+  const exhibitRooms=[...document.querySelectorAll('#projects .project[data-exhibit]')];
+  if('IntersectionObserver' in window){
+    const visible=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      entry.target.classList.toggle('exhibit-in-view',entry.isIntersecting);
+    }),{threshold:.11});
+    exhibitRooms.forEach(room=>visible.observe(room));
+  }else exhibitRooms.forEach(room=>room.classList.add('exhibit-in-view'));
+  function pauseHiddenExhibits(){document.body.classList.toggle('gallery-motion-paused',document.hidden);}
+  document.addEventListener('visibilitychange',pauseHiddenExhibits);
+  pauseHiddenExhibits();
   // A continuous, independent star layer across the long scroll. No image
   // duplication, external requests, tracking, or interception of touch scroll.
   const canvas = document.querySelector('#night-atmosphere');
@@ -435,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="projects collection">
 <section class="gallery-category" id="science" aria-labelledby="science-heading"><h2 id="science-heading" data-en="Science" data-zh="科学">Science</h2>
-<a class="project" href="https://universe.light-year.space/">
+<a class="project" href="https://universe.light-year.space/" data-exhibit="solar"><svg class="exhibit-motif motif-solar" viewBox="0 0 360 220" aria-hidden="true" focusable="false"><g class="ornament"><ellipse cx="180" cy="110" rx="167" ry="97"/><ellipse cx="180" cy="110" rx="120" ry="75"/><ellipse cx="180" cy="110" rx="80" ry="47"/><ellipse cx="180" cy="110" rx="41" ry="23"/><path stroke-dasharray="1 5" d="M20 110H340M180 14V206"/><circle cx="180" cy="110" r="10"/></g><circle class="luminous" cx="180" cy="110" r="4"/><circle class="luminous" cx="300" cy="110" r="2.5"/><circle class="luminous" cx="114" cy="83" r="2"/><circle class="luminous exhibit-motion" cx="0" cy="0" r="3.6"/></svg>
           <div class="plate-image"><img src="/home/art/solar-atlas-cover.webp?v=46201d69ccfa" width="1774" height="887" alt="" loading="lazy"></div><div>
             <span class="kind" data-en="Space atlas · Bilingual" data-zh="航天百科 · 双语">Space atlas · Bilingual</span>
             <h3 data-en="Solar Atlas" data-zh="太阳系与航天百科">Solar Atlas</h3>
@@ -445,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
 </section>
 <section class="gallery-category" id="history" aria-labelledby="history-heading"><h2 id="history-heading" data-en="History" data-zh="历史">History</h2>
-<a class="project" href="https://epoch.light-year.space/">
+<a class="project" href="https://epoch.light-year.space/" data-exhibit="epoch"><svg class="exhibit-motif motif-epoch" viewBox="0 0 360 220" aria-hidden="true" focusable="false"><g class="ornament"><circle cx="180" cy="110" r="101"/><circle cx="180" cy="110" r="94"/><circle cx="180" cy="110" r="68"/><path d="M268.00 110.00L250.00 110.00"/><path d="M267.52 119.20L258.57 118.26"/><path d="M266.08 128.30L257.27 126.43"/><path d="M263.69 137.19L255.13 134.41"/><path d="M260.39 145.79L252.17 142.13"/><path d="M256.21 154.00L240.62 145.00"/><path d="M251.19 161.73L243.91 156.44"/><path d="M245.40 168.88L238.71 162.86"/><path d="M238.88 175.40L232.86 168.71"/><path d="M231.73 181.19L226.44 173.91"/><path d="M224.00 186.21L215.00 170.62"/><path d="M215.79 190.39L212.13 182.17"/><path d="M207.19 193.69L204.41 185.13"/><path d="M198.30 196.08L196.43 187.27"/><path d="M189.20 197.52L188.26 188.57"/><path d="M180.00 198.00L180.00 180.00"/><path d="M170.80 197.52L171.74 188.57"/><path d="M161.70 196.08L163.57 187.27"/><path d="M152.81 193.69L155.59 185.13"/><path d="M144.21 190.39L147.87 182.17"/><path d="M136.00 186.21L145.00 170.62"/><path d="M128.27 181.19L133.56 173.91"/><path d="M121.12 175.40L127.14 168.71"/><path d="M114.60 168.88L121.29 162.86"/><path d="M108.81 161.73L116.09 156.44"/><path d="M103.79 154.00L119.38 145.00"/><path d="M99.61 145.79L107.83 142.13"/><path d="M96.31 137.19L104.87 134.41"/><path d="M93.92 128.30L102.73 126.43"/><path d="M92.48 119.20L101.43 118.26"/><path d="M92.00 110.00L110.00 110.00"/><path d="M92.48 100.80L101.43 101.74"/><path d="M93.92 91.70L102.73 93.57"/><path d="M96.31 82.81L104.87 85.59"/><path d="M99.61 74.21L107.83 77.87"/><path d="M103.79 66.00L119.38 75.00"/><path d="M108.81 58.27L116.09 63.56"/><path d="M114.60 51.12L121.29 57.14"/><path d="M121.12 44.60L127.14 51.29"/><path d="M128.27 38.81L133.56 46.09"/><path d="M136.00 33.79L145.00 49.38"/><path d="M144.21 29.61L147.87 37.83"/><path d="M152.81 26.31L155.59 34.87"/><path d="M161.70 23.92L163.57 32.73"/><path d="M170.80 22.48L171.74 31.43"/><path d="M180.00 22.00L180.00 40.00"/><path d="M189.20 22.48L188.26 31.43"/><path d="M198.30 23.92L196.43 32.73"/><path d="M207.19 26.31L204.41 34.87"/><path d="M215.79 29.61L212.13 37.83"/><path d="M224.00 33.79L215.00 49.38"/><path d="M231.73 38.81L226.44 46.09"/><path d="M238.88 44.60L232.86 51.29"/><path d="M245.40 51.12L238.71 57.14"/><path d="M251.19 58.27L243.91 63.56"/><path d="M256.21 66.00L240.62 75.00"/><path d="M260.39 74.21L252.17 77.87"/><path d="M263.69 82.81L255.13 85.59"/><path d="M266.08 91.70L257.27 93.57"/><path d="M267.52 100.80L258.57 101.74"/><path d="M34 110H74M286 110H326M34 106V114M326 106V114"/></g><path stroke-width="2" d="M180 110L146 80"/><path class="exhibit-motion" stroke-width="1.6" d="M180 118V47"/><circle class="luminous" cx="180" cy="110" r="3.4"/></svg>
           <div class="plate-image"><img src="/home/art/victoria-epoch-cover.webp" width="1774" height="887" alt="" loading="lazy"></div><div>
             <span class="kind" data-en="Historical atlas · 1789–1939" data-zh="历史图鉴 · 1789—1939">Historical atlas · 1789–1939</span>
             <h3 lang="en">Victoria Epoch</h3>
@@ -455,7 +550,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
 </section>
 <section class="gallery-category" id="finance" aria-labelledby="finance-heading"><h2 id="finance-heading" data-en="Finance" data-zh="金融">Finance</h2>
-<a class="project" href="https://finance.light-year.space/" data-terms="金融 市场 量化 基金 股票 债券 期货 衍生品 资本流动 finance market atlas quant funds equities bonds futures derivatives capital flows">
+<a class="project" href="https://finance.light-year.space/" data-terms="金融 市场 量化 基金 股票 债券 期货 衍生品 资本流动 finance market atlas quant funds equities bonds futures derivatives capital flows" data-exhibit="market"><svg class="exhibit-motif motif-market" viewBox="0 0 360 220" aria-hidden="true" focusable="false"><g class="ornament"><path d="M24 156Q95 18 166 91Q236 162 333 42M24 156Q157 217 333 42M68 65Q191 16 285 158M68 65Q134 159 285 158M166 91Q215 12 333 42M24 156L68 65M166 91L285 158"/><path stroke-dasharray="1 5" d="M8 181C146 197 264 182 353 14M8 43Q120 2 334 196"/></g><g class="luminous"><circle cx="24" cy="156" r="3"/><circle cx="68" cy="65" r="2.8"/><circle cx="166" cy="91" r="4"/><circle cx="285" cy="158" r="3.2"/><circle cx="333" cy="42" r="3"/></g><path class="exhibit-motion" d="M24 156Q95 18 166 91Q236 162 333 42M68 65Q191 16 285 158"/></svg>
           <div class="plate-image"><img src="/home/art/market-atlas-cover.webp" width="1774" height="887" alt="" loading="lazy"></div><div>
             <span class="kind" data-en="Market research · Interactive" data-zh="金融研究 · 互动实验">Market research · Interactive</span>
             <h3 data-en="Market Atlas" data-zh="金融市场图鉴">Market Atlas</h3>
@@ -465,7 +560,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
 </section>
 <section class="gallery-category" id="worldbuilding" aria-labelledby="worldbuilding-heading"><h2 id="worldbuilding-heading" data-en="Worldbuilding" data-zh="世界构建">Worldbuilding</h2>
-<a class="project" href="https://atlas.light-year.space/" data-terms="万国图志 失落之地 神迹 玫瑰海峡 lost land miracles map fantasy atlas">
+<a class="project" href="https://atlas.light-year.space/" data-terms="万国图志 失落之地 神迹 玫瑰海峡 lost land miracles map fantasy atlas" data-exhibit="atlas"><svg class="exhibit-motif motif-atlas" viewBox="0 0 360 220" aria-hidden="true" focusable="false"><g class="ornament"><circle cx="180" cy="110" r="92"/><circle cx="180" cy="110" r="76"/><circle cx="180" cy="110" r="55" stroke-dasharray="1 6"/><path d="M180 20V200M90 110H270M116 46L244 174M116 174L244 46M180 34L193 97L256 110L193 123L180 186L167 123L104 110L167 97Z"/><path stroke-dasharray="3 7" d="M7 183Q100 41 180 110Q252 170 349 34"/></g><path class="exhibit-motion" fill="currentColor" fill-opacity=".45" d="M180 31L190 110L180 189L170 110Z"/><circle class="luminous" cx="180" cy="110" r="3"/><circle class="luminous" cx="93" cy="92" r="2.5"/><circle class="luminous" cx="315" cy="73" r="2.5"/></svg>
           <div class="plate-image"><img src="/home/art/lost-land-atlas-cover.webp?v=9a4314c5" width="1774" height="887" alt=""></div><div>
             <span class="kind" data-en="Fictional geography" data-zh="架空地理">Fictional geography</span>
             <h3 data-en="Lost Land Atlas" data-zh="万国图志">Lost Land Atlas</h3>

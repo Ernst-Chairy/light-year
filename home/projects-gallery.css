@@ -80,3 +80,72 @@ body[data-edition="projects"]{
   [data-edition="projects"] #projects .project p{font-size:.94rem;line-height:1.65}
   [data-edition="projects"] #projects .invitation{margin-top:10px}
 }
+
+/* Each work is a separate exhibition space, with one small original motif
+   suggesting its subject. Gradients fade in both axes, rather than making
+   four coloured boxes. Nothing is drawn over or cropped from the paintings. */
+[data-edition="projects"] #projects .project[data-exhibit]{
+  --art-x:26%;--copy-x:77%;position:relative;isolation:isolate;
+}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .project[data-exhibit]{--art-x:77%;--copy-x:25%}
+[data-edition="projects"] #projects .project[data-exhibit]::before{
+  display:block;position:absolute;inset:-30px -24px;content:"";z-index:-2;pointer-events:none;border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse 57% 83% at var(--art-x) 48%,color-mix(in srgb,var(--exhibit-core) 34%,transparent),transparent 79%),
+    radial-gradient(ellipse 54% 82% at var(--copy-x) 53%,color-mix(in srgb,var(--exhibit-edge) 28%,transparent),transparent 82%);
+  mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  mask-composite:intersect;opacity:.9;transition:opacity .7s;
+}
+[data-edition="projects"] #projects .project[data-exhibit]:is(:hover,:focus-visible,:active)::before{opacity:1}
+[data-edition="projects"] #projects .project[data-exhibit] .plate-image{
+  border-color:color-mix(in srgb,var(--exhibit-light) 31%,transparent);
+  box-shadow:0 12px 36px #010b2655,0 0 38px color-mix(in srgb,var(--exhibit-light) 17%,transparent)
+}
+[data-edition="projects"] #projects .project[data-exhibit] h3{
+  color:var(--exhibit-title);text-shadow:0 1px 6px #06132f,0 0 28px color-mix(in srgb,var(--exhibit-light) 28%,transparent)
+}
+[data-edition="projects"] #projects .project[data-exhibit] .kind{color:color-mix(in srgb,var(--exhibit-title) 58%,#c0c9dc)}
+[data-edition="projects"] #projects .project[data-exhibit] .invitation{
+  color:var(--exhibit-title);border-color:color-mix(in srgb,var(--exhibit-light) 44%,transparent)
+}
+[data-edition="projects"] #projects .project[data-exhibit]:is(:hover,:focus-visible) .invitation{color:#fff;border-color:var(--exhibit-light)}
+[data-edition="projects"] #projects .gallery-category:has([data-exhibit]) h2{
+  color:var(--gold)
+}
+/* Delicate vector instruments sit beyond the image in the air, on the
+   same sky. The cover and all actual content are above these accents. */
+[data-edition="projects"] #projects .exhibit-motif{
+  color:var(--exhibit-light);position:absolute;width:min(44%,540px);height:auto;max-height:100%;
+  top:50%;right:0;transform:translateY(-50%);z-index:-1;overflow:visible;pointer-events:none;
+  opacity:.31;transition:opacity .8s;fill:none;stroke:currentColor;stroke-width:.9;
+  mask-image:radial-gradient(ellipse 73% 71%,#000 27%,transparent 97%);
+}
+[data-edition="projects"] #projects .gallery-category:nth-child(even) .exhibit-motif{right:auto;left:0}
+[data-edition="projects"] #projects .exhibit-motif .ornament{opacity:.68;stroke-width:.7}
+[data-edition="projects"] #projects .exhibit-motif .luminous{fill:currentColor;stroke:none;filter:drop-shadow(0 0 4px currentColor)}
+[data-edition="projects"] #projects .exhibit-motif .exhibit-motion{animation-play-state:paused}
+[data-edition="projects"][data-starlight="on"] #projects .project:has(.exhibit-motif):is(:hover,:focus-visible,:active) .exhibit-motif{opacity:.66}
+[data-edition="projects"][data-starlight="on"] #projects .project:is(:hover,:focus-visible,:active) .exhibit-motion{animation-play-state:running}
+[data-edition="projects"] #projects .motif-solar .exhibit-motion{animation:exhibit-orbit 13s linear infinite;animation-play-state:paused;offset-path:path("M 180 35 A 120 75 0 1 1 180 185 A 120 75 0 1 1 180 35");offset-rotate:0deg}
+@keyframes exhibit-orbit{from{offset-distance:0%}to{offset-distance:100%}}
+[data-edition="projects"] #projects .motif-epoch .exhibit-motion{transform-box:view-box;transform-origin:180px 110px;animation:exhibit-clock 24s steps(60,end) infinite;animation-play-state:paused}
+@keyframes exhibit-clock{to{transform:rotate(360deg)}}
+[data-edition="projects"] #projects .motif-market .exhibit-motion{stroke-dasharray:4 120;stroke-width:2;stroke-linecap:round;animation:exhibit-capital 5.8s linear infinite;animation-play-state:paused;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes exhibit-capital{to{stroke-dashoffset:-124}}
+[data-edition="projects"] #projects .motif-atlas .exhibit-motion{transform-box:view-box;transform-origin:180px 110px;animation:exhibit-compass 5.6s ease-in-out infinite alternate;animation-play-state:paused}
+@keyframes exhibit-compass{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}
+[data-edition="projects"][data-starlight="off"] #projects .exhibit-motion{animation-play-state:paused!important}
+@media(max-width:720px){
+  [data-edition="projects"] #projects .project[data-exhibit]::before{inset:-13px -12px}
+  [data-edition="projects"] #projects .exhibit-motif,[data-edition="projects"] #projects .gallery-category:nth-child(even) .exhibit-motif{
+    top:auto;right:0;bottom:0;left:auto;transform:none;max-height:55%;width:min(57%,255px);opacity:.23;
+  }
+  [data-edition="projects"][data-starlight="on"] #projects .project:has(.exhibit-motif):is(:hover,:focus-visible,:active) .exhibit-motif{opacity:.45}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-edition="projects"] #projects .exhibit-motion{animation:none!important}
+  [data-edition="projects"] #projects .exhibit-motif,[data-edition="projects"] #projects .project[data-exhibit]::before{transition:none}
+}
+[data-edition="projects"][data-starlight="on"]:not(.gallery-motion-paused) #projects .project.exhibit-in-view .exhibit-motion{
+  animation-play-state:running
+}
+[data-edition="projects"].gallery-motion-paused #projects .exhibit-motion{animation-play-state:paused!important}

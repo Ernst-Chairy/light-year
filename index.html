@@ -315,6 +315,74 @@ html[lang="zh-Hans"] [data-edition="home"] .section-head h2 {
 }
 [data-edition="home"][data-starlight="off"] .pointer-starlight {display:none}
 @media(prefers-reduced-motion:reduce) { [data-edition="home"] .pointer-starlight {display:none} }
+/* A single colour vocabulary for the portal entrances. Home borrows the
+   hues; the Projects gallery gives each work its own distinct instrument. */
+[data-exhibit="solar"]{
+  --exhibit-title:#d7e8ff;--exhibit-light:#8cbbff;--exhibit-core:#386cbf;--exhibit-edge:#577eb6
+}
+[data-exhibit="epoch"]{
+  --exhibit-title:#f0c797;--exhibit-light:#db9f71;--exhibit-core:#91634c;--exhibit-edge:#77516c
+}
+[data-exhibit="market"]{
+  --exhibit-title:#e0e2f4;--exhibit-light:#b1b7e8;--exhibit-core:#4e56a7;--exhibit-edge:#9587b8
+}
+[data-exhibit="atlas"]{
+  --exhibit-title:#ead2a4;--exhibit-light:#e3b984;--exhibit-core:#987453;--exhibit-edge:#7054a0
+}
+/* A personal evening journal, not a second exhibition. Preserve its original
+   composition and warm-gold editorial titles, while entrances gently reflect
+   the destination's light. These fields contain no new data or interaction. */
+[data-edition="home"] #explore [data-destination="orrery"]{
+  --exhibit-title:#dceaff;--exhibit-light:#8cb9ff;--exhibit-core:#3e76c4;--exhibit-edge:#557eb2
+}
+[data-edition="home"] #explore [data-destination="harbor"]{
+  --exhibit-title:#f0ca9b;--exhibit-light:#e7ae78;--exhibit-core:#9b665d;--exhibit-edge:#6f54aa
+}
+[data-edition="home"] #explore [data-destination="postcards"]{
+  --exhibit-title:#f3e3ba;--exhibit-light:#e6c68b;--exhibit-core:#b5a37a;--exhibit-edge:#8199c7
+}
+[data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit],#explore .destination[data-destination]){
+  position:relative;isolation:isolate;overflow:visible;
+}
+[data-edition="home"] #featured .atlas-plate[data-exhibit]::before,
+[data-edition="home"] #projects .project[data-exhibit]::before,
+[data-edition="home"] #explore .destination[data-destination]::before{
+  content:"";display:block;position:absolute;inset:-15px -16px;z-index:-1;pointer-events:none;border-radius:0;box-shadow:none;
+  background:
+    radial-gradient(ellipse 60% 82% at 28% 48%,color-mix(in srgb,var(--exhibit-core) 23%,transparent),transparent 80%),
+    radial-gradient(ellipse 56% 85% at 76% 54%,color-mix(in srgb,var(--exhibit-edge) 20%,transparent),transparent 80%);
+  mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+  mask-composite:intersect;opacity:.84;transition:opacity .7s;
+}
+[data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit],#explore .destination[data-destination]):is(:hover,:focus-visible)::before{opacity:1}
+[data-edition="home"] #featured .atlas-plate[data-exhibit] h3,
+[data-edition="home"] #projects .project[data-exhibit] h3,
+[data-edition="home"] #explore .destination[data-destination] h3{
+  color:var(--exhibit-title);text-shadow:0 1px 9px #06132f,0 0 22px color-mix(in srgb,var(--exhibit-light) 19%,transparent)
+}
+[data-edition="home"] #featured .atlas-plate[data-exhibit] .invitation,
+[data-edition="home"] #explore .destination[data-destination] h3::after,
+[data-edition="home"] #projects .project[data-exhibit] h3::after{color:var(--exhibit-light)}
+[data-edition="home"] #featured .atlas-plate[data-exhibit] .invitation{border-color:color-mix(in srgb,var(--exhibit-light) 45%,transparent)}
+[data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit]) .plate-image{
+  box-shadow:0 0 26px color-mix(in srgb,var(--exhibit-light) 12%,transparent)
+}
+[data-edition="home"] #explore .destination[data-destination] img{box-shadow:0 0 24px color-mix(in srgb,var(--exhibit-light) 12%,transparent)}
+/* The real orrery remains usable; only the silver-blue visual frame changes. */
+[data-edition="home"] #explore .orbit-preview{
+  background:radial-gradient(ellipse at 50% 43%,#2848798c,transparent 76%);
+}
+[data-edition="home"] #explore .orbit-rings{stroke:#a5c9f877}
+[data-edition="home"] #explore #orbit-day{color:#dceaff}
+[data-edition="home"] #explore #orbit-time{accent-color:#b6d1f4}
+@media(max-width:720px){
+ [data-edition="home"] #featured .atlas-plate[data-exhibit]::before,
+ [data-edition="home"] #projects .project[data-exhibit]::before,
+ [data-edition="home"] #explore .destination[data-destination]::before{inset:-9px -8px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-edition="home"] :is(#featured .atlas-plate[data-exhibit],#projects .project[data-exhibit],#explore .destination[data-destination])::before{transition:none}
+}
 </style>
 <script id="nightfall-script">
 document.addEventListener('DOMContentLoaded', () => {
@@ -730,7 +798,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <h2 id="featured-heading"><span data-en="Across imagined lands" data-zh="山海之间">Across imagined lands</span></h2>
         <span class="folio" data-en="Featured atlas" data-zh="地图图志">Featured atlas</span>
       </div>
-        <a class="project atlas-plate" href="https://atlas.light-year.space/" data-terms="万国图志 失落之地 神迹 玫瑰海峡 lost land miracles map fantasy atlas">
+        <a class="project atlas-plate" href="https://atlas.light-year.space/" data-terms="万国图志 失落之地 神迹 玫瑰海峡 lost land miracles map fantasy atlas" data-exhibit="atlas">
           <div class="plate-image"><img src="/home/art/lost-land-atlas-cover.webp?v=9a4314c5" width="1774" height="887" alt=""></div><div>
             <span class="kind" data-en="An atlas of imagined geography" data-zh="失落之地 · 架空地理">An atlas of imagined geography</span>
             <h3 data-en="Lost Land Atlas" data-zh="万国图志">Lost Land Atlas</h3>
@@ -792,21 +860,21 @@ document.addEventListener('DOMContentLoaded', () => {
         <a class="archive" href="https://projects.light-year.space/" data-en="All projects" data-zh="全部项目">All projects</a>
       </div>
       <div class="projects collection">
-        <a class="project" href="https://universe.light-year.space/">
+        <a class="project" href="https://universe.light-year.space/" data-exhibit="solar">
           <div class="plate-image"><img src="/home/art/solar-atlas-cover.webp?v=46201d69ccfa" width="1774" height="887" alt="" loading="lazy"></div><div>
             <span class="kind" data-en="Space atlas · Bilingual" data-zh="航天百科 · 双语">Space atlas · Bilingual</span>
             <h3 data-en="Solar Atlas" data-zh="太阳系与航天百科">Solar Atlas</h3>
             <p data-en="Explore planets, launch vehicles, space missions and the possible future of life beyond Earth." data-zh="探索行星、现代运载火箭、航天任务与地球之外的未来。">Explore planets, launch vehicles, space missions and the possible future of life beyond Earth.</p>
           </div>
         </a>
-        <a class="project" href="https://epoch.light-year.space/">
+        <a class="project" href="https://epoch.light-year.space/" data-exhibit="epoch">
           <div class="plate-image"><img src="/home/art/victoria-epoch-cover.webp" width="1774" height="887" alt="" loading="lazy"></div><div>
             <span class="kind" data-en="Historical atlas · 1789–1939" data-zh="历史图鉴 · 1789—1939">Historical atlas · 1789–1939</span>
             <h3 lang="en">Victoria Epoch</h3>
             <p data-en="Follow the age of revolutions, empires and industrialization through the institutions and people that shaped it." data-zh="从法国大革命到1939年，透过人物、制度和政治经济探索帝国与工业化的时代。">Follow the age of revolutions, empires and industrialization through the institutions and people that shaped it.</p>
           </div>
         </a>
-        <a class="project" href="https://finance.light-year.space/" data-terms="金融 市场 量化 基金 股票 债券 期货 衍生品 资本流动 finance market atlas quant funds equities bonds futures derivatives capital flows">
+        <a class="project" href="https://finance.light-year.space/" data-terms="金融 市场 量化 基金 股票 债券 期货 衍生品 资本流动 finance market atlas quant funds equities bonds futures derivatives capital flows" data-exhibit="market">
           <div class="plate-image"><img src="/home/art/market-atlas-cover.webp" width="1774" height="887" alt="" loading="lazy"></div><div>
             <span class="kind" data-en="Market research · Interactive" data-zh="金融研究 · 互动实验">Market research · Interactive</span>
             <h3 data-en="Market Atlas" data-zh="金融市场图鉴">Market Atlas</h3>
