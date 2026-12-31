@@ -40,7 +40,15 @@ def edition(source,section,zh=False):
         source=re.sub(r'<a\s[^<>]*data-en-href="[^"]+"[^<>]*>',link,source)
         if not zh:source=source.replace('placeholder="标题、正文、日期…"','placeholder="Title, text, date…"')
     source=re.sub(r'href="(https://(?:www\.)?light-year\.space/)(?:zh/)?"',lambda m:'href="'+m[1]+('zh/' if zh else '')+'"',source)
-    return exhibit(source)
+    source=exhibit(source)
+    if section=='blog':
+        # The two native reading-room editions must use the same palette as
+        # their markup, even if an older shared stylesheet remains cached.
+        css=(ROOT/'blog/journal-room.css').read_text(encoding='utf-8').rstrip()
+        if '</style' in css.lower():
+            raise ValueError('Unsafe closing style tag in Journal source')
+        source=source.replace('</head>','<style id="journal-room-style">\n'+css+'\n</style></head>',1)
+    return source
 if __name__=='__main__':
     for section in ('learn','career'):
         p=ROOT/section/'index.html'
