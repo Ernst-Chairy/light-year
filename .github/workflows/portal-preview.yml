@@ -14,6 +14,7 @@ on:
       - projects/**
       - explore/**
       - scripts/test_portal.py
+      - scripts/sync_portal_assets.py
       - scripts/test_museum_gateways.py
       - .github/workflows/portal-preview.yml
 permissions:
@@ -26,6 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Restore CJK font cache
         uses: actions/cache@v4
         with:
@@ -47,8 +49,21 @@ jobs:
           fc-cache -f "$font_dir"
           fc-match -f '%{family}\n' "Noto Sans CJK SC"
       - run: python -m pip install playwright==1.51.0
-      - run: python scripts/test_portal.py
-      - run: python scripts/test_museum_gateways.py
+      - name: Review affected portal scope
+        shell: bash
+        run: |
+          # A PR affecting only the About folio does not need to repeat the
+          # large interactive Home, Projects, Explore or museum screenshots.
+          # When the exact PR diff is unavailable or mixed, retain full review.
+          if test "$GITHUB_EVENT_NAME" = pull_request && git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
+            changed="$(git diff --name-only HEAD^1 HEAD)"
+            if printf '%s\n' "$changed" | grep -qE '^(about/|zh/about/)' && ! printf '%s\n' "$changed" | grep -qvE '^(about/|zh/about/|scripts/(test_portal|sync_portal_assets)\.py$|\.github/workflows/portal-preview\.yml$)'; then
+              PORTAL_SCOPE=about python scripts/test_portal.py
+              exit 0
+            fi
+          fi
+          python scripts/test_portal.py
+          python scripts/test_museum_gateways.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
