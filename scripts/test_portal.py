@@ -201,6 +201,57 @@ def check_project_motion(browser):
     tablet.close()
 
 
+def check_explore_motion(browser):
+    page=browser.new_page(locale='en-US',viewport={'width':1440,'height':900},reduced_motion='no-preference')
+    page.route("**/*",serve)
+    page.goto("https://explore.light-year.space/")
+    page.evaluate("document.fonts.ready")
+    page.mouse.click(20,150)
+    page.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
+    page.wait_for_timeout(150)
+    page.screenshot(path=OUT/'explore-hero-star-1440.png',animations='allow')
+    page.locator('.walk-cue').click()
+    page.wait_for_function("scrollY>200")
+    page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress)>.1")
+    page.locator('.walk-scene').first.locator('.walk-node').hover()
+    assert page.locator('.walk-scene').first.evaluate("e=>e.classList.contains('near-star')")
+    page.wait_for_timeout(500)
+    page.screenshot(path=OUT/'explore-scene-1440.png',animations='allow')
+    page.locator('#starlight-switch').click()
+    assert page.locator('#starlight-switch').get_attribute('aria-pressed')=='false'
+    # Test future capacity in the ephemeral review browser only. No fake
+    # links/content or test controls are ever committed to the public page.
+    page.evaluate("""() => {
+      const list=document.querySelector('.walk-scenes'), original=[...list.querySelectorAll('.walk-scene')];
+      original.forEach(item=>{const copy=item.cloneNode(true);copy.removeAttribute('href');copy.removeAttribute('data-destination');copy.setAttribute('aria-hidden','true');list.append(copy)});
+    }""")
+    page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='6'")
+    assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==7
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.evaluate("""() => {const list=document.querySelector('.walk-scenes');[...list.querySelectorAll('.walk-scene')].slice(0,3).forEach(item=>{const copy=item.cloneNode(true);copy.removeAttribute('href');copy.removeAttribute('data-destination');copy.setAttribute('aria-hidden','true');list.append(copy)})}""")
+    page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='9'")
+    assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==10
+    page.set_viewport_size({'width':390,'height':844})
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.locator('.walk-scene').last.locator('img').bounding_box()['width']<390
+    page.close()
+    tablet=browser.new_page(locale='zh-CN',viewport={'width':820,'height':1180},has_touch=True,is_mobile=True,reduced_motion='no-preference')
+    tablet.route("**/*",serve)
+    tablet.goto("https://explore.light-year.space/zh/")
+    tablet.touchscreen.tap(16,150)
+    tablet.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
+    tablet.wait_for_timeout(180)
+    tablet.screenshot(path=OUT/'explore-tablet-star.png',animations='allow')
+    tablet.locator('.walk-cue').tap()
+    tablet.wait_for_function("scrollY>200")
+    tablet.screenshot(path=OUT/'explore-tablet-scroll.png',animations='allow')
+    # The existing three actual experiences are reachable; the portal links
+    # preserve the original URLs and the browser language preference.
+    tablet.locator('.walk-scene[data-destination="orrery"]').tap()
+    tablet.wait_for_url('https://explore.light-year.space/orrery/')
+    assert tablet.locator('body').get_attribute('data-lab')=='orrery'
+    tablet.close()
+
 def check_edition(page, key, lang):
     host = "www" if key == "about" else key
     origin = f"https://{host}.light-year.space/"
@@ -223,6 +274,16 @@ def check_edition(page, key, lang):
         assert page.locator('footer a').count()==0
         assert page.locator('#project-gallery-style').count()==1
         assert page.locator('#project-gallery-script').count()==1
+    elif key == "explore":
+        assert page.locator('nav a').count()==1
+        assert page.locator('footer a').count()==0
+        assert page.locator('.walk-scene').count()==3
+        assert page.locator('.walk-hero img').get_attribute('src')=='/home/art/light-year.webp'
+        assert page.locator('.walk-scene').evaluate_all("els=>els.map(e=>e.dataset.destination)")==['orrery','harbor','postcards']
+        assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>e.href===`https://explore.light-year.space/${e.dataset.destination}/`)")
+        assert page.locator('#explore-walk-style').count()==1 and page.locator('#explore-walk-script').count()==1
+        page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='3'")
+        assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==4
     else:
         assert page.locator("nav a").count() == 7
         for room in ("learn", "career"):
@@ -230,7 +291,7 @@ def check_edition(page, key, lang):
         if key == "www":assert page.locator('footer a').count()==0
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
-        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width, page.evaluate("() => [...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)&&!e.closest('#night-backdrop,#night-atmosphere,svg')}).slice(0,10).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])"))
         if key == "www":
             # Regression: decorative layers must NEVER take up document flow,
             # even when visiting an existing page with cached external assets.
@@ -250,18 +311,34 @@ def check_edition(page, key, lang):
             if width>=768:
                 assert page.locator('#science img').bounding_box()['x']<page.locator('#science h3').bounding_box()['x']
                 assert page.locator('#history img').bounding_box()['x']>page.locator('#history h3').bounding_box()['x']
+        if key == "explore":
+            assert page.locator('#night-backdrop').evaluate("e=>getComputedStyle(e).position")=='fixed'
+            assert page.locator('#night-atmosphere').evaluate("e=>getComputedStyle(e).position")=='fixed'
+            assert page.locator('.walk-hero').evaluate("e=>e.getBoundingClientRect().top") <= 100
+            assert page.locator('.walk-title h1').evaluate("e=>getComputedStyle(e).color")=='rgb(231, 198, 136)'
+            assert page.locator('.walk-scene img').evaluate_all("els=>els.every(e=>e.naturalWidth>0 && Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-e.naturalWidth/e.naturalHeight)<.03)")
+            assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+            if width>=768:
+                assert page.locator('.walk-scene').nth(0).locator('img').bounding_box()['x']<page.locator('.walk-scene').nth(0).locator('h2').bounding_box()['x']
+                assert page.locator('.walk-scene').nth(1).locator('img').bounding_box()['x']>page.locator('.walk-scene').nth(1).locator('h2').bounding_box()['x']
+            assert page.locator('nav').bounding_box()['y']<75
         if key == "www" and width >= 768:
             assert page.locator('#featured img').bounding_box()['width'] <= width*.66
             for picture in page.locator('#projects .project img').all():
                 box=picture.bounding_box()
                 assert box['width'] <= width*.42 and abs(box['width']/box['height']-2)<.03
-        if width in (390, 1440) or (key in ("www","projects") and width == 820):
+        if width in (390, 1440) or (key in ("www","projects","explore") and width == 820):
             page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
                             full_page=True, animations="disabled")
             if key == "www" and width == 1440:
                 page.screenshot(path=OUT / f"home-navigation-1440-{lang.rstrip('/') or 'en'}.png", animations="disabled")
     if key == "www":
         check_home(page)
+    if key == "explore":
+        page.locator('[data-passport]').click()
+        assert page.locator('.passport-dialog').is_visible()
+        assert page.locator('.passport-dialog .seal-row').count()==3
+        page.locator('.passport-dialog button').click()
     page.locator("#language,#blog-language").click()
     page.wait_for_url(origin + ("" if lang else "zh/") + suffix + "?ref=preview")
     print("Passed", url, flush=True)
@@ -282,5 +359,6 @@ if __name__ == "__main__":
                 check_edition(page, key, lang)
         check_motion(browser)
         check_project_motion(browser)
+        check_explore_motion(browser)
         browser.close()
         assert not errors, errors
