@@ -27,3 +27,159 @@
 
 .gantt-scroll-hint{display:none}
 @media(max-width:650px){.sheet .gantt-scroll-hint{display:block;font-size:.8rem;color:#b9cde0}.pm-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.pm-facts>div{padding:.55rem .4rem}.pm-facts strong{font-size:clamp(.98rem,4.6vw,1.25rem)}.pm-facts span{font-size:.72rem}}
+/* Project delivery field guide: a quiet midnight planning desk with amber timeline marks. */
+body[data-section=project-management]{
+ --pm-ink:#101d38;--pm-rule:#9dacd03d;--pm-warm:#e4d1b3;--pm-data:#beddd6;
+ isolation:isolate;min-height:100vh;
+ background:radial-gradient(ellipse at 86% 8%,#69533b38 0,transparent 49rem),
+ radial-gradient(ellipse at 6% 62%,#38577d43 0,transparent 56rem),
+ linear-gradient(148deg,#0b152c 0%,#142540 52%,#0d1932 100%)!important;
+}
+body[data-section=project-management]::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 84% 0%,#e1b57720 0,transparent 42%),radial-gradient(ellipse at 6% 70%,#5c7fad17,transparent 52%);
+}
+body[data-section=project-management] .excel-main{max-width:930px}
+body[data-section=project-management] .excel-title{margin-bottom:1.35rem}
+body[data-section=project-management] .excel-title h1{
+ color:#eee0c7;font-family:var(--ly-display),Georgia,serif;font-size:clamp(2rem,4.5vw,3.35rem);
+ letter-spacing:-.025em;
+}
+body[data-section=project-management] .excel-title h1:lang(zh-CN){
+ font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif;font-weight:400;color:#eee0c7;
+}
+body[data-section=project-management] .excel-title>p:not(.kicker){color:#c7d5e8;line-height:1.8}
+body[data-section=project-management] .scope-note{
+ background:linear-gradient(100deg,#5b473c37,#233a5835,transparent);border-left:2px solid #c4a77d;padding:.55rem 1rem;
+}
+body[data-section=project-management] .scope-note p{color:#d1dce8}
+body[data-section=project-management] .sheet{
+ background:transparent;border:0;border-top:1px solid var(--pm-rule);border-radius:0;
+ padding:clamp(1rem,2.8vw,1.8rem) 0;margin:1rem 0;
+}
+body[data-section=project-management] .sheet>h2{
+ font-family:var(--ly-display),Georgia,"Noto Serif CJK SC","Songti SC",serif;font-weight:400;
+ color:var(--pm-warm);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.4;
+}
+body[data-section=project-management] .sheet>h2:lang(zh-CN){font-family:"Noto Serif CJK SC","Songti SC",Georgia,serif}
+body[data-section=project-management] .sheet p{color:#cfdaeb;line-height:1.8;max-width:78ch}
+body[data-section=project-management] .excel-grid{
+ display:block;border-top:1px solid var(--pm-rule);gap:0;
+}
+body[data-section=project-management] .excel-grid .route-card{
+ display:grid;grid-template-columns:minmax(112px,.55fr) minmax(150px,.95fr) minmax(180px,1.45fr);
+ grid-template-rows:auto auto;gap:5px 17px;align-items:start;border:0;border-bottom:1px solid var(--pm-rule);padding:20px 3px;
+}
+body[data-section=project-management] .route-card>.kicker{
+ grid-column:1;grid-row:1/3;color:#b7cfc8;line-height:1.7;margin:2px 0 0;font-size:.75rem;
+}
+body[data-section=project-management] .route-card>h2{grid-column:2;grid-row:1/3;margin:0;font-size:1.42rem;line-height:1.4}
+body[data-section=project-management] .route-card>p:not(.kicker){grid-column:3;grid-row:1;margin:0;font-size:.93rem;line-height:1.6}
+body[data-section=project-management] .route-card>.primary{
+ grid-column:3;grid-row:2;justify-self:start;margin-top:5px;
+ border:0;border-bottom:1px solid #d0b89178;border-radius:0;background:transparent;color:#e5d0ac;
+ padding:.35rem 0;min-height:40px;
+}
+body[data-section=project-management] .route-card>.primary:hover{background:none;color:#fff0cf}
+body[data-section=project-management] .resource-entry{
+ background:linear-gradient(100deg,#2f46562d,#223a5420,transparent);border-top:1px solid #a0bcba4d;padding-inline:.85rem;
+}
+body[data-section=project-management] .formula{
+ border:0;border-left:2px solid #8dbead8a;border-radius:0;
+ background:linear-gradient(100deg,#152b456e,#172b4361);
+ color:#e1eee7;line-height:1.9;font-size:clamp(.87rem,1.4vw,1rem);
+ overflow-x:auto;scrollbar-color:#839cbb transparent;
+}
+body[data-section=project-management] .table-wrap{
+ border:1px solid var(--pm-rule);border-radius:3px;
+ background:#162a4550;scrollbar-color:#819bbe #172941;overscroll-behavior-x:contain;
+}
+body[data-section=project-management] .table-wrap caption{
+ background:#253c54a6;color:#dce9e4;padding:.75rem .85rem;font-size:.93rem;
+}
+body[data-section=project-management] .table-wrap th{background:#203b5680;color:#dce9ed}
+body[data-section=project-management] .table-wrap td{color:#dfe8f4}
+body[data-section=project-management] .table-wrap tr:nth-child(even) td{background:#2c456325}
+body[data-section=project-management] .table-wrap th,body[data-section=project-management] .table-wrap td{border-color:#9aafd328}
+body[data-section=project-management] .sheet details{
+ border:0;border-top:1px solid #b8af9555;border-bottom:1px solid #b8af9538;border-radius:0;
+ background:linear-gradient(90deg,#514b4332,#243d5429,transparent);padding:.45rem .8rem;
+}
+body[data-section=project-management] .sheet summary{color:#e2c99f;font-weight:500;min-height:44px}
+body[data-section=project-management] .margin-visual{
+ background:linear-gradient(100deg,#243c565e,#1a2d4b55);border-radius:3px;border:1px solid var(--pm-rule)
+}
+body[data-section=project-management] .bar-track{background:#3c526c75}
+body[data-section=project-management] .bar-row strong{font-size:.92em}
+body[data-section=project-management] .references a,body[data-section=project-management] .step-link{color:#c6dce8}
+body[data-section=project-management] .study-reading li+li{border-color:var(--pm-rule)}
+@media(max-width:650px){
+ body[data-section=project-management] .excel-title h1{font-size:clamp(1.85rem,7vw,2.55rem)}
+ body[data-section=project-management] .excel-title>p:not(.kicker){line-height:1.65}
+ body[data-section=project-management] .excel-main{padding-top:1rem}
+ body[data-section=project-management] .sheet{padding:1rem 0}
+ body[data-section=project-management] .sheet p{line-height:1.75}
+ body[data-section=project-management] .excel-grid .route-card{grid-template-columns:78px minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px 10px;padding:13px 2px}
+ body[data-section=project-management] .route-card>.kicker{grid-row:1/4;font-size:.65rem}
+ body[data-section=project-management] .route-card>h2{grid-column:2;grid-row:1;font-size:1.17rem}
+ body[data-section=project-management] .route-card>p:not(.kicker){grid-column:2;grid-row:2;font-size:.86rem}
+ body[data-section=project-management] .route-card>.primary{grid-column:2;grid-row:3;min-height:36px;font-size:.82rem}
+ body[data-section=project-management] .resource-entry{padding-inline:.6rem}
+ body[data-section=project-management] .formula{padding:.65rem .55rem;font-size:.88rem}
+ body[data-section=project-management] .table-wrap th,body[data-section=project-management] .table-wrap td{padding:.55rem .65rem}
+}
+@media(prefers-reduced-motion:reduce){body[data-section=project-management] *,body[data-section=project-management] *::before,body[data-section=project-management] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+body[data-section=project-management] .pm-facts,body[data-section=project-management] .scenario-metrics{
+ gap:0;border-top:1px solid var(--pm-rule);border-bottom:1px solid var(--pm-rule);
+}
+body[data-section=project-management] .pm-facts>div,body[data-section=project-management] .scenario-metrics>div{
+ background:linear-gradient(150deg,#514d4132,transparent);border:0;border-right:1px solid var(--pm-rule);border-radius:0;padding:.85rem 1.2rem;
+}
+body[data-section=project-management] .pm-facts>div:last-child,body[data-section=project-management] .scenario-metrics>div:nth-child(3n){border-right:0}
+body[data-section=project-management] .scenario-metrics>div:nth-child(-n+3){border-bottom:1px solid var(--pm-rule)}
+body[data-section=project-management] .pm-facts strong,body[data-section=project-management] .scenario-metrics strong{
+ color:#e7d7ba;font-size:clamp(1.22rem,3vw,1.9rem);font-weight:550;white-space:nowrap;line-height:1.2;
+}
+body[data-section=project-management] .pm-facts span,body[data-section=project-management] .scenario-metrics span{color:#cad8e9}
+body[data-section=project-management] #metric-total{color:#b7dacb}
+body[data-section=project-management] .wbs{gap:10px}
+body[data-section=project-management] .wbs-branch{
+ background:linear-gradient(150deg,#3142586c,#172b435a);border-radius:3px;border-color:var(--pm-rule);border-top:2px solid #c7ac80a6;
+ padding:.75rem .8rem
+}
+body[data-section=project-management] .wbs-branch h3{color:#e4d3b6;font-weight:500}
+body[data-section=project-management] .wbs-branch p{
+ background:#34496268;border:0;border-left:1px solid #a5b8ce70;border-radius:0;padding:.45rem .6rem;color:#dce5ef
+}
+body[data-section=project-management] .gantt-wrap{
+ border:1px solid #a8b8cc44;border-radius:3px;
+ background:linear-gradient(145deg,#2238549a,#1425409a);scrollbar-color:#baad91 #192c46;
+ overscroll-behavior-x:contain;
+}
+body[data-section=project-management] .gantt-cell{background:#3c536f65;border-radius:2px}
+body[data-section=project-management] .gantt-cell.critical,body[data-section=project-management] .legend-critical{background:#d6ae7b}
+body[data-section=project-management] .gantt-cell.scheduled,body[data-section=project-management] .legend-other{background:#8bc2b1}
+body[data-section=project-management] .gantt-cell.deadline{border-right-color:#ed9b9e}
+body[data-section=project-management] .legend-deadline{background:#ed9b9e}
+body[data-section=project-management] .gantt-day,body[data-section=project-management] .gantt-label,body[data-section=project-management] .gantt-label small,body[data-section=project-management] .gantt-legend{color:#d0ddeb}
+body[data-section=project-management] .gantt-label small{white-space:nowrap}
+body[data-section=project-management] .scenario-label{color:#e4d2b8}
+body[data-section=project-management] #pm-scenario{
+ background:#223a51ba;color:#eaf0f6;border-color:#a0b7cc80;border-radius:4px;min-height:44px
+}
+body[data-section=project-management] .pm-main .sheet pre.formula,body[data-section=project-management] .pm-main .sheet pre.formula code{
+ white-space:pre;overflow-wrap:normal;word-break:normal;tab-size:4;
+}
+body[data-section=project-management] .pm-main .sheet pre.formula{overflow-x:auto;max-width:100%;min-width:0;scrollbar-color:#b2a387 #192b43}
+@media(max-width:650px){
+ body[data-section=project-management] .pm-facts>div,body[data-section=project-management] .scenario-metrics>div{padding:.6rem .45rem}
+ body[data-section=project-management] .pm-facts strong,body[data-section=project-management] .scenario-metrics strong{font-size:clamp(1.04rem,4.8vw,1.4rem)}
+ body[data-section=project-management] .pm-facts span,body[data-section=project-management] .scenario-metrics span{font-size:.75rem}
+ body[data-section=project-management] .scenario-metrics>div{border-right:0;border-bottom:1px solid var(--pm-rule)}
+ body[data-section=project-management] .scenario-metrics>div:nth-child(odd){border-right:1px solid var(--pm-rule)}
+ body[data-section=project-management] .scenario-metrics>div:nth-last-child(-n+2){border-bottom:0}
+ body[data-section=project-management] .wbs{gap:8px}
+ body[data-section=project-management] .wbs-branch{padding:.55rem .65rem}
+ body[data-section=project-management] .gantt-wrap{padding:.5rem}
+}
