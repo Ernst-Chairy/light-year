@@ -3,7 +3,7 @@
   const body=document.body, toggle=document.getElementById('library-sky-toggle');
   if(!toggle||!['library','roadmap','roadmap-week','non-life','course'].includes(body.dataset.learnSky))return;
   if(body.dataset.learnSky!=='library'){
-    const menu=document.getElementById('library-menu'),mast=document.querySelector('.library-mast'),nav=document.getElementById('library-nav'),year=document.getElementById('year');
+    const menu=document.getElementById('library-menu'),mast=document.querySelector('.library-mast'),nav=document.getElementById('library-nav'),year=document.querySelector('.library-footer #year');
     if(year)year.textContent=String(new Date().getFullYear());
     if(menu&&mast&&nav){
       body.classList.add('library-enhanced');
