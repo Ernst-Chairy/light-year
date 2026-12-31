@@ -213,6 +213,8 @@ def check_explore_motion(browser):
     page.locator('.walk-cue').click()
     page.wait_for_function("scrollY>200")
     page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress)>.1")
+    page.evaluate("scrollTo({top:Math.round(document.querySelector('.walk-scenes').getBoundingClientRect().top+scrollY-80),behavior:'instant'})")
+    page.wait_for_function("document.querySelector('.walk-scenes').getBoundingClientRect().top<140")
     page.locator('.walk-scene').first.locator('.walk-node').hover()
     assert page.locator('.walk-scene').first.evaluate("e=>e.classList.contains('near-star')")
     page.wait_for_timeout(500)
@@ -244,6 +246,9 @@ def check_explore_motion(browser):
     tablet.screenshot(path=OUT/'explore-tablet-star.png',animations='allow')
     tablet.locator('.walk-cue').tap()
     tablet.wait_for_function("scrollY>200")
+    tablet.evaluate("scrollTo({top:Math.round(document.querySelector('.walk-scenes').getBoundingClientRect().top+scrollY-80),behavior:'instant'})")
+    tablet.wait_for_function("scrollY>=Math.min(document.documentElement.scrollHeight-innerHeight, Math.round(document.querySelector('.walk-scenes').getBoundingClientRect().top+scrollY-80))-2")
+    tablet.wait_for_timeout(1000)
     tablet.screenshot(path=OUT/'explore-tablet-scroll.png',animations='allow')
     # The existing three actual experiences are reachable; the portal links
     # preserve the original URLs and the browser language preference.
@@ -318,6 +323,10 @@ def check_edition(page, key, lang):
             assert page.locator('.walk-title h1').evaluate("e=>getComputedStyle(e).color")=='rgb(231, 198, 136)'
             assert page.locator('.walk-scene img').evaluate_all("els=>els.every(e=>e.naturalWidth>0 && Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-e.naturalWidth/e.naturalHeight)<.03)")
             assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+            assert page.locator('.walk-copy h2').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(220, 234, 255)','rgb(240, 202, 155)','rgb(243, 227, 186)']
+            assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e,'::before').backgroundImage.includes('radial-gradient') && getComputedStyle(e,'::before').display==='block')")
+            assert page.locator('.walk-node svg').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=18)")
+
             if width>=768:
                 assert page.locator('.walk-scene').nth(0).locator('img').bounding_box()['x']<page.locator('.walk-scene').nth(0).locator('h2').bounding_box()['x']
                 assert page.locator('.walk-scene').nth(1).locator('img').bounding_box()['x']>page.locator('.walk-scene').nth(1).locator('h2').bounding_box()['x']
