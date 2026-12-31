@@ -4,11 +4,13 @@
 
 ## 编辑或发布
 
+每次开工前确认本地工作区整洁（`git status --short`），再同步最新主分支（`git pull --ff-only`）。如已有未提交的写作，请先妥善保存，不要用拉取或覆盖来解决冲突。
+
 1. 在 `blog/content/` 中编辑现有文章或新增 HTML 片段。不要包含完整 HTML 文档、脚本或私密数据。
 2. 在 `blog/posts.json` 的 `posts` 添加或编辑记录，保留稳定 `url`、`published` 和实际 `updated`。日期格式：`YYYY-MM-DD`；时间使用 ISO 8601 UTC。标题、标签、封面、语言、双语摘要均在这里维护。
-3. 执行 `python scripts/build_blog.py` 生成文章、列表、归档、标签和 `atom.xml`。
+3. 执行 `python scripts/build_blog.py` 生成文章、列表、归档、标签和 `atom.xml`。同一个已发布普通博客目录会在构建时同步 `index.html`、`zh/index.html` 中现有「光年手记」的最新三篇文章；社会观察和浮生录不会进入这三篇。无需手工更新主页，也不等待浏览器加载 RSS 才换文章。
 4. 执行 `python scripts/test_blog.py` 检查生成文件与链接。浏览器测试可运行 `python scripts/test_blog_browser.py`（需要 Playwright Chromium）。
-5. 开分支、检查生成差异并提交源文件和静态输出，经测试后合并，由 GitHub Pages 自动发布。
+5. 使用自己的发布分支，运行上述生成与检查；执行 `git diff -- index.html zh/index.html`，若有差异，确认仅「光年手记」的 `id="posts"` 文章区变化，不修改主页其余部分。按 `git status --short` 逐项暂存实际修改的博客源文件及生成输出（`blog/`、受影响的年月日文章路径、`atom.xml`、必要的归档/标签等）。若两份主页确有生成差异，同时 `git add index.html zh/index.html`；若无变化，无需暂存主页。不要使用 `git add .`，以免将无关改动或私人文件纳入提交。经测试、审核后合并，由 GitHub Pages 自动发布。
 
 不要手动编辑生成的文章页面，也不要把旧 Hexo 源项目整站部署覆盖本仓库。历史的 Hello World 为当时的建站示例，保留原文但不代表当前的部署方法。
 
