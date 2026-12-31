@@ -85,6 +85,18 @@ with sync_playwright() as p:
                 if host=='learn':
                     assert page.locator('.study-cover img').evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-718/356)<.025 && getComputedStyle(i).objectFit==='contain'")
                     assert page.locator('.study-cover figcaption').is_visible()
+                    if width<=430:
+                        assert page.locator('.available-courses .course-visual .visual-mark').evaluate_all("""marks=>marks.every(m=>{
+                            const r=document.createRange();r.selectNodeContents(m);
+                            const glyphs=[...r.getClientRects()],g=m.parentElement.getBoundingClientRect();
+                            return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
+                        })"""),(width,lang,'course visual mark wraps or overflows')
+                        if lang=='zh':
+                            assert page.locator('.available-courses .course-visual .status').evaluate_all("""marks=>marks.every(m=>{
+                                const r=document.createRange();r.selectNodeContents(m);
+                                const glyphs=[...r.getClientRects()],g=m.parentElement.getBoundingClientRect();
+                                return glyphs.length===1 && glyphs[0].left>=g.left-1 && glyphs[0].right<=g.right+1;
+                            })"""),(width,lang,'course status wraps or overflows')
                     first=page.locator('.available-courses .course-card').first.bounding_box()
                     if width==390:
                         assert first['y']+first['height']<=844,(width,lang,first,page.evaluate("['.header','.hero','.hero-copy','.study-cover','#courses .section-head'].map(s=>[s,document.querySelector(s).getBoundingClientRect().height])"))

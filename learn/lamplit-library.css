@@ -340,14 +340,15 @@ body[data-section="catalogue"][data-gateway="learn"] :focus-visible { outline:2p
   body[data-section="catalogue"][data-gateway="learn"] .section-head .count-label strong { font-size:1.95rem; }
   body[data-section="catalogue"][data-gateway="learn"] .available-courses { grid-template-columns:minmax(0,1fr); gap:0; }
   body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card {
-    grid-column:1; grid-template-columns:44px minmax(0,1fr); gap:11px; padding:12px 0;
+    grid-column:1; grid-template-columns:48px minmax(0,1fr); gap:7px; padding:12px 0;
   }
   body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child { padding-block:14px; }
   body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual {
-    padding:4px 5px 6px 0; gap:4px;
+    padding:4px 3px 6px 0; gap:4px;
   }
-  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .visual-mark { font-size:1.55rem; }
+  body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .visual-mark { font-size:1.25rem; white-space:nowrap; }
   body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .status { font-size:.53rem; line-height:1.2; }
+  html:lang(zh) body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-visual .status { white-space:nowrap; }
   body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:first-child .course-main,
   body[data-section="catalogue"][data-gateway="learn"] .available-courses .course-card:nth-child(n+4) .course-main {
     grid-template-columns:minmax(0,1fr); grid-template-areas:"tag" "title" "summary" "meta" "action"; gap:0;
