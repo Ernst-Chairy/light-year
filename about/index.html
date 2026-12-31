@@ -214,8 +214,6 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
   @keyframes about-arrive { from { opacity:.6; transform:translateY(3px); } to { opacity:1; transform:none; } }
 }
 @media(max-width:760px){
-  body[data-edition="about"] .blog-nav { padding-block:8px 4px; gap:3px; }
-  body[data-edition="about"] .blog-nav nav { gap:0 11px; }
   body[data-edition="about"] .about-cover-inner {
     width:calc(100% - 38px); grid-template-columns:minmax(0,1fr);
     grid-template-areas:"back" "intro" "portrait"; padding-block:12px 30px; gap:16px;
@@ -250,18 +248,77 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
   body[data-edition="about"] .blog-footer .blog-wrap { padding-block:18px; gap:8px 15px; }
 }
 
-/* Preserve all seven destinations on phones. English labels form two
-   intentionally centered rows, rather than leaving About alone on a line. */
-@media(max-width:520px){
-  html:lang(en) body[data-edition="about"] .blog-nav nav {
-    display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:0;
+/* Main-site mast proportions; the personal folio remains non-sticky. */
+body[data-edition="about"] { --about-gutter:max(7.8vw,(100vw - 1250px)/2); --about-bar:82px; }
+body[data-edition="about"] .blog-header {
+  position:relative; top:auto; z-index:20; width:100%; margin:0;
+}
+body[data-edition="about"] .blog-header .blog-nav {
+  height:var(--about-bar); min-height:0; width:calc(100% - 2 * var(--about-gutter)); max-width:none;
+  margin:auto; padding:0; display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center; gap:clamp(8px,1.5vw,24px);
+}
+body[data-edition="about"] .blog-header .blog-brand {
+  display:inline-flex; align-items:center; gap:9px; font:400 1.94rem/1 var(--ly-display),Georgia,serif;
+  letter-spacing:-.045em; white-space:nowrap; -webkit-text-stroke:.35px; min-width:0; margin:0; grid-area:auto;
+}
+body[data-edition="about"] .blog-header .blog-brand img { width:39px; height:auto; margin-left:-3px; }
+body[data-edition="about"] .blog-header .blog-brand>span { font:inherit; color:inherit; letter-spacing:inherit; }
+body[data-edition="about"] .blog-header nav {
+  display:flex; justify-content:center; align-items:center; gap:clamp(8px,1.25vw,24px);
+  padding:0; flex-wrap:nowrap; order:0; width:auto; grid-area:auto;
+}
+body[data-edition="about"] .blog-header nav a {
+  font:500 .9rem/1.35 var(--ly-sans); letter-spacing:.005em; color:#d5dff3;
+  min-height:44px; padding:10px 1px; border:0; white-space:nowrap; display:flex; align-items:center;
+}
+body[data-edition="about"] .blog-header nav a[aria-current] { color:#dec39c; }
+body[data-edition="about"] .blog-header nav a:hover { color:#ebd5b5; }
+body[data-edition="about"] .about-tools { display:flex; align-items:center; justify-self:end; gap:6px; margin-right:-7px; }
+body[data-edition="about"] .blog-header #blog-language,
+body[data-edition="about"] .blog-header #about-menu {
+  display:inline-flex; align-items:center; justify-content:center; background:transparent; border:0;
+  color:#e5d1b5; font-weight:500; font-size:.875rem; min-height:44px; height:44px;
+  padding:0; gap:8px; border-radius:0; box-shadow:none; text-shadow:none; grid-area:auto;
+}
+body[data-edition="about"] .blog-header #blog-language { min-width:78px; padding-right:6px; }
+body[data-edition="about"] #blog-language::before {
+  content:""; display:inline-block; width:21px; height:21px; background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body[data-edition="about"] .blog-header #about-menu { display:none; width:44px; }
+body[data-edition="about"] #about-menu svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; }
+/* The short Chinese introduction should not strand its final character. */
+html:lang(zh) body[data-edition="about"] .about-copy:not(.about-world)>p:not(.eyebrow) { text-wrap:balance; }
+@media(max-width:1080px) {
+  body[data-edition="about"] { --about-gutter:6vw; --about-bar:74px; }
+  body[data-edition="about"] .blog-header .blog-brand { font-size:1.65rem; gap:6px; }
+  body[data-edition="about"] .blog-header .blog-brand img { width:34px; }
+}
+@media(max-width:900px) {
+  body[data-edition="about"] { --about-gutter:5vw; }
+  body[data-edition="about"] .blog-header .blog-nav { display:flex; justify-content:space-between; flex-wrap:nowrap; }
+  body[data-edition="about"].about-menu-ready .blog-header #about-menu { display:inline-flex; }
+  body[data-edition="about"] .blog-header nav {
+    position:absolute; top:100%; inset-inline:0; width:auto; background:#0c1931fa;
+    border-bottom:1px solid #a3b6d12e; gap:4px 22px; padding:8px 16px 14px; flex-wrap:wrap; 
   }
-  html:lang(en) body[data-edition="about"] .blog-nav nav a {
-    grid-column:span 6; justify-content:center; text-align:center;
-    white-space:nowrap; min-height:40px; font-size:clamp(.75rem,3.15vw,.84rem);
-  }
-  html:lang(en) body[data-edition="about"] .blog-nav nav a:nth-child(5) { grid-column:4/span 6; }
-  html:lang(zh) body[data-edition="about"] .blog-nav nav { gap:0 8px; }
+  body[data-edition="about"].about-menu-ready .blog-header nav { display:none; }
+  body[data-edition="about"].about-menu-ready .blog-header.menu-open nav { display:flex; }
+  body[data-edition="about"]:not(.about-menu-ready) .blog-header .blog-nav { height:auto; min-height:var(--about-bar); flex-wrap:wrap; }
+  body[data-edition="about"]:not(.about-menu-ready) .blog-header nav { position:static; order:3; width:100%; }
+}
+@media(max-width:760px) {
+  body[data-edition="about"] { --about-gutter:5.6vw; --about-bar:66px; }
+  body[data-edition="about"] .blog-header .blog-brand { font-size:1.55rem; }
+  body[data-edition="about"] .blog-header .blog-brand img { width:31px; }
+  body[data-edition="about"] .about-tools { gap:1px; margin-right:-8px; }
+  body[data-edition="about"] .blog-header #blog-language { min-width:51px; padding:0 5px; gap:5px; }
+  body[data-edition="about"] #blog-language::before { width:17px; height:19px; }
+  body[data-edition="about"] #about-menu svg { width:19px; height:19px; }
+}
+@media(max-width:375px) {
+  body[data-edition="about"] .blog-header .blog-brand { font-size:1.48rem; }
 }
 </style>
 </head>
@@ -269,7 +326,7 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">Skip to content</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
 <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" alt="" width="38" height="38"><span>Light-year</span></a>
-<nav aria-label="Navigation">
+<nav id="about-navigation" aria-label="Navigation">
         <a href="https://www.light-year.space/" data-en="Home" data-zh="首页">Home</a>
         <a href="https://explore.light-year.space/" data-en="Explore" data-zh="探索">Explore</a>
         <a href="https://journal.light-year.space/" data-en="Journal" data-zh="博客">Journal</a>
@@ -278,7 +335,7 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
         <a href="https://career.light-year.space/" data-en="Career" data-zh="远航">Career</a>
         <a href="https://www.light-year.space/about/" aria-current="page" data-en="About" data-zh="关于">About</a>
       </nav>
-<button id="blog-language" type="button" aria-label="切换为中文">中</button>
+<div class="about-tools"><button id="blog-language" type="button" aria-label="切换为中文">中</button><button id="about-menu" type="button" aria-label="Navigation menu" data-label-en="Navigation menu" data-label-zh="导航菜单" aria-controls="about-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
 </div></header>
 <main class="about-main" id="main">
 <section class="about-cover" aria-labelledby="about-title"><div class="about-cover-inner">
@@ -307,5 +364,27 @@ body[data-edition="about"] :focus-visible { outline-color:#dec59e; }
 </section>
 </main>
 <footer class="blog-footer"><div class="blog-wrap"><span>Light-year Space · Isaac Cheney</span></div></footer>
+<script id="about-menu-script">
+(() => {
+  if (document.body.dataset.edition !== 'about') return;
+  const menu = document.getElementById('about-menu');
+  const mast = menu.closest('.blog-header');
+  const navigation = document.getElementById('about-navigation');
+  const close = () => { menu.setAttribute('aria-expanded','false'); mast.classList.remove('menu-open'); };
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    mast.classList.toggle('menu-open', open);
+  });
+  document.addEventListener('click', event => { if (!mast.contains(event.target)) close(); });
+  document.addEventListener('focusin', event => { if (!mast.contains(event.target)) close(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); }
+  });
+  navigation.addEventListener('click', event => { if (event.target.closest('a[href]')) close(); });
+  matchMedia('(max-width:900px)').addEventListener('change', close);
+  document.body.classList.add('about-menu-ready');
+})();
+</script>
 </body>
 </html>
