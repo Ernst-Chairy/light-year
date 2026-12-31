@@ -1,5 +1,6 @@
 """Browser review of the five native exhibit entrances, preserving routes and controls."""
 import mimetypes
+import os
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -26,9 +27,12 @@ def serve(route):
 with sync_playwright() as p:
     browser = p.chromium.launch(channel='chrome')
     OUT.mkdir(parents=True,exist_ok=True)
-    for host in ROUTES:
+    scope=os.getenv('MUSEUM_SCOPE')
+    for host in (('universe',) if scope=='universe' else ROUTES):
         for lang in ('en','zh'):
             page = browser.new_page(locale='zh-CN',reduced_motion='reduce')
+            errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
             page.route('**/*',serve)
             url = f'https://{host}.light-year.space/' + ('zh/' if lang=='zh' else '')
             response = page.goto(url)
@@ -36,20 +40,91 @@ with sync_playwright() as p:
             assert page.locator('html').get_attribute('lang').startswith(lang)
             page.evaluate('document.fonts.ready')
             page.evaluate('Promise.all([...document.images].map(i=>{i.loading="eager";return i.decode()}))')
-            for width in (320,390,820,1440):
-                page.set_viewport_size({'width':width,'height':900})
+            if host=='universe':
+                assert page.locator('#solar-observatory-style').text_content().strip()==(ROOT/'universe/observatory-home.css').read_text().strip()
+                assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+                assert page.locator('.atlas-cover img').evaluate("i=>i.naturalWidth===1774 && i.naturalHeight===887 && getComputedStyle(i).animationName==='none' && i.src.includes('/home/art/solar-atlas-cover.webp')")
+                chapter_paths=['scale','planets','worlds','spaceflight','settlement','light-time']
+                assert page.locator('.atlas-tile').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/universe/{s}/' for s in chapter_paths]
+                assert page.locator('.atlas-tile .tile-number:visible').count()==6
+                assert page.locator('.atlas-gateway .hero-links a').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/universe/planets/','/universe/spaceflight/updates/']
+                assert page.locator('.stats>div').count()==4
+                assert page.locator('.atlas-quiet a[href="/universe/sources/"]').count()==1
+                assert page.locator('footer a[href="https://light-year.space/orrery/"]').count()==1
+                assert page.locator('.site-nav a').count()==6
+            widths=(320,360,390,430,768,820,1024,1440,1920) if host=='universe' else (320,390,820,1440)
+            for width in widths:
+                page.set_viewport_size({'width':width,'height':844 if host=='universe' and width<=430 else 900})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(host,lang,width)
                 assert page.locator('h1').first.is_visible()
                 if host=='epoch':
                     assert page.locator('.epoch-era-tile>.eyebrow').first.is_visible()
                     assert page.locator('.epoch-era-tile>.eyebrow').count()==6
-                if width in (390,1440):
+                if host=='universe':
+                    assert page.locator('.atlas-cover img').evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-2)<.025 && getComputedStyle(i).objectFit==='contain'")
+                    assert page.locator('.atlas-cover figcaption').is_visible()
+                    assert page.locator('.atlas-tile').evaluate_all("a=>a.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+                    assert page.locator('.atlas-directory').evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==1
+                    first=page.locator('.atlas-tile').first.bounding_box()
+                    if width in (390,1440):
+                        assert first['y']<700,(width,lang,first)
+                    if width==390:
+                        assert first['y']+first['height']<=844,(width,lang,first)
+                    if width<=520 and lang=='en':
+                        assert page.locator('.site-nav a').evaluate_all("links=>[...links.reduce((rows,a)=>{const y=Math.round(a.getBoundingClientRect().y);rows.set(y,(rows.get(y)||0)+1);return rows},new Map()).values()]")==[3,3]
+                    if width in (390,820,1440):
+                        page.evaluate("window.scrollTo(0,0)")
+                        page.screenshot(path=OUT/f'solar-{width}-{lang}.png',animations='disabled')
+                        page.evaluate("window.scrollTo(0,document.querySelector('#topics').offsetTop)")
+                        page.screenshot(path=OUT/f'solar-directory-{width}-{lang}.png',animations='disabled')
+                        if width in (390,1440):
+                            page.locator('.stats').scroll_into_view_if_needed()
+                            page.screenshot(path=OUT/f'solar-reference-{width}-{lang}.png',animations='disabled')
+                        page.evaluate("window.scrollTo(0,0)")
+                elif width in (390,1440):
                     page.screenshot(path=OUT/f'museum-{host}-{width}-{lang}.png',full_page=True,animations='disabled')
             if host=='journal':
                 page.locator('#blog-search').fill('plan')
                 assert page.locator('.journal-card:visible').count()>0
                 page.locator('#blog-reset').click()
                 assert page.locator('#blog-search').input_value()==''
+            if host=='universe':
+                page.goto(url+'?ref=review')
+                page.locator('#language').click()
+                other='zh' if lang=='en' else 'en'
+                assert page.url=='https://universe.light-year.space/'+('zh/' if other=='zh' else '')+'?ref=review'
+                assert page.locator('html').get_attribute('lang').startswith(other)
+                page.reload()
+                assert page.locator('html').get_attribute('lang').startswith(other)
+                page.goto(url)
+                page.locator('.atlas-gateway .primary').click()
+                assert page.url.endswith('/planets/')
+                assert page.locator('#solar-observatory-style').count()==0
+                assert page.locator('.world-card:visible').count()==8
+                assert page.locator('html').get_attribute('lang').startswith(lang)
+                page.locator('.planet-filter[data-filter="rock"]').click()
+                assert page.locator('.world-card:visible').count()==4
+                page.locator('#planet-search').fill('Mars')
+                assert page.locator('#mars').is_visible() and 0<page.locator('.world-card:visible').count()<4
+                page.locator('#mars .profile-link').click()
+                assert page.url.endswith('/planets/mars/') and page.locator('article#mars').count()==1
+                page.goto(url)
+                page.locator('.atlas-gateway .outline').click()
+                assert page.url.endswith('/spaceflight/updates/') and page.locator('.update-card').count()>0
+                for chapter in chapter_paths:
+                    page.goto(url)
+                    page.locator(f'.atlas-tile[href="/universe/{chapter}/"]').click()
+                    assert page.url.endswith(f'/{chapter}/'),(chapter,page.url)
+                    assert page.locator('h1').is_visible() and page.locator('#solar-observatory-style').count()==0
+                    if chapter=='light-time':
+                        old=page.locator('#mars-two').inner_text()
+                        page.locator('#mars-distance').evaluate("e=>{e.value=400.2;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+                        assert page.locator('#mars-value').inner_text()=='400.2'
+                        assert page.locator('#mars-two').inner_text()!=old
+                page.goto(url)
+                page.locator('.atlas-quiet a').click()
+                assert page.url.endswith('/sources/') and page.locator('h1').is_visible()
+                assert not errors,errors
             print('Reviewed',host,lang,flush=True)
             page.close()
     browser.close()

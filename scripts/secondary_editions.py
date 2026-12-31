@@ -48,6 +48,14 @@ def edition(source,section,zh=False):
         if '</style' in css.lower():
             raise ValueError('Unsafe closing style tag in Journal source')
         source=source.replace('</head>','<style id="journal-room-style">\n'+css+'\n</style></head>',1)
+    if section=='universe':
+        # Native observatory entrance only; generated inner science pages
+        # retain their existing styles, data, controls and route behavior.
+        css=(ROOT/'universe/observatory-home.css').read_text(encoding='utf-8').rstrip()
+        if '</style' in css.lower():
+            raise ValueError('Unsafe closing style tag in Solar Atlas source')
+        source=source.replace('<meta name="theme-color" content="#080e1d">','<meta name="theme-color" content="#091a37">',1)
+        source=source.replace('</head>','<style id="solar-observatory-style">\n'+css+'\n</style></head>',1)
     return source
 if __name__=='__main__':
     for section in ('learn','career'):
