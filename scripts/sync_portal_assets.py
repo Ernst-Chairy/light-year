@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 PORTAL=ROOT/'index.html'
 HOME_EDITIONS=(PORTAL,ROOT/'zh/index.html')
 PROJECT_EDITIONS=(ROOT/'projects/index.html',ROOT/'projects/zh/index.html')
+EXPLORE_EDITIONS=(ROOT/'explore/index.html',ROOT/'explore/zh/index.html')
 ASSETS=('home/home.css','lab/shared.css','home/home.js')
 
 def render(text):
@@ -58,6 +59,23 @@ def embed_project_gallery(text):
     if count!=1:raise ValueError(f'Expected one project exhibition bundle; got {count}')
     return text
 
+def embed_explore_walk(text):
+    # Reuse the original painting and proven touch/meteor engine atomically.
+    shared_css=(ROOT/'home/nightfall.css').read_text()
+    layers=shared_css[shared_css.index('/* Approved original star-scroll painting.'):shared_css.index('[data-edition="home"] :is(.section-head')]
+    spark=shared_css[shared_css.index('/* Touch and pointer feedback'):].rstrip()
+    css=(ROOT/'home/explore-walk.css').read_text().rstrip()+'\n'+(layers+spark).replace('[data-edition="home"]','[data-edition="explore"]')
+    shared_js=(ROOT/'home/nightfall.js').read_text()
+    motion=shared_js[shared_js.index('  const reduced = matchMedia'):shared_js.index('  const fine = matchMedia')]
+    canvas=shared_js[shared_js.index('  // A continuous, independent star layer'):].rstrip()
+    js="(() => {\n  'use strict';\n"+motion+(ROOT/'home/explore-walk.js').read_text()+canvas
+    if '</style' in css.lower() or '</script' in js.lower():raise ValueError('Unsafe closing tag')
+    block=('<style id="explore-walk-style">\n'+css+'\n</style>\n<script id="explore-walk-script">\n'
+           "document.addEventListener('DOMContentLoaded', () => {\n"+js+"\n}, {once:true});\n</script>")
+    text,count=re.subn(r'<style id="explore-walk-style">.*?</script>',lambda _:block,text,flags=re.S)
+    if count!=1:raise ValueError(f'Expected one exploration bundle; got {count}')
+    return text
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('--check',action='store_true');args=cli.parse_args()
     for portal in HOME_EDITIONS:
@@ -71,4 +89,9 @@ if __name__=='__main__':
         if old!=new:
             if args.check:raise SystemExit(f'{portal.relative_to(ROOT)} gallery stale; run python scripts/sync_portal_assets.py')
             portal.write_text(new)
-    print('Home and Projects share the matched atmosphere and page-specific styles.')
+    for portal in EXPLORE_EDITIONS:
+        old=portal.read_text();new=embed_explore_walk(old)
+        if old!=new:
+            if args.check:raise SystemExit(f'{portal.relative_to(ROOT)} walk stale; run python scripts/sync_portal_assets.py')
+            portal.write_text(new)
+    print('Home, Projects and Explore share the matched atmosphere and page-specific styles.')
