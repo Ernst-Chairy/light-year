@@ -54,3 +54,91 @@
 .wc-table th,.wc-table td{white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .wc-table th:first-child{width:10%}
 @media(max-width:700px){.wc-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}.wc-kpis>div{padding:.55rem}.wc-axis{padding-inline:1.8rem 4rem;font-size:.65rem}.wc-bar{grid-template-columns:1.6rem minmax(0,1fr) 4rem;gap:.3rem;font-size:.74rem}.wc-table th,.wc-table td{padding:7px 3px;font-size:.69rem}}
+
+/* Market-entry evidence desk — scoped to the five existing study pages. */
+body[data-section="market-entry"]{
+ --market-study-paper:#e4eaf0;--ly-ink:#e4eaf0;--ly-secondary:#bfcedd;--study-rule:#a0b9ca43;--study-warm:#e3d0b3;--study-data:#b8dcd0;
+ min-height:100vh;isolation:isolate;color:var(--market-study-paper);
+ background:radial-gradient(ellipse at 90% 15%,#3f6b6638,transparent 39rem),
+ radial-gradient(ellipse at 7% 67%,#39557d51,transparent 50rem),
+ linear-gradient(145deg,#101c32,#1a2b45 58%,#101d34);background-attachment:fixed
+}
+body[data-section="market-entry"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse at 92% 3%,#b4976b1b,transparent 32rem),
+ repeating-linear-gradient(0deg,#a8c6d50b 0 1px,transparent 1px 56px);mask-image:linear-gradient(90deg,#0008,transparent 72%)}
+body[data-section="market-entry"] .ly-mast{border-color:#a8b9c34e}
+body[data-section="market-entry"] .ly-mast .ly-brand{color:#e4d8c1}
+body[data-section="market-entry"] .ly-mast nav a{color:#c0cddd}
+body[data-section="market-entry"] .market-main{max-width:1060px;padding-block:clamp(1.1rem,3.3vw,2.9rem) 2.7rem}
+body[data-section="market-entry"] .excel-title{max-width:850px;border-left:1px solid #d0b58f70;padding-left:clamp(.85rem,2.6vw,1.65rem);margin-bottom:1.25rem}
+body[data-section="market-entry"] .excel-title .kicker{color:#b8d3cf;font-size:.69rem;letter-spacing:.13em}
+body[data-section="market-entry"] .excel-title h1{color:#ecdfca;font:400 clamp(2rem,4.55vw,3.6rem)/1.18 var(--ly-display);margin:.35rem 0 .65rem}
+body[data-section="market-entry"] .excel-title h1:lang(zh-CN){font:500 clamp(1.75rem,3.7vw,2.55rem)/1.35 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.02em}
+body[data-section="market-entry"] .excel-title>p:not(.kicker){color:#c6d3df;line-height:1.78;font-size:1rem}
+body[data-section="market-entry"] .scope-note{border:0;border-left:2px solid #a7cbb9;background:linear-gradient(100deg,#38635b42,#22425a31,transparent);padding:.5rem .95rem}
+body[data-section="market-entry"] .scope-note p{color:#d2e0e3}
+body[data-section="market-entry"] .sheet{background:transparent;border:0;border-top:1px solid var(--study-rule);border-radius:0;padding:clamp(.9rem,2.3vw,1.65rem) 0;margin:1rem 0;min-width:0}
+body[data-section="market-entry"] .sheet>h2{font:400 clamp(1.4rem,2.55vw,1.95rem)/1.35 var(--ly-display);color:var(--study-warm)}
+body[data-section="market-entry"] .sheet>h2:lang(zh-CN){font:500 clamp(1.22rem,2.1vw,1.53rem)/1.5 "Noto Serif CJK SC","Songti SC",serif}
+body[data-section="market-entry"] .sheet p{color:#c7d5e2;line-height:1.8}
+body[data-section="market-entry"] .market-facts,body[data-section="market-entry"] .wc-kpis{gap:0;border-block:1px solid var(--study-rule);margin:.9rem 0 1.3rem}
+body[data-section="market-entry"] :is(.market-facts,.wc-kpis)>div{background:linear-gradient(150deg,#2e515933,#1c304544);border:0;border-right:1px solid var(--study-rule);border-radius:0;padding:.75rem .9rem}
+body[data-section="market-entry"] :is(.market-facts,.wc-kpis)>div:last-child{border-right:0}
+body[data-section="market-entry"] :is(.market-facts,.wc-kpis) strong{color:#d1e5df;font-size:clamp(1.1rem,2.5vw,1.75rem);font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+body[data-section="market-entry"] :is(.market-facts,.wc-kpis) span{color:#bed0dc;line-height:1.5}
+body[data-section="market-entry"] .market-rooms{gap:0 1.6rem;margin:1.4rem 0}
+body[data-section="market-entry"] .market-rooms .sheet{border:0;border-bottom:1px solid var(--study-rule);padding:.95rem .15rem 1.1rem;margin:0}
+body[data-section="market-entry"] .market-rooms .sheet h2{font-size:clamp(1.2rem,2vw,1.62rem)}
+body[data-section="market-entry"] .market-rooms .sheet p{margin:.35rem 0 .8rem}
+body[data-section="market-entry"] .market-rooms .sheet .primary{color:#dbcca9;background:transparent;border:0;border-bottom:1px solid #b8a57c85;padding:.35rem 0;border-radius:0}
+body[data-section="market-entry"] .market-rooms .sheet .primary:hover{color:#f5e8ca;background:none}
+body[data-section="market-entry"] .market-main :is(.primary,.secondary){min-height:44px;border-radius:3px;max-width:100%;white-space:normal;line-height:1.4}
+body[data-section="market-entry"] .market-main .primary{background:#d0bb98;border-color:#d0bb98;color:#18273d}
+body[data-section="market-entry"] .market-main .primary:hover{background:#e6d5b9}
+body[data-section="market-entry"] .market-controls label{color:#c6dadf}
+body[data-section="market-entry"] :is(.market-controls,.fin-select) select{background:#142941;color:#e0e9e9;border-color:#9eb9bd7d;border-radius:3px}
+body[data-section="market-entry"] .bar-title{color:#d9e8e5}
+body[data-section="market-entry"] .bar-title span{color:#bdd0dd}
+body[data-section="market-entry"] .bar-track,body[data-section="market-entry"] .fin-track,body[data-section="market-entry"] .wc-track{background:#334966a8;border-radius:2px}
+body[data-section="market-entry"] .bar-fill{background:linear-gradient(90deg,#679887,#9fcdb8);border-radius:2px}
+body[data-section="market-entry"] .bar-row:last-of-type .bar-fill{background:#a2bccf}
+body[data-section="market-entry"] .fin-track>div{background:linear-gradient(90deg,#a5757f,#d7a6ad);border-radius:2px}
+body[data-section="market-entry"] .wc-track span{border-radius:2px}
+body[data-section="market-entry"] .wc-track .negative{background:#dba4ac}
+body[data-section="market-entry"] .wc-track .positive{background:#9ecdb8}
+body[data-section="market-entry"] .bar-row strong,body[data-section="market-entry"] .fin-bar strong,body[data-section="market-entry"] .wc-bar strong{color:#e4e8e9}
+body[data-section="market-entry"] .market-questions article{background:#1b32486b;border:0;border-left:1px solid #b5c8c36e;border-radius:0;padding:.7rem .85rem}
+body[data-section="market-entry"] .market-questions h3{color:#d5e3dd}
+body[data-section="market-entry"] .formula{background:linear-gradient(100deg,#16374b7c,#172c4580);border:0;border-left:2px solid #91b8aa9e;border-radius:0;color:#d8e9e6;line-height:1.85}
+body[data-section="market-entry"] .table-wrap{background:#182e485e;border:1px solid var(--study-rule);border-radius:3px;overflow-x:auto;scrollbar-color:#8ca9be #17293e;overscroll-behavior-x:contain}
+body[data-section="market-entry"] .table-wrap caption{background:#2c48536e;color:#d3e5e0}
+body[data-section="market-entry"] .table-wrap th{background:#223d53a8;color:#d8e9e6}
+body[data-section="market-entry"] .table-wrap td{color:#d9e4ed}
+body[data-section="market-entry"] .table-wrap tr:nth-child(even) td{background:#2b466223}
+body[data-section="market-entry"] .table-wrap :is(th,td){border-color:#a3b9cd32}
+body[data-section="market-entry"] .sheet details{background:linear-gradient(100deg,#544c3831,#1e3c4c31,transparent);border:0;border-block:1px solid #bfc0a54b;border-radius:0;padding:.45rem .8rem}
+body[data-section="market-entry"] .sheet summary{color:#dfc79e;min-height:44px}
+body[data-section="market-entry"] .references a,body[data-section="market-entry"] .step-link{color:#b8d9d7;overflow-wrap:anywhere}
+body[data-section="market-entry"] .footer{border-color:#a3b9cd45;color:#bac8d7}
+body[data-section="market-entry"] :is(a,button,select,summary):focus-visible{outline:2px solid #dcc49b;outline-offset:3px}
+@media(max-width:700px){
+ body[data-section="market-entry"] .market-main{padding-block:1.05rem 2rem}
+ body[data-section="market-entry"] .excel-title h1{font-size:2.12rem}
+ body[data-section="market-entry"] .excel-title h1:lang(zh-CN){font-size:1.8rem}
+ body[data-section="market-entry"] .sheet{padding:.9rem 0}
+ body[data-section="market-entry"] .market-rooms .sheet{padding:.75rem .1rem .9rem}
+ body[data-section="market-entry"] :is(.market-facts,.wc-kpis)>div{padding:.55rem .35rem}
+ body[data-section="market-entry"] :is(.market-facts,.wc-kpis) strong{font-size:clamp(.95rem,3.9vw,1.22rem)}
+ body[data-section="market-entry"] .market-facts span{font-size:.72rem}
+ body[data-section="market-entry"] .wc-kpis>div:nth-child(2){border-right:0}
+ body[data-section="market-entry"] .wc-kpis>div:nth-child(-n+2){border-bottom:1px solid var(--study-rule)}
+ body[data-section="market-entry"] .formula{padding:.65rem .6rem;font-size:.86rem}
+}
+@media(max-width:430px){
+ body[data-section="market-entry"] .ly-mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .5rem}
+ body[data-section="market-entry"] .ly-mast .ly-brand{grid-column:1;grid-row:1}
+ body[data-section="market-entry"] .ly-mast #language{grid-column:2;grid-row:1}
+ body[data-section="market-entry"] .ly-mast nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .4rem}
+ body[data-section="market-entry"] .ly-mast nav a{font-size:.73rem;min-height:35px}
+}
+@media(prefers-reduced-motion:reduce){body[data-section="market-entry"] *,body[data-section="market-entry"] *::before,body[data-section="market-entry"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
