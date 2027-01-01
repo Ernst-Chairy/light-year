@@ -17,3 +17,18 @@
 .market-case .downloads{display:flex;flex-wrap:wrap;gap:.65rem}
 .market-case .downloads a{display:inline-block;padding:.55rem .75rem;border:1px solid rgba(230,199,149,.55);border-radius:4px}
 @media(max-width:580px){.market-case .signal{grid-template-columns:1fr;gap:.4rem}.market-case .signal strong{font-size:2rem}.market-case .lesson{padding-inline:1rem}}
+.market-case .intro h1{max-width:26ch}
+.market-case .case-contents{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin:1rem 0 2rem;padding:1rem 0;border-block:1px solid rgba(230,199,149,.32)}
+.market-case .case-contents a{font-size:.9rem;color:#D7E4F4}
+.market-case .case-chart{margin:2rem 0}
+.market-case .case-chart img{width:100%;height:auto;display:block;border:1px solid rgba(230,199,149,.20)}
+.market-case figcaption{color:#b9c9dd;font-size:.9rem;line-height:1.5;margin-top:.65rem}
+.market-case section[id]{scroll-margin-top:6rem}
+.market-case .sheet{max-width:100%;overflow:auto}
+.market-case .sheet table{font-size:.9rem;min-width:760px}
+.market-case .lesson p{line-height:1.8}
+.market-case .signal strong{overflow-wrap:anywhere}
+.market-case .case-chart-data{padding:.75rem 0;border-top:1px solid rgba(165,189,217,.25)}
+.market-case .case-chart-data summary{cursor:pointer;color:#e6c795}
+.market-case .case-chart-data .sheet{margin-top:1rem}
+.market-case .case-chart-data table{min-width:550px}

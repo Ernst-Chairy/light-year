@@ -1,0 +1,40 @@
+comparison,bridge,driver,delta_usd_thousands
+FY2025 vs FY2024,Revenue,GMV volume,257896.98043
+FY2025 vs FY2024,Revenue,Revenue/GMV mix,-48465.98043
+FY2025 vs FY2024,Gross profit,Revenue scale,94694.74446
+FY2025 vs FY2024,Gross profit,Gross margin,2121.25554
+FY2025 vs FY2024,Operating profit,Gross profit change,96816.0
+FY2025 vs FY2024,Operating profit,R&D cost change,-17268.0
+FY2025 vs FY2024,Operating profit,Sales and marketing cost change,60525.0
+FY2025 vs FY2024,Operating profit,G&A cost change,-475.0
+FY2025 vs FY2024,Operating profit,Rounding reconciliation,0.0
+FY2025 vs FY2024,Regional revenue,us,107498.0
+FY2025 vs FY2024,Regional revenue,uk,11055.0
+FY2025 vs FY2024,Regional revenue,eu,50021.0
+FY2025 vs FY2024,Regional revenue,other_incl_israel,40857.0
+9M2026 vs 9M2025,Revenue,GMV volume,246215.775131
+9M2026 vs 9M2025,Revenue,Revenue/GMV mix,-6594.775131
+9M2026 vs 9M2025,Gross profit,Revenue scale,106612.240175
+9M2026 vs 9M2025,Gross profit,Gross margin,-7355.240175
+9M2026 vs 9M2025,Operating profit,Gross profit change,99257.0
+9M2026 vs 9M2025,Operating profit,R&D cost change,-14325.0
+9M2026 vs 9M2025,Operating profit,Sales and marketing cost change,34931.0
+9M2026 vs 9M2025,Operating profit,G&A cost change,-18546.0
+9M2026 vs 9M2025,Operating profit,Rounding reconciliation,0.0
+9M2026 vs 9M2025,Regional revenue,us,111106.0
+9M2026 vs 9M2025,Regional revenue,uk,31803.0
+9M2026 vs 9M2025,Regional revenue,eu,55892.0
+9M2026 vs 9M2025,Regional revenue,other_incl_israel,40820.0
+2026Q3 vs 2025Q3,Revenue,GMV volume,79368.221449
+2026Q3 vs 2025Q3,Revenue,Revenue/GMV mix,13925.778551
+2026Q3 vs 2025Q3,Gross profit,Revenue scale,40941.518716
+2026Q3 vs 2025Q3,Gross profit,Gross margin,-6682.518716
+2026Q3 vs 2025Q3,Operating profit,Gross profit change,34259.0
+2026Q3 vs 2025Q3,Operating profit,R&D cost change,-5242.0
+2026Q3 vs 2025Q3,Operating profit,Sales and marketing cost change,-2712.0
+2026Q3 vs 2025Q3,Operating profit,G&A cost change,-11311.0
+2026Q3 vs 2025Q3,Operating profit,Rounding reconciliation,0.0
+2026Q3 vs 2025Q3,Regional revenue,us,51384.0
+2026Q3 vs 2025Q3,Regional revenue,uk,9483.0
+2026Q3 vs 2025Q3,Regional revenue,eu,17378.0
+2026Q3 vs 2025Q3,Regional revenue,other_incl_israel,15049.0

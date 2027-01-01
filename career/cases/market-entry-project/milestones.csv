@@ -1,0 +1,16 @@
+project,source_id,milestone,status,window_start,window_end,interpretation
+JD Long An,JD1,Groundbreaking,reported actual,2021-12-31,2021-12-31,Reported ceremony; not necessarily commencement of all construction
+JD Long An,JD1,Completion target,announced target,2022-07-01,2022-09-30,Actual completion unverified
+JD Hai Phong,JD2,Original construction start target,announced prior target,2022-07-01,2022-09-30,Prior public target
+JD Hai Phong,JD2,Original completion target,announced prior target,2023-04-01,2023-06-30,Prior public target
+JD Hai Phong,JD3,Groundbreaking,reported actual,2022-05-12,2022-05-12,"Ceremony, not evidence of completion"
+JD Hai Phong,JD3,Updated completion target,announced revised target,2022-10-01,2022-12-31,"Two calendar-quarter labels earlier than original, not actual acceleration"
+Maersk Bac Ninh,M1,Opening,reported actual,2019-12-11,2019-12-11,Reported operational opening
+Maersk VN three warehouses,M2,Operating window,reported actual window,2020-10-01,2021-03-31,Three facilities opened in Q4 2020 / Q1 2021 collectively; individual exact dates unknown
+Maersk Hai Phong,M3,Bonded warehouse opening,reported actual,2024-11-04,2024-11-04,Opening press release
+Viettel Lang Son,VG1,Phase 1 opening,reported actual,2024-12-11,2024-12-11,Phase 2 land clearance in progress per 18 Dec release
+Viettel Lang Son,VG2,Government inspection,reported actual,2026-09-16,2026-09-16,Reported capacity not actual throughput
+Maersk Shah Alam,M4,Mega DC opening,reported actual,2025-11-05,2025-11-05,Opened gross floor area ~180k m²
+DHL Hung Yen,DHL1,Groundbreaking,reported actual,2026-07-24,2026-07-24,Actual event only
+DHL Hung Yen,DHL1,Phase 1 completion target,future announced target,2027-01-01,2027-06-30,"Target half-year, actual unknown"
+DHL Hung Yen,DHL1,Phase 2 construction start target,future announced target,2028-07-01,2028-12-31,"Target half-year, actual unknown"

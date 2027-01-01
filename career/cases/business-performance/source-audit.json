@@ -1,0 +1,30 @@
+{
+  "market": [
+    {
+      "dataset": "isoc_ec_ib20",
+      "raw_series": 156283,
+      "eligible_series": 1512,
+      "sha256": "24481916034ccb0b60e643d085d23b1c2af1cf3054e56380f6bcc64e2d45b4ab",
+      "selected_cells": 7560,
+      "observed_cells": 4534
+    },
+    {
+      "dataset": "isoc_ec_ibos",
+      "raw_series": 78986,
+      "eligible_series": 1260,
+      "sha256": "1c8c7dab20f84ed9b199a1fbee19889bedca565625734e84bcff56dc9f94e17f",
+      "selected_cells": 2520,
+      "observed_cells": 2515
+    },
+    {
+      "dataset": "isoc_ec_ibgs",
+      "raw_series": 766048,
+      "eligible_series": 2268,
+      "sha256": "2dee41e49c4b5300db05ef085d9de3d2f3df8f0616b413a70fd8a80611f2e5b2",
+      "selected_cells": 6804,
+      "observed_cells": 6705
+    }
+  ],
+  "SEC companyfacts SHA256": "91b702cc4daed5e9b6b74f8b9ca3f2ae8ed93b22698838566361a1f3437fb8e0",
+  "retrieval_date": "2026-12-31"
+}

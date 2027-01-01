@@ -1,429 +1,876 @@
 {
-  "actual_months": "2010-12 to 2011-11",
-  "total_sales_pence": 963233324,
-  "total_cancels_pence": 30180980,
-  "total_net_pence": 933052344,
-  "positive_invoices": 18957,
-  "cancel_invoices": 3285,
-  "segment": [
+  "company_quarters": 19,
+  "market_cells": 16884,
+  "market_observed": 13754,
+  "coverage": [
     {
-      "segment": "Other / unclassified",
-      "sales_pence": 590019,
-      "cancels_pence": 850,
-      "net_pence": 589169,
-      "positive_invoices": 16,
-      "cancel_invoices": 1
+      "dataset": "isoc_ec_ib20",
+      "year": 2022,
+      "cells": 1512,
+      "observed": 502,
+      "flags": 1010
     },
     {
-      "segment": "Overseas",
-      "sales_pence": 147366487,
-      "cancels_pence": 3168178,
-      "net_pence": 144198309,
-      "positive_invoices": 1784,
-      "cancel_invoices": 373
+      "dataset": "isoc_ec_ib20",
+      "year": 2023,
+      "cells": 1512,
+      "observed": 1512,
+      "flags": 12
     },
     {
-      "segment": "UK",
-      "sales_pence": 815276818,
-      "cancels_pence": 27011952,
-      "net_pence": 788264866,
-      "positive_invoices": 17157,
-      "cancel_invoices": 2911
+      "dataset": "isoc_ec_ib20",
+      "year": 2024,
+      "cells": 1512,
+      "observed": 504,
+      "flags": 1012
+    },
+    {
+      "dataset": "isoc_ec_ib20",
+      "year": 2025,
+      "cells": 1512,
+      "observed": 1512,
+      "flags": 0
+    },
+    {
+      "dataset": "isoc_ec_ib20",
+      "year": 2026,
+      "cells": 1512,
+      "observed": 504,
+      "flags": 1008
+    },
+    {
+      "dataset": "isoc_ec_ibgs",
+      "year": 2022,
+      "cells": 2268,
+      "observed": 2259,
+      "flags": 9
+    },
+    {
+      "dataset": "isoc_ec_ibgs",
+      "year": 2023,
+      "cells": 2268,
+      "observed": 2268,
+      "flags": 18
+    },
+    {
+      "dataset": "isoc_ec_ibgs",
+      "year": 2024,
+      "cells": 2268,
+      "observed": 2178,
+      "flags": 306
+    },
+    {
+      "dataset": "isoc_ec_ibos",
+      "year": 2022,
+      "cells": 1260,
+      "observed": 1255,
+      "flags": 5
+    },
+    {
+      "dataset": "isoc_ec_ibos",
+      "year": 2023,
+      "cells": 1260,
+      "observed": 1260,
+      "flags": 15
     }
   ],
-  "monthly": [
+  "annual": [
     {
-      "month": "2010-12",
-      "sales_pence": 77557223,
-      "cancels_pence": 1754786,
-      "net_pence": 75802437,
-      "positive_invoices": 1550,
-      "cancel_invoices": 301
+      "capex": 8352.0,
+      "cogs": 250871.0,
+      "ga": 60196.0,
+      "gross_profit": 158178.0,
+      "net_profit": -195405.0,
+      "operating_cash_flow": 89328.0,
+      "operating_profit": -189324.0,
+      "rd": 81206.0,
+      "revenue": 409049.0,
+      "sales_marketing": 206100.0,
+      "stock_comp": 38909.0,
+      "period": "FY2022",
+      "gmv": 2450224,
+      "ebitda": 48703,
+      "service": 181887,
+      "fulfillment": 227162,
+      "us": 173967,
+      "uk": 146562,
+      "eu": 78491,
+      "other_incl_israel": 10029,
+      "ndrr_pct": 130,
+      "enterprise_merchants": null,
+      "new_merchant_gmv_usd_m": null,
+      "source_url": "https://investors.global-e.com/news-releases/news-release-details/global-e-reports-fourth-quarter-and-full-year-2023-results",
+      "gross_margin": 0.386696948287369,
+      "operating_margin": -0.46283941532677014,
+      "net_margin": -0.47770560495197395,
+      "revenue_gmv": 0.1669435121033832,
+      "service_mix": 0.44465821943092393,
+      "marketing_pct": 0.5038516167989654,
+      "hhi": 3466.7690006109788
     },
     {
-      "month": "2011-01",
-      "sales_pence": 67036199,
-      "cancels_pence": 9152505,
-      "net_pence": 57883694,
-      "positive_invoices": 1081,
-      "cancel_invoices": 247
+      "capex": 1741.0,
+      "cogs": 336343.0,
+      "ga": 56059.0,
+      "gross_profit": 233603.0,
+      "net_profit": -133805.0,
+      "operating_cash_flow": 108222.0,
+      "operating_profit": -137059.0,
+      "rd": 97568.0,
+      "revenue": 569946.0,
+      "sales_marketing": 217035.0,
+      "stock_comp": 44960.0,
+      "period": "FY2023",
+      "gmv": 3557444,
+      "ebitda": 92735,
+      "service": 262255,
+      "fulfillment": 307692,
+      "us": 285619,
+      "uk": 173584,
+      "eu": 92566,
+      "other_incl_israel": 18177,
+      "ndrr_pct": 127,
+      "enterprise_merchants": 1256.0,
+      "new_merchant_gmv_usd_m": null,
+      "source_url": "https://investors.global-e.com/news-releases/news-release-details/global-e-reports-fourth-quarter-and-full-year-2023-results",
+      "gross_margin": 0.4098686542233826,
+      "operating_margin": -0.2404771680124082,
+      "net_margin": -0.23476785520031723,
+      "revenue_gmv": 0.16021221978476682,
+      "service_mix": 0.4601400834465019,
+      "marketing_pct": 0.38079923361160534,
+      "hhi": 3712.876001353946
     },
     {
-      "month": "2011-02",
-      "sales_pence": 50778342,
-      "cancels_pence": 833552,
-      "net_pence": 49944790,
-      "positive_invoices": 1093,
-      "cancel_invoices": 191
+      "capex": 2335.0,
+      "cogs": 413331.0,
+      "ga": 51213.0,
+      "gross_profit": 339433.0,
+      "net_profit": -75548.0,
+      "operating_cash_flow": 169393.0,
+      "operating_profit": -67928.0,
+      "rd": 105487.0,
+      "revenue": 752764.0,
+      "sales_marketing": 250661.0,
+      "stock_comp": 39158.0,
+      "period": "FY2024",
+      "gmv": 4857970,
+      "ebitda": 140767,
+      "service": 350311,
+      "fulfillment": 402453,
+      "us": 399596,
+      "uk": 182904,
+      "eu": 125547,
+      "other_incl_israel": 44717,
+      "ndrr_pct": 119,
+      "enterprise_merchants": 1404.0,
+      "new_merchant_gmv_usd_m": 639.0,
+      "source_url": "https://investors.global-e.com/news-releases/news-release-details/global-e-reports-record-fourth-quarter-and-full-year-results",
+      "gross_margin": 0.45091555919252246,
+      "operating_margin": -0.09023810915506054,
+      "net_margin": -0.10036080365160926,
+      "revenue_gmv": 0.15495443570050865,
+      "service_mix": 0.4653663033832649,
+      "marketing_pct": 0.3329874967453279,
+      "hhi": 3721.7178353101244
     },
     {
-      "month": "2011-03",
-      "sales_pence": 68970849,
-      "cancels_pence": 1050430,
-      "net_pence": 67920419,
-      "positive_invoices": 1440,
-      "cancel_invoices": 281
-    },
-    {
-      "month": "2011-04",
-      "sales_pence": 51535478,
-      "cancels_pence": 3331606,
-      "net_pence": 48203872,
-      "positive_invoices": 1235,
-      "cancel_invoices": 220
-    },
-    {
-      "month": "2011-05",
-      "sales_pence": 73991435,
-      "cancels_pence": 894823,
-      "net_pence": 73096612,
-      "positive_invoices": 1668,
-      "cancel_invoices": 267
-    },
-    {
-      "month": "2011-06",
-      "sales_pence": 73755898,
-      "cancels_pence": 1371384,
-      "net_pence": 72384514,
-      "positive_invoices": 1525,
-      "cancel_invoices": 299
-    },
-    {
-      "month": "2011-07",
-      "sales_pence": 68814479,
-      "cancels_pence": 1140726,
-      "net_pence": 67673753,
-      "positive_invoices": 1452,
-      "cancel_invoices": 236
-    },
-    {
-      "month": "2011-08",
-      "sales_pence": 72419676,
-      "cancels_pence": 2292657,
-      "net_pence": 70127019,
-      "positive_invoices": 1339,
-      "cancel_invoices": 240
-    },
-    {
-      "month": "2011-09",
-      "sales_pence": 102831380,
-      "cancels_pence": 1698064,
-      "net_pence": 101133316,
-      "positive_invoices": 1818,
-      "cancel_invoices": 299
-    },
-    {
-      "month": "2011-10",
-      "sales_pence": 110331096,
-      "cancels_pence": 4161303,
-      "net_pence": 106169793,
-      "positive_invoices": 2005,
-      "cancel_invoices": 308
-    },
-    {
-      "month": "2011-11",
-      "sales_pence": 145211269,
-      "cancels_pence": 2499144,
-      "net_pence": 142712125,
-      "positive_invoices": 2751,
-      "cancel_invoices": 396
+      "capex": 3099.0,
+      "cogs": 525946.0,
+      "ga": 51688.0,
+      "gross_profit": 436249.0,
+      "net_profit": 68270.0,
+      "operating_cash_flow": 283782.0,
+      "operating_profit": 71670.0,
+      "rd": 122755.0,
+      "revenue": 962195.0,
+      "sales_marketing": 190136.0,
+      "stock_comp": 39345.0,
+      "period": "FY2025",
+      "gmv": 6569148,
+      "ebitda": 198529,
+      "service": 451205,
+      "fulfillment": 510990,
+      "us": 507094,
+      "uk": 193959,
+      "eu": 175568,
+      "other_incl_israel": 85574,
+      "ndrr_pct": 122,
+      "enterprise_merchants": 1547.0,
+      "new_merchant_gmv_usd_m": 623.0,
+      "source_url": "https://investors.global-e.com/news-releases/news-release-details/global-e-reports-record-fourth-quarter-and-full-year-results",
+      "gross_margin": 0.4533893857274253,
+      "operating_margin": 0.07448594099948555,
+      "net_margin": 0.07095235373287119,
+      "revenue_gmv": 0.1464718103473997,
+      "service_mix": 0.46893301253903835,
+      "marketing_pct": 0.19760651427205503,
+      "hhi": 3595.8580696475706
     }
   ],
-  "overseas_country": [
+  "ytd": [
     {
-      "country": "Netherlands",
-      "sales_pence": 27216132,
-      "cancels_pence": 40980,
-      "net_pence": 27175152,
-      "positive_invoices": 90,
-      "cancel_invoices": 3
+      "gmv": 4208572,
+      "ebitda": 111295,
+      "service": 290291,
+      "fulfillment": 335247,
+      "revenue": 625538,
+      "cogs": 344137,
+      "gross_profit": 281401,
+      "rd": 89691,
+      "sales_marketing": 146294,
+      "ga": 37012,
+      "operating_profit": 8404,
+      "net_profit": 5818,
+      "us": 330554,
+      "uk": 130748,
+      "eu": 113972,
+      "other_incl_israel": 50264,
+      "period": "9M2025",
+      "gross_margin": 0.4498543653622961,
+      "operating_margin": 0.013434835293779115,
+      "net_margin": 0.009300793876630997,
+      "revenue_gmv": 0.1486342635934469,
+      "service_mix": 0.4640661318736831,
+      "marketing_pct": 0.23386908549120916,
+      "hhi": 3625.808188223986
     },
     {
-      "country": "EIRE",
-      "sales_pence": 26370997,
-      "cancels_pence": 1145299,
-      "net_pence": 25225698,
-      "positive_invoices": 272,
-      "cancel_invoices": 63
-    },
-    {
-      "country": "Germany",
-      "sales_pence": 19835698,
-      "cancels_pence": 458202,
-      "net_pence": 19377496,
-      "positive_invoices": 426,
-      "cancel_invoices": 130
-    },
-    {
-      "country": "France",
-      "sales_pence": 17795408,
-      "cancels_pence": 226875,
-      "net_pence": 17568533,
-      "positive_invoices": 365,
-      "cancel_invoices": 57
-    },
-    {
-      "country": "Australia",
-      "sales_pence": 13810381,
-      "cancels_pence": 118131,
-      "net_pence": 13692250,
-      "positive_invoices": 56,
-      "cancel_invoices": 11
-    },
-    {
-      "country": "Switzerland",
-      "sales_pence": 5306560,
-      "cancels_pence": 58255,
-      "net_pence": 5248305,
-      "positive_invoices": 50,
-      "cancel_invoices": 18
-    },
-    {
-      "country": "Spain",
-      "sales_pence": 5541835,
-      "cancels_pence": 391513,
-      "net_pence": 5150322,
-      "positive_invoices": 86,
-      "cancel_invoices": 11
-    },
-    {
-      "country": "Japan",
-      "sales_pence": 3741637,
-      "cancels_pence": 187965,
-      "net_pence": 3553672,
-      "positive_invoices": 19,
-      "cancel_invoices": 5
-    },
-    {
-      "country": "Belgium",
-      "sales_pence": 3563861,
-      "cancels_pence": 25608,
-      "net_pence": 3538253,
-      "positive_invoices": 94,
-      "cancel_invoices": 18
-    },
-    {
-      "country": "Sweden",
-      "sales_pence": 3659083,
-      "cancels_pence": 142442,
-      "net_pence": 3516641,
-      "positive_invoices": 33,
-      "cancel_invoices": 7
-    },
-    {
-      "country": "Norway",
-      "sales_pence": 2970894,
-      "cancels_pence": 16168,
-      "net_pence": 2954726,
-      "positive_invoices": 29,
-      "cancel_invoices": 2
-    },
-    {
-      "country": "Portugal",
-      "sales_pence": 2453492,
-      "cancels_pence": 13740,
-      "net_pence": 2439752,
-      "positive_invoices": 46,
-      "cancel_invoices": 5
-    },
-    {
-      "country": "Channel Islands",
-      "sales_pence": 1979914,
-      "cancels_pence": 6690,
-      "net_pence": 1973224,
-      "positive_invoices": 24,
-      "cancel_invoices": 5
-    },
-    {
-      "country": "Denmark",
-      "sales_pence": 1806044,
-      "cancels_pence": 16920,
-      "net_pence": 1789124,
-      "positive_invoices": 17,
-      "cancel_invoices": 2
-    },
-    {
-      "country": "Finland",
-      "sales_pence": 1727212,
-      "cancels_pence": 3926,
-      "net_pence": 1723286,
-      "positive_invoices": 37,
-      "cancel_invoices": 3
-    },
-    {
-      "country": "Italy",
-      "sales_pence": 1561979,
-      "cancels_pence": 54390,
-      "net_pence": 1507589,
-      "positive_invoices": 34,
-      "cancel_invoices": 14
-    },
-    {
-      "country": "Cyprus",
-      "sales_pence": 1316716,
-      "cancels_pence": 23215,
-      "net_pence": 1293501,
-      "positive_invoices": 14,
-      "cancel_invoices": 2
-    },
-    {
-      "country": "Hong Kong",
-      "sales_pence": 974419,
-      "cancels_pence": 1095,
-      "net_pence": 973324,
-      "positive_invoices": 7,
-      "cancel_invoices": 1
-    },
-    {
-      "country": "Singapore",
-      "sales_pence": 912039,
-      "cancels_pence": 0,
-      "net_pence": 912039,
-      "positive_invoices": 4,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Austria",
-      "sales_pence": 821948,
-      "cancels_pence": 4436,
-      "net_pence": 817512,
-      "positive_invoices": 16,
-      "cancel_invoices": 2
-    },
-    {
-      "country": "Israel",
-      "sales_pence": 812941,
-      "cancels_pence": 22744,
-      "net_pence": 790197,
-      "positive_invoices": 8,
-      "cancel_invoices": 1
-    },
-    {
-      "country": "Poland",
-      "sales_pence": 697465,
-      "cancels_pence": 12151,
-      "net_pence": 685314,
-      "positive_invoices": 19,
-      "cancel_invoices": 5
-    },
-    {
-      "country": "Iceland",
-      "sales_pence": 408518,
-      "cancels_pence": 0,
-      "net_pence": 408518,
-      "positive_invoices": 6,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Greece",
-      "sales_pence": 387953,
-      "cancels_pence": 0,
-      "net_pence": 387953,
-      "positive_invoices": 4,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Canada",
-      "sales_pence": 311544,
-      "cancels_pence": 0,
-      "net_pence": 311544,
-      "positive_invoices": 5,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Malta",
-      "sales_pence": 207059,
-      "cancels_pence": 5931,
-      "net_pence": 201128,
-      "positive_invoices": 5,
-      "cancel_invoices": 3
-    },
-    {
-      "country": "United Arab Emirates",
-      "sales_pence": 186478,
-      "cancels_pence": 0,
-      "net_pence": 186478,
-      "positive_invoices": 2,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Lebanon",
-      "sales_pence": 169388,
-      "cancels_pence": 0,
-      "net_pence": 169388,
-      "positive_invoices": 1,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Lithuania",
-      "sales_pence": 166106,
-      "cancels_pence": 0,
-      "net_pence": 166106,
-      "positive_invoices": 4,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Brazil",
-      "sales_pence": 114360,
-      "cancels_pence": 0,
-      "net_pence": 114360,
-      "positive_invoices": 1,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "USA",
-      "sales_pence": 269515,
-      "cancels_pence": 157951,
-      "net_pence": 111564,
-      "positive_invoices": 3,
-      "cancel_invoices": 1
-    },
-    {
-      "country": "RSA",
-      "sales_pence": 100231,
-      "cancels_pence": 0,
-      "net_pence": 100231,
-      "positive_invoices": 1,
-      "cancel_invoices": 0
-    },
-    {
-      "country": "Czech Republic",
-      "sales_pence": 78674,
-      "cancels_pence": 11502,
-      "net_pence": 67172,
-      "positive_invoices": 2,
-      "cancel_invoices": 2
-    },
-    {
-      "country": "Bahrain",
-      "sales_pence": 75414,
-      "cancels_pence": 20574,
-      "net_pence": 54840,
-      "positive_invoices": 3,
-      "cancel_invoices": 1
-    },
-    {
-      "country": "Saudi Arabia",
-      "sales_pence": 14592,
-      "cancels_pence": 1475,
-      "net_pence": 13117,
-      "positive_invoices": 1,
-      "cancel_invoices": 1
+      "gmv": 5872416,
+      "ebitda": 176279,
+      "service": 394217,
+      "fulfillment": 470942,
+      "revenue": 865159,
+      "cogs": 484501,
+      "gross_profit": 380658,
+      "rd": 104016,
+      "sales_marketing": 111363,
+      "ga": 55558,
+      "operating_profit": 109721,
+      "net_profit": 159137,
+      "us": 441660,
+      "uk": 162551,
+      "eu": 169864,
+      "other_incl_israel": 91084,
+      "period": "9M2026",
+      "gross_margin": 0.4399861759514725,
+      "operating_margin": 0.12682177495697322,
+      "net_margin": 0.18393959954181832,
+      "revenue_gmv": 0.14732590470429888,
+      "service_mix": 0.455658439662536,
+      "marketing_pct": 0.12871969198725322,
+      "hhi": 3455.3964439497277
     }
   ],
-  "audit": {
-    "raw_rows": 541909,
-    "missing_customer_id": 135080,
-    "missing_description": 1454,
-    "exact_duplicates": 5268,
-    "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
-    "start": "2010-12-01 08:26:00",
-    "end": "2011-12-09 12:50:00",
-    "sequential_exclusions": {
-      "accepted": 531172,
-      "nonstandard_stock_code": 2989,
-      "nonpositive_price": 2480
+  "latest": {
+    "period": "2026Q3",
+    "gmv": 2041579,
+    "ebitda": 63696,
+    "service": 133970,
+    "fulfillment": 180103,
+    "revenue": 314073,
+    "cogs": 180168,
+    "gross_profit": 133905,
+    "rd": 36062,
+    "sales_marketing": 41111,
+    "ga": 24662,
+    "operating_profit": 32070,
+    "net_profit": 81059,
+    "us": 163901,
+    "uk": 57010,
+    "eu": 59082,
+    "other_incl_israel": 34080,
+    "source_url": "https://investors.global-e.com/news-releases/news-release-details/global-e-continues-gmv-revenue-and-profit-growth-third-quarter",
+    "release_period": "2026Q3",
+    "comparative": "no",
+    "gross_margin": 0.42634992501743224,
+    "operating_margin": 0.10211001900831972,
+    "net_margin": 0.25808967978782005,
+    "revenue_gmv": 0.15383827909671877,
+    "service_mix": 0.42655688327236024,
+    "marketing_pct": 0.1308963202822274,
+    "hhi": 3524.4480168904443,
+    "revenue_yoy": 0.4225673637438343,
+    "gmv_yoy": 0.35009529326651556,
+    "gross_profit_yoy": 0.3438070770527668,
+    "gm_change_yoy_pp": -2.4988291026666163,
+    "op_margin_change_yoy_pp": 2.4765706369889435,
+    "rolling_4q_revenue": 1201816.0,
+    "rolling_4q_op_profit": 172987.0,
+    "fy_q4_revenue_share": null
+  },
+  "screening": [
+    {
+      "geo": "IE",
+      "purchases_2022": 82.0,
+      "purchases_2025": 95.05,
+      "purchases_2026": 95.04,
+      "foreign_2022": 54.14,
+      "foreign_2023": 50.9,
+      "clothes_2022": 53.01,
+      "clothes_2024": 66.85,
+      "purchase_change_pp": 13.040000000000006,
+      "foreign_change_pp": -3.240000000000002
     },
-    "accepted_rows": 531172
-  }
+    {
+      "geo": "NL",
+      "purchases_2022": 88.21,
+      "purchases_2025": 94.18,
+      "purchases_2026": 94.6,
+      "foreign_2022": 29.48,
+      "foreign_2023": 36.31,
+      "clothes_2022": 58.67,
+      "clothes_2024": 64.12,
+      "purchase_change_pp": 6.390000000000001,
+      "foreign_change_pp": 6.830000000000002
+    },
+    {
+      "geo": "DK",
+      "purchases_2022": 88.3,
+      "purchases_2025": 91.18,
+      "purchases_2026": 92.92,
+      "foreign_2022": 33.57,
+      "foreign_2023": 35.42,
+      "clothes_2022": 53.66,
+      "clothes_2024": 59.43,
+      "purchase_change_pp": 4.6200000000000045,
+      "foreign_change_pp": 1.8500000000000014
+    },
+    {
+      "geo": "SE",
+      "purchases_2022": 85.96,
+      "purchases_2025": 88.78,
+      "purchases_2026": 89.69,
+      "foreign_2022": 28.05,
+      "foreign_2023": 28.5,
+      "clothes_2022": 52.78,
+      "clothes_2024": 53.58,
+      "purchase_change_pp": 3.730000000000004,
+      "foreign_change_pp": 0.4499999999999993
+    },
+    {
+      "geo": "CZ",
+      "purchases_2022": 77.0,
+      "purchases_2025": 83.67,
+      "purchases_2026": 86.84,
+      "foreign_2022": 23.38,
+      "foreign_2023": 28.95,
+      "clothes_2022": 42.43,
+      "clothes_2024": 44.92,
+      "purchase_change_pp": 9.840000000000003,
+      "foreign_change_pp": 5.57
+    },
+    {
+      "geo": "SK",
+      "purchases_2022": 76.72,
+      "purchases_2025": 78.76,
+      "purchases_2026": 83.69,
+      "foreign_2022": 28.1,
+      "foreign_2023": 28.38,
+      "clothes_2022": 45.46,
+      "clothes_2024": 46.15,
+      "purchase_change_pp": 6.969999999999999,
+      "foreign_change_pp": 0.2799999999999976
+    },
+    {
+      "geo": "FI",
+      "purchases_2022": 78.64,
+      "purchases_2025": 82.04,
+      "purchases_2026": 83.49,
+      "foreign_2022": 30.12,
+      "foreign_2023": 31.25,
+      "clothes_2022": 37.86,
+      "clothes_2024": 40.16,
+      "purchase_change_pp": 4.849999999999994,
+      "foreign_change_pp": 1.129999999999999
+    },
+    {
+      "geo": "DE",
+      "purchases_2022": 76.18,
+      "purchases_2025": 81.38,
+      "purchases_2026": 81.45,
+      "foreign_2022": 13.29,
+      "foreign_2023": 16.88,
+      "clothes_2022": 47.45,
+      "clothes_2024": 48.47,
+      "purchase_change_pp": 5.269999999999996,
+      "foreign_change_pp": 3.59
+    },
+    {
+      "geo": "LU",
+      "purchases_2022": 80.81,
+      "purchases_2025": 80.1,
+      "purchases_2026": 80.35,
+      "foreign_2022": 55.57,
+      "foreign_2023": 53.89,
+      "clothes_2022": 41.26,
+      "clothes_2024": 42.58,
+      "purchase_change_pp": -0.46000000000000796,
+      "foreign_change_pp": -1.6799999999999997
+    },
+    {
+      "geo": "FR",
+      "purchases_2022": 75.85,
+      "purchases_2025": 80.15,
+      "purchases_2026": 79.61,
+      "foreign_2022": 30.91,
+      "foreign_2023": 33.99,
+      "clothes_2022": 41.11,
+      "clothes_2024": 46.1,
+      "purchase_change_pp": 3.760000000000005,
+      "foreign_change_pp": 3.080000000000002
+    },
+    {
+      "geo": "BE",
+      "purchases_2022": 74.83,
+      "purchases_2025": 78.53,
+      "purchases_2026": 78.86,
+      "foreign_2022": 41.64,
+      "foreign_2023": 43.26,
+      "clothes_2022": 41.81,
+      "clothes_2024": 46.39,
+      "purchase_change_pp": 4.030000000000001,
+      "foreign_change_pp": 1.6199999999999974
+    },
+    {
+      "geo": "HU",
+      "purchases_2022": 70.32,
+      "purchases_2025": 67.68,
+      "purchases_2026": 77.75,
+      "foreign_2022": 21.13,
+      "foreign_2023": 27.21,
+      "clothes_2022": 35.1,
+      "clothes_2024": 39.32,
+      "purchase_change_pp": 7.430000000000007,
+      "foreign_change_pp": 6.080000000000002
+    },
+    {
+      "geo": "EE",
+      "purchases_2022": 70.83,
+      "purchases_2025": 76.53,
+      "purchases_2026": 77.68,
+      "foreign_2022": 29.81,
+      "foreign_2023": 33.32,
+      "clothes_2022": 32.63,
+      "clothes_2024": 36.14,
+      "purchase_change_pp": 6.8500000000000085,
+      "foreign_change_pp": 3.5100000000000016
+    },
+    {
+      "geo": "EU27_2020",
+      "purchases_2022": 67.95,
+      "purchases_2025": 73.56,
+      "purchases_2026": 75.67,
+      "foreign_2022": 20.86,
+      "foreign_2023": 23.36,
+      "clothes_2022": 38.15,
+      "clothes_2024": 42.32,
+      "purchase_change_pp": 7.719999999999999,
+      "foreign_change_pp": 2.5
+    },
+    {
+      "geo": "ES",
+      "purchases_2022": 67.91,
+      "purchases_2025": 70.77,
+      "purchases_2026": 75.32,
+      "foreign_2022": 23.06,
+      "foreign_2023": 24.47,
+      "clothes_2022": 37.99,
+      "clothes_2024": 40.64,
+      "purchase_change_pp": 7.409999999999997,
+      "foreign_change_pp": 1.4100000000000001
+    },
+    {
+      "geo": "CY",
+      "purchases_2022": 50.06,
+      "purchases_2025": 63.41,
+      "purchases_2026": 73.37,
+      "foreign_2022": 28.29,
+      "foreign_2023": 44.44,
+      "clothes_2022": 25.54,
+      "clothes_2024": 51.42,
+      "purchase_change_pp": 23.310000000000002,
+      "foreign_change_pp": 16.15
+    },
+    {
+      "geo": "PL",
+      "purchases_2022": 64.58,
+      "purchases_2025": 69.73,
+      "purchases_2026": 72.88,
+      "foreign_2022": 8.13,
+      "foreign_2023": 8.03,
+      "clothes_2022": 36.94,
+      "clothes_2024": 41.69,
+      "purchase_change_pp": 8.299999999999997,
+      "foreign_change_pp": -0.10000000000000142
+    },
+    {
+      "geo": "LV",
+      "purchases_2022": 61.98,
+      "purchases_2025": 69.73,
+      "purchases_2026": 71.93,
+      "foreign_2022": 22.73,
+      "foreign_2023": 26.93,
+      "clothes_2022": 23.74,
+      "clothes_2024": 28.36,
+      "purchase_change_pp": 9.95000000000001,
+      "foreign_change_pp": 4.199999999999999
+    },
+    {
+      "geo": "HR",
+      "purchases_2022": 56.15,
+      "purchases_2025": 61.72,
+      "purchases_2026": 71.69,
+      "foreign_2022": 19.05,
+      "foreign_2023": 26.07,
+      "clothes_2022": 31.33,
+      "clothes_2024": 39.88,
+      "purchase_change_pp": 15.54,
+      "foreign_change_pp": 7.02
+    },
+    {
+      "geo": "MT",
+      "purchases_2022": 67.64,
+      "purchases_2025": 71.38,
+      "purchases_2026": 71.61,
+      "foreign_2022": 51.77,
+      "foreign_2023": 50.07,
+      "clothes_2022": 36.61,
+      "clothes_2024": 41.38,
+      "purchase_change_pp": 3.969999999999999,
+      "foreign_change_pp": -1.7000000000000028
+    },
+    {
+      "geo": "LT",
+      "purchases_2022": 60.06,
+      "purchases_2025": 64.83,
+      "purchases_2026": 70.79,
+      "foreign_2022": 19.37,
+      "foreign_2023": 21.94,
+      "clothes_2022": 29.2,
+      "clothes_2024": 32.35,
+      "purchase_change_pp": 10.730000000000004,
+      "foreign_change_pp": 2.5700000000000003
+    },
+    {
+      "geo": "AT",
+      "purchases_2022": 65.65,
+      "purchases_2025": 72.71,
+      "purchases_2026": 69.78,
+      "foreign_2022": 42.24,
+      "foreign_2023": 45.09,
+      "clothes_2022": 35.57,
+      "clothes_2024": 43.75,
+      "purchase_change_pp": 4.1299999999999955,
+      "foreign_change_pp": 2.8500000000000014
+    },
+    {
+      "geo": "EL",
+      "purchases_2022": 58.69,
+      "purchases_2025": 68.0,
+      "purchases_2026": 69.77,
+      "foreign_2022": 13.16,
+      "foreign_2023": 15.26,
+      "clothes_2022": 32.49,
+      "clothes_2024": 40.97,
+      "purchase_change_pp": 11.079999999999998,
+      "foreign_change_pp": 2.0999999999999996
+    },
+    {
+      "geo": "SI",
+      "purchases_2022": 62.58,
+      "purchases_2025": 66.87,
+      "purchases_2026": 69.38,
+      "foreign_2022": 26.2,
+      "foreign_2023": 30.07,
+      "clothes_2022": 32.95,
+      "clothes_2024": 36.28,
+      "purchase_change_pp": 6.799999999999997,
+      "foreign_change_pp": 3.870000000000001
+    },
+    {
+      "geo": "RO",
+      "purchases_2022": 45.73,
+      "purchases_2025": 60.28,
+      "purchases_2026": 64.61,
+      "foreign_2022": 5.63,
+      "foreign_2023": 6.82,
+      "clothes_2022": 20.9,
+      "clothes_2024": 28.06,
+      "purchase_change_pp": 18.880000000000003,
+      "foreign_change_pp": 1.1900000000000004
+    },
+    {
+      "geo": "PT",
+      "purchases_2022": 53.53,
+      "purchases_2025": 60.5,
+      "purchases_2026": 62.72,
+      "foreign_2022": 22.66,
+      "foreign_2023": 24.85,
+      "clothes_2022": 28.11,
+      "clothes_2024": 35.8,
+      "purchase_change_pp": 9.189999999999998,
+      "foreign_change_pp": 2.1900000000000013
+    },
+    {
+      "geo": "IT",
+      "purchases_2022": 49.3,
+      "purchases_2025": 56.22,
+      "purchases_2026": 59.6,
+      "foreign_2022": 16.19,
+      "foreign_2023": 17.16,
+      "clothes_2022": 22.53,
+      "clothes_2024": 26.78,
+      "purchase_change_pp": 10.300000000000004,
+      "foreign_change_pp": 0.9699999999999989
+    },
+    {
+      "geo": "BG",
+      "purchases_2022": 40.54,
+      "purchases_2025": 51.2,
+      "purchases_2026": 58.64,
+      "foreign_2022": 8.76,
+      "foreign_2023": 8.71,
+      "clothes_2022": 19.45,
+      "clothes_2024": 26.32,
+      "purchase_change_pp": 18.1,
+      "foreign_change_pp": -0.049999999999998934
+    }
+  ],
+  "bridges": [
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Revenue",
+      "driver": "GMV volume",
+      "delta_usd_thousands": 257896.98043
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Revenue",
+      "driver": "Revenue/GMV mix",
+      "delta_usd_thousands": -48465.98043
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Gross profit",
+      "driver": "Revenue scale",
+      "delta_usd_thousands": 94694.74446
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Gross profit",
+      "driver": "Gross margin",
+      "delta_usd_thousands": 2121.25554
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Operating profit",
+      "driver": "Gross profit change",
+      "delta_usd_thousands": 96816.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Operating profit",
+      "driver": "R&D cost change",
+      "delta_usd_thousands": -17268.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Operating profit",
+      "driver": "Sales and marketing cost change",
+      "delta_usd_thousands": 60525.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Operating profit",
+      "driver": "G&A cost change",
+      "delta_usd_thousands": -475.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Operating profit",
+      "driver": "Rounding reconciliation",
+      "delta_usd_thousands": 0.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Regional revenue",
+      "driver": "us",
+      "delta_usd_thousands": 107498.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Regional revenue",
+      "driver": "uk",
+      "delta_usd_thousands": 11055.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Regional revenue",
+      "driver": "eu",
+      "delta_usd_thousands": 50021.0
+    },
+    {
+      "comparison": "FY2025 vs FY2024",
+      "bridge": "Regional revenue",
+      "driver": "other_incl_israel",
+      "delta_usd_thousands": 40857.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Revenue",
+      "driver": "GMV volume",
+      "delta_usd_thousands": 246215.775131
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Revenue",
+      "driver": "Revenue/GMV mix",
+      "delta_usd_thousands": -6594.775131
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Gross profit",
+      "driver": "Revenue scale",
+      "delta_usd_thousands": 106612.240175
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Gross profit",
+      "driver": "Gross margin",
+      "delta_usd_thousands": -7355.240175
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Operating profit",
+      "driver": "Gross profit change",
+      "delta_usd_thousands": 99257.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Operating profit",
+      "driver": "R&D cost change",
+      "delta_usd_thousands": -14325.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Operating profit",
+      "driver": "Sales and marketing cost change",
+      "delta_usd_thousands": 34931.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Operating profit",
+      "driver": "G&A cost change",
+      "delta_usd_thousands": -18546.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Operating profit",
+      "driver": "Rounding reconciliation",
+      "delta_usd_thousands": 0.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Regional revenue",
+      "driver": "us",
+      "delta_usd_thousands": 111106.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Regional revenue",
+      "driver": "uk",
+      "delta_usd_thousands": 31803.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Regional revenue",
+      "driver": "eu",
+      "delta_usd_thousands": 55892.0
+    },
+    {
+      "comparison": "9M2026 vs 9M2025",
+      "bridge": "Regional revenue",
+      "driver": "other_incl_israel",
+      "delta_usd_thousands": 40820.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Revenue",
+      "driver": "GMV volume",
+      "delta_usd_thousands": 79368.221449
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Revenue",
+      "driver": "Revenue/GMV mix",
+      "delta_usd_thousands": 13925.778551
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Gross profit",
+      "driver": "Revenue scale",
+      "delta_usd_thousands": 40941.518716
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Gross profit",
+      "driver": "Gross margin",
+      "delta_usd_thousands": -6682.518716
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Operating profit",
+      "driver": "Gross profit change",
+      "delta_usd_thousands": 34259.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Operating profit",
+      "driver": "R&D cost change",
+      "delta_usd_thousands": -5242.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Operating profit",
+      "driver": "Sales and marketing cost change",
+      "delta_usd_thousands": -2712.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Operating profit",
+      "driver": "G&A cost change",
+      "delta_usd_thousands": -11311.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Operating profit",
+      "driver": "Rounding reconciliation",
+      "delta_usd_thousands": 0.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Regional revenue",
+      "driver": "us",
+      "delta_usd_thousands": 51384.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Regional revenue",
+      "driver": "uk",
+      "delta_usd_thousands": 9483.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Regional revenue",
+      "driver": "eu",
+      "delta_usd_thousands": 17378.0
+    },
+    {
+      "comparison": "2026Q3 vs 2025Q3",
+      "bridge": "Regional revenue",
+      "driver": "other_incl_israel",
+      "delta_usd_thousands": 15049.0
+    }
+  ]
 }

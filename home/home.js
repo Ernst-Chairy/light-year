@@ -204,8 +204,8 @@
   for (const [route, zh, en, descZh, descEn, terms, tagZh, tagEn] of [
     ['jobs/', '2027 校招岗位雷达', '2027 graduate job radar', '核验招聘来源、职位资格及海外派驻类型', 'Verified recruitment sources, eligibility and overseas assignment types', '求职 招聘 校招 岗位 实习 职位 海外工作 应届生 job search recruitment careers vacancies graduate recruitment', '岗位', 'Jobs'],
     ['jobs/briefings/', '校招日报', 'Graduate job briefings', '招聘动向、技能要求与面试准备', 'Hiring developments, skills and interview preparation', '职业 日报 简历 面试 工作岗位 招聘总结 career briefing job digest interview resume CV', '日报', 'Briefings'],
-    ['cases/business-performance/', '跨境业务经营分析', 'Cross-border business performance', '真实零售交易数据、净发票金额与跨境客户分析', 'Authentic retail transactions, net invoice value and customer-market analysis', '真实数据 UCI Online Retail 零售 经营分析 跨境业务 Excel SQL Python 数据集 发票 订单 real data sales orders datasets portfolio', '研究案例', 'Research case'],
-    ['cases/market-entry-project/', '东南亚市场进入与海外项目管理', 'Southeast Asia market entry', '世界银行数据与真实物流投资项目证据', 'World Bank data and documented logistics investments', '真实数据 海外项目管理 东南亚 越南 泰国 马来西亚 物流 京东 World Bank Vietnam Thailand Malaysia logistics overseas project management portfolio', '研究案例', 'Research case']
+    ['cases/business-performance/', '跨境业务经营分析', 'Cross-border business performance', 'Global-e 真实季度财务与欧洲电商调查分析', 'Global-e reported quarterly performance and European e-commerce survey', '真实数据 Global-e Eurostat 经营分析 跨境业务 收入 毛利 费用 盈利归因 电商 季度 Excel SQL Python 数据集 real data revenue gross margin monetization earnings business analysis portfolio', '研究案例', 'Research case'],
+    ['cases/market-entry-project/', '东南亚市场进入与海外项目管理', 'Southeast Asia market entry', '五国十五年世界银行数据与真实物流项目证据', 'Fifteen years of World Bank data and documented logistics project evidence', '真实数据 海外项目管理 东南亚 越南 泰国 马来西亚 物流 京东 World Bank Vietnam Thailand Malaysia logistics overseas project management portfolio', '研究案例', 'Research case']
   ]) {
     projects.push({path:'https://career.light-year.space/'+route,title:{zh,en},
       tag:{zh:tagZh,en:tagEn},desc:{zh:descZh,en:descEn},terms,image:'/home/art/study.webp'});
