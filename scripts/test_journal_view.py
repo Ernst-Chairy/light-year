@@ -47,15 +47,16 @@ def check_width(page,width,height):
     assert cards.first.locator('h2').is_visible()
     assert cards.first.locator('.journal-picture').evaluate("(a)=>getComputedStyle(a.firstElementChild).objectFit==='contain'")
     assert cards.first.locator('.journal-picture img').evaluate("(i)=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025")
-    assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
-    assert cards.nth(1).locator('.journal-picture').bounding_box()['width'] < cards.first.locator('.journal-picture').bounding_box()['width']
+    assert page.locator('.journal-sky').evaluate("e=>getComputedStyle(e).position==='fixed'")
+    assert cards.first.get_attribute('data-desk')=='lead'
+    assert page.locator('.journal-card[data-desk=study]').count()==sum(desk(p)=='study' for p in POSTS[1:])
     if width==390:
         assert cards.first.locator('.journal-picture').bounding_box()['width'] >= cards.first.bounding_box()['width']*.65
-        assert cards.first.locator('.journal-picture').bounding_box()['height'] <= 180
-    assert page.locator('#blog-search').is_visible()
-    assert page.locator('#blog-topic').is_visible()
-    assert page.locator('#blog-sort').is_visible()
-    assert page.locator('#blog-reset').is_visible()
+        assert cards.first.locator('.journal-picture').bounding_box()['height'] <= 300
+    assert page.locator('.journal-search summary').is_visible()
+    assert not page.locator('#blog-search').is_visible()
+    assert page.locator('.journal-search').get_attribute('open') is None
+    assert page.locator('#journal-motion').get_attribute('aria-pressed')=='true'
     expected=66 if width<=760 else 74 if width<=1080 else 82
     assert abs(page.locator('.blog-header .blog-nav').bounding_box()['height']-expected)<=1,(width,expected)
     assert page.locator('#journal-menu').is_visible()==(width<=900)
@@ -74,7 +75,8 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('lang').startswith(lang)
         assert page.locator('#journal-room-style').text_content().strip()==(ROOT/'blog/journal-room.css').read_text().strip()
         assert page.evaluate("getComputedStyle(document.body).colorScheme")== 'dark'
-        assert page.evaluate("getComputedStyle(document.body).backgroundImage.includes('radial-gradient')")
+        assert page.locator(".journal-night-art").evaluate("e=>getComputedStyle(e).backgroundImage.includes('journal-city-at-night.webp')")
+        assert page.locator("h1").inner_text()==("光年手记" if lang=="zh" else "The Light-Year Journal")
         assert page.locator('.journal-details .editorial').first.is_visible()
         assert visible_links(page)==[href(x,lang) for x in FRONT]
         assert page.locator('.journal-desk').evaluate_all("(items)=>items.map(e=>e.dataset.desk)")==[key for key,_ in DESKS if any(desk(p)==key for p in POSTS[1:])]
@@ -114,6 +116,8 @@ with sync_playwright() as p:
         page.locator('.journal-desk').first.scroll_into_view_if_needed()
         page.screenshot(path=OUT/f'journal-{lang}-desk-390.png',animations='disabled')
         page.set_viewport_size({'width':1440,'height':900})
+        page.locator('.journal-search summary').click()
+        assert page.locator('#blog-topic').is_visible() and page.locator('#blog-sort').is_visible()
         page.locator('#blog-search').fill('no-article-journal-smoke-987654321')
         assert page.locator('#blog-empty').is_visible() and not visible_links(page)
         page.locator('#blog-reset').click()
@@ -158,6 +162,35 @@ with sync_playwright() as p:
         assert not errors,errors
         print(f'Journal {lang}: 7 widths, unified masthead and mobile keyboard menu, all original posts and cover assets, search/tag/sort, switching language with query and reload, article, independent series, RSS link.',flush=True)
         page.close()
+    # Fixed world and autonomous animation genuinely operate, not just click effects.
+    motion=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='no-preference')
+    motion.route('**/*',serve)
+    motion.goto(HOST+'/zh/')
+    assert motion.locator('body').get_attribute('data-motion')=='moving'
+    canvas=motion.locator('.journal-stars')
+    start=canvas.evaluate('e=>e.toDataURL()')
+    motion.wait_for_timeout(1200)
+    assert canvas.evaluate('e=>e.toDataURL()')!=start
+    world=motion.locator('.journal-sky')
+    box=world.bounding_box()
+    first=motion.locator('.journal-card').first.bounding_box()
+    motion.evaluate('window.scrollTo(0,680)')
+    motion.wait_for_timeout(400)
+    assert world.bounding_box()==box
+    assert motion.locator('.journal-card').first.bounding_box()['y']<first['y']-500
+    motion.screenshot(path=OUT/'journal-moving-scroll-1440.png')
+    motion.wait_for_timeout(2600)
+    motion.screenshot(path=OUT/'journal-moving-scroll-1440-later.png')
+    motion.locator('#journal-motion').click()
+    assert motion.locator('body').get_attribute('data-motion')=='paused'
+    assert motion.locator('.journal-haze').evaluate("e=>getComputedStyle(e).animationPlayState")=='paused'
+    still=canvas.evaluate('e=>e.toDataURL()')
+    motion.wait_for_timeout(600)
+    assert canvas.evaluate('e=>e.toDataURL()')==still
+    motion.locator('#journal-motion').click()
+    assert motion.locator('body').get_attribute('data-motion')=='moving'
+    motion.close()
+    print('Verified autonomous star motion, fixed frame while content scrolls, and pause/resume.',flush=True)
     # The three Home entries must already be correct with scripts and feed disabled.
     for lang in ('en','zh'):
         for js in (False,True):

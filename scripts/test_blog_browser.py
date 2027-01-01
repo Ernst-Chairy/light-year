@@ -127,10 +127,11 @@ try:
     for width in (1024,1440):
         page.set_viewport_size({"width":width,"height":900})
         first_top=page.locator(".journal-card:visible").first.bounding_box()["y"]
-        assert first_top < 300,(width,first_top)
-        assert page.locator(".filter-panel").bounding_box()["height"] < 105
+        assert first_top < 420,(width,first_top)
+        assert page.locator(".journal-search summary").bounding_box()["height"] < 55
+        assert not page.locator("#blog-search").is_visible()
         if width >= 1120:
-            assert page.locator(".journal-list").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==2
+            assert page.locator(".journal-list").evaluate("(e) => getComputedStyle(e).gridTemplateColumns.split(' ').length")==12
     nav=page.locator(".blog-header nav a")
     assert nav.count()==4
     assert nav.nth(1).inner_text()=="博客"
@@ -141,6 +142,7 @@ try:
     initial=page.locator(".journal-card .journal-details h2 a").all_text_contents()
     chronological=page.locator(".journal-card").evaluate_all("(cards)=>cards.sort((a,b)=>Number(a.dataset.rank)-Number(b.dataset.rank)).map(c=>c.querySelector('h2 a').textContent)")
     assert page.locator("#blog-sort").input_value()=="latest"
+    page.locator(".journal-search summary").click()
     page.locator("#blog-sort").select_option("oldest")
     assert page.locator(".journal-card .journal-details h2 a").all_text_contents()==list(reversed(chronological))
     assert "sort=oldest" in page.url
@@ -162,6 +164,7 @@ try:
     assert "2025" in page.locator("#search-status").inner_text()
     assert page.locator(".journal-card:visible").count()==sum((p["date"] if p.get("series") else p.get("source_date",p["date"])).startswith("2025") for p in blog_posts)
     page.goto(url+"/blog/zh/")
+    page.locator(".journal-search summary").click()
     page.locator("#blog-search").fill("no-such-post-test-987654")
     assert page.locator(".journal-card:visible").count()==0
     page.locator("#blog-search").fill("Sun Yat-sen")
@@ -170,7 +173,7 @@ try:
     page.locator("#blog-search").fill("")
     page.locator("#blog-language").click()
     assert page.locator("html").get_attribute("lang")=="en"
-    assert page.get_by_role("heading",name="Blog").is_visible()
+    assert page.get_by_role("heading",name="The Light-Year Journal").is_visible()
     page.get_by_role("link",name="Kaoyan Plan").click()
     assert page.locator("html").get_attribute("lang")=="en"
     assert page.locator(".article-body").get_attribute("lang")=="en"
@@ -318,7 +321,7 @@ try:
             dimensions=page.evaluate("""() => ({width:document.documentElement.scrollWidth,viewport:innerWidth,overflow:[...document.querySelectorAll("body *")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>[e.tagName,e.className?.baseVal??e.className,Math.round(e.getBoundingClientRect().right)])})""")
             assert dimensions["width"]<=dimensions["viewport"]+1,(width,path,dimensions)
             if path == "/blog/":
-                assert page.locator(".filter-panel").bounding_box()["y"] < page.locator(".journal-list").bounding_box()["y"]
+                assert page.locator(".journal-search summary").bounding_box()["y"] < page.locator(".journal-list").bounding_box()["y"]
             navigation=page.evaluate("""() => {
                 const header=document.querySelector('.blog-header');
                 const nav=header.querySelector('nav');

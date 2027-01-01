@@ -3,7 +3,7 @@ from pathlib import Path
 import re,html,sys
 ROOT=Path(__file__).resolve().parents[1]
 HOSTS={'blog':'journal','epoch':'epoch','universe':'universe','learn':'learn','career':'career'}
-TITLES={'blog':('Blog','博客'),'epoch':('Victoria Epoch','Victoria Epoch'),'universe':('Solar Atlas','太阳系百科'),'learn':('The learning library','学习空间'),'career':('Career Compass','远航')}
+TITLES={'blog':('The Light-Year Journal','光年手记'),'epoch':('Victoria Epoch','Victoria Epoch'),'universe':('Solar Atlas','太阳系百科'),'learn':('The learning library','学习空间'),'career':('Career Compass','远航')}
 def exhibit(source):
     link='<link rel="stylesheet" href="/home/exhibits.css">'
     return source if link in source else source.replace('</head>',link+'</head>',1)
