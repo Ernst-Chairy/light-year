@@ -1,0 +1,19 @@
+.market-case{max-width:1040px;margin-inline:auto}
+.market-case .intro{padding-block:clamp(2rem,6vw,5rem)}
+.market-case .intro h1{line-height:1.15}
+.market-case .signal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:1.5rem 0 2.5rem}
+.market-case .signal article{padding:1rem 0;border-block-start:1px solid rgba(230,199,149,.55);min-width:0}
+.market-case .signal strong{display:block;color:#e6c795;font-size:clamp(1.55rem,4vw,2.5rem);line-height:1.1}
+.market-case .signal p{margin:.5rem 0;color:#d4deed}
+.market-case .lesson{margin-block:2.5rem;background:rgba(8,22,42,.67);border-color:rgba(165,189,217,.16);box-shadow:none}
+.market-case .sheet{overflow-x:auto;max-width:100%}
+.market-case table{min-width:660px}
+.market-case .bar{display:block;height:.35rem;background:#d9b77a;width:var(--w);border-radius:2px;margin:.5rem 0}
+.market-case .timeline{list-style:none;padding-left:0;border-left:1px solid rgba(230,199,149,.45);margin-left:.5rem}
+.market-case .timeline li{position:relative;padding:0 0 1.3rem 1.3rem}
+.market-case .timeline li:before{content:"";position:absolute;left:-.25rem;top:.48rem;border-radius:50%;width:.5rem;height:.5rem;background:#e6c795}
+.market-case .timeline time{color:#e6c795;font-weight:600;display:block}
+.market-case .sources{overflow-wrap:anywhere}
+.market-case .downloads{display:flex;flex-wrap:wrap;gap:.65rem}
+.market-case .downloads a{display:inline-block;padding:.55rem .75rem;border:1px solid rgba(230,199,149,.55);border-radius:4px}
+@media(max-width:580px){.market-case .signal{grid-template-columns:1fr;gap:.4rem}.market-case .signal strong{font-size:2rem}.market-case .lesson{padding-inline:1rem}}

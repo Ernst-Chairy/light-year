@@ -1,0 +1,16 @@
+source_id,company,location,publication_date,metric,value,unit,status,source_url
+JD1,JD Property,"Tan Duc, Long An",2022-01-04,Groundbreaking date,2021-12-31,date,Reported event,https://jdcorporateblog.com/jd-property-to-launch-intelligent-logistics-park-in-vietnam/
+JD1,JD Property,"Tan Duc, Long An",2022-01-04,Planned total area,100000,m2,Announced plan,https://jdcorporateblog.com/jd-property-to-launch-intelligent-logistics-park-in-vietnam/
+JD1,JD Property,"Tan Duc, Long An",2022-01-04,Completion target,2022 Q3,quarter,Announced plan; actual not verified,https://jdcorporateblog.com/jd-property-to-launch-intelligent-logistics-park-in-vietnam/
+JD2,JD Property,Hai Phong,2022-01-30,Construction start target,2022 Q3,quarter,Prior plan,https://jdcorporateblog.com/jd-property-to-build-second-intelligent-logistics-park-in-vietnam/
+JD2,JD Property,Hai Phong,2022-01-30,Completion target,2023 Q2,quarter,Prior plan,https://jdcorporateblog.com/jd-property-to-build-second-intelligent-logistics-park-in-vietnam/
+JD3,JD Property,Hai Phong,2022-05-12,Groundbreaking date,2022-05-12,date,Reported event,https://jdcorporateblog.com/jd-property-adds-intelligent-logistics-park-in-vietnams-hai-phong/
+JD3,JD Property,Hai Phong,2022-05-12,Approximate total land area,97000,m2,Announced plan,https://jdcorporateblog.com/jd-property-adds-intelligent-logistics-park-in-vietnams-hai-phong/
+JD3,JD Property,Hai Phong,2022-05-12,Flexible leasing area minimum,5000,m2,Announced plan,https://jdcorporateblog.com/jd-property-adds-intelligent-logistics-park-in-vietnams-hai-phong/
+JD3,JD Property,Hai Phong,2022-05-12,Flexible leasing area maximum,50000,m2,Announced plan,https://jdcorporateblog.com/jd-property-adds-intelligent-logistics-park-in-vietnams-hai-phong/
+JD3,JD Property,Hai Phong,2022-05-12,Completion target,2022 Q4,quarter,Updated plan; actual not verified,https://jdcorporateblog.com/jd-property-adds-intelligent-logistics-park-in-vietnams-hai-phong/
+VG1,Viettel Post,Lang Son,2024-12-18,Total announced investment approximate,3300000000000,VND,Government reported investment amount; not audited outturn,https://www2.en.baochinhphu.vn/cong-vien-logistics-viettel-o-lang-son-chuyen-noi-va-lam-cua-viettel-102241218112928352.htm
+VG1,Viettel Post,Lang Son,2024-12-18,Total intended site area,143,ha,More than 143 ha per source,https://www2.en.baochinhphu.vn/cong-vien-logistics-viettel-o-lang-son-chuyen-noi-va-lam-cua-viettel-102241218112928352.htm
+VG1,Viettel Post,Lang Son,2024-12-18,Phase one area,58,ha,Approximately 58 ha per source,https://www2.en.baochinhphu.vn/cong-vien-logistics-viettel-o-lang-son-chuyen-noi-va-lam-cua-viettel-102241218112928352.htm
+VG1,Viettel Post,Lang Son,2024-12-18,Phase one opening,2024-12-11,date,Reported actual,https://www2.en.baochinhphu.vn/cong-vien-logistics-viettel-o-lang-son-chuyen-noi-va-lam-cua-viettel-102241218112928352.htm
+VG2,Viettel Post,Lang Son,2026-09-16,Clearance capacity,1500,vehicles/day,Government reported capacity; not actual throughput,https://www2.en.baochinhphu.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-khao-sat-mo-hinh-logistics-cua-khau-thong-minh-tai-lang-son-10226091608455228.htm

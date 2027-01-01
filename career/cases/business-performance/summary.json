@@ -1,0 +1,429 @@
+{
+  "actual_months": "2010-12 to 2011-11",
+  "total_sales_pence": 963233324,
+  "total_cancels_pence": 30180980,
+  "total_net_pence": 933052344,
+  "positive_invoices": 18957,
+  "cancel_invoices": 3285,
+  "segment": [
+    {
+      "segment": "Other / unclassified",
+      "sales_pence": 590019,
+      "cancels_pence": 850,
+      "net_pence": 589169,
+      "positive_invoices": 16,
+      "cancel_invoices": 1
+    },
+    {
+      "segment": "Overseas",
+      "sales_pence": 147366487,
+      "cancels_pence": 3168178,
+      "net_pence": 144198309,
+      "positive_invoices": 1784,
+      "cancel_invoices": 373
+    },
+    {
+      "segment": "UK",
+      "sales_pence": 815276818,
+      "cancels_pence": 27011952,
+      "net_pence": 788264866,
+      "positive_invoices": 17157,
+      "cancel_invoices": 2911
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2010-12",
+      "sales_pence": 77557223,
+      "cancels_pence": 1754786,
+      "net_pence": 75802437,
+      "positive_invoices": 1550,
+      "cancel_invoices": 301
+    },
+    {
+      "month": "2011-01",
+      "sales_pence": 67036199,
+      "cancels_pence": 9152505,
+      "net_pence": 57883694,
+      "positive_invoices": 1081,
+      "cancel_invoices": 247
+    },
+    {
+      "month": "2011-02",
+      "sales_pence": 50778342,
+      "cancels_pence": 833552,
+      "net_pence": 49944790,
+      "positive_invoices": 1093,
+      "cancel_invoices": 191
+    },
+    {
+      "month": "2011-03",
+      "sales_pence": 68970849,
+      "cancels_pence": 1050430,
+      "net_pence": 67920419,
+      "positive_invoices": 1440,
+      "cancel_invoices": 281
+    },
+    {
+      "month": "2011-04",
+      "sales_pence": 51535478,
+      "cancels_pence": 3331606,
+      "net_pence": 48203872,
+      "positive_invoices": 1235,
+      "cancel_invoices": 220
+    },
+    {
+      "month": "2011-05",
+      "sales_pence": 73991435,
+      "cancels_pence": 894823,
+      "net_pence": 73096612,
+      "positive_invoices": 1668,
+      "cancel_invoices": 267
+    },
+    {
+      "month": "2011-06",
+      "sales_pence": 73755898,
+      "cancels_pence": 1371384,
+      "net_pence": 72384514,
+      "positive_invoices": 1525,
+      "cancel_invoices": 299
+    },
+    {
+      "month": "2011-07",
+      "sales_pence": 68814479,
+      "cancels_pence": 1140726,
+      "net_pence": 67673753,
+      "positive_invoices": 1452,
+      "cancel_invoices": 236
+    },
+    {
+      "month": "2011-08",
+      "sales_pence": 72419676,
+      "cancels_pence": 2292657,
+      "net_pence": 70127019,
+      "positive_invoices": 1339,
+      "cancel_invoices": 240
+    },
+    {
+      "month": "2011-09",
+      "sales_pence": 102831380,
+      "cancels_pence": 1698064,
+      "net_pence": 101133316,
+      "positive_invoices": 1818,
+      "cancel_invoices": 299
+    },
+    {
+      "month": "2011-10",
+      "sales_pence": 110331096,
+      "cancels_pence": 4161303,
+      "net_pence": 106169793,
+      "positive_invoices": 2005,
+      "cancel_invoices": 308
+    },
+    {
+      "month": "2011-11",
+      "sales_pence": 145211269,
+      "cancels_pence": 2499144,
+      "net_pence": 142712125,
+      "positive_invoices": 2751,
+      "cancel_invoices": 396
+    }
+  ],
+  "overseas_country": [
+    {
+      "country": "Netherlands",
+      "sales_pence": 27216132,
+      "cancels_pence": 40980,
+      "net_pence": 27175152,
+      "positive_invoices": 90,
+      "cancel_invoices": 3
+    },
+    {
+      "country": "EIRE",
+      "sales_pence": 26370997,
+      "cancels_pence": 1145299,
+      "net_pence": 25225698,
+      "positive_invoices": 272,
+      "cancel_invoices": 63
+    },
+    {
+      "country": "Germany",
+      "sales_pence": 19835698,
+      "cancels_pence": 458202,
+      "net_pence": 19377496,
+      "positive_invoices": 426,
+      "cancel_invoices": 130
+    },
+    {
+      "country": "France",
+      "sales_pence": 17795408,
+      "cancels_pence": 226875,
+      "net_pence": 17568533,
+      "positive_invoices": 365,
+      "cancel_invoices": 57
+    },
+    {
+      "country": "Australia",
+      "sales_pence": 13810381,
+      "cancels_pence": 118131,
+      "net_pence": 13692250,
+      "positive_invoices": 56,
+      "cancel_invoices": 11
+    },
+    {
+      "country": "Switzerland",
+      "sales_pence": 5306560,
+      "cancels_pence": 58255,
+      "net_pence": 5248305,
+      "positive_invoices": 50,
+      "cancel_invoices": 18
+    },
+    {
+      "country": "Spain",
+      "sales_pence": 5541835,
+      "cancels_pence": 391513,
+      "net_pence": 5150322,
+      "positive_invoices": 86,
+      "cancel_invoices": 11
+    },
+    {
+      "country": "Japan",
+      "sales_pence": 3741637,
+      "cancels_pence": 187965,
+      "net_pence": 3553672,
+      "positive_invoices": 19,
+      "cancel_invoices": 5
+    },
+    {
+      "country": "Belgium",
+      "sales_pence": 3563861,
+      "cancels_pence": 25608,
+      "net_pence": 3538253,
+      "positive_invoices": 94,
+      "cancel_invoices": 18
+    },
+    {
+      "country": "Sweden",
+      "sales_pence": 3659083,
+      "cancels_pence": 142442,
+      "net_pence": 3516641,
+      "positive_invoices": 33,
+      "cancel_invoices": 7
+    },
+    {
+      "country": "Norway",
+      "sales_pence": 2970894,
+      "cancels_pence": 16168,
+      "net_pence": 2954726,
+      "positive_invoices": 29,
+      "cancel_invoices": 2
+    },
+    {
+      "country": "Portugal",
+      "sales_pence": 2453492,
+      "cancels_pence": 13740,
+      "net_pence": 2439752,
+      "positive_invoices": 46,
+      "cancel_invoices": 5
+    },
+    {
+      "country": "Channel Islands",
+      "sales_pence": 1979914,
+      "cancels_pence": 6690,
+      "net_pence": 1973224,
+      "positive_invoices": 24,
+      "cancel_invoices": 5
+    },
+    {
+      "country": "Denmark",
+      "sales_pence": 1806044,
+      "cancels_pence": 16920,
+      "net_pence": 1789124,
+      "positive_invoices": 17,
+      "cancel_invoices": 2
+    },
+    {
+      "country": "Finland",
+      "sales_pence": 1727212,
+      "cancels_pence": 3926,
+      "net_pence": 1723286,
+      "positive_invoices": 37,
+      "cancel_invoices": 3
+    },
+    {
+      "country": "Italy",
+      "sales_pence": 1561979,
+      "cancels_pence": 54390,
+      "net_pence": 1507589,
+      "positive_invoices": 34,
+      "cancel_invoices": 14
+    },
+    {
+      "country": "Cyprus",
+      "sales_pence": 1316716,
+      "cancels_pence": 23215,
+      "net_pence": 1293501,
+      "positive_invoices": 14,
+      "cancel_invoices": 2
+    },
+    {
+      "country": "Hong Kong",
+      "sales_pence": 974419,
+      "cancels_pence": 1095,
+      "net_pence": 973324,
+      "positive_invoices": 7,
+      "cancel_invoices": 1
+    },
+    {
+      "country": "Singapore",
+      "sales_pence": 912039,
+      "cancels_pence": 0,
+      "net_pence": 912039,
+      "positive_invoices": 4,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Austria",
+      "sales_pence": 821948,
+      "cancels_pence": 4436,
+      "net_pence": 817512,
+      "positive_invoices": 16,
+      "cancel_invoices": 2
+    },
+    {
+      "country": "Israel",
+      "sales_pence": 812941,
+      "cancels_pence": 22744,
+      "net_pence": 790197,
+      "positive_invoices": 8,
+      "cancel_invoices": 1
+    },
+    {
+      "country": "Poland",
+      "sales_pence": 697465,
+      "cancels_pence": 12151,
+      "net_pence": 685314,
+      "positive_invoices": 19,
+      "cancel_invoices": 5
+    },
+    {
+      "country": "Iceland",
+      "sales_pence": 408518,
+      "cancels_pence": 0,
+      "net_pence": 408518,
+      "positive_invoices": 6,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Greece",
+      "sales_pence": 387953,
+      "cancels_pence": 0,
+      "net_pence": 387953,
+      "positive_invoices": 4,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Canada",
+      "sales_pence": 311544,
+      "cancels_pence": 0,
+      "net_pence": 311544,
+      "positive_invoices": 5,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Malta",
+      "sales_pence": 207059,
+      "cancels_pence": 5931,
+      "net_pence": 201128,
+      "positive_invoices": 5,
+      "cancel_invoices": 3
+    },
+    {
+      "country": "United Arab Emirates",
+      "sales_pence": 186478,
+      "cancels_pence": 0,
+      "net_pence": 186478,
+      "positive_invoices": 2,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Lebanon",
+      "sales_pence": 169388,
+      "cancels_pence": 0,
+      "net_pence": 169388,
+      "positive_invoices": 1,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Lithuania",
+      "sales_pence": 166106,
+      "cancels_pence": 0,
+      "net_pence": 166106,
+      "positive_invoices": 4,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Brazil",
+      "sales_pence": 114360,
+      "cancels_pence": 0,
+      "net_pence": 114360,
+      "positive_invoices": 1,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "USA",
+      "sales_pence": 269515,
+      "cancels_pence": 157951,
+      "net_pence": 111564,
+      "positive_invoices": 3,
+      "cancel_invoices": 1
+    },
+    {
+      "country": "RSA",
+      "sales_pence": 100231,
+      "cancels_pence": 0,
+      "net_pence": 100231,
+      "positive_invoices": 1,
+      "cancel_invoices": 0
+    },
+    {
+      "country": "Czech Republic",
+      "sales_pence": 78674,
+      "cancels_pence": 11502,
+      "net_pence": 67172,
+      "positive_invoices": 2,
+      "cancel_invoices": 2
+    },
+    {
+      "country": "Bahrain",
+      "sales_pence": 75414,
+      "cancels_pence": 20574,
+      "net_pence": 54840,
+      "positive_invoices": 3,
+      "cancel_invoices": 1
+    },
+    {
+      "country": "Saudi Arabia",
+      "sales_pence": 14592,
+      "cancels_pence": 1475,
+      "net_pence": 13117,
+      "positive_invoices": 1,
+      "cancel_invoices": 1
+    }
+  ],
+  "audit": {
+    "raw_rows": 541909,
+    "missing_customer_id": 135080,
+    "missing_description": 1454,
+    "exact_duplicates": 5268,
+    "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+    "start": "2010-12-01 08:26:00",
+    "end": "2011-12-09 12:50:00",
+    "sequential_exclusions": {
+      "accepted": 531172,
+      "nonstandard_stock_code": 2989,
+      "nonpositive_price": 2480
+    },
+    "accepted_rows": 531172
+  }
+}

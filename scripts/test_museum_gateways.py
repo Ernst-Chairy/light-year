@@ -98,6 +98,8 @@ with sync_playwright() as p:
                 path_routes=['project','management','bi','finance']
                 assert page.locator('.path .source').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/career/paths/{s}/' for s in path_routes]
                 assert page.locator('.resource-pair .step-link').count()==2
+                assert page.locator('.portfolio-dossier').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/career/cases/business-performance/','/career/cases/market-entry-project/']
+                assert all(page.locator('.portfolio-dossier h3').all_text_contents())
                 assert page.locator('#voyage-nav a').count()==3
                 assert page.locator('#voyage-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/career/jobs/','#paths','#cases']
                 assert page.locator('#voyage-nav a').all_text_contents()==(['Radar','Paths','Cases'] if lang=='en' else ['雷达','航线','案例'])
@@ -582,6 +584,24 @@ with sync_playwright() as p:
                     page.locator(f'.path .source[href="/career/paths/{path}/"]').click()
                     assert page.url.endswith(f'/paths/{path}/') and page.locator('h1').is_visible()
                     assert page.locator('#career-compass-style').count()==0
+                for project in ('business-performance','market-entry-project'):
+                    page.goto(url)
+                    page.locator(f'#cases a[href="/career/cases/{project}/"]').click()
+                    assert page.url.endswith(f'/cases/{project}/') and page.locator('h1').is_visible()
+                    assert page.locator('#career-compass-style').count()==0
+                    assert page.locator('body').get_attribute('data-career-room')=='cases'
+                    assert page.locator('body .voyage-stage').evaluate("e=>getComputedStyle(e).position==='fixed'")
+                    assert page.locator('main a[download]').count()>=4
+                    for project_width in (390,820,1440):
+                        page.set_viewport_size({'width':project_width,'height':844 if project_width==390 else 900})
+                        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(project,lang,project_width)
+                        assert page.locator('h1').is_visible()
+                        page.screenshot(path=OUT/f'{project}-{project_width}-{lang}.png',animations='disabled')
+                    before_lang=page.locator('html').get_attribute('lang')
+                    page.locator('#language').click()
+                    assert page.locator('html').get_attribute('lang')!=before_lang
+                    page.locator('#language').click()
+                    assert page.locator('html').get_attribute('lang')==before_lang
                 page.goto(url)
                 page.locator('#cases a[href="/career/cases/rollout/"]').click()
                 baseline=page.locator('#rollout-result').inner_text()

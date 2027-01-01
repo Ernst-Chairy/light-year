@@ -179,8 +179,8 @@ function roadmapPath(pathname){
 const careerOriginPaths = new Set(["/career/","/career","/career/index.html","/career/career.css","/career/career.js"]);
 
 // Public practice materials only. Unknown paths must not reach the origin.
-const careerPages = new Set(["/paths/project/","/paths/management/","/paths/bi/","/paths/finance/","/cases/rollout/","/cases/margin/","/evidence/","/jobs/","/jobs/briefings/"]);
-const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md","/jobs/jobs.css","/jobs/jobs.js","/media/career-night-lighthouse.webp","/media/voyage-home.js"]);
+const careerPages = new Set(["/paths/project/","/paths/management/","/paths/bi/","/paths/finance/","/cases/rollout/","/cases/margin/","/cases/business-performance/","/cases/market-entry-project/","/evidence/","/jobs/","/jobs/briefings/"]);
+const careerFiles = new Set(["/files/channel-ledger.csv","/files/rollout-tasks.csv","/files/reconcile.sql","/files/decision-note.md","/files/analysis-brief.md","/files/evidence-brief.md","/jobs/jobs.css","/jobs/jobs.js","/media/career-night-lighthouse.webp","/media/voyage-home.js","/cases/business-performance/README.md","/cases/business-performance/analyze.py","/cases/business-performance/business-performance.xlsx","/cases/business-performance/country-month.csv","/cases/business-performance/queries.sql","/cases/business-performance/summary.json","/cases/market-entry-project/case.css","/cases/market-entry-project/executive-brief.md","/cases/market-entry-project/market-data.csv","/cases/market-entry-project/market-entry-review.pptx","/cases/market-entry-project/market-model.xlsx","/cases/market-entry-project/project-evidence.csv","/cases/market-entry-project/reproduce.py"]);
 function careerResource(path) {
   const part = path.startsWith("/career/") ? path.slice("/career".length) : path;
   if (careerFiles.has(part)) return part;
