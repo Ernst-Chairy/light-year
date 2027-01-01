@@ -1,0 +1,11 @@
+dataset,year,cells,observed,flags
+isoc_ec_ib20,2022,1512,502,1010
+isoc_ec_ib20,2023,1512,1512,12
+isoc_ec_ib20,2024,1512,504,1012
+isoc_ec_ib20,2025,1512,1512,0
+isoc_ec_ib20,2026,1512,504,1008
+isoc_ec_ibgs,2022,2268,2259,9
+isoc_ec_ibgs,2023,2268,2268,18
+isoc_ec_ibgs,2024,2268,2178,306
+isoc_ec_ibos,2022,1260,1255,5
+isoc_ec_ibos,2023,1260,1260,15

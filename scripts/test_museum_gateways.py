@@ -603,6 +603,28 @@ with sync_playwright() as p:
                         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(project,lang,project_width)
                         assert page.locator('h1').is_visible()
                         page.screenshot(path=OUT/f'{project}-{project_width}-{lang}.png',animations='disabled')
+                    if project=='business-performance':
+                        assert page.locator('.bp-figure svg').count()==4
+                        assert page.locator('#bp-period option').count()==19
+                        assert page.locator('#bp-country option').count()==28
+                        original_period=page.locator('#bp-company-drill').inner_text()
+                        page.locator('#bp-period').select_option('2022Q1')
+                        assert page.locator('#bp-company-drill').inner_text()!=original_period
+                        original_country=page.locator('#bp-market-drill').inner_text()
+                        page.locator('#bp-country').select_option('IE')
+                        assert page.locator('#bp-market-drill').inner_text()!=original_country
+                        assert page.locator('a[download][href="europe-demand.csv"]').count()==1
+                        assert page.locator('a[download][href="business-performance.xlsx"]').count()==1
+                    else:
+                        assert page.locator('figure.case-chart img').count()==5
+                        assert page.locator('figure.case-chart img').evaluate_all("async imgs=>{await Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()}));return imgs.every(i=>i.complete&&i.naturalWidth>0)}")
+                        detail=page.locator('details.case-chart-data').first
+                        assert not detail.locator('table').is_visible()
+                        detail.locator('summary').click()
+                        assert detail.locator('table').is_visible()
+                        detail.locator('summary').click()
+                        assert page.locator('a[download][href="research-pack.zip"]').count()==1
+                        assert page.locator('a[download][href="market-model.xlsx"]').count()==1
                     before_lang=page.locator('html').get_attribute('lang')
                     page.locator('#language').click()
                     assert page.locator('html').get_attribute('lang')!=before_lang
