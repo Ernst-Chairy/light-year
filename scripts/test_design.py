@@ -18,7 +18,7 @@ PAGES={
  'japanese':('/learn/japanese/', '.jp-directory-card'), 'english':('/learn/english/', '.en-directory-card'),
  'nonlife':('/learn/non-life/', '.unit-card'), 'space':('/universe/', '.atlas-tile'),
  'history':('/epoch/', '.epoch-era-tile'), 'career':('/career/', '.path'),
- 'orrery':('/orrery/', '.sky-panel'), 'harbor':('/harbor/', '.port-scene'), 'postcards':('/postcards/', 'main')
+ 'orrery':('/orrery/', '.sky-panel'), 'harbor':('/harbor/', '.city-map'), 'postcards':('/postcards/', 'main')
 }
 FOCUS={'catalogue','japanese','english','history','space','career'}
 class Quiet(SimpleHTTPRequestHandler):
