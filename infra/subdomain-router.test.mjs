@@ -241,13 +241,13 @@ for(const path of ["/career-roadmap/week-5/","/career-roadmap/private.json","/ro
 console.log("Four-week learning roadmap: exact aliases and rejected private paths passed.");
 
 // Project delivery rooms preserve old aliases; do not route arbitrary files.
-for(const route of ["/project-management/","/project-management/planning/","/project-management/control/"]){
+for(const route of ["/project-management/","/project-management/planning/","/project-management/control/","/project-management/evidence/"]){
  assert.equal(originPath("learn",route),"/learn"+route);
  assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
  assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
 }
-for(const path of ["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv"])assert.equal(originPath("learn",path),"/learn"+path);
-for(const path of ["/project-management/files/private.csv","/pm-src/tasks.csv","/project-management/unknown/","/learn/project-management/private.json","/project-management/files/"])assert.equal(originPath("learn",path),null);
+for(const path of ["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv","/project-management/files/pm-evidence-practice.xlsx","/project-management/files/pm-evidence-reference.xlsx"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/project-management/files/private.csv","/project-management/files/pm-evidence-reference.xlsx.bak","/project-management/evidence/private.xlsx","/pm-src/tasks.csv","/project-management/unknown/","/learn/project-management/private.json","/project-management/files/"])assert.equal(originPath("learn",path),null);
 console.log("Project delivery rooms, assets, exact aliases and denied private paths passed.");
 
 for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/","/sql/quarterly/"]){
@@ -485,7 +485,7 @@ console.log(course+" release assets: actual Worker GET/HEAD, version query, both
 }
 
 // Reuse verified public asset check for independent project management and market entry rooms.
-for(const [course,lessons] of [["project-management",["","planning/","control/"]],["market-entry",["","macro/","trade/","financial-model/","working-capital/"]]]){
+for(const [course,lessons] of [["project-management",["","planning/","control/","evidence/"]],["market-entry",["","macro/","trade/","financial-model/","working-capital/"]]]){
 const assetNames=["course.css","course.js"];
 const expectedCourseAssets=new Map(assetNames.map(name=>{
   const path="/learn/"+course+"/"+name;
@@ -1070,3 +1070,34 @@ try{
  assert.equal(marketExcelRequests,8);
 }finally{globalThis.fetch=marketExcelFetch;}
 console.log("Excel real WDI workbooks: exact GET/HEAD, aliases, MIME, bytes and private/host denials passed.");
+
+// Project evidence lesson: two distinct public offline workbooks, exact bytes.
+const projectEvidenceMime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const projectEvidenceAssets=new Map(["pm-evidence-practice.xlsx","pm-evidence-reference.xlsx"].map(name=>{
+  const path="/learn/project-management/files/"+name;
+  return [path,readFileSync(new URL(".."+path,import.meta.url))];
+}));
+const projectEvidenceHtml=readFileSync(new URL("../learn/project-management/evidence/index.html",import.meta.url),"utf8");
+const projectEvidenceFetch=globalThis.fetch;let projectEvidenceRequests=0;
+globalThis.fetch=async(target,options)=>{
+  const u=new URL(target),body=projectEvidenceAssets.get(u.pathname);
+  assert.equal(u.origin,"https://www.light-year.space");assert.ok(body);
+  projectEvidenceRequests++;return new Response(options.method==="HEAD"?null:body,{status:200,headers:{"content-type":projectEvidenceMime}});
+};
+try{
+ for(const [path,body] of projectEvidenceAssets){
+  assert.ok(projectEvidenceHtml.includes(path));
+  for(const alias of [path,path.slice("/learn".length)]){
+   for(const method of ["GET","HEAD"]){
+    const response=await router.fetch(new Request("https://learn.light-year.space"+alias,{method}));
+    assert.equal(response.status,200);assert.equal(response.headers.get("content-type"),projectEvidenceMime);
+    if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),body);
+    else assert.equal((await response.arrayBuffer()).byteLength,0);
+   }
+   for(const host of ["journal","projects","explore","universe","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404);
+  }
+ }
+ for(const path of ["/project-management/evidence/private.csv","/project-management/files/pm-evidence-reference.xlsx.bak","/pm-src/private.py","/scripts/build_pm_evidence_workbooks.py"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(projectEvidenceRequests,8);
+}finally{globalThis.fetch=projectEvidenceFetch;}
+console.log("Project evidence workbooks: exact GET/HEAD, aliases, MIME, bytes and private/host denials passed.");
