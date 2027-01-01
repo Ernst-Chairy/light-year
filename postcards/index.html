@@ -7,43 +7,69 @@
   <title>星际明信片 · Light-year Space</title>
   <meta name="description" content="从地球出发，给远方的星球留一句话。盖上邮戳，就能把明信片保存为图片。 Write to a distant world from Earth. Stamp your postcard and save it as an image.">
   <meta property="og:title" content="星际明信片 · Star mail">
-  <meta property="og:image" content="https://www.light-year.space/lab/art/postcards.webp">
-  <link rel="canonical" href="https://www.light-year.space/postcards/">
+  <meta property="og:image" content="https://explore.light-year.space/postcards/postoffice-nebula.webp?v=72f7166b8890">
+  <link rel="canonical" href="https://explore.light-year.space/postcards/">
   <link rel="icon" href="/home/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/home/home.css">
-  <link rel="stylesheet" href="/lab/shared.css">
-  <link rel="stylesheet" href="/postcards/style.css">
-  <script defer src="/lab/shared.js"></script>
-  <script defer src="/lab/orbits.js"></script>
-  <script defer src="/postcards/app.js"></script>
+  <link rel="stylesheet" href="/home/home.css?v=9da6377f6e53">
+  <link rel="stylesheet" href="/lab/shared.css?v=61879686424b">
+  <link rel="stylesheet" href="/postcards/style.css?v=c6825d27b28d">
+  <script defer src="/lab/shared.js?v=fcae2dbe00dc"></script>
+  <script defer src="/lab/orbits.js?v=7681279a00a4"></script>
+  <script defer src="/postcards/app.js?v=363b00095c19"></script>
+  <script defer src="/postcards/postoffice.js?v=f93fb913cf22"></script>
 </head>
 <body data-lab="postcards">
   <a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
-  <header class="lab-head">
-    <div class="wrap">
-      <a class="brand" href="/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
-      <div class="lab-links" role="navigation" aria-label="主导航" data-label-en="Navigation">
-        <a href="/" data-en="Home">首页</a>
+  <div class="postoffice-sky" aria-hidden="true"></div>
+  <canvas id="postoffice-motion" aria-hidden="true"></canvas>
+  <header class="masthead" id="masthead">
+    <div class="bar wrap">
+      <a class="brand" href="https://explore.light-year.space/" aria-label="返回互动探索" data-label-en="Return to Explore"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
+      <nav id="navigation" aria-label="主导航" data-label-en="Navigation">
+        <a href="https://explore.light-year.space/" data-en="Explore">互动探索</a>
         <a href="/orrery/" data-en="Orrery">轨道仪</a>
         <a href="/harbor/" data-en="Fogharbor">雾港纪事</a>
         <a href="/postcards/" aria-current="page" data-en="Star mail">明信片</a>
-      </div>
-      <div class="lab-actions">
+      </nav>
+      <div class="tools">
         <button type="button" data-passport aria-haspopup="dialog"></button>
-        <button type="button" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+        <button type="button" class="icon" id="motion-control" aria-pressed="false" aria-label="暂停星空动画" data-label-en="Pause sky animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+        <button type="button" class="language" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+        <button type="button" class="icon" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单" data-label-en="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button>
       </div>
     </div>
   </header>
   <main class="wrap" id="main">
     <noscript>请启用 JavaScript 使用交互功能。Please enable JavaScript for this activity.</noscript>
-    <div class="lab-title"><h1 data-en="Star mail">星际明信片</h1><p data-en="Write to a distant world from Earth. Stamp your postcard and save it as an image.">从地球出发，给远方的星球留一句话。盖上邮戳，就能把明信片保存为图片。</p></div>
+    <header class="lab-title"><div><p class="folio" data-en="SCENE III · THE STAR POST OFFICE">第三幕 · 星海邮局</p><h1 data-en="Star mail">星际明信片</h1></div><p data-en="A letter from Earth, addressed to another world. Choose its destination, leave a thought, and watch a little light find its way through the stars.">一封从地球寄出的信，写给另一颗星。选定远方，留下心事，看一束微光穿过星海。</p></header>
     <div class="mail-grid">
       <section class="studio" aria-label="明信片预览" data-label-en="Postcard preview">
-        <div class="paper"><canvas id="letter" width="1500" height="1120" role="img" aria-label="明信片预览" data-label-en="Postcard preview"></canvas></div>
+        <section class="route-room" aria-labelledby="route-title">
+          <div class="route-heading"><div><p class="folio" data-en="01 · ADDRESS THE LETTER">一 · 选定远方</p><h2 id="route-title" data-en="The route among stars">星海航线</h2></div><span id="route-destination" aria-live="polite"></span></div>
+          <div id="orbit-map" aria-label="选择目的地的轨道星图" data-label-en="Interactive destination orbit chart">
+            <svg id="route-chart" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+              <g id="route-orbits"></g><path id="mail-route" d="" pathLength="100"/><g id="earth-location"><circle r="6"/><text y="-12" x="0" text-anchor="middle" id="earth-label">地球</text></g><circle id="mail-courier" r="4.5" cx="0" cy="0" opacity="0"/>
+            </svg>
+            <div id="orbit-destinations" role="group" aria-label="点选星体" data-label-en="Choose a destination on the chart"></div>
+          </div>
+          <p class="chart-note" data-en="Select a world on the chart or use the destination list. Positions follow the chosen date; orbits and labels are spaced for readability.">点选星体或使用目的地列表。位置随所选日期变化，轨道与标注间距为示意。</p>
+          <p id="delivery-status" class="delivery-status" role="status"></p>
+        </section>
+        <section class="letter-room" aria-labelledby="letter-title">
+          <div class="letter-heading"><p class="folio" data-en="02 · THE LETTER ITSELF">二 · 展开信笺</p><h2 id="letter-title" data-en="A little piece of home">寄自故乡的一角</h2></div>
+          <div class="paper" id="paper" data-open="false">
+            <canvas id="letter" tabindex="-1" width="1500" height="1120" role="img" aria-label="明信片预览" data-label-en="Postcard preview"></canvas>
+            <button id="open-letter" type="button" aria-label="拆开信封，展开明信片" data-label-en="Open the envelope and reveal your postcard" aria-controls="letter" aria-expanded="false">
+              <span class="envelope-fold" aria-hidden="true"></span><span class="envelope-face" aria-hidden="true"></span><span class="envelope-inscription"><span class="envelope-mark" aria-hidden="true">✦</span><span data-en="FROM EARTH · TO THE STARS">地球寄出 · 星海收</span><strong data-en="Open your letter">拆开信封</strong><small data-en="A small light, a long journey.">微光远行，故乡在此。</small></span>
+            </button>
+            <span class="seal-glow" aria-hidden="true"></span>
+          </div>
+        </section>
         <div class="split transit"><span id="duration"></span><a class="text-link" id="orbitLink" href="/orrery/" data-en="View orbit →">查看轨道 →</a></div>
         <div class="split"><p class="dim" id="hint" role="status"></p><button class="text-link" id="quickSave" hidden data-en="Save PNG ↓">下载 PNG ↓</button></div>
       </section>
-      <section class="panel pad stationery" aria-label="制作明信片" data-label-en="Compose a postcard">
+      <section class="stationery" aria-label="制作明信片" data-label-en="Compose a postcard">
+        <p class="folio" data-en="03 · WRITE A FEW WORDS">三 · 落笔星间</p><h2 class="composer-title" data-en="Write to another world">给远方写信</h2>
         <div class="split"><h2 data-en="Artwork">选择卡面</h2><span class="dim" id="sceneName"></span></div>
         <div id="scenes" role="group" aria-label="卡面" data-label-en="Artwork"></div>
         <div class="address">
@@ -69,8 +95,8 @@
     </details>
   </main>
   <footer class="wrap">
-    <a href="/#explore" data-en="← Explore more">← 返回互动探索</a>
-    <a href="/">Light-year Space</a>
+    <a href="https://explore.light-year.space/" data-en="← Explore more">← 返回互动探索</a>
+    <span>© Light-year</span>
   </footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
 """Existing Star Mail canvas integrity, local stamps, artwork and responsive shell."""
 from pathlib import Path
 from urllib.parse import urlparse
-import mimetypes, hashlib, base64, struct
+import mimetypes, hashlib, base64, struct, os
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path('/tmp/postcards-views');OUT.mkdir(exist_ok=True)
@@ -15,6 +15,7 @@ def route(r,baseline=False):
     path=u.path
     if path=='/':path='/explore/'
     if path.endswith('/'):path+='index.html'
+    if baseline and path=='/postcards/postoffice.js':return r.fulfill(status=200,body='',content_type='text/javascript')
     if baseline and path=='/postcards/style.css':return r.fulfill(status=200,body=BASE,content_type='text/css')
     f=ROOT/path.lstrip('/')
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or 'application/octet-stream')
@@ -43,7 +44,7 @@ def png(page):
     return base64.b64decode(page.locator('#letter').evaluate("c=>c.toDataURL('image/png').split(',')[1]"))
 def run():
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/google-chrome'),args=['--no-sandbox'])
         for lang in ('en','zh-CN'):
             for width in (320,390,430,768,820,1024,1440,1920):
                 args={'viewport':{'width':width,'height':900 if width>=768 else 844},'locale':'zh-CN' if lang=='zh-CN' else 'en-US','reduced_motion':'reduce','accept_downloads':True}
@@ -51,9 +52,10 @@ def run():
                 page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
                 load(page,lang)
                 assert page.locator('h1').is_visible()
-                assert page.locator('.lab-links a').count()==4
+                assert page.locator('#navigation a').count()==4
+                assert page.locator('.masthead .bar').evaluate('e=>e.getBoundingClientRect().height')==(82 if width>1080 else 74 if width>760 else 66)
                 assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--mail-paper').trim()")=='#e5e8ee'
-                assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
+                assert page.evaluate("getComputedStyle(document.querySelector('.postoffice-sky')).position")=='fixed'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 assert page.locator('#letter').evaluate("c=>c.width===1500 && c.height===1120 && Math.abs(c.clientWidth/c.clientHeight-1500/1120)<.02 && getComputedStyle(c).filter==='none'")
                 assert page.locator('#scenes button').count()==5
@@ -67,12 +69,24 @@ def run():
                     if focus:page.locator(focus).scroll_into_view_if_needed()
                     page.screenshot(path=OUT/f'postcards-{name}-{lang}-{width}.png',animations='disabled')
                 capture('opening')
+                assert page.locator('#orbit-destinations button').count()==8
+                page.locator('#open-letter').click()
+                assert page.locator('#paper').get_attribute('data-open')=='true'
+                page.locator('#orbit-destinations button[data-planet="5"]').click()
+                assert page.locator('#to').input_value()=='5'
+                assert page.locator('#orbit-destinations button[data-planet="5"]').get_attribute('aria-pressed')=='true'
+                if width<=760:
+                    page.locator('#menu-toggle').click()
+                    assert page.locator('.masthead').evaluate("e=>e.classList.contains('nav-open')")
+                    page.keyboard.press('Escape')
+                    assert page.locator('#menu-toggle').get_attribute('aria-expanded')=='false'
                 capture('stationery','.stationery')
                 page.locator('#scenes [aria-disabled=true]').click(force=True) # Existing locked art opens the passport explanation.
                 assert page.locator('.passport-dialog').is_visible()
                 page.locator('.passport-dialog button').first.click()
                 assert not page.locator('.passport-dialog').is_visible()
                 result=composed(page)
+                assert page.locator('#route-chart').get_attribute('data-delivery-progress')=='1'
                 capture('stamped','#letter')
                 assert page.locator('[data-passport] b').inner_text()=='1/3'
                 if width in (390,820,1440):
@@ -114,6 +128,32 @@ def run():
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 assert not errors,errors
                 ctx.close()
+        for width,lang in ((390,'zh-CN'),(1440,'en')):
+            ctx=browser.new_context(viewport={'width':width,'height':844 if width==390 else 900},locale=lang,reduced_motion='no-preference')
+            ctx.route('**/*',lambda r:route(r,False));page=ctx.new_page();load(page,lang)
+            box=page.locator('.postoffice-sky').bounding_box()
+            first=page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")
+            page.screenshot(path=OUT/f'postcards-motion-a-{lang}-{width}.png')
+            page.wait_for_timeout(1200)
+            assert page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")!=first
+            page.screenshot(path=OUT/f'postcards-motion-b-{lang}-{width}.png')
+            page.evaluate("scrollTo(0,500)")
+            assert page.locator('.postoffice-sky').bounding_box()==box
+            page.locator('#motion-control').click()
+            frozen=page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")
+            page.wait_for_timeout(350)
+            assert page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")==frozen
+            page.locator('#motion-control').click()
+            composed(page)
+            page.wait_for_function("Number(document.querySelector('#route-chart').dataset.deliveryProgress)>.18")
+            page.screenshot(path=OUT/f'postcards-flight-{lang}-{width}.png')
+            page.locator('#motion-control').click()
+            frozen=page.locator('#route-chart').get_attribute('data-delivery-progress')
+            page.wait_for_timeout(350)
+            assert page.locator('#route-chart').get_attribute('data-delivery-progress')==frozen
+            page.locator('#motion-control').click()
+            page.wait_for_function("document.querySelector('#route-chart').dataset.deliveryProgress==='1'")
+            ctx.close()
         browser.close()
     print('16 bilingual viewport contexts, 6 exact pre/post stylesheet canvas PNG byte comparisons, original 1500x1120 downloads, 5 artworks, astronomy, message/date, local stamps and unlock verified.')
 if __name__=='__main__':run()
