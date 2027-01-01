@@ -92,6 +92,13 @@
       "source": "planets-energy-balance.fragment"
     },
     {
+      "slug": "planets/seasons",
+      "zh": "四季与昼夜",
+      "en": "Seasons and daylight",
+      "parent": "planets",
+      "source": "planets-seasons.fragment"
+    },
+    {
       "slug": "worlds",
       "zh": "太阳与其他天体",
       "en": "Sun and other worlds",

@@ -8,6 +8,7 @@ from pathlib import Path
 from footer_copyright import copyright_notice, copyright_script
 from html import escape
 import json
+from hashlib import sha256
 import argparse
 import re
 from atlas_navigation import navigation_assets
@@ -66,6 +67,9 @@ def render(p):
     rel=p["slug"]+"/" if p["slug"] else ""
     route_script='<script src="/universe/atlas-legacy.js" defer></script>' if not rel else ""
     extras='<link rel="stylesheet" href="/universe/sun-weather.css"><script src="/universe/sun-weather.js" defer></script>' if p["slug"]=="worlds/sun-weather" else ""
+    if p["slug"]=="planets/seasons":
+        assets={ext:sha256((PUBLIC/"planets/seasons"/f"seasons.{ext}").read_bytes()).hexdigest()[:12] for ext in ("css","js")}
+        extras=f'<link rel="stylesheet" href="/universe/planets/seasons/seasons.css?v={assets["css"]}"><script src="/universe/planets/seasons/seasons.js?v={assets["js"]}" defer></script>'
     description=escape(p["zh"]+" · "+p["en"]+" — Light-Year Solar Atlas")
     footer='<footer class="shell">'+copyright_notice()+'<a href="https://light-year.space/">'+bi("返回个人门户","Return to Light-Year")+'</a><a href="/universe/">'+bi("百科目录","Atlas directory")+'</a><a href="https://light-year.space/orrery/">'+bi("太阳系轨道实验室","Orrery")+'</a><a href="#main">'+bi("回到顶部 ↑","Back to top ↑")+'</a>'+copyright_script()+'</footer>'
     return f'''<!doctype html>

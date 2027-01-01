@@ -74,6 +74,31 @@ for key,irradiance,albedo,absorption,temperature in rows:
     absorbed=float(irradiance)*(1-float(albedo))/4
     assert abs(absorbed-float(absorption))<0.051,key
     assert abs((absorbed/5.670374419e-8)**.25-float(temperature))<0.051,key
+# The seasons reference is the sole input table for the browser model.
+assert "/universe/planets/seasons/" in audits["planets"].hrefs
+assert "/universe/planets/seasons/" in audits["planets/compare"].hrefs
+season = (ROOT/"universe-src/planets-seasons.fragment").read_text()
+season_rows = re.findall(r'<tr data-season-world="(\w+)" data-tilt="([\d.]+)" data-solar-day="([\d.]+)" data-year="([\d.]+)" data-kind="(\w+)"><th.*?</th><td>([\d.]+)°</td><td>([−\d.]+)</td><td>([\d.]+)</td><td>([\d,.]+)</td><td>([\d,.]+)</td><td>([\d.]+)</td>', season)
+expected_seasons = [
+    ("mercury", .034, 1407.6, 4222.6, 88, .206, "slow"),
+    ("venus", 177.4, -5832.5, 2802, 224.7, .007, "slow"),
+    ("earth", 23.4, 23.9, 24, 365.2, .017, "rock"),
+    ("mars", 25.2, 24.6, 24.7, 687, .094, "rock"),
+    ("jupiter", 3.1, 9.9, 9.9, 4331, .049, "giant"),
+    ("saturn", 26.7, 10.7, 10.7, 10747, .052, "giant"),
+    ("uranus", 97.8, -17.2, 17.2, 30589, .047, "giant"),
+    ("neptune", 28.3, 16.1, 16.1, 59800, .010, "giant"),
+]
+assert len(season_rows)==len(expected_seasons)==8
+for row,ref in zip(season_rows,expected_seasons):
+    key,tilt,solar,year,kind,shown_tilt,spin,shown_solar,shown_year,quarter,ecc=row
+    observed=(key,float(tilt),float(spin.replace("−","-")),float(solar),float(year),float(ecc),kind)
+    assert observed==ref,(observed,ref)
+    assert float(tilt)==float(shown_tilt) and float(solar)==float(shown_solar) and float(year)==float(shown_year.replace(",",""))
+    assert abs(float(quarter.replace(",",""))-float(year)/4)<.006
+assert "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" in audits["planets/seasons"].hrefs
+assert "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html" in audits["planets/seasons"].hrefs
+assert audits["planets/seasons"].classes["season-plot"]==1 and audits["planets/seasons"].classes["season-case"]==3
 assert "/universe/settlement/water-loop/" in audits["settlement"].hrefs
 water = (ROOT/"universe-src/settlement-water-loop.fragment").read_text()
 water_rows = re.findall(r'<tr data-rate="(\d+)"><th scope="row">\d+%</th><td>([\d,.]+)</td>',water)
