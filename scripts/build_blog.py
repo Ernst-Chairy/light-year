@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import html
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 import math
@@ -343,9 +344,24 @@ def journal_mast(page):
 def observations_shell(page, *, listing=False):
     """Keep the independent research journal's existing layout and shared mast."""
     page = journal_mast(page.replace("/blog/blog.js?v=7", "/blog/blog.js?v=10").replace("/blog/observations-room.css?v=1", "/blog/observations-room.css?v=2"))
-    # Search status remains the sole real entry count; no duplicate statistic.
+    # This rain-night lives only in Observations, without altering any article source.
+    for asset in ("observations-room.css", "observations-night.js"):
+        digest = sha256((ROOT / "blog" / asset).read_bytes()).hexdigest()[:12]
+        if asset.endswith(".css"):
+            page = page.replace("/blog/observations-room.css?v=2", f"/blog/{asset}?v={digest}")
+        else:
+            page = page.replace("</head>", f'<script defer src="/blog/{asset}?v={digest}"></script></head>', 1)
+    atmosphere = '<div class="observation-sky" aria-hidden="true"><div class="observation-night-art"></div><canvas class="observation-rain"></canvas><div class="observation-reading-veil"></div></div>'
+    page = page.replace('<main id="main" class="blog-wrap">', atmosphere + '<main id="main" class="blog-wrap">', 1)
+    motion = '<button type="button" id="observation-motion" aria-pressed="false" aria-label="Pause atmosphere / 暂停背景动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>'
+    page = page.replace('<div class="journal-tools">', '<div class="journal-tools">' + motion, 1)
     if listing:
         page = re.sub(r'<div class="journal-count">.*?</div>', '', page, count=1)
+        page = page.replace('<div class="filter-grid">', '<details class="observation-filters" open><summary>' + i18n("搜索与筛选", "Search and filters") + '</summary><div class="filter-grid">', 1)
+        page = page.replace('<div class="filter-status">', '</details><div class="filter-status">', 1)
+        years = sorted({p["date"][:4] for p in POSTS if p.get("series") == "observations"}, reverse=True)
+        register = ' · '.join(years)
+        page = page.replace('<div class="journal-list">', '<div class="observation-issue"><h2>' + i18n("刊录", "Issue register") + '</h2><span>' + esc(register) + '</span></div><div class="journal-list">', 1)
     page = page.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>', 1)
     return page.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n', '', 1)
 
