@@ -696,6 +696,9 @@ with sync_playwright() as p:
                 page.locator('#cases a[href="/career/cases/margin/"]').click()
                 assert page.url.endswith('/cases/margin/') and page.locator('h1').is_visible()
                 page.goto('https://career.light-year.space/cases/')
+                page.locator('#cases a[href="/career/cases/global-e-bridge/"]').click()
+                assert page.url.endswith('/cases/global-e-bridge/') and page.locator('#bridge-form').is_visible()
+                page.goto('https://career.light-year.space/cases/')
                 page.locator('main a[href="/career/evidence/"]').click()
                 assert page.url.endswith('/evidence/') and page.locator('#count').inner_text()=='0 / 4'
                 page.locator('#checks input').first.check()
