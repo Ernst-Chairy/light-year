@@ -9,6 +9,9 @@ export const destinations = {
 const shared = /^\/(?:home|lab|css|js|fancybox|favicon\.ico)\//;
 const journalPaths = /^\/(?:20\d\d\/|archives\/|tags\/|second-page\/)/;
 const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
+// Matchday is a closed, public-only room, with two genuine native editions.
+const matchdayPages = new Set(["/matchday/","/matchday/zh/","/matchday/calendar/","/matchday/zh/calendar/","/matchday/season/","/matchday/zh/season/","/matchday/archive/","/matchday/zh/archive/"]);
+const matchdayPaths = new Set([...matchdayPages,...[...matchdayPages].map(p=>p+"index.html"),"/matchday/stadium.webp","/matchday/fixtures.json","/matchday/match-details.json","/matchday/style.css","/matchday/app.js","/matchday/records.js","/matchday/calendar.svg","/matchday/season.svg","/matchday/archive.svg"]);
 const learnOriginPaths = /^\/learn\/(?:index\.html|portal\.css|portal\.js|learn\.css|learn\.js|(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?)?$/;
 const learnCoursePaths = /^\/(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?$/;
 
@@ -219,7 +222,7 @@ function allowedPagePath(key, path) {
   if (key === "epoch") return path.startsWith("/epoch/") && epochResource(path)!==null;
   return path.startsWith(destinations[key]) ||
     (key === "journal" && (journalPaths.test(path) || path === "/atom.xml")) ||
-    (key === "explore" && explorePaths.test(path));
+    (key === "explore" && (explorePaths.test(path) || matchdayPaths.has(path)));
 }
 export function originPath(key, pathname) {
   if (!Object.hasOwn(destinations,key)) return null;
@@ -228,6 +231,7 @@ export function originPath(key, pathname) {
   if (["/zh","/zh/","/zh/index.html", destinations[key]+"zh/",destinations[key]+"zh/index.html"].includes(pathname))
     return destinations[key] + "zh/";
   if (pathname === destinations[key].slice(0,-1)) return destinations[key];
+  if (key === "explore" && matchdayPages.has(pathname + "/")) return pathname + "/";
   if (key === "career") {
     // The new subdomain is an exact public guide, never a private workbench.
     if (["/home/star.svg","/home/design.css","/home/type/cormorant.woff","/home/secondary-gateway.js","/home/exhibits.css"].includes(pathname)) return pathname;

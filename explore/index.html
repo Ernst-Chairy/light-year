@@ -9,7 +9,7 @@
 <script defer src="/lab/shared.js"></script>
 <link rel="stylesheet" href="/home/edition.css?v=1">
 <style id="explore-walk-style">
-/* The three experiences are encountered along a single loose constellation,
+/* The four experiences are encountered along a single loose constellation,
    not presented as a catalogue. Each scene can expand without numbering. */
 body[data-edition="explore"]{
   --night:#06132f;--white:#eff1f7;--paper:#e7c688;--gold:#d8b577;
@@ -56,6 +56,7 @@ body[data-edition="explore"]{
 [data-edition="explore"] .walk-scene:nth-of-type(3n){--side:1.14fr;--image-width:84%}
 [data-edition="explore"] .walk-scene[data-destination="harbor"]{--accent:#f1c7a2;--glow:#e7ae78;--title-light:#f0ca9b;--scene-ink:#ece4f4;--aura-core:#9b665d;--aura-edge:#6f54aa}
 [data-edition="explore"] .walk-scene[data-destination="postcards"]{--accent:#fff0c9;--glow:#e6c68b;--title-light:#f3e3ba;--scene-ink:#eae9f3;--aura-core:#b5a37a;--aura-edge:#8199c7}
+[data-edition="explore"] .walk-scene[data-destination="matchday"]{--accent:#c5e8ff;--glow:#9bcfff;--title-light:#d9edff;--scene-ink:#e7efff;--aura-core:#517dbb;--aura-edge:#ba985c}
 [data-edition="explore"] .walk-scene:nth-of-type(2n) .walk-visual{grid-column:3;grid-row:1;justify-self:end}
 [data-edition="explore"] .walk-scene:nth-of-type(2n) .walk-copy{grid-column:1;grid-row:1;justify-self:end;width:min(100%,410px)}
 [data-edition="explore"] .walk-visual{grid-column:1;grid-row:1;position:relative;isolation:isolate;display:block;width:var(--image-width);padding:0;min-width:0;justify-self:start}
@@ -548,6 +549,11 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="walk-visual"><img src="/lab/art/postcards.webp" width="830" height="464" alt="" decoding="async"></div>
         <span class="walk-node" aria-hidden="true"><svg><use href="#star"/></svg></span>
         <div class="walk-copy"><h2 data-en="Star mail" data-zh="星际明信片">Star mail</h2><p data-en="Write and stamp a postcard to another world." data-zh="写一张明信片，算算光要走多久。">Write and stamp a postcard to another world.</p><span class="walk-entry"><span data-en="Send a postcard" data-zh="寄出明信片">Send a postcard</span><span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="destination walk-scene" data-destination="matchday" href="https://explore.light-year.space/matchday/">
+        <div class="walk-visual"><img src="/lab/art/matchday.webp" width="1000" height="563" alt="" decoding="async" loading="lazy"></div>
+        <span class="walk-node" aria-hidden="true"><svg><use href="#star"/></svg></span>
+        <div class="walk-copy"><h2 data-en="Matchday" data-zh="球场之夜">Matchday</h2><p data-en="Follow Manchester City and United through the season, with Premier League and Champions League fixtures and match records." data-zh="循着曼城与曼联的赛季航迹，翻阅英超、欧冠的赛历与比赛档案。">Follow Manchester City and United through the season, with Premier League and Champions League fixtures and match records.</p><span class="walk-entry"><span data-en="Follow the floodlights" data-zh="循着球场灯火">Follow the floodlights</span><span aria-hidden="true">↗</span></span></div>
       </a>
     </div>
   </section>

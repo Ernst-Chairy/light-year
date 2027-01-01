@@ -1,4 +1,5 @@
 """Render only checked-out public assets, with the same URL layout as Pages."""
+import json
 import mimetypes
 import os
 from pathlib import Path
@@ -303,12 +304,12 @@ def check_explore_motion(browser):
       const list=document.querySelector('.walk-scenes'), original=[...list.querySelectorAll('.walk-scene')];
       original.forEach(item=>{const copy=item.cloneNode(true);copy.removeAttribute('href');copy.removeAttribute('data-destination');copy.setAttribute('aria-hidden','true');list.append(copy)});
     }""")
-    page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='6'")
-    assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==7
+    page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='8'")
+    assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==9
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.evaluate("""() => {const list=document.querySelector('.walk-scenes');[...list.querySelectorAll('.walk-scene')].slice(0,3).forEach(item=>{const copy=item.cloneNode(true);copy.removeAttribute('href');copy.removeAttribute('data-destination');copy.setAttribute('aria-hidden','true');list.append(copy)})}""")
-    page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='9'")
-    assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==10
+    page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='11'")
+    assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==12
     page.set_viewport_size({'width':390,'height':844})
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert page.locator('.walk-scene').last.locator('img').bounding_box()['width']<390
@@ -363,13 +364,13 @@ def check_edition(page, key, lang):
     elif key == "explore":
         assert page.locator('nav a').count()==1
         assert page.locator('footer a').count()==0
-        assert page.locator('.walk-scene').count()==3
+        assert page.locator('.walk-scene').count()==4
         assert page.locator('.walk-hero img').get_attribute('src')=='/home/art/light-year.webp'
-        assert page.locator('.walk-scene').evaluate_all("els=>els.map(e=>e.dataset.destination)")==['orrery','harbor','postcards']
-        assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>e.href===`https://explore.light-year.space/${e.dataset.destination}/`)")
+        assert page.locator('.walk-scene').evaluate_all("els=>els.map(e=>e.dataset.destination)")==['orrery','harbor','postcards','matchday']
+        assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>e.href===`https://explore.light-year.space/${e.dataset.destination}/${e.dataset.destination==='matchday'&&document.documentElement.lang==='zh-Hans'?'zh/':''}`)")
         assert page.locator('#explore-walk-style').count()==1 and page.locator('#explore-walk-script').count()==1
-        page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='3'")
-        assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==4
+        page.wait_for_function("document.querySelector('.walk-scenes').dataset.trailNodes==='4'")
+        assert page.locator('.walk-trail path').get_attribute('d').count(' C ')==5
     else:
         assert page.locator("nav a").count() == 7
         for room in ("learn", "career"):
@@ -423,7 +424,7 @@ def check_edition(page, key, lang):
             assert page.locator('.walk-title h1').evaluate("e=>getComputedStyle(e).color")=='rgb(231, 198, 136)'
             assert page.locator('.walk-scene img').evaluate_all("els=>els.every(e=>e.naturalWidth>0 && Math.abs(e.getBoundingClientRect().width/e.getBoundingClientRect().height-e.naturalWidth/e.naturalHeight)<.03)")
             assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
-            assert page.locator('.walk-copy h2').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(220, 234, 255)','rgb(240, 202, 155)','rgb(243, 227, 186)']
+            assert page.locator('.walk-copy h2').evaluate_all("els=>els.map(e=>getComputedStyle(e).color)")==['rgb(220, 234, 255)','rgb(240, 202, 155)','rgb(243, 227, 186)','rgb(217, 237, 255)']
             assert page.locator('.walk-scene').evaluate_all("els=>els.every(e=>getComputedStyle(e,'::before').backgroundImage.includes('radial-gradient') && getComputedStyle(e,'::before').display==='block' && getComputedStyle(e,'::before').maskImage.includes('linear-gradient'))")
             assert page.locator('.walk-node svg').evaluate_all("els=>els.every(e=>e.getBoundingClientRect().width>=18)")
 
@@ -494,6 +495,34 @@ def check_edition(page, key, lang):
     print("Passed", url, flush=True)
 
 
+def check_matchday(browser):
+    """Real native Matchday entrance, standalone sections and data routes."""
+    expected=len(json.loads((ROOT/"matchday/fixtures.json").read_text())["matches"])
+    for width in (390,820,1440):
+        for lang in ("","zh/"):
+            page=browser.new_page(viewport={"width":width,"height":844},locale="zh-CN",reduced_motion="reduce")
+            page.route("**/*",serve)
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.goto("https://explore.light-year.space/"+lang,wait_until="domcontentloaded")
+            destination=page.locator('.walk-scene[data-destination="matchday"]')
+            assert destination.count()==1
+            destination.click()
+            root="https://explore.light-year.space/matchday/"+lang
+            page.wait_for_url(root)
+            assert page.locator("h1").inner_text()==("球场之夜" if lang else "Matchday")
+            for room in ("","calendar/","season/","archive/"):
+                if room:page.goto(root+room,wait_until="domcontentloaded")
+                assert page.locator("html").get_attribute("lang")==("zh-Hans" if lang else "en")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,room)
+                assert page.evaluate("window.MATCHDAY_DATA.matches.length")==expected
+                assert page.locator('h1').is_visible()
+                assert page.locator("#language").is_visible()
+            assert not errors,errors
+            page.close()
+    print("Matchday native homepage, calendar, season and archive via Explore in six responsive views.",flush=True)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True, parents=True)
     with sync_playwright() as pw:
@@ -507,13 +536,15 @@ if __name__ == "__main__":
         scope=os.getenv("PORTAL_SCOPE")
         about_only=scope=="about"
         journal_only=scope=="journal"
-        for key in (("about",) if about_only else ("www",) if journal_only else ("www", "projects", "explore", "about")):
+        explore_only=scope=="explore"
+        for key in (("about",) if about_only else ("www",) if journal_only else ("explore",) if explore_only else ("www", "projects", "explore", "about")):
             for lang in ("", "zh/"):
                 check_edition(page, key, lang)
-        if not about_only:
+        if not about_only and not explore_only:
             check_motion(browser)
         if not about_only and not journal_only:
-            check_project_motion(browser)
+            if not explore_only:check_project_motion(browser)
             check_explore_motion(browser)
+            check_matchday(browser)
         browser.close()
         assert not errors, errors
