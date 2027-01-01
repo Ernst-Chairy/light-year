@@ -203,14 +203,15 @@ function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle'
     // The mast's actual lettering and icons do not occupy its blank bottom
     // padding. Avoid creating a clip layer merely because an unrelated
     // line-height box grazes that padding (which can change text shadows).
-    let inkBottom=0;
+    const inkBoxes=[];
     for(const el of mast.querySelectorAll('.brand img,.brand span,#navigation a,.headtools svg,#language-label')){
       const r=el.getBoundingClientRect();
       if(r.height<=0||r.width<=0)continue;
-      if(el.matches('img,svg'))inkBottom=Math.max(inkBottom,r.bottom);
-      else{range.selectNodeContents(el);for(const box of range.getClientRects())inkBottom=Math.max(inkBottom,box.bottom);}
+      if(el.matches('img,svg'))inkBoxes.push(r);
+      else{range.selectNodeContents(el);for(const box of range.getClientRects())if(box.width>0&&box.height>0)inkBoxes.push(box);}
     }
-    const inkEdge=Math.min(boundary,inkBottom+3);
+    const inkEdge=Math.min(boundary,Math.max(0,...inkBoxes.map(box=>box.bottom))+3);
+    const competes=box=>inkBoxes.some(ink=>box.left<ink.right+6&&box.right>ink.left-6&&box.top<ink.bottom+3&&box.bottom>ink.top-3);
     function visit(el,knownRect){
       const r=knownRect||el.getBoundingClientRect();
       if(r.height<=0||r.bottom<=0||r.top>=boundary)return;
@@ -221,11 +222,18 @@ function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle'
       // be clipped without introducing a continuous full-width seam.
       const graphic=el.matches('img,svg,input,select,textarea,progress,meter,video,canvas,i.dot');
       const text=[...el.childNodes].filter(node=>node.nodeType===3&&node.textContent.trim());
+      // Fully withdrawn atoms with ample shadow clearance can leave the mast
+      // clean as before. At the reading boundary itself, make a new clip
+      // layer only for an actual two-dimensional ink collision. A wrapped
+      // fixture name in the horizontal gap after Archive is not competing
+      // with navigation; clipping it can rerasterize its lower text shadow.
+      const entirelyWithin=r.bottom<=boundary-32;
+      const crosses=box=>box.bottom>0&&box.top<inkEdge&&(entirelyWithin||competes(box));
       const textCrosses=text.some(node=>{
         range.selectNodeContents(node);
-        return [...range.getClientRects()].some(box=>box.bottom>0&&box.top<inkEdge);
+        return [...range.getClientRects()].some(crosses);
       });
-      if((graphic&&r.top<inkEdge)||textCrosses){
+      if((graphic&&crosses(r))||textCrosses){
         const focused=protectFocus&&el.contains(active),overlay=(modal&&el.contains(modal))||(popover&&el.contains(popover));
         if(!focused&&!overlay)next.set(el,Math.max(0,boundary-r.top));
         return;
