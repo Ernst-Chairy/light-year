@@ -418,6 +418,11 @@
       "pathway": "domestic",
       "evidence_sha256": "83520bd7ca7de27e110553925e8d728f2e879096238004654d3934fed6ec5760",
       "decision_zh": "深圳市场类正式校招，GTM规划、分析、研发及销售支持；单岗未明确面向任何海外地区、国际业务或派驻安排，公司国际化背景不构成外派证据。"
+    },
+    "anker-global-channel-business-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "ec45fa565666fdae08a4d27705b30f0e1218e7b4d207950244a966cf9626ed75",
+      "decision_zh": "深圳境内正式校招，明确对接海外区域销售、渠道经营与KA项目；专属商业化跨域轮岗不等于国外派驻，单岗未披露出差、境外任职或长期派驻承诺。"
     }
   }
 }
