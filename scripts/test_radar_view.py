@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import base64, mimetypes, re, html, json
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/radar-views"); OUT.mkdir(exist_ok=True)
 HOST="https://career.light-year.space"
@@ -19,6 +19,90 @@ def route(r):
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+def verify_workbench(page, lang, width, expected, ctx):
+    # The public records remain the source of a private local decision workspace.
+    requests=[];page.on("request",lambda r:requests.append((r.method,r.url,r.post_data)))
+    keys=list(k for k,j in expected.items() if j["status"]=="open")[:5]
+    assert len(keys)==5
+    page.locator("#job-state").select_option("all")
+    for key in keys[:4]:
+        page.locator(f"#{key} .compare-job").click()
+    page.locator(f"#{keys[4]} .compare-job").click()
+    assert page.locator(f"#{keys[4]} .compare-job").get_attribute("aria-pressed")=="false"
+    assert ("four" if lang=="en" else "4") in page.locator(".radar-desk-feedback").inner_text()
+    page.locator(f"#{keys[0]} .save-job").click()
+    page.locator(f"#{keys[1]} .save-job").click()
+    page.locator(f"#{keys[0]} .view-job-compare").click()
+    assert page.locator(".desk-compare-table thead th").count()==5
+    assert page.locator(".desk-compare-table tbody tr").count()==9
+    for col,key in enumerate(keys[:4]):
+        j=expected[key];i=1 if lang=="en" else 0
+        assert j["title"][i] in page.locator(".desk-compare-table").inner_text()
+        assert j["location"][i] in page.locator(".desk-compare-table").inner_text()
+        assert page.locator(".desk-compare-table tbody tr:last-child td").nth(col).locator("a").evaluate_all("els=>els.map(a=>a.getAttribute('href'))")==[j["url"],j["evidence"]]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    if width<=820:
+        wrap=page.locator(".desk-compare-scroll")
+        assert wrap.evaluate("e=>e.scrollWidth>e.clientWidth")
+        wrap.evaluate("e=>e.scrollLeft=100")
+        assert wrap.evaluate("e=>e.scrollLeft")>0
+        wrap.evaluate("e=>e.scrollLeft=0")
+    page.locator("#radar-desk").evaluate("e=>window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-document.querySelector('#career-poetic-mast').getBoundingClientRect().height-12),behavior:'instant'})")
+    assert page.locator("#radar-desk").bounding_box()["y"]>=page.locator("#career-poetic-mast").bounding_box()["height"]+8
+    page.screenshot(path=str(OUT/f"workbench-compare-{lang}-{width}.png"))
+    page.locator("#show-saved").click()
+    row=page.locator(f'.desk-saved-row[data-job="{keys[0]}"]')
+    row.locator(".desk-stage").select_option("interview")
+    row.locator(".desk-note").fill("Synthetic test: confirm rotation <script>literal</script>")
+    assert page.locator(".desk-saved-row").count()==2
+    page.locator("#job-personal").select_option("interview")
+    assert page.locator(".job-card:not([hidden])").count()==1
+    assert page.locator(f"#{keys[0]}").is_visible()
+    page.locator("#reset-jobs").click()
+    assert page.locator("#job-personal").input_value()=="all"
+    assert page.locator("#job-deadline-window").input_value()=="all"
+    page.locator("#job-state").select_option("all")
+    page.locator("#job-deadline-window").select_option("unknown")
+    assert page.locator(".job-card:not([hidden])").evaluate_all("es=>es.every(e=>!e.dataset.deadline)")
+    page.locator("#reset-jobs").click()
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#show-saved").wait_for()
+    page.locator("#show-saved").click()
+    row=page.locator(f'.desk-saved-row[data-job="{keys[0]}"]')
+    assert row.locator(".desk-stage").input_value()=="interview"
+    assert row.locator(".desk-note").input_value()=="Synthetic test: confirm rotation <script>literal</script>"
+    page.locator("#radar-desk").evaluate("e=>window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-document.querySelector('#career-poetic-mast').getBoundingClientRect().height-12),behavior:'instant'})")
+    assert page.locator("#radar-desk").bounding_box()["y"]>=page.locator("#career-poetic-mast").bounding_box()["height"]+8
+    page.screenshot(path=str(OUT/f"workbench-saved-{lang}-{width}.png"))
+    with page.expect_download() as dl:
+        page.locator("#desk-export").click()
+    backup=json.loads(Path(dl.value.path()).read_text())
+    assert backup["version"]==1 and len(backup["entries"])==2 and backup["compare"]==keys[:4]
+    backup["entries"][keys[0]]["note"]="do not overwrite"
+    backup["entries"][keys[2]]={"stage":"ready","note":"local import"}
+    page.locator("#desk-backup-file").set_input_files({"name":"test.json","mimeType":"application/json","buffer":json.dumps(backup).encode()})
+    expect(page.locator(".desk-saved-row")).to_have_count(3)
+    assert row.locator(".desk-note").input_value()=="Synthetic test: confirm rotation <script>literal</script>"
+    assert page.locator(f'.desk-saved-row[data-job="{keys[2]}"] .desk-note').input_value()=="local import"
+    page.locator("#desk-backup-file").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"version":9}'})
+    expect(page.locator(".radar-desk-feedback")).to_contain_text("Invalid backup" if lang=="en" else "无效备份")
+    assert page.locator(".desk-saved-row").count()==3
+    page.locator("#language").click()
+    page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+    assert row.locator(".desk-note").input_value()=="Synthetic test: confirm rotation <script>literal</script>"
+    assert page.locator(f"#{keys[0]} .save-job").get_attribute("aria-pressed")=="true"
+    page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    # Same-browser reload and language switching don't mutate public data.
+    assert page.locator(".job-card").count()==len(expected)
+    # A separately opened browser context cannot see this workspace.
+    assert page.evaluate("JSON.parse(localStorage.getItem('light-year.career.radar.local.v1')).entries") is not None
+    assert all(method=="GET" and not payload and "Synthetic%20test" not in url and "confirm%20rotation" not in url for method,url,payload in requests),requests
+    page.evaluate("localStorage.removeItem('light-year.career.radar.local.v1')")
+    page.reload(wait_until="domcontentloaded");page.locator("#show-saved").wait_for()
+    assert page.locator(".save-job[aria-pressed=true]").count()==0
+    print(f"Local Career workspace: {lang} {width}px, 4-role comparison, 5th blocked, per-role progress, filters, reload, backup merge/error, bilingual state",flush=True)
+
 def run():
     jobs=json.loads((ROOT/"career-src/jobs.json").read_text(encoding="utf-8"))
     expected={j["id"]:j for j in jobs}
@@ -177,6 +261,8 @@ def run():
                         assert page.locator("#job-order").input_value()=="deadline"
                         assert page.locator("#job-search").evaluate("e=>document.activeElement===e")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        if width in (390,1440):
+                            verify_workbench(page,lang,width,expected,ctx)
                         if width==390:
                             page.locator("#language").click()
                             page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))

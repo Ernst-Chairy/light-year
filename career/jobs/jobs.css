@@ -351,3 +351,49 @@ body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-refle
  body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-beam{animation-duration:8.8s}
  body[data-section="career"][data-career-room="radar"].voyage-ready .voyage-reflection{animation-duration:6.7s}
 }
+
+/* Local-only Radar workspace: a quiet register, not a second career platform. */
+.radar-desk{border-block:1px solid #a1c0c45a;background:linear-gradient(115deg,#173046a6,#172d4a7a);padding:14px 17px;margin:13px 0 0;min-width:0}
+.radar-desk-top{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+.radar-desk-top h2{font:500 1.14rem/1.4 var(--radar-serif);color:var(--radar-paper);margin:0}
+.radar-desk-summary{font-size:.82rem!important;color:#afd1cd;margin:0;font-variant-numeric:tabular-nums}
+.radar-desk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.radar-desk-button{font:500 .83rem/1.3 var(--body);min-height:44px;border:1px solid #9ebfb966;border-radius:3px;background:#18334b;color:#d6e9e3;padding:6px 10px;cursor:pointer;text-align:center}
+.radar-desk-button:is([aria-pressed=true],[aria-expanded=true]){border-color:#c0dfcf;background:#c3d9cb;color:#14283b}
+.radar-desk-button:hover{border-color:#b5e0d8}
+.radar-desk-button:focus-visible,.desk-compare-scroll:focus-visible,.radar-extra-filters select:focus-visible{outline:2px solid #e9ddae;outline-offset:3px}
+.radar-desk-privacy,.radar-desk-feedback,.desk-panel-caption,.desk-scroll-hint{font-size:.77rem;color:#c3cfde!important;line-height:1.65;margin:7px 0 0!important;max-width:100%!important}
+.radar-desk-feedback{color:#dfd2ae!important}
+.radar-desk-feedback:empty{display:none}
+.radar-desk-body[hidden]{display:none}
+.radar-desk-body{border-top:1px solid #a1c0c45a;padding-top:12px;margin-top:12px;min-width:0}
+.desk-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.desk-panel-heading h3{font:500 1.04rem/1.5 var(--radar-serif);margin:0;color:var(--radar-paper)}
+.desk-panel-empty{font-size:.91rem;color:#b9d8d1;padding:12px 0}
+.desk-saved-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #8cafb44d;min-width:0}
+.desk-saved-info h4{font:500 1.07rem/1.4 var(--radar-serif);margin:0;color:var(--radar-paper)}
+.desk-availability,.desk-loc{font-size:.81rem!important;margin:.35rem 0!important;color:#c5dbe0}
+.desk-saved-links,.desk-backup{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.radar-desk-link{display:inline-flex;align-items:center;color:#d0e9da;text-underline-offset:.2em;min-height:36px;font-size:.82rem;overflow-wrap:anywhere}
+.desk-saved-fields{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr);gap:8px;align-items:start}
+.desk-saved-fields label,.radar-extra-filters label{display:grid;gap:4px;min-width:0;color:#c0d3df;font-size:.79rem}
+.desk-saved-fields select,.desk-saved-fields textarea,.radar-extra-filters select{width:100%;min-width:0;min-height:44px;font:inherit;resize:vertical;background:#0c2237;border:1px solid #84aab365;color:#e1e9f1;border-radius:3px;padding:7px}
+.desk-saved-fields button{grid-column:1/-1;justify-self:start}
+.desk-backup small,.desk-source-links small{font-size:.74rem;color:#b7c9d5}
+.desk-compare-scroll{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin-top:8px;scrollbar-color:#759e9a #15304b}
+.desk-compare-table{width:100%;min-width:calc(125px + var(--columns)*200px);border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.83rem;line-height:1.55}
+.desk-compare-table :is(th,td){white-space:normal;overflow-wrap:anywhere;vertical-align:top;text-align:start;border-bottom:1px solid #739baa55;border-right:1px solid #739baa33;padding:10px 12px;background:#10243ad0}
+.desk-compare-table th:first-child{position:sticky;left:0;width:125px;z-index:1;background:#1a3447;color:#c0d9d7;font-weight:600}
+.desk-compare-table thead th{background:#1a3447;color:#e0e8df;font-weight:500}
+.desk-compare-table thead p{margin:0 0 8px}
+.desk-source-links{display:flex;flex-direction:column;gap:2px}
+.radar-extra-filters{display:flex;align-items:end;gap:10px;margin:10px 0;flex-wrap:wrap}
+.radar-extra-filters label{flex:0 1 200px}
+body[data-section="career"][data-career-room="radar"] .job-card .radar-card-tools{grid-area:auto;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;border-top:1px solid #a0bdca2a;padding-top:6px;margin-top:4px}
+body[data-section="career"][data-career-room="radar"] .job-card{scroll-margin-top:calc(var(--voyage-bar,82px) + 88px)}
+.local-job-stage{font-size:.8rem;color:#b8d9c5}
+@media(max-width:760px){.radar-desk{padding:10px 11px}.radar-desk-actions{margin-left:0;width:100%}.radar-desk-actions button{flex:1;min-width:0}.desk-saved-row,.desk-saved-fields{grid-template-columns:1fr}.radar-extra-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.desk-compare-table{min-width:calc(104px + var(--columns)*210px)}.desk-compare-table th:first-child{width:104px}.desk-compare-table :is(th,td){padding:8px}.radar-desk-top{gap:5px 10px}}
+
+body[data-section="career"] .radar-desk{scroll-margin-top:calc(var(--voyage-bar,82px) + 12px)!important}
+.radar-card-feedback{color:#ead7ab;font-size:.8rem}
+.radar-card-tools .view-job-compare[hidden]{display:none}
