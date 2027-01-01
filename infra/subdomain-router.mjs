@@ -142,8 +142,8 @@ function pmPath(pathname){
   return pmPages.has(page)?page:null;
 }
 // Exact SQL lesson pages and local, synthetic practice downloads.
-const sqlPages=new Set(["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/"]);
-const sqlAssets=new Set(["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py"]);
+const sqlPages=new Set(["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/","/sql/quarterly/"]);
+const sqlAssets=new Set(["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py","/sql/files/quarterly.sql","/sql/files/quarterly-answers.sql","/sql/files/quarterly-brief.md"]);
 function sqlPath(pathname){
   const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
   if(sqlAssets.has(publicPath))return publicPath;

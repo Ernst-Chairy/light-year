@@ -133,6 +133,14 @@ jobs:
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0
             fi
+            # The fourth SQL room uses the existing Learn catalogue/reading
+            # shelf and exact public route. Dedicated SQL viewport checks run
+            # all original and new lessons; Static verifies the full router.
+            sql_changed="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+            if printf '%s\n' "$sql_changed" | grep -qE '^learn/sql/quarterly/index\.html$' && ! printf '%s\n' "$sql_changed" | grep -qvE '^(ARCHITECTURE\.md|home/learn-reading\.js|infra/subdomain-router(\.test)?\.mjs|learn/(index\.html|zh/index\.html|sql/(index\.html|(basics|joins|analysis|quarterly)/index\.html|files/(run_sql\.py|quarterly\.sql|quarterly-answers\.sql|quarterly-brief\.md)))|sql-src/(README\.md|run_sql\.py|quarterly\.py)|scripts/(build_sql|test_sql_runner|test_sql_view|test_learn_layout)\.py|\.github/workflows/portal-preview\.yml)$'; then
+              MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
+              exit 0
+            fi
             if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css|(non-life|english|japanese|excel)/course\.js|career-roadmap/(roadmap\.js|roadmap\.css|index\.html|week-[1-4]/index\.html))$|home/(learn-reading\.js|learn-sky\.(js|css)|art/library-(night|nebula)\.webp)$|roadmap-src/learning-appendix\.html$|scripts/(test_museum_gateways|test_secondary_gateways|test_career_roadmap_browser|test_roadmap_view|build_career_roadmap|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0

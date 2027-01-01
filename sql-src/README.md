@@ -4,3 +4,7 @@ The course uses SQLite 3.25+ queries, the same four fictional tables from pm-src
 - queries.py contains executable examples, independently expected rows, and bilingual explanations.
 - run_sql.py is a local Python standard-library practice shell. It initializes the bundled synthetic schema in memory, thereafter restricts to read-only queries. No network, accounts or persistent personal records.
 - scripts/build_sql.py generates the schema, queries and pages, runs each answer in SQLite, checks against PM amounts and tests the independent answers; --check enforces deterministic bytes.
+
+## Fourth lesson: actual quarterly reporting
+- quarterly.py reads the existing public career/cases/business-performance/company-quarter.csv (19 actual Global-e quarters, USD thousands) and retains each observation’s report URL/period/comparative flag. It constructs a separate seed and six original queries, independently verifies every expected row with Decimal, and generates a short bilingual management brief. A temporary filter of 2025Q2 demonstrates the LAG pitfall; the underlying source has no missing quarter.
+- The existing run_sql.py default remains rollout.sql; `python run_sql.py quarterly` selects only quarterly.sql. Both fixed datasets are loaded into a new in-memory database and afterward restricted to read-only queries. No invented transactions, investment advice, or personal records.
