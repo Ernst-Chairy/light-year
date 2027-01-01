@@ -17,39 +17,35 @@ body[data-edition="about"]::before {
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
   background:#06132f;
 }
-/* The moonlit island remains a sharp fixed portrait. A masked view of the same sharply rendered source extends its starfield
-   across wider desks, avoiding duplicated moon or tree landmarks. */
+/* Each orientation has its own original painting. No stretched or mirrored
+   extensions: a single sharp, proportionate image fills the fixed viewport. */
 .about-nightscape {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#06132f;}
-.about-deep-sky {
-  position:absolute;inset:-14px;
-  background:url("/about/moonlit-island.webp?v=501c3c5b4faa") left top/max(100vw,calc(100svh * .667)) auto no-repeat;
-  mask-image:linear-gradient(90deg,#000 0%,#000 40%,#000d 51%,transparent 76%);
-}
+.about-nightscape picture {display:contents}
 .about-nightscape img {
-  display:block;position:absolute;right:-12px;top:-12px;width:auto;height:calc(100svh + 24px);max-width:none;
-  transform:translate3d(var(--art-x,0px),0,0);transform-origin:80% 50%;
-  mask-image:linear-gradient(90deg,transparent 0%,#000b 16%,#000 30%);
+  display:block;position:absolute;right:-12px;top:50%;height:auto;max-width:none;
+  width:max(calc(100vw + 24px),calc((100svh + 24px) * .666667));
+  transform:translate3d(var(--art-x,0px),-50%,0);transform-origin:80% 50%;
   will-change:transform;animation:about-sky-drift 12s ease-in-out infinite alternate;
+}
+@media(orientation:landscape){
+  .about-nightscape img {width:max(calc(100vw + 24px),calc((100svh + 24px) * 1.776833));}
 }
 .about-nightscape canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;}
 #about-island-motion {z-index:1}
 #night-atmosphere {z-index:3}
 .about-nightscape::after {
   content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,#06132f1c,#06132f0a 53%,#06132f20),
-    linear-gradient(180deg,#04112f0d 0%,#05132f0a 42%,#07163044 100%);
+  background:linear-gradient(90deg,#06132f24,#06132f11 54%,#06132f0a),linear-gradient(180deg,#04112f08,#05132f10 42%,#07163042);
 }
 .about-nightscape::before {
   content:"";position:absolute;inset:-3%;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse at 92% 20%,#f7d7aa28,transparent 32%),radial-gradient(ellipse at 12% 76%,#829bed24,transparent 36%);
+  background:radial-gradient(ellipse at 88% 17%,#f7d7aa24,transparent 32%),radial-gradient(ellipse at 12% 76%,#829bed24,transparent 36%);
   mix-blend-mode:screen;animation:about-nebula-light 6.4s ease-in-out infinite alternate;
 }
 @keyframes about-sky-drift {from{translate:-2px -3px;scale:1.002}to{translate:5px 3px;scale:1.017}}
 @keyframes about-nebula-light {0%{opacity:.22;transform:translate3d(-2%,-2%,0)}100%{opacity:.85;transform:translate3d(2%,2%,0)}}
 .about-nightscape[data-motion="paused"] img,.about-nightscape[data-motion="paused"]::before {animation-play-state:paused;will-change:auto;}
-@media(max-width:760px){
-  .about-deep-sky {display:none}
-  .about-nightscape img {right:-10px;mask-image:none}
+@media(orientation:portrait){
   .about-nightscape::after {background:linear-gradient(90deg,#06132f74,#06132f30 65%,#06132f22),linear-gradient(180deg,#06132f05,#07163026 45%,#07163064)}
 }
 @media(prefers-reduced-motion:reduce){.about-nightscape img,.about-nightscape::before{animation:none;will-change:auto;}}
@@ -397,7 +393,7 @@ body[data-edition="about"] .blog-footer { background:#071529b0; }
    Licensed running script and chancery hand; body/reading fonts are untouched. */
 @font-face {
   font-family:"LY Running Script";
-  src:url("/about/navigation-running.woff?v=482bf7608f47") format("woff");
+  src:url("/about/navigation-running.woff?v=b58d9f91bb90") format("woff");
   font-weight:400;font-style:normal;font-display:swap;
 }
 @font-face {
@@ -480,3 +476,38 @@ html:lang(zh) body[data-edition="about"] .about-career h2 {font-size:clamp(1.8re
  html:lang(zh) body[data-edition="about"] #about-title {font-size:clamp(2.15rem,8.7vw,3.25rem);}
  html:lang(zh) body[data-edition="about"] .about-copy h2 {font-size:clamp(1.85rem,7.2vw,2.45rem);}
 }
+
+/* A poet's own two short lines and the folio labels, not the long prose. */
+body[data-edition="about"] .about-cover blockquote {
+ font:700 clamp(2.1rem,3.4vw,3.25rem)/1.14 "LY Chancery",var(--about-serif);
+ letter-spacing:.01em;max-width:24ch;text-wrap:balance;font-synthesis:none;
+}
+body[data-edition="about"] .about-world>p:not(.eyebrow){
+ font:700 clamp(1.85rem,2.7vw,2.6rem)/1.28 "LY Chancery",var(--about-serif);
+ font-synthesis:none;letter-spacing:.01em;
+}
+body[data-edition="about"] :is(.about-intro,.about-copy)>.eyebrow{
+ font:700 clamp(1.1rem,1.5vw,1.35rem)/1.2 "LY Chancery",var(--about-serif);letter-spacing:.07em;
+}
+html:lang(zh) body[data-edition="about"] .about-cover blockquote{
+ font:400 clamp(1.55rem,2.5vw,2.3rem)/1.56 "LY Running Script",var(--about-cn);
+ letter-spacing:.03em;max-width:none;
+}
+html:lang(zh) body[data-edition="about"] .about-world>p:not(.eyebrow){
+ font:400 clamp(1.45rem,2.3vw,2rem)/1.55 "LY Running Script",var(--about-cn);letter-spacing:.025em;
+}
+html:lang(zh) body[data-edition="about"] :is(.about-intro,.about-copy)>.eyebrow{
+ font:400 clamp(1.12rem,1.55vw,1.42rem)/1.4 "LY Running Script",var(--about-cn);letter-spacing:.04em;
+}
+body[data-edition="about"] .blog-header.scrolled:not(.menu-open){
+ background:transparent;
+ border:0;box-shadow:none;backdrop-filter:none;
+}
+@media(max-width:760px){
+ body[data-edition="about"] .about-cover blockquote {font-size:clamp(1.85rem,7.2vw,2.35rem);max-width:none;}
+ html:lang(zh) body[data-edition="about"] .about-cover blockquote {font-size:clamp(1.46rem,6.1vw,1.9rem);max-width:none;}
+}
+
+body[data-edition="about"] .about-cover blockquote>span {display:block;text-wrap:pretty;}
+body[data-edition="about"] .about-world>p:not(.eyebrow){text-shadow:0 1px 3px #04112e,0 2px 9px #04102f,0 0 16px #06132f;}
+.about-motion-control {text-shadow:0 1px 3px #061125,0 1px 10px #061125;}

@@ -34,30 +34,41 @@
   }));
   function drawIsland(){
     if(!ic||!iready||!iw||!ih)return;
-    const t=itime,rect=painting.getBoundingClientRect(),scale=rect.width/1024;
+    const t=itime,rect=painting.getBoundingClientRect(),wide=painting.naturalWidth===1672,scale=rect.width/painting.naturalWidth;
     ic.setTransform(idpr,0,0,idpr,0,0);ic.clearRect(0,0,iw,ih);
     ic.save();ic.translate(rect.left,rect.top);ic.scale(scale,scale);
-    // Actual painted cloud bands below the suspended island; the tree,
-    // mountain silhouettes and island stone are never distorted.
-    ic.save();ic.beginPath();ic.rect(270,1370,754,166);ic.clip();
-    for(let y=1370;y<1536;y+=4){
-      const depth=(y-1370)/166,dx=Math.sin(t*.78+y*.032)*(2+5*depth)+Math.sin(t*1.28+y*.09)*2;
-      const dy=Math.sin(t*.68+y*.04)*(1.1+depth*1.4);
-      ic.globalAlpha=Math.min(.76,(y-1370)/38);
-      ic.drawImage(painting,270,Math.min(1532,Math.max(1370,y+dy)),754,4,270+dx,y,754,4.4);
+    // Resample only clouds in each original composition. Never distort its
+    // mountains, island, moon or tree; positions are in native source pixels.
+    function clouds(x,y,w,h){
+      ic.save();ic.beginPath();ic.rect(x,y,w,h);ic.clip();
+      for(let line=y;line<y+h;line+=4){
+        const depth=(line-y)/h,dx=Math.sin(t*.78+line*.032)*(2+5*depth)+Math.sin(t*1.28+line*.09)*2;
+        const dy=Math.sin(t*.68+line*.04)*(1.1+depth*1.4);
+        ic.globalAlpha=Math.min(.76,(line-y)/38);
+        ic.drawImage(painting,x,Math.min(y+h-4,Math.max(y,line+dy)),w,4,x+dx,line,w,4.4);
+      }
+      ic.restore();
     }
-    ic.restore();
-    // Moon, crown and cloud light are registered to their real painted locations.
-    lamp(868,265,130,132,.09+.24*(.5+.5*Math.sin(t*.82+.5)),'255,229,163');
-    lamp(744,605,190,143,.045+.15*(.5+.5*Math.sin(t*.91+2.2)),'255,211,131');
-    lamp(740,1428,360,82,.05+.17*(.5+.5*Math.sin(t*.72+4.1)),'181,204,255');
-    lamp(471,1205,215,110,.04+.10*(.5+.5*Math.sin(t*1.03+1)),'240,195,155');
+    if(wide){
+      clouds(0,680,1040,261);
+      clouds(1525,700,147,241);
+      lamp(1434,130,140,140,.09+.24*(.5+.5*Math.sin(t*.82+.5)),'255,229,163');
+      lamp(1314,405,227,162,.045+.15*(.5+.5*Math.sin(t*.91+2.2)),'255,211,131');
+      lamp(520,837,415,92,.05+.17*(.5+.5*Math.sin(t*.72+4.1)),'181,204,255');
+      lamp(950,854,205,100,.04+.10*(.5+.5*Math.sin(t*1.03+1)),'240,195,155');
+    }else{
+      clouds(270,1370,754,166);
+      lamp(868,265,130,132,.09+.24*(.5+.5*Math.sin(t*.82+.5)),'255,229,163');
+      lamp(744,605,190,143,.045+.15*(.5+.5*Math.sin(t*.91+2.2)),'255,211,131');
+      lamp(740,1428,360,82,.05+.17*(.5+.5*Math.sin(t*.72+4.1)),'181,204,255');
+      lamp(471,1205,215,110,.04+.10*(.5+.5*Math.sin(t*1.03+1)),'240,195,155');
+    }
     // A few slowly falling luminous leaves begin within the actual tree crown.
     // They wander in the same light and fade as they pass into the sky.
     for(const l of leaves){
       const progress=(t/l.span+l.phase)%1,alpha=Math.sin(Math.PI*progress)*.78;
-      const x=l.x-l.drift*progress+17*Math.sin(progress*7.6+l.phase*15);
-      const y=l.y+l.fall*progress+9*Math.sin(progress*10+l.phase*17);
+      const x=(wide?l.x+570:l.x)-l.drift*progress+17*Math.sin(progress*7.6+l.phase*15);
+      const y=(wide?l.y-205:l.y)+l.fall*progress+9*Math.sin(progress*10+l.phase*17);
       const r=l.r*(.75+.25*Math.sin(progress*8+l.phase));
       lamp(x,y,r*3,r*3,alpha*.38,'255,210,127');
       ic.save();ic.translate(x,y);ic.rotate(.65+progress*3.1+l.phase*8);
@@ -90,5 +101,16 @@
   document.addEventListener('visibilitychange',syncIsland);
   window.addEventListener('resize',()=>{schedule();resizeIsland()},{passive:true});
   document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused&&!reduced.matches){artPointer=(e.clientX/Math.max(1,innerWidth)-.5)*9;schedule()}},{passive:true});
-  painting.decode().then(()=>{iready=true;resizeIsland();host.dataset.ready='true';button.hidden=false;sync()}).catch(()=>{button.hidden=false;sync()});
+  let artworkGeneration=0;
+  function updateArtwork(){
+    const generation=++artworkGeneration;
+    painting.decode().then(()=>{
+      if(generation!==artworkGeneration)return;
+      iready=true;host.dataset.artwork=painting.naturalWidth===1672?'landscape':'portrait';resizeIsland();host.dataset.ready='true';button.hidden=false;sync();
+    }).catch(()=>{if(generation===artworkGeneration){button.hidden=false;sync()}});
+  }
+  // picture source changes when a tablet rotates; use its actual decoded
+  // dimensions and re-register all foreground effects to that composition.
+  painting.addEventListener('load',updateArtwork);
+  updateArtwork();
   schedule();

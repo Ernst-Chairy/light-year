@@ -337,17 +337,20 @@ def check_explore_motion(browser):
 def check_about_motion(browser):
     page = browser.new_page(locale="en-US", reduced_motion="no-preference")
     page.route("**/*", serve)
-    for width,height in ((1440,900),(390,844)):
+    for width,height in ((1440,900),(1280,800),(1024,768),(390,844)):
         page.set_viewport_size({"width":width,"height":height})
         page.goto("https://www.light-year.space/about/")
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         bg=page.locator(".about-nightscape")
+        assert bg.get_attribute("data-artwork")==("landscape" if width>height else "portrait")
+        assert page.locator(".about-nightscape img").evaluate("i=>Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height-i.naturalWidth/i.naturalHeight)<.02")
         canvas=page.locator("#night-atmosphere")
         island=page.locator("#about-island-motion")
         before=bg.bounding_box()
         page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
         assert page.locator(".about-portrait").evaluate("e=>e.getBoundingClientRect().bottom<0")
         assert bg.bounding_box()==before
+        assert page.locator(".blog-header").evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)' && getComputedStyle(e).backgroundImage==='none' && getComputedStyle(e).boxShadow==='none' && getComputedStyle(e).backdropFilter==='none'")
         # The original shared Home meteor/twinkle engine is actually alive.
         page.wait_for_function("Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>=1")
         sample="e=>e.toDataURL()"
@@ -435,10 +438,15 @@ def check_edition(page, key, lang):
         assert page.locator('#about-room-style').text_content().strip()==(ROOT/'about/about.css').read_text().strip()
         assert page.locator('link[href*="/about/about.css"]').count()==0
         assert page.locator('h1').inner_text()==("你好，我是 Isaac。" if lang else "Hello, I’m Isaac.")
+        assert page.locator('.about-cover blockquote').text_content()==("希望有一天，我也能像光一样走得那么远。" if lang else "I hope one day I can travel as far as light.")
+        quote_font="LY Running Script" if lang else "LY Chancery"
+        assert page.locator('.about-cover blockquote').evaluate("(e,f)=>getComputedStyle(e).fontFamily.includes(f)",quote_font)
+        assert page.locator('.about-world>p:not(.eyebrow)').evaluate("(e,f)=>getComputedStyle(e).fontFamily.includes(f)",quote_font)
+        assert not page.locator('.about-copy:not(.about-world)>p:not(.eyebrow)').first.evaluate("e=>getComputedStyle(e).fontFamily.includes('LY Running Script')")
         assert page.locator('.about-copy').count()==3
         assert page.locator('.about-career-link').get_attribute('href')=='https://career.light-year.space/projects/profile/'
         assert page.locator('.about-career-link img').evaluate("async i=>{await i.decode();return i.naturalWidth===900&&i.naturalHeight===600&&i.src.includes('/about/career-departure.webp?v=')}")
-        assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1024 && i.naturalHeight===1536 && i.src.includes('/about/moonlit-island.webp?v=')")
+        assert page.locator('.about-nightscape img').evaluate("i=>matchMedia('(orientation:landscape)').matches ? i.naturalWidth===1672 && i.naturalHeight===941 && i.currentSrc.includes('/about/moonlit-island-wide.webp?v=') : i.naturalWidth===1024 && i.naturalHeight===1536 && i.currentSrc.includes('/about/moonlit-island.webp?v=')")
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         assert page.locator('.about-nightscape').get_attribute('data-motion')=='paused'
         assert page.locator('.about-portrait img').evaluate("i=>i.naturalWidth>0 && i.src.endsWith('/about/isaac-avatar.webp')")
@@ -551,7 +559,7 @@ def check_edition(page, key, lang):
                 page.screenshot(path=OUT/f"about-{width}-{edition}.png",animations="disabled")
                 page.evaluate("window.scrollTo(0,40)")
                 page.wait_for_function("document.querySelector('.blog-header').classList.contains('scrolled')")
-                assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).backgroundImage")!='none'
+                assert page.locator('.blog-header').evaluate("e=>{const s=getComputedStyle(e);return s.backgroundColor==='rgba(0, 0, 0, 0)' && s.backgroundImage==='none' && s.boxShadow==='none' && s.backdropFilter==='none' && s.borderBottomWidth==='0px'}")
                 page.screenshot(path=OUT/f"about-nav-scroll-{width}-{edition}.png",animations="disabled")
                 page.locator('.about-world').scroll_into_view_if_needed()
                 page.screenshot(path=OUT/f"about-world-{width}-{edition}.png",animations="disabled")
