@@ -160,8 +160,8 @@ function pythonPath(pathname){
  return pythonPages.has(page)?page:null;
 }
 // Exact Power BI teaching pages; the archive contains only synthetic sample files and code.
-const powerbiPages=new Set(["/power-bi/","/power-bi/model/","/power-bi/measures/","/power-bi/dashboard/"]);
-const powerbiAssets=new Set(["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip"]);
+const powerbiPages=new Set(["/power-bi/","/power-bi/model/","/power-bi/measures/","/power-bi/dashboard/","/power-bi/quarterly/"]);
+const powerbiAssets=new Set(["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip","/power-bi/files/powerbi-quarterly.zip","/power-bi/quarterly.css","/power-bi/quarterly.js"]);
 function powerbiPath(pathname){
  const publicPath=pathname.startsWith("/learn/")?pathname.slice("/learn".length):pathname;
  if(powerbiAssets.has(publicPath))return publicPath;
