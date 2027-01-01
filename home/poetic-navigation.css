@@ -1,0 +1,117 @@
+/* Light-year's approved signature for navigation only. A header opts in:
+   no article, chart, diagram or body typography is restyled by this file. */
+@font-face{
+  font-family:"Light Year Navigation Brush";
+  src:url("/home/type/navigation-brush.woff?v=6241acc0cd89") format("woff");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Light Year Navigation Tangerine";
+  src:url("/home/type/navigation-tangerine.woff2?v=7dbd0f0c3109") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+:root body header[data-poetic-navigation]{
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+  transition:background .35s ease,backdrop-filter .35s ease;
+}
+:root body header[data-poetic-navigation]:is(.scrolled,.nav-open,.menu-open){
+  background:linear-gradient(180deg,#081734bd,#0817347a);border:0;
+  backdrop-filter:blur(12px);
+}
+:root body header[data-poetic-navigation] nav a{
+  position:relative;display:inline-flex;align-items:center;min-height:44px;padding:3px 1px 8px;
+  font:700 30px/1.12 "Light Year Navigation Tangerine",Cormorant,Georgia,serif;
+  letter-spacing:.012em;color:#e2e8f7;text-decoration:none;white-space:nowrap;
+  text-shadow:0 1px 5px #031028d6;
+  transition:color .24s ease,text-shadow .24s ease;
+}
+html:lang(zh) body header[data-poetic-navigation] nav a{
+  font:400 25px/1.2 "Light Year Navigation Brush","Kaiti SC","KaiTi",serif;
+  letter-spacing:.055em;
+}
+:root body header[data-poetic-navigation] nav a[aria-current]{
+  color:#efd2a4;text-decoration:none;text-shadow:0 0 8px #efd2a447,0 1px 5px #031028d6;
+}
+:root body header[data-poetic-navigation] nav a::after{
+  content:"";position:absolute;left:50%;bottom:2px;width:7px;height:7px;border:0;border-radius:0;
+  background:#ebc58b;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);
+  opacity:0;transform:translateX(-50%) scale(.6);transition:opacity .2s ease,transform .2s ease;
+}
+:root body header[data-poetic-navigation] nav a[aria-current]::after,
+:root body header[data-poetic-navigation] nav a:hover::after{
+  opacity:1;transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 4px #e9c993);
+}
+:root body header[data-poetic-navigation] nav a:hover{
+  color:#f5dfba;text-shadow:0 0 11px #f9d8a46c,0 1px 5px #031028d6;
+}
+:root body header[data-poetic-navigation] nav a:focus-visible{
+  outline:1px solid #e8c89c;outline-offset:3px;border-radius:2px;
+}
+@media(min-width:901px) and (max-width:1120px){
+  body[data-edition="home"] header[data-poetic-navigation] #navigation{gap:clamp(7px,.9vw,14px)}
+  body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:28px}
+  html:lang(zh) body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:23px}
+}
+@media(min-width:901px) and (max-width:990px){
+  body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:26px}
+  html:lang(zh) body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:22px}
+}
+@media(max-width:900px){
+  body[data-edition="home"] header[data-poetic-navigation] #navigation{
+    background:linear-gradient(180deg,#081734f9,#091a36f7);border:0;
+    box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+    padding-block:9px 17px;gap:5px 23px;
+  }
+  body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:29px}
+  html:lang(zh) body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:25px}
+}
+/* Explore is one centered link. Projects retains its four category links
+   and original two-row layout on mobile. */
+@media(min-width:900px) and (max-width:1120px){
+  body[data-edition="projects"] header[data-poetic-navigation] nav{gap:clamp(12px,1.8vw,20px)}
+  body[data-edition="projects"] header[data-poetic-navigation] nav a{font-size:28px}
+  html:lang(zh) body[data-edition="projects"] header[data-poetic-navigation] nav a{font-size:24px}
+}
+@media(max-width:450px){
+  body[data-edition="projects"] header[data-poetic-navigation] nav{gap:0 7px}
+  body[data-edition="projects"] header[data-poetic-navigation] nav a{font-size:25px}
+  html:lang(zh) body[data-edition="projects"] header[data-poetic-navigation] nav a{font-size:24px}
+}
+@media(max-width:350px){
+  body[data-edition="projects"] header[data-poetic-navigation] nav a{font-size:23px}
+  html:lang(zh) body[data-edition="projects"] header[data-poetic-navigation] nav a{font-size:22px}
+}
+@media(max-width:440px){
+  body[data-edition="explore"] header[data-poetic-navigation] nav a{font-size:28px}
+  html:lang(zh) body[data-edition="explore"] header[data-poetic-navigation] nav a{font-size:25px}
+}
+/* Match the main portal's globe treatment without altering the button logic. */
+body:is([data-edition="projects"],[data-edition="explore"]) header[data-poetic-navigation] #blog-language{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:transparent;border:0;box-shadow:none;min-height:44px;min-width:54px;
+}
+body:is([data-edition="projects"],[data-edition="explore"]) header[data-poetic-navigation] #blog-language::before{
+  content:"";width:19px;height:19px;flex:none;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cellipse cx='12' cy='12' rx='4.1' ry='9.5'/%3E%3Cpath d='M2.5 12h19'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media(prefers-reduced-motion:reduce){
+  :root body header[data-poetic-navigation],:root body header[data-poetic-navigation] nav a,
+  :root body header[data-poetic-navigation] nav a::after{transition:none}
+}
+
+
+/* Extend Explore's existing landscape under its transparent sticky mast.
+   Add the same height to the hero and its top padding, so the original
+   content position and downstream layout are preserved. No duplicate image. */
+body[data-edition="explore"]:has(header[data-poetic-navigation]) .walk-hero{
+  margin-top:calc(-1 * var(--poetic-mast-height,66px));
+  min-height:calc(clamp(340px,59svh,620px) + var(--poetic-mast-height,66px));
+  padding-top:var(--poetic-mast-height,66px);
+}
+@media(max-width:720px){
+  body[data-edition="explore"]:has(header[data-poetic-navigation]) .walk-hero{
+    margin-top:calc(-1 * var(--poetic-mast-height,62px));
+    min-height:calc(clamp(330px,58svh,490px) + var(--poetic-mast-height,62px));
+    padding-top:var(--poetic-mast-height,62px);
+  }
+}

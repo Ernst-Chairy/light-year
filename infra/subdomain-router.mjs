@@ -7,6 +7,9 @@ export const destinations = {
   learn: "/learn/", universe: "/universe/", epoch: "/epoch/", career: "/career/"
 };
 const shared = /^\/(?:home|lab|css|js|fancybox|favicon\.ico)\//;
+// The seven public navigation assets are also explicitly available in the
+// restrictive Career host. Do not expand its private route surface.
+const poeticNavigationAssets = new Set(["/home/poetic-navigation.css","/home/poetic-navigation.js","/home/type/navigation-brush.woff","/home/type/navigation-tangerine.woff2","/home/type/navigation-brush-OFL.txt","/home/type/navigation-tangerine-OFL.txt","/home/type/navigation-font-NOTICE.txt"]);
 const journalPaths = /^\/(?:20\d\d\/|archives\/|tags\/|second-page\/)/;
 const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
 // Matchday is a closed, public-only room, with two genuine native editions.
@@ -227,6 +230,7 @@ function allowedPagePath(key, path) {
 export function originPath(key, pathname) {
   if (!Object.hasOwn(destinations,key)) return null;
   if (/%(?:2e|2f|5c)/i.test(pathname)) return null;
+  if (poeticNavigationAssets.has(pathname)) return pathname;
   if (pathname === "/") return destinations[key];
   if (["/zh","/zh/","/zh/index.html", destinations[key]+"zh/",destinations[key]+"zh/index.html"].includes(pathname))
     return destinations[key] + "zh/";

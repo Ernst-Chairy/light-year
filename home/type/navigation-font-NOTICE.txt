@@ -1,0 +1,22 @@
+Light Year Navigation Brush is a renamed, navigation-only WOFF subset of Zhi Mang Xing Regular (志莽行书).
+Original upstream: https://github.com/googlefonts/zhimangxing and https://github.com/google/fonts/tree/main/ofl/zhimangxing
+Original TTF SHA256: 644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969
+Latin navigation uses the unchanged Tangerine Bold Latin WOFF2 (700), supplied by the Fontsource Tangerine package.
+Original upstream: https://github.com/google/fonts/tree/main/ofl/tangerine
+WOFF2 SHA256: 7dbd0f0c3109baa3b084bf477a03343f4ea8829ded084c45580cb6909a08fbd4
+Both fonts are licensed under SIL Open Font License 1.1. See the complete accompanying OFLs. Font only for navigation;正文 and artwork lettering remain untouched.
+Chinese subset verified against 148 distinct CJK characters from the existing public navigation families: 
+index.html: 关于, 博客, 学习, 探索, 远航, 项目, 首页
+about: 关于, 博客, 学习, 探索, 远航, 项目, 首页
+explore: 探索
+projects: 世界构建, 历史, 科学, 金融
+blog: 主站, 博客, 浮生录, 社会观察
+learn: DAX 度量值, 书签, 假名, 全部章节All chapters, 图解与工具Labs & tools, 基础查询, 复习路线Revision, 宏观数据, 小课, 总览, 指标导出, 数据整理, 数据模型, 汇总关联, 清洗关联, 第1周, 第2周, 第3周, 第4周, 练习, 练习索引Practice index, 经营分析, 范围与进度, 藏书, 读取, 课程, 课程总览, 课程概览Course overview, 财务模型, 贸易证据, 路线, 预算与风险, 风险看板
+career: 案例, 航线, 远航, 雷达, 项目
+universe: ← 太阳系百科← Solar Atlas, 其他天体Other worlds, 总览Overview, 未来居住Settlement, 火星通信Mars and delay, 航天探索Exploration, 行星Planets, 资料Sources, 资料来源Sources, 距离刻度Distance scale
+epoch: 专题档案, 历史纪事, 总览, 方法, 资料
+harbor: 互动探索, 明信片, 轨道仪, 雾港纪事
+orrery: 互动探索, 明信片, 轨道仪, 雾港纪事
+postcards: 互动探索, 明信片, 轨道仪, 雾港纪事
+matchday: 总览, 档案, 赛历, 赛季
+Language controls: 中 中文 EN. Non-covered symbols use the CSS fallback.

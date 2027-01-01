@@ -8,6 +8,11 @@ for (const [key, path] of Object.entries(destinations)) {
   assert.equal(visitorUrl(path,'https://www.light-year.space/'),'https://'+key+'.light-year.space/');
   assert.equal(originPath(key,'/home/star.svg'),'/home/star.svg');
 }
+// Shared poetic chrome is public by exact filename on every configured host.
+for(const key of Object.keys(destinations)){
+  for(const asset of ["/home/poetic-navigation.css","/home/poetic-navigation.js","/home/type/navigation-brush.woff","/home/type/navigation-tangerine.woff2","/home/type/navigation-brush-OFL.txt","/home/type/navigation-tangerine-OFL.txt","/home/type/navigation-font-NOTICE.txt"]) assert.equal(originPath(key,asset),asset);
+  assert.equal(originPath(key,"/home/type/%2e%2e/navigation-brush.woff"),null);
+}
 assert.equal(originPath('journal','/2024/06/27/the-tools-before-code/'),'/2024/06/27/the-tools-before-code/');
 assert.equal(originPath('journal','/blog/posts.json'),null);
 for (const key of ['explore','projects']) {
