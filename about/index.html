@@ -352,13 +352,25 @@ body[data-edition="about"] .about-career {
 body[data-edition="about"] .about-career h2 { font-size:clamp(1.55rem,2.4vw,2.4rem); }
 html:lang(zh) body[data-edition="about"] .about-career h2 { font-size:clamp(1.25rem,2.1vw,1.9rem); }
 body[data-edition="about"] .about-career-link {
-  grid-area:link; padding:13px 0; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  grid-area:link; padding:13px 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.92fr) auto; align-items:center; gap:clamp(10px,1.5vw,20px);
   color:#e6ccab; border-bottom:1px solid #bcaa8c7a;
   font:400 clamp(1.08rem,1.65vw,1.43rem)/1.45 var(--about-serif);
   text-decoration:none;
 }
 html:lang(zh) body[data-edition="about"] .about-career-link { font:400 1.03rem/1.65 var(--about-cn); }
+body[data-edition="about"] .about-career-link img {
+  display:block; width:100%; max-width:240px; height:auto; aspect-ratio:3/2; object-fit:contain;
+  border-radius:2px; box-shadow:0 10px 32px #030b2059;
+}
 body[data-edition="about"] .about-career-link:hover { color:#fff0d1; border-color:#f2d2a8; }
+body[data-edition="about"] .about-career-link:focus-visible { outline:2px solid #efcf9d; outline-offset:5px; }
+@media(max-width:760px) {
+  body[data-edition="about"] .about-career-link {
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto; gap:12px;
+    font-size:clamp(.97rem,4.2vw,1.16rem);
+  }
+  body[data-edition="about"] .about-career-link img { max-width:170px; }
+}
 .about-motion-control { grid-area:controls; justify-self:end; display:flex; align-items:center; min-height:44px; border:0; padding:4px 0; background:none; color:#d9d4cb; font-size:.78rem; gap:7px; cursor:pointer; text-shadow:0 1px 9px #061125; }
 .about-motion-control [aria-hidden] { color:#e7c696; font-size:1em; }
 .about-motion-control:hover { color:#fff1d8; }
@@ -423,7 +435,7 @@ body[data-edition="about"] .blog-footer { background:#071529b0; }
 <section class="about-copy about-career" aria-labelledby="career-title">
 <p class="eyebrow" data-en="03 / A CAREER IN THE MAKING" data-zh="03 / 远航">03 / A CAREER IN THE MAKING</p>
 <h2 id="career-title" data-en="Career profile" data-zh="职业档案">Career profile</h2>
-<a class="about-career-link" href="https://career.light-year.space/projects/profile/"><span data-en="Read my visual résumé" data-zh="阅读我的可视化简历">Read my visual résumé</span><span aria-hidden="true">↗</span></a>
+<a class="about-career-link" href="https://career.light-year.space/projects/profile/"><img src="/about/career-departure.webp?v=2799c9e1bfdf" alt="" width="900" height="600" loading="lazy"><span data-en="Read my visual résumé" data-zh="阅读我的可视化简历">Read my visual résumé</span><span aria-hidden="true">↗</span></a>
 </section>
 </main>
 <footer class="blog-footer"><div class="blog-wrap"><span>Light-year Space · Isaac Cheney</span></div></footer>

@@ -414,6 +414,7 @@ def check_edition(page, key, lang):
         assert page.locator('h1').inner_text()==("你好，我是 Isaac。" if lang else "Hello, I’m Isaac.")
         assert page.locator('.about-copy').count()==3
         assert page.locator('.about-career-link').get_attribute('href')=='https://career.light-year.space/projects/profile/'
+        assert page.locator('.about-career-link img').evaluate("async i=>{await i.decode();return i.naturalWidth===900&&i.naturalHeight===600&&i.src.includes('/about/career-departure.webp?v=')}")
         assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1672 && i.naturalHeight===941")
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         assert page.locator('.about-nightscape').get_attribute('data-motion')=='paused'
@@ -474,7 +475,7 @@ def check_edition(page, key, lang):
                 box=picture.bounding_box()
                 assert box['width'] <= width*.42 and abs(box['width']/box['height']-2)<.03
         if key=="about":
-            assert page.locator('.about-portrait img, .about-atlas img').evaluate_all("els=>els.every(i=>getComputedStyle(i).objectFit==='contain' && Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025)")
+            assert page.locator('.about-portrait img, .about-atlas img, .about-career-link img').evaluate_all("els=>els.every(i=>getComputedStyle(i).objectFit==='contain' && Math.abs(i.getBoundingClientRect().width/i.getBoundingClientRect().height - i.naturalWidth/i.naturalHeight)<.025)")
             if width<=760:
                 assert page.locator('.about-portrait').bounding_box()['width']<=190
             assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).position")=='relative'
@@ -513,6 +514,8 @@ def check_edition(page, key, lang):
                 page.screenshot(path=OUT/f"about-{width}-{edition}.png",animations="disabled")
                 page.locator('.about-world').scroll_into_view_if_needed()
                 page.screenshot(path=OUT/f"about-world-{width}-{edition}.png",animations="disabled")
+                page.locator('.about-career').scroll_into_view_if_needed()
+                page.screenshot(path=OUT/f"about-career-{width}-{edition}.png",animations="disabled")
                 page.evaluate("window.scrollTo(0,0)")
         elif width in (390, 1440) or (key in ("www","projects","explore") and width == 820):
             page.screenshot(path=OUT / f"{key}-{width}-{lang.rstrip('/') or 'en'}.png",
