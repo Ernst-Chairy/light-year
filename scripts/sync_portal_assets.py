@@ -79,8 +79,8 @@ def embed_explore_walk(text):
     return text
 
 def embed_about_room(text):
-    # Keep the personal folio independent of the portal's reused hero art.
-    # The matching style and markup travel together in both About editions.
+    # The personal folio uses the exact Home starfield, with its own content.
+    # The matching style and shared engine travel together in both editions.
     css=(ROOT/'about/about.css').read_text(encoding='utf-8').rstrip()
     if '</style' in css.lower():raise ValueError('Unsafe closing tag in About source')
     block='<style id="about-room-style">\n'+css+'\n</style>'
@@ -90,6 +90,19 @@ def embed_about_room(text):
         return text.replace('</head>',block+'\n</head>',1)
     text,count=re.subn(r'<style id="about-room-style">.*?</style>',lambda _:block,text,flags=re.S)
     if count!=1:raise ValueError(f'Expected one About room bundle; got {count}')
+    shared_css=(ROOT/'home/nightfall.css').read_text()
+    # Keep only the shared pointer feedback rules, not other portal styles.
+    spark=shared_css[shared_css.index('/* Touch and pointer feedback'):].rstrip().replace('[data-edition="home"]','[data-edition="about"]')
+    shared_js=(ROOT/'home/nightfall.js').read_text()
+    canvas=shared_js[shared_js.index('  // A continuous, independent star layer'):].rstrip()
+    js="(() => {\n  'use strict';\n"+(ROOT/'about/threshold.js').read_text()+canvas
+    if '</style' in spark.lower() or '</script' in js.lower():raise ValueError('Unsafe About sky bundle')
+    style='<style id="about-spark-style">\n'+spark+'\n</style>'
+    script='<script id="about-sky-script">\n'+"document.addEventListener('DOMContentLoaded', () => {\n"+js+"\n}, {once:true});\n</script>"
+    text,count=re.subn(r'<style id="about-spark-style">.*?</style>',lambda _:style,text,flags=re.S)
+    if count!=1:raise ValueError(f'Expected one About spark style; got {count}')
+    text,count=re.subn(r'<script id="about-sky-script">.*?</script>',lambda _:script,text,flags=re.S)
+    if count!=1:raise ValueError(f'Expected one About sky script; got {count}')
     return text
 
 if __name__=='__main__':
