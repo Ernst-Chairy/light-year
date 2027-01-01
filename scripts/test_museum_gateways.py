@@ -600,7 +600,7 @@ with sync_playwright() as p:
                 for room,selector,expected in (
                     ('paths','#paths a[href^="/career/paths/"]',4),
                     ('projects','#projects .portfolio-dossier',3),
-                    ('cases','#cases a[href^="/career/cases/"]',3),
+                    ('cases','#cases a[href^="/career/cases/"]',4),
                     ('jobs','.job-card',total),
                 ):
                     page.locator(f'#voyage-nav a[href="/career/{room}/"]').click()
@@ -609,7 +609,7 @@ with sync_playwright() as p:
                     assert page.locator(selector).count()==expected,(room,selector,page.locator(selector).count())
                     if room=='cases':
                         assert page.locator(selector).evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[
-                            '/career/cases/rollout/','/career/cases/margin/','/career/cases/global-e-bridge/',
+                            '/career/cases/rollout/','/career/cases/margin/','/career/cases/global-e-bridge/','/career/cases/sea-market-screen/',
                         ]
                     assert page.locator(f'#voyage-nav a[aria-current="page"][href="/career/{room}/"]').count()==1
                     assert page.locator('html').get_attribute('lang').startswith(lang)
@@ -702,6 +702,9 @@ with sync_playwright() as p:
                 page.goto('https://career.light-year.space/cases/')
                 page.locator('#cases a[href="/career/cases/global-e-bridge/"]').click()
                 assert page.url.endswith('/cases/global-e-bridge/') and page.locator('#bridge-form').is_visible()
+                page.goto('https://career.light-year.space/cases/')
+                page.locator('#cases a[href="/career/cases/sea-market-screen/"]').click()
+                assert page.url.endswith('/cases/sea-market-screen/') and page.locator('#sea-gate').is_visible()
                 page.goto('https://career.light-year.space/cases/')
                 page.locator('main a[href="/career/evidence/"]').click()
                 assert page.url.endswith('/evidence/') and page.locator('#count').inner_text()=='0 / 4'

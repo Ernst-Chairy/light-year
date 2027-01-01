@@ -96,6 +96,94 @@ def verify_real_case(page, lang, width, native_download=True):
     assert page.locator("#q-gmv").input_value()=="" and page.locator("#bridge-score").inner_text()==""
     print(f"Global-e real-data case {lang} {width}px: public figures match CSV, SQLite eight calculations, 8 responses and reasoned solutions, reset and no saved answers",flush=True)
 
+def verify_sea_case(page,lang,width,native_download=True):
+    raw_csv=ROOT/"career/cases/market-entry-project/market-data.csv"
+    original=list(csv.DictReader(raw_csv.open()))
+    lookup={(x["iso3"],x["indicator"],x["year"]):x["value"] for x in original}
+    assert len(lookup)==len(original)==720
+    assert sum(bool(x["value"]) for x in original)==713
+    page.goto(HOST+"/cases/",wait_until="domcontentloaded")
+    links=page.locator('#cases a[href^="/career/cases/"]').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")
+    assert links==["/career/cases/rollout/","/career/cases/margin/","/career/cases/global-e-bridge/","/career/cases/sea-market-screen/"]
+    page.locator('#cases a[href="/career/cases/sea-market-screen/"]').click()
+    assert page.url.endswith("/cases/sea-market-screen/")
+    page.wait_for_function("document.documentElement.lang === "+repr(lang));page.evaluate("document.fonts.ready")
+    rows=page.locator("#sea-data tbody tr").evaluate_all("es=>es.map(e=>[e.dataset.iso,e.dataset.v21,e.dataset.v25,e.dataset.port24,e.dataset.port25])")
+    assert len(rows)==5 and len({x[0] for x in rows})==5
+    for code,a,b,c,d in rows:
+        assert [a,b,c,d]==[lookup[code,"NV.IND.MANF.KD","2021"],lookup[code,"NV.IND.MANF.KD","2025"],lookup[code,"IS.SHP.GOOD.TU","2024"],lookup[code,"IS.SHP.GOOD.TU","2025"]]
+        assert d==""
+    assert page.locator("#sea-data tbody tr td:last-child span").all_text_contents()==["Missing" if lang=="en" else "缺失"]*5
+    sector=list(csv.DictReader((ROOT/"career/cases/market-entry-project/sector-evidence.csv").open()))
+    assert float(next(x["value"] for x in sector if x["metric"]=="Goods imports"))==455.01
+    assert float(next(x["value"] for x in sector if x["metric"]=="Goods imports from China"))==186
+    conn=sqlite3.connect(":memory:");conn.execute("CREATE TABLE wdi(iso3 TEXT, year TEXT, indicator TEXT, value TEXT)")
+    conn.executemany("INSERT INTO wdi VALUES(?,?,?,?)",[(r["iso3"],r["year"],r["indicator"],r["value"]) for r in original])
+    assert not conn.execute("SELECT iso3,year,indicator FROM wdi GROUP BY 1,2,3 HAVING COUNT(*)>1").fetchall()
+    assert conn.execute(page.locator(".bridge-sql code").text_content()).fetchall()==[
+        ("IDN",257.52,4.81,14.71,"PASS"),("MYS",102.26,4.36,30.66,"PASS"),("PHL",85.41,3.11,9.22,"CHECK"),("THA",116.34,-0.26,11.43,"CHECK"),("VNM",114.87,7.99,24.42,"PASS")
+    ];conn.close()
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    sheet=page.locator(".sea-data-sheet")
+    assert sheet.evaluate("e=>getComputedStyle(e).overflowX==='auto' && e.getBoundingClientRect().right<=innerWidth+1")
+    if width<=390:
+        assert sheet.evaluate("e=>e.scrollWidth>e.clientWidth")
+        assert sheet.evaluate("e=>{e.scrollLeft=e.scrollWidth;return e.scrollLeft>0}")
+        assert sheet.locator("tbody tr th:first-child").first.evaluate("e=>getComputedStyle(e).position==='sticky' && getComputedStyle(e).backgroundColor==='rgb(25, 54, 75)'")
+        sheet.evaluate("e=>e.scrollLeft=0")
+    storage=page.evaluate("JSON.stringify(localStorage)");session=page.evaluate("JSON.stringify(sessionStorage)")
+    requests=[];page.on("request",lambda r:requests.append((r.method,r.url,r.post_data)))
+    actual=lambda:page.locator(".sea-result-row[data-pass=true]").evaluate_all("es=>es.map(e=>e.dataset.iso)")
+    assert actual()==["IDN","MYS","VNM"]
+    for key,expected in {"growth":["VNM"],"scale":["IDN"],"logistics":["MYS"],"balanced":["IDN","MYS","VNM"]}.items():
+        page.locator(f'[data-preset="{key}"]').click()
+        assert actual()==expected,(key,actual())
+    page.locator("#sea-scale").select_option("300");assert actual()==[]
+    page.locator("#sea-scale").select_option("0");page.locator("#sea-growth").select_option("none");page.locator("#sea-port").select_option("0")
+    assert actual()==["IDN","MYS","PHL","THA","VNM"]
+    page.locator('[data-preset="growth"]').click();assert actual()==["VNM"]
+    if width in (390,820,1440):
+        page.evaluate("""window.scrollTo({top:Math.max(0,document.querySelector('#screen').getBoundingClientRect().top+scrollY-90),behavior:'instant'})""")
+        page.screenshot(path=str(OUT/f"desk-sea-screen-{lang}-{width}.png"))
+    page.locator("#sea-check").click();assert page.locator("#sea-quiz .bridge-feedback[data-result=empty]").count()==6
+    page.locator("#sea-q-cagr").fill("7.99");page.locator("#sea-q-missing").fill("0");page.locator('#sea-q-frontier input[value=VNM]').check()
+    page.locator("#sea-check").click();assert page.locator("#sea-quiz .bridge-feedback[data-result=correct]").count()==1
+    assert page.locator("#sea-quiz .bridge-feedback[data-result=retry]").count()==2
+    for key,val in {"cagr":"7.99","scale":"2.24","missing":"5","import":"40.88"}.items():page.locator("#sea-q-"+key).fill(val)
+    page.locator('#sea-q-frontier input[value="IDN,VNM"]').check()
+    page.locator('#sea-q-decision input[value=diligence]').check()
+    page.locator("#sea-check").click();assert page.locator("#sea-quiz .bridge-feedback[data-result=correct]").count()==6
+    assert "6 / 6" in page.locator("#sea-score").inner_text()
+    if width in (390,1440):
+        page.evaluate("""window.scrollTo({top:Math.max(0,document.querySelector('#practice').getBoundingClientRect().top+scrollY-90),behavior:'instant'})""")
+        page.screenshot(path=str(OUT/f"desk-sea-answers-{lang}-{width}.png"))
+    assert page.evaluate("JSON.stringify(localStorage)")==storage and page.evaluate("JSON.stringify(sessionStorage)")==session
+    page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+    assert actual()==["VNM"] and "6 / 6" in page.locator("#sea-score").inner_text()
+    assert page.locator("#sea-q-cagr").input_value()=="7.99"
+    page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    page.locator("#sea-quiz button[type=reset]").click();assert page.locator("#sea-score").inner_text()==""
+    assert page.locator("#sea-q-cagr").input_value()=="" and page.locator("#sea-quiz input:checked").count()==0
+    assert page.locator(".bridge-answer[open]").count()==0
+    for summary in page.locator(".bridge-answer summary").all():summary.click()
+    assert page.locator(".bridge-answer[open]").count()==5 and page.locator(".sea-gates-list dt").count()==3
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    if width in (390,1440):
+        page.evaluate("""window.scrollTo({top:Math.max(0,document.querySelector('.sea-gates-list').getBoundingClientRect().top+scrollY-90),behavior:'instant'})""")
+        page.screenshot(path=str(OUT/f"desk-sea-gates-{lang}-{width}.png"))
+    if width==390:
+        for a in page.locator("a[download]").all():
+            href=a.get_attribute("href")
+            payload=page.evaluate("""async href=>{const r=await fetch(href);if(!r.ok)throw Error(r.status);return Array.from(new Uint8Array(await r.arrayBuffer()))}""",href)
+            assert bytes(payload)==(ROOT/href.lstrip("/")).read_bytes()
+            if native_download:
+                with page.expect_download() as info:a.click()
+                assert info.value.path().read_bytes()==(ROOT/href.lstrip("/")).read_bytes()
+    assert all(method=="GET" and payload is None for method,url,payload in requests),requests
+    page.reload(wait_until="domcontentloaded")
+    assert actual()==["IDN","MYS","VNM"] and page.locator("#sea-score").inner_text()==""
+    print(f"SEA market screen {lang} {width}px: 720 keys/713 source observations, exact five-country data and SQL, four presets/custom/empty result, six responses, three project gates, no saved answers",flush=True)
+
 def run():
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -293,6 +381,8 @@ def run():
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                 if width in (320,390,1440):
                     verify_real_case(page,lang,width)
+                if width in (390,820,1440):
+                    verify_sea_case(page,lang,width)
                 if width==390:
                     for unaffected in ("","jobs/","jobs/briefings/"):
                         page.goto(HOST+"/"+unaffected,wait_until="domcontentloaded")
@@ -300,5 +390,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; six additional Global-e real-data views; all four pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
+    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; six additional Global-e and six Southeast Asia real-data views; all four pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
 if __name__=="__main__":run()
