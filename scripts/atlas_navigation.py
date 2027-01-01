@@ -4,7 +4,7 @@ import hashlib
 
 ROOT=Path(__file__).resolve().parents[1]
 
-def navigation_assets():
+def navigation_assets(*, solar=False):
     def version(path):
         return path+'?v='+hashlib.sha256((ROOT/path[1:]).read_bytes()).hexdigest()[:12]
     # Local layout differs from the other portals; do not style breadcrumbs.
@@ -41,4 +41,17 @@ html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast na
  html:root:lang(zh) body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:21px!important}
 }
 </style>"""
+    if solar:
+        anchor=' html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:25px!important}'
+        fallback=""" /* The decorative webfonts can arrive late or be unavailable. Keep the
+    same grid, but allow a wider fallback typeface to wrap within its cell. */
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav{min-width:0}
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav a{
+   min-width:0;max-width:100%;white-space:normal!important;text-align:center;overflow-wrap:anywhere;
+ }
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav a span{
+   min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;
+ }
+"""
+        css=css.replace(anchor, fallback+anchor, 1)
     return f'<link rel="stylesheet" href="{version("/home/poetic-navigation.css")}"><script defer src="{version("/home/poetic-navigation.js")}"></script>'+css

@@ -61,6 +61,24 @@ def check(page,host,slug,lang,width,shots=False):
         page.wait_for_function("document.querySelector('header[data-poetic-navigation]').classList.contains('scrolled')")
         assert mast.evaluate("e=>{const s=getComputedStyle(e);return s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.backgroundImage==='none'&&s.boxShadow==='none'&&s.backdropFilter==='none'&&s.borderBottomWidth==='0px'}"),url
 
+def check_solar_fallback(browser):
+    # Font fetch failure (or a first layout before font download) must not
+    # widen the page or overlap a neighbouring primary navigation cell.
+    for lang in ("en","zh-CN"):
+        for width in (320,390):
+            ctx=browser.new_context(viewport={"width":width,"height":844},locale=lang,reduced_motion="reduce")
+            ctx.route("**/*",lambda r: r.abort() if "/home/type/navigation-" in r.request.url else route(r))
+            page=ctx.new_page()
+            for slug in ("planets/","worlds/","spaceflight/","settlement/","scale/","sources/"):
+                page.goto("https://universe.light-year.space/"+slug,wait_until="domcontentloaded")
+                page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(slug,lang,width,"initial fallback")
+                page.evaluate("document.fonts.ready")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(slug,lang,width,"fallback")
+                assert page.locator(".site-nav a").evaluate_all("es=>es.every(e=>e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().height>=43)"),(slug,lang,width)
+            ctx.close()
+    print("Solar: 24 native fallback-font renders, no page overflow or clipped primary labels.",flush=True)
+
 def run():
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH","/usr/bin/google-chrome"),args=["--no-sandbox","--disable-dev-shm-usage"])
@@ -74,6 +92,7 @@ def run():
                         check(page,host,slug,lang,width,width in (390,820,1440) and slug in ("","zh/","planets/","light-time/","chronicle/","dossiers/"))
                     ctx.close()
                 print(host,lang,"representative widths passed",flush=True)
+        check_solar_fallback(browser)
         browser.close()
     print("Both web atlases retain all primary links, native language behavior, filter/reset and loaded poetic fonts across 104 renders.")
 if __name__=="__main__":run()
