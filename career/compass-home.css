@@ -326,3 +326,8 @@ body[data-section="career"][data-gateway="career"] #sources.career-source-note p
 @media(prefers-reduced-motion:reduce){body[data-section="career"][data-gateway="career"] .career-door-link{transition:none;}}
 
 @media(min-width:761px){body[data-section="career"][data-gateway="career"] .career-portal .hero{min-height:clamp(218px,18vw,278px);padding-block:30px}body[data-section="career"][data-gateway="career"] .career-door{padding-block:24px}body[data-section="career"][data-gateway="career"] .career-paths-door h2,body[data-section="career"][data-gateway="career"] .career-cases-door h2{font-size:clamp(1.5rem,2vw,2rem)}body[data-section="career"][data-gateway="career"] .career-paths-door .career-overline,body[data-section="career"][data-gateway="career"] .career-cases-door .career-overline{margin-bottom:5px}body[data-section="career"][data-gateway="career"] .career-paths-door p:not(.career-overline),body[data-section="career"][data-gateway="career"] .career-cases-door p:not(.career-overline){line-height:1.55;margin-bottom:5px}}
+
+/* Keep the warm-gold room index on one line at every width. */
+body[data-section="career"][data-gateway="career"] .career-door-number{white-space:nowrap;min-width:2ch;flex:0 0 auto;word-break:normal;overflow-wrap:normal;line-height:1.15;}
+body[data-section="career"][data-gateway="career"] .radar-heading-row>div{min-width:0;}
+body[data-section="career"][data-gateway="career"] .career-radar-strip{margin-bottom:clamp(16px,3vw,32px);}
