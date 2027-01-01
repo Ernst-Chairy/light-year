@@ -334,6 +334,38 @@ def check_explore_motion(browser):
     assert tablet.locator('body').get_attribute('data-lab')=='orrery'
     tablet.close()
 
+def check_about_motion(browser):
+    page = browser.new_page(locale="en-US", reduced_motion="no-preference")
+    page.route("**/*", serve)
+    for width,height in ((1440,900),(390,844)):
+        page.set_viewport_size({"width":width,"height":height})
+        page.goto("https://www.light-year.space/about/")
+        page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
+        bg=page.locator(".about-nightscape")
+        canvas=page.locator("#about-sea")
+        before=bg.bounding_box()
+        page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+        assert page.locator(".about-portrait").evaluate("e=>e.getBoundingClientRect().bottom<0")
+        assert bg.bounding_box()==before
+        sample="e=>e.toDataURL()"
+        first=canvas.evaluate(sample)
+        page.wait_for_timeout(1300)
+        assert canvas.evaluate(sample)!=first
+        page.screenshot(path=OUT/f"about-background-{width}-a.png")
+        page.wait_for_timeout(1100)
+        page.screenshot(path=OUT/f"about-background-{width}-b.png")
+        page.locator("#about-motion").evaluate("b=>b.click()")
+        assert bg.get_attribute("data-motion")=="paused"
+        still=canvas.evaluate(sample)
+        page.wait_for_timeout(800)
+        assert canvas.evaluate(sample)==still
+        page.locator("#about-motion").evaluate("b=>b.click()")
+        assert bg.get_attribute("data-motion")=="playing"
+        page.wait_for_timeout(250)
+        assert canvas.evaluate(sample)!=still
+    page.close()
+    print("About fixed background moves independently of avatar/map, and pauses exactly, desktop and mobile.",flush=True)
+
 def check_edition(page, key, lang):
     host = "www" if key == "about" else key
     origin = f"https://{host}.light-year.space/"
@@ -380,7 +412,11 @@ def check_edition(page, key, lang):
         assert page.locator('#about-room-style').text_content().strip()==(ROOT/'about/about.css').read_text().strip()
         assert page.locator('link[href*="/about/about.css"]').count()==0
         assert page.locator('h1').inner_text()==("你好，我是 Isaac。" if lang else "Hello, I’m Isaac.")
-        assert page.locator('.about-copy').count()==2
+        assert page.locator('.about-copy').count()==3
+        assert page.locator('.about-career-link').get_attribute('href')=='https://career.light-year.space/projects/profile/'
+        assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1672 && i.naturalHeight===941")
+        page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
+        assert page.locator('.about-nightscape').get_attribute('data-motion')=='paused'
         assert page.locator('.about-portrait img').evaluate("i=>i.naturalWidth>0 && i.src.endsWith('/about/isaac-avatar.webp')")
         assert page.locator('.about-atlas img').evaluate("i=>i.naturalWidth>0 && i.src.includes('/home/art/lost-land-atlas-cover.webp')")
         assert page.locator('.about-first').get_attribute('href')=='https://journal.light-year.space/2025/03/12/First-Day/'
@@ -464,7 +500,7 @@ def check_edition(page, key, lang):
             else:
                 assert not menu.is_visible() and nav.is_visible()
             if lang:
-                paragraph=page.locator('.about-copy:not(.about-world)>p:not(.eyebrow)')
+                paragraph=page.locator('.about-copy[aria-labelledby=origin-title]>p:not(.eyebrow)')
                 assert paragraph.inner_text()=='我喜欢技术，也喜欢遥远的星空。选第一个域名时，我把这两个爱好放在了一起。这里有我的学习随笔，也有一些从好奇心开始的小项目。'
                 lines=paragraph.evaluate("""e=>{const n=e.firstChild,rows=new Map();for(let i=0;i<n.length;i++){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);const y=Math.round(r.getBoundingClientRect().top);rows.set(y,(rows.get(y)||'')+n.textContent[i]);}return [...rows.values()]}""")
                 assert lines and len(lines[-1].strip())>=3, (width,lines)
@@ -552,6 +588,8 @@ if __name__ == "__main__":
                 check_edition(page, key, lang)
         if not about_only and not explore_only:
             check_motion(browser)
+        if about_only or not (journal_only or explore_only):
+            check_about_motion(browser)
         if not about_only and not journal_only:
             if not explore_only:check_project_motion(browser)
             check_explore_motion(browser)

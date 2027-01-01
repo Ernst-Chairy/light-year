@@ -11,31 +11,27 @@ body[data-edition="about"] {
   isolation:isolate;
   color:#e8e5e4;
   color-scheme:dark;
-  background:
-    radial-gradient(ellipse at 88% 8%,#473b5f46,transparent 46rem),
-    radial-gradient(ellipse at 10% 37%,#2547794b,transparent 45rem),
-    radial-gradient(ellipse at 95% 88%,#44325736,transparent 45rem),
-    linear-gradient(155deg,#0a1731 0%,#10203c 46%,#0d1933 100%);
+  background:#09172d;
 }
 body[data-edition="about"]::before {
-  /* Starlight and a distant, warm reading light on the whole viewport,
-     not a separate rectangular hero treatment. No synthetic background image. */
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:
-    radial-gradient(circle at 6% 18%,#c2d6f38c 0 .8px,transparent 2px),
-    radial-gradient(circle at 14% 51%,#b5c7ee66 0 .7px,transparent 2px),
-    radial-gradient(circle at 8% 81%,#f4d3a985 0 .7px,transparent 2px),
-    radial-gradient(circle at 29% 8%,#a4b9da7e 0 .7px,transparent 2px),
-    radial-gradient(circle at 48% 15%,#b7b4db79 0 .6px,transparent 1.8px),
-    radial-gradient(circle at 69% 6%,#ead0a478 0 .75px,transparent 2.1px),
-    radial-gradient(circle at 96% 16%,#f1d0a8a1 0 .9px,transparent 2.4px),
-    radial-gradient(circle at 93% 58%,#afc5eb5c 0 .7px,transparent 2px),
-    radial-gradient(circle at 84% 84%,#d8b99485 0 .7px,transparent 2px),
-    radial-gradient(circle at 96% 94%,#aec6ef8a 0 .65px,transparent 2px),
-    radial-gradient(ellipse at 81% 18%,#9a784125,transparent 38%),
-    radial-gradient(ellipse at 97% 24%,#7c619b32,transparent 50%),
-    radial-gradient(ellipse at 0% 42%,#3d6ba43a,transparent 52%),
-    radial-gradient(ellipse at 100% 100%,#6b44752d,transparent 50%);
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:#09172d;
+}
+/* The threshold is a fixed, independent landscape; editorial content travels
+   above it. No animation can soften or move the stonework or stars wholesale. */
+.about-nightscape { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.about-nightscape img, .about-nightscape canvas {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+}
+.about-nightscape img { object-fit:cover; object-position:50% 50%; }
+.about-nightscape::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#061529bb 0%,#08172d80 38%,#09172b22 78%,#070e1c22 100%),
+             linear-gradient(180deg,#07142720,#08172c05 54%,#07172d61);
+}
+@media(max-aspect-ratio:1/1) {
+  .about-nightscape img { object-position:53% 50%; }
+  .about-nightscape::after { background:linear-gradient(180deg,#06152992 0%,#07162b87 34%,#08172c8f 69%,#071629b5); }
 }
 body[data-edition="about"] .blog-header {
   background:#0c1931dc; border-color:#a3b6d12e;
@@ -303,4 +299,63 @@ html:lang(zh) body[data-edition="about"] .about-copy:not(.about-world)>p:not(.ey
 }
 @media(max-width:375px) {
   body[data-edition="about"] .blog-header .blog-brand { font-size:1.48rem; }
+}
+
+
+/* An open self-portrait: a seam of fine ink, not a sequence of boxed cards. */
+body[data-edition="about"] .blog-header { background:#081427b8; }
+body[data-edition="about"] .about-cover-inner {
+  width:min(1060px,calc(100% - clamp(36px,12vw,176px)));
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
+  grid-template-areas:"back controls" "intro portrait";
+  padding-top:clamp(18px,4vw,48px); padding-bottom:clamp(45px,6vw,88px);
+  gap:clamp(16px,3.8vw,64px);
+}
+body[data-edition="about"] .about-intro { padding-block:clamp(24px,4vw,64px); }
+body[data-edition="about"] .about-cover h1 { color:#f0e3cd; text-shadow:0 2px 24px #010915e0; }
+body[data-edition="about"] .about-cover blockquote { color:#edce9f; text-shadow:0 2px 14px #020b19; }
+body[data-edition="about"] .about-intro .eyebrow { color:#d8dce2; }
+body[data-edition="about"] .about-portrait { width:min(100%,304px); justify-self:start; }
+body[data-edition="about"] .about-portrait img { box-shadow:0 24px 72px #030a18aa; outline-color:#e6c59c66; }
+body[data-edition="about"] .about-copy { width:min(960px,calc(100% - clamp(36px,12vw,176px))); text-shadow:0 2px 12px #020a19,0 1px 3px #020a19; }
+body[data-edition="about"] .about-copy h2 { color:#efcb98; }
+body[data-edition="about"] .about-copy > p:not(.eyebrow) { color:#e9eaf0; }
+body[data-edition="about"] .about-world > p:not(.eyebrow) { color:#e8cfa4; }
+body[data-edition="about"] .about-copy > .eyebrow { color:#c8d4e6; }
+body[data-edition="about"] .about-atlas {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) auto;
+  padding-block:20px; gap:clamp(18px,3vw,42px);
+}
+body[data-edition="about"] .about-atlas img { box-shadow:0 14px 44px #030b206f; }
+body[data-edition="about"] .about-career {
+  display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-areas:"k link" "title link"; align-items:center;
+  padding-block:clamp(28px,5vw,50px);
+  border-top:1px solid #c8c7d236;
+}
+body[data-edition="about"] .about-career h2 { font-size:clamp(1.55rem,2.4vw,2.4rem); }
+html:lang(zh) body[data-edition="about"] .about-career h2 { font-size:clamp(1.25rem,2.1vw,1.9rem); }
+body[data-edition="about"] .about-career-link {
+  grid-area:link; padding:13px 0; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  color:#e6ccab; border-bottom:1px solid #bcaa8c7a;
+  font:400 clamp(1.08rem,1.65vw,1.43rem)/1.45 var(--about-serif);
+  text-decoration:none;
+}
+html:lang(zh) body[data-edition="about"] .about-career-link { font:400 1.03rem/1.65 var(--about-cn); }
+body[data-edition="about"] .about-career-link:hover { color:#fff0d1; border-color:#f2d2a8; }
+.about-motion-control { grid-area:controls; justify-self:end; display:flex; align-items:center; min-height:44px; border:0; padding:4px 0; background:none; color:#d9d4cb; font-size:.78rem; gap:7px; cursor:pointer; text-shadow:0 1px 9px #061125; }
+.about-motion-control [aria-hidden] { color:#e7c696; font-size:1em; }
+.about-motion-control:hover { color:#fff1d8; }
+.about-motion-control[hidden] { display:none; }
+body[data-edition="about"] .blog-footer { background:#071529b0; }
+@media(max-width:760px) {
+  body[data-edition="about"] .about-cover-inner {
+    width:calc(100% - 38px); grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"back controls" "intro intro" "portrait portrait"; padding-block:10px 37px; gap:13px 9px;
+  }
+  body[data-edition="about"] .about-intro { padding-block:12px 8px; }
+  body[data-edition="about"] .about-portrait { width:min(100%,188px); justify-self:center; }
+  body[data-edition="about"] .about-copy { width:calc(100% - 38px); }
+  body[data-edition="about"] .about-atlas { grid-template-columns:minmax(0,1fr) auto; gap:13px 12px; padding-block:13px; }
+  body[data-edition="about"] .about-career { grid-template-columns:minmax(0,1fr); grid-template-areas:"k" "title" "link"; }
 }
