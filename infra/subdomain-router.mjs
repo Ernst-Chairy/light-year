@@ -185,6 +185,10 @@ function careerResource(path) {
   const part = path.startsWith("/career/") ? path.slice("/career".length) : path;
   if (careerFiles.has(part)) return part;
   const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
+  // The shared Chinese navigation helper treats /projects/ as a portal root.
+  // On Career this is the bilingual project gallery, not the Projects subdomain.
+  // Keep the exact legacy alias valid without exposing any other nested resources.
+  if (normalized === "/projects/zh/") return "/projects/";
   return careerPages.has(normalized) || /^\/jobs\/briefings\/20\d{2}-\d{2}-\d{2}\/$/.test(normalized) ? normalized : null;
 }
 // Exact public Solar Atlas hierarchy; never expose scripts, source fragments or arbitrary paths.
