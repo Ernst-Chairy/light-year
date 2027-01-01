@@ -496,7 +496,8 @@ def check_edition(page, key, lang):
 
 
 def check_matchday(browser):
-    """Real Matchday routes and native language switches through Explore."""
+    """Real native Matchday entrance, standalone sections and data routes."""
+    expected=len(json.loads((ROOT/"matchday/fixtures.json").read_text())["matches"])
     for width in (390,820,1440):
         for lang in ("","zh/"):
             page=browser.new_page(viewport={"width":width,"height":844},locale="zh-CN",reduced_motion="reduce")
@@ -507,17 +508,20 @@ def check_matchday(browser):
             destination=page.locator('.walk-scene[data-destination="matchday"]')
             assert destination.count()==1
             destination.click()
-            page.wait_for_url("https://explore.light-year.space/matchday/"+lang)
-            assert page.locator("html").get_attribute("lang")==("zh-Hans" if lang else "en")
+            root="https://explore.light-year.space/matchday/"+lang
+            page.wait_for_url(root)
             assert page.locator("h1").inner_text()==("球场之夜" if lang else "Matchday")
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            assert page.locator('script#dataset').count()==1
-            assert page.locator('script#detail-overlay').count()==1
-            assert page.evaluate("JSON.parse(document.querySelector('#dataset').textContent).matches.length")==len(json.loads((ROOT/"matchday/fixtures.json").read_text())["matches"])
-            assert page.locator("#language").is_visible()
+            for room in ("","calendar/","season/","archive/"):
+                if room:page.goto(root+room,wait_until="domcontentloaded")
+                assert page.locator("html").get_attribute("lang")==("zh-Hans" if lang else "en")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,room)
+                assert page.evaluate("window.MATCHDAY_DATA.matches.length")==expected
+                assert page.locator('h1').is_visible()
+                assert page.locator("#language").is_visible()
             assert not errors,errors
             page.close()
-    print("Matchday direct native routes and Explore entrance verified in six responsive views.",flush=True)
+    print("Matchday native homepage, calendar, season and archive via Explore in six responsive views.",flush=True)
+
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True, parents=True)
