@@ -324,14 +324,14 @@ def magazine_cards(entries):
     if not entries:
         return ""
     ranks = {p["url"]: i for i, p in enumerate(entries)}
-    def ranked(p):
-        return card(p).replace('<article class="journal-card"', f'<article class="journal-card" data-rank="{ranks[p["url"]]}"', 1)
-    parts = [ranked(entries[0])]
+    def ranked(p, desk, position):
+        return card(p).replace('<article class="journal-card"', f'<article class="journal-card" data-rank="{ranks[p["url"]]}" data-desk="{desk}" data-desk-position="{position}"', 1)
+    parts = [ranked(entries[0], "lead", 0)]
     for key, zh, en, _ in MAGAZINE_DESKS:
         group = [p for p in entries[1:] if magazine_desk(p) == key]
         if group:
             parts.append(f'<h2 class="journal-desk" data-desk="{key}">{i18n(zh,en)}</h2>')
-            parts.extend(ranked(p) for p in group)
+            parts.extend(ranked(p, key, index) for index, p in enumerate(group))
     return "".join(parts)
 
 def journal_mast(page):
@@ -419,6 +419,17 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
     result = layout(f"{zh} / {en}", subtitle[1], url if series else "/blog/", content, section=series or "blog")
     if magazine:
         result = journal_mast(result.replace("/blog/blog.js?v=7", "/blog/blog.js?v=8"))
+        result = result.replace(i18n("博客","Blog"),i18n("博客","Journal"),1)
+        result = result.replace('<body class="blog-page">','<body class="blog-page journal-front">',1)
+        result = result.replace('</head>','<script defer src="/blog/journal-front.js?v=1"></script></head>',1)
+        result = result.replace('<main id="main" class="blog-wrap">', '<div class="journal-sky" aria-hidden="true"><div class="journal-night-art"></div><div class="journal-haze"></div><canvas class="journal-stars"></canvas></div><main id="main" class="blog-wrap">',1)
+        result = result.replace('<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>', '',1)
+        result = result.replace('<div class="search-panel filter-panel"', f'<details class="journal-search"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>{i18n("查找文章","Find an article")}<span class="search-caret" aria-hidden="true">＋</span></summary><div class="search-panel filter-panel"',1)
+        result = result.replace('<p id="blog-empty"', '</details><p id="blog-empty"',1)
+        result = result.replace('<span>Light-year Space · Isaac Cheney</span>', '<span>© 2026 Isaac Cheney</span>',1)
+        result = result.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>',1)
+        result = result.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n','',1)
+        result = result.replace('</footer>', '</footer><button id="journal-motion" class="journal-motion" type="button" aria-pressed="false" hidden>'+i18n("暂停星光","Pause sky")+'</button>',1)
     return result
 
 def article(p, index=None, locale=None):
@@ -669,7 +680,7 @@ def main():
     parser.add_argument("--check",action="store_true")
     opts=parser.parse_args()
     validate_fusheng(POSTS)
-    home=listing(BLOG_POSTS,"博客","Blog","/blog/")
+    home=listing(BLOG_POSTS,"光年手记","The Light-Year Journal","/blog/", subtitle=("在这里，记录所见、所思与所爱。","Notes on the world as I see it."))
     routes = {"/blog/":edition(home,"blog"), "/blog/zh/":edition(home,"blog",True),
               "/archives/":legacy_listing("/blog/")}
     for key, series in SERIES.items():
