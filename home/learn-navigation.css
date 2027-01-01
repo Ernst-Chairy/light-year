@@ -106,3 +106,14 @@ html body[data-section="catalogue"][data-gateway="learn"] .library-landscape{
   html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav a{font-size:26px}
   html:lang(zh) body header.library-mast[data-poetic-navigation] #library-nav a{font-size:24px}
 }
+
+/* The closed mast is still completely transparent. Clip only scrolling
+   foreground as it leaves the reading viewport, revealing the existing fixed
+   constellation underneath. No mask, fill, filter or shadow is painted on the
+   mast. The shared mobile disclosure owns its separate open-menu clipping. */
+html body[data-learn-sky] [data-learn-reading-edge]:not([data-poetic-menu-foreground]){
+  clip-path:inset(var(--learn-reading-cut,0px) -16px -16px -16px);
+}
+html body[data-learn-sky] :is(main:target,main :target,.course-subnav :target){
+  scroll-margin-top:calc(var(--library-bar,66px) + 12px);
+}
