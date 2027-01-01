@@ -149,6 +149,14 @@ body[data-edition="explore"]{
   transform:translate3d(calc(-50% + var(--art-x,0px)),var(--art-y,0px),0);
   will-change:transform;
 }
+/* Each gateway selects a native landscape companion with narrow overscan.
+   Portrait keeps the original tall painting and its full scroll journey. */
+@media (orientation: landscape) {
+  [data-edition="explore"] #night-backdrop img {
+    width:max(calc(100vw + 18px),calc((100svh + 32px) * 1672 / 941));
+    height:auto;
+  }
+}
 [data-edition="explore"] #night-backdrop::after {
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,#04112f28 0%,#05132f0b 38%,#07163023 100%),
@@ -280,7 +288,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const extent=Math.max(1,document.documentElement.scrollHeight-innerHeight);
     const progress=Math.max(0,Math.min(1,scrollY/extent));
     const distance=Math.max(0,painting.offsetHeight-innerHeight);
-    backdrop.style.setProperty('--art-y',(-distance*(enabled?progress:0)).toFixed(2)+'px');
+    // Landscape stays centred on its composition, with at most 32px
+    // of scroll movement. Portrait retains the full painted journey.
+    const wide=matchMedia('(orientation: landscape)').matches;
+    const travel=wide?Math.min(32,distance):distance;
+    const offset=wide?-(distance-travel)/2:0;
+    const position=wide&&!enabled? -distance/2 : offset-travel*(enabled?progress:0);
+    backdrop.style.setProperty('--art-y',position.toFixed(2)+'px');
     backdrop.style.setProperty('--art-x',(enabled&&fine.matches?artPointer:0).toFixed(2)+'px');
     backdrop.dataset.progress=(enabled?progress:0).toFixed(3);
   }
@@ -518,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
   <nav aria-label="主导航"><a href="https://explore.light-year.space/zh/" aria-current="page" data-en="Explore" data-zh="探索">探索</a></nav>
   <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
 </div></header>
-<div id="night-backdrop" aria-hidden="true"><img src="/home/art/night-scroll.webp?v=1ca17149ef93" width="793" height="1983" alt="" decoding="async"></div>
+<div id="night-backdrop" aria-hidden="true"><picture><source media="(orientation: landscape)" srcset="/home/art/explore-scroll-wide.webp?v=8084c4998e04" width="1672" height="941"><img src="/home/art/night-scroll.webp?v=1ca17149ef93" width="793" height="1983" alt="" decoding="async"></picture></div>
 <canvas id="night-atmosphere" aria-hidden="true"></canvas>
 <main id="main">
   <section class="walk-hero" aria-labelledby="walk-title">

@@ -1,4 +1,4 @@
-/* A fixed shared viewport for the library gateway and roadmap overview only.
+/* A fixed shared viewport for the library and every course.
    The artwork remains stationary relative to the viewport while light layers
    drift on the compositor. No script-driven particle loop or remote data. */
 body[data-learn-sky]{isolation:isolate;background:#091630}
@@ -43,5 +43,25 @@ body[data-learn-sky] .library-spark{position:fixed;z-index:14;pointer-events:non
 @media(max-width:760px){
  body[data-learn-sky] .library-nebula{background-position:53% center}
  body[data-learn-sky] .library-sky::after{background:linear-gradient(90deg,#06142c50,#09173130 50%,#07142d49),linear-gradient(180deg,#07162d33,#05122b45 75%,#08162f65)}
+}
+/* Independent native-wide artwork; no enlargement of the portrait plate.
+   Only the matching orientation requests its image. The wide scene needs
+   much less overscan than the original tall painting to sustain motion. */
+@media(orientation:landscape){
+ body[data-learn-sky] .library-nebula{
+   inset:-2.5%;
+   background-image:url('/home/art/library-nebula-landscape.webp');
+   background-position:center;
+   transform:scale(1.015);
+ }
+ /* The more specific shared selector retains each course's own duration
+    and easing while replacing the excessive portrait motion on wide screens. */
+ body:is([data-section],[data-page],[data-gateway])[data-learn-sky].library-sky-ready .library-sky>.library-nebula{
+   animation-name:library-landscape-drift;
+ }
+}
+@keyframes library-landscape-drift{
+ from{transform:translate3d(-1.75%,1.15%,0) scale(1.012)}
+ to{transform:translate3d(1.75%,-1.15%,0) scale(1.028)}
 }
 @media(prefers-reduced-motion:reduce){body[data-learn-sky] :is(.library-nebula,.library-cloudlight,.library-starlight,.library-nearstars,.library-spark){animation:none!important;transition:none!important}body[data-learn-sky] :is(.library-sky-toggle,.library-spark){display:none!important}}

@@ -11,6 +11,9 @@
   let paused=reduced.matches, frame=0, last=0, elapsed=0, w=0,h=0, sparks=[], delivery=0, running=false, sealed=false;
   let routeLength=0, currentDay='', currentPlanet='', positions={};
   const point=(tag,props)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(props))node.setAttribute(k,v);return node};
+  const trail=point('path',{id:'mail-trail',pathLength:100,'aria-hidden':'true'});
+  const arrival=point('circle',{id:'mail-arrival',r:9,'aria-hidden':'true'});
+  chart.insertBefore(trail,marker);chart.insertBefore(arrival,courier);
   const name=value=>value==='sun'?['太阳','Sun']:O.names[Number(value)];
   const planets=ids.map(value=>{
     const b=document.createElement('button');b.type='button';b.dataset.planet=value;
@@ -36,7 +39,9 @@
     const p=route.getPointAtLength(Math.max(0,Math.min(1,progress))*routeLength);
     courier.setAttribute('cx',String(p.x));courier.setAttribute('cy',String(p.y));
     courier.setAttribute('opacity',sealed?'1':'0');
-    chart.dataset.deliveryProgress=String(Math.round(progress*1000)/1000);
+    trail.style.strokeDashoffset=String(100*(1-progress));
+    chart.dataset.arrived=String(sealed&&progress===1);
+    chart.dataset.deliveryProgress=String(progress===1?1:Math.min(.999,Math.round(progress*1000)/1000));
   }
   function syncChart(){
     const valid=Number.isFinite(O.parse(date.value))?date.value:currentDay||date.value;
@@ -79,6 +84,8 @@
     const length=Math.hypot(dx,dy)||1,k=Math.min(52,length*.24);
     const mx=(a.x+b.x)/2-dy/length*k,my=(a.y+b.y)/2+dx/length*k;
     route.setAttribute('d','M'+a.x+' '+a.y+' Q'+mx+' '+my+' '+b.x+' '+b.y);
+    trail.setAttribute('d',route.getAttribute('d'));
+    arrival.setAttribute('cx',String(b.x));arrival.setAttribute('cy',String(b.y));
     routeLength=route.getTotalLength();
     if(changed){delivery=0;running=false;setCourier(0)}
     statusCopy();
@@ -122,6 +129,17 @@
   matchMedia('(max-width:900px)').addEventListener('change',()=>menuState(false));
   function scroll(){header.classList.toggle('scrolled',scrollY>24)}
   addEventListener('scroll',scroll,{passive:true});scroll();
+
+  let idleTimer=0;
+  function steady(){
+    body.dataset.postalIdle='false';clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>{
+      const focus=document.activeElement;
+      if(!document.hidden&&!focus?.closest('.stationery,#paper,#orbit-map,dialog'))body.dataset.postalIdle='true';
+    },2100);
+  }
+  for(const event of ['pointermove','pointerdown','keydown','input','focusin','focusout'])document.addEventListener(event,steady,{passive:true});
+  addEventListener('scroll',steady,{passive:true});document.addEventListener('visibilitychange',steady);steady();
 
   const points=Array.from({length:56},(_,i)=>({x:(i*.61803398875)%1,y:(i*.754877666)%1,r:.55+(i%5)*.26,phase:i*1.89}));
   function resize(){

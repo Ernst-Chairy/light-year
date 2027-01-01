@@ -43,7 +43,7 @@ def run():
                     assert page.locator("body").get_attribute("data-learn-sky")=="course"
                     sky=page.locator(".library-sky")
                     assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
-                    assert page.locator(".library-nebula").evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+                    assert page.locator(".library-nebula").evaluate("e=>getComputedStyle(e).backgroundImage.includes(matchMedia('(orientation:landscape)').matches?'/home/art/library-nebula-landscape.webp':'/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
                     assert page.locator("#library-sky-toggle").is_hidden()
                     header=page.locator(".library-navwrap").bounding_box()
                     assert header["height"]==(82 if width>1080 else 74 if width>760 else 66),(name,lang,width,header)

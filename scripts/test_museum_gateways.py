@@ -195,10 +195,19 @@ with sync_playwright() as p:
                     })"""),(width,lang,'wrapped book spine')
                     assert page.locator('.course-visual').evaluate_all("es=>es.every(e=>Math.abs(e.getBoundingClientRect().height-(innerWidth<=375?53:58))<1)"),(width,lang,'nonuniform spine height')
                     assert page.locator('.library-sky').evaluate("(e)=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().height===innerHeight && e.getBoundingClientRect().width===innerWidth")
-                    assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+                    assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes(matchMedia('(orientation:landscape)').matches?'/home/art/library-nebula-landscape.webp':'/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+                    if page.evaluate("matchMedia('(orientation:landscape)').matches"):
+                        # A native wide plate may scale to fill, but parallax must
+                        # not inflate its rendered resolution or expose an edge.
+                        assert page.locator('.library-nebula').evaluate("""e=>{
+                          const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+                          return s.backgroundSize==='cover' && r.left<=0 && r.top<=0 &&
+                            r.right>=innerWidth && r.bottom>=innerHeight &&
+                            Math.max(r.width/1672,r.height/941)<=1.08*Math.max(innerWidth/1672,innerHeight/941);
+                        }"""),(width,lang,'unbounded landscape backing')
                     assert page.locator('#library-sky-toggle').is_hidden()
                     assert page.locator('.library-shelf').evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
-                    assert page.evaluate("()=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth>1000&&i.naturalHeight>600);i.onerror=reject;i.src='/home/art/library-nebula.webp'})")
+                    assert page.evaluate("()=>new Promise((resolve,reject)=>{const wide=matchMedia('(orientation:landscape)').matches,i=new Image();i.onload=()=>resolve(i.naturalWidth===(wide?1672:1024)&&i.naturalHeight===(wide?941:1536));i.onerror=reject;i.src=wide?'/home/art/library-nebula-landscape.webp':'/home/art/library-nebula.webp'})")
                     if lang=='zh':
                         assert page.locator('.library-motto').evaluate("""e=>{
                           const node=e.firstChild,chars=[...node.textContent],bounds=chars.map((c,i)=>{const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+1);return r.getBoundingClientRect()});

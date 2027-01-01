@@ -56,11 +56,19 @@ def run():
                 assert page.locator('.masthead .bar').evaluate('e=>e.getBoundingClientRect().height')==(82 if width>1080 else 74 if width>760 else 66)
                 assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--mail-paper').trim()")=='#e5e8ee'
                 assert page.evaluate("getComputedStyle(document.querySelector('.postoffice-sky')).position")=='fixed'
+                assert page.evaluate("getComputedStyle(document.querySelector('.postoffice-sky'),'::before').animationName")=='none'
+                assert page.evaluate("getComputedStyle(document.querySelector('.postoffice-sky'),'::after').animationName")=='none'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                assert page.locator('.stationery').evaluate("e=>getComputedStyle(e).backgroundColor")== 'rgba(0, 0, 0, 0)'
+                if width>=1440:
+                    room=page.locator('.route-room').bounding_box();letter=page.locator('#paper').bounding_box();desk=page.locator('.stationery').bounding_box()
+                    assert room['x']<letter['x']<desk['x'] and letter['y']+letter['height']<=900
                 assert page.locator('#letter').evaluate("c=>c.width===1500 && c.height===1120 && Math.abs(c.clientWidth/c.clientHeight-1500/1120)<.02 && getComputedStyle(c).filter==='none'")
                 assert page.locator('#scenes button').count()==5
                 assert page.locator('#scenes [aria-disabled=true]').count()==1
-                assert page.locator('#scenes button[aria-pressed=true]').evaluate("e=>e.style.backgroundImage.includes('/lab/art/harbor.webp')")
+                for i,path in enumerate(('/lab/art/postcards.webp','/postcards/art/orrery.webp','/postcards/art/harbor.webp','/postcards/art/light-year.webp')):
+                    assert page.locator('#scenes button').nth(i).evaluate('e=>e.style.backgroundImage').endswith(path+'\")')
+                assert page.locator('#scenes button[aria-pressed=true]').evaluate("e=>e.style.backgroundImage.includes('/postcards/art/harbor.webp')")
                 assert page.locator('#date').input_value()=='1845-07-19'
                 assert page.locator('#to').input_value()=='3' and page.locator('#to option').count()==8
                 assert page.locator('#download').is_disabled()
@@ -72,6 +80,11 @@ def run():
                 assert page.locator('#orbit-destinations button').count()==8
                 page.locator('#open-letter').click()
                 assert page.locator('#paper').get_attribute('data-open')=='true'
+                if width in (390,1440):
+                    for i in (0,1,3,2):
+                        page.locator('#scenes button').nth(i).click()
+                        page.wait_for_function('!document.querySelector("#seal").disabled')
+                        assert page.locator('#scenes button').nth(i).get_attribute('aria-pressed')=='true'
                 page.locator('#orbit-destinations button[data-planet="5"]').click()
                 assert page.locator('#to').input_value()=='5'
                 assert page.locator('#orbit-destinations button[data-planet="5"]').get_attribute('aria-pressed')=='true'
@@ -87,6 +100,9 @@ def run():
                 assert not page.locator('.passport-dialog').is_visible()
                 result=composed(page)
                 assert page.locator('#route-chart').get_attribute('data-delivery-progress')=='1'
+                assert page.locator('#route-chart').get_attribute('data-arrived')=='true'
+                assert page.locator('#mail-trail').get_attribute('d')==page.locator('#mail-route').get_attribute('d')
+                assert page.locator('#mail-trail').evaluate('e=>Number(e.style.strokeDashoffset)')==0
                 capture('stamped','#letter')
                 assert page.locator('[data-passport] b').inner_text()=='1/3'
                 if width in (390,820,1440):
@@ -123,7 +139,7 @@ def run():
                 assert page.locator('#scenes [aria-disabled=true]').count()==0
                 page.locator('#scenes button').last.click()
                 page.wait_for_function("!document.querySelector('#seal').disabled")
-                assert page.locator('#scenes button[aria-pressed=true]').evaluate("e=>e.style.backgroundImage.includes('/lab/art/observatory.webp')")
+                assert page.locator('#scenes button[aria-pressed=true]').evaluate("e=>e.style.backgroundImage.includes('/postcards/art/observatory.webp')")
                 capture('unlocked','#letter')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 assert not errors,errors
@@ -132,6 +148,29 @@ def run():
             ctx=browser.new_context(viewport={'width':width,'height':844 if width==390 else 900},locale=lang,reduced_motion='no-preference')
             ctx.route('**/*',lambda r:route(r,False));page=ctx.new_page();load(page,lang)
             box=page.locator('.postoffice-sky').bounding_box()
+            # Isolate the actual painted layer: no stars/canvas, text or other
+            # moving foreground can cause these screenshots to differ.
+            layer=page.add_style_tag(content='#postoffice-motion,main,.masthead,footer,.skip{visibility:hidden!important}')
+            sky=page.locator('.postoffice-sky')
+            art_before=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
+            near_before=sky.evaluate("e=>getComputedStyle(e,'::after').transform")
+            assert 'postoffice-nebula.webp' in sky.evaluate("e=>getComputedStyle(e,'::before').backgroundImage")
+            paint_a=page.screenshot(path=OUT/f'postcards-painted-a-{lang}-{width}.png')
+            page.wait_for_timeout(1600)
+            assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")!=art_before
+            assert sky.evaluate("e=>getComputedStyle(e,'::after').transform")!=near_before
+            paint_b=page.screenshot(path=OUT/f'postcards-painted-b-{lang}-{width}.png')
+            assert paint_a!=paint_b
+            layer.evaluate('e=>e.remove()')
+            page.wait_for_function("document.body.dataset.postalIdle==='true'")
+            assert page.locator('#paper').evaluate("e=>getComputedStyle(e).animationPlayState")=='running'
+            page.locator('#message').focus()
+            assert page.locator('#paper').evaluate("e=>getComputedStyle(e).animationPlayState")=='paused'
+            still=page.locator('#paper').evaluate("e=>getComputedStyle(e).transform")
+            page.wait_for_timeout(280)
+            assert page.locator('#paper').evaluate("e=>getComputedStyle(e).transform")==still
+            page.locator('#message').evaluate('e=>e.blur()')
+            page.evaluate('scrollTo(0,0)')
             first=page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")
             page.screenshot(path=OUT/f'postcards-motion-a-{lang}-{width}.png')
             page.wait_for_timeout(1200)
@@ -140,12 +179,16 @@ def run():
             page.evaluate("scrollTo(0,500)")
             assert page.locator('.postoffice-sky').bounding_box()==box
             page.locator('#motion-control').click()
+            art_frozen=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
             frozen=page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")
             page.wait_for_timeout(350)
             assert page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")==frozen
+            assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")==art_frozen
             page.locator('#motion-control').click()
             composed(page)
             page.wait_for_function("Number(document.querySelector('#route-chart').dataset.deliveryProgress)>.18")
+            assert 0<page.locator('#mail-trail').evaluate('e=>Number(e.style.strokeDashoffset)')<100
+            assert page.locator('#route-chart').get_attribute('data-arrived')=='false'
             page.screenshot(path=OUT/f'postcards-flight-{lang}-{width}.png')
             page.locator('#motion-control').click()
             frozen=page.locator('#route-chart').get_attribute('data-delivery-progress')
@@ -153,7 +196,9 @@ def run():
             assert page.locator('#route-chart').get_attribute('data-delivery-progress')==frozen
             page.locator('#motion-control').click()
             page.wait_for_function("document.querySelector('#route-chart').dataset.deliveryProgress==='1'")
+            assert page.locator('#route-chart').get_attribute('data-arrived')=='true'
+            assert page.locator('#mail-trail').evaluate('e=>Number(e.style.strokeDashoffset)')==0
             ctx.close()
         browser.close()
-    print('16 bilingual viewport contexts, 6 exact pre/post stylesheet canvas PNG byte comparisons, original 1500x1120 downloads, 5 artworks, astronomy, message/date, local stamps and unlock verified.')
+    print('16 bilingual viewport contexts, 6 exact pre/post stylesheet canvas PNG byte comparisons, original 1500x1120 downloads, 5 artworks, astronomy, message/date, local stamps, unlock, two independently moving painted layers, idle/interaction stability and progressive flight verified.')
 if __name__=='__main__':run()

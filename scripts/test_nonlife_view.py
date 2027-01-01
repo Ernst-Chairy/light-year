@@ -27,7 +27,7 @@ def assert_layout(page,name,lang,width):
     assert page.locator(".course-nav a").count()==5
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(name,lang,width,page.evaluate("document.documentElement.scrollWidth"))
     assert page.locator(".library-sky").evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
-    assert page.locator(".library-nebula").evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+    assert page.locator(".library-nebula").evaluate("e=>getComputedStyle(e).backgroundImage.includes(matchMedia('(orientation:landscape)').matches?'/home/art/library-nebula-landscape.webp':'/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
     assert page.locator("#library-sky-toggle").is_hidden()
     assert page.locator('link[href="/learn/non-life/course.css?v=4"]').count()==1
     assert page.locator("body").get_attribute("data-learn-sky")=="non-life"
