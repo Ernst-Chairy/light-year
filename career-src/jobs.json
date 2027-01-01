@@ -4500,5 +4500,60 @@
       "Office software",
       "Cross-functional collaboration"
     ]
+  },
+  {
+    "id": "anker-supply-chain-management-shenzhen-2027",
+    "company": [
+      "安克创新",
+      "Anker Innovations"
+    ],
+    "title": [
+      "供应链管理工程师—深圳（2027届）",
+      "Supply chain management engineer — Shenzhen, 2027 graduates"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2027-01-02T07:49:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "独立职位未公布截止日期；批次毕业区间不是申请截止。",
+      "No individual closing date stated; the campaign graduation window is not an application deadline."
+    ],
+    "location": [
+      "深圳，正式校招；岗位可能分配到国际物流、区域供应链或其他供应链方向，未说明境外工作地点或派驻。",
+      "Shenzhen, permanent campus recruitment. Possible assignment to international logistics, regional supply chain or other supply-chain responsibilities; no overseas work location or posting stated."
+    ],
+    "degree": [
+      "2027届本科及以上，专业不限；雇主校招公告毕业范围为2026年9月1日—2027年12月31日。",
+      "2027 graduates, bachelor's degree or above, all majors accepted; employer campaign graduation window 1 September 2026–31 December 2027."
+    ],
+    "work": [
+      "六类职责之一：订单履约与需求变更、供应需求计划、采购履行、国际物流与仓网方案、关务合规、区域供应链（海外市场产需协调、库存周转及物流网络分析）。",
+      "One of six workstreams: order fulfillment and demand changes, supply/demand planning, procurement execution, international logistics and warehouse network planning, customs compliance, or regional supply chain (overseas market allocation, inventory turnover and logistics network analysis)."
+    ],
+    "requirements": [
+      "逻辑思维、数据分析、办公软件、沟通协作、抗压能力与供应链领域长期发展意愿；独立岗位未列语言考试、SQL或具体专业硬门槛。",
+      "Logical and analytical skills, office software, communication, collaboration, resilience, and long-term interest in supply chain. The individual listing does not stipulate a language exam, SQL, or an exclusive degree field."
+    ],
+    "caveat": [
+      "这是一项深圳供应链校招的多方向岗位，而非明确海外区域定向岗位。海外区域供应链及国际物流只是可能方向；不能保证落在国际业务、外派或出差。需核方向分配、工作任务与培训安排。薪资、具体申请截止及海外地点未披露；显示投递入口不保证剩余名额。",
+      "This Shenzhen supply-chain graduate vacancy has several possible functional assignments, not a dedicated overseas-region role. Overseas regional supply chain and international logistics are possible tracks only; international duties, travel or relocation are not guaranteed. Confirm actual track allocation, tasks and training. Salary, individual closing date and overseas location are undisclosed; a visible Apply control does not guarantee remaining places."
+    ],
+    "url": "https://anker-in.jobs.feishu.cn/campushirecn/position/7676005986402224435/detail",
+    "evidence": "https://career.nankai.edu.cn/correcruit/content/id/116865.html",
+    "evidence_note": [
+      "1月2日实见雇主独立职位7676005986402224435、深圳、正式校招、完整职责和要求以及投递按钮；南开大学刊载雇主2027全球校招简章补充毕业区间。雇主岗位列表亦列六类工作方向。",
+      "On 2 January the individual employer vacancy 7676005986402224435 displayed Shenzhen, permanent graduate recruitment, responsibilities, requirements and an Apply button. Nankai University hosts the employer's 2027 global campaign notice with graduation window; the employer's job directory also lists the six possible tracks."
+    ],
+    "skills": [
+      "Data analysis",
+      "Office software",
+      "Demand planning",
+      "Supply-chain coordination",
+      "Inventory analysis",
+      "Project coordination",
+      "International logistics",
+      "Customs compliance"
+    ]
   }
 ]
