@@ -3686,5 +3686,57 @@
       "Internal audit",
       "Risk management"
     ]
+  },
+  {
+    "id": "kpmg-sg-governance-risk-2027",
+    "company": [
+      "毕马威（新加坡）",
+      "KPMG Singapore"
+    ],
+    "title": [
+      "企业治理与风险咨询校招（2027届）",
+      "Governance & Risk Graduate Associate 2027"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2027-01-01T11:44:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网职位页面未公布截止日；2026年12月5日开放申请，投递前复核。",
+      "No closing date shown on the individual vacancy; applications opened 5 December 2026. Recheck before applying."
+    ],
+    "location": [
+      "新加坡；当地正式岗位，境外学位认可及工作许可待核",
+      "Singapore; permanent local role, with overseas degree recognition and work authorization unconfirmed"
+    ],
+    "degree": [
+      "毕业区间2026年1月–2027年9月；商科与会计专业鼓励申请，亦接受其他专业的毕业生。",
+      "Graduation dates January 2026–September 2027; business and accountancy students are encouraged to apply, and graduates of other disciplines are also welcome."
+    ],
+    "work": [
+      "参与企业治理、企业风险管理及内控咨询项目；分析经营流程与合规风险，协助管理层研讨会、风险框架和控制措施改进，将风险管理纳入预算、战略计划等经营环节。",
+      "Support corporate governance, enterprise risk and control advisory engagements; review business processes and compliance risks, facilitate management workshops, improve risk and control frameworks, and help integrate risk management into budgeting and strategic planning."
+    ],
+    "requirements": [
+      "对企业治理、风险管理及控制感兴趣；具备清晰的书面与口头表达能力、细致的分析能力；数据分析技能为加分项，而非必需。官网未列特定英语证书或分数。",
+      "Interest in governance, risk and control; clear writing and articulation, attention to detail and curiosity. Data analytics skills are advantageous, not mandatory. No specific English certificate or score is listed."
+    ],
+    "caveat": [
+      "这是新加坡当地招聘，并非国内入职后外派。职位页未单列学位层级门槛或境外学历要求；本科候选人仍需核实具体学历资格、实际工作英语水平及工作签证支持。可参与内审、合规、可持续发展咨询等方向，项目分配因业务需求而异。",
+      "This is a local Singapore hire, not a transfer from a China-based role. The posting does not specify a degree-level threshold or overseas qualification rules; bachelor’s candidates should confirm educational eligibility, working-language expectations and visa sponsorship. Engagements can include internal audit, compliance and sustainability advisory; assignments depend on business needs."
+    ],
+    "url": "https://careers.kpmg.com.sg/job/Consulting,-Governance-&-Risk-Graduate-Associate-2027/58747044/",
+    "evidence": "https://kpmg.com/sg/en/careers/graduates/university-graduate-opportunities.html",
+    "evidence_note": [
+      "1月1日雇主官网独立职位页面仍有两处 Apply now 控件、正式用工类型与毕业区间；附官方校招总说明。未确认个人资格，未提交申请。",
+      "On 1 January the individual employer posting still displayed two Apply now controls, permanent employment and the graduation window. The accompanying official graduate site describes the broader recruitment programme. Personal eligibility has not been confirmed; no application was submitted."
+    ],
+    "skills": [
+      "Enterprise risk management",
+      "Business process analysis",
+      "Internal control",
+      "Workshop facilitation",
+      "Data analytics"
+    ]
   }
 ]
