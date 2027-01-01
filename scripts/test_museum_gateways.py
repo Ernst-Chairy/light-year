@@ -98,11 +98,14 @@ with sync_playwright() as p:
                 path_routes=['project','management','bi','finance']
                 assert page.locator('.career-door .career-door-link').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/career/projects/','/career/paths/','/career/cases/']
                 assert page.locator('.portfolio-dossier,.path .source,.resource-pair .step-link').count()==0
-                assert page.locator('#voyage-nav a').count()==4
-                assert page.locator('#voyage-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/career/jobs/','/career/paths/','/career/projects/','/career/cases/']
-                assert page.locator('#voyage-nav a').all_text_contents()==(['Radar','Paths','Projects','Cases'] if lang=='en' else ['雷达','航线','项目','案例'])
+                assert page.locator('#voyage-nav a').count()==5
+                assert page.locator('#voyage-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/career/','/career/projects/','/career/paths/','/career/cases/','/career/jobs/']
+                assert page.locator('#voyage-nav a').all_text_contents()==(['Career','Projects','Paths','Cases','Radar'] if lang=='en' else ['远航','项目','航线','案例','雷达'])
                 assert page.locator('.voyage-footer a').count()==0 and 'Isaac Cheney' in page.locator('.voyage-footer').inner_text()
-                assert page.locator('#evidence .voyage-learn').count()==1
+                assert page.locator('#evidence,#sources,.career-utility').count()==0
+                assert page.locator('#voyage-nav a[aria-current="page"]').get_attribute('href')=='/career/'
+                assert page.locator('.career-door-number').all_text_contents()==['01','02','03','04']
+                if lang!='en':assert page.locator('.career-door h2,.career-radar-strip h2').all_text_contents()==['项目展示','职业航线','案例练习','岗位雷达']
             widths=(320,360,390,430,768,820,1024,1440,1920) if host in ('universe','epoch','learn','career') else (320,390,820,1440)
             for width in widths:
                 page.set_viewport_size({'width':width,'height':844 if host in ('universe','epoch','learn','career') and width<=430 else 900})
@@ -112,6 +115,7 @@ with sync_playwright() as p:
                     cta=page.locator('.hero .primary').bounding_box()
                     first=page.locator('.career-feature').bounding_box()
                     assert cta['y']+cta['height']<=460,(width,lang,cta)
+                    assert page.locator('.career-door-number').evaluate_all('xs=>xs.every(x=>getComputedStyle(x).whiteSpace==="nowrap" && x.scrollHeight<=x.clientHeight+1)'),(width,lang,'number wraps')
                     if width in (390,1440):
                         assert first['y']+first['height']<=844,(width,lang,first)
                     mast=page.locator('.voyage-navwrap').bounding_box()
@@ -607,6 +611,9 @@ with sync_playwright() as p:
                         assert page.locator('html').get_attribute('lang')!=start and page.url.endswith(f'/{room}/')
                         page.locator('#language').click()
                         assert page.locator('html').get_attribute('lang')==start
+                page.locator('#voyage-nav a[href="/career/"]').click()
+                assert page.url in ('https://career.light-year.space/','https://career.light-year.space/zh/','https://career.light-year.space/career/','https://career.light-year.space/career/zh/')
+                assert page.locator('#voyage-nav a[aria-current="page"]').get_attribute('href')=='/career/'
                 for path in path_routes:
                     page.goto('https://career.light-year.space/paths/')
                     page.locator(f'#paths a[href="/career/paths/{path}/"]').click()
