@@ -126,8 +126,35 @@
 .city-room[data-motion=paused] .ship-flow path{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.city-room:not([data-motion=playing]) .ship-flow{display:none}}
 
-/* The crisp chart owns the clocktower. Behind it, only a softened far-water
-   crop from the approved illustration remains; no second recognizable tower. */
-.city-room .harbor-backdrop{background:radial-gradient(ellipse at 80% 86%,#263967 0%,transparent 62%),linear-gradient(140deg,#0a1734,#0a1530 55%,#10294d);overflow:hidden}
-.city-room .harbor-backdrop::before{content:"";position:absolute;inset:-3%;background-image:linear-gradient(115deg,#0610289c,#0b1a42a3 40%,#1019347a),url('tidal-clocktower.webp?v=76db9f7e0034');background-size:cover,300% auto;background-position:center,right bottom;background-repeat:no-repeat;filter:blur(13px);opacity:.64}
-@media(max-aspect-ratio:1/1){.city-room .harbor-backdrop::before{background-size:cover,auto 260%;background-position:center,91% 94%;filter:blur(12px)}}
+/* The waterfront view is independent of the overhead construction map.
+   Only the moving fog overlay is softened; the actual painting stays sharp. */
+.city-room .harbor-backdrop{background:linear-gradient(90deg,#07152f58 0%,#07152f36 55%,#06122912 100%),url('moonlit-quays.webp?v=b48066676f40') center center/cover no-repeat;overflow:hidden}
+.city-room .harbor-backdrop::before{content:none}
+.city-room .harbor-backdrop::after{opacity:.64}
+@media(max-aspect-ratio:1/1){.city-room .harbor-backdrop{background-image:linear-gradient(180deg,#05132975 0%,#07152f64 44%,#06122930 100%),url('moonlit-quays.webp?v=b48066676f40');background-position:72% center;background-size:cover}}
+
+/* Waterfront and city ledger: an actual animated reflection layer beneath the
+   stable, independently scrolling civic instrument. Clear art, no whole-scene blur. */
+.city-room .harbor-backdrop{background:#06142d url('moonlit-quays.webp?v=b48066676f40') center center/cover no-repeat}
+#harbor-water-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.city-room .harbor-backdrop::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#04112676 0%,#06152b31 47%,#07152f16 100%)}
+.city-room .harbor-backdrop::after{content:none}
+@media(max-aspect-ratio:1/1){.city-room .harbor-backdrop{background-position:72% center;background-size:cover}.city-room .harbor-backdrop::before{background:linear-gradient(180deg,#04112687 0%,#05132a52 48%,#04152b28 100%)}}
+.city-room .city-intro{padding-bottom:24px;border-color:#bad0f44a;text-shadow:0 2px 9px #041023}
+.city-room .city-vitals{background:linear-gradient(90deg,#07152c59,#0a1a3452 72%,#08173326);backdrop-filter:none;border-block-color:#d4b78c4f;padding:14px 0 15px;box-shadow:none}
+.city-room .city-vitals>div{border-color:#d8c4a53d;text-shadow:0 2px 7px #030b1e}
+.city-room .city-vitals strong{color:#f5d8a6}
+.city-room .city-pane{border:0;border-top:1px solid #e3c19177;border-bottom:1px solid #cad4eb24;border-radius:0;backdrop-filter:none;background:linear-gradient(130deg,#06162fc4,#07152ea8 82%,#081b3890);text-shadow:0 1px 5px #020916;box-shadow:none}
+.city-room .city-pane h2{color:#f4d7a5}
+.city-room .city-pane .folio{color:#dfc297}
+.city-room .chronicle{background:linear-gradient(90deg,#07162c9c,#07162c60);padding:18px 14px 6px;margin-top:40px;border-top:1px solid #d2b18965}
+.city-room .chronicle-head{border-bottom-color:#dac29c57}
+.city-room .ledger-row{background:none;border-bottom-color:#c0d0ed42;text-shadow:0 1px 5px #020a1c}
+.city-room .ledger-row[open]{background:#0919337a}
+.city-room .map-inspector{backdrop-filter:none;background:#08172dde}
+.city-room .map-toolbar,.city-room .map-legend,.city-room #district-list{filter:none;text-shadow:0 1px 5px #030b1b}
+.city-room .map-toolbar{border-bottom:0}
+.city-room .capacities{margin-top:36px}
+.city-room .map-scroll{box-shadow:0 18px 45px #02071365}
+.city-room.harbor-suspended .map-mist,.city-room.harbor-suspended .map-world::after,.city-room.harbor-suspended .ship-flow path{animation-play-state:paused}
+@media(max-width:780px){.city-room .city-vitals{padding:9px 0 12px;background:linear-gradient(90deg,#06142b6c,#091a344a)}.city-room .city-pane{background:linear-gradient(120deg,#06172ed9,#081b34b8);padding:18px 14px}.city-room .chronicle{padding:10px 8px 4px;margin-top:28px}.city-room .map-scroll{box-shadow:0 8px 22px #02071370}}

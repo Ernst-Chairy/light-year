@@ -31,7 +31,10 @@ def main():
     assert page.locator('#harbor-image').evaluate('e=>e.complete&&e.naturalWidth>0')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(lang,width)
     assert page.locator('.harbor-backdrop').evaluate('e=>getComputedStyle(e).position')=='fixed'
+    assert page.locator('.harbor-backdrop').evaluate("e=>getComputedStyle(e).backgroundImage.includes('moonlit-quays.webp') && getComputedStyle(e).filter==='none' && !getComputedStyle(e,'::before').backgroundImage.includes('url(')")
+    assert page.evaluate("async()=>{const im=new Image(); im.src='/harbor/moonlit-quays.webp?v=b48066676f40'; await im.decode(); return im.naturalWidth === 1672 && im.naturalHeight === 941}")
     assert page.locator('body').get_attribute('data-motion')=='paused'
+    page.wait_for_function("document.querySelector('.harbor-backdrop').dataset.waterReady==='true'")
     if width in [390,1440]:page.screenshot(path=OUT/f'city-opening-{lang}-{width}.png',animations='disabled')
     if width<760:
      page.locator('#menu-toggle').click();assert page.locator('#navigation').is_visible()
@@ -56,6 +59,22 @@ def main():
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(lang,width,'after')
     assert not errors,errors
     ctx.close()
+  # Actual independently moving background, with construction map fully off screen.
+  for width,height in [(1440,900),(390,844)]:
+   ctx=browser.new_context(viewport={'width':width,'height':height},locale='zh-CN',reduced_motion='no-preference');ctx.route('**/*',route)
+   page=ctx.new_page();page.goto(HOST+'/harbor/');page.wait_for_function("document.querySelector('.harbor-backdrop').dataset.waterReady==='true'")
+   page.locator('.chronicle').scroll_into_view_if_needed();page.wait_for_timeout(500)
+   rect=page.locator('#map-scroll').bounding_box();assert rect['y']+rect['height']<0,(width,rect)
+   fixed=page.locator('.harbor-backdrop').bounding_box();before=page.locator('.chronicle').bounding_box()['y']
+   a=page.locator('#harbor-water-motion').evaluate('e=>e.toDataURL()');page.wait_for_timeout(800);b=page.locator('#harbor-water-motion').evaluate('e=>e.toDataURL()')
+   assert a!=b,(width,'background-only canvas pixels should change')
+   page.evaluate('scrollBy(0,-100)');assert page.locator('.harbor-backdrop').bounding_box()==fixed
+   assert abs(page.locator('.chronicle').bounding_box()['y']-before)>50
+   page.locator('#motion-control').click();page.wait_for_timeout(300)
+   a=page.locator('#harbor-water-motion').evaluate('e=>e.toDataURL()');page.wait_for_timeout(650);b=page.locator('#harbor-water-motion').evaluate('e=>e.toDataURL()')
+   assert a==b,(width,'paused background must be stable')
+   page.screenshot(path=OUT/f'city-background-only-{width}.png')
+   ctx.close()
   # Complete a deterministic successful charter through the real in-page state machine.
   ctx=browser.new_context(viewport={'width':1440,'height':900},locale='en-US',reduced_motion='reduce');ctx.route('**/*',route)
   page=ctx.new_page();page.goto(HOST+'/harbor/');page.wait_for_selector('#plots .plot')
