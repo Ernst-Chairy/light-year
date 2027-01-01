@@ -600,13 +600,17 @@ with sync_playwright() as p:
                 for room,selector,expected in (
                     ('paths','#paths a[href^="/career/paths/"]',4),
                     ('projects','#projects .portfolio-dossier',3),
-                    ('cases','#cases a[href^="/career/cases/"]',2),
+                    ('cases','#cases a[href^="/career/cases/"]',3),
                     ('jobs','.job-card',total),
                 ):
                     page.locator(f'#voyage-nav a[href="/career/{room}/"]').click()
                     assert page.url.endswith(f'/{room}/') and not '#' in page.url
                     assert page.locator('h1').is_visible()
                     assert page.locator(selector).count()==expected,(room,selector,page.locator(selector).count())
+                    if room=='cases':
+                        assert page.locator(selector).evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[
+                            '/career/cases/rollout/','/career/cases/margin/','/career/cases/global-e-bridge/',
+                        ]
                     assert page.locator(f'#voyage-nav a[aria-current="page"][href="/career/{room}/"]').count()==1
                     assert page.locator('html').get_attribute('lang').startswith(lang)
                     if room!='jobs':
