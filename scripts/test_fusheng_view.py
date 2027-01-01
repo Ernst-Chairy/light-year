@@ -1,5 +1,6 @@
 """Scoped Fusheng folio review: existing published story, chronology and paired editions."""
 import mimetypes
+import os
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlparse
@@ -38,6 +39,11 @@ def ensure(page):
     assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
     assert page.locator('.blog-footer a').count()==1
     assert page.locator('body.fusheng-room').count()==1
+    assert page.locator('#folio-atmosphere-style').count()==1
+    assert page.locator('.folio-atmosphere').evaluate("e=>getComputedStyle(e).position==='fixed'&&getComputedStyle(e).pointerEvents==='none'")
+    assert page.locator('#folio-motion').get_attribute('aria-pressed')=='true'
+    assert page.locator('.folio-night-art').evaluate("i=>i.complete&&i.naturalWidth>0")
+
     assert page.locator('#journal-navigation a').count()==4
     assert page.locator('#journal-menu').count()==1
     page.evaluate('document.fonts.ready')
@@ -72,7 +78,7 @@ def links(page):
     return page.locator('.journal-card:visible h2 a').evaluate_all("a=>a.map(e=>e.getAttribute('href'))")
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel='chrome')
+    browser=p.chromium.launch(executable_path=os.environ['CHROMIUM_PATH'],args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']) if 'CHROMIUM_PATH' in os.environ else p.chromium.launch(channel='chrome')
     OUT.mkdir(parents=True,exist_ok=True)
     for lang in ('en','zh-CN'):
         page=browser.new_page(locale='en-US' if lang=='en' else 'zh-CN',reduced_motion='reduce')
@@ -184,6 +190,56 @@ with sync_playwright() as p:
     for route in ('/','/blog/observations/','/2026/12/29/light-year-a-home-on-the-web/en/'):
         assert page.goto(HOST+route).ok
         assert page.locator('link[href^="/blog/fusheng.css"]').count()==0
+        assert page.locator('#folio-atmosphere-style,.folio-atmosphere').count()==0
     page.close()
+    # Real active animation on the selected, fixed, native illustration.
+    # Check both locale paths and orientation, pause, resume and reduced motion.
+    for lang in ('zh-CN','en'):
+        for width,height in ((390,844),(820,1180),(1280,800),(1440,900)):
+            page=browser.new_page(locale=lang,viewport={'width':width,'height':height},reduced_motion='no-preference')
+            errors=[]
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            page.route('**/*',serve)
+            route=HOST+'/2026/12/29/fusheng-prologue/'+('en/' if lang=='en' else '')
+            assert page.goto(route).ok
+            page.locator('.folio-night-art').evaluate('i=>i.decode()')
+            assert page.locator('.folio-night-art').evaluate("i=>i.currentSrc.includes(innerWidth>innerHeight?'landscape.webp':'portrait.webp')")
+            assert page.locator('.folio-night-art').evaluate("i=>i.naturalWidth===(innerWidth>innerHeight?1672:1024)")
+            page.evaluate('document.fonts.ready')
+            sky=page.locator('.folio-atmosphere')
+            box=sky.bounding_box()
+            text_y=page.locator('.article-body').bounding_box()['y']
+            # Use stable page-space scrolling outside the cover, not image animation.
+            page.evaluate("scrollTo(0,scrollY+document.querySelector('.article-body').getBoundingClientRect().top-100)")
+            page.wait_for_timeout(240)
+            assert sky.bounding_box()==box,(lang,width)
+            assert page.locator('.article-body').bounding_box()['y']<text_y
+            canvas=page.locator('.folio-moving-light')
+            a=canvas.evaluate("c=>c.toDataURL()")
+            page.wait_for_timeout(800)
+            assert canvas.evaluate("c=>c.toDataURL()")!=a,(lang,width,'real canvas')
+            if width in (390,1440):
+                page.screenshot(path=OUT/f'folio-motion-{lang}-{width}-a.png')
+                page.wait_for_timeout(2200)
+                page.screenshot(path=OUT/f'folio-motion-{lang}-{width}-b.png')
+            page.evaluate('scrollTo(0,0)')
+            btn=page.locator('#folio-motion')
+            btn.click()
+            assert btn.get_attribute('aria-pressed')=='true'
+            paused=canvas.evaluate("c=>c.toDataURL()")
+            page.wait_for_timeout(300)
+            assert canvas.evaluate("c=>c.toDataURL()")==paused
+            btn.click()
+            assert btn.get_attribute('aria-pressed')=='false'
+            page.wait_for_timeout(300)
+            assert canvas.evaluate("c=>c.toDataURL()")!=paused
+            page.emulate_media(reduced_motion='reduce')
+            page.wait_for_function("document.querySelector('#folio-motion').getAttribute('aria-pressed')==='true'")
+            assert btn.get_attribute('aria-pressed')=='true'
+            paused=canvas.evaluate("c=>c.toDataURL()")
+            page.wait_for_timeout(300)
+            assert canvas.evaluate("c=>c.toDataURL()")==paused
+            assert not errors,errors
+            page.close()
     browser.close()
 print('Fusheng: 14 works / 28 real language editions, full cover art, unchanged chapter order and period links, volume navigation, reader controls, seven-width representative screenshots, 82/74/66 mast and keyboard menu, non-sticky immersive readers, separate collection boundary.',flush=True)

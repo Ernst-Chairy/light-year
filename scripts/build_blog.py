@@ -379,8 +379,26 @@ def fusheng_shell(page, *, listing=False):
         .replace("/blog/blog.js?v=7", "/blog/blog.js?v=11")
         .replace("/blog/fusheng.css?v=2", "/blog/fusheng.css?v=3")
         .replace("/blog/fusheng-series.css?v=2", "/blog/fusheng-series.css?v=3"))
+    def local_asset(asset):
+        return f"/blog/{asset}?v={sha256((ROOT/'blog'/asset).read_bytes()).hexdigest()[:12]}"
+    scenery = (
+        '<div class="folio-atmosphere" aria-hidden="true"><picture>'
+        f'<source media="(orientation: landscape)" srcset="{local_asset("media/fusheng-long-night-landscape.webp")}">'
+        f'<img class="folio-night-art" src="{local_asset("media/fusheng-long-night-portrait.webp")}" alt="" decoding="async">'
+        '</picture><canvas class="folio-moving-light"></canvas><div class="folio-reading-veil"></div></div>'
+    )
+    page = page.replace('</head>', f'<link rel="stylesheet" id="folio-atmosphere-style" href="{local_asset("fusheng-atmosphere.css")}">'
+        f'<script defer src="{local_asset("fusheng-atmosphere.js")}"></script></head>', 1)
+    page = page.replace('<main id="main" class="blog-wrap">', scenery+'<main id="main" class="blog-wrap">', 1)
+    motion = '<button type="button" id="folio-motion" aria-pressed="false" aria-label="Pause atmosphere / 暂停背景动画"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>'
+    page = page.replace('<div class="journal-tools">', '<div class="journal-tools">'+motion, 1)
     if listing:
         page = re.sub(r'<div class="journal-count">.*?</div>', '', page, count=1)
+        # Both identical title strings remain intact, with independent locale
+        # spans so the shared language switch cannot erase the calligraphy.
+        title = i18n("浮生录——盛世长歌", "Chronicle of Mortal Lives")
+        poetic = '<span class="folio-ink-title" data-en="Chronicle">浮生录</span><span data-en=" of Mortal Lives">——盛世长歌</span>'
+        page = page.replace(f'<h1>{title}</h1>', f'<h1>{poetic}</h1>', 1)
     page = page.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>', 1)
     return page.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n', '', 1)
 
