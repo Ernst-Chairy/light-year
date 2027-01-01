@@ -1,35 +1,113 @@
 """Bilingual SQL folio screenshot and existing interactions in a real browser."""
 from pathlib import Path
 from urllib.parse import urlparse
-import mimetypes, subprocess, sys, base64, os
+import mimetypes, subprocess, sys, base64, os, hashlib
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/sql-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
 PAGES={"overview":"","basics":"basics/","joins":"joins/","analysis":"analysis/","quarterly":"quarterly/"}
 COUNTS={"basics":5,"joins":5,"analysis":6,"quarterly":6}
-def route(r):
-    url=urlparse(r.request.url)
-    if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
-    path=url.path
+def serve_fixture(r,path):
     if path in ("/","/zh/"):path="/learn"+path
     elif path.startswith(("/sql/","/career-roadmap/")):path="/learn"+path
     if path.endswith("/"):path+="index.html"
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+def route(r):
+    url=urlparse(r.request.url)
+    if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
+    return serve_fixture(r,url.path)
+
+DOWNLOAD_NAMES=("rollout.sql","run_sql.py","answers.sql","quarterly.sql","quarterly-answers.sql","quarterly-brief.md")
+# Chromium's native <a download> requests bypass context.route(). Do not let a
+# pre-merge check fetch unchanged or stale production files. Serve the exact
+# same generated pages and their real download paths from a candidate-only
+# loopback server; continue testing all other interactions on the public-shaped
+# fixture above. Only these explicit public course files are served by HTTP.
+DOWNLOAD_HTTP={
+    "/sql/":"learn/sql/index.html",
+    "/sql/analysis/":"learn/sql/analysis/index.html",
+    "/sql/quarterly/":"learn/sql/quarterly/index.html",
+    **{prefix+name:"learn/sql/files/"+name for prefix in ("/learn/sql/files/","/sql/files/") for name in DOWNLOAD_NAMES},
+}
+
+@contextmanager
+def candidate_download_server():
+    requests=[]
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            path=urlparse(self.path).path
+            local=DOWNLOAD_HTTP.get(path)
+            if not local:
+                self.send_error(404);return
+            data=(ROOT/local).read_bytes()
+            suffix=Path(local).suffix
+            kind={".sql":"application/sql",".py":"application/octet-stream",".md":"text/markdown; charset=utf-8",".html":"text/html; charset=utf-8"}[suffix]
+            requests.append((path,hashlib.sha256(data).hexdigest()))
+            self.send_response(200)
+            self.send_header("Content-Type",kind)
+            self.send_header("Content-Length",str(len(data)))
+            self.send_header("Cache-Control","no-store")
+            self.end_headers();self.wfile.write(data)
+        def log_message(self,*args):pass
+    server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
+    thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_port}",requests
+    finally:
+        server.shutdown();server.server_close();thread.join()
+
+def loopback_download_route(origin,r):
+    url=urlparse(r.request.url)
+    if url.scheme!="http" or url.netloc!=urlparse(origin).netloc:return r.abort()
+    if url.path in DOWNLOAD_HTTP:return r.continue_()
+    # CSS, scripts and fonts use the same checkout fixture, never live assets.
+    return serve_fixture(r,url.path)
+
+def verify_downloads(page,download_page,origin,requests,lang,names):
+    # This must be the same actual generated page, not a test-created anchor.
+    download_page.goto(origin+urlparse(page.url).path,wait_until="domcontentloaded")
+    download_page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    for suffix in names:
+        selector=f'a[download][href$="{suffix}"]'
+        href=page.locator(selector).get_attribute("href")
+        assert href in ("/learn/sql/files/"+suffix,"/sql/files/"+suffix),href
+        assert download_page.locator(selector).get_attribute("href")==href
+        before=len(requests)
+        with download_page.expect_download() as info:
+            download_page.locator(selector).click()
+        download=info.value
+        assert download.suggested_filename==suffix
+        assert download.url==origin+href,download.url
+        actual=download.path().read_bytes()
+        expected=(ROOT/"learn/sql/files"/suffix).read_bytes()
+        actual_sha=hashlib.sha256(actual).hexdigest()
+        expected_sha=hashlib.sha256(expected).hexdigest()
+        assert actual==expected,(lang,suffix,download.url,actual_sha,expected_sha)
+        assert (href,expected_sha) in requests[before:],(lang,suffix,download.url,requests[before:])
+        print(f"SQL download {lang} {suffix}: {download.url} {len(actual)} bytes SHA256 {actual_sha}",flush=True)
+
 def run():
     subprocess.run([sys.executable,str(ROOT/"scripts/test_sql_runner.py")],check=True)
     pages=list((ROOT/"learn/sql").rglob("index.html"))
     assert len(pages)==5
     assert all('/learn/sql/course.css' in f.read_text() for f in pages)
-    with sync_playwright() as p:
+    with candidate_download_server() as (download_origin,download_requests),sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv("CHROME_PATH","/usr/bin/google-chrome"),args=["--no-sandbox"])
         for lang in ("en","zh-CN"):
             for width in (320,390,430,820,1440,1920):
                 ctx=browser.new_context(viewport={"width":width,"height":900 if width>=820 else 844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce",accept_downloads=True)
                 ctx.route("**/*",route)
                 page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+                download_ctx=browser.new_context(viewport={"width":width,"height":844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce",accept_downloads=True) if width==390 else None
+                if download_ctx:
+                    download_ctx.route("**/*",lambda r:loopback_download_route(download_origin,r))
+                    download_page=download_ctx.new_page()
                 for name,path in PAGES.items():
                     page.goto(HOST+"/sql/"+path,wait_until="domcontentloaded")
                     page.wait_for_function("document.documentElement.lang === "+repr(lang)+" && document.body.classList.contains('library-enhanced') && getComputedStyle(document.querySelector('.library-sky')).position==='fixed'")
@@ -140,12 +218,7 @@ def run():
                             assert page.locator("#quarter-gap tbody tr").nth(1).inner_text().split()[-1]=="NULL"
                     if width==390 and name in ("overview","analysis","quarterly"):
                         names=("rollout.sql","run_sql.py") if name=="overview" else ("answers.sql",) if name=="analysis" else ("quarterly.sql","run_sql.py","quarterly-answers.sql","quarterly-brief.md")
-                        for suffix in names:
-                            with page.expect_download() as info:
-                                page.locator(f'a[download][href$="{suffix}"]').click()
-                            download=info.value
-                            assert download.suggested_filename==suffix
-                            assert download.path().read_bytes()==(ROOT/"learn/sql/files"/suffix).read_bytes()
+                        verify_downloads(page,download_page,download_origin,download_requests,lang,names)
                 page.goto(HOST+"/sql/")
                 page.locator("#language").click()
                 assert page.locator("html").get_attribute("lang")!=lang
@@ -188,6 +261,7 @@ def run():
                     page.locator("#saved-routes button").click()
                     assert page.locator("#saved-routes li").count()==0
                 assert not errors,errors
+                if download_ctx:download_ctx.close()
                 ctx.close()
         browser.close()
     print("60 actual bilingual page checks; all original 16 plus six actual-quarter result disclosures, copy feedback, original and new byte-identical downloads, original SQLite read-only runner, library mast, fixed visible motion, local bookmarks and bilingual navigation verified.")
