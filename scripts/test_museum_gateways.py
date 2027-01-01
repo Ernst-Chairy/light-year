@@ -115,7 +115,7 @@ with sync_playwright() as p:
                     cta=page.locator('.hero .primary').bounding_box()
                     first=page.locator('.career-feature').bounding_box()
                     assert cta['y']+cta['height']<=460,(width,lang,cta)
-                    assert page.locator('.career-door-number').evaluate_all('xs=>xs.every(x=>getComputedStyle(x).whiteSpace==="nowrap" && x.scrollHeight<=x.clientHeight+1)'),(width,lang,'number wraps')
+                    assert page.locator('.career-door-number').evaluate_all('xs=>xs.every(x=>{const r=document.createRange();r.selectNodeContents(x);return getComputedStyle(x).whiteSpace==="nowrap" && r.getClientRects().length===1 && r.getBoundingClientRect().width<=x.getBoundingClientRect().width+1})'),(width,lang,'number wraps')
                     if width in (390,1440):
                         assert first['y']+first['height']<=844,(width,lang,first)
                     mast=page.locator('.voyage-navwrap').bounding_box()
