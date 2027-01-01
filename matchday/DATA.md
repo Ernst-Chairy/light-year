@@ -12,3 +12,9 @@
 Review source freshness, reuse permission, club/competition coverage, kickoff changes and results before replacing either normalized file. Maintain accurate source IDs and date, unique fixture IDs, explicitly labelled nulls, and the separate overlay. Never overwrite valid last-known facts with guessed values or unreviewed bulk data. Then run `python scripts/build_matchday.py` and `python scripts/build_matchday.py --check` from the repository root. This updates the shared records.js dataset used by all eight native HTML pages, while the original JSON remains available for download. Do not commit raw fetched source pages, credentials or private material.
 
 The companion gateway is `explore/` and the edge worker permits only the reviewed public Matchday paths.
+
+## Presentation additions
+
+Original panoramic illustrations (Etihad-inspired midfield, Manchester canal, tactical stadium) are not official photographs. Chinese team names are display aliases keyed to stable club IDs; every source club and English name is preserved. Team W/D/L uses the published full-time/extra-time score, while penalty shootout wins/losses are counted separately. Goals exclude shootout kicks. Technical statistics only appear when documented.
+
+Manchester City vs Hull City (19 Dec 2026): manually recorded official match-statistics facts and goal minutes from the club's match page, distinct from the CC-licensed fixtures. Total shots not calculated; blocked-shot category unreported. No opponent XI is inferred.

@@ -10,8 +10,8 @@ const shared = /^\/(?:home|lab|css|js|fancybox|favicon\.ico)\//;
 const journalPaths = /^\/(?:20\d\d\/|archives\/|tags\/|second-page\/)/;
 const explorePaths = /^\/(?:orrery|harbor|postcards)\//;
 // Matchday is a closed, public-only room, with two genuine native editions.
-const matchdayPages = new Set(["/matchday/","/matchday/zh/","/matchday/calendar/","/matchday/zh/calendar/","/matchday/season/","/matchday/zh/season/","/matchday/archive/","/matchday/zh/archive/"]);
-const matchdayPaths = new Set([...matchdayPages,...[...matchdayPages].map(p=>p+"index.html"),"/matchday/stadium.webp","/matchday/fixtures.json","/matchday/match-details.json","/matchday/style.css","/matchday/app.js","/matchday/records.js","/matchday/calendar.svg","/matchday/season.svg","/matchday/archive.svg"]);
+const matchdayPages = new Set(["/matchday/","/matchday/zh/","/matchday/calendar/","/matchday/zh/calendar/","/matchday/season/","/matchday/zh/season/","/matchday/archive/","/matchday/zh/archive/","/matchday/city/","/matchday/zh/city/","/matchday/united/","/matchday/zh/united/"]);
+const matchdayPaths = new Set([...matchdayPages,...[...matchdayPages].map(p=>p+"index.html"),"/matchday/stadium.webp","/matchday/fixtures.json","/matchday/match-details.json","/matchday/style.css","/matchday/app.js","/matchday/records.js","/matchday/calendar.svg","/matchday/season.svg","/matchday/archive.svg","/matchday/calendar.webp","/matchday/season.webp","/matchday/archive.webp","/matchday/club-names.zh-CN.js"]);
 const learnOriginPaths = /^\/learn\/(?:index\.html|portal\.css|portal\.js|learn\.css|learn\.js|(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?)?$/;
 const learnCoursePaths = /^\/(?:non-life|japanese|english)(?:\/(?:index\.html|course\.css|course\.js)?)?$/;
 
