@@ -1,0 +1,81 @@
+/* A small, purpose-built astronomical instrument within the established Planets room. */
+.season-study{--season-line:#9bbddd55;--season-ink:#e3effc;--season-muted:#b8cde5;--season-gold:#e6c99c;--season-night:#0b1932}
+.season-study .season-instrument,.season-study .season-section{border-top:1px solid var(--season-line);padding:clamp(15px,2.4vw,26px) 0;margin:0 0 15px;scroll-margin-top:125px}
+.season-study :is(.season-instrument,.season-section)>h2{font:400 clamp(1.5rem,2.7vw,2.25rem)/1.3 var(--planet-serif);color:var(--season-ink);margin:0 0 9px}
+html:lang(zh) .season-study :is(.season-instrument,.season-section)>h2{font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.season-study .season-caption,.season-study figcaption{font-size:.86rem;line-height:1.65;color:var(--season-muted);margin:0 0 10px}
+.season-study .season-controls{display:grid;grid-template-columns:minmax(145px,.8fr) repeat(2,minmax(0,1fr));gap:12px 20px;margin:20px 0 12px}
+.season-study .season-controls label{display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--season-muted);font-size:.87rem;font-weight:500}
+.season-study .season-controls label>span:has(output){display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.season-study .season-controls output{color:var(--season-ink);font-variant-numeric:tabular-nums}
+.season-study .season-controls select{width:100%;min-height:44px;background:#0d2745;border:1px solid var(--season-line);border-radius:2px;color:var(--season-ink);padding:5px 9px;font:inherit;font-size:1rem}
+.season-study input[type=range]{width:100%;min-height:44px;accent-color:#a5cbe8;margin:0;cursor:pointer}
+.season-study :is(button,select,input):focus-visible{outline:2px solid #f3d6a7;outline-offset:3px}
+.season-study .season-jumps{display:flex;flex-wrap:wrap;gap:5px 8px;padding-bottom:13px;border-bottom:1px solid var(--season-line)}
+.season-study :is(.season-jumps button,.season-case){border:1px solid var(--season-line);background:#122f4b;min-height:42px;border-radius:2px;padding:6px 10px;font-size:.83rem;color:var(--season-ink);cursor:pointer}
+.season-study .season-jumps button[aria-pressed=true]{background:#c1dce9;color:#132a45;border-color:#deedf6}
+.season-study :is(.season-jumps button,.season-case):hover{border-color:#d1e9f7}
+.season-study #season-reset{margin-left:auto}
+.season-study .season-instrument-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(12px,3vw,36px);padding:19px 0 0;align-items:start}
+.season-study .season-plot{min-width:0;margin:0}
+.season-study .season-plot svg{display:block;width:100%;height:auto;margin:0 auto;background:radial-gradient(ellipse at 50% 52%,#14385652,transparent 80%)}
+.season-study .season-axis{font:11px system-ui,sans-serif;fill:#c1d6eb}
+.season-study .season-readout{min-width:0;border-left:1px solid var(--season-line);padding:0 0 0 clamp(12px,2.4vw,25px)}
+.season-study .season-result>span{font-size:.79rem;color:var(--season-muted)}
+.season-study .season-result strong{display:block;font:400 clamp(2.2rem,5vw,3.6rem)/1.18 var(--planet-serif);color:var(--season-gold);font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:3px 0}
+.season-study #season-condition{margin:0 0 15px;color:var(--season-ink);font-size:.91rem;min-height:1.4em}
+.season-study .season-daybar{height:12px;background:#14263e;box-shadow:inset 0 0 0 1px var(--season-line);overflow:hidden;border-radius:2px}
+.season-study .season-daybar>span{display:block;height:100%;background:#d5bc91}
+.season-study .season-daybar.season-horizon{background:repeating-linear-gradient(135deg,#576b80 0 3px,#172b44 3px 7px)}
+.season-study .season-bar-legend{display:flex;justify-content:space-between;font-size:.74rem;color:var(--season-muted);margin:5px 0 12px}
+.season-study .season-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 10px}
+.season-study .season-numbers>div{padding:6px 0;border-top:1px solid var(--season-line)}
+.season-study .season-numbers dt{color:var(--season-muted);font-size:.78rem;line-height:1.4;margin-bottom:3px}
+.season-study .season-numbers dd{margin:0;color:var(--season-ink);font-size:1.22rem;font-variant-numeric:tabular-nums}
+.season-study .season-warning{font-size:.8rem;color:var(--season-muted);line-height:1.65;margin:0}
+.season-study .season-section>p{max-width:83ch;line-height:1.7}
+.season-study #season-data{margin:8px 0;min-width:740px;width:100%;font-variant-numeric:tabular-nums}
+.season-study #season-data caption{text-align:left;color:var(--season-muted);font-size:.8rem;padding:7px 0}
+.season-study #season-data td,.season-study #season-data th{white-space:nowrap;padding:10px 12px}
+.season-study #season-data td{text-align:right}
+.season-study #season-data thead th:not(:first-child){text-align:right}
+.season-study .season-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.season-study .season-method{padding-left:1.5em;max-width:82ch}
+.season-study .season-method>li{padding-left:.4em;margin:0 0 18px;color:var(--season-ink)}
+.season-study .season-method h3,.season-study .season-notes h3{font:400 clamp(1.13rem,1.9vw,1.45rem)/1.45 var(--planet-serif);margin:0 0 6px;color:var(--season-ink)}
+.season-study .season-method p,.season-study .season-notes p{line-height:1.72;margin:0 0 8px}
+.season-study .season-formula{text-align:center;font:400 1.13rem/1.7 Georgia,serif;background:#10294485;border-block:1px solid var(--season-line);padding:8px 4px;color:var(--season-ink);white-space:nowrap;overflow-x:auto;overscroll-behavior-inline:contain}
+.season-study .season-note{padding:12px 14px;border-left:2px solid #95c2d8;font-size:.88rem;color:var(--season-muted);background:#122e483d}
+.season-study .season-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.season-study .season-notes article{border-top:1px solid var(--season-line);padding:12px 0 0;display:flex;flex-direction:column;align-items:flex-start}
+.season-study .season-notes p{font-size:.91rem;flex:1}
+.season-study .season-sources{padding-left:1.3em;max-width:85ch}
+.season-study .season-sources li{margin-bottom:8px;line-height:1.65;font-size:.9rem}
+@media(max-width:760px){
+ .season-study .season-controls{grid-template-columns:1fr 1fr;gap:8px 15px}
+ .season-study .season-controls label:first-child{grid-column:1/-1}
+ .season-study .season-instrument-grid{grid-template-columns:1fr;gap:14px}
+ .season-study .season-readout{border-left:0;border-top:1px solid var(--season-line);padding:12px 0 0}
+ .season-study #season-reset{margin-left:0}
+ .season-study .season-notes{grid-template-columns:1fr;gap:14px}
+ .season-study .season-formula{font-size:.96rem;text-align:left;padding-inline:8px}
+ .season-study #season-data td,.season-study #season-data th{padding:9px 8px}
+}
+@media(max-width:420px){.season-study .season-controls{grid-template-columns:1fr;gap:7px}.season-study .season-controls label:first-child{grid-column:auto}.season-study .season-jumps{gap:5px}.season-study .season-jumps button{max-width:100%;font-size:.76rem;padding-inline:7px}.season-study .season-plot svg{margin-top:0}.season-study .season-caption,.season-study figcaption{font-size:.78rem}.season-study .season-result strong{font-size:2.3rem}.season-study .season-method{padding-left:1.12em}.season-study .season-formula{font-size:.85rem}}
+/* Keep the actual experiment visible without an oversized article heading. */
+@media(min-width:761px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .season-study>.section-head{max-width:none;margin-bottom:10px}
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .season-study>.section-head h1{font-size:clamp(2.45rem,3.75vw,3.45rem)}
+ .season-study>.section-head>p:last-child{max-width:88ch}
+ .season-study .season-controls{margin-top:14px}
+}
+@media(max-width:760px){
+ .season-study .season-instrument-grid .season-readout{grid-row:1;border-top:0;padding-top:0}
+ .season-study .season-plot{border-top:1px solid var(--season-line);padding-top:10px}
+ .season-study .season-axis{font-size:13px}
+}
+@media(min-width:361px) and (max-width:420px){
+ .season-study .season-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ .season-study .season-controls label:first-child{grid-column:1/-1}
+ .season-study .season-controls label>span:has(output){flex-wrap:wrap}
+}

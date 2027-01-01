@@ -159,18 +159,21 @@ assert.equal(originPath("universe","/light-time/unknown.txt"),null);
 for(const host of ["journal","explore","projects","learn","epoch","career"]) assert.equal(originPath(host,"/light-time/"),null);
 
 // Explicit pretty paths, legacy origin paths and deny examples for the atlas.
-for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]) {
+for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/planets/seasons/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]) {
   assert.equal(originPath('universe',route),'/universe'+route,route);
   assert.equal(originPath('universe','/universe'+route),'/universe'+route);
   assert.equal(originPath('universe',route+'index.html'),'/universe'+route);
   assert.equal(visitorUrl('/universe'+route+'?lang=en#main','https://www.light-year.space/'),'https://universe.light-year.space'+route+'?lang=en#main');
 }
-for (const asset of ['/sun-weather.css','/sun-weather.js']) {
+for (const asset of ['/sun-weather.css','/sun-weather.js','/planets/seasons/seasons.css','/planets/seasons/seasons.js']) {
   assert.equal(originPath('universe',asset),'/universe'+asset);
   assert.equal(originPath('universe','/universe'+asset),'/universe'+asset);
   assert.equal(originPath('epoch',asset),null);
 }
 assert.equal(originPath('universe','/worlds/sun-weather/private.txt'),null);
+assert.equal(originPath("universe","/planets/seasons/private.txt"),null);
+assert.equal(originPath("universe","/planets/seasons/seasons.js.bak"),null);
+for (const host of ["journal","projects","explore","learn","epoch","career"]) for (const path of ["/planets/seasons/","/planets/seasons/seasons.js","/planets/seasons/seasons.css"]) assert.equal(originPath(host,path),null);
 for (const path of ['/universe-src/manifest.json','/universe/test_atlas_browser.py','/universe/content/private.txt','/planets/unknown/','/spaceflight/secret.js','/universe/atlas-private.js'])
   assert.equal(originPath('universe',path),null,path);
 for (const key of ['journal','explore','projects','learn','epoch','career']) assert.equal(originPath(key,'/planets/mars/'),null);
@@ -909,3 +912,33 @@ try {
  }
 }finally{globalThis.fetch=copyrightFetch;}
 console.log("Exact copyright helper: GET/HEAD, real bytes, MIME, version and original route scope passed.");
+
+// Seasons uses only an exact new public chapter and two content-addressed assets.
+const seasonAssets=new Map([
+ ["/universe/planets/seasons/seasons.css","text/css; charset=utf-8"],
+ ["/universe/planets/seasons/seasons.js","application/javascript; charset=utf-8"]
+].map(([path,type])=>[path,{type,query:hashedQuery(path),body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const seasonHtml=readFileSync(new URL("../universe/planets/seasons/index.html",import.meta.url),"utf8");
+for(const [path,entry] of seasonAssets){
+ assert.ok(seasonHtml.includes(path+entry.query));
+ assert.equal(visitorUrl(path+entry.query,"https://www.light-year.space/universe/planets/seasons/"),"https://universe.light-year.space"+path.slice("/universe".length)+entry.query);
+}
+const seasonFetch=globalThis.fetch,seasonRequests=[];
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target),asset=seasonAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);assert.equal(url.search,asset.query);
+ seasonRequests.push([url.pathname,options.method]);return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of seasonAssets) for(const alias of [path,path.slice("/universe".length)]){
+  for(const method of ["GET","HEAD"]){
+   const res=await router.fetch(new Request("https://universe.light-year.space"+alias+asset.query,{method}));
+   assert.equal(res.status,200);assert.equal(res.headers.get("content-type"),asset.type);
+   if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);else assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ["journal","explore","projects","learn","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias+asset.query))).status,404);
+ }
+ for(const path of ["/planets/seasons/private.json","/planets/seasons/seasons.js.bak","/planets/seasons/unknown/"])assert.equal((await router.fetch(new Request("https://universe.light-year.space"+path))).status,404);
+ assert.equal(seasonRequests.length,8);
+}finally{globalThis.fetch=seasonFetch;}
+console.log("Solar seasons exact assets: content hashes, actual Worker GET/HEAD, aliases, MIME/bytes and host/private denials passed.");
