@@ -78,7 +78,7 @@ def check(page,host,width,lang):
         page.evaluate("window.scrollTo(0,650)")
         page.wait_for_function("document.querySelector('header[data-poetic-navigation]').classList.contains('scrolled')")
     page.wait_for_function("document.querySelector('header[data-poetic-navigation]').classList.contains('scrolled')")
-    assert mast.evaluate("e=>getComputedStyle(e).backdropFilter.includes('blur') && getComputedStyle(e).backgroundImage.includes('linear-gradient')")
+    assert mast.evaluate("e=>getComputedStyle(e).backdropFilter==='none' && getComputedStyle(e).boxShadow==='none' && getComputedStyle(e).borderBottomWidth==='0px' && getComputedStyle(e).backgroundImage==='none' && getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
     assert mast.bounding_box()["y"]==0
     assert mast.evaluate("e=>getComputedStyle(e).borderBottomWidth==='0px'")
     current=nav.locator("[aria-current]")

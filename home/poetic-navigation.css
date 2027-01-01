@@ -12,11 +12,11 @@
 }
 :root body header[data-poetic-navigation]{
   background:transparent;border:0;box-shadow:none;backdrop-filter:none;
-  transition:background .35s ease,backdrop-filter .35s ease;
+  transition:background .35s ease;
 }
 :root body header[data-poetic-navigation]:is(.scrolled,.nav-open,.menu-open){
-  background:linear-gradient(180deg,#081734bd,#0817347a);border:0;
-  backdrop-filter:blur(12px);
+  background:transparent;
+  border:0;box-shadow:none;backdrop-filter:none;
 }
 :root body header[data-poetic-navigation] nav a{
   position:relative;display:inline-flex;align-items:center;min-height:44px;padding:3px 1px 8px;
