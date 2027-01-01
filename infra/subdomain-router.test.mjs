@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const hashedQuery=path=>'?v='+createHash('sha256').update(readFileSync(new URL('..'+path,import.meta.url))).digest('hex').slice(0,12);
 import router,{destinations,originPath,visitorUrl} from './subdomain-router.mjs';
 for (const [key, path] of Object.entries(destinations)) {
   assert.equal(originPath(key,'/'),path);
@@ -595,7 +597,7 @@ console.log(course+" release assets: actual Worker GET/HEAD, version query, both
 // permission. Test real Worker routing instead of a permissive preview server.
 const voyageAssets=new Map([
  ["/career/media/career-night-lighthouse.webp",["image/webp",""]],
- ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=1"]]
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 for(const lesson of ["","zh/"]){
  const markup=readFileSync(new URL("../career/"+lesson+"index.html",import.meta.url),"utf8");
@@ -605,7 +607,7 @@ for(const lesson of ["","zh/"]){
   if(url.hostname!=="www.light-year.space")continue;
   assert.equal(originPath("career",url.pathname),url.pathname,lesson+ref);
  }
- assert.ok(references.includes("/career/media/voyage-home.js?v=1"));
+ assert.ok(references.includes("/career/media/voyage-home.js"+hashedQuery("/career/media/voyage-home.js")));
  assert.ok(markup.includes("url('/career/media/career-night-lighthouse.webp')"));
  for(const [path,asset] of voyageAssets){
   assert.equal(visitorUrl(path+asset.query,"https://www.light-year.space/career/"+lesson),"https://career.light-year.space"+path.slice("/career".length)+asset.query);
@@ -646,7 +648,7 @@ console.log("Career voyage exact public assets: Worker GET/HEAD, origin bytes an
 // versioned; retain both true Worker aliases and reject unknown media.
 const radarPublicAssets=new Map([
  ["/career/jobs/jobs.css",["text/css; charset=utf-8","?v=night-2"]],
- ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=2"]]
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 const radarBriefDates=readdirSync(new URL("../career/jobs/briefings/",import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()&&/^20\d{2}-\d{2}-\d{2}$/.test(e.name)).map(e=>e.name).sort();
 for(const lesson of ["","briefings/",...radarBriefDates.map(day=>"briefings/"+day+"/")]){
@@ -694,8 +696,8 @@ console.log("Radar versioned public CSS/controller: Worker GET/HEAD exact origin
 // Existing Career stylesheet and explicit opt-in controller are versioned
 // for the four pathways. No public allowlist expands in this change.
 const pathPublicAssets=new Map([
- ["/career/career.css",["text/css; charset=utf-8","?v=night-3"]],
- ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=3"]]
+ ["/career/career.css",["text/css; charset=utf-8",hashedQuery("/career/career.css")]],
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 for(const lesson of ["project","management","bi","finance"]){
  const markup=readFileSync(new URL("../career/paths/"+lesson+"/index.html",import.meta.url),"utf8");
@@ -741,8 +743,8 @@ console.log("Career pathways versioned public CSS/controller: actual Worker GET/
 // Existing Career stylesheet and explicit opt-in controller are versioned
 // for cases and evidence. No public allowlist expands in this change.
 const casePublicAssets=new Map([
- ["/career/career.css",["text/css; charset=utf-8","?v=night-4"]],
- ["/career/media/voyage-home.js",["application/javascript; charset=utf-8","?v=4"]]
+ ["/career/career.css",["text/css; charset=utf-8",hashedQuery("/career/career.css")]],
+ ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 for(const lesson of ["cases/rollout","cases/margin","evidence"]){
  const markup=readFileSync(new URL("../career/"+lesson+"/index.html",import.meta.url),"utf8");
