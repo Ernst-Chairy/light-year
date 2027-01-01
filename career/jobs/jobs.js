@@ -41,6 +41,7 @@ const feedback=element('p','radar-desk-feedback');feedback.setAttribute('role','
 const extra=element('div','radar-extra-filters');
 function field(id){const label=element('label'),span=element('span'),select=element('select');select.id=id;label.append(span,select);extra.append(label);return {label,span,select}}
 const due=field('job-deadline-window'),local=field('job-personal');
+const assignment=document.getElementById('job-assignment');
 document.querySelector(".radar-controls").before(ui);count.before(extra);
 let panelMode='',message=null;
 function tell(pair=null){message=pair;feedback.textContent=pair?tr(pair):''}
@@ -83,8 +84,8 @@ function renderSaved(){
  if(!entries.length)body.append(element('p','desk-panel-empty',t('还没有收藏。点击岗位下的「收藏」即可开始。','No saved jobs yet. Select Save under any listing to begin.')));
  const board=element('div','desk-saved-list');
  for(const [id,item] of entries){const card=byId.get(id),row=element('article','desk-saved-row');row.dataset.job=id;
-  const info=element('div','desk-saved-info'),h=element('h4','',cardName(card));info.append(h,element('p','desk-availability',tr(labels[effective(card)])),element('p','desk-loc',card.querySelector('.job-meta>span').textContent));
-  const links=element('div','desk-saved-links');links.append(sourceLink(card.querySelector('.job-actions .primary'),t('官网入口 ↗','Employer ↗')),button(t('查看公开详情','Show public record'),()=>{search.value=card.querySelector('h2').textContent;cat.value='all';state.value='all';due.select.value='all';local.select.value='all';update();card.scrollIntoView({block:'start',behavior:'auto'});card.querySelector('.save-job').focus({preventScroll:true})}));info.append(links);
+  const info=element('div','desk-saved-info'),h=element('h4','',cardName(card));info.append(h,element('p','desk-availability',tr(labels[effective(card)])),element('p','desk-assignment',card.querySelector('.assignment-badge').textContent),element('p','desk-loc',card.querySelector('.job-meta>span').textContent));
+  const links=element('div','desk-saved-links');links.append(sourceLink(card.querySelector('.job-actions .primary'),t('官网入口 ↗','Employer ↗')),button(t('查看公开详情','Show public record'),()=>{search.value=card.querySelector('h2').textContent;cat.value='all';state.value='all';due.select.value='all';local.select.value='all';assignment.value='all';update();card.scrollIntoView({block:'start',behavior:'auto'});card.querySelector('.save-job').focus({preventScroll:true})}));info.append(links);
   const controls=element('div','desk-saved-fields'),stageLabel=element('label','',t('个人阶段','Your stage')),select=element('select');select.className='desk-stage';stageLabel.append(select);options(select,Object.entries(stages));select.value=item.stage;select.addEventListener('change',()=>{item.stage=select.value;save();refresh();body.querySelector('.desk-saved-row[data-job="'+id+'"] .desk-stage')?.focus()});
   const noteLabel=element('label','',t('简短备注（最多500字）','Brief note (up to 500 characters)')),note=element('textarea');note.className='desk-note';note.rows=2;note.maxLength=MAX_NOTE;note.value=item.note;note.placeholder=t('例如：核实驻外周期','e.g. Confirm overseas rotation');noteLabel.append(note);note.addEventListener('input',()=>{item.note=note.value.slice(0,MAX_NOTE);save()});
   const remove=button(t('移除收藏','Remove from saved'),()=>{if(confirm(t('移除此收藏及其本机阶段和备注？','Remove this saved job and its local stage and note?')))removeSaved(id)});controls.append(stageLabel,noteLabel,remove);row.append(info,controls);board.append(row)
@@ -110,6 +111,7 @@ function renderCompare(){
  const tbody=table.createTBody();
  const rows=[
  [['类别／海外类型','Pathway / overseas type'],c=>c.querySelector('.chip').textContent],
+ [['派驻方式','Assignment pathway'],c=>c.querySelector('.assignment-badge').textContent],
  [['工作地点／派驻','Location / assignment'],c=>c.querySelector('.job-meta>span').textContent],
  [['公开招聘状态','Employer availability'],c=>tr(labels[effective(c)])],
  [['学历／毕业','Degree / cohort'],c=>c.querySelectorAll('dl dd')[0].textContent],
@@ -134,17 +136,18 @@ function update(){
    const statusMatch=state.value==='all'||(state.value==='current'?status!=='closed':status===state.value);
    const categoryMatch=cat.value==='all'||card.dataset.cat===cat.value;
    const searchMatch=!q||card.dataset.search.toLocaleLowerCase().includes(q);
+   const assignmentMatch=assignment.value==='all'||(assignment.value==='target'?['long-term','overseas-role','training-conditional'].includes(card.dataset.assignment):card.dataset.assignment===assignment.value);
    const days=daysUntil(card),d=due.select.value,deadlineMatch=d==='all'||(d==='known'&&days!==null)||(d==='unknown'&&days===null)||(d==='past'&&days!==null&&days<0)||(['7','30'].includes(d)&&days!==null&&days>=0&&days<=Number(d)&&status!=='closed');
    const personal=local.select.value,item=data.entries[card.id],personalMatch=personal==='all'||(personal==='tracked'&&!!item)||(personal==='untracked'&&!item)||(item?.stage===personal);
-   card.hidden=!(statusMatch&&categoryMatch&&searchMatch&&deadlineMatch&&personalMatch);
+   card.hidden=!(statusMatch&&categoryMatch&&searchMatch&&deadlineMatch&&personalMatch&&assignmentMatch);
    if(!card.hidden)visible++;
    list.append(card);
  }
  count.textContent=en?visible+' of '+cards.length+' leads':visible+' / '+cards.length+' 条线索';
  empty.hidden=visible!==0;
 }
-for(const el of [search,cat,state,order,due.select,local.select])el.addEventListener(el===search?'input':'change',update);
-document.getElementById('reset-jobs').addEventListener('click',()=>{search.value='';cat.value='all';state.value='current';order.value='deadline';due.select.value='all';local.select.value='all';update();search.focus()});
+for(const el of [search,cat,state,order,due.select,local.select,assignment])el.addEventListener(el===search?'input':'change',update);
+document.getElementById('reset-jobs').addEventListener('click',()=>{search.value='';cat.value='all';state.value='current';order.value='deadline';due.select.value='all';local.select.value='all';assignment.value='all';update();search.focus()});
 new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 window.addEventListener('storage',e=>{if(e.key===KEY){try{data=e.newValue===null?blank():validate(JSON.parse(e.newValue));refresh()}catch{tell(['本机其他窗口中的数据无法读取。','Could not read records from another tab.'])}}});
 refresh();

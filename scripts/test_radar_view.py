@@ -5,6 +5,7 @@ import base64, mimetypes, re, html, json
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright, expect
+from build_career_radar import assignment_pathways, ASSIGNMENT
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/radar-views"); OUT.mkdir(exist_ok=True)
 HOST="https://career.light-year.space"
@@ -34,11 +35,12 @@ def verify_workbench(page, lang, width, expected, ctx):
     page.locator(f"#{keys[1]} .save-job").click()
     page.locator(f"#{keys[0]} .view-job-compare").click()
     assert page.locator(".desk-compare-table thead th").count()==5
-    assert page.locator(".desk-compare-table tbody tr").count()==9
+    assert page.locator(".desk-compare-table tbody tr").count()==10
     for col,key in enumerate(keys[:4]):
         j=expected[key];i=1 if lang=="en" else 0
         assert j["title"][i] in page.locator(".desk-compare-table").inner_text()
         assert j["location"][i] in page.locator(".desk-compare-table").inner_text()
+        assert page.locator(".desk-compare-table tbody tr").nth(1).locator("td").nth(col).inner_text()==page.locator(f"#{key} .assignment-badge").inner_text()
         assert page.locator(".desk-compare-table tbody tr:last-child td").nth(col).locator("a").evaluate_all("els=>els.map(a=>a.getAttribute('href'))")==[j["url"],j["evidence"]]
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     if width<=820:
@@ -58,7 +60,13 @@ def verify_workbench(page, lang, width, expected, ctx):
     page.locator("#job-personal").select_option("interview")
     assert page.locator(".job-card:not([hidden])").count()==1
     assert page.locator(f"#{keys[0]}").is_visible()
+    choice=page.locator(f"#{keys[0]}").get_attribute("data-assignment")
+    page.locator("#job-assignment").select_option(choice)
+    assert page.locator(".job-card:not([hidden])").count()==1
+    page.locator("#job-assignment").select_option(next(k for k in ASSIGNMENT if k!=choice))
+    assert page.locator("#job-empty").is_visible()
     page.locator("#reset-jobs").click()
+    assert page.locator("#job-assignment").input_value()=="all"
     assert page.locator("#job-personal").input_value()=="all"
     assert page.locator("#job-deadline-window").input_value()=="all"
     page.locator("#job-state").select_option("all")
@@ -103,9 +111,52 @@ def verify_workbench(page, lang, width, expected, ctx):
     assert page.locator(".save-job[aria-pressed=true]").count()==0
     print(f"Local Career workspace: {lang} {width}px, 4-role comparison, 5th blocked, per-role progress, filters, reload, backup merge/error, bilingual state",flush=True)
 
+def verify_assignment(page,lang,width,expected,paths):
+    cards=page.locator(".job-card").evaluate_all("els=>els.map(e=>[e.id,e.dataset.assignment,e.querySelector('.assignment-badge').textContent])")
+    k=1 if lang=="en" else 0
+    assert len(cards)==len(expected)
+    assert all(path==paths[jid] and label==ASSIGNMENT[path][k] for jid,path,label in cards)
+    page.locator("#job-state").select_option("all")
+    for option in ["target",*ASSIGNMENT]:
+        page.locator("#job-assignment").select_option(option)
+        allowed={"long-term","overseas-role","training-conditional"} if option=="target" else {option}
+        actual=set(page.locator(".job-card:not([hidden])").evaluate_all("els=>els.map(e=>e.id)"))
+        assert actual=={jid for jid,path in paths.items() if path in allowed},(option,actual)
+    # Compose independent employer category, published status, deadline, search and assignment.
+    page.locator("#job-assignment").select_option("periodic")
+    page.locator("#job-cat").select_option("overseas")
+    page.locator("#job-deadline-window").select_option("unknown")
+    actual=set(page.locator(".job-card:not([hidden])").evaluate_all("els=>els.map(e=>e.id)"))
+    assert actual=={jid for jid,j in expected.items() if paths[jid]=="periodic" and j["category"]=="overseas" and not j["deadline"]}
+    page.locator("#job-search").fill("VOYAH")
+    assert all("voyah" in jid for jid in page.locator(".job-card:not([hidden])").evaluate_all("els=>els.map(e=>e.id)"))
+    page.locator("#reset-jobs").click()
+    assert page.locator("#job-assignment").input_value()=="all"
+    page.locator("#job-assignment").select_option("training-conditional")
+    page.locator("#job-state").select_option("all")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    if width in (390,1440):
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path=str(OUT/f"assignment-{lang}-{width}.png"))
+    page.locator("#language").click()
+    page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+    assert page.locator("#job-assignment").input_value()=="training-conditional"
+    assert all(label==ASSIGNMENT[paths[jid]][1-k] for jid,label in page.locator(".job-card:not([hidden])").evaluate_all("els=>els.map(e=>[e.id,e.querySelector('.assignment-badge').textContent])"))
+    page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    page.locator("#reset-jobs").click()
+    print(f"Assignment pathways: {lang} {width}px, exact mapped badges, combined and nine single filters, independent status/deadline/keyword controls and bilingual persistence",flush=True)
+
 def run():
     jobs=json.loads((ROOT/"career-src/jobs.json").read_text(encoding="utf-8"))
     expected={j["id"]:j for j in jobs}
+    paths=assignment_pathways(jobs)
+    assert set(paths)==set(expected)
+    # Future new records and changed evidence must build safely and conservatively.
+    known=next(j for j in jobs if paths[j["id"]]!="unknown")
+    changed={**known,"location":list(known["location"])}
+    changed["location"][0]+=" synthetic change"
+    fresh={**known,"id":"new-unreviewed-test-record"}
+    assert assignment_pathways([changed,fresh])=={known["id"]:"unknown",fresh["id"]:"unknown"}
     assert jobs and len(expected)==len(jobs), "Source IDs must be unique"
     dates=sorted(p.stem for p in (ROOT/"career-src/briefings").glob("*.json"))
     assert dates and len(set(dates))==len(dates)
@@ -262,6 +313,7 @@ def run():
                         assert page.locator("#job-search").evaluate("e=>document.activeElement===e")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                         if width in (390,1440):
+                            verify_assignment(page,lang,width,expected,paths)
                             verify_workbench(page,lang,width,expected,ctx)
                         if width==390:
                             page.locator("#language").click()
