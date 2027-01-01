@@ -1,8 +1,8 @@
 /* Individual rooms of Light-Year. The masthead remains the common threshold. */
-body[data-gateway] .ly-mast,body[data-gateway] .site-header{border-bottom:1px solid #94b1cc26}
+body[data-gateway]:not([data-gateway="epoch"]) .ly-mast,body[data-gateway] .site-header{border-bottom:1px solid #94b1cc26}
 body[data-gateway] .kicker,body[data-gateway] .eyebrow{letter-spacing:.09em}
 body[data-gateway="epoch"]{--ink:#29302c;--muted:#53564e;--line:#c8bda7;--gold:#7a502d;--wash:#e9dfca;--ly-surface:#eee6d6;background:#f4efe5;color:var(--ink);color-scheme:light}
-body[data-gateway="epoch"] .mast{background:#111b28;color:#f5ecdb;border-color:#34404d}
+body[data-gateway="epoch"] .mast{background:transparent;color:#f5ecdb;border:0;box-shadow:none;backdrop-filter:none}
 body[data-gateway="epoch"] .mast a,body[data-gateway="epoch"] .mast button{color:#eee6d9}
 body[data-gateway="epoch"] .epoch-gateway{padding-block:clamp(1rem,4vw,3rem);border-bottom:1px solid var(--line);gap:clamp(1rem,4vw,3rem);align-items:center}
 body[data-gateway="epoch"] .epoch-gateway h1,body[data-gateway="epoch"] .epoch-gateway h2,body[data-gateway="epoch"] h2{color:#292d28}
@@ -54,7 +54,7 @@ body[data-gateway="blog"] .journal-picture{border-radius:2px}
 }
 
 /* On paper, the shared night-sky masthead must keep full contrast. */
-body[data-gateway="epoch"] .mast #language{background:#29394a;color:#fff7e5;border-color:#71849a}
+body[data-gateway="epoch"] .mast #language{background:transparent;color:#fff7e5;border:0;box-shadow:none}
 body[data-gateway="epoch"] .mast nav a[aria-current]{color:#f1ddba;text-decoration-color:#f1ddba}
 body[data-gateway="universe"] .atlas-gateway .eyebrow,
 body[data-gateway="universe"] #topics .eyebrow,
@@ -100,9 +100,9 @@ body.epoch-hierarchy.epoch-page {
 body.epoch-hierarchy.epoch-page .mast {
   --ink:#f5ecdb;--muted:#bac7d5;--gold:#f1ddba;--ly-ink:#f5ecdb;
   --ly-secondary:#bac7d5;--ly-brand:#f1ddba;--ly-focus:#b5dcff;
-  --ly-surface:#29394a;background:#111b28;color:#f5ecdb;color-scheme:dark;
+  --ly-surface:#29394a;background:transparent;border:0;box-shadow:none;backdrop-filter:none;color:#f5ecdb;color-scheme:dark;
 }
-body.epoch-hierarchy.epoch-page .mast #language {background:#29394a;color:#fff7e5;border-color:#71849a}
+body.epoch-hierarchy.epoch-page .mast #language {background:transparent;color:#fff7e5;border:0;box-shadow:none}
 body.epoch-hierarchy.epoch-page .lens,body.epoch-hierarchy.epoch-page .dossier-lens{background:#e9dfca;border-color:#c8bda7;border-left-color:#79512f}
 body.epoch-hierarchy.epoch-page .badge{background:transparent;color:#465a68;border-color:#a7a092}
 body.epoch-hierarchy.epoch-page .badge.economy{color:#79512f}
@@ -192,7 +192,7 @@ body[data-gateway="blog"] .journal-details h2:lang(zh){font-family:var(--ly-sans
 body[data-gateway]{
  --exhibit-display:var(--ly-display), "Songti SC","Noto Serif CJK SC",serif;
 }
-body[data-gateway] :is(.site-header,.ly-mast,.blog-header){border-bottom:1px solid #a9c1d23a}
+body[data-gateway]:not([data-gateway="epoch"]) :is(.site-header,.ly-mast,.blog-header){border-bottom:1px solid #a9c1d23a}
 body[data-gateway] :is(.site-brand,.brand,.blog-brand){font-family:var(--exhibit-display)}
 /* Victoria Epoch: bronze, deep walnut and vellum, like a historical folio.
    This is an art-directed entrance, not a white document or black dashboard. */
@@ -203,7 +203,7 @@ body[data-gateway="epoch"]{
  radial-gradient(ellipse at 95% 45%,#42504d77,transparent 48rem),linear-gradient(130deg,#352c2c,#242f33 67%,#44382f);
  color:var(--ink);color-scheme:dark
 }
-body[data-gateway="epoch"] .mast{background:#24313c;color:#f5ecdb;border-color:#b9c3bd33}
+body[data-gateway="epoch"] .mast{background:transparent;color:#f5ecdb;border:0;box-shadow:none;backdrop-filter:none}
 body[data-gateway="epoch"] .epoch-gateway{
  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:stretch;
  gap:0;padding:0;margin-top:clamp(22px,3.6vw,52px);border:0;box-shadow:0 18px 45px #17161544;
@@ -517,10 +517,10 @@ body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chr
 }
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 84% 9%,#c3a17c14,transparent 30rem),repeating-linear-gradient(0deg,#a38d6b08 0 1px,transparent 1px 43px);opacity:.72}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .wrap{width:min(1100px,calc(100% - 64px));padding-inline:0;margin-inline:auto}
-body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .mast.ly-mast{background:#111c2ddd;color:#e5d6bf;border-color:#bda47a54}
+body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .mast.ly-mast{background:transparent;color:#e5d6bf;border:0;box-shadow:none;backdrop-filter:none}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .mast nav a{color:#ccbfae;min-height:40px}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .mast nav a[aria-current]{color:#e9cda2;text-decoration-color:#c5a87c;text-underline-offset:5px}
-body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .mast #language{background:#283245;color:#e7d8bf;border-color:#b9a17d5e;min-height:42px;border-radius:3px}
+body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .mast #language{background:transparent;color:#e7d8bf;border:0;box-shadow:none;min-height:42px;border-radius:3px}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .epoch-crumb{color:#bdb8b0;margin-top:8px;margin-bottom:8px;font-size:.8rem}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .epoch-crumb a,body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .foot a{color:#d4ba91}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/chronicle/"]) .intro{padding-top:13px}
@@ -582,10 +582,10 @@ body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dos
 }
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"])::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 84% 9%,#c3a17c14,transparent 30rem),repeating-linear-gradient(0deg,#a38d6b08 0 1px,transparent 1px 43px);opacity:.72}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .wrap{width:min(1100px,calc(100% - 64px));padding-inline:0;margin-inline:auto}
-body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .mast.ly-mast{background:#111c2ddd;color:#e5d6bf;border-color:#bda47a54}
+body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .mast.ly-mast{background:transparent;color:#e5d6bf;border:0;box-shadow:none;backdrop-filter:none}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .mast nav a{color:#ccbfae;min-height:40px}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .mast nav a[aria-current]{color:#e9cda2;text-decoration-color:#c5a87c;text-underline-offset:5px}
-body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .mast #language{background:#283245;color:#e7d8bf;border-color:#b9a17d5e;min-height:42px;border-radius:3px}
+body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .mast #language{background:transparent;color:#e7d8bf;border:0;box-shadow:none;min-height:42px;border-radius:3px}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .epoch-crumb{color:#bdb8b0;margin-top:8px;margin-bottom:8px;font-size:.8rem}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .epoch-crumb a,body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .foot a{color:#d4ba91}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"][href$="/dossiers/"]) .intro{padding-top:13px}
@@ -657,10 +657,10 @@ body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="
 }
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"]))::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 84% 9%,#c3a17c14,transparent 30rem),repeating-linear-gradient(0deg,#a38d6b08 0 1px,transparent 1px 43px);opacity:.72}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .wrap{width:min(1100px,calc(100% - 64px));padding-inline:0;margin-inline:auto}
-body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .mast.ly-mast{background:#111c2ddd;color:#e5d6bf;border-color:#bda47a54}
+body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .mast.ly-mast{background:transparent;color:#e5d6bf;border:0;box-shadow:none;backdrop-filter:none}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .mast nav a{color:#ccbfae;min-height:40px}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .mast nav a[aria-current]{color:#e9cda2;text-decoration-color:#c5a87c;text-underline-offset:5px}
-body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .mast #language{background:#283245;color:#e7d8bf;border-color:#b9a17d5e;min-height:42px;border-radius:3px}
+body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .mast #language{background:transparent;color:#e7d8bf;border:0;box-shadow:none;min-height:42px;border-radius:3px}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .epoch-crumb{color:#bdb8b0;margin-top:8px;margin-bottom:8px;font-size:.8rem}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .epoch-crumb a,body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .foot a{color:#d4ba91}
 body.epoch-hierarchy.epoch-page:has(.mast nav a[aria-current="page"]:is([href$="/sources/"],[href$="/method/"])) .intro{padding-top:13px}
