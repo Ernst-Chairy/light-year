@@ -590,7 +590,7 @@ with sync_playwright() as p:
                 page.set_viewport_size({'width':1440,'height':900})
                 for room,selector,expected in (
                     ('paths','#paths a[href^="/career/paths/"]',4),
-                    ('projects','#projects .portfolio-dossier',2),
+                    ('projects','#projects .portfolio-dossier',3),
                     ('cases','#cases a[href^="/career/cases/"]',2),
                     ('jobs','.job-card',total),
                 ):
@@ -659,6 +659,25 @@ with sync_playwright() as p:
                     assert page.locator('html').get_attribute('lang')!=before_lang
                     page.locator('#language').click()
                     assert page.locator('html').get_attribute('lang')==before_lang
+                page.goto('https://career.light-year.space/projects/')
+                page.locator('#projects a[href="/career/projects/profile/"]').click()
+                assert page.url.endswith('/projects/profile/')
+                assert page.locator('h1').inner_text()=='Isaac'
+                assert page.locator('#voyage-nav a[aria-current="page"]').get_attribute('href')=='/career/projects/'
+                assert page.locator('.rp-mini-bar svg rect').evaluate_all("a=>a.map(r=>r.getAttribute('width'))")==['100','18.8','81.2']
+                assert page.locator('main a[href="/career/cases/business-performance/"]').count()==1
+                assert page.locator('main a[href="/career/cases/market-entry-project/"]').count()==1
+                assert page.locator('main a[download],main a[href^="mailto:"],main a[href^="tel:"]').count()==0
+                for profile_width in (320,390,820,1440):
+                    page.set_viewport_size({'width':profile_width,'height':844 if profile_width<=390 else 900})
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(profile_width,lang)
+                    assert page.locator('.voyage-stage').evaluate("e=>getComputedStyle(e).position==='fixed'")
+                    if profile_width in (390,1440):page.screenshot(path=OUT/f'career-profile-{lang}-{profile_width}.png',animations='disabled',full_page=True)
+                before=page.locator('html').get_attribute('lang')
+                page.locator('#language').click()
+                assert page.locator('html').get_attribute('lang')!=before
+                page.locator('#language').click()
+                assert page.locator('html').get_attribute('lang')==before
                 page.goto('https://career.light-year.space/cases/')
                 page.locator('#cases a[href="/career/cases/rollout/"]').click()
                 baseline=page.locator('#rollout-result').inner_text()
