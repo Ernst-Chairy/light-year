@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import base64, mimetypes, re, html, csv, sqlite3
 from playwright.sync_api import sync_playwright
+from test_career_poetic_nav import verify_reader_focus
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/desk-views"); OUT.mkdir(exist_ok=True)
 HOST="https://career.light-year.space"
@@ -42,6 +43,7 @@ def verify_real_case(page, lang, width, native_download=True):
     assert page.locator("#career-poetic-mast").evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,lang)
     assert page.locator(".bridge-sheet").evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
+    if width in (390,1440):verify_reader_focus(page)
     storage=page.evaluate("JSON.stringify(localStorage)"); session=page.evaluate("JSON.stringify(sessionStorage)")
     requests=[];page.on("request",lambda r:requests.append((r.method,r.url,r.post_data)))
     assert page.locator(".bridge-answer[open]").count()==0

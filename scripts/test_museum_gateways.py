@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
+from test_career_poetic_nav import verify_reading_edge
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path('/tmp/portal-views')
@@ -150,6 +151,7 @@ with sync_playwright() as p:
                         assert page.locator('.voyage-stage').bounding_box()==fixed
                         page.screenshot(path=OUT/f'career-workbench-{width}-{lang}.png',animations='disabled')
                         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                        if width in (390,1440):verify_reading_edge(page,228,menu=width==390)
                     if width==390 and lang=='zh' or width==1440 and lang=='en':
                         page.emulate_media(reduced_motion='no-preference')
                         toggle=page.locator('#voyage-motion')
@@ -613,6 +615,10 @@ with sync_playwright() as p:
                         ]
                     assert page.locator(f'#voyage-nav a[aria-current="page"][href="/career/{room}/"]').count()==1
                     assert page.locator('html').get_attribute('lang').startswith(lang)
+                    if room=='jobs':
+                        for w in (390,1440):
+                            page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
+                            verify_reading_edge(page,630,menu=w==390)
                     if room!='jobs':
                         for w in (390,820,1440):
                             page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
@@ -645,6 +651,7 @@ with sync_playwright() as p:
                         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(project,lang,project_width)
                         assert page.locator('h1').is_visible()
                         page.screenshot(path=OUT/f'{project}-{project_width}-{lang}.png',animations='disabled')
+                        if project_width in (390,1440):verify_reading_edge(page,430,menu=False)
                     if project=='business-performance':
                         assert page.locator('.bp-figure svg').count()==4
                         assert page.locator('#bp-period option').count()==19
@@ -686,6 +693,7 @@ with sync_playwright() as p:
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(profile_width,lang)
                     assert page.locator('.voyage-stage').evaluate("e=>getComputedStyle(e).position==='fixed'")
                     if profile_width in (390,1440):page.screenshot(path=OUT/f'career-profile-{lang}-{profile_width}.png',animations='disabled',full_page=True)
+                    if profile_width in (390,1440):verify_reading_edge(page,390,menu=False)
                 before=page.locator('html').get_attribute('lang')
                 page.locator('#language').click()
                 assert page.locator('html').get_attribute('lang')!=before
