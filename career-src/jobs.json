@@ -3842,5 +3842,58 @@
       "Schedule tracking",
       "Issue management"
     ]
+  },
+  {
+    "id": "hairobotics-project-assistant-japan-j13119-2027",
+    "company": [
+      "海柔创新",
+      "HAI Robotics"
+    ],
+    "title": [
+      "项目助理岗（日本）J13119",
+      "Project Assistant (Japan), J13119"
+    ],
+    "category": "overseas",
+    "status": "verify",
+    "checked": "2027-01-01T15:47:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "单岗发布于2026年9月2日，未列截止或投递次数。官网可见投递控件但招聘页同时提示加载失败；杭州电子科技大学的校招公告页面2026年12月9日已过期（不等于该职位截止）。当前是否实际受理须核实。",
+      "Posted on 2 September 2026, with no individual closing date or application limit shown. An application control is visible, but the employer's page also reports a loading error. The university notice expired on 9 December 2026, which is not a confirmed closing date for this position. Current acceptance is unverified."
+    ],
+    "location": [
+      "日本；明确海外全职校招岗，具体城市、用工及工作许可待核",
+      "Japan; an explicitly overseas full-time campus vacancy, with city, employment arrangements and work authorization unconfirmed"
+    ],
+    "degree": [
+      "本科及以上，物流工程、供应链管理、自动化、机械电子等相关专业优先，并非明确硬性限制。雇主2027届校招公告列中国大陆高校毕业区间2027年1月1日—9月30日，以毕业证为准。",
+      "Bachelor's degree or above; logistics engineering, supply-chain management, automation, mechatronics and related majors are preferred, not stated as mandatory. The employer's 2027 campus notice covers mainland university graduates from 1 January to 30 September 2027, based on the graduation certificate."
+    ],
+    "work": [
+      "协助仓储自动化项目计划、里程碑、周月报与实施协调；收集库存及作业效率数据、制作图表，支持流程优化；整理项目文件与中英文汇报，协调技术、运营、采购及国际供应商，协助设备控制、系统测试和问题跟踪。",
+      "Support planning, milestones, progress reports and implementation of warehouse automation projects. Analyze inventory and operating efficiency, visualize data and help improve processes; prepare documentation and bilingual reports, coordinate technical, operations, procurement and international suppliers, and assist with equipment control, system testing and issue tracking."
+    ],
+    "requirements": [
+      "逻辑分析、沟通、协作、问题解决和学习能力，熟练办公软件与数据可视化；仓储自动化实习/课题、设计软件或Python/SQL、PMBOK或敏捷方法、物流设备基础知识或兴趣优先。岗位说明未列日语、英语证书或分数门槛，但要求中英文汇报，实际工作语言须确认。",
+      "Analytical thinking, communication, teamwork, problem solving and learning, plus office software and data visualization. Warehouse automation internships or research, design software or Python/SQL, PMBOK or agile methods and familiarity with or interest in logistics equipment are preferred. The posting does not state a Japanese or English certificate threshold, but bilingual reporting is part of the work; confirm actual language expectations."
+    ],
+    "caveat": [
+      "招聘页经一次刷新后显示职位详情和可见“立即投递”，但仍有加载失败提示，不能确认当前受理。需核实日语实际水平要求（不得视为免日语）、英语、签证/工作许可、直签或外派合同、城市、到岗日期及现场设备/系统支持比例；非纯销售职位，但属于营销交付职系。",
+      "After one refresh, the employer page showed the job description and a visible application control, but a loading-error notification remained, so acceptance is unconfirmed. Verify actual Japanese requirements (do not assume Japanese is unnecessary), English, visa/work authorization, local hire or expatriate contract, city, start date and the share of on-site equipment/system support. This is a delivery role within the marketing and delivery job family, not a sales-only posting."
+    ],
+    "url": "https://hairobotics.zhiye.com/campus/detail?jobAdId=35f30cd1-1c22-4276-8a3c-c341febe5db5",
+    "evidence": "https://job.hdu.edu.cn/campus/view?id=9753",
+    "evidence_note": [
+      "1月1日实见官网具体职位J13119、日本、全职校招、任职资格及投递控件；页面有加载异常，故标记待核。杭州电子科技大学刊载的雇主2027届招聘公告明确大陆毕业区间并列日本项目助理方向；校方过期日期不是单岗截止。未提交申请。",
+      "On 1 January the individual employer page J13119 showed Japan, full-time campus recruitment, qualifications and an application control. A loading error remained, so the vacancy is marked for verification. The employer's campus notice hosted by Hangzhou Dianzi University confirms the mainland graduation window and Japan project assistant track; the university listing's expiry is not a role deadline. No application was submitted."
+    ],
+    "skills": [
+      "Project planning",
+      "Schedule tracking",
+      "Data visualization",
+      "Cross-functional coordination",
+      "Bilingual reporting",
+      "Warehouse automation"
+    ]
   }
 ]
