@@ -1,93 +1,51 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#080e1d">
-  <title>雾港纪事 · Light-year Space</title>
-  <meta name="description" content="1840 年的虚构港城，在十二年里平衡贸易、民生和财政。 Run a fictional 19th-century port. Balance trade, welfare and the treasury over twelve years.">
-  <meta property="og:title" content="雾港纪事 · Fogharbor">
-  <meta property="og:image" content="https://www.light-year.space/lab/art/harbor.webp">
-  <link rel="canonical" href="https://www.light-year.space/harbor/">
-  <link rel="icon" href="/home/star.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/home/home.css">
-  <link rel="stylesheet" href="/lab/shared.css">
-  <link rel="stylesheet" href="/harbor/style.css">
-  <script defer src="/lab/shared.js"></script>
-  <script defer src="/harbor/game.js"></script>
-  <script defer src="/harbor/app.js"></script>
-</head>
-<body data-lab="harbor">
-  <a class="skip" href="#main" data-en="Skip navigation">跳到正文</a>
-  <header class="lab-head">
-    <div class="wrap">
-      <a class="brand" href="/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
-      <div class="lab-links" role="navigation" aria-label="主导航" data-label-en="Navigation">
-        <a href="/" data-en="Home">首页</a>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e1d"><title>雾港纪事 · Light-year Space</title><meta name="description" content="经营一座完全虚构的港城，九十九年间建设、贸易、民生和历史。 Build a fictional harbor across 99 years."><meta property="og:title" content="雾港纪事 · Fogharbor"><meta property="og:image" content="https://explore.light-year.space/harbor/tidal-clocktower.webp?v=76db9f7e0034"><link rel="canonical" href="https://explore.light-year.space/harbor/"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/home/home.css?v=9da6377f6e53"><link rel="stylesheet" href="/lab/shared.css?v=61879686424b"><link rel="stylesheet" href="/harbor/city.css?v=84b1a8cb2202"><script defer src="/lab/shared.js?v=fcae2dbe00dc"></script><script defer src="/harbor/city-game.js?v=f932c9ed2af6"></script><script defer src="/harbor/city-app.js?v=63f536a17d4c"></script></head>
+<body data-lab="harbor" class="city-room"><a class="skip" href="#main" data-en="Skip navigation">跳到正文</a><div class="harbor-backdrop" aria-hidden="true"></div>
+<header class="masthead" id="masthead">
+    <div class="bar wrap">
+      <a class="brand" href="https://explore.light-year.space/" aria-label="返回互动探索" data-label-en="Return to Explore"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
+      <nav id="navigation" aria-label="主导航" data-label-en="Navigation">
+        <a href="https://explore.light-year.space/" data-en="Explore">互动探索</a>
         <a href="/orrery/" data-en="Orrery">轨道仪</a>
         <a href="/harbor/" aria-current="page" data-en="Fogharbor">雾港纪事</a>
         <a href="/postcards/" data-en="Star mail">明信片</a>
-      </div>
-      <div class="lab-actions">
+      </nav>
+      <div class="tools">
         <button type="button" data-passport aria-haspopup="dialog"></button>
-        <button type="button" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+        <button type="button" class="icon" id="motion-control" aria-pressed="false" aria-label="暂停海雾动画" data-label-en="Pause harbor animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+        <button type="button" class="language" id="language" aria-label="Switch to English" data-label-en="切换为中文"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span data-en="中">EN</span></button>
+        <button type="button" class="icon" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="导航菜单" data-label-en="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button>
       </div>
     </div>
   </header>
-  <main class="wrap" id="main">
-    <noscript>请启用 JavaScript 使用交互功能。Please enable JavaScript for this activity.</noscript>
-    
-    <section class="port-scene panel">
-      <div class="scene-copy">
-        <p class="small-caps" id="year"></p>
-        <h1 data-en="Fogharbor">雾港纪事</h1>
-        <p id="goal" data-en="By the end of 1851, reach 30k residents, 60 morale and 15 in the treasury.">到 1851 年末，让港城容纳 3 万人，民心至少 60，国库至少 15。</p>
-      </div>
-      <div id="timeline" aria-hidden="true"></div>
-    </section>
-    <div class="meters" aria-live="polite">
-      <div><span data-en="Treasury">国库</span><strong id="coins"></strong><small id="coinsD"></small></div>
-      <div><span data-en="Residents">人口</span><strong id="people"></strong><small id="peopleD"></small></div>
-      <div><span data-en="Morale">民心</span><strong id="mood"></strong><small id="moodD"></small></div>
-    </div>
-    <div class="game-grid" id="table">
-      <section class="panel pad">
-        <div class="split"><h2 data-en="City works">港城建设</h2><span class="dim" data-en="Choose one">每年选一项</span></div>
-        <div class="works" role="group" aria-label="建设方案" data-label-en="Public works"></div>
-        <h2 data-en="Customs duty">关税政策</h2>
-        <div class="rates" role="group" aria-label="关税政策" data-label-en="Customs duty"></div>
-        <p id="rateNote" class="dim"></p>
-      </section>
-      <section class="panel pad forecast">
-        <p class="small-caps" data-en="PORT DISPATCH">港口快报</p>
-        <h2 id="event"></h2>
-        <p id="news"></p>
-        <div id="prediction" aria-live="polite"></div>
-        <button id="advance" class="button primary"></button>
-      </section>
-    </div>
-    <section class="panel pad" id="result" hidden tabindex="-1">
-      <h2></h2><p></p>
-      <a class="button primary" href="/postcards/?scene=harbor" data-en="Make a harbor postcard →">制作雾港明信片 →</a>
-    </section>
-    <div class="split ledger"><h2 data-en="Harbor ledger">港城年鉴</h2><button class="text-link" id="reset" data-en="Start over">重新开局</button></div>
-    <div id="history"></div>
-    <p class="dim" data-en="This fictional game saves automatically in this browser. One currency unit represents a thousand crowns.">本游戏为虚构模拟，进度自动保存在当前浏览器。每单位资金代表一千克朗。</p>
-    <details class="note">
-      <summary data-en="Rules and strategy">玩法与经营提示</summary>
-      <p data-en="Choose a project and a duty each year. All changes take effect immediately. The preview includes the current event. Debt ends the game, as does zero morale. Complete three years to earn the harbor stamp.">每年选择一项建设和一种关税，当年生效。预估已计入当年事件。国库跌到负数或民心降至零时提前结束。完成三年可得到港口印章。</p>
-      <p data-en="Ships create jobs and bring grain. Fewer than 0.72 arrivals per thousand people costs morale. Each missing thousand rations costs 3 morale. Berths and granaries cost 1 a year to maintain, water mains cost 2.">商船带来工作和粮食。每千人对应的到港船只少于 0.72 艘时，就业不足会降低民心。每缺一千人的口粮，民心下降 3 点。每个泊位和粮仓每年维护费为 1，每组水管为 2。</p>
-      <p data-en="With no shortages and at least 52 morale the city grows. High morale and plentiful work attract even more people. If morale falls below 35 or the food shortfall reaches 4k, residents leave. Future events change with every new game.">粮食充足且民心达到 52 时，人口增长。民心高、岗位充裕还能吸引更多人。若民心不足 35，或缺粮达四千人，就会有人迁出。每次开局，后续事件顺序都会变化。</p>
-    </details>
-    <dialog id="confirm">
-      <h2 data-en="Start a new game?">重新开局？</h2>
-      <p data-en="This replaces the current ledger. Passport stamps are kept.">会清空本局年鉴，保留已经获得的护照印章。</p>
-      <form method="dialog" class="split"><button class="button secondary" value="no" autofocus data-en="Cancel">取消</button><button class="button primary" value="yes" data-en="Start over">重新开局</button></form>
-    </dialog>
-  </main>
-  <footer class="wrap">
-    <a href="/#explore" data-en="← Explore more">← 返回互动探索</a>
-    <a href="/">Light-year Space</a>
-  </footer>
-</body>
-</html>
+<main class="wrap" id="main">
+<noscript>请启用 JavaScript。Please enable JavaScript.</noscript>
+<section class="city-intro">
+<div><p class="folio" data-en="SCENE II · THE TIDAL CLOCK">第二幕 · 潮汐之钟</p><h1 data-en="Fogharbor">雾港纪事</h1><p data-en="Ninety-nine years of a city, written by your own hands. Build a harbor between sea, stone and fog; leave a legacy when the final bell sounds.">九十九年，一座由你亲手写下的城市。在海、岩石与雾之间建设港湾，等待最后一次钟声。</p></div>
+<div class="year-mark"><span id="era"></span><strong id="year"></strong><span id="elapsed"></span><div id="era-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+</section>
+<div class="city-vitals" aria-live="polite">
+<div><span data-en="Treasury · k crowns">国库 · 千克朗</span><strong id="coins"></strong></div>
+<div><span data-en="Residents · thousand">居民 · 千人</span><strong id="people"></strong></div>
+<div><span data-en="Morale · /100">民心 · /100</span><strong id="mood"></strong></div>
+<div><span data-en="Last year's arrivals">上年商船</span><strong id="ships"></strong></div>
+</div>
+<section class="city-map" aria-label="雾港城市地图" data-label-en="Fogharbor city map">
+<div class="map-toolbar"><div><span class="folio" data-en="THE HARBOR CHART">港湾建设图</span><p data-en="Select a marked building site on the map, or use the district list below.">点选地图上的建设地块，或使用下方地块列表。</p></div><div class="map-tools"><button id="map-zoom" aria-pressed="false" data-en="Enlarge map">放大地图</button><button id="map-fit" data-en="Whole harbor">全览</button></div></div>
+<div class="map-frame"><div class="map-scroll" id="map-scroll" tabindex="0" aria-label="地图可横向滚动，点选标记建设" data-label-en="Scrollable map; choose a building site">
+<div class="map-world" id="map-world"><img id="harbor-image" src="/harbor/tidal-clocktower.webp?v=76db9f7e0034" width="1672" height="941" alt="潮汐钟塔与雾港的台地、码头及桥梁" data-label-en="Tidal clocktower, harbor terraces, quays and bridges"><div class="map-mist" aria-hidden="true"></div><svg class="ship-lanes" viewBox="0 0 1672 941" aria-hidden="true"><g class="lane" fill="none"><path id="lane-a" d="M1850 540Q1400 820 1150 770T815 520"/><path id="lane-b" d="M-100 910Q780 970 910 690T1480 490"/></g><g class="ship-flow"><path d="M1850 540Q1400 820 1150 770T815 520" pathLength="100"/><path d="M-100 910Q780 970 910 690T1480 490" pathLength="100"/></g><g class="ship-glow"><circle r="8"/><animateMotion dur="27s" repeatCount="indefinite"><mpath href="#lane-a"/></animateMotion></g><g class="ship-glow cool"><circle r="7"/><animateMotion dur="31s" begin="-15s" repeatCount="indefinite"><mpath href="#lane-b"/></animateMotion></g></svg><div id="plots"></div></div>
+</div><aside class="map-inspector" aria-live="polite"><p id="map-site-name"></p><p id="map-site-level"></p><button id="map-build" class="city-primary"></button></aside></div>
+<div class="map-legend"><span><i class="legend-dot built"></i><span data-en="Built">已建</span></span><span><i class="legend-dot planned"></i><span data-en="Planned">规划</span></span><span><i class="legend-dot vacant"></i><span data-en="Available">可建设</span></span><span><i class="legend-dot locked"></i><span data-en="Later era">后续时代</span></span></div>
+<div id="district-list" aria-label="地块列表" data-label-en="District list"></div>
+</section>
+<div id="council" class="council-grid">
+<section class="city-pane district-pane"><p class="folio" data-en="CIVIC WORKS">城市建设</p><div id="district-detail" aria-live="polite"></div><button id="build" class="city-primary"></button><p id="build-hint" class="small"></p><div id="queue" class="queue"></div></section>
+<section class="city-pane dispatch"><p class="folio" data-en="PORT DISPATCH">港口快报</p><h2 id="event"></h2><p id="event-text"></p><h3 data-en="Customs policy">关税政策</h3><div id="rates" class="rates" role="group" aria-label="关税政策" data-label-en="Customs policy"></div><p id="rate-note" class="small"></p><h3 data-en="Next-year projection">下一年预计</h3><dl id="projection"></dl><p id="forecast-warning" aria-live="polite"></p><div class="advance-tools"><button id="advance" class="city-primary" data-en="Advance one year">迈入下一年</button><button id="advance-five" data-en="Advance up to 5 years">最多推进五年</button></div><p class="small" data-en="Five-year passage pauses at crises, era transitions or the final year. Construction applies to the first year only.">五年推进在危机、时代转换或最后一年暂停；规划建设仅在首年实施。</p><p id="notice" role="status"></p></section>
+</div>
+<section class="city-pane capacities"><div><p class="folio" data-en="CITY SYSTEMS">城市体系</p><h2 data-en="The city breathes as one">城市的脉搏</h2><p data-en="Planned works and policy shape the next year's capacity.">规划建设与关税影响下一年的城市容量。</p></div><div id="systems"></div></section>
+<section id="result" class="city-pane result" tabindex="-1" hidden><p class="folio" data-en="THE LAST BELL">最后的钟声</p><h2 id="result-title"></h2><p id="result-text"></p><dl id="legacy-metrics"></dl><p data-en="The city above is your own map, built parcel by parcel. Your chronicle records every year.">上方是你亲手建成的港湾地图，年鉴记录每一年。</p><div class="advance-tools"><button id="export" class="city-primary" data-en="Download city chronicle">下载港城年鉴</button><button id="download-map" data-en="Save my city map (SVG)">保存港城地图（SVG）</button><a class="city-primary" href="/postcards/?scene=harbor" data-en="Make a harbor postcard →">制作雾港明信片 →</a></div></section>
+<section class="chronicle"><div class="chronicle-head"><div><p class="folio" data-en="CHRONICLE">编年纪事</p><h2 data-en="Harbor ledger">港城年鉴</h2></div><div><button id="download" data-en="Download ledger">下载年鉴</button><button id="reset" data-en="Start a new city">重新开局</button></div></div><div id="history"></div></section>
+<details class="city-pane guide"><summary data-en="A guide to the fictional city">经营指南与模型说明</summary><p data-en="All values, events and the setting are fictional. The 99-year story begins in 1840 and finishes in 1939; this is not an account of Hong Kong or any real city. Time advances in whole years, and one crown unit is a thousand crowns.">所有数值、事件及世界设定均为虚构。故事从1840年开始，结束于1939年，不是香港或任何真实城市历史复原。每次整年推进，资金单位为千克朗。</p><p data-en="Docks constrain arrivals; duty trades shipping demand and morale against receipts. Ships bring jobs and food; warehouses and rail support supplies. Housing, water and clinics determine public-service limits. Industry raises jobs and receipts but pressures morale. The clocktower lights mitigate navigation risk. Gardens offset urban pressure. Each site has at most three levels. Two works per year at most; each level costs capital and maintenance.">船坞限制到港数量；关税权衡贸易、民心和税收。商船带来就业和粮食；谷仓与铁路增强供应。住宅、水网和医馆决定民生容量。工坊增加岗位与收入但带来污染压力，钟塔灯网缓解航雾风险，花园改善民心。每处地块至多三级，每年最多两项建设，均有资本与维护成本。</p><p data-en="Projection includes the current year's deterministic event. Negative treasury or zero morale ends the charter early. There is no arbitrary victory score: the map, population, ledger and your city’s path are its legacy.">预计结果计入本年确定性事件。国库为负或民心降至零提前结束。没有人为胜利分数，地图、人口、年鉴与港城发展道路就是你的成就。</p><p><a href="/harbor/classic/" data-en="The original twelve-year Fogharbor (separate save) →">原十二年版（独立存档）→</a></p></details>
+<dialog id="confirm"><h2 data-en="Begin another charter?">重新开局？</h2><p data-en="This replaces the new city's ledger only; your classic game and passport stamps remain.">只清空新版港城年鉴，旧版存档与护照印章保留。</p><form method="dialog"><button value="no" autofocus data-en="Cancel">取消</button><button value="yes" data-en="Start again">重新开局</button></form></dialog>
+</main><footer class="wrap"><a href="https://explore.light-year.space/" data-en="← Explore more">← 返回互动探索</a><a href="/harbor/classic/" data-en="Classic Fogharbor">雾港经典版</a><span>Light-year Space</span></footer></body></html>

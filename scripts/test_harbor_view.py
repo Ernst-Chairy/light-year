@@ -1,7 +1,7 @@
 """Original twelve-year fictional harbor, unchanged panoramic chart and local save."""
 from pathlib import Path
 from urllib.parse import urlparse
-import mimetypes
+import mimetypes, os
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path('/tmp/harbor-views');OUT.mkdir(exist_ok=True)
@@ -18,14 +18,14 @@ def route(r):
     return r.fulfill(status=404,body='Not found')
 def run():
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        browser=p.chromium.launch(executable_path=os.environ.get('HARBOR_CHROME','/usr/bin/google-chrome'),args=['--no-sandbox'])
         for lang in ('en','zh-CN'):
             for width in (320,390,430,768,820,1440,1920):
                 ctx=browser.new_context(viewport={'width':width,'height':900 if width>=768 else 844},locale='zh-CN' if lang=='zh-CN' else 'en-US',reduced_motion='reduce')
                 ctx.route('**/*',route)
                 ctx.add_init_script('Math.random=()=>0.1')
                 page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-                page.goto(HOST+'/harbor/',wait_until='domcontentloaded')
+                page.goto(HOST+'/harbor/classic/',wait_until='domcontentloaded')
                 page.wait_for_function('document.documentElement.lang === '+repr(lang))
                 page.evaluate('document.fonts.ready')
                 assert page.locator('h1').is_visible()

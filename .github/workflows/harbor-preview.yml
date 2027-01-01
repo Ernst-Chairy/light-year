@@ -5,6 +5,8 @@ on:
     paths:
       - harbor/**
       - scripts/test_harbor_view.py
+      - scripts/test_fogcity_view.py
+      - scripts/test_fogcity.mjs
       - .github/workflows/harbor-preview.yml
   workflow_dispatch:
 permissions:
@@ -12,7 +14,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +40,9 @@ jobs:
           fc-cache -f "$font_dir"
           fc-match -f '%{family}\n' "Noto Sans CJK SC"
       - run: python -m pip install playwright==1.51.0
+      - run: node --test scripts/test_fogcity.mjs
       - run: python scripts/test_harbor_view.py
+      - run: python scripts/test_fogcity_view.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
