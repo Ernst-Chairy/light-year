@@ -113,7 +113,7 @@ for(const path of ["/non-life/inference/bayes/lab/private/","/non-life/katex/fon
 }
 console.log("All 53 explicit non-life page paths, aliases, math assets and deny paths passed.");
 // Public Career deep links, aliases and original downloadable worksheets only.
-for(const sub of ['paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','evidence']){
+for(const sub of ['paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','cases/business-performance','cases/market-entry-project','evidence']){
   const route='/'+sub+'/';
   for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])
     assert.equal(originPath('career',p),'/career'+route,p);
@@ -124,7 +124,14 @@ for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','ana
   assert.equal(originPath('career',path),'/career'+path);
   assert.equal(visitorUrl('/career'+path,'https://www.light-year.space/'),'https://career.light-year.space'+path);
 }
-for(const p of ['/files/private.csv','/files/','/paths/unknown/','/cases/margin/private.md','/career/files/other.sql','/cases/rollout/index.html/extra','/files/%2e%2e/','/career/files/resume.md'])assert.equal(originPath('career',p),null,p);
+for(const p of ['/files/private.csv','/files/','/paths/unknown/','/cases/margin/private.md','/career/files/other.sql','/cases/rollout/index.html/extra','/files/%2e%2e/','/career/files/resume.md','/cases/business-performance/private.csv','/cases/market-entry-project/private.md'])assert.equal(originPath('career',p),null,p);
+// Exact portfolio artifacts: the raw source workbook, account records and any unlisted paths remain unavailable.
+for(const path of ['/cases/business-performance/README.md','/cases/business-performance/analyze.py','/cases/business-performance/business-performance.xlsx','/cases/business-performance/country-month.csv','/cases/business-performance/queries.sql','/cases/business-performance/summary.json','/cases/market-entry-project/case.css','/cases/market-entry-project/executive-brief.md','/cases/market-entry-project/market-data.csv','/cases/market-entry-project/market-entry-review.pptx','/cases/market-entry-project/market-model.xlsx','/cases/market-entry-project/project-evidence.csv','/cases/market-entry-project/reproduce.py']){
+ assert.equal(originPath('career',path),'/career'+path,path);
+ assert.equal(originPath('career','/career'+path),'/career'+path,path);
+ assert.equal(visitorUrl('/career'+path,'https://www.light-year.space/'),'https://career.light-year.space'+path);
+ for(const host of ['journal','explore','learn','universe','epoch','projects']) assert.equal(originPath(host,path),null,path);
+}
 console.log('Career exact public paths, downloads and unknown-resource denials passed.');
 
 for (const path of ["/light-time","/light-time/","/light-time/index.html","/universe/light-time/"]) assert.equal(originPath("universe",path),"/universe/light-time/");

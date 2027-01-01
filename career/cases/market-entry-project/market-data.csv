@@ -1,0 +1,13 @@
+iso3,country,year,indicator,indicator_name,value,unit,source_url,retrieved_utc_date
+MYS,Malaysia,2024,NY.GDP.MKTP.CD,GDP (current US dollars),422427491484.625,current USD,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NY.GDP.MKTP.CD?date=2024&format=json&per_page=100,2027-01-01
+MYS,Malaysia,2024,NY.GDP.MKTP.KD.ZG,Real GDP growth,5.1629704626524,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NY.GDP.MKTP.KD.ZG?date=2024&format=json&per_page=100,2027-01-01
+MYS,Malaysia,2024,NV.IND.MANF.ZS,Manufacturing value added share of GDP,22.49375975386,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NV.IND.MANF.ZS?date=2024&format=json&per_page=100,2027-01-01
+MYS,Malaysia,2024,NE.TRD.GNFS.ZS,Trade share of GDP,137.750943224452,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=100,2027-01-01
+THA,Thailand,2024,NY.GDP.MKTP.CD,GDP (current US dollars),529385520941.539,current USD,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NY.GDP.MKTP.CD?date=2024&format=json&per_page=100,2027-01-01
+THA,Thailand,2024,NY.GDP.MKTP.KD.ZG,Real GDP growth,2.94859986593323,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NY.GDP.MKTP.KD.ZG?date=2024&format=json&per_page=100,2027-01-01
+THA,Thailand,2024,NV.IND.MANF.ZS,Manufacturing value added share of GDP,24.2392268675556,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NV.IND.MANF.ZS?date=2024&format=json&per_page=100,2027-01-01
+THA,Thailand,2024,NE.TRD.GNFS.ZS,Trade share of GDP,135.724935837766,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=100,2027-01-01
+VNM,Vietnam,2024,NY.GDP.MKTP.CD,GDP (current US dollars),476324572783.807,current USD,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NY.GDP.MKTP.CD?date=2024&format=json&per_page=100,2027-01-01
+VNM,Vietnam,2024,NY.GDP.MKTP.KD.ZG,Real GDP growth,7.03955197123018,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NY.GDP.MKTP.KD.ZG?date=2024&format=json&per_page=100,2027-01-01
+VNM,Vietnam,2024,NV.IND.MANF.ZS,Manufacturing value added share of GDP,24.3330816740279,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NV.IND.MANF.ZS?date=2024&format=json&per_page=100,2027-01-01
+VNM,Vietnam,2024,NE.TRD.GNFS.ZS,Trade share of GDP,174.226399593218,percent,https://api.worldbank.org/v2/country/MYS;THA;VNM/indicator/NE.TRD.GNFS.ZS?date=2024&format=json&per_page=100,2027-01-01
