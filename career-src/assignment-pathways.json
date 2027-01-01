@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "evidence_fields": [
+    "location",
+    "caveat",
+    "work",
+    "requirements",
+    "url",
+    "evidence"
+  ],
+  "entries": {
+    "roborock-latam-gtm-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "0092e77b7ba0e7d81effe639849a349fd0b565c4852ddce96ae87a1f030dc762",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "jt-finance-trainee-2027": {
+      "pathway": "training-conditional",
+      "evidence_sha256": "97f61b6bca1cfb5637dfde61d7fd845e48f5ab114a2d1b916bf4bfd3a35c7395",
+      "decision_zh": "上海轮岗，后续可外派但不承诺；不能视作定向长期派驻。"
+    },
+    "xiaomi-international-operations-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "6ad6b5d9d1be190df98de8206b5b708ce4a532387bc99a40b5e7f6d66f38e52f",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "xiaomi-financial-analysis-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "f9e92545a7982432dd1b5f4bdd9741e801435135f7c902929fd37bf18e135e94",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "haier-gmtp-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "55773a0858096e125407c8602d509dea8edba5aed008e1642ccdc79f0cb4427f",
+      "decision_zh": "青岛／海外并列，具体分配培训未披露；批次公告未核实时单岗。"
+    },
+    "wison-overseas-project-finance-2027": {
+      "pathway": "long-term",
+      "evidence_sha256": "a813dc56143f1482a0e99afe026a7660db7813e2fedfc1e5a5d00e76e424b566",
+      "decision_zh": "现有雇主职位证据明示长期境外任职／常驻要求，具体聘用手续和录用不保证。"
+    },
+    "baijiang-finance-trainee-2027": {
+      "pathway": "training-conditional",
+      "evidence_sha256": "f5b53497b08dbc5db84a56f1c89272fceca4de8da3dd537a90baa95e324a2372",
+      "decision_zh": "南京总部首年培养，按业务、考核及意向决定外派。"
+    },
+    "xiaomi-international-business-development-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "f8d3342819f6e9fd735068f853e2d48a80ee57485ed12356c4de156b3ff2777a",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "camce-overseas-business-development-2027": {
+      "pathway": "unknown",
+      "evidence_sha256": "0e875053838f9c7790209d48b6a4f043c47c7e0d5c56b23ba87bc1a6c2336c79",
+      "decision_zh": "正文海外与平台北京不一致，驻地及实际派驻方式未知。"
+    },
+    "sany-international-operations-management-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "4cd1b8b7ecf3d74993315bbddc294aba25a8c1655fefd530b09fe86d1181ab99",
+      "decision_zh": "广州、沙特、俄罗斯并列，驻外或出差依定岗；非保证。"
+    },
+    "sinotrans-dubai-contract-logistics-2027": {
+      "pathway": "long-term",
+      "evidence_sha256": "3f1c868e912138030f6d974ed83db8c91be60f8427096e36245ff7e34fc76391",
+      "decision_zh": "现有雇主职位证据明示长期境外任职／常驻要求，具体聘用手续和录用不保证。"
+    },
+    "nio-digital-product-operations-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "a106d17f2092eb3993bd388ea79a825f78194d29aebb4c35900b1749a0ef5cad",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "poizon-supply-chain-planning-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "71ad397f557314d2b4ff97282aeab63f71c1bf1fc836590406d75a22ee1463d7",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "xpeng-overseas-quality-analytics-2027": {
+      "pathway": "periodic",
+      "evidence_sha256": "a6e232f10874e8e429571433e2bafff2698536c46fb9ad90aaaab79abd9dba2b",
+      "decision_zh": "国内地点，明确涉及海外出差、周期性外派或阶段性客户驻场；非长期常驻承诺。"
+    },
+    "xpeng-overseas-channel-planning-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "345b78271f042812c8406ab46ff04a75821c8c09aa40cad58c054969e44bdde2",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "hongwang-tanzania-finance-2027": {
+      "pathway": "long-term",
+      "evidence_sha256": "5e0a5897380a6cb8388989972662a7288dc31cdd7d0345948685b9f275149f56",
+      "decision_zh": "现有雇主职位证据明示长期境外任职／常驻要求，具体聘用手续和录用不保证。"
+    },
+    "xiaomi-international-auto-logistics-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "8c8b2aba4462c601b5ad1ae2a08a277f150ece55b54552affb1b38ebb1c20707",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "nio-data-analyst-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "41d3e9c02bdb9c06c95fe7f123709909ee0582e8aa12d0cf978e7a7d155fd7d6",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "faw-vw-technical-cost-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "68ada30a1b511f8d748f656a48de6ebb4bffcdfd150554930ab9bfc2bf969906",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "crcci-chile-investment-financing-2027": {
+      "pathway": "long-term",
+      "evidence_sha256": "38ac083bfe099c72b34f8e9ddb40ca45533612a179ba39f91b2ca44ef9b72ab4",
+      "decision_zh": "现有雇主职位证据明示长期境外任职／常驻要求，具体聘用手续和录用不保证。"
+    },
+    "beke-industry-ecosystem-overseas-cooperation-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "04789424cde0c95f3d6b8653f3d3c6668e7dfb67363392442712276cc0b7b76f",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "beke-risk-business-analysis-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "880c403d064b15c16c1071c81bbed30ad5b922ec2498bc4a5fd99c47c12b5a6c",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "bakertilly-china-management-consultant-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "1cdb5f2502e83d0c39d3a4f9de3a74a7cadea968bfa658df05a99a7927e4f24d",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "newland-npt-overseas-finance-2027": {
+      "pathway": "unknown",
+      "evidence_sha256": "0be8616652b1f78dec6aedb63a122ffc54debc81d121330af162df049e97c2ed",
+      "decision_zh": "雇主详情福州，高校公告福州／海外，个人跨国轮岗非保证。"
+    },
+    "changan-kaicheng-market-research-j28470": {
+      "pathway": "domestic",
+      "evidence_sha256": "e5dabafa4e5ca2c00a38f40d7a32ca0ae1789d00a2ccaea41bafab3a20736e58",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "sifang-project-management-engineer-j14001": {
+      "pathway": "domestic",
+      "evidence_sha256": "fb6f50e796d24e58220459aeb9465c793445b10d0241b13eeeace31528cfdf55",
+      "decision_zh": "雇主国内／全国；高校批次海外泛指项目方向，不直接证明单岗派驻。"
+    },
+    "imile-pmo-english-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "e3ecac72311304441e0b36f79ce40c00fb32eb6e1c19a01d106231b6dbbf6339",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "futu-global-business-management-trainee-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "89a35ecd254599675827d91a34842a7d4456c1666e31fc3ece1ecb15caca4c00",
+      "decision_zh": "深圳、香港为明示地点，跨境业务不意味着境外其他地区派驻；香港定岗和工作资格未承诺。"
+    },
+    "tuhu-business-development-strategy-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "21648886b1f8782adbcd8bc4e02043fbcb9aa72b452839b0b577afae963317bd",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "shopee-supply-chain-strategy-pmo-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "a7619c289774ed75c9d2e57ea26dfbbe463f55b772a854502037e99416244cca",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "shopee-latam-growth-project-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "ea01757b788fdd62717101e7d72c537e069e0daf012b578418d2dfad2b52659a",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "shopee-overseas-warehouse-business-analyst-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "2ed6296df926042baca11f0f5eedc2d7838367bfb4c3b06b0ff65c0116279046",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "startimes-overseas-management-trainee-2027": {
+      "pathway": "overseas-role",
+      "evidence_sha256": "c928bf56c84d6409593c5c0752c8070e7ae6807d1f1477322befc6dbe413e8e2",
+      "decision_zh": "非洲项目国明示，岗位与国家分配待定；长期期限未明确。"
+    },
+    "poizon-supply-chain-product-manager-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "cfe368a15df854b988a7e9001cac07e854f3a6738b820ee07ed450fe24fcbf34",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "cngr-finance-management-trainee-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "41711cf89b17d28223613f98dfcc008471b8386e7c298b6bf4faf204ba30a47c",
+      "decision_zh": "中国及印尼为可选地，韩国字段与正文有差异；定岗不保证。"
+    },
+    "desay-sv-finance-digital-project-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "aa9d95788b05551d96239d266dbb98590dd63f254d204a90b49c4ae3cd653c4b",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "xpeng-international-cost-analysis-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "7d393e64d6f5eff5a6ab5a01832301b44a5382df986c0f8c6fc3caa663568d67",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "cmoc-finance-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "a98d2ede1b643cd4539803058b430c738db6759dad66b2e60d12a891ff810cca",
+      "decision_zh": "上海与巴西、厄瓜多尔、刚果民主共和国均为可选，外派并非保证。"
+    },
+    "jovo-overseas-project-j10327": {
+      "pathway": "periodic",
+      "evidence_sha256": "3a35a09175f06adb582fa3e39d313a140fed0eede5f28d961fb79554ab93f038",
+      "decision_zh": "国内地点，明确涉及海外出差、周期性外派或阶段性客户驻场；非长期常驻承诺。"
+    },
+    "jovo-business-management-j10325": {
+      "pathway": "domestic",
+      "evidence_sha256": "c1f8ea22ad30db73ef79c9609280a085fc1e10ffe70eb69329977323be4e0332",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "tcl-north-america-finance-trainee-2027": {
+      "pathway": "overseas-role",
+      "evidence_sha256": "fc056e23c3ff4f9d98d5ed05081d41a9f573cc83acac4ce4e6c31162834c6165",
+      "decision_zh": "美国职位地点明示且要求长期海外意愿，但培训、签约、授权与具体派驻未确认。"
+    },
+    "mcc-international-financial-accounting-009789": {
+      "pathway": "periodic",
+      "evidence_sha256": "c64973265e865c4a9a8837a983743e54aecb7ff1a0ca9f1fe0b9bf999367c0f6",
+      "decision_zh": "国内地点，明确涉及海外出差、周期性外派或阶段性客户驻场；非长期常驻承诺。"
+    },
+    "tcl-latam-finance-trainee-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "02d3397223c7e19a35da7627f1edb38780bad38a14b195dc8a0c34781e87396d",
+      "decision_zh": "深圳岗位，接受海外出差或外派，不承诺实际发生。"
+    },
+    "tcl-mea-finance-trainee-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "049ca31795e8b2d50783a57306a796e6ca46eebecef9d6becd499558209932b9",
+      "decision_zh": "深圳岗位，要求基层历练与海外派驻，但先后次序、国家和实际安排均未承诺。"
+    },
+    "tcl-apac-finance-trainee-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "3f20676a8f5b27e8aba9e1850ceffcfe635db0954876bf1f140645c7f31ee9b9",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "kpmg-sg-insurance-transform-2027": {
+      "pathway": "local-overseas",
+      "evidence_sha256": "5245413919215383d1f64073e7b1e0036423761f1f04443af09390caa3c05671",
+      "decision_zh": "当地市场雇主直接招聘境外岗位，非中国入职后外派；学历与工作许可须核。"
+    },
+    "kpmg-sg-sap-enablement-2027": {
+      "pathway": "local-overseas",
+      "evidence_sha256": "65ec8bc6fc06f4b170635ddc04f40a0b1d1d1c95dc6dc36dda6ff4e10583c23c",
+      "decision_zh": "当地市场雇主直接招聘境外岗位，非中国入职后外派；学历与工作许可须核。"
+    },
+    "kpmg-sg-customer-ba-2027": {
+      "pathway": "local-overseas",
+      "evidence_sha256": "acdfd26de2868132d951b5f61d206458689d3ab04be3037b60fe93c164329f5e",
+      "decision_zh": "当地市场雇主直接招聘境外岗位，非中国入职后外派；学历与工作许可须核。"
+    },
+    "kpmg-sg-fintech-ventures-2027": {
+      "pathway": "local-overseas",
+      "evidence_sha256": "1ef2f61aa1668f3a359f00e0ef0088913c127db7b797106ff757483ecc0ff23b",
+      "decision_zh": "当地市场雇主直接招聘境外岗位，非中国入职后外派；学历与工作许可须核。"
+    },
+    "kpmg-sg-explore-2027": {
+      "pathway": "local-overseas",
+      "evidence_sha256": "b4fe40c18c80bdd8e307d1dcac55cfad9fe097775839326a3dfeb7e0eac2546b",
+      "decision_zh": "当地市场雇主直接招聘境外岗位，非中国入职后外派；学历与工作许可须核。"
+    },
+    "wacker-shanghai-finance-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "49611439bb7548cc31477a64834bf4884812fb4991ad1f4143d76fd462466de3",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "xiaomi-international-sales-management-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "6d3aa21c8b31d328405688e23adf6ac71c02bd01f2ef7897aa5e46b2da817b98",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "sc-transaction-services-shanghai-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "fef92b66132db5f65bdf42254d2bd6e0adf2e558eea37b7a5f12e3fec66bb974",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "sc-syndicate-portfolio-management-beijing-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "a706ae3ef6b5a59213d9125420fa286ec3f11ffff357672b2739eedb2bff1808",
+      "decision_zh": "北京境内投融资组合岗位，全球金融机构背景不足以证明派驻。"
+    },
+    "xiaomi-international-retail-field-force-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "9ca21add62e56ce2d94d4ff8456593965da36b8cb47cdb087e6d3c160aaae38a",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "jt-terminal-management-trainee-2027": {
+      "pathway": "periodic",
+      "evidence_sha256": "48d5e090e1d42d9b9f3759241bb6ffdf4014a2e4206a04b1fd064b28c5ce1c7b",
+      "decision_zh": "国内地点，明确涉及海外出差、周期性外派或阶段性客户驻场；非长期常驻承诺。"
+    },
+    "innolight-functional-suzhou-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "2a19e451bee89bf0e306dca43aece9391d136f29a37bff5b34431d77b18ee736",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "innolight-functional-chengdu-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "924fa5ec4f7be1ecaa4d48b85b4d8324657873e01f3af267748202b0937d4a37",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "xpeng-overseas-production-sales-planning-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "017a876d76c3e9f52c0e5862f8757c39f2899a92839b5e542578c7a5992aab0f",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "transsion-india-new-business-product-manager-j20663": {
+      "pathway": "long-term",
+      "evidence_sha256": "a5b3ee86eac3faf9ff1b69897f553a5853efd2147510e613e065b2cfc82db8bd",
+      "decision_zh": "现有雇主职位证据明示长期境外任职／常驻要求，具体聘用手续和录用不保证。"
+    },
+    "fii-international-site-cost-analysis-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "984ca3527a9bef756a148c92af8dd1007a7cc83cb1d74436d054bf8f68cf01cb",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "tcl-csot-supply-chain-management-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "d1950a577a7b6c65dc497ec731fe55ae29daa0b98233b05891282e26eb51cd95",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "tbea-lulan-business-management-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "c972a432fb29d6d0fbcf63ed149caa6a18bddf9575a5a78c8c6bc7452d62ed8b",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "jt-osousi-project-management-trainee-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "4dcb35cd95cf9a7426de9a8f682330d57930276304ba52d94bd15606bfb38a3d",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "laplace-finance-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "b68bc8dbeb4ec087084e160847644c8d9f1f8a447b358409b2bd81b1d8eaa7a8",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "lilly-china-finance-trainee-r91657": {
+      "pathway": "domestic",
+      "evidence_sha256": "da38c4ccdba20d34b969ecb285026eb2ba322012a407564b50492de694523af5",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "anker-finance-management-trainee-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "45007ff27f23aecaaca633b6e510ea420f4b9afa97db5a6d42d55949aeb26639",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "anker-software-project-manager-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "1ca1b5b2aaa3d21842c4e91a13b15db5ff228771ba35697dc06ddac3d53aecca",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "smic-finance-zhangjiang-j13255-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "0213c29b1a2774a967957134ee023683853f0230c052a653551bdcaa4c32d668",
+      "decision_zh": "已核职位国内工作地；无明确国际业务派驻承诺（公司全球布局不等同于该岗）。"
+    },
+    "70mai-overseas-gtm-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "b5c7e3d08a008f54802220a29ed8241993aeea4cc74c92ed59364c7129232eb3",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "iwhalecloud-international-product-trainee-j18086-2027": {
+      "pathway": "periodic",
+      "evidence_sha256": "3096c961752a52bfa1c587da6294772ef1ff08b88d708eed4e75ff0c567e6ac8",
+      "decision_zh": "国内地点，明确涉及海外出差、周期性外派或阶段性客户驻场；非长期常驻承诺。"
+    },
+    "sf-imt-international-management-trainee-2027": {
+      "pathway": "training-conditional",
+      "evidence_sha256": "f1838b29b746939af85b01d8b83f6ad299683bc187edc731afece7a610f991e8",
+      "decision_zh": "深圳约一年体系培养，国内或海外定岗均可能；不保证外派。"
+    },
+    "minmetals-ramu-overseas-finance-trainee-009171": {
+      "pathway": "long-term",
+      "evidence_sha256": "68b140c217e7f5cbfa4b39fc80cd4c54c4c8883ff8367894179d7b35adfc6f56",
+      "decision_zh": "现有雇主职位证据明示长期境外任职／常驻要求，具体聘用手续和录用不保证。"
+    },
+    "kpmg-sg-governance-risk-2027": {
+      "pathway": "local-overseas",
+      "evidence_sha256": "0c11827b040799a06a7ca64c4fa1978d59dee2e8bcb3f5ad90bddf46cd3c7cd8",
+      "decision_zh": "当地市场雇主直接招聘境外岗位，非中国入职后外派；学历与工作许可须核。"
+    },
+    "jereh-overseas-finance-j14028-2027": {
+      "pathway": "overseas-role",
+      "evidence_sha256": "cb517895676f1f54670b0f74196dcb7b5a77a8bf6ddeef69f7af5d97113b60d9",
+      "decision_zh": "官方明示国外全职岗，具体国家、合同、派驻期限及培训待核。"
+    },
+    "aohai-international-epm-4350-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "4e441be92f029f0c1807f58441de58ddcdaacffeb683c11daeb7bbfd6b732029",
+      "decision_zh": "已核工作地点及实际国际业务职责，未见明确派驻承诺。"
+    },
+    "hairobotics-project-assistant-japan-j13119-2027": {
+      "pathway": "overseas-role",
+      "evidence_sha256": "62b9b5f75b908430bbfcb656fc3b1d34ea61b6ccec59c6fc1ec8603a046bdf56",
+      "decision_zh": "日本全职岗明示，直签或外派合同、期限、工作许可均待核；职位状态仍待核。"
+    },
+    "voyah-overseas-business-2027": {
+      "pathway": "periodic",
+      "evidence_sha256": "0bf307587702d988149e068308155fe02b9857727ca020d14d191190ea542699",
+      "decision_zh": "武汉明确要求定期外派，不等于永久或长期常驻。"
+    },
+    "bozhon-computing-project-specialist-j12578-2027": {
+      "pathway": "periodic",
+      "evidence_sha256": "0fe5bc27446fa57557c810a5cc0b13fdf1dbb0fa3ad26354f26381463dbce234",
+      "decision_zh": "嘉兴／苏州岗位，越南客户现场可能出差，每年3个月可能含国内，非海外常驻。"
+    }
+  }
+}

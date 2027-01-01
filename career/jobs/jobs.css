@@ -397,3 +397,16 @@ body[data-section="career"][data-career-room="radar"] .job-card{scroll-margin-to
 body[data-section="career"] .radar-desk{scroll-margin-top:calc(var(--voyage-bar,82px) + 12px)!important}
 .radar-card-feedback{color:#ead7ab;font-size:.8rem}
 .radar-card-tools .view-job-compare[hidden]{display:none}
+
+/* Public evidence-based assignment pathway, separate from both recruitment status and private progress. */
+body[data-section="career"][data-career-room="radar"] .job-top .assignment-badge{display:inline-block;max-width:100%;border:1px solid #8cb6bb69;border-radius:2px;padding:3px 7px;color:#c3dcd9;background:#11283ac2;font-size:.74rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+body[data-section="career"][data-career-room="radar"] .job-card:is([data-assignment="long-term"],[data-assignment="overseas-role"]) .assignment-badge{color:#c5e2d2;border-color:#85bdad9c;background:#183a45b0}
+body[data-section="career"][data-career-room="radar"] .job-card:is([data-assignment="unknown"],[data-assignment="mixed-option"],[data-assignment="training-conditional"],[data-assignment="local-overseas"]) .assignment-badge{color:#dfcfb3;border-color:#b5a58278}
+.desk-assignment{font-size:.81rem;color:#bbd6d0;margin:.4rem 0}
+body[data-section="career"][data-career-room="radar"] .radar-desk{padding:14px 17px}
+body[data-section="career"][data-career-room="radar"] .radar-controls{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) repeat(3,minmax(0,.82fr)) auto}
+@media(max-width:900px){
+ body[data-section="career"][data-career-room="radar"] .radar-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-section="career"][data-career-room="radar"] .radar-controls .assignment-filter{grid-column:1/-1}
+ body[data-section="career"][data-career-room="radar"] .radar-desk{padding:10px 11px}
+}
