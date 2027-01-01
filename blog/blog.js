@@ -111,7 +111,7 @@
     document.addEventListener('click', event => { if (!mast.contains(event.target)) close(); });
     document.addEventListener('focusin', event => { if (!mast.contains(event.target)) close(); });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus(); }
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { close(); menu.focus({preventScroll:true}); }
     });
     navigation.addEventListener('click', event => { if (event.target.closest('a[href]')) close(); });
     matchMedia('(max-width:900px)').addEventListener('change', close);

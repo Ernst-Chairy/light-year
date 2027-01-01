@@ -73,8 +73,8 @@ html body .course-subnav[data-poetic-navigation] .course-nav a:focus-visible{
     padding-block:9px 17px;gap:5px 23px;
   }
   html body[data-learn-sky] header.library-mast[data-poetic-navigation].menu-open #library-nav{
-    background:#081734f7;border:0;
-    box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+    background:transparent;border:0;
+    box-shadow:none;backdrop-filter:none;
   }
   html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav a{font-size:29px}
   html:lang(zh) body header.library-mast[data-poetic-navigation] #library-nav a{font-size:25px}

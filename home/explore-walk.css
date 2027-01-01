@@ -6,7 +6,7 @@ body[data-edition="explore"]{
   background:#06132f;position:relative;isolation:isolate;color:var(--white);
 }
 [data-edition="explore"] .blog-wrap{width:min(1240px,88vw)}
-[data-edition="explore"] .blog-header{position:sticky;top:0;z-index:10;background:#071531eb;border-color:var(--line);backdrop-filter:blur(14px)}
+[data-edition="explore"] .blog-header{position:sticky;top:0;z-index:10;background:transparent;border-color:transparent;backdrop-filter:none}
 [data-edition="explore"] .blog-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:66px;gap:12px;padding-block:9px}
 [data-edition="explore"] .blog-brand{font:400 1.8rem/1 var(--display);display:flex;align-items:center;gap:9px;white-space:nowrap;margin:0}
 [data-edition="explore"] .blog-nav nav{grid-column:2;grid-row:1;width:auto;justify-content:center;padding:0;gap:0}

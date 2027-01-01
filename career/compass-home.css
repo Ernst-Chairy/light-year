@@ -190,7 +190,7 @@ body[data-section="career"][data-gateway="career"] .voyage-spark{
 }
 @keyframes voyage-spark{0%{opacity:0;transform:scale(.25)}23%{opacity:.9}100%{opacity:0;transform:scale(1.22) rotate(13deg)}}
 /* Same threshold as the already accepted main and Learn landing pages. */
-body[data-section="career"][data-gateway="career"] .voyage-mast{position:sticky;top:0;z-index:20;display:block;width:100%;max-width:none;margin:0;padding:0;background:#081630e9;border:0;border-bottom:1px solid #8faacb30;backdrop-filter:blur(16px)}
+body[data-section="career"][data-gateway="career"] .voyage-mast{position:sticky;top:0;z-index:20;display:block;width:100%;max-width:none;margin:0;padding:0;background:transparent;border:0;border-bottom:0;backdrop-filter:none}
 body[data-section="career"][data-gateway="career"] .voyage-navwrap{height:var(--voyage-bar);width:calc(100% - 2 * var(--voyage-gutter));max-width:none;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.5vw,24px)}
 body[data-section="career"][data-gateway="career"] .voyage-mast .voyage-brand{display:inline-flex;align-items:center;gap:9px;font:400 1.94rem/1 var(--ly-display),Georgia,serif;letter-spacing:-.045em;white-space:nowrap;color:#f4f6ff;-webkit-text-stroke:.35px;min-width:0}
 body[data-section="career"][data-gateway="career"] .voyage-mast .voyage-brand img{width:39px;height:auto;margin-left:-3px}
@@ -235,7 +235,7 @@ body[data-section="career"][data-gateway="career"] #voyage-motion[aria-pressed=t
 @media(max-width:900px){
  body[data-section="career"][data-gateway="career"] .voyage-navwrap{display:flex;justify-content:space-between}
  body[data-section="career"][data-gateway="career"].voyage-enhanced #voyage-menu{display:inline-flex}
- body[data-section="career"][data-gateway="career"] .voyage-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f4;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap;width:auto}
+ body[data-section="career"][data-gateway="career"] .voyage-mast nav{position:absolute;top:100%;inset-inline:0;background:transparent;border-bottom:0;gap:20px;padding:8px 16px 14px;flex-wrap:wrap;width:auto}
  body[data-section="career"][data-gateway="career"].voyage-enhanced .voyage-mast nav{display:none}
  body[data-section="career"][data-gateway="career"].voyage-enhanced .voyage-mast.menu-open nav{display:flex}
 }

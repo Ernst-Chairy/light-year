@@ -90,7 +90,7 @@
   function menuLabel(){menu.setAttribute('aria-label',words('Navigation menu','导航菜单'))}
   menu.addEventListener('click',()=>menuState(menu.getAttribute('aria-expanded')!=='true'));
   nav.addEventListener('click',e=>{if(e.target.closest('a'))menuState(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menuState(false);menu.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){menuState(false);menu.focus({preventScroll:true})}});
   const width=matchMedia('(max-width:900px)');width.addEventListener('change',()=>menuState(false));
   // Keep previously shared links to the old learning-method section useful.
   if(location.hash==='#routine'){globalThis.LightYearLanguage?.remember(document.documentElement.lang);location.replace('/career-roadmap/#routine');}

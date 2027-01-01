@@ -62,7 +62,7 @@ def inspect(page,relative,lang,width,font_loads):
         menu.press("Enter")
         assert nav.is_visible() and menu.get_attribute("aria-expanded")=="true"
         assert mast.evaluate("e=>e.classList.contains('menu-open') && getComputedStyle(e).backgroundImage==='none' && getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
-        assert nav.evaluate("e=>getComputedStyle(e).backgroundImage.includes('linear-gradient')")
+        assert nav.evaluate("e=>{const s=getComputedStyle(e);return s.backgroundImage==='none'&&s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.boxShadow==='none'&&s.backdropFilter==='none'&&s.borderBottomWidth==='0px'}")
     else:
         assert nav.is_visible() and menu.is_hidden()
     page.evaluate("document.fonts.ready")

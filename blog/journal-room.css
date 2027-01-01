@@ -5,7 +5,7 @@ body[data-gateway="blog"][data-edition="native"] {
 }
 body[data-gateway="blog"][data-edition="native"] .blog-header {
   position:sticky; top:0; z-index:20; width:100%; margin:0;
-  background:#101a32ed; border:0; border-bottom:1px solid #8faacb30; backdrop-filter:blur(16px);
+  background:transparent; border:0; border-bottom:0; backdrop-filter:none;
 }
 body[data-gateway="blog"][data-edition="native"] .blog-header .blog-nav {
   height:var(--journal-bar); min-height:0; width:calc(100% - 2 * var(--journal-gutter)); max-width:none;
@@ -54,8 +54,8 @@ body[data-gateway="blog"][data-edition="native"] #journal-menu svg { width:21px;
   body[data-gateway="blog"][data-edition="native"] .blog-header .blog-nav { display:flex; justify-content:space-between; flex-wrap:nowrap; }
   body[data-gateway="blog"][data-edition="native"].journal-menu-ready #journal-menu { display:inline-flex; }
   body[data-gateway="blog"][data-edition="native"] .blog-header nav {
-    position:absolute; top:100%; inset-inline:0; width:auto; background:#101a32f8;
-    border-bottom:1px solid #b2a17b48; gap:12px 26px; padding:8px 16px 14px; flex-wrap:wrap;
+    position:absolute; top:100%; inset-inline:0; width:auto; background:transparent;
+    border-bottom:0; gap:12px 26px; padding:8px 16px 14px; flex-wrap:wrap;
   }
   body[data-gateway="blog"][data-edition="native"].journal-menu-ready .blog-header nav { display:none; }
   body[data-gateway="blog"][data-edition="native"].journal-menu-ready .blog-header.menu-open nav { display:flex; }
@@ -100,7 +100,7 @@ body.journal-front .journal-haze {
 @keyframes journal-mist {from{transform:translate3d(-2.6%,-1.2%,0);opacity:.4}to{transform:translate3d(2.6%,1.2%,0);opacity:1}}
 body.journal-front .journal-sky::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07102335,transparent 20%,#0710231c 80%,#07102348);pointer-events:none}
 body.journal-front[data-motion="paused"] .journal-haze {animation-play-state:paused;}
-body.journal-front[data-gateway="blog"][data-edition="native"] .blog-header {background:#08162db8;border-color:#b7c9e12b;backdrop-filter:blur(14px);}
+body.journal-front[data-gateway="blog"][data-edition="native"] .blog-header {background:transparent;border-color:transparent;backdrop-filter:none;}
 body.journal-front[data-gateway="blog"][data-edition="native"] .blog-wrap {width:min(1180px,calc(100% - clamp(36px,9vw,128px)));}
 body.journal-front[data-gateway="blog"][data-edition="native"] main.blog-wrap {padding:clamp(32px,5.4vw,72px) 0 88px;position:relative;z-index:1;}
 body.journal-front[data-gateway="blog"] .journal-intro {

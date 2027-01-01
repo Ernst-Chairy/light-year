@@ -230,7 +230,7 @@ function allowedPagePath(key, path) {
 export function originPath(key, pathname) {
   if (!Object.hasOwn(destinations,key)) return null;
   if (/%(?:2e|2f|5c)/i.test(pathname)) return null;
-  if (poeticNavigationAssets.has(pathname)) return pathname;
+  if (poeticNavigationAssets.has(pathname) || pathname === "/home/copyright.js") return pathname;
   if (pathname === "/") return destinations[key];
   if (["/zh","/zh/","/zh/index.html", destinations[key]+"zh/",destinations[key]+"zh/index.html"].includes(pathname))
     return destinations[key] + "zh/";

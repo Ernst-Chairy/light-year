@@ -7,9 +7,8 @@ body[data-edition="projects"]{
 }
 [data-edition="projects"] .blog-wrap{width:min(1240px,88vw)}
 [data-edition="projects"] .blog-header{
-  position:sticky;top:0;z-index:10;background:#071531e9;border-color:var(--line);
-  backdrop-filter:blur(14px)
-}
+  position:sticky;top:0;z-index:10;background:transparent;border-color:transparent;
+  backdrop-filter:none}
 [data-edition="projects"] .blog-nav{min-height:66px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding-block:9px}
 [data-edition="projects"] .blog-brand{font:400 1.8rem/1 var(--display);display:flex;gap:9px;align-items:center;margin:0;white-space:nowrap}
 [data-edition="projects"] .blog-brand small{font:400 .8rem/1.2 var(--reading);color:var(--caption);border-left:1px solid var(--line);padding-left:9px}

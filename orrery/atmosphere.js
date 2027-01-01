@@ -7,7 +7,7 @@
   function closeMenu(){header.classList.remove('nav-open');menu.setAttribute('aria-expanded','false');menu.querySelector('path').setAttribute('d','M2.5 6h19m-19 6h19m-19 6h19')}
   menu.onclick=()=>{const open=header.classList.toggle('nav-open');menu.setAttribute('aria-expanded',String(open));menu.querySelector('path').setAttribute('d',open?'m5 5 14 14M5 19 19 5':'M2.5 6h19m-19 6h19m-19 6h19')};
   $('#navigation').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){closeMenu();menu.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){closeMenu();menu.focus({preventScroll:true})}});
   const scroll=()=>header.classList.toggle('scrolled',scrollY>24);addEventListener('scroll',scroll,{passive:true});scroll();
   let w,h,elapsed=0,previous=0,last=0,frame=0,paused=reduce.matches,sparks=[];
   const points=Array.from({length:72},(_,i)=>({x:(i*.61803398875)%1,y:(i*.754877666)%1,r:.6+(i%5)*.31,phase:i*1.87}));

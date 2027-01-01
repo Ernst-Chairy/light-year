@@ -4,7 +4,7 @@
 [data-lab=orrery] .observatory-sky{position:fixed;inset:0;background:linear-gradient(90deg,#060e2750,transparent 54%),url('observatory.webp?v=5628be7e87d1') center/cover no-repeat;z-index:-3;pointer-events:none}
 #observatory-motion{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 [data-lab=orrery] .masthead{background:transparent}
-[data-lab=orrery] .masthead:is(.scrolled,.nav-open){background:#071531ed;border-color:#8faacb30;backdrop-filter:blur(18px)}
+[data-lab=orrery] .masthead:is(.scrolled,.nav-open){background:transparent;border-color:transparent;backdrop-filter:none}
 [data-lab=orrery] .bar.wrap{width:calc(100% - 2 * max(7.8vw,(100vw - 1250px)/2))}
 [data-lab=orrery] .tools [data-passport]{color:var(--gold);gap:6px;font-size:.85rem;white-space:nowrap}
 [data-lab=orrery] .tools [data-passport] b{padding:1px 6px}

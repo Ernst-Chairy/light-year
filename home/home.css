@@ -43,8 +43,8 @@ svg { display: block; width: 21px; height: 21px; flex: none; stroke: currentColo
 .enhanced .js-only { display: inline-flex }
 
 /* The header floats over the landscape, then becomes opaque above the journal. */
-.masthead { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: background .3s, border-color .3s }
-.scrolled, .nav-open { background: #070e20e8; border-color: var(--line); backdrop-filter: blur(18px) }
+.masthead { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom:0; transition: background .3s, border-color .3s }
+.scrolled, .nav-open { background:transparent; border-color:transparent; backdrop-filter:none}
 .bar { height: var(--bar); display: grid; align-items: center; grid-template-columns: 1fr auto 1fr }
 .brand { display: inline-flex; align-items: center; gap: 9px; justify-self: start; font: 400 1.94rem/1 var(--display); letter-spacing: -.045em; -webkit-text-stroke: .35px }
 .brand img { width: 39px; margin-left: -3px; transition: transform .55s ease }
@@ -189,7 +189,7 @@ input::placeholder { color: #8b97af }
   :root { --bar: 66px; --gutter: 5.6vw }
   .bar { display: flex; justify-content: space-between }
   .enhanced #menu-toggle { display: inline-flex }
-  .masthead nav { position: absolute; right: 0; left: 0; top: 100%; justify-content: center; background: #070e20f5; border-bottom: 1px solid var(--line); gap: 6vw; padding: 8px 0 15px }
+  .masthead nav { position: absolute; right: 0; left: 0; top: 100%; justify-content: center; background:transparent; border-bottom:0; gap: 6vw; padding: 8px 0 15px }
   .enhanced .masthead nav { display: none }
   .enhanced .masthead.nav-open nav { display: flex }
   .tools { margin-right: -8px }
@@ -282,7 +282,7 @@ input::placeholder { color: #8b97af }
 @media(min-width:761px) and (max-width:900px){
   .bar{display:flex;justify-content:space-between}
   .enhanced #menu-toggle{display:inline-flex}
-  .masthead nav{position:absolute;right:0;left:0;top:100%;justify-content:center;background:#070e20f5;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:4px 22px;padding:8px 12px 15px}
+  .masthead nav{position:absolute;right:0;left:0;top:100%;justify-content:center;background:transparent;border-bottom:0;flex-wrap:wrap;gap:4px 22px;padding:8px 12px 15px}
   .masthead nav a{min-height:44px;display:flex;align-items:center}
   .enhanced .masthead nav{display:none}
   .enhanced .masthead.nav-open nav{display:flex}

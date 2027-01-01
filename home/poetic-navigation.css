@@ -58,8 +58,8 @@ html:lang(zh) body header[data-poetic-navigation] nav a{
 }
 @media(max-width:900px){
   body[data-edition="home"] header[data-poetic-navigation] #navigation{
-    background:linear-gradient(180deg,#081734f9,#091a36f7);border:0;
-    box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+    background:transparent;border:0;
+    box-shadow:none;backdrop-filter:none;
     padding-block:9px 17px;gap:5px 23px;
   }
   body[data-edition="home"] header[data-poetic-navigation] #navigation a{font-size:29px}
@@ -114,4 +114,23 @@ body[data-edition="explore"]:has(header[data-poetic-navigation]) .walk-hero{
     min-height:calc(clamp(330px,58svh,490px) + var(--poetic-mast-height,62px));
     padding-top:var(--poetic-mast-height,62px);
   }
+}
+
+/* A disclosed mobile mast reserves real flow space instead of painting a panel.
+   The established menu controllers retain focus, dismissal and language state. */
+header[data-poetic-disclosure-open] nav[data-poetic-disclosure-menu]{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;
+  animation:poetic-menu-arrive .28s ease both;
+}
+[data-poetic-menu-space]{display:block;height:var(--poetic-menu-space,0px);width:100%;
+  flex:none;pointer-events:none;overflow-anchor:none;transition:height .28s ease;}
+body.poetic-menu-disclosed{overflow-anchor:none;}
+/* Only foreground passing behind the transparent open menu is clipped. The
+   separately anchored atmosphere remains visible; no tinted rectangle. */
+[data-poetic-menu-foreground]{clip-path:inset(var(--poetic-menu-clip,0px) 0 0 0);}
+@keyframes poetic-menu-arrive{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  header[data-poetic-disclosure-open] nav[data-poetic-disclosure-menu]{animation:none;}
+  [data-poetic-menu-space]{transition:none;}
 }

@@ -11,6 +11,8 @@ for (const [key, path] of Object.entries(destinations)) {
 // Shared poetic chrome is public by exact filename on every configured host.
 for(const key of Object.keys(destinations)){
   for(const asset of ["/home/poetic-navigation.css","/home/poetic-navigation.js","/home/type/navigation-brush.woff","/home/type/navigation-tangerine.woff2","/home/type/navigation-brush-OFL.txt","/home/type/navigation-tangerine-OFL.txt","/home/type/navigation-font-NOTICE.txt"]) assert.equal(originPath(key,asset),asset);
+  assert.equal(originPath(key,"/home/copyright.js"),"/home/copyright.js");
+  assert.equal(originPath(key,"/home/%2e%2e/copyright.js"),null);
   assert.equal(originPath(key,"/home/type/%2e%2e/navigation-brush.woff"),null);
 }
 assert.equal(originPath('journal','/2024/06/27/the-tools-before-code/'),'/2024/06/27/the-tools-before-code/');
@@ -814,3 +816,23 @@ for(const p of ['/matchday/calendar/','/matchday/season/','/matchday/archive/','
   for(const other of ['journal','projects','universe','epoch','career','learn']) assert.equal(originPath(other,p),null);
   assert.equal(originPath('explore',p+'private.json'),null);
 }
+
+// Copyright helper is the exact public resource; its year uses local time only.
+assert.equal(originPath("career","/home/copyright-private.js"),null);
+assert.equal(originPath("unknown","/home/copyright.js"),null);
+const copyrightBody=readFileSync(new URL("../home/copyright.js",import.meta.url));
+const copyrightVersion=hashedQuery("/home/copyright.js");
+const copyrightFetch=globalThis.fetch;
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target);assert.equal(url.origin,"https://www.light-year.space");
+ assert.equal(url.pathname,"/home/copyright.js");assert.equal(url.search,copyrightVersion);
+ return new Response(options.method==="HEAD"?null:copyrightBody,{status:200,headers:{"content-type":"application/javascript"}});
+};
+try {
+ for(const key of Object.keys(destinations))for(const method of ["GET","HEAD"]){
+  const r=await router.fetch(new Request("https://"+key+".light-year.space/home/copyright.js"+copyrightVersion,{method}));
+  assert.equal(r.status,200);assert.equal(r.headers.get("content-type"),"application/javascript");
+  const bytes=Buffer.from(await r.arrayBuffer());if(method==="GET")assert.deepEqual(bytes,copyrightBody);else assert.equal(bytes.length,0);
+ }
+}finally{globalThis.fetch=copyrightFetch;}
+console.log("Exact copyright helper: GET/HEAD, real bytes, MIME, version and original route scope passed.");

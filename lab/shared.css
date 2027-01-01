@@ -42,7 +42,7 @@
 
 /* Interactive pages */
 [data-lab] { background: radial-gradient(ellipse at 72% -5%, #162849, transparent 55%),var(--night); min-height: 100vh; --panel: #101b30; --soft: #c5cee1; --bar: 20px; --gutter: max(5vw, (100vw - 1216px) / 2) }
-.lab-head { border-bottom: 1px solid var(--line) }
+.lab-head { border-bottom:0}
 .lab-head .wrap, .lab-links, .lab-actions { display: flex; align-items: center; justify-content: space-between }
 .lab-head .wrap { min-height: 78px; gap: 16px }
 .lab-actions { gap: 24px }
