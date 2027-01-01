@@ -33,7 +33,13 @@
     const extent=Math.max(1,document.documentElement.scrollHeight-innerHeight);
     const progress=Math.max(0,Math.min(1,scrollY/extent));
     const distance=Math.max(0,painting.offsetHeight-innerHeight);
-    backdrop.style.setProperty('--art-y',(-distance*(enabled?progress:0)).toFixed(2)+'px');
+    // Landscape stays centred on its composition, with at most 32px
+    // of scroll movement. Portrait retains the full painted journey.
+    const wide=matchMedia('(orientation: landscape)').matches;
+    const travel=wide?Math.min(32,distance):distance;
+    const offset=wide?-(distance-travel)/2:0;
+    const position=wide&&!enabled? -distance/2 : offset-travel*(enabled?progress:0);
+    backdrop.style.setProperty('--art-y',position.toFixed(2)+'px');
     backdrop.style.setProperty('--art-x',(enabled&&fine.matches?artPointer:0).toFixed(2)+'px');
     backdrop.dataset.progress=(enabled?progress:0).toFixed(3);
   }

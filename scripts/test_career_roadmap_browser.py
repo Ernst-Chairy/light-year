@@ -24,7 +24,7 @@ def check(browser,origin,out):
             assert page.locator('.library-footer a').count()==0
             assert page.locator('.library-footer').inner_text()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
             assert page.locator('.library-sky').evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth")
-            assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+            assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes(matchMedia('(orientation:landscape)').matches?'/home/art/library-nebula-landscape.webp':'/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
             assert page.locator('.roadmap-main .primary').first.evaluate("e=>getComputedStyle(e).textShadow==='none'")
             if width<=900:
                 assert page.locator('#library-menu').is_visible() and page.locator('#library-nav').is_hidden()

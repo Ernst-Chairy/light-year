@@ -4,10 +4,10 @@
   const O=Orbit, params=new URLSearchParams(location.search);
   const scenes=[
     ['postcards','黄昏邮筒','Blue hour'],
-    ['orrery','日出轨道','Sunrise'],
-    ['harbor','雾港','Fogharbor'],
-    ['light-year','星湖','Starlake'],
-    ['observatory','天文台','Observatory']
+    ['orrery','冰环之外','Beyond the rings'],
+    ['harbor','夜港灯火','Harbour lights'],
+    ['light-year','暮色海峡','The twilight strait'],
+    ['observatory','云端观测庭','The cloud observatory']
   ];
   const lines=[
     ['希望有一天，我也能像光一样走得那么远。','I hope one day I can travel as far as light.'],
@@ -19,7 +19,9 @@
   const canvas=$('#letter'), c=canvas.getContext('2d');
   const dest=$('#to'), date=$('#date'), message=$('#message'), from=$('#from');
   const eligible=scene=>scene[0]!=='observatory'||count()===3;
-  const path=([k])=>k==='light-year'?'/home/art/light-year.webp':'/lab/art/'+k+'.webp';
+  // Keep historical scene query keys; every artwork except the approved mailbox
+  // is an independent postcard-only asset, never a live website cover.
+  const path=([k])=>k==='postcards'?'/lab/art/postcards.webp':'/postcards/art/'+k+'.webp';
   let scene=scenes.find(s=>s[0]===params.get('scene')&&eligible(s))||scenes[0];
   let sealed=false, preset=0, image, request, failed=false;
   const toName=i=>i==='sun'?['太阳','Sun']:O.names[Number(i)];
@@ -36,7 +38,7 @@
     $('#scenes').replaceChildren(...scenes.map(s=>{
       const b=document.createElement('button');
       const locked=!eligible(s);
-      b.title=locked?t('集齐三枚护照印章解锁天文台','Collect all three stamps for the observatory'):t(...s.slice(1));
+      b.title=locked?t('集齐三枚护照印章解锁云端观测庭','Collect all three stamps for the cloud observatory'):t(...s.slice(1));
       b.setAttribute('aria-label',b.title);
       b.setAttribute('aria-pressed',scene===s);
       if(locked){

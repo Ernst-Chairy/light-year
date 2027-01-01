@@ -22,6 +22,19 @@ def render(text):
         if count!=1:raise ValueError(f'Expected exactly one entry reference to {file}; got {count}')
     return text
 
+def embed_scroll_painting(text, edition):
+    # Native picture selection requests one orientation-specific painting.
+    portrait='home/art/night-scroll.webp'
+    wide=f'home/art/{edition}-scroll-wide.webp'
+    version=lambda file: sha256((ROOT/file).read_bytes()).hexdigest()[:12]
+    block=(f'<div id="night-backdrop" aria-hidden="true"><picture>'
+           f'<source media="(orientation: landscape)" srcset="/{wide}?v={version(wide)}" width="1672" height="941">'
+           f'<img src="/{portrait}?v={version(portrait)}" width="793" height="1983" alt="" decoding="async">'
+           f'</picture></div>')
+    text,count=re.subn(r'<div id="night-backdrop" aria-hidden="true">.*?</div>',lambda _:block,text,flags=re.S)
+    if count!=1:raise ValueError(f'Expected one scroll painting; got {count}')
+    return text
+
 def embed_atmosphere(text):
     # The home atmosphere must be delivered atomically with its markup.
     # An older cached CSS file can otherwise turn the 1983px artwork into
@@ -109,17 +122,17 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser();cli.add_argument('--check',action='store_true');args=cli.parse_args()
     for portal in HOME_EDITIONS:
         old=portal.read_text()
-        new=embed_atmosphere(render(old))
+        new=embed_scroll_painting(embed_atmosphere(render(old)), "home")
         if old!=new:
             if args.check:raise SystemExit(f'{portal.relative_to(ROOT)} assets stale; run python scripts/sync_portal_assets.py')
             portal.write_text(new)
     for portal in PROJECT_EDITIONS:
-        old=portal.read_text();new=embed_project_gallery(old)
+        old=portal.read_text();new=embed_scroll_painting(embed_project_gallery(old), "projects")
         if old!=new:
             if args.check:raise SystemExit(f'{portal.relative_to(ROOT)} gallery stale; run python scripts/sync_portal_assets.py')
             portal.write_text(new)
     for portal in EXPLORE_EDITIONS:
-        old=portal.read_text();new=embed_explore_walk(old)
+        old=portal.read_text();new=embed_scroll_painting(embed_explore_walk(old), "explore")
         if old!=new:
             if args.check:raise SystemExit(f'{portal.relative_to(ROOT)} walk stale; run python scripts/sync_portal_assets.py')
             portal.write_text(new)

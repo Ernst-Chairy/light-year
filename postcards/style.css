@@ -183,3 +183,77 @@ body[data-lab="postcards"]::before{content:none}
 #orbit-leaders circle.chosen{stroke:#ffe4b0;stroke-width:2}
 @media(max-width:1080px){body[data-lab="postcards"]{--bar:74px}body[data-lab="postcards"] .brand img{width:34px}}
 @media(max-width:760px){body[data-lab="postcards"]{--bar:66px;--gutter:5.6vw}body[data-lab="postcards"] .brand img{width:31px}}
+
+/* The painted star sea itself breathes in two depths. Both layers reuse the
+   approved original artwork; no generated particles replace painted nebulae.
+   The overscan keeps the independently moving image inside the fixed viewport. */
+.postoffice-sky{overflow:hidden;--postal-position:center}
+.postoffice-sky::before,.postoffice-sky::after{content:"";position:absolute;inset:-6%;pointer-events:none;transform-origin:center;will-change:transform;}
+.postoffice-sky::before{background:linear-gradient(90deg,#07152b24,#07132d10 52%,#07132d32),url("postoffice-nebula.webp?v=72f7166b8890") var(--postal-position)/cover no-repeat;animation:postal-deep-sea 11s cubic-bezier(.35,.25,.65,.75) infinite alternate;transform:translate3d(-2%,1%,0) scale(1.015);}
+.postoffice-sky::after{background:url("postoffice-nebula.webp?v=72f7166b8890") var(--postal-position)/cover no-repeat;mask-image:radial-gradient(ellipse at 3% 15%,#000 5%,transparent 48%),radial-gradient(ellipse at 96% 90%,#000 8%,transparent 49%);opacity:.38;animation:postal-near-current 9s cubic-bezier(.36,.22,.64,.78) infinite alternate;transform:translate3d(1%,-1.6%,0) scale(1.035);}
+@keyframes postal-deep-sea{from{transform:translate3d(-2%,1%,0) scale(1.015)}to{transform:translate3d(2.7%,-1.9%,0) scale(1.055)}}
+@keyframes postal-near-current{from{transform:translate3d(1%,-1.6%,0) scale(1.035);opacity:.38}to{transform:translate3d(-3.2%,2.4%,0) scale(1.075);opacity:.55}}
+@media(max-width:760px){.postoffice-sky{--postal-position:26% center;background-position:26% center}}
+/* A held letter and its heading float by only a few pixels when nobody is
+   operating the room; any input, focus, pointer or scrolling steadies them. */
+[data-lab=postcards] .lab-title>div{animation:postal-heading-drift 8s ease-in-out infinite;animation-play-state:paused;}
+[data-lab=postcards] #paper{animation:postal-paper-drift 7s ease-in-out infinite;animation-play-state:paused;}
+[data-lab=postcards][data-postal-idle=true][data-motion-paused=false] .lab-title>div,
+[data-lab=postcards][data-postal-idle=true][data-motion-paused=false] #paper:not(:hover):not(:focus-within){animation-play-state:running}
+@keyframes postal-heading-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes postal-paper-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+[data-lab=postcards] .route-heading h2,[data-lab=postcards] .letter-heading h2,[data-lab=postcards] .lab-title>p{ text-shadow:0 2px 9px #07132d,0 1px 3px #07132d }
+/* The pale route is a plan; only the gold trail already traversed is lit.
+   It is a visual journey, not a change to the physical light-time estimate. */
+#route-chart[data-sealed=true] #mail-route{stroke:#b9cbe7;stroke-width:1.25;stroke-dasharray:1.5 2.2;filter:none;opacity:.58}
+#mail-trail{fill:none;stroke:#fbe0ab;stroke-width:2.3;stroke-dasharray:100;stroke-dashoffset:100;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 0 3px #f6c67a);opacity:0}
+#route-chart[data-sealed=true] #mail-trail{opacity:1}
+#mail-courier{filter:drop-shadow(0 0 3px #fff0b8) drop-shadow(0 0 9px #ebbb72)}
+#mail-arrival{fill:none;stroke:#ffe0a5;stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center}
+#route-chart[data-arrived=true] #mail-arrival{opacity:.68;animation:postal-receipt .85s ease-out both}
+@keyframes postal-receipt{0%{opacity:.95;transform:scale(.72)}65%{opacity:.08;transform:scale(2.2)}100%{opacity:.68;transform:scale(1)}}
+[data-motion-paused=true] .postoffice-sky::before,[data-motion-paused=true] .postoffice-sky::after,[data-motion-paused=true] #mail-arrival{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.postoffice-sky::before,.postoffice-sky::after,[data-lab=postcards] .lab-title>div,[data-lab=postcards] #paper,#route-chart[data-arrived=true] #mail-arrival{animation:none!important;will-change:auto}.postoffice-sky::before{transform:none}.postoffice-sky::after{transform:none;opacity:.25}}
+
+/* A single open postal room, not a stack of dashboard cards. Deep blue art
+   remains the room itself; the cream envelope is the central physical object. */
+body[data-lab=postcards] .lab-title{border:0;padding:0 0 clamp(18px,2.1vw,30px);margin:0 0 16px;align-items:center}
+body[data-lab=postcards] .lab-title h1{font-size:clamp(2.65rem,5.3vw,5.15rem);letter-spacing:.025em;text-shadow:0 3px 14px #07132d}
+body[data-lab=postcards] .lab-title h1:lang(en){font-size:clamp(3.1rem,5.6vw,5.25rem);letter-spacing:-.035em}
+body[data-lab=postcards] .lab-title p.folio{font-size:.7rem;letter-spacing:.19em;color:#c1cce0;margin-bottom:8px}
+body[data-lab=postcards] .stationery{background:none;border:0;border-left:1px solid #afc7e842;border-radius:0;box-shadow:none;padding:0 0 4px clamp(19px,2.8vw,35px);text-shadow:0 1px 5px #07132d}
+body[data-lab=postcards] .stationery .composer-title{font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.15;margin-bottom:20px;color:#f0e6d6}
+body[data-lab=postcards] .stationery h2:not(.composer-title){font-size:1rem;color:#e5d8bf}
+body[data-lab=postcards] .stationery :is(input,textarea,select){background:#08182cb8;border-color:#adbed352;text-shadow:none}
+body[data-lab=postcards] .stationery .actions .button{text-shadow:none}
+body[data-lab=postcards] .paper{box-shadow:0 15px 38px #030c20bd,0 0 36px #ead3ad20;}
+.route-heading,.letter-heading{min-width:0}
+#orbit-map{background:radial-gradient(ellipse at 50% 50%,#14284c34,transparent 70%)}
+@media(min-width:1280px){
+ .mail-grid{grid-template-columns:minmax(0,1fr) clamp(306px,25vw,365px);gap:clamp(24px,2.9vw,46px)}
+ .studio{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);grid-template-rows:auto auto auto;column-gap:clamp(19px,2.4vw,36px);row-gap:0;align-items:start}
+ .route-room{grid-column:1;grid-row:1/4}
+ .letter-room{grid-column:2;grid-row:1;margin:0;padding:0;border:0}
+ .letter-heading,.route-heading{display:block;margin-bottom:12px;min-height:64px}
+ .letter-heading h2{font-size:clamp(1.45rem,2.2vw,2rem);text-align:left;margin-top:6px}
+ .route-heading h2{font-size:clamp(1.45rem,2.2vw,2rem)}
+ #route-destination{display:block;text-align:left;margin:8px 0 0}
+ #orbit-map{height:clamp(220px,18vw,266px);margin-top:3px}
+ #orbit-destinations button span{font-size:.66rem}
+ .studio>.transit{grid-column:2;grid-row:2}
+ .studio>.split:not(.transit){grid-column:2;grid-row:3}
+ .studio>.split:not(.transit) .dim{font-size:.82rem;line-height:1.5}
+ .envelope-inscription strong{font-size:clamp(1.65rem,2.8vw,2.6rem)}
+ body[data-lab=postcards] .note{margin-top:35px}
+}
+@media(max-width:970px){body[data-lab=postcards] .stationery{border-left:0;border-top:1px solid #afc7e842;padding:18px 0 0}}
+@media(max-width:760px){body[data-lab=postcards] .lab-title{padding-bottom:10px;margin-bottom:10px}body[data-lab=postcards] .lab-title h1{font-size:clamp(2.4rem,9vw,3.4rem)}body[data-lab=postcards] .lab-title h1:lang(en){font-size:clamp(2.7rem,10vw,3.6rem)}body[data-lab=postcards] .lab-title p.folio{font-size:.63rem}body[data-lab=postcards] .stationery .composer-title{font-size:1.75rem}}
+
+/* A private letter rather than a blank polygon: quiet laid-paper grain,
+   folded edges, an embossing-like orbital watermark and tactile wax. */
+#open-letter{background:repeating-linear-gradient(117deg,#9c754310 0 .35px,transparent .35px 2.9px),repeating-linear-gradient(0deg,#fff9e92a 0 .5px,transparent .5px 4px),linear-gradient(154deg,#fcf1de,#ecddc4 73%,#ddcaab);box-shadow:inset 0 0 24px #97764e25}
+.envelope-fold{background:repeating-linear-gradient(110deg,#b79a6d12 0 .4px,transparent .4px 3px),linear-gradient(175deg,#fff5e4,#e8d4b0);filter:drop-shadow(0 2px 1px #8f775344)}
+.envelope-face{background:repeating-linear-gradient(37deg,#a98c5d0b 0 .4px,transparent .4px 2.7px),linear-gradient(210deg,#eee1cc,#f2e6d2 65%,#ddcdb1)}
+#open-letter::after{content:"";position:absolute;z-index:3;right:5%;top:7%;width:clamp(37px,4.8vw,62px);aspect-ratio:1;border:1px dashed #8f77577a;border-radius:50%;transform:rotate(-18deg);opacity:.72;pointer-events:none;box-shadow:inset 0 0 0 4px #fff8e42e;background:radial-gradient(circle at 66% 32%,#9b7b54a0 0 1.5px,transparent 2px),radial-gradient(circle at center,#9b7b548a 0 2px,transparent 2.5px),radial-gradient(ellipse 63% 29% at center,transparent 89%,#9b7b5488 93%,transparent 98%),radial-gradient(ellipse 34% 66% at center,transparent 89%,#9b7b5488 93%,transparent 98%)}
+.envelope-mark{background:radial-gradient(circle at 31% 25%,#b88368 0,#95634e 53%,#754939 100%);border-radius:48% 52% 49% 51%/52% 47% 53% 48%;box-shadow:inset 0 0 0 2px #bd8b70,inset 0 2px 4px #edba9388,inset 0 -2px 5px #5d342795,0 3px 9px #77513f66}
+#open-letter:hover .envelope-mark{box-shadow:inset 0 0 0 2px #d1a28a,inset 0 2px 5px #f3cdb5a0,inset 0 -2px 5px #5d342795,0 3px 13px #88654b99}

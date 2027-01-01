@@ -30,6 +30,61 @@ def serve(route):
     return route.fulfill(path=file, content_type=mime)
 
 
+def check_scroll_companions(browser):
+    """Fresh network requests, native orientation selection, cover and motion."""
+    for key, name in (("www","home"),("explore","explore"),("projects","projects")):
+        for lang in ("","zh/"):
+            for w,h in ((1440,900),(1280,720),(1024,768),(390,844)):
+                page=browser.new_page(viewport={"width":w,"height":h},
+                                      reduced_motion="no-preference")
+                page.set_default_timeout(6500)
+                page.route("**/*",serve)
+                requests=[]
+                page.on("request",lambda req:requests.append(urlparse(req.url).path)
+                        if "scroll" in req.url and ".webp" in req.url else None)
+                page.goto(f"https://{key}.light-year.space/{lang}")
+                img=page.locator("#night-backdrop img")
+                actual=img.evaluate("async i=>{await i.decode();return [i.naturalWidth,i.naturalHeight,i.currentSrc]}")
+                path=f"/home/art/{name}-scroll-wide.webp" if w>h else "/home/art/night-scroll.webp"
+                assert actual[:2]==([1672,941] if w>h else [793,1983]),(key,lang,w,actual)
+                assert urlparse(actual[2]).path==path and requests==[path],(key,lang,w,requests)
+                box=img.bounding_box()
+                assert abs(box["width"]/box["height"]-actual[0]/actual[1])<.015
+                assert box["width"]>=w and box["height"]>=h,(key,lang,w,box)
+                page.wait_for_function("document.querySelector('#night-backdrop').dataset.progress!==undefined")
+                y0=img.bounding_box()["y"]
+                page.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+                page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress)>.8")
+                box=img.bounding_box()
+                assert box["x"]<=0 and box["x"]+box["width"]>=w-1
+                assert box["y"]<=0 and box["y"]+box["height"]>=h-1
+                assert 0<y0-box["y"]<=(33 if w>h else 5000),(key,lang,w,y0,box)
+                field=page.locator("#night-atmosphere")
+                before=field.evaluate("e=>e.toDataURL()")
+                page.wait_for_function("before=>document.querySelector('#night-atmosphere').toDataURL()!==before",arg=before)
+                page.locator("#starlight-switch").click()
+                assert page.locator("#starlight-switch").get_attribute("aria-pressed")=="false"
+                page.wait_for_function("document.querySelector('#night-backdrop').dataset.progress==='0.000'")
+                page.wait_for_timeout(100)
+                before=field.evaluate("e=>e.toDataURL()")
+                page.wait_for_timeout(150)
+                assert field.evaluate("e=>e.toDataURL()")==before
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                print(f"  {key} {lang or 'en'} {w}x{h}: {actual[:2]} {box['width']:.0f}x{box['height']:.0f}",flush=True)
+                page.close()
+        # A fresh reduced-motion preference disables the entire scene by default.
+        page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+        page.route("**/*",serve)
+        page.goto(f"https://{key}.light-year.space/")
+        assert page.locator("#starlight-switch").get_attribute("aria-pressed")=="false"
+        page.wait_for_function("document.querySelector('#night-backdrop').dataset.progress==='0.000'")
+        before=page.locator("#night-atmosphere").evaluate("e=>e.toDataURL()")
+        page.wait_for_timeout(150)
+        assert page.locator("#night-atmosphere").evaluate("e=>e.toDataURL()")==before
+        page.close()
+    print("Three native landscape companions and unchanged portrait art: 24 bilingual viewport/network/motion checks, three reduced-motion checks.",flush=True)
+
+
 def check_home(page):
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.locator('.project').count()==4
@@ -183,7 +238,8 @@ def check_motion(browser):
     page.wait_for_function("Number(document.querySelector('#night-backdrop').dataset.progress) > .1")
     picture=page.locator('#night-backdrop img')
     box=picture.bounding_box()
-    assert abs(box['width']/box['height']-793/1983)<.015
+    assert abs(box['width']/box['height']-1672/941)<.015
+    assert picture.evaluate("i=>i.naturalWidth===1672 && i.naturalHeight===941 && i.currentSrc.includes('/home-scroll-wide.webp')")
     field=page.locator('#night-atmosphere')
     before=field.evaluate("e=>e.toDataURL()")
     page.wait_for_function("before=>document.querySelector('#night-atmosphere').toDataURL()!==before",arg=before)
@@ -239,7 +295,7 @@ def check_project_motion(browser):
     page=browser.new_page(locale='en-US',viewport={'width':1440,'height':900},reduced_motion='no-preference')
     page.route("**/*",serve)
     page.goto("https://projects.light-year.space/")
-    assert page.locator('#night-backdrop img').evaluate("i=>i.decode().then(()=>i.naturalWidth===793 && i.naturalHeight===1983)")
+    assert page.locator('#night-backdrop img').evaluate("i=>i.decode().then(()=>i.naturalWidth===1672 && i.naturalHeight===941 && i.currentSrc.includes('/projects-scroll-wide.webp'))")
     page.mouse.click(26,180)
     page.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
     assert page.locator('.pointer-starlight').count()==1
@@ -282,6 +338,7 @@ def check_explore_motion(browser):
     page=browser.new_page(locale='en-US',viewport={'width':1440,'height':900},reduced_motion='no-preference')
     page.route("**/*",serve)
     page.goto("https://explore.light-year.space/")
+    assert page.locator('#night-backdrop img').evaluate("i=>i.decode().then(()=>i.naturalWidth===1672 && i.naturalHeight===941 && i.currentSrc.includes('/explore-scroll-wide.webp'))")
     page.evaluate("document.fonts.ready")
     page.mouse.click(20,150)
     page.wait_for_function("document.querySelector('#night-atmosphere').dataset.responseCount==='1'")
@@ -632,6 +689,10 @@ if __name__ == "__main__":
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
         scope=os.getenv("PORTAL_SCOPE")
+        if scope=="backgrounds":
+            check_scroll_companions(browser)
+            browser.close()
+            raise SystemExit(0)
         about_only=scope=="about"
         journal_only=scope=="journal"
         explore_only=scope=="explore"

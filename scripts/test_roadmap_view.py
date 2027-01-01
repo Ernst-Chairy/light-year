@@ -35,7 +35,7 @@ def run():
                     assert page.locator('header nav a').count()==5
                     assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--road-paper').trim()")== '#e5e8ee'
                     assert page.locator('.library-sky').evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
-                    assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes('/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
+                    assert page.locator('.library-nebula').evaluate("e=>getComputedStyle(e).backgroundImage.includes(matchMedia('(orientation:landscape)').matches?'/home/art/library-nebula-landscape.webp':'/home/art/library-nebula.webp') && getComputedStyle(e).animationName==='none'")
                     assert page.locator('body').get_attribute('data-learn-sky')==('roadmap' if idx==0 else 'roadmap-week')
                     assert page.locator('.library-footer a').count()==0
                     assert page.locator('.library-footer').inner_text()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
