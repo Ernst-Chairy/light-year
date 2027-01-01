@@ -359,3 +359,67 @@ body[data-section="career"] #voyage-nav a:focus-visible{outline:2px solid #d8c2a
 /* Make the enhanced nav disclosure deterministic even when room-specific rules differ. */
 @media(max-width:900px){body[data-section="career"].voyage-enhanced #voyage-menu{display:inline-flex!important}body[data-section="career"].voyage-enhanced #voyage-nav{display:none!important}body[data-section="career"].voyage-enhanced .voyage-mast.menu-open #voyage-nav{display:flex!important;flex-wrap:wrap;justify-content:center}}
 @media(min-width:901px){body[data-section="career"].voyage-enhanced #voyage-menu{display:none!important}body[data-section="career"].voyage-enhanced #voyage-nav{display:flex!important}}
+
+/* Career's opt-in masthead only. Keep the original geometry, links, menu
+   state and language controls; the shared poetic stylesheet owns the star
+   glyph and font assets. This explicit ID lets the motif win over the
+   older per-room selectors without changing any reading-room typography. */
+header#career-poetic-mast[data-poetic-navigation]:has(#voyage-nav) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* The mast stays part of the painted sky at every scroll position.
+   Only the explicitly opened mobile navigation panel receives a fill. */
+header#career-poetic-mast #voyage-nav a {
+  font: 700 30px/1.12 "Light Year Navigation Tangerine",Cormorant,Georgia,serif;
+  letter-spacing: .012em;
+  padding: 3px 1px 8px;
+  min-height: 44px;
+  border: 0;
+  text-decoration: none;
+  color: #e2e8f7;
+  text-shadow: 0 1px 5px #031028d6;
+}
+html:lang(zh) header#career-poetic-mast #voyage-nav a {
+  font: 400 25px/1.2 "Light Year Navigation Brush","Kaiti SC","KaiTi",serif;
+  letter-spacing: .055em;
+}
+header#career-poetic-mast #voyage-nav a[aria-current] {
+  color: #efd2a4;
+  border: 0;
+  text-decoration: none;
+  text-shadow: 0 0 8px #efd2a447,0 1px 5px #031028d6;
+}
+header#career-poetic-mast #voyage-nav a:hover {
+  color: #f5dfba;
+  text-shadow: 0 0 11px #f9d8a46c,0 1px 5px #031028d6;
+}
+header#career-poetic-mast #voyage-nav a:focus-visible {
+  outline: 1px solid #e8c89c;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+@media(min-width:901px) and (max-width:1100px) {
+  header#career-poetic-mast #voyage-nav { gap:clamp(10px,1.8vw,24px); }
+  header#career-poetic-mast #voyage-nav a { font-size:28px; }
+  html:lang(zh) header#career-poetic-mast #voyage-nav a { font-size:24px; }
+}
+@media(max-width:900px) {
+  header#career-poetic-mast #voyage-nav {
+    background:linear-gradient(180deg,#081734f9,#091a36f7);
+    border:0;
+    box-shadow:0 14px 25px #040d2480;
+    backdrop-filter:blur(16px);
+    padding:9px 16px 17px;
+    gap:5px 23px;
+  }
+  header#career-poetic-mast #voyage-nav a {font-size:29px;}
+  html:lang(zh) header#career-poetic-mast #voyage-nav a {font-size:25px;}
+}
+@media(max-width:350px) {
+  header#career-poetic-mast #voyage-nav { gap: 3px 14px; }
+  header#career-poetic-mast #voyage-nav a { font-size:27px; }
+  html:lang(zh) header#career-poetic-mast #voyage-nav a { font-size:24px; }
+}

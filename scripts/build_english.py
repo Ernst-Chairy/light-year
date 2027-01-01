@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape as e
 import argparse,re
+from learn_navigation import with_navigation
 ROOT=Path(__file__).resolve().parents[1]; SRC=ROOT/'english-src'; OUT=ROOT/'learn/english';BASE='/learn/english/';HOST='https://learn.light-year.space/english/'
 LESSONS=[
  ('introduction','让自我介绍值得继续聊','Make an introduction worth hearing','兴趣、时态与接续问题','Interests, tenses and follow-up questions'),
@@ -45,7 +46,7 @@ pages['roadmap']=('考试路线','Exam paths',crumb('语言与考试路线','Lan
 def write(check=False):
  bad=[]
  for slug,(z,n,body) in pages.items():
-  p=OUT/slug/'index.html';t=shell(slug,z,n,body)
+  p=OUT/slug/'index.html';t=with_navigation(shell(slug,z,n,body))
   if not p.exists() or p.read_text()!=t:
    bad.append(str(p.relative_to(ROOT)))
    if not check:p.parent.mkdir(parents=True,exist_ok=True);p.write_text(t)

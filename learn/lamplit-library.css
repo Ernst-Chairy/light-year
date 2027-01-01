@@ -9,7 +9,7 @@ body[data-section="catalogue"][data-gateway="learn"] {
 }
 body[data-section="catalogue"][data-gateway="learn"] .shell,
 body[data-section="catalogue"][data-gateway="learn"] .library-navwrap {width:calc(100% - 2 * var(--library-gutter));max-width:none;margin-inline:auto}
-body[data-section="catalogue"][data-gateway="learn"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border-bottom:1px solid #8faacb30;background:#071531ef;backdrop-filter:blur(18px)}
+body[data-section="catalogue"][data-gateway="learn"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border:0;background:transparent;backdrop-filter:none;box-shadow:none}
 body[data-section="catalogue"][data-gateway="learn"] .library-navwrap{height:var(--library-bar);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
 body[data-section="catalogue"][data-gateway="learn"] .library-brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;font:400 1.94rem/1 var(--library-serif);letter-spacing:-.045em;color:#f4f6ff;white-space:nowrap;-webkit-text-stroke:.35px}
 body[data-section="catalogue"][data-gateway="learn"] .library-brand img{width:39px;height:auto;margin-left:-3px}
@@ -111,7 +111,7 @@ body[data-section="catalogue"][data-gateway="learn"] :is(a,summary,button):focus
 @media(max-width:900px){
  body[data-section="catalogue"][data-gateway="learn"] .library-navwrap{display:flex;justify-content:space-between}
  body[data-section="catalogue"][data-gateway="learn"].library-enhanced #library-menu{display:inline-flex}
- body[data-section="catalogue"][data-gateway="learn"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f5;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
+ body[data-section="catalogue"][data-gateway="learn"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:transparent;border:0;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
  body[data-section="catalogue"][data-gateway="learn"].library-enhanced .library-mast nav{display:none}
  body[data-section="catalogue"][data-gateway="learn"].library-enhanced .library-mast.menu-open nav{display:flex}
  body[data-section="catalogue"][data-gateway="learn"] .library-hero{min-height:430px}

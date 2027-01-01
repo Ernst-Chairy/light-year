@@ -3,10 +3,51 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>海王星 · Neptune — Light-Year Solar Atlas</title><meta name="description" content="海王星 · Neptune — Light-Year Solar Atlas"><link rel="canonical" href="https://universe.light-year.space/planets/neptune/">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script></head>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script><link rel="stylesheet" href="/home/poetic-navigation.css?v=548e65f58380"><script defer src="/home/poetic-navigation.js?v=1cb9872860ac"></script><style id="atlas-poetic-layout">
+html body header[data-poetic-navigation="atlas"][data-poetic-navigation] :is(.site-header,.site-nav){border:0!important;background:transparent!important;box-shadow:none!important}
+html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast{border:0!important;background:transparent!important;box-shadow:none!important}
+html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{min-height:44px!important;padding:2px 0 8px;justify-content:center;font-family:"Light Year Navigation Tangerine",Georgia,serif!important;font-size:30px!important;font-weight:700;line-height:1.12;letter-spacing:.012em;text-decoration:none!important;white-space:nowrap}
+html:root:lang(zh) body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-family:"Light Year Navigation Brush","KaiTi",serif!important;font-size:25px!important;font-weight:400;line-height:1.2;letter-spacing:.055em}
+html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a[aria-current]{color:#efd2a4!important;text-decoration:none!important}
+html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a:hover{color:#f5dfba!important;text-decoration:none!important}
+html body header[data-poetic-navigation="atlas"][data-poetic-navigation] #language{border:0!important;box-shadow:none!important;background:transparent!important;min-height:44px;color:inherit}
+html body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav{overflow:visible;flex-wrap:wrap!important}
+html body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav{display:flex;justify-content:center;gap:0 clamp(12px,3vw,36px);padding-block:0 5px}
+html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast nav{gap:0 clamp(9px,1.8vw,24px);margin:0}
+@media(max-width:1024px){
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:27px!important}
+ html:root:lang(zh) body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:24px!important}
+}
+@media(max-width:800px){
+ html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding-block:7px 3px}
+ html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast nav{grid-area:2/1/3/3;justify-content:center!important;gap:0 clamp(10px,3vw,22px)}
+ html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast #language{grid-area:1/2}
+}
+@media(max-width:560px){
+ html body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px}
+ html body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav[aria-label="Atlas navigation"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* The decorative webfonts can arrive late or be unavailable. Keep the
+    same grid, but allow a wider fallback typeface to wrap within its cell. */
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav{min-width:0}
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav a{
+   min-width:0;max-width:100%;white-space:normal!important;text-align:center;overflow-wrap:anywhere;
+ }
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] .site-nav a span{
+   min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;
+ }
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:25px!important}
+ html:root:lang(zh) body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:22px!important;letter-spacing:.02em}
+ html body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast nav{display:flex!important;justify-content:center!important;gap:0 6px!important}
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation].mast nav[aria-label] a{flex:0 0 calc((100% - 12px)/3);max-width:calc((100% - 12px)/3)}
+}
+@media(max-width:360px){
+ html:root body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:23px!important}
+ html:root:lang(zh) body header[data-poetic-navigation="atlas"][data-poetic-navigation] nav[aria-label] a{font-size:21px!important}
+}
+</style></head>
 <body class="atlas-page"><a class="skip" href="#main"><span lang="zh-CN">跳转到内容</span><span lang="en">Skip to content</span></a>
-<header class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="English / 中文">English</button></header>
-<nav class="shell site-nav" aria-label="Atlas chapters"><a href="/universe/"><span lang="zh-CN">总览</span><span lang="en">Overview</span></a><a href="/universe/planets/" aria-current="page"><span lang="zh-CN">行星</span><span lang="en">Planets</span></a><a href="/universe/worlds/"><span lang="zh-CN">其他天体</span><span lang="en">Other worlds</span></a><a href="/universe/spaceflight/"><span lang="zh-CN">航天探索</span><span lang="en">Exploration</span></a><a href="/universe/settlement/"><span lang="zh-CN">未来居住</span><span lang="en">Settlement</span></a><a href="/universe/sources/"><span lang="zh-CN">资料</span><span lang="en">Sources</span></a></nav>
+<header data-poetic-navigation="atlas"><div class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="English / 中文">English</button></div>
+<nav class="shell site-nav" aria-label="Atlas chapters"><a href="/universe/"><span lang="zh-CN">总览</span><span lang="en">Overview</span></a><a href="/universe/planets/" aria-current="page"><span lang="zh-CN">行星</span><span lang="en">Planets</span></a><a href="/universe/worlds/"><span lang="zh-CN">其他天体</span><span lang="en">Other worlds</span></a><a href="/universe/spaceflight/"><span lang="zh-CN">航天探索</span><span lang="en">Exploration</span></a><a href="/universe/settlement/"><span lang="zh-CN">未来居住</span><span lang="en">Settlement</span></a><a href="/universe/sources/"><span lang="zh-CN">资料</span><span lang="en">Sources</span></a></nav></header>
 <main id="main" class="shell atlas-reading">
 <nav class="atlas-crumb" aria-label="Breadcrumb"><a href="/universe/"><span lang="zh-CN">太阳系百科</span><span lang="en">Solar Atlas</span></a><span class="crumb-divider" aria-hidden="true">/</span><a href="/universe/planets/"><span lang="zh-CN">八大行星</span><span lang="en">Eight planets</span></a><span class="crumb-divider" aria-hidden="true">/</span><span aria-current="page"><span lang="zh-CN">海王星</span><span lang="en">Neptune</span></span></nav>
 <article id="neptune" class="card world-card atlas-planet-detail" data-group="ice" data-search="海王星 Neptune 遥远冰巨行星，拥有高速风与风暴；最大卫星海卫一可能是被捕获的柯伊伯带天体。 A distant ice giant with powerful winds and storms. Its largest moon Triton may be a captured Kuiper Belt object."><div class="planet-heading"><span class="orb orb-neptune" style="--orb:#6893d6" aria-hidden="true"></span><div><span class="eyebrow">08 / <span lang="zh-CN">冰巨行星</span><span lang="en">Ice giant</span></span><h1><span lang="zh-CN">海王星</span><span lang="en">Neptune</span></h1></div></div><p><span lang="zh-CN">遥远冰巨行星，拥有高速风与风暴；最大卫星海卫一可能是被捕获的柯伊伯带天体。</span><span lang="en">A distant ice giant with powerful winds and storms. Its largest moon Triton may be a captured Kuiper Belt object.</span></p><dl class="facts"><div><dt><span lang="zh-CN">平均直径</span><span lang="en">Mean diameter</span></dt><dd>49,244 km</dd></div><div><dt><span lang="zh-CN">平均轨道距离</span><span lang="en">Mean orbital distance</span></dt><dd>30.07 AU</dd></div><div><dt><span lang="zh-CN">公转周期</span><span lang="en">Orbital period</span></dt><dd>164.8 <span lang="zh-CN">地球年</span><span lang="en">yr</span></dd></div><div><dt><span lang="zh-CN">参考重力</span><span lang="en">Reference gravity</span></dt><dd>1.14 g</dd></div></dl><a class="source" href="https://science.nasa.gov/neptune/" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">原始资料 ↗</span><span lang="en">Primary source ↗</span></a><details class="deep-profile" open="open"><summary><span lang="zh-CN">深入阅读：环境与探索</span><span lang="en">Read deeper: environment &amp; exploration</span></summary><div><h4><span lang="zh-CN">最远主要行星</span><span lang="en">Outermost major planet</span></h4><p><span lang="zh-CN">气体吸收、散射及高空云共同影响颜色；强烈大气风暴表明即使距太阳遥远，内部热量仍可驱动活动。</span><span lang="en">Absorption, scattering and high clouds affect its color. Powerful storms far from the Sun reveal a role for interior heat.</span></p><h4><span lang="zh-CN">科学探索</span><span lang="en">Science and exploration</span></h4><p><span lang="zh-CN">旅行者2号1989年飞掠海王星与海卫一；海卫一逆行轨道及可能的羽流活动令其成为优先研究对象。</span><span lang="en">Voyager 2 visited Neptune and Triton in 1989; Triton’s retrograde orbit and possible plume activity motivate further science.</span></p><a class="source" href="https://science.nasa.gov/neptune/facts/" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">原始资料 ↗</span><span lang="en">Primary source ↗</span></a></div></details></article><div class="atlas-related"><a href="/universe/planets/uranus/"><span lang="zh-CN">← 天王星</span><span lang="en">← Uranus</span></a><a href="/universe/planets/compare/"><span lang="zh-CN">行星对比</span><span lang="en">Compare planets</span></a></div>

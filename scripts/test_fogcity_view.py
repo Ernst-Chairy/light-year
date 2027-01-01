@@ -94,7 +94,10 @@ def main():
   with page.expect_download() as dl:page.locator('#export').click()
   assert len(Path(dl.value.path()).read_text().splitlines())==100
   page.locator('#reset').click();page.locator('#confirm button[value=no]').click();assert page.locator('#year').inner_text()=='1939'
-  page.locator('#reset').click();page.locator('#confirm button[value=yes]').click();assert page.locator('#year').inner_text()=='1840'
+  page.locator('#reset').click();page.locator('#confirm button[value=yes]').click()
+  # Native dialog close is queued asynchronously; wait for the reset render, not the click.
+  page.wait_for_function("document.querySelector('#year').textContent==='1840' && document.querySelector('#result').hidden && document.querySelectorAll('#history details').length===0 && !document.querySelector('#advance').disabled")
+  assert page.locator('#year').inner_text()=='1840'
   ctx.close();browser.close()
  print('Fogcity: 8 bilingual real route viewports, map build & zoom, passport and replay save isolation, 99-year ending, reset, postcode link.')
 if __name__=='__main__':main()

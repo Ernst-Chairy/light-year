@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape as e
 import argparse
 import re
+from learn_navigation import with_navigation
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'japanese-src'
 OUT=ROOT/'learn/japanese'
@@ -81,7 +82,7 @@ def write(check=False):
  bad=[]
  for slug,(zh,en,content) in pages.items():
   path=OUT/slug/'index.html'
-  rendered=shell(slug,zh,en,content)
+  rendered=with_navigation(shell(slug,zh,en,content))
   if not path.exists() or path.read_text()!=rendered:
    bad.append(str(path.relative_to(ROOT)))
    if not check:path.parent.mkdir(parents=True,exist_ok=True);path.write_text(rendered)

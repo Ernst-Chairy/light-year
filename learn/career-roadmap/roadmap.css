@@ -50,7 +50,7 @@ body[data-section="career-roadmap"]{
 body[data-section="career-roadmap"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
  repeating-linear-gradient(0deg,transparent 0 57px,#a3b7d60a 57px 58px),
  radial-gradient(ellipse at 75% 6%,#b3936520,transparent 30rem);mask-image:linear-gradient(90deg,#0008,transparent 65%)}
-body[data-section="career-roadmap"] .ly-mast{border-color:#bdac8d50}
+body[data-section="career-roadmap"] .ly-mast{border:0}
 body[data-section="career-roadmap"] .ly-mast :is(.ly-brand,small){color:#e1d3bc}
 body[data-section="career-roadmap"] .ly-mast nav a{color:#bdccdc}
 body[data-section="career-roadmap"] .ly-mast nav a:hover{color:#e5d2ab}
@@ -120,7 +120,7 @@ body[data-section="career-roadmap"] :is(a,button,input):focus-visible{outline:2p
 body[data-section="career-roadmap"][data-learn-sky]{background:#091630;--road-rule:#b8c7e64a}
 body[data-section="career-roadmap"][data-learn-sky]::before{content:none}
 body[data-section="career-roadmap"][data-learn-sky] :is(.roadmap-main,.footer){background:transparent;text-shadow:0 1px 6px #02091be6,0 2px 16px #02091ba6}
-body[data-section="career-roadmap"][data-learn-sky] .ly-mast{background:#071531ae;border-color:#cbb18b5c;backdrop-filter:blur(8px)}
+body[data-section="career-roadmap"][data-learn-sky] .ly-mast{background:transparent;border:0;backdrop-filter:none;box-shadow:none}
 body[data-section="career-roadmap"][data-learn-sky] .road-hero .road-motto{color:#e7cfab;font:400 clamp(1.1rem,2.1vw,1.55rem)/1.45 var(--ly-display);letter-spacing:.02em;margin:.35rem 0 .6rem}
 html:lang(zh) body[data-section="career-roadmap"][data-learn-sky] .road-hero .road-motto{font-family:"Noto Serif CJK SC","Songti SC",serif}
 body[data-section="career-roadmap"][data-learn-sky] .road-sky-actions{margin:.55rem 0 0}
@@ -155,7 +155,7 @@ body[data-section="career-roadmap"][data-learn-sky] .road-appendix .rhythm stron
 /* The exact Learn mast proportions, also on the four published study weeks. */
 body[data-section="career-roadmap"][data-learn-sky]{--library-gutter:max(7.8vw,(100vw - 1250px)/2);--library-bar:82px;--library-serif:var(--ly-display),Georgia,serif}
 body[data-section="career-roadmap"][data-learn-sky] :is(.library-navwrap,.library-footer){width:calc(100% - 2 * var(--library-gutter));max-width:none;margin-inline:auto}
-body[data-section="career-roadmap"][data-learn-sky] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border-bottom:1px solid #8faacb30;background:#071531ef;backdrop-filter:blur(18px)}
+body[data-section="career-roadmap"][data-learn-sky] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border:0;background:transparent;backdrop-filter:none;box-shadow:none}
 body[data-section="career-roadmap"][data-learn-sky] .library-navwrap{height:var(--library-bar);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
 body[data-section="career-roadmap"][data-learn-sky] .library-brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;font:400 1.94rem/1 var(--library-serif);letter-spacing:-.045em;color:#f4f6ff;white-space:nowrap;-webkit-text-stroke:.35px}
 body[data-section="career-roadmap"][data-learn-sky] .library-brand img{width:39px;height:auto;margin-left:-3px}
@@ -176,7 +176,7 @@ body[data-section="career-roadmap"][data-learn-sky] :is(a,summary,button):focus-
 @media(max-width:900px){
  body[data-section="career-roadmap"][data-learn-sky] .library-navwrap{display:flex;justify-content:space-between}
  body[data-section="career-roadmap"][data-learn-sky].library-enhanced #library-menu{display:inline-flex}
- body[data-section="career-roadmap"][data-learn-sky] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f5;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
+ body[data-section="career-roadmap"][data-learn-sky] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:transparent;border:0;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
  body[data-section="career-roadmap"][data-learn-sky].library-enhanced .library-mast nav{display:none}
  body[data-section="career-roadmap"][data-learn-sky].library-enhanced .library-mast.menu-open nav{display:flex}
 }

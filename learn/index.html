@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/learn/portal.css">
 <script defer src="/learn/portal.js"></script>
 <link rel="stylesheet" href="/home/design.css">
-<script defer src="/home/learn-reading.js?v=library-2"></script><link rel="stylesheet" href="/home/learn-sky.css"><script defer src="/home/learn-sky.js?v=library-3"></script><link rel="canonical" href="https://learn.light-year.space/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
+<script defer src="/home/learn-reading.js?v=library-2"></script><link rel="stylesheet" href="/home/learn-sky.css"><script defer src="/home/learn-sky.js?v=library-3"></script><link rel="stylesheet" href="/home/poetic-navigation.css?v=548e65f58380"><link rel="stylesheet" href="/home/learn-navigation.css?v=d99f7db8ea78"><script defer src="/home/learn-navigation.js?v=f088c63d8587"></script><script defer src="/home/poetic-navigation.js?v=1cb9872860ac"></script><link rel="canonical" href="https://learn.light-year.space/"><link rel="alternate" hreflang="en" href="https://learn.light-year.space/"><link rel="alternate" hreflang="zh-Hans" href="https://learn.light-year.space/zh/"><script defer src="/home/secondary-gateway.js"></script><link rel="stylesheet" href="/home/exhibits.css"><style id="learn-library-style">
 /* Private nocturnal library entrance; course documents retain their own style. */
 body[data-section="catalogue"][data-gateway="learn"] {
   --library-ink:#e9e9f0;--library-night:#0a1936;--gold:#d8b98c;--white:#eeeaf0;--muted:#c8d2e4;--line:#9db5d238;
@@ -21,7 +21,7 @@ body[data-section="catalogue"][data-gateway="learn"] {
 }
 body[data-section="catalogue"][data-gateway="learn"] .shell,
 body[data-section="catalogue"][data-gateway="learn"] .library-navwrap {width:calc(100% - 2 * var(--library-gutter));max-width:none;margin-inline:auto}
-body[data-section="catalogue"][data-gateway="learn"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border-bottom:1px solid #8faacb30;background:#071531ef;backdrop-filter:blur(18px)}
+body[data-section="catalogue"][data-gateway="learn"] .library-mast{position:sticky;top:0;z-index:15;display:block;padding:0;margin:0;width:100%;border:0;background:transparent;backdrop-filter:none;box-shadow:none}
 body[data-section="catalogue"][data-gateway="learn"] .library-navwrap{height:var(--library-bar);display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(8px,1.5vw,24px)}
 body[data-section="catalogue"][data-gateway="learn"] .library-brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;font:400 1.94rem/1 var(--library-serif);letter-spacing:-.045em;color:#f4f6ff;white-space:nowrap;-webkit-text-stroke:.35px}
 body[data-section="catalogue"][data-gateway="learn"] .library-brand img{width:39px;height:auto;margin-left:-3px}
@@ -123,7 +123,7 @@ body[data-section="catalogue"][data-gateway="learn"] :is(a,summary,button):focus
 @media(max-width:900px){
  body[data-section="catalogue"][data-gateway="learn"] .library-navwrap{display:flex;justify-content:space-between}
  body[data-section="catalogue"][data-gateway="learn"].library-enhanced #library-menu{display:inline-flex}
- body[data-section="catalogue"][data-gateway="learn"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:#071531f5;border-bottom:1px solid #9db5d238;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
+ body[data-section="catalogue"][data-gateway="learn"] .library-mast nav{position:absolute;top:100%;inset-inline:0;background:transparent;border:0;gap:20px;padding:8px 16px 14px;flex-wrap:wrap}
  body[data-section="catalogue"][data-gateway="learn"].library-enhanced .library-mast nav{display:none}
  body[data-section="catalogue"][data-gateway="learn"].library-enhanced .library-mast.menu-open nav{display:flex}
  body[data-section="catalogue"][data-gateway="learn"] .library-hero{min-height:430px}
@@ -303,7 +303,7 @@ body[data-section="catalogue"][data-gateway="learn"] :is(.library-hero,.library-
 <body data-section="catalogue" data-learn-sky="library" data-gateway="learn">
 <div class="library-sky" aria-hidden="true"><div class="library-nebula"></div><div class="library-cloudlight"></div><div class="library-starlight"></div><div class="library-nearstars"></div></div>
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">Skip to content</a>
-<header class="header library-mast"><div class="library-navwrap">
+<header class="header library-mast" data-poetic-navigation><div class="library-navwrap">
 <a class="brand library-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="42" height="42" alt=""><span>Light-year</span></a>
 <nav id="library-nav" aria-label="Learning navigation"><a href="#bookmarks" data-en="Bookmarks" data-zh="书签">Bookmarks</a><a href="/learn/career-roadmap/" data-en="Roadmap" data-zh="路线">Roadmap</a><a href="#courses" data-en="Library" data-zh="藏书">Library</a></nav>
 <div class="library-tools"><button id="language" aria-label="切换为中文" type="button">中</button><button id="library-menu" type="button" aria-controls="library-nav" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 6h19m-19 6h19m-19 6h19"/></svg></button></div>

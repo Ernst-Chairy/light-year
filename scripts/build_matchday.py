@@ -45,6 +45,12 @@ def main():
                 pattern=r'((?:src|href)="(?:\.\.?/)*'+re.escape(name)+r')(?:\?v=[a-f0-9]+)?(")'
                 result,count=re.subn(pattern,lambda match: match[1]+"?v="+version+match[2],result)
                 assert count==1,(p,name)
+            # Keep the shared interactive header assets versioned in all native editions.
+            for nav_path in ("home/poetic-navigation.css","home/poetic-navigation.js","lab/poetic-interactions.css"):
+                nav_version=hashlib.sha256((ROOT.parent/nav_path).read_bytes()).hexdigest()[:12]
+                pattern=r'((?:href|src)="/'+re.escape(nav_path)+r')(?:\?v=[a-f0-9]+)?(")'
+                result,count=re.subn(pattern,lambda m:m[1]+"?v="+nav_version+m[2],result)
+                assert count==1,(p,nav_path)
             if args.check: assert s==result,(p,"stale resource version")
             elif result!=s:p.write_text(result,encoding="utf-8")
     print(f"Matchday: {len(ids)} unique reviewed fixtures, shared data and twelve native pages synchronized.")

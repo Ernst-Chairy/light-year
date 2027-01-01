@@ -98,7 +98,7 @@
   const ordinaryReader = document.body.classList.contains('journal-reader');
   const observationRoom = document.body.classList.contains('observation-room');
   const fushengRoom = document.body.classList.contains('fusheng-room');
-  const menu = (magazine || ordinaryReader || observationRoom || fushengRoom) ? document.querySelector('#journal-menu') : null;
+  const menu = document.querySelector('.blog-header[data-poetic-navigation] #journal-menu');
   if (menu) {
     const mast = menu.closest('.blog-header');
     const navigation = document.getElementById('journal-navigation');
