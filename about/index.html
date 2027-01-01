@@ -33,40 +33,41 @@ body[data-edition="about"]::before {
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
   background:#06132f;
 }
-/* About has its own approved painted star-scroll in Home's night palette.
-   This fixed layer remains behind every actual About illustration. */
-.about-nightscape { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; background:#06132f; }
+/* The moonlit island remains a sharp fixed portrait. A masked view of the same sharply rendered source extends its starfield
+   across wider desks, avoiding duplicated moon or tree landmarks. */
+.about-nightscape {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#06132f;}
+.about-deep-sky {
+  position:absolute;inset:-14px;
+  background:url("/about/moonlit-island.webp?v=501c3c5b4faa") left top/max(100vw,calc(100svh * .667)) auto no-repeat;
+  mask-image:linear-gradient(90deg,#000 0%,#000 40%,#000d 51%,transparent 76%);
+}
 .about-nightscape img {
-  display:block;position:absolute;left:50%;top:0;max-width:none;width:max(calc(100vw + 28px),calc(100svh * .70));height:auto;
-  transform:translate3d(calc(-50% + var(--art-x,0px)),var(--art-y,0px),0);will-change:transform;
-  transform-origin:50% 30%;animation:about-sky-drift 11s ease-in-out infinite alternate;
+  display:block;position:absolute;right:-12px;top:-12px;width:auto;height:calc(100svh + 24px);max-width:none;
+  transform:translate3d(var(--art-x,0px),0,0);transform-origin:80% 50%;
+  mask-image:linear-gradient(90deg,transparent 0%,#000b 16%,#000 30%);
+  will-change:transform;animation:about-sky-drift 12s ease-in-out infinite alternate;
 }
-.about-nightscape canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;z-index:2;}
+.about-nightscape canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;}
+#about-island-motion {z-index:1}
+#night-atmosphere {z-index:3}
 .about-nightscape::after {
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,#04112f28 0%,#05132f0b 38%,#07163023 100%),
-    linear-gradient(90deg,#06132f0b,#06132f13 50%,#06132f0b);
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(90deg,#06132f1c,#06132f0a 53%,#06132f20),
+    linear-gradient(180deg,#04112f0d 0%,#05132f0a 42%,#07163044 100%);
 }
-/* Air and nebula shine gently and independently of the words. The actual
-   painting drifts a few pixels; the soft illumination follows the sky arcs. */
 .about-nightscape::before {
-  content:"";position:absolute;inset:-5%;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse at 13% 24%,#96acfa43,transparent 32%),
-    radial-gradient(ellipse at 92% 65%,#a1b5ff4b,transparent 33%),
-    radial-gradient(ellipse at 22% 91%,#a0a4ed2d,transparent 29%);
-  animation:about-nebula-light 6.4s ease-in-out infinite alternate;
-  mix-blend-mode:screen;
+  content:"";position:absolute;inset:-3%;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 92% 20%,#f7d7aa28,transparent 32%),radial-gradient(ellipse at 12% 76%,#829bed24,transparent 36%);
+  mix-blend-mode:screen;animation:about-nebula-light 6.4s ease-in-out infinite alternate;
 }
-@keyframes about-sky-drift {
-  from {translate:-4px -4px;scale:1.012}
-  to {translate:5px 5px;scale:1.021}
-}
-@keyframes about-nebula-light {
-  0% {opacity:.24;transform:translate3d(-2%,-2%,0) scale(1.04)}
-  48% {opacity:.72;}
-  100% {opacity:.88;transform:translate3d(3%,2%,0) scale(1.1)}
-}
+@keyframes about-sky-drift {from{translate:-2px -3px;scale:1.002}to{translate:5px 3px;scale:1.017}}
+@keyframes about-nebula-light {0%{opacity:.22;transform:translate3d(-2%,-2%,0)}100%{opacity:.85;transform:translate3d(2%,2%,0)}}
 .about-nightscape[data-motion="paused"] img,.about-nightscape[data-motion="paused"]::before {animation-play-state:paused;will-change:auto;}
+@media(max-width:760px){
+  .about-deep-sky {display:none}
+  .about-nightscape img {right:-10px;mask-image:none}
+  .about-nightscape::after {background:linear-gradient(90deg,#06132f74,#06132f30 65%,#06132f22),linear-gradient(180deg,#06132f05,#07163026 45%,#07163064)}
+}
 @media(prefers-reduced-motion:reduce){.about-nightscape img,.about-nightscape::before{animation:none;will-change:auto;}}
 body[data-edition="about"] .blog-header {
   background:#0c1931dc; border-color:#a3b6d12e;
@@ -406,6 +407,95 @@ body[data-edition="about"] .blog-footer { background:#071529b0; }
   body[data-edition="about"] .about-atlas { grid-template-columns:minmax(0,1fr) auto; gap:13px 12px; padding-block:13px; }
   body[data-edition="about"] .about-career { grid-template-columns:minmax(0,1fr); grid-template-areas:"k" "title" "link"; }
 }
+
+
+/* The navigational signature: floating ink, a small guiding star, no frame.
+   Licensed running script and chancery hand; body/reading fonts are untouched. */
+@font-face {
+  font-family:"LY Running Script";
+  src:url("/about/navigation-running.woff?v=482bf7608f47") format("woff");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face {
+  font-family:"LY Chancery";
+  src:url("/about/navigation-chancery.woff2?v=7dbd0f0c3109") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+body[data-edition="about"] .blog-header {
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+  transition:background .35s ease,backdrop-filter .35s ease;
+}
+body[data-edition="about"] .blog-header:is(.scrolled,.menu-open) {
+  background:linear-gradient(180deg,#081734bd,#0817347a);
+  border:0;backdrop-filter:blur(12px);
+}
+body[data-edition="about"] .blog-header nav a {
+  position:relative;font:700 30px/1.25 "LY Chancery",var(--ly-display);
+  letter-spacing:.012em;color:#e2e8f7;font-synthesis:none;
+  -webkit-text-stroke:0;text-shadow:0 1px 5px #031028d6;
+  text-decoration:none;transition:color .24s ease,text-shadow .24s ease;
+}
+html:lang(zh) body[data-edition="about"] .blog-header nav a {
+  font:400 25px/1.35 "LY Running Script","Kaiti SC","KaiTi",serif;
+  letter-spacing:.055em;-webkit-text-stroke:0;
+}
+body[data-edition="about"] .blog-header nav a[aria-current] {
+  color:#efd2a4;text-decoration:none;text-shadow:0 0 8px #efd2a447,0 1px 5px #031028d6;
+}
+body[data-edition="about"] .blog-header nav a::after {
+  content:"";position:absolute;left:50%;bottom:3px;width:7px;height:7px;
+  background:#ebc58b;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);
+  opacity:0;transform:translateX(-50%) scale(.6);transition:opacity .2s ease,transform .2s ease;
+}
+body[data-edition="about"] .blog-header nav a[aria-current]::after {
+  opacity:1;transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 4px #e9c993);
+}
+body[data-edition="about"] .blog-header nav a:hover {
+  color:#f5dfba;text-shadow:0 0 11px #f9d8a46c,0 1px 5px #031028d6;
+}
+/* A passing pinprick of light follows the pointer, then fades again. */
+body[data-edition="about"] .blog-header nav a:not([aria-current]):hover::after {
+  animation:about-nav-glint .85s ease-out both;
+}
+@keyframes about-nav-glint {
+  0%{opacity:0;transform:translateX(-50%) scale(.5)}
+  28%{opacity:.88;transform:translateX(-50%) scale(1.05)}
+  100%{opacity:0;transform:translateX(-50%) scale(.65)}
+}
+body[data-edition="about"] .blog-header nav a:focus-visible {
+  outline:1px solid #e8c89c;outline-offset:3px;border-radius:2px;
+}
+html:lang(en) body[data-edition="about"] .blog-header #blog-language {
+  font-family:"LY Running Script",var(--ly-sans);
+}
+@media(max-width:900px){
+  body[data-edition="about"] .blog-header nav {
+    background:linear-gradient(180deg,#081734f9,#091a36f7);
+    border:0;box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+    padding-block:9px 17px;gap:6px 23px;
+  }
+  body[data-edition="about"] .blog-header nav a {font-size:30px;}
+  html:lang(zh) body[data-edition="about"] .blog-header nav a {font-size:25px;}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-edition="about"] .blog-header,body[data-edition="about"] .blog-header nav a,
+  body[data-edition="about"] .blog-header nav a::after {transition:none;animation:none!important;}
+}
+
+
+/* A poet's headings, not a handwritten essay. Article/body prose is unchanged. */
+body[data-edition="about"] #about-title {font:700 clamp(4rem,7.1vw,6.5rem)/1.05 "LY Chancery",var(--about-serif);font-synthesis:none;letter-spacing:0;}
+body[data-edition="about"] .about-copy h2 {font:700 clamp(2.45rem,4vw,3.6rem)/1.15 "LY Chancery",var(--about-serif);font-synthesis:none;letter-spacing:0;}
+body[data-edition="about"] .about-career h2 {font-size:clamp(2.2rem,3.35vw,3rem);}
+html:lang(zh) body[data-edition="about"] #about-title {font:400 clamp(2.9rem,5.2vw,4.4rem)/1.35 "LY Running Script","LY Chancery",var(--about-cn);letter-spacing:.015em;font-synthesis:none;}
+html:lang(zh) body[data-edition="about"] .about-copy h2 {font:400 clamp(1.95rem,3.1vw,2.85rem)/1.35 "LY Running Script",var(--about-cn);letter-spacing:.035em;font-synthesis:none;}
+html:lang(zh) body[data-edition="about"] .about-career h2 {font-size:clamp(1.8rem,2.7vw,2.3rem);}
+@media(max-width:760px){
+ body[data-edition="about"] #about-title {font-size:clamp(3.2rem,13vw,4.7rem);}
+ body[data-edition="about"] .about-copy h2 {font-size:clamp(2.25rem,9.5vw,3rem);}
+ html:lang(zh) body[data-edition="about"] #about-title {font-size:clamp(2.15rem,8.7vw,3.25rem);}
+ html:lang(zh) body[data-edition="about"] .about-copy h2 {font-size:clamp(1.85rem,7.2vw,2.45rem);}
+}
 </style>
 <style id="about-spark-style">
 /* Touch and pointer feedback sits above the hero artwork, never in layout.
@@ -448,24 +538,84 @@ body[data-edition="about"] .blog-footer { background:#071529b0; }
 document.addEventListener('DOMContentLoaded', () => {
 (() => {
   'use strict';
-/* About adapter for the shared Home sky, embedded by sync_portal_assets.py. */
+/* About's painted floating island, plus the actual shared Home star engine. */
   const host=document.querySelector('.about-nightscape');
   const painting=host?.querySelector('img');
   const button=document.getElementById('about-motion');
-  if(!host||!painting||!button)return;
+  const island=document.getElementById('about-island-motion');
+  if(!host||!painting||!button||!island)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=reduced.matches,choice=false,artFrame=0,artPointer=0;
+  const ic=island.getContext('2d',{alpha:true});
+  let paused=reduced.matches,choice=false,artFrame=0,artPointer=0,iraf=0,itime=0,iprev=0,iw=0,ih=0,idpr=1,iready=false;
   const motionEnabled=()=>!paused;
   function positionPainting(){
-    artFrame=0;if(!painting.complete||!painting.naturalHeight)return;
-    const extent=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    const progress=Math.max(0,Math.min(1,scrollY/extent));
-    if(paused&&host.dataset.progress!==undefined)return;
-    const distance=Math.max(0,painting.offsetHeight-innerHeight);
-    host.style.setProperty('--art-y',(-distance*progress*.88).toFixed(2)+'px');
-    host.style.setProperty('--art-x',artPointer.toFixed(2)+'px');host.dataset.progress=progress.toFixed(3);
+    artFrame=0;
+    // A fixed painting, independent of scroll; only the quiet pointer and
+    // separately animated foreground clouds/motes alter its atmosphere.
+    if(paused)return;
+    host.style.setProperty('--art-x',artPointer.toFixed(2)+'px');
   }
   const schedule=()=>{if(!artFrame)artFrame=requestAnimationFrame(positionPainting)};
+  function resizeIsland(){
+    if(!ic)return;
+    iw=host.clientWidth;ih=host.clientHeight;idpr=Math.min(devicePixelRatio||1,1.6);
+    island.width=Math.round(iw*idpr);island.height=Math.round(ih*idpr);
+    if(iready)drawIsland();
+  }
+  const lamp=(x,y,rx,ry,a,rgb)=>{
+    ic.save();ic.translate(x,y);ic.scale(rx,ry);
+    const g=ic.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,'rgba('+rgb+','+a+')');g.addColorStop(.48,'rgba('+rgb+','+a*.45+')');g.addColorStop(1,'rgba('+rgb+',0)');
+    ic.fillStyle=g;ic.fillRect(-1,-1,2,2);ic.restore();
+  };
+  const leaves=Array.from({length:11},(_,i)=>({
+    x:790-(i%5)*64,y:500+(i%6)*51,phase:i*.173,span:6.4+(i%5)*.72,
+    drift:195+(i%4)*36,fall:101+(i%4)*35,r:4.5+(i%4)*1.1
+  }));
+  function drawIsland(){
+    if(!ic||!iready||!iw||!ih)return;
+    const t=itime,rect=painting.getBoundingClientRect(),scale=rect.width/1024;
+    ic.setTransform(idpr,0,0,idpr,0,0);ic.clearRect(0,0,iw,ih);
+    ic.save();ic.translate(rect.left,rect.top);ic.scale(scale,scale);
+    // Actual painted cloud bands below the suspended island; the tree,
+    // mountain silhouettes and island stone are never distorted.
+    ic.save();ic.beginPath();ic.rect(270,1370,754,166);ic.clip();
+    for(let y=1370;y<1536;y+=4){
+      const depth=(y-1370)/166,dx=Math.sin(t*.78+y*.032)*(2+5*depth)+Math.sin(t*1.28+y*.09)*2;
+      const dy=Math.sin(t*.68+y*.04)*(1.1+depth*1.4);
+      ic.globalAlpha=Math.min(.76,(y-1370)/38);
+      ic.drawImage(painting,270,Math.min(1532,Math.max(1370,y+dy)),754,4,270+dx,y,754,4.4);
+    }
+    ic.restore();
+    // Moon, crown and cloud light are registered to their real painted locations.
+    lamp(868,265,130,132,.09+.24*(.5+.5*Math.sin(t*.82+.5)),'255,229,163');
+    lamp(744,605,190,143,.045+.15*(.5+.5*Math.sin(t*.91+2.2)),'255,211,131');
+    lamp(740,1428,360,82,.05+.17*(.5+.5*Math.sin(t*.72+4.1)),'181,204,255');
+    lamp(471,1205,215,110,.04+.10*(.5+.5*Math.sin(t*1.03+1)),'240,195,155');
+    // A few slowly falling luminous leaves begin within the actual tree crown.
+    // They wander in the same light and fade as they pass into the sky.
+    for(const l of leaves){
+      const progress=(t/l.span+l.phase)%1,alpha=Math.sin(Math.PI*progress)*.78;
+      const x=l.x-l.drift*progress+17*Math.sin(progress*7.6+l.phase*15);
+      const y=l.y+l.fall*progress+9*Math.sin(progress*10+l.phase*17);
+      const r=l.r*(.75+.25*Math.sin(progress*8+l.phase));
+      lamp(x,y,r*3,r*3,alpha*.38,'255,210,127');
+      ic.save();ic.translate(x,y);ic.rotate(.65+progress*3.1+l.phase*8);
+      ic.globalAlpha=alpha;ic.fillStyle='#fff1c9';ic.beginPath();
+      ic.moveTo(0,-r);ic.quadraticCurveTo(r*1.3,-r*.18,0,r);ic.quadraticCurveTo(-r*.8,r*.12,0,-r);ic.fill();ic.restore();
+    }
+    ic.restore();
+  }
+  function islandTick(ts){
+    iraf=0;if(paused||document.hidden||!iready)return;
+    if(!iprev)iprev=ts;
+    if(ts-iprev>=34){itime+=Math.min(110,ts-iprev)/1000;iprev=ts;drawIsland()}
+    iraf=requestAnimationFrame(islandTick);
+  }
+  function syncIsland(){
+    cancelAnimationFrame(iraf);iraf=0;iprev=0;
+    if(!paused&&!document.hidden&&iready)iraf=requestAnimationFrame(islandTick);
+  }
   function sync(){
     const zh=document.documentElement.lang.startsWith('zh');
     button.setAttribute('aria-pressed',String(paused));
@@ -473,14 +623,14 @@ document.addEventListener('DOMContentLoaded', () => {
     button.querySelector('.motion-label').textContent=paused?(zh?'恢复夜色':'Resume night'):(zh?'暂停夜色':'Pause night');
     host.dataset.motion=paused?'paused':'playing';
     document.body.dataset.starlight=paused?'off':'on';
-    document.dispatchEvent(new Event('starlightchange'));schedule();
+    document.dispatchEvent(new Event('starlightchange'));schedule();syncIsland();
   }
   button.addEventListener('click',()=>{choice=true;paused=!paused;sync()});
   reduced.addEventListener('change',e=>{if(!choice||e.matches){paused=e.matches;sync()}});
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused&&!reduced.matches){artPointer=(e.clientX/Math.max(1,innerWidth)-.5)*14;schedule()}},{passive:true});
-  painting.decode().then(()=>{host.dataset.ready='true';button.hidden=false;sync()}).catch(()=>{button.hidden=false;sync()});
+  document.addEventListener('visibilitychange',syncIsland);
+  window.addEventListener('resize',()=>{schedule();resizeIsland()},{passive:true});
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused&&!reduced.matches){artPointer=(e.clientX/Math.max(1,innerWidth)-.5)*9;schedule()}},{passive:true});
+  painting.decode().then(()=>{iready=true;resizeIsland();host.dataset.ready='true';button.hidden=false;sync()}).catch(()=>{button.hidden=false;sync()});
   schedule();
   // A continuous, independent star layer across the long scroll. No image
   // duplication, external requests, tracking, or interception of touch scroll.
@@ -652,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </head>
 <body data-alt-url="/zh/about/" data-edition="about" class="blog-page">
-<div class="about-nightscape" aria-hidden="true"><img src="/about/personal-night-scroll.webp?v=09448aba1e1a" alt="" width="1024" height="1536" fetchpriority="high"><canvas id="night-atmosphere"></canvas></div>
+<div class="about-nightscape" aria-hidden="true"><div class="about-deep-sky"></div><img src="/about/moonlit-island.webp?v=501c3c5b4faa" alt="" width="1024" height="1536" fetchpriority="high"><canvas id="about-island-motion"></canvas><canvas id="night-atmosphere"></canvas></div>
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">Skip to content</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
 <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" alt="" width="38" height="38"><span>Light-year</span></a>
@@ -719,6 +869,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   navigation.addEventListener('click', event => { if (event.target.closest('a[href]')) close(); });
   matchMedia('(max-width:900px)').addEventListener('change', close);
+  const updateSkyMast = () => mast.classList.toggle('scrolled', scrollY > 24);
+  window.addEventListener('scroll',updateSkyMast,{passive:true});
+  updateSkyMast();
   document.body.classList.add('about-menu-ready');
 })();
 </script>

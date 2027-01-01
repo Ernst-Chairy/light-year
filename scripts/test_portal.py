@@ -343,6 +343,7 @@ def check_about_motion(browser):
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         bg=page.locator(".about-nightscape")
         canvas=page.locator("#night-atmosphere")
+        island=page.locator("#about-island-motion")
         before=bg.bounding_box()
         page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
         assert page.locator(".about-portrait").evaluate("e=>e.getBoundingClientRect().bottom<0")
@@ -351,11 +352,13 @@ def check_about_motion(browser):
         page.wait_for_function("Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>=1")
         sample="e=>e.toDataURL()"
         first=canvas.evaluate(sample)
+        leaf_first=island.evaluate(sample)
         art=page.locator(".about-nightscape img")
         flow=art.evaluate("e=>getComputedStyle(e).translate")
         glow=bg.evaluate("e=>getComputedStyle(e,'::before').opacity")
         page.wait_for_timeout(1300)
         assert canvas.evaluate(sample)!=first
+        assert island.evaluate(sample)!=leaf_first
         assert art.evaluate("e=>getComputedStyle(e).translate")!=flow
         assert bg.evaluate("e=>getComputedStyle(e,'::before').opacity")!=glow
         page.screenshot(path=OUT/f"about-background-{width}-a.png")
@@ -364,14 +367,17 @@ def check_about_motion(browser):
         page.locator("#about-motion").evaluate("b=>b.click()")
         assert bg.get_attribute("data-motion")=="paused"
         still=canvas.evaluate(sample)
+        leaf_still=island.evaluate(sample)
         page.wait_for_timeout(800)
         assert canvas.evaluate(sample)==still
+        assert island.evaluate(sample)==leaf_still
         assert art.evaluate("e=>getComputedStyle(e).animationPlayState")=="paused"
         assert bg.evaluate("e=>getComputedStyle(e,'::before').animationPlayState")=="paused"
         page.locator("#about-motion").evaluate("b=>b.click()")
         assert bg.get_attribute("data-motion")=="playing"
         page.wait_for_timeout(250)
         assert canvas.evaluate(sample)!=still
+        assert island.evaluate(sample)!=leaf_still
         # A blank tap generates the same Home diffraction star, no navigation.
         page.mouse.click(6,height//2)
         assert page.locator(".pointer-starlight").count()==1
@@ -432,7 +438,7 @@ def check_edition(page, key, lang):
         assert page.locator('.about-copy').count()==3
         assert page.locator('.about-career-link').get_attribute('href')=='https://career.light-year.space/projects/profile/'
         assert page.locator('.about-career-link img').evaluate("async i=>{await i.decode();return i.naturalWidth===900&&i.naturalHeight===600&&i.src.includes('/about/career-departure.webp?v=')}")
-        assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1024 && i.naturalHeight===1536 && i.src.includes('/about/personal-night-scroll.webp?v=')")
+        assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1024 && i.naturalHeight===1536 && i.src.includes('/about/moonlit-island.webp?v=')")
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         assert page.locator('.about-nightscape').get_attribute('data-motion')=='paused'
         assert page.locator('.about-portrait img').evaluate("i=>i.naturalWidth>0 && i.src.endsWith('/about/isaac-avatar.webp')")
@@ -496,6 +502,18 @@ def check_edition(page, key, lang):
             if width<=760:
                 assert page.locator('.about-portrait').bounding_box()['width']<=190
             assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).position")=='relative'
+            assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).borderBottomWidth")=='0px'
+            active=page.locator('#about-navigation a[aria-current]')
+            assert active.evaluate("e=>getComputedStyle(e).textDecorationLine")=='none'
+            assert active.evaluate("e=>getComputedStyle(e,'::after').opacity")=='1'
+            if lang:
+                page.evaluate("document.fonts.load('25px LY Running Script','首页探索博客项目学习远航关于')")
+                assert page.evaluate("document.fonts.check('25px LY Running Script','首页探索博客项目学习远航关于')")
+                assert active.evaluate("e=>getComputedStyle(e).fontFamily.includes('LY Running Script')")
+            else:
+                page.evaluate("document.fonts.load('700 30px LY Chancery','Home Explore Journal Projects Learn Career About')")
+                assert page.evaluate("document.fonts.check('700 30px LY Chancery','Home Explore Journal Projects Learn Career About')")
+                assert active.evaluate("e=>getComputedStyle(e).fontFamily.includes('LY Chancery')")
             assert page.locator('.blog-nav').bounding_box()['height']==(66 if width<=760 else 74 if width<=1080 else 82)
             assert page.locator('.blog-brand img').bounding_box()['width']==(31 if width<=760 else 34 if width<=1080 else 39)
             assert page.locator('#blog-language').evaluate("e=>getComputedStyle(e,'::before').display!=='none' && getComputedStyle(e,'::before').maskImage!=='none'")
@@ -528,7 +546,13 @@ def check_edition(page, key, lang):
             if width in (360,390,820,1440):
                 edition=lang.rstrip('/') or 'en'
                 page.evaluate("window.scrollTo(0,0)")
+                page.wait_for_function("!document.querySelector('.blog-header').classList.contains('scrolled')")
+                assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).backgroundColor")=='rgba(0, 0, 0, 0)'
                 page.screenshot(path=OUT/f"about-{width}-{edition}.png",animations="disabled")
+                page.evaluate("window.scrollTo(0,40)")
+                page.wait_for_function("document.querySelector('.blog-header').classList.contains('scrolled')")
+                assert page.locator('.blog-header').evaluate("e=>getComputedStyle(e).backgroundImage")!='none'
+                page.screenshot(path=OUT/f"about-nav-scroll-{width}-{edition}.png",animations="disabled")
                 page.locator('.about-world').scroll_into_view_if_needed()
                 page.screenshot(path=OUT/f"about-world-{width}-{edition}.png",animations="disabled")
                 page.locator('.about-career').scroll_into_view_if_needed()
