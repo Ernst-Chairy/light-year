@@ -745,6 +745,32 @@
           "source": "blog/content/en/observations-the-empty-desk.html"
         }
       }
+    },
+    {
+      "title": "七十欧分与一小时的生活",
+      "url": "/2027/01/01/seventy-cents-and-an-hour/",
+      "source": "blog/content/observations-seventy-cents.html",
+      "date": "2027-01-01",
+      "lang": "zh-CN",
+      "tags": [
+        "Society",
+        "Economics"
+      ],
+      "summary_zh": "德国在新年将最低时薪提高七十欧分，同时调整 Minijob 收入界限。两条数字如何在制度之间联动，又如何进入人的时间与生活？",
+      "summary_en": "Germany raises its minimum wage by seventy cents and adjusts the Minijob earnings threshold on the same day. What happens when policies governing pay and time move together?",
+      "series": "observations",
+      "evidence_cutoff": "2027-01-01",
+      "translations": {
+        "en": {
+          "title": "Seventy Cents and an Hour of Life",
+          "source": "blog/content/en/observations-seventy-cents.html"
+        }
+      },
+      "cover": "/blog/media/observations-seventy-cents.webp",
+      "cover_caption_zh": "《七十欧分与一小时的生活》· 原创 AI 编辑插画，虚构面包房场景，非现场照片。",
+      "cover_caption_en": "Seventy Cents and an Hour of Life · Original AI editorial illustration of an imagined bakery, not a documentary photograph.",
+      "published": "2027-01-01T21:01:29+08:00",
+      "updated": "2027-01-01T21:01:29+08:00"
     }
   ],
   "pages": [
