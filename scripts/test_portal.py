@@ -799,6 +799,25 @@ def check_matchday(browser):
         assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="—"
         assert page.locator('.event-track .event').count()==7
         assert page.locator('.lineup-side[data-side="away"] li').count()==11
+        # Sixth batch: neutral-side ordering, partial starters and real shootouts.
+        page.goto(root+"archive/?match=friendly-manchester-united-paris-saint-germain-2026-08-08",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').first.inner_text().startswith("2′")
+        assert page.locator('.event-track .event').last.inner_text().startswith("32′")
+        assert page.locator('.lineup-side[data-side="home"] li').first.inner_text()=="Heaton"
+        page.goto(root+"archive/?match=friendly-manchester-united-leeds-united-2026-08-12",wait_until="domcontentloaded")
+        assert page.locator('.lineup-side[data-side="home"] li').count()==0
+        assert page.locator('.lineup-side[data-side="away"] li').count()==11
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="15"
+        assert page.locator('[data-metric="corners"] [data-side="away"]').inner_text()=="0"
+        assert page.locator('.event-track .event').count()==2
+        page.goto(root+"archive/?match=friendly-manchester-city-inter-milan-2026-08-01",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').count()==2
+        page.goto(root+"archive/?match=friendly-k-league-all-stars-manchester-city-2026-08-05",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="13"
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="—"
+        page.goto(root+"archive/?match=friendly-rosenborg-manchester-united-2026-07-24",wait_until="domcontentloaded")
+        assert page.locator('.lineup-side[data-side="away"] li').count()==0
+        assert page.locator('.event-track .event').count()==5
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
