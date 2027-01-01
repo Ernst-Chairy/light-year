@@ -443,6 +443,11 @@
       "pathway": "domestic",
       "evidence_sha256": "3ef4c08a7eb95261df43e2ff02816f92dda9c81b8fabc2179223b6caf0c3ca63",
       "decision_zh": "上海全职校招，真实客户项目及物流自动化现场实施，未披露客户区域、境外工作地、出差或派驻安排；通用G-STAR培养或国内/海外轮岗不等于此岗国际业务或外派承诺。"
+    },
+    "xpeng-overseas-channel-development-trainee-sea-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "18d9e93eb07be2767504cbff3b0a355d5fecaa98f7f8159c1aa692ba4a1a8d18",
+      "decision_zh": "广州正式校招，实际职责明确马来西亚汽车商圈与经销商网络分析、新店建设项目协同；未披露境外工作地、外派期限或出差安排，海外渠道业务名称不代表保证常驻或外派。"
     }
   }
 }
