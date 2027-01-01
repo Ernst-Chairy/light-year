@@ -757,6 +757,27 @@ def check_matchday(browser):
         assert page.locator('.event-track .event').last.inner_text().startswith("90+6′")
         assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="26"
         assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="12"
+        # Fourth independently researched batch: shared derby, partial metric,
+        # official full-match stats and structured scoreboards.
+        page.goto(root+"archive/?match=premier-league-manchester-united-manchester-city",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="16"
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="6"
+        assert page.locator('[data-metric="shots_on_target"] [data-side="home"]').inner_text()=="3"
+        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="—"
+        assert page.locator('[data-metric="possession"] [data-side="away"]').inner_text()=="—"
+        assert page.locator('.event-track .event').count()==1
+        assert page.evaluate("window.MATCHDAY_DATA.matches.filter(m=>m.id==='premier-league-manchester-united-manchester-city').length")==1
+        page.goto(root+"archive/?match=champions-league-manchester-city-paris-saint-germain-matchday-2",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="27"
+        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="10"
+        assert "man-city-v-psg-14-oct-2026" in page.locator('[data-metric="shots"] .field-ref').first.get_attribute("href")
+        assert page.locator('.event-track .event').count()==6
+        page.goto(root+"archive/?match=champions-league-como-manchester-united-matchday-3",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').first.inner_text().startswith("2′")
+        assert page.locator('.event-track .event').last.inner_text().startswith("90+1′")
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="13"
+        assert page.locator('.lineup-side[data-side="home"] li').count()==11
+        assert page.locator('.lineup-side[data-side="away"] li').count()==11
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
