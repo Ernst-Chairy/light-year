@@ -1,0 +1,29 @@
+/* Scoped real-data screen; common practice styles come from the previous case. */
+.sea-data-sheet{max-width:100%;overflow:auto;overscroll-behavior-x:contain;scrollbar-color:#88acaa #122b40}
+.sea-data-sheet table{min-width:620px;width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+.sea-data-sheet th,.sea-data-sheet td{padding:.55rem .7rem;white-space:normal;word-break:normal;overflow-wrap:normal}
+.sea-data-sheet td{text-align:end;white-space:nowrap}
+.sea-data-sheet th:first-child{position:sticky;left:0;z-index:1;background:#19364b;text-align:start}
+.sea-data-sheet caption{text-align:start;padding:.45rem;color:#bed4db;font-size:.78rem}
+.sea-gate-presets{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}
+.sea-gate-presets button{min-height:44px;padding:.5rem .75rem;border:1px solid #8cabba78;border-radius:3px;color:#dfebe6;background:#15344b;font:inherit;font-size:.84rem;cursor:pointer}
+.sea-gate-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.9rem 0}
+.sea-gate-controls label{display:flex;flex-direction:column;justify-content:space-between;gap:.35rem;font-size:.82rem;color:#d0e0e6;min-width:0}
+.sea-gate-controls select{min-height:46px;width:100%;min-width:0;background:#112a40;color:#e5eaf0;border:1px solid #8cabba78;border-radius:3px;padding:.4rem .55rem;font:inherit}
+.sea-gate-presets button:focus-visible,.sea-gate-controls select:focus-visible{outline:2px solid #d5e9d7;outline-offset:3px}
+#sea-shortlist{display:block;border-top:1px solid #91b6b877;padding:.7rem 0;color:#c0e0d4;font-weight:600}
+.sea-result-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:.25rem .7rem;border-bottom:1px solid #89b7b64c;border-left:2px solid #c0a586;padding:.65rem .75rem;margin:.3rem 0;background:#142b3e90}
+.sea-result-row[data-pass=true]{border-left-color:#9dc6b4}
+.sea-result-row h3{font:500 1.05rem/1.45 var(--display);color:#e4d4b7;margin:0;min-width:0}
+.sea-result-status{font-size:.82rem;color:#ddc5a6;align-self:center}
+.sea-result-row[data-pass=true] .sea-result-status{color:#b3e4cc}
+.sea-result-row .sea-result-metrics{grid-column:1/-1;font-size:.8rem;color:#bcd0da;margin:0;line-height:1.5}
+#sea-score{color:#c2e1d6;font-size:.88rem}
+.sea-scenario-checks{border-left:2px solid #95bcb3;background:#17374752;padding:.6rem .8rem;margin:.8rem 0}
+.sea-gates-list{display:grid;gap:.25rem}
+.sea-gates-list dt{font-weight:600;color:#d4caba;margin:.5rem 0 .15rem}
+.sea-gates-list dd{margin:0 0 .7rem;line-height:1.75}
+@media(max-width:650px){.sea-gate-controls{grid-template-columns:1fr}.sea-result-row{padding:.6rem .5rem}.sea-data-sheet table{min-width:620px}.sea-data-sheet :is(td,th){padding:.45rem .55rem;font-size:.83rem}}
+
+/* The fixed country column must cover scrolled cells, not blend with their digits. */
+body[data-section="career"] .reader .sea-data-sheet table :is(thead,tbody) tr th:first-child{position:sticky;left:0;min-width:112px;z-index:3;background:#19364b!important;box-shadow:2px 0 0 #91b6b866}
