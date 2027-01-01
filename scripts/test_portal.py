@@ -731,6 +731,34 @@ def check_matchday(browser):
                 assert page.locator('.pitch').count()==0
             assert not errors,errors
             page.close()
+    # New independently verified evidence: UEFA source, partial paired metric,
+    # shootout exclusion and late goals. Test direct URLs as actually served.
+    for lang in ("","zh/"):
+        page=browser.new_page(viewport={"width":390 if lang else 1440,"height":844},reduced_motion="reduce")
+        page.route("**/*",serve)
+        root="https://explore.light-year.space/matchday/"+lang
+        page.goto(root+"archive/?match=champions-league-rb-leipzig-manchester-city-matchday-4",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="14"
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="13"
+        assert "2049619_fr.pdf" in page.locator('[data-metric="shots"] .field-ref').first.get_attribute("href")
+        assert page.locator('.event-track .event').count()==5
+        page.goto(root+"archive/?match=champions-league-manchester-united-roma-matchday-4",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="15"
+        assert "2049609_FR.pdf" in page.locator('[data-metric="shots"] .field-ref').first.get_attribute("href")
+        page.goto(root+"archive/?match=premier-league-manchester-city-brighton-hove-albion",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="21"
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="—"
+        page.goto(root+"archive/?match=efl-cup-manchester-city-brighton-hove-albion",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').count()==4
+        assert "4–3" in page.locator('#matchDetail .detail-meta').last.inner_text()
+        page.goto(root+"archive/?match=premier-league-manchester-united-aston-villa",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').count()==8
+        assert page.locator('.event-track .event').nth(6).inner_text().startswith("90+2′")
+        assert page.locator('.event-track .event').last.inner_text().startswith("90+6′")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="26"
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="12"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
     for width,room in ((1440,''),(390,'calendar/'),(1440,'season/'),(390,'archive/'),(1440,'city/'),(390,'united/')):
         page=browser.new_page(viewport={'width':width,'height':844},reduced_motion='no-preference')
