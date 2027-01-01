@@ -1,7 +1,7 @@
 """Verify Career's original pathways, synthetic cases and ephemeral evidence checklist."""
 from pathlib import Path
 from urllib.parse import urlparse
-import base64, mimetypes, re, html
+import base64, mimetypes, re, html, csv, sqlite3
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/desk-views"); OUT.mkdir(exist_ok=True)
@@ -17,6 +17,85 @@ def route(r):
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+def verify_real_case(page, lang, width, native_download=True):
+    source=ROOT/"career/cases/business-performance/company-quarter.csv"
+    data={r["period"]:r for r in csv.DictReader(source.open()) if r["period"] in ("2025Q3","2026Q3")}
+    assert len(data)==2
+    page.goto(HOST+"/cases/",wait_until="domcontentloaded")
+    page.locator('#cases a[href="/career/cases/global-e-bridge/"]').click()
+    assert page.url.endswith("/cases/global-e-bridge/")
+    page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    page.evaluate("document.fonts.ready")
+    fields={"gmv":"gmv","revenue":"revenue","cogs":"cogs","gross":"gross_profit","rd":"rd","sales":"sales_marketing","ga":"ga","op":"operating_profit"}
+    for key,column in fields.items():
+        vals=page.locator(f'tr[data-key="{key}"] td').evaluate_all("es=>es.map(e=>Number(e.dataset.raw))")
+        assert vals==[int(data[q][column]) for q in ("2025Q3","2026Q3")]
+    # Run the actual SQL shown to the learner, independently using SQLite and original CSV.
+    conn=sqlite3.connect(":memory:")
+    cols=["period","gmv","revenue","cogs","gross_profit","rd","sales_marketing","ga","operating_profit"]
+    conn.execute("CREATE TABLE company(period TEXT,"+",".join(x+" INTEGER" for x in cols[1:])+")")
+    conn.executemany("INSERT INTO company VALUES("+",".join("?" for _ in cols)+")",[(q,*[int(data[q][x]) for x in cols[1:]]) for q in ("2025Q3","2026Q3")])
+    sql=page.locator(".bridge-sql code").text_content()
+    assert conn.execute(sql).fetchall()==[(35.01,42.26,78.37,79368.22,13925.78,-249.88,14994,14994)]
+    conn.close()
+    assert page.locator("#voyage-nav a[aria-current=page]").get_attribute("href")=="/career/cases/"
+    assert page.locator("#career-poetic-mast").evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,lang)
+    assert page.locator(".bridge-sheet").evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
+    storage=page.evaluate("JSON.stringify(localStorage)"); session=page.evaluate("JSON.stringify(sessionStorage)")
+    requests=[];page.on("request",lambda r:requests.append((r.method,r.url,r.post_data)))
+    assert page.locator(".bridge-answer[open]").count()==0
+    page.locator("#bridge-check").click()
+    assert page.locator(".bridge-feedback[data-result=empty]").count()==8
+    page.locator("#q-gmv").fill("35.01");page.locator("#q-revenue").fill("0.42")
+    page.locator('#q-meaning input[value=commission]').check()
+    page.locator("#bridge-check").click()
+    assert page.locator(".bridge-feedback[data-result=correct]").count()==1
+    assert page.locator(".bridge-feedback[data-result=retry]").count()==2
+    values={"gmv":"35.01","revenue":"42.26","ratio":"78.37","volume":"79368","mix":"13926","margin":"-249.88","op":"14994"}
+    for key,val in values.items():page.locator("#q-"+key).fill(val)
+    page.locator('#q-meaning input[value=identity]').check()
+    page.locator("#bridge-check").click()
+    assert page.locator(".bridge-feedback[data-result=correct]").count()==8
+    assert "8 / 8" in page.locator("#bridge-score").inner_text()
+    assert page.evaluate("JSON.stringify(localStorage)")==storage
+    assert page.evaluate("JSON.stringify(sessionStorage)")==session
+    if width in (390,1440):
+        page.evaluate("""window.scrollTo({top:Math.max(0,document.querySelector('#bridge-form').getBoundingClientRect().top+scrollY-95),behavior:'instant'})""")
+        page.screenshot(path=str(OUT/f"desk-global-e-answer-{lang}-{width}.png"))
+    page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+    assert "8 / 8" in page.locator("#bridge-score").inner_text()
+    assert page.locator("#q-gmv").input_value()=="35.01"
+    assert "Correct" in page.locator("#f-gmv").inner_text() if lang=="zh-CN" else "正确" in page.locator("#f-gmv").inner_text()
+    page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    page.locator("#bridge-form button[type=reset]").click()
+    assert page.locator("#q-gmv").input_value()=="" and page.locator("#bridge-score").inner_text()==""
+    assert page.locator('#q-meaning input:checked').count()==0
+    page.locator(".bridge-answer summary").first.click()
+    assert page.locator(".bridge-waterfall").is_visible()
+    if width in (390,1440):
+        page.evaluate("""window.scrollTo({top:Math.max(0,document.querySelector('#debrief').getBoundingClientRect().top+scrollY-90),behavior:'instant'})""")
+        page.screenshot(path=str(OUT/f"desk-global-e-debrief-{lang}-{width}.png"))
+    for detail in page.locator(".bridge-answer").all():
+        if not detail.get_attribute("open") and not detail.evaluate("e=>e.open"):detail.locator("summary").click()
+    assert page.locator(".bridge-answer[open]").count()==5
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    assert page.locator(".bridge-sql").evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
+    if width==390:
+        for a in page.locator("a[download]").all():
+            href=a.get_attribute("href")
+            assert a.get_attribute("download") is not None
+            payload=page.evaluate("""async href=>{const r=await fetch(href);if(!r.ok)throw Error(r.status);return Array.from(new Uint8Array(await r.arrayBuffer()))}""",href)
+            assert bytes(payload)==(ROOT/href.lstrip("/")).read_bytes()
+            if native_download:
+                with page.expect_download() as info:a.click()
+                assert info.value.path().read_bytes()==(ROOT/href.lstrip("/")).read_bytes()
+    # Language selection is the shared navigation preference, not a stored answer.
+    assert all(method=="GET" and payload is None for method,url,payload in requests),requests
+    page.reload(wait_until="domcontentloaded")
+    assert page.locator("#q-gmv").input_value()=="" and page.locator("#bridge-score").inner_text()==""
+    print(f"Global-e real-data case {lang} {width}px: public figures match CSV, SQLite eight calculations, 8 responses and reasoned solutions, reset and no saved answers",flush=True)
+
 def run():
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -212,6 +291,8 @@ def run():
                             a.click()
                             assert page.url.endswith(target.replace("/career",""))
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                if width in (320,390,1440):
+                    verify_real_case(page,lang,width)
                 if width==390:
                     for unaffected in ("","jobs/","jobs/briefings/"):
                         page.goto(HOST+"/"+unaffected,wait_until="domcontentloaded")
@@ -219,5 +300,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; all four pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
+    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; six additional Global-e real-data views; all four pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
 if __name__=="__main__":run()

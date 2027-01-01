@@ -1,0 +1,41 @@
+/* Scoped to the real-data practice page; no changes to the shared visual system. */
+.bridge-kicker{font-size:.75rem;letter-spacing:.1em;color:#b8d2cd;margin-bottom:.25rem}
+.bridge-lesson .bridge-source,.bridge-small{font-size:.82rem;color:#b8c9da;line-height:1.65}
+.bridge-lesson .bridge-links{display:flex;gap:.6rem 1.15rem;flex-wrap:wrap}
+.bridge-links a{display:inline-flex;align-items:center;min-height:42px;color:#c4e3d9;border-bottom:1px solid #a5c3bd62;text-decoration:none;overflow-wrap:anywhere}
+.bridge-sheet{max-width:100%;overflow-x:auto}
+.bridge-sheet table{min-width:0;width:100%;table-layout:auto;font-variant-numeric:tabular-nums}
+.bridge-sheet caption{text-align:start;padding:.5rem;color:#b7cad7;font-size:.79rem}
+.bridge-sheet th,.bridge-sheet td{padding:.5rem .6rem;line-height:1.5;overflow-wrap:normal;word-break:normal}
+.bridge-sheet th:first-child{text-align:start}
+.bridge-sheet :is(th,td):not(:first-child){text-align:end;white-space:nowrap}
+.bridge-formulas{border-left:2px solid #95bcb3;padding:.45rem .8rem;background:#17374752;margin:.8rem 0}
+.bridge-formulas p{margin:.4rem 0;font-size:.92rem;overflow-wrap:anywhere}
+.bridge-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1.2rem}
+.bridge-questions label{display:flex;flex-direction:column;gap:.45rem;min-width:0;font-size:.9rem;color:#d8e5e9}
+.bridge-questions input,.bridge-questions select{min-width:0;max-width:100%;width:100%;min-height:46px;font:inherit;color:#e6ecef;background:#112a40;border:1px solid #8cabba78;border-radius:3px;padding:.5rem .65rem}
+.bridge-questions input:focus-visible,.bridge-questions select:focus-visible,.bridge-answer summary:focus-visible{outline:2px solid #d5e9d7;outline-offset:3px}
+.bridge-concept{grid-column:1/-1}
+.bridge-feedback{font-size:.78rem;line-height:1.5;min-height:1em;color:#c0cddd}
+.bridge-feedback[data-result=correct]{color:#b0e2c4}
+.bridge-feedback[data-result=retry]{color:#e8c29a}
+.bridge-buttons{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+.bridge-buttons button{min-height:44px}
+#bridge-score{color:#c7e1d5;font-size:.88rem;font-variant-numeric:tabular-nums}
+.bridge-answer{margin:.7rem 0;border-block:1px solid #82b0b647;padding:.65rem 0}
+.bridge-answer summary{cursor:pointer;min-height:44px;display:list-item;color:#dfd5bc;font-weight:600;font-size:.98rem;padding:.45rem .35rem}
+.bridge-answer[open] summary{border-bottom:1px solid #82b0b647;margin-bottom:.9rem}
+.bridge-waterfall{background:#0e243e8f;border:1px solid #82b0b647;padding:.85rem;max-width:100%;margin:.8rem 0}
+.bridge-stack{display:flex;height:1.5rem;width:100%;overflow:hidden}
+.bridge-stack .volume{width:85.072%;background:#90bcb4}
+.bridge-stack .ratio{width:14.928%;background:#c6ae80}
+.bridge-legend{display:flex;gap:.45rem 1rem;flex-wrap:wrap;font-size:.82rem;margin-top:.6rem}
+.bridge-legend span:first-child{color:#b6e2d3}.bridge-legend span:last-child{color:#e3d0ac}
+.bridge-code-key{font-family:monospace;color:#c5dbd9;font-size:.8rem;overflow-wrap:anywhere}
+.bridge-formula-list{display:grid;gap:.4rem}
+.bridge-formula-list div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:.5rem;align-items:start;padding:.5rem;border-bottom:1px solid #82b0b633;font-size:.85rem}
+.bridge-formula-list code{color:#c7e2d6;white-space:normal;overflow-wrap:anywhere}
+.bridge-sql{max-width:100%;overflow-x:auto;border:1px solid #82b0b64f;background:#0e2139d9;color:#d1e4db;padding:.9rem;font-size:.8rem;line-height:1.55}
+@media(max-width:650px){.bridge-questions,.bridge-formula-list div{grid-template-columns:minmax(0,1fr)}.bridge-sheet th,.bridge-sheet td{padding:.4rem .3rem;font-size:.8rem}.bridge-questions{gap:.55rem}.bridge-concept{grid-column:auto}}
+
+.bridge-concept{border:1px solid #89b7ba56;padding:.7rem .9rem;min-width:0;margin:0}.bridge-concept legend{padding:0 .3rem;color:#dce6e8;font-size:.92rem}.bridge-concept label{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.65rem;align-items:start;padding:.45rem 0;cursor:pointer;line-height:1.55}.bridge-concept input[type=radio]{min-width:0;width:1.15rem;height:1.15rem;min-height:0;margin:.18rem 0 0;padding:0;accent-color:#a9caba}.bridge-concept input[type=radio]:focus-visible{outline:2px solid #d5e9d7;outline-offset:3px}

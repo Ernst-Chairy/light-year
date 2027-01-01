@@ -122,7 +122,7 @@ for(const path of ["/non-life/inference/bayes/lab/private/","/non-life/katex/fon
 }
 console.log("All 53 explicit non-life page paths, aliases, math assets and deny paths passed.");
 // Public Career deep links, aliases and original downloadable worksheets only.
-for(const sub of ['paths','projects','projects/profile','cases','paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','cases/business-performance','cases/market-entry-project','evidence']){
+for(const sub of ['paths','projects','projects/profile','cases','paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','cases/global-e-bridge','cases/business-performance','cases/market-entry-project','evidence']){
   const route='/'+sub+'/';
   for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])
     assert.equal(originPath('career',p),'/career'+route,p);
@@ -142,7 +142,7 @@ for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','ana
   assert.equal(originPath('career',path),'/career'+path);
   assert.equal(visitorUrl('/career'+path,'https://www.light-year.space/'),'https://career.light-year.space'+path);
 }
-for(const p of ['/files/private.csv','/files/','/paths/unknown/','/cases/margin/private.md','/career/files/other.sql','/cases/rollout/index.html/extra','/files/%2e%2e/','/career/files/resume.md','/cases/business-performance/private.csv','/cases/market-entry-project/private.md'])assert.equal(originPath('career',p),null,p);
+for(const p of ['/files/private.csv','/files/','/paths/unknown/','/cases/margin/private.md','/cases/global-e-bridge/private.json','/cases/global-e-bridge/bridge.js.bak','/career/files/other.sql','/cases/rollout/index.html/extra','/files/%2e%2e/','/career/files/resume.md','/cases/business-performance/private.csv','/cases/market-entry-project/private.md'])assert.equal(originPath('career',p),null,p);
 // Exact portfolio artifacts: the raw source workbook, account records and any unlisted paths remain unavailable.
 for(const path of ["/cases/business-performance/README.md","/cases/business-performance/analyze.py","/cases/business-performance/annual-sec-facts.csv","/cases/business-performance/business-performance.xlsx","/cases/business-performance/company-annual.csv","/cases/business-performance/company-kpis.csv","/cases/business-performance/company-period-extra.csv","/cases/business-performance/company-quarter.csv","/cases/business-performance/company-ytd.csv","/cases/business-performance/europe-demand.csv","/cases/business-performance/growth-bridges.csv","/cases/business-performance/market-coverage.csv","/cases/business-performance/market-screen.csv","/cases/business-performance/queries.sql","/cases/business-performance/report.md","/cases/business-performance/source-audit.json","/cases/business-performance/summary.json","/cases/market-entry-project/analysis.sql","/cases/market-entry-project/case.css","/cases/market-entry-project/executive-brief.md","/cases/market-entry-project/growth-volatility.png","/cases/market-entry-project/growth-volatility.svg","/cases/market-entry-project/lpi-data.csv","/cases/market-entry-project/manufacturing-trend.png","/cases/market-entry-project/manufacturing-trend.svg","/cases/market-entry-project/market-data.csv","/cases/market-entry-project/market-entry-review.pptx","/cases/market-entry-project/market-frontier.png","/cases/market-entry-project/market-frontier.svg","/cases/market-entry-project/market-model.xlsx","/cases/market-entry-project/market-summary.csv","/cases/market-entry-project/milestones.csv","/cases/market-entry-project/port-traffic.png","/cases/market-entry-project/port-traffic.svg","/cases/market-entry-project/project-evidence.csv","/cases/market-entry-project/reproduce.py","/cases/market-entry-project/research-pack.zip","/cases/market-entry-project/sector-analysis.csv","/cases/market-entry-project/sector-evidence.csv","/cases/market-entry-project/vietnam-sector.png","/cases/market-entry-project/vietnam-sector.svg"]){
  assert.equal(originPath('career',path),'/career'+path,path);
@@ -805,6 +805,43 @@ try{
  assert.equal(caseRequests.length,8);
 }finally{globalThis.fetch=caseFetch;}
 console.log("Career cases/evidence versioned public CSS/controller: actual Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
+
+// Real-data practice page and its two content-hashed assets are exact public resources.
+const realCaseAssets=new Map([
+ ["/career/cases/global-e-bridge/bridge.css","text/css; charset=utf-8"],
+ ["/career/cases/global-e-bridge/bridge.js","application/javascript; charset=utf-8"],
+].map(([path,type])=>[path,{type,query:hashedQuery(path),body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const realMarkup=readFileSync(new URL("../career/cases/global-e-bridge/index.html",import.meta.url),"utf8");
+const realFetch=globalThis.fetch,realRequests=[];
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target),asset=realCaseAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");
+ assert.ok(asset,"Non-allowlisted real exercise asset reached origin: "+url.pathname);
+ assert.equal(url.search,asset.query);realRequests.push([url.pathname,options.method]);
+ return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of realCaseAssets){
+  assert.ok(realMarkup.includes(path+asset.query));
+  for(const alias of [path,path.slice("/career".length)]){
+   assert.equal(originPath("career",alias),path);
+   for(const method of ["GET","HEAD"]){
+    const res=await router.fetch(new Request("https://career.light-year.space"+alias+asset.query,{method}));
+    assert.equal(res.status,200);assert.equal(res.headers.get("content-type"),asset.type);
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()),method==="GET"?asset.body:Buffer.alloc(0));
+   }
+   for(const key of ["journal","projects","explore","learn","universe","epoch"]){
+    assert.equal(originPath(key,alias),null);
+    assert.equal((await router.fetch(new Request("https://"+key+".light-year.space"+alias+asset.query))).status,404);
+   }
+  }
+ }
+ for(const path of ["/cases/global-e-bridge/secret.json","/career/cases/global-e-bridge/bridge.js.bak"]){
+  assert.equal((await router.fetch(new Request("https://career.light-year.space"+path))).status,404);
+ }
+ assert.equal(realRequests.length,8);
+}finally{globalThis.fetch=realFetch;}
+console.log("Real-data exercise exact page aliases, content-hashed CSS/JS GET and HEAD, other-host and private-file denial passed.");
 
 // Matchday exposes only the reviewed edition routes, illustration and factual data.
 for (const path of ['/matchday/','/matchday/index.html','/matchday/zh/','/matchday/zh/index.html','/matchday/stadium.webp','/matchday/city.webp','/matchday/united.webp','/matchday/fixtures.json','/matchday/match-details.json','/matchday/style.css','/matchday/app.js','/matchday/records.js','/matchday/calendar.svg','/matchday/season.svg','/matchday/archive.svg','/matchday/calendar.webp','/matchday/calendar-lights.webp','/matchday/season.webp','/matchday/archive.webp','/matchday/archive-memory.webp','/matchday/home-dual-lights.webp','/matchday/type/matchday-title-brush.woff','/matchday/type/ZhiMangXing-OFL.txt','/matchday/type/NOTICE.txt','/matchday/club-names.zh-CN.js']) {
