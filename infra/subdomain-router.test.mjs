@@ -661,7 +661,8 @@ console.log("Career voyage exact public assets: Worker GET/HEAD, origin bytes an
 // Radar's existing public CSS and shared opt-in voyage controller are
 // versioned; retain both true Worker aliases and reject unknown media.
 const radarPublicAssets=new Map([
- ["/career/jobs/jobs.css",["text/css; charset=utf-8","?v=night-2"]],
+ ["/career/jobs/jobs.css",["text/css; charset=utf-8","?v=desk-1"]],
+ ["/career/jobs/jobs.js",["application/javascript; charset=utf-8","?v=desk-1"]],
  ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 const radarBriefDates=readdirSync(new URL("../career/jobs/briefings/",import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()&&/^20\d{2}-\d{2}-\d{2}$/.test(e.name)).map(e=>e.name).sort();
@@ -673,23 +674,27 @@ for(const lesson of ["","briefings/",...radarBriefDates.map(day=>"briefings/"+da
   assert.equal(originPath("career",url.pathname),url.pathname,lesson+ref);
  }
  for(const [path,asset] of radarPublicAssets){
-  assert.ok(links.includes(path+asset.query));
-  assert.equal(visitorUrl(path+asset.query,"https://www.light-year.space/career/jobs/"+lesson),"https://career.light-year.space"+path.slice("/career".length)+asset.query);
+  // Only the radar listing has personal workspace controls. Dated briefings
+  // retain their historical references and do not load application logic.
+  if(lesson && path.endsWith("/jobs.js")){assert.ok(!links.some(ref=>ref.startsWith(path)));continue;}
+  const query=lesson && path.endsWith("/jobs.css")?"?v=night-2":asset.query;
+  assert.ok(links.includes(path+query),lesson+path+query);
+  assert.equal(visitorUrl(path+query,"https://www.light-year.space/career/jobs/"+lesson),"https://career.light-year.space"+path.slice("/career".length)+query);
  }
 }
 const radarFetch=globalThis.fetch,radarRequests=[];
 globalThis.fetch=async (target,options)=>{
  const url=new URL(target),asset=radarPublicAssets.get(url.pathname);
  assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);
- assert.equal(url.search,asset.query);assert.equal(options.redirect,"manual");
+ assert.ok(url.search===asset.query || (url.pathname==="/career/jobs/jobs.css" && url.search==="?v=night-2"));assert.equal(options.redirect,"manual");
  radarRequests.push([url.pathname,options.method]);
  return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
 };
 try{
  for(const [path,asset] of radarPublicAssets){
   for(const alias of [path,path.slice("/career".length)]){
-   for(const method of ["GET","HEAD"]){
-    const res=await router.fetch(new Request("https://career.light-year.space"+alias+asset.query,{method}));
+   for(const query of (path.endsWith("/jobs.css")?[asset.query,"?v=night-2"]:[asset.query]))for(const method of ["GET","HEAD"]){
+    const res=await router.fetch(new Request("https://career.light-year.space"+alias+query,{method}));
     assert.equal(res.status,200,alias);assert.equal(res.headers.get("x-light-year-subdomain"),"career");
     assert.equal(res.headers.get("content-type"),asset.type);
     if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);
@@ -703,9 +708,9 @@ try{
  for(const alias of ["/jobs/private.json","/career/jobs/jobs.css.bak","/career/media/private.js","/media/private.webp"]){
   assert.equal((await router.fetch(new Request("https://career.light-year.space"+alias))).status,404,alias);
  }
- assert.equal(radarRequests.length,8);
+ assert.equal(radarRequests.length,16);
 }finally{globalThis.fetch=radarFetch;}
-console.log("Radar versioned public CSS/controller: Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
+console.log("Radar versioned public CSS, workspace script and controller: Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
 
 // Existing Career stylesheet and explicit opt-in controller are versioned
 // for the four pathways. No public allowlist expands in this change.
