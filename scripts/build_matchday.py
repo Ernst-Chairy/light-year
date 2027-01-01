@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 import argparse,json,re
 ROOT=Path(__file__).resolve().parents[1]/"matchday"
 SITE="https://explore.light-year.space/matchday/"
-LANG_ROOMS=["","calendar","season","archive"]
+LANG_ROOMS=["","calendar","season","archive","city","united"]
 def compact(data)->str:
     return json.dumps(data,ensure_ascii=False,separators=(",",":"))
 def main():
@@ -21,6 +21,14 @@ def main():
     assert len(ids)==len(set(ids)) and all(m["home_id"]!=m["away_id"] for m in matches)
     assert all(m.get("source_ids") and set(m["source_ids"]).issubset(data["sources"]) for m in matches)
     js=f"window.MATCHDAY_DATA={compact(data)};\nwindow.MATCHDAY_OVERLAY={compact(overlay)};\n"
+    # Chinese display names are separate localization, not a change to source facts.
+    translation=(ROOT/"club-names.zh-CN.js").read_text(encoding="utf-8").strip()
+    prefix="window.MATCHDAY_CLUB_NAMES_ZH="
+    assert translation.startswith(prefix) and translation.endswith(";"), "Invalid localization module format"
+    names=json.loads(translation[len(prefix):-1])
+    all_clubs={m["home_id"] for m in matches}|{m["away_id"] for m in matches}
+    assert set(names)==all_clubs, "Every snapshot club ID needs an exact display name"
+    assert all(isinstance(v,str) and re.search(r"[\u3400-\u9fff]",v) for v in names.values()), "Chinese display labels must contain Han characters"
     records=ROOT/"records.js"
     if args.check:assert records.read_text(encoding="utf-8")==js,"Matchday shared data drift."
     else:records.write_text(js,encoding="utf-8")
@@ -32,5 +40,6 @@ def main():
             assert f'<link rel="canonical" href="{SITE+lang+route}">' in s,p
             assert re.search(r'<script src="(?:\.\.?/)*records\.js">',s),p
             assert re.search(r'<script src="(?:\.\.?/)*app\.js">',s),p
-    print(f"Matchday: {len(ids)} unique reviewed fixtures, shared data and eight native pages synchronized.")
+            assert re.search(r'<script src="(?:\.\.?/)*club-names\.zh-CN\.js">',s),p
+    print(f"Matchday: {len(ids)} unique reviewed fixtures, shared data and twelve native pages synchronized.")
 if __name__=="__main__":main()

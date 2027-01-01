@@ -511,16 +511,26 @@ def check_matchday(browser):
             root="https://explore.light-year.space/matchday/"+lang
             page.wait_for_url(root)
             assert page.locator("h1").inner_text()==("球场之夜" if lang else "Matchday")
-            for room in ("","calendar/","season/","archive/"):
+            for team in ("city","united"):
+                # Actual overview links must work, not inert club labels.
+                if team=="united":page.goto(root,wait_until="domcontentloaded")
+                link=page.locator(f'a[href$="{team}/"]').first
+                assert link.is_visible(),(lang,width,team)
+                link.click()
+                page.wait_for_url(root+team+"/")
+                assert page.locator("h1").is_visible()
+            page.goto(root,wait_until="domcontentloaded")
+            for room in ("","calendar/","season/","archive/","city/","united/"):
                 if room:page.goto(root+room,wait_until="domcontentloaded")
                 assert page.locator("html").get_attribute("lang")==("zh-Hans" if lang else "en")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),(width,lang,room)
                 assert page.evaluate("window.MATCHDAY_DATA.matches.length")==expected
+                assert page.evaluate("window.MATCHDAY_DATA.matches.every(m=>[m.home_id,m.away_id].every(id=>/[\\u3400-\\u9fff]/.test(window.MATCHDAY_CLUB_NAMES_ZH[id]||'')))")
                 assert page.locator('h1').is_visible()
                 assert page.locator("#language").is_visible()
             assert not errors,errors
             page.close()
-    print("Matchday native homepage, calendar, season and archive via Explore in six responsive views.",flush=True)
+    print("Matchday native homepage, calendar, season, archive and team rooms via Explore in six responsive views.",flush=True)
 
 
 if __name__ == "__main__":
