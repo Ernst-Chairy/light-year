@@ -250,13 +250,13 @@ for(const path of ["/project-management/course.css","/project-management/course.
 for(const path of ["/project-management/files/private.csv","/pm-src/tasks.csv","/project-management/unknown/","/learn/project-management/private.json","/project-management/files/"])assert.equal(originPath("learn",path),null);
 console.log("Project delivery rooms, assets, exact aliases and denied private paths passed.");
 
-for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/"]){
+for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/","/sql/quarterly/"]){
  assert.equal(originPath("learn",route),"/learn"+route);
  assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
  assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
 }
-for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py"])assert.equal(originPath("learn",path),"/learn"+path);
-for(const path of ["/sql/files/private.sql","/sql-src/queries.py","/sql/unknown/","/learn/sql/private.csv","/sql/files/"])assert.equal(originPath("learn",path),null);
+for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py","/sql/files/quarterly.sql","/sql/files/quarterly-answers.sql","/sql/files/quarterly-brief.md"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/sql/files/private.sql","/sql-src/queries.py","/sql-src/quarterly.py","/sql/unknown/","/learn/sql/private.csv","/sql/files/","/sql/quarterly/private.csv","/sql/files/quarterly.sql.bak","/sql/files/quarterly-brief.md/private"])assert.equal(originPath("learn",path),null);
 console.log("SQL course, local practice downloads, exact aliases and denied private paths passed.");
 
 for(const route of ["/python/","/python/basics/","/python/quality/","/python/report/"]){
@@ -368,7 +368,7 @@ const expectedSQLAssets=new Map(sqlAssetNames.map(name=>{
   return [path,{body:readFileSync(new URL(".."+path,import.meta.url)),
     type:name.endsWith(".css")?"text/css; charset=utf-8":"application/javascript; charset=utf-8"}];
 }));
-for(const lesson of ["","basics/","joins/","analysis/"]){
+for(const lesson of ["","basics/","joins/","analysis/","quarterly/"]){
   const markup=readFileSync(new URL("../learn/sql/"+lesson+"index.html",import.meta.url),"utf8");
   const references=[...markup.matchAll(/<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([^"]+)"/g)].map(m=>m[1]);
   // Match the assetRewrite calculation in the actual Worker, not a permissive
@@ -419,7 +419,7 @@ try{
   }
   assert.equal(observedSQLRequests.length,8,"Denied paths must not fetch the origin");
 }finally{globalThis.fetch=savedSQLFetch;}
-console.log("SQL release assets: actual Worker GET/HEAD, version query, both aliases, origin bytes, all four HTML references and strict host/unknown denials passed.");
+console.log("SQL release assets: actual Worker GET/HEAD, version query, both aliases, origin bytes, all five HTML references and strict host/unknown denials passed.");
 
 // Reuse verified public asset check for independent Python and Power BI rooms.
 for(const [course,lessons] of [["python",["","basics/","quality/","report/"]],["power-bi",["","model/","measures/","dashboard/"]]]){
@@ -1002,3 +1002,40 @@ try{
  assert.equal(directionsRequests.length,8);
 }finally{globalThis.fetch=directionsFetch;}
 console.log("Japanese directions exact assets: actual GET/HEAD, versioned bytes, aliases, MIME and strict other-host/private denials passed.");
+
+
+// Public quarterly financial lesson downloads, never source internals/private paths.
+const quarterDownloads=new Map(["quarterly.sql","quarterly-answers.sql","quarterly-brief.md"].map(name=>{
+  const path="/learn/sql/files/"+name;
+  return [path,readFileSync(new URL(".."+path,import.meta.url))];
+}));
+const oldQuarterDownloadFetch=globalThis.fetch;
+let quarterDownloadFetches=0;
+globalThis.fetch=async(target,options)=>{
+  const url=new URL(target),body=quarterDownloads.get(url.pathname);
+  assert.equal(url.origin,"https://www.light-year.space");
+  assert.ok(body,"unexpected source path "+target);
+  quarterDownloadFetches++;
+  return new Response(options.method==="HEAD"?null:body,{status:200,headers:{"content-type":"text/plain; charset=utf-8"}});
+};
+try{
+  for(const [path,body] of quarterDownloads){
+    for(const alias of [path,path.slice("/learn".length)]){
+      for(const method of ["GET","HEAD"]){
+        const response=await router.fetch(new Request("https://learn.light-year.space"+alias,{method}));
+        assert.equal(response.status,200,alias);
+        assert.equal(response.headers.get("content-type"),"text/plain; charset=utf-8");
+        if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),body);
+        else assert.equal((await response.arrayBuffer()).byteLength,0);
+      }
+      for(const host of ["journal","projects","explore","universe","epoch","career"]){
+        assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404,host+alias);
+      }
+    }
+  }
+  for(const path of ["/sql-src/quarterly.py","/sql/files/quarterly.sql.bak","/sql/files/quarterly-brief.md/private","/sql/quarterly/private.csv"]){
+    assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404,path);
+  }
+  assert.equal(quarterDownloadFetches,12);
+}finally{globalThis.fetch=oldQuarterDownloadFetch;}
+console.log("SQL quarterly exact public downloads, GET/HEAD, aliases, worker scope and private-path denials passed.");

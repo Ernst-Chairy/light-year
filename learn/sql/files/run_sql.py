@@ -1,12 +1,17 @@
 """Local, read-only SQL practice. Python 3.8+ and SQLite 3.25+."""
 from pathlib import Path
 import sqlite3
+import sys
 
-def connect():
+DATASETS = {"rollout": "rollout.sql", "quarterly": "quarterly.sql"}
+
+def connect(dataset="rollout"):
     if sqlite3.sqlite_version_info < (3, 25, 0):
         raise RuntimeError("SQLite 3.25+ is needed for window functions.")
+    if dataset not in DATASETS:
+        raise ValueError("Choose rollout or quarterly.")
     db = sqlite3.connect(":memory:")
-    db.executescript(Path(__file__).with_name("rollout.sql").read_text(encoding="utf-8"))
+    db.executescript(Path(__file__).with_name(DATASETS[dataset]).read_text(encoding="utf-8"))
     db.execute("PRAGMA query_only = ON")
     allowed = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION}
     if hasattr(sqlite3, "SQLITE_RECURSIVE"):
@@ -41,8 +46,14 @@ def show(db, query):
         db.set_progress_handler(None, 0)
 
 def main():
-    db = connect()
-    print("Light-Year SQL practice (local, synthetic data, read-only).")
+    args = sys.argv[1:]
+    if len(args) > 1 or (args and args[0] not in DATASETS):
+        print("Usage: python run_sql.py [rollout|quarterly]", file=sys.stderr)
+        return 2
+    dataset = args[0] if args else "rollout"
+    db = connect(dataset)
+    print("Light-Year SQL practice (local, synthetic data, read-only)." if dataset == "rollout" else
+          "Light-Year SQL practice (local, public reported quarterly data, read-only).")
     print("Paste one SELECT or WITH statement; end with ;. Type quit to exit.")
     buf = []
     try:
@@ -69,4 +80,4 @@ def main():
         db.close()
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
