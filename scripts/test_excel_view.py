@@ -1,33 +1,94 @@
 """Real browser checks for the existing Excel learning guide."""
 from pathlib import Path
 from urllib.parse import urlparse
-import base64, mimetypes, zipfile, csv
+import base64, mimetypes, zipfile, csv, hashlib, os
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/excel-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","cleaning":"cleaning/","analysis":"analysis/","resources":"resources/"}
-def route(r):
-    url=urlparse(r.request.url)
-    if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
-    path=url.path
+PAGES={"overview":"","cleaning":"cleaning/","analysis":"analysis/","resources":"resources/","market":"market/"}
+def serve_fixture(r,path):
     if path in ("/","/zh/"):path="/learn"+path
     elif path.startswith(("/excel/","/career-roadmap/")):path="/learn"+path
     if path.endswith("/"):path+="index.html"
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+def route(r):
+    url=urlparse(r.request.url)
+    if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
+    return serve_fixture(r,url.path)
+
+# Native anchor downloads bypass Playwright interception. Test the actual
+# candidate HTML and bytes on an exact local HTTP origin, never production.
+DOWNLOADS=("commercial-excel-practice.xlsx","commercial-excel-reference.xlsx","orders.csv","products.csv","market-excel-practice.xlsx","market-excel-reference.xlsx")
+DOWNLOAD_HTTP={"/excel/":"learn/excel/index.html","/excel/market/":"learn/excel/market/index.html",
+    **{prefix+name:"learn/excel/files/"+name for prefix in ("/learn/excel/files/","/excel/files/") for name in DOWNLOADS}}
+@contextmanager
+def download_server():
+    requests=[]
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            path=urlparse(self.path).path;local=DOWNLOAD_HTTP.get(path)
+            if not local:self.send_error(404);return
+            data=(ROOT/local).read_bytes()
+            kind={".html":"text/html; charset=utf-8",".csv":"text/csv; charset=utf-8",".xlsx":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}[Path(local).suffix]
+            requests.append((path,hashlib.sha256(data).hexdigest()))
+            self.send_response(200);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store");self.end_headers();self.wfile.write(data)
+        def log_message(self,*a):pass
+    server=ThreadingHTTPServer(("127.0.0.1",0),Handler)
+    thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:yield f"http://127.0.0.1:{server.server_port}",requests
+    finally:server.shutdown();server.server_close();thread.join()
+def loopback_route(origin,r):
+    u=urlparse(r.request.url)
+    if u.scheme!="http" or u.netloc!=urlparse(origin).netloc:return r.abort()
+    if u.path in DOWNLOAD_HTTP:return r.continue_()
+    return serve_fixture(r,u.path)
+def verify_downloads(page,local,origin,requests,lang,names,sheets):
+    local.goto(origin+urlparse(page.url).path,wait_until="domcontentloaded")
+    local.wait_for_function("document.documentElement.lang === "+repr(lang))
+    for suffix in names:
+        selector=f'a[download][href$="{suffix}"]'
+        href=page.locator(selector).first.get_attribute("href")
+        assert href in ("/learn/excel/files/"+suffix,"/excel/files/"+suffix)
+        target=local.locator(selector).first
+        assert target.get_attribute("href")==href
+        if not target.is_visible():
+            local.locator("details").filter(has=target).locator("summary").click()
+        before=len(requests)
+        with local.expect_download() as info:target.click()
+        d=info.value
+        assert d.suggested_filename==suffix
+        assert d.url==origin+href,d.url
+        actual=Path(d.path()).read_bytes();expected=(ROOT/"learn/excel/files"/suffix).read_bytes()
+        asha=hashlib.sha256(actual).hexdigest();esha=hashlib.sha256(expected).hexdigest()
+        assert actual==expected,(lang,suffix,d.url,asha,esha)
+        assert (href,esha) in requests[before:]
+        if suffix.endswith(".xlsx"):
+            with zipfile.ZipFile(d.path()) as z:
+                assert "xl/workbook.xml" in z.namelist()
+                assert len([n for n in z.namelist() if n.startswith("xl/worksheets/sheet") and n.endswith(".xml")])==sheets
+        else:
+            with open(d.path(),encoding="utf-8-sig",newline="") as f:assert len(list(csv.reader(f)))==(14 if suffix=="orders.csv" else 3)
+        print(f"Excel download {lang} {suffix}: {len(actual)} bytes SHA256 {asha}",flush=True)
+
 def run():
     pages=list((ROOT/"learn/excel").rglob("index.html"))
-    assert len(pages)==4
+    assert len(pages)==5
     assert all('/learn/excel/course.css' in f.read_text() for f in pages)
-    with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+    with download_server() as (origin,requests),sync_playwright() as p:
+        browser=p.chromium.launch(executable_path=os.getenv("CHROME_PATH","/usr/bin/google-chrome"),args=["--no-sandbox"])
         for lang in ("en","zh-CN"):
             for width in (320,390,430,820,1440,1920):
                 ctx=browser.new_context(viewport={"width":width,"height":900 if width>=820 else 844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce",accept_downloads=True)
                 ctx.route("**/*",route)
                 page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+                dw=browser.new_context(viewport={"width":width,"height":844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce",accept_downloads=True) if width==390 else None
+                if dw:dw.route("**/*",lambda r:loopback_route(origin,r));local=dw.new_page()
                 for name,path in PAGES.items():
                     page.goto(HOST+"/excel/"+path,wait_until="domcontentloaded")
                     page.wait_for_function("document.documentElement.lang === "+repr(lang)+" && document.body.classList.contains('library-enhanced') && getComputedStyle(document.querySelector('.library-sky')).position==='fixed'")
@@ -35,7 +96,7 @@ def run():
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
                     assert page.locator("#library-nav a").count()==3
-                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/excel/","/learn/excel/cleaning/","/learn/excel/analysis/"]
+                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/excel/","/learn/excel/cleaning/","/learn/excel/analysis/","/learn/excel/market/"]
                     assert page.locator("body").get_attribute("data-learn-sky")=="course"
                     sky=page.locator(".library-sky")
                     assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
@@ -66,22 +127,36 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"excel-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":
-                        assert page.locator(".route-card").count()==2
+                        assert page.locator(".route-card").count()==3
+                        assert page.locator('.route-card a[href="/learn/excel/market/"]').count()==1
                         page.locator("details summary").first.click()
                         assert page.locator('details[open] a[download]').is_visible()
                         if width==390:
-                            for suffix in ("commercial-excel-practice.xlsx","commercial-excel-reference.xlsx","orders.csv","products.csv"):
-                                with page.expect_download() as info:
-                                    page.locator(f'a[download][href$="{suffix}"]').first.click()
-                                download=info.value
-                                assert download.suggested_filename==suffix
-                                assert Path(download.path()).read_bytes()==(ROOT/"learn/excel/files"/suffix).read_bytes()
-                                if suffix.endswith(".xlsx"):
-                                    with zipfile.ZipFile(download.path()) as z:
-                                        assert "xl/workbook.xml" in z.namelist()
-                                        assert len([n for n in z.namelist() if n.startswith("xl/worksheets/sheet") and n.endswith(".xml")])==9
-                                else:
-                                    with open(download.path(),encoding="utf-8-sig",newline="") as f:assert len(list(csv.reader(f)))==(14 if suffix=="orders.csv" else 3)
+                            verify_downloads(page,local,origin,requests,lang,DOWNLOADS[:4],9)
+                    if name=="market":
+                        assert page.locator(".market-exercise").count()==5
+                        assert page.locator(".market-exercise details[open]").count()==0
+                        assert page.locator('a[href="https://career.light-year.space/cases/market-entry-project/market-data.csv"]').count()==2
+                        for d in page.locator(".market-exercise details").all():d.locator("summary").click()
+                        assert page.locator(".market-exercise details[open]").count()==5
+                        assert page.locator("#grain tbody tr").inner_text().split()==["720","720","713","7"]
+                        assert page.locator("#guard tbody tr").last.inner_text().split()==["2025","1","0","#N/A"]
+                        assert page.locator("#compare table").nth(0).locator("tbody tr").first.inner_text().split()==["MYS","86.22","102.26","4.36%"]
+                        assert page.locator("#compare table").nth(1).locator("tbody tr").first.inner_text().split()==["MYS","30.66","#N/A"]
+                        assert page.locator("#compare tbody tr").count()==10
+                        assert page.locator("#compare table").nth(1).locator("tbody tr td:last-child").all_text_contents()==["#N/A"]*5
+                        assert page.locator("#stress tbody tr").nth(2).inner_text().split()==["0","1","1","0"]
+                        assert "ISNUMBER" in page.locator("#grain .formula").first.inner_text()
+                        assert "NA()" in page.locator("#guard .formula").inner_text()
+                        assert page.locator(".formula,.table-wrap").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().right<=innerWidth+1 && getComputedStyle(e).overflowX==='auto')")
+                        if width in (390,820,1440):
+                            page.locator("#compare table").first.scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"excel-market-compare-{lang}-{width}.png"),animations="disabled")
+                        ref=page.locator('a[download][href$="market-excel-reference.xlsx"]')
+                        assert not ref.is_visible()
+                        page.locator("details").filter(has=ref).locator("summary").click()
+                        assert ref.is_visible()
+                        if width==390:verify_downloads(page,local,origin,requests,lang,DOWNLOADS[4:],6)
                     if name in ("cleaning","analysis"):
                         assert page.locator(".formula").count()>=3
                         assert page.locator(".formula code").evaluate_all("es=>es.every(e=>getComputedStyle(e).whiteSpace==='pre')")
@@ -160,8 +235,22 @@ def run():
                     page.locator('#library-nav a[data-library-link="courses"]').click()
                     page.wait_for_url("**/#courses")
                     assert page.locator("#open-excel").is_visible()
+                    page.locator("#open-excel").click()
+                    page.wait_for_url("**/excel/")
+                    page.locator('.route-card a[href="/learn/excel/market/"]').click()
+                    page.wait_for_url("**/excel/market/")
+                    page.locator("#learn-bookmark-action").click()
+                    assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")==["/excel/market/"]
+                    page.reload()
+                    assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="true"
+                    page.locator("#learn-bookmark-return").click()
+                    page.wait_for_url("**/#bookmarks")
+                    assert page.locator("#saved-routes a").get_attribute("href")=="/excel/market/"
+                    page.locator("#saved-routes button").click()
+                    assert page.locator("#saved-routes li").count()==0
                 assert not errors,errors
+                if dw:dw.close()
                 ctx.close()
         browser.close()
-    print("48 responsive bilingual page checks; exact four downloads, original nine-sheet workbooks, formulas, tables and graph values, real bookmarks, gateway navigation and fixed visible sky verified.")
+    print("60 responsive bilingual page checks; exact six downloads, original nine-sheet and new six-sheet workbooks, real WDI checks, original formulas, tables and graph values, real bookmarks, gateway navigation and fixed visible sky verified.")
 if __name__=="__main__":run()

@@ -216,18 +216,18 @@ for(const p of ['/jobs/jobs.json','/career-src/jobs.json','/jobs/briefings/priva
 for(const key of ['journal','explore','projects','learn','epoch','universe'])assert.equal(originPath(key,'/jobs/'),null,key);
 console.log('Career job radar, date-only briefing index aliases and blocked private paths passed.');
 
-for(const route of ["/excel/","/excel/cleaning/","/excel/analysis/","/excel/resources/"]){
+for(const route of ["/excel/","/excel/cleaning/","/excel/analysis/","/excel/resources/","/excel/market/"]){
  for(const prefix of ["","/learn"]) for(const alias of [route,route.slice(0,-1),route+"index.html"])
   assert.equal(originPath("learn",prefix+alias),"/learn"+route,prefix+alias);
  assert.equal(visitorUrl("/learn"+route+"index.html#main","https://www.light-year.space/"),"https://learn.light-year.space"+route+"#main");
  for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,route),null);
 }
-for(const path of ["/excel/course.css","/excel/course.js","/excel/folio.css","/excel/folio.js","/excel/files/orders.csv","/excel/files/products.csv","/excel/files/commercial-excel-practice.xlsx","/excel/files/commercial-excel-reference.xlsx"]){
+for(const path of ["/excel/course.css","/excel/course.js","/excel/folio.css","/excel/folio.js","/excel/files/orders.csv","/excel/files/products.csv","/excel/files/commercial-excel-practice.xlsx","/excel/files/commercial-excel-reference.xlsx","/excel/files/market-excel-practice.xlsx","/excel/files/market-excel-reference.xlsx"]){
  assert.equal(originPath("learn",path),"/learn"+path);
  assert.equal(originPath("learn","/learn"+path),"/learn"+path);
  assert.equal(visitorUrl("/learn"+path,"https://www.light-year.space/"),"https://learn.light-year.space"+path);
 }
-for(const path of ["/excel/files/private.csv","/excel/files/private.xlsx","/excel-src/requirements.txt","/excel/files/","/excel-src/orders.csv","/learn/excel/something.txt","/excel/unknown/","/excel/analysis/private.json","/excel/resources/private.xlsx","/excel/folio-private.js","/learn/excel/folio.css.bak","/excel/folio.js/private","/sql/folio.js"]) assert.equal(originPath("learn",path),null);
+for(const path of ["/excel/files/private.csv","/excel/files/private.xlsx","/excel-src/requirements.txt","/excel/files/","/excel-src/orders.csv","/learn/excel/something.txt","/excel/unknown/","/excel/analysis/private.json","/excel/resources/private.xlsx","/excel/market/private.xlsx","/excel/files/market-excel-reference.xlsx.bak","/excel/folio-private.js","/learn/excel/folio.css.bak","/excel/folio.js/private","/sql/folio.js"]) assert.equal(originPath("learn",path),null);
 console.log("Excel independent rooms, exact CSV/XLSX downloads, legacy links and private path denials passed.");
 
 for(const route of ["/career-roadmap/","/career-roadmap/week-1/","/career-roadmap/week-2/","/career-roadmap/week-3/","/career-roadmap/week-4/"]){
@@ -1039,3 +1039,34 @@ try{
   assert.equal(quarterDownloadFetches,12);
 }finally{globalThis.fetch=oldQuarterDownloadFetch;}
 console.log("SQL quarterly exact public downloads, GET/HEAD, aliases, worker scope and private-path denials passed.");
+
+// Excel real WDI lesson: two distinct public offline workbooks, exact bytes.
+const marketExcelMime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+const marketExcelAssets=new Map(["market-excel-practice.xlsx","market-excel-reference.xlsx"].map(name=>{
+  const path="/learn/excel/files/"+name;
+  return [path,readFileSync(new URL(".."+path,import.meta.url))];
+}));
+const marketExcelHtml=readFileSync(new URL("../learn/excel/market/index.html",import.meta.url),"utf8");
+const marketExcelFetch=globalThis.fetch;let marketExcelRequests=0;
+globalThis.fetch=async(target,options)=>{
+  const u=new URL(target),body=marketExcelAssets.get(u.pathname);
+  assert.equal(u.origin,"https://www.light-year.space");assert.ok(body);
+  marketExcelRequests++;return new Response(options.method==="HEAD"?null:body,{status:200,headers:{"content-type":marketExcelMime}});
+};
+try{
+ for(const [path,body] of marketExcelAssets){
+  assert.ok(marketExcelHtml.includes(path));
+  for(const alias of [path,path.slice("/learn".length)]){
+   for(const method of ["GET","HEAD"]){
+    const response=await router.fetch(new Request("https://learn.light-year.space"+alias,{method}));
+    assert.equal(response.status,200);assert.equal(response.headers.get("content-type"),marketExcelMime);
+    if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),body);
+    else assert.equal((await response.arrayBuffer()).byteLength,0);
+   }
+   for(const host of ["journal","projects","explore","universe","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404);
+  }
+ }
+ for(const path of ["/excel/market/private.csv","/excel/files/market-excel-reference.xlsx.bak","/excel-src/market.py","/scripts/build_excel_market_workbooks.py"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(marketExcelRequests,8);
+}finally{globalThis.fetch=marketExcelFetch;}
+console.log("Excel real WDI workbooks: exact GET/HEAD, aliases, MIME, bytes and private/host denials passed.");
