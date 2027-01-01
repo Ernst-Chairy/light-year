@@ -1,5 +1,5 @@
 # Excel for business / 商业分析 Excel
-All CSV records are invented, not company records or personal information. Orders contain an exact duplicate, an unmatched SKU and a cancelled order for explicit reconciliation practice. All money is assumed to be USD; unit cost is fixed for the simplified case and excludes non-product operating expenses.
+The original two ledger CSVs are invented, not company records or personal information. Orders contain an exact duplicate, an unmatched SKU and a cancelled order for explicit reconciliation practice. All money is assumed to be USD; unit cost is fixed for the simplified case and excludes non-product operating expenses.
 Build and independently verify the lessons with `python scripts/build_excel.py` and `python scripts/build_excel.py --check`. The source CSVs are the single truth for public downloads and computed answers. No web uploads or student record storage.
 
 ## Offline workbook pair
@@ -7,3 +7,7 @@ The two generated XLSX files reuse the exact same source CSVs. Practice contains
 
 ## Learning resource guide
 The independent `/learn/excel/resources/` room connects short Chinese videos and illustrated Excel Easy tutorials to four original practice stages, starting with a thirty-minute session. Microsoft Support is retained only as an optional syntax reference. External examples and files are not copied or hosted here. The original workbooks and their calculations are unchanged.
+
+
+## Real market-data lesson
+The independent `/learn/excel/market/` lesson reuses the complete existing public World Bank WDI snapshot at `career/cases/market-entry-project/market-data.csv` (5 economies, 2010–2025, 9 indicators, 720 unique keys, 713 numeric values). Source update 2026-12-16, retrieved 2027-01-01, SHA256 fd455211542c29850a8498a0f00595933cbb11b1e2f403fa71cb9185db89c810. No renewed retrieval or fabricated values. The two offline XLSX files use fixed source rows with COUNTIFS, numeric-observation flags, guarded SUMIFS, real 2021–25 manufacturing CAGR, and separate 2024/2025 port coverage. All five 2025 port values remain #N/A. The practice grids contain no solutions; key references are provided. The reference includes editable formulas, cached independent values, and separate charts. The original workbook pair is untouched. Build and verify with `python scripts/build_excel_market_workbooks.py` / `--check`. Source/guard checks also independently execute in SQLite; XLSX formulas and caches are inspected with openpyxl, not presented as native Excel execution. Save a separate copy for deliberate stress tests; automatic recalc is enabled. No macros, personal records or external data connections.

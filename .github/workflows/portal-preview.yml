@@ -141,6 +141,14 @@ jobs:
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0
             fi
+            # The independent Excel WDI exercise extends the existing room.
+            # Dedicated Excel viewport covers all old and new pages/downloads;
+            # Static verifies both workbook pairs and the entire router.
+            excel_changed="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+            if printf '%s\n' "$excel_changed" | grep -qE '^learn/excel/market/index\.html$' && ! printf '%s\n' "$excel_changed" | grep -qvE '^(ARCHITECTURE\.md|home/learn-reading\.js|infra/subdomain-router(\.test)?\.mjs|learn/(index\.html|zh/index\.html|excel/(index\.html|(cleaning|analysis|resources|market)/index\.html|files/market-excel-(practice|reference)\.xlsx))|excel-src/README\.md|scripts/(build_excel|build_excel_market_workbooks|excel_market_data|test_excel_view|test_learn_layout)\.py|\.github/workflows/(portal-preview|blog-check)\.yml)$'; then
+              MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
+              exit 0
+            fi
             if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css|(non-life|english|japanese|excel)/course\.js|career-roadmap/(roadmap\.js|roadmap\.css|index\.html|week-[1-4]/index\.html))$|home/(learn-reading\.js|learn-sky\.(js|css)|art/library-(night|nebula)\.webp)$|roadmap-src/learning-appendix\.html$|scripts/(test_museum_gateways|test_secondary_gateways|test_career_roadmap_browser|test_roadmap_view|build_career_roadmap|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0
