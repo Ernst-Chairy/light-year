@@ -1,0 +1,96 @@
+/* Only the Chronicle: the existing book and every chapter still belong to the
+   folio. The illustrated night is a fixed stage, never a chapter illustration. */
+html body.blog-page.fusheng-room {
+  background:#0b172d;
+  color:#e8e8e7;
+}
+html body.blog-page.fusheng-room::before {background:none}
+body.fusheng-room .folio-atmosphere {
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:#0b172d;
+}
+body.fusheng-room .folio-atmosphere picture,
+body.fusheng-room .folio-night-art,
+body.fusheng-room .folio-moving-light,
+body.fusheng-room .folio-reading-veil {
+  position:absolute;inset:0;width:100%;height:100%;
+}
+body.fusheng-room .folio-night-art {
+  display:block;object-fit:cover;object-position:50% 50%;
+}
+body.fusheng-room .folio-reading-veil {
+  /* An elliptical ink wash follows the reading column, not a rectangular panel. */
+  background:radial-gradient(ellipse at 45% 48%,#07142c72 0%,#08162d50 43%,#08162d12 75%,transparent 100%),
+    linear-gradient(180deg,#07142d12,#05132b13 45%,#07142e45);
+}
+body.fusheng-room:has(.journal-article) .folio-reading-veil {
+  background:radial-gradient(ellipse at 52% 57%,#07152dd9 0%,#07152dbd 32%,#08162f80 49%,#08162f23 76%,transparent 100%);
+}
+body.fusheng-room .blog-footer {
+  background:transparent;
+}
+body.fusheng-room .blog-header .journal-tools #folio-motion {
+  display:inline-flex;align-items:center;justify-content:center;min-width:32px;
+  width:32px;height:40px;border:0;background:transparent;color:#e4c8a2;padding:0;
+}
+body.fusheng-room #folio-motion svg {
+  width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+body.fusheng-room #folio-motion:focus-visible {
+  outline:2px solid #e6c9a1;outline-offset:2px;border-radius:2px;
+}
+body.fusheng-room #folio-motion:hover {color:#f4e0c5}
+body.fusheng-room .chronicle-frontispiece :is(h1,.lead),
+body.fusheng-room .volume-shelf :is(h2,strong),
+body.fusheng-room .journal-article .article-hero h1,
+body.fusheng-room .journal-card :is(h2,.excerpt) {
+  text-shadow:0 1px 6px #061127c9;
+}
+body.fusheng-room .journal-article .article-body {
+  text-shadow:0 1px 3px #061127b0;
+}
+html body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .chronicle-frontispiece h1:lang(en) {
+  font:700 clamp(3.35rem,6.8vw,4.9rem)/1.05 "Light Year Navigation Tangerine",Georgia,serif;
+  letter-spacing:.004em;
+}
+html body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .chronicle-frontispiece h1:lang(zh) {
+  color:#efdcc2;
+}
+body.fusheng-room .folio-ink-title:lang(zh) {
+  font-family:"Light Year Navigation Brush","KaiTi",serif;
+  font-size:1.27em;font-weight:400;letter-spacing:.06em;
+}
+body.fusheng-room .journal-article .literary-prefix {
+  color:#e0c2a0;
+}
+html body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"]) .journal-article .literary-prefix:lang(en) {
+  font-family:"Light Year Navigation Tangerine",Georgia,serif;
+  font-size:.72em;line-height:1.08;letter-spacing:.01em;
+}
+body.fusheng-room .journal-card:not([hidden]):hover .journal-picture img,
+body.fusheng-room .journal-card:not([hidden]):focus-within .journal-picture img {
+  box-shadow:0 9px 24px #09172c80,0 0 22px #debb7d30;
+}
+@media(orientation:portrait){
+  body.fusheng-room .folio-night-art {object-position:68% 50%}
+  body.fusheng-room .folio-reading-veil {background:linear-gradient(90deg,#08152e6e,#08152e65 70%,#08152e42),linear-gradient(0deg,#07142c25,transparent 55%)}
+  body.fusheng-room:has(.journal-article) .folio-reading-veil {background:linear-gradient(90deg,#07152db0,#07152dc4 50%,#07152d9c)}
+}
+@media(max-width:760px){
+  body.fusheng-room .blog-header .journal-tools #folio-motion {min-width:28px;width:28px}
+  html body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .chronicle-frontispiece h1:lang(en){font-size:clamp(2.2rem,9.6vw,3.1rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.fusheng-room .folio-atmosphere * {animation:none!important;transition:none!important}
+}
+
+/* Utility controls remain readable over the moon without boxing the reader. */
+html body.blog-page.fusheng-room .reading-tools {text-shadow:0 1px 5px #020c20,0 0 9px #06172e}
+html body.blog-page.fusheng-room .reading-sidebar .reading-size button {
+  text-shadow:0 1px 6px #06142d;background:#0a172c40;
+}
+html body.blog-page.fusheng-room .reading-sidebar .reading-size button[aria-pressed=true] {background:#15243db8}
+html body.blog-page.fusheng-room .journal-listing :is(.search-combined,.filter-grid select) {background:#0b1a3263;border-color:#a2abc53d}
+html body.blog-page.fusheng-room .journal-listing .search-combined select {background:#10243f9c}
+html body.blog-page.fusheng-room .journal-listing .filter-panel :is(.search-field,.sort-field) label {color:#cbd4df}

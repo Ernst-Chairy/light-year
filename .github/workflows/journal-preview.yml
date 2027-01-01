@@ -10,6 +10,9 @@ on:
       - blog/observations-room.css
       - blog/fusheng.css
       - blog/fusheng-series.css
+      - blog/fusheng-atmosphere.css
+      - blog/fusheng-atmosphere.js
+      - blog/media/fusheng-long-night-*.webp
       - blog/fusheng/index.html
       - scripts/test_fusheng_view.py
       - blog/observations/index.html
