@@ -673,9 +673,83 @@ def check_matchday(browser):
                 assert page.evaluate("window.MATCHDAY_DATA.matches.every(m=>[m.home_id,m.away_id].every(id=>/[\\u3400-\\u9fff]/.test(window.MATCHDAY_CLUB_NAMES_ZH[id]||'')))")
                 assert page.locator('h1').is_visible()
                 assert page.locator("#language").is_visible()
+                assert page.evaluate("getComputedStyle(document.querySelector('.scene'),'::before').animationName")=='none'
+                art=page.evaluate("getComputedStyle(document.querySelector('.scene'),'::before').backgroundImage")
+                expected_art={'':'home-dual-lights.webp','calendar/':'calendar-lights.webp','season/':'season.webp','archive/':'archive-memory.webp','city/':'city.webp','united/':'united.webp'}[room]
+                assert expected_art in art,(room,art)
+                if room in ('city/','united/'):
+                    club='manchester-city' if room=='city/' else 'manchester-united'
+                    # Recalculate coverage from the raw fixture and overlay, independently
+                    # of the UI's aggregate functions; null and reported zero differ.
+                    expected_record=page.evaluate("""id=>{
+                        const m=window.MATCHDAY_DATA.matches.filter(m=>m.status==='finished'&&m.score?.ft&&(m.home_id===id||m.away_id===id));
+                        const overlay=window.MATCHDAY_OVERLAY.matches,side=x=>x.home_id===id?'home':'away';
+                        const own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k);
+                        const val=(x,k)=>{const o=overlay[x.id]||{},v=own(o.statistics,k)?o.statistics[k]:x.statistics?.[k];return Array.isArray(v)?v[side(x)==='home'?0:1]:v?.[side(x)]};
+                        const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+                        const lineup=m.filter(x=>{const o=overlay[x.id]||{},v=own(o.lineups,side(x))?o.lineups[side(x)]:x.lineups?.[side(x)];return Array.isArray(v)&&v.length===11}).length;
+                        const stats=m.filter(x=>[...new Set([...Object.keys(x.statistics||{}),...Object.keys(overlay[x.id]?.statistics||{})])].some(k=>valid(val(x,k)))).length;
+                        const values=m.map(x=>val(x,'shots')).filter(valid);
+                        const recent=m.slice().sort((a,b)=>(a.kickoff_utc||a.date).localeCompare(b.kickoff_utc||b.date)||a.id.localeCompare(b.id)).slice(-5).map(x=>x.id);
+                        return {n:m.length,lineup,stats,shots:values.length,mean:values.length?(values.reduce((a,b)=>a+b,0)/values.length).toFixed(1):'—',recent};
+                    }""",club)
+                    assert page.locator('.form-game').evaluate_all("els=>els.map(e=>e.dataset.match)")==expected_record['recent']
+                    crest=page.evaluate("id=>Boolean(window.MATCHDAY_CRESTS?.[id]||window.MATCHDAY_OVERLAY.crests?.[id]||window.MATCHDAY_DATA.crests?.[id])",club)
+                    if crest:
+                        badge=page.locator('.club-cover h1 img[data-crest]')
+                        assert badge.count()==1 and badge.get_attribute('referrerpolicy')=='no-referrer'
+                    assert page.locator('.club-cover h1 .badge-fallback').count()==1
+                    assert page.locator('[data-coverage="lineup"] strong').inner_text().split()[0]==str(expected_record['lineup'])
+                    assert page.locator('[data-coverage="statistics"] strong').inner_text().split()[0]==str(expected_record['stats'])
+                    assert page.locator('[data-stat="shots"] [data-sample]').get_attribute('data-sample')==str(expected_record['shots'])
+                    assert page.locator('[data-stat="shots"] [data-mean]').get_attribute('data-mean')==expected_record['mean']
+                    if expected_record['shots']:
+                        page.locator('[data-stat="shots"] a').click()
+                        page.wait_for_url('**/archive/?*metric%3Ashots*')
+                        assert page.locator('#archiveClub').input_value()==club
+                        assert page.locator('#archiveEvidence').input_value()=='metric:shots'
+                        assert page.locator('#archiveResults [data-match]').count()==expected_record['shots']
+            # Published zero is not missing; the official fixture has two actual
+            # XIs. Remove one side only in this isolated browser to test defensive
+            # rendering of legitimately incomplete records, not a published claim.
+            page.goto(root+'archive/?match=premier-league-manchester-united-sunderland',wait_until='domcontentloaded')
+            assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=='0'
+            assert page.locator('.lineup-side[data-side="home"] li').count()==11
+            assert page.locator('.lineup-side[data-side="away"] li').count()==11
+            assert page.locator('.lineup-side .field-ref').count()>=2
+            assert page.locator('[data-metric="shots_on_target"] .field-ref').count()>0
+            page.evaluate("""()=>{const m=window.MATCHDAY_OVERLAY.matches['premier-league-manchester-united-sunderland'];m.lineups.away=null;renderMatch()}""")
+            assert page.locator('.lineup-side[data-side="home"] li').count()==11
+            assert page.locator('.lineup-side[data-side="away"] li').count()==0
+            assert page.locator('.pitch').count()==0
+            # Use genuine published formations if present in this edition.
+            formation_match=page.evaluate("()=>Object.entries(window.MATCHDAY_OVERLAY.matches).find(([id,m])=>Object.values(m.formation||{}).some(Boolean))?.[0]||null")
+            if formation_match:
+                page.goto(root+'archive/?match='+formation_match,wait_until='domcontentloaded')
+                assert page.locator('.lineup-formation strong').first.inner_text()!='—'
+                assert page.locator('.lineup-formation .field-ref').count()>=1
+                assert page.locator('.pitch').count()==0
             assert not errors,errors
             page.close()
-    print("Matchday native homepage, calendar, season, archive and team rooms via Explore in six responsive views.",flush=True)
+    # Actual CSS-painted motion, separate from canvas lights, and pause state.
+    for width,room in ((1440,''),(390,'calendar/'),(1440,'season/'),(390,'archive/'),(1440,'city/'),(390,'united/')):
+        page=browser.new_page(viewport={'width':width,'height':844},reduced_motion='no-preference')
+        page.route('**/*',serve);page.goto('https://explore.light-year.space/matchday/'+room,wait_until='domcontentloaded')
+        painted=page.add_style_tag(content='#sky,main,.masthead{visibility:hidden!important}')
+        first=page.evaluate("getComputedStyle(document.querySelector('.scene'),'::before').transform")
+        pixels=page.screenshot()
+        page.wait_for_timeout(700)
+        assert page.evaluate("getComputedStyle(document.querySelector('.scene'),'::before').transform")!=first,(room,'painted artwork motion')
+        assert page.screenshot()!=pixels,(room,'actual painted pixels must visibly change')
+        painted.evaluate('e=>e.remove()')
+        page.locator('#motion').click()
+        page.wait_for_function("""()=>document.body.classList.contains('paused')&&document.getAnimations().some(a=>a.animationName==='stadium-camera'&&a.playState==='paused'&&!a.pending)""")
+        page.evaluate("""async()=>{await Promise.all(document.getAnimations().filter(a=>a.animationName==='stadium-camera').map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}""")
+        snapshot=page.evaluate("()=>[getComputedStyle(document.querySelector('.scene'),'::before').transform,document.getAnimations().find(a=>a.animationName==='stadium-camera').currentTime]")
+        page.wait_for_timeout(350)
+        assert page.evaluate("()=>[getComputedStyle(document.querySelector('.scene'),'::before').transform,document.getAnimations().find(a=>a.animationName==='stadium-camera').currentTime]")==snapshot
+        page.close()
+    print("Matchday native six rooms in six responsive views, actual sample arithmetic and drill-down, partial lineups, source links, zero vs missing, and six independent painted-motion pause checks passed.",flush=True)
 
 
 if __name__ == "__main__":

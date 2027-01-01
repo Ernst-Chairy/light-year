@@ -802,7 +802,7 @@ try{
 console.log("Career cases/evidence versioned public CSS/controller: actual Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
 
 // Matchday exposes only the reviewed edition routes, illustration and factual data.
-for (const path of ['/matchday/','/matchday/index.html','/matchday/zh/','/matchday/zh/index.html','/matchday/stadium.webp','/matchday/fixtures.json','/matchday/match-details.json','/matchday/style.css','/matchday/app.js','/matchday/records.js','/matchday/calendar.svg','/matchday/season.svg','/matchday/archive.svg','/matchday/calendar.webp','/matchday/season.webp','/matchday/archive.webp','/matchday/club-names.zh-CN.js']) {
+for (const path of ['/matchday/','/matchday/index.html','/matchday/zh/','/matchday/zh/index.html','/matchday/stadium.webp','/matchday/city.webp','/matchday/united.webp','/matchday/fixtures.json','/matchday/match-details.json','/matchday/style.css','/matchday/app.js','/matchday/records.js','/matchday/calendar.svg','/matchday/season.svg','/matchday/archive.svg','/matchday/calendar.webp','/matchday/calendar-lights.webp','/matchday/season.webp','/matchday/archive.webp','/matchday/archive-memory.webp','/matchday/home-dual-lights.webp','/matchday/type/matchday-title-brush.woff','/matchday/type/ZhiMangXing-OFL.txt','/matchday/type/NOTICE.txt','/matchday/club-names.zh-CN.js']) {
   assert.equal(originPath('explore',path),path);
   for (const other of ['journal','projects','universe','epoch','career','learn']) assert.equal(originPath(other,path),null);
 }

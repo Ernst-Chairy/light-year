@@ -20,6 +20,46 @@ def main():
     matches=data["matches"]; ids=[m["id"] for m in matches]
     assert len(ids)==len(set(ids)) and all(m["home_id"]!=m["away_id"] for m in matches)
     assert all(m.get("source_ids") and set(m["source_ids"]).issubset(data["sources"]) for m in matches)
+    # The separately researched factual overlay is deliberately partial. Verify
+    # provenance and internal arithmetic, not completeness of unknown fields.
+    fixture_by_id={m["id"]:m for m in matches}
+    for match_id, detail in overlay["matches"].items():
+        match=fixture_by_id[match_id]
+        assert match["status"]=="finished", (match_id,"details for unplayed fixture")
+        assert detail.get("date",match["date"])==match["date"], (match_id,"date mismatch")
+        assert detail.get("full_time",match["score"]["ft"])==match["score"]["ft"], (match_id,"score mismatch")
+        for side, lineup in (detail.get("lineups") or {}).items():
+            if lineup is not None:
+                names=[p.get("name") if isinstance(p,dict) else p for p in lineup]
+                assert len(names)==len(set(names))==11 and all(names), (match_id,side,"invalid starting XI")
+        for metric, values in (detail.get("statistics") or {}).items():
+            if values is not None:
+                assert isinstance(values,list) and len(values)==2 and all(v is None or isinstance(v,(int,float)) and v>=0 for v in values), (match_id,metric,"invalid paired statistics")
+        stats=detail.get("statistics") or {}
+        if all(isinstance(stats.get(k),list) and all(isinstance(v,(int,float)) for v in stats[k]) for k in ("shots","shots_on_target")):
+            assert all(total>=target for total,target in zip(stats["shots"],stats["shots_on_target"])), (match_id,"shot total below on target")
+        if isinstance(stats.get("possession"),list) and all(isinstance(v,(int,float)) for v in stats["possession"]):
+            assert abs(sum(stats["possession"])-100)<=1, (match_id,"possession sum")
+        if detail.get("half_time") is not None:
+            assert len(detail["half_time"])==2 and all(0<=h<=f for h,f in zip(detail["half_time"],match["score"]["ft"])), (match_id,"invalid half-time")
+            assert detail.get("half_time_method","derived") in ("reported","derived"), (match_id,"half-time provenance")
+        events=detail.get("events") or []
+        if events and all(event.get("side") in ("home","away") for event in events):
+            assert [sum(event["side"]==side for event in events) for side in ("home","away")]==match["score"]["ft"], (match_id,"goal count mismatch")
+        for key in ("report","stats_source","lineups_source","formation_source","events_source","half_time_source"):
+            source=detail.get(key)
+            if isinstance(source,str):assert urlsplit(source).scheme=="https" and urlsplit(source).hostname, (match_id,key,"invalid source")
+        for key in ("stat_sources","statistics_sources"):
+            for source in (detail.get(key) or {}).values():
+                if isinstance(source,str):assert urlsplit(source).scheme=="https" and urlsplit(source).hostname, (match_id,key,"invalid field source")
+    # Remote fan/editorial crest references are limited to exact known club IDs
+    # and the documented logo image provider; do not copy marks into the repo.
+    fixture_clubs={m["home_id"] for m in matches}|{m["away_id"] for m in matches}
+    for club, crest in (overlay.get("crests") or {}).items():
+        assert club in fixture_clubs, (club,"unknown crest club")
+        image=urlsplit(crest["image_url"]); source=urlsplit(crest["source_url"])
+        assert image.scheme==source.scheme=="https" and image.hostname=="assets.football-logos.cc" and source.hostname=="football-logos.cc", (club,"unexpected crest source")
+        assert not image.username and not image.password and not source.username and not source.password, (club,"unexpected credential")
     js=f"window.MATCHDAY_DATA={compact(data)};\nwindow.MATCHDAY_OVERLAY={compact(overlay)};\n"
     # Chinese display names are separate localization, not a change to source facts.
     translation=(ROOT/"club-names.zh-CN.js").read_text(encoding="utf-8").strip()
