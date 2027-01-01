@@ -433,6 +433,11 @@
       "pathway": "training-conditional",
       "evidence_sha256": "f37f31ca69408ad80a41252934a3419c367dfae5ceb4d8ee21db68f85798d9c1",
       "decision_zh": "上海培养0—6个月；试用考核通过后拟协助德国工作签证并长期在欧洲任职。严格归国内培养后有条件外派，非保证签证、国别、驻地、岗位方向或长期聘用；无日本定向。"
+    },
+    "xpeng-insurance-expansion-business-trainee-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "9135b8ea5cc644f5bbcbc72b4bc9bfc133d82e5bf062db9c9faa780c909816b5",
+      "decision_zh": "广州全职校招，职责明确国内保险业务及东南亚、中东、欧洲海外保险市场进入研究和跨部门项目协同；未披露境外工作地、工作签证、派驻或出差安排，不视作外派保证。"
     }
   }
 }
