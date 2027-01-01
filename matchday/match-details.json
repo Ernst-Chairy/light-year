@@ -4888,6 +4888,945 @@
       "stats_note": "The subsequent United–Everton official report explicitly records United’s 33 attempts in the preceding Ipswich game. Ipswich attempts and other technical figures were not verified; no paired sample manufactured. Own goal credited to benefiting United. Half-time derived.",
       "stats_note_zh": "随后曼联客战埃弗顿的官方报告明确回顾上一场伊普斯维奇比赛曼联总射门33次；伊普斯维奇总射门和其他技术指标未核实，不构造双边统计样本。乌龙球记入受益方曼联，半场据进球计算。",
       "other_sources": []
+    },
+    "friendly-rosenborg-manchester-united-2026-07-24": {
+      "date": "2026-07-24",
+      "full_time": [
+        0,
+        5
+      ],
+      "half_time": [
+        0,
+        1
+      ],
+      "half_time_method": "reported",
+      "half_time_source": "https://www.rbk.no/resultater/kamp?id=3251357",
+      "report": "https://www.rbk.no/resultater/kamp?id=3251357",
+      "lineups": {
+        "home": [
+          "Wahlstedt",
+          "Mortensen",
+          "Volden",
+          "Nemcík",
+          "Pereira",
+          "Bomholt",
+          "Selnæs",
+          "Fossum",
+          "Reitan-Sunde",
+          "Chiakha",
+          "Sahsah"
+        ],
+        "away": null
+      },
+      "lineups_source": "https://www.rbk.no/resultater/kamp?id=3251357",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 30,
+          "side": "away",
+          "description": "Shea Lacey · Goal",
+          "zh": "莱西 · 进球"
+        },
+        {
+          "minute": 55,
+          "side": "away",
+          "description": "Joshua Zirkzee · Goal",
+          "zh": "齐尔克泽 · 进球"
+        },
+        {
+          "minute": 62,
+          "side": "away",
+          "description": "Jacob Devaney · Goal",
+          "zh": "德瓦尼 · 进球"
+        },
+        {
+          "minute": 71,
+          "side": "away",
+          "description": "Harry Amass · Goal",
+          "zh": "阿马斯 · 进球"
+        },
+        {
+          "minute": 83,
+          "side": "away",
+          "description": "Ethan Williams · Goal",
+          "zh": "伊桑·威廉姆斯 · 进球"
+        }
+      ],
+      "events_source": "https://www.rbk.no/resultater/kamp?id=3251357",
+      "stats_note": "Rosenborg’s match centre records its own eleven, all five goals and half-time. United’s complete starting eleven and full-time technical figures remain unverified; no squad reconstructed from substitutions.",
+      "stats_note_zh": "罗森博格官方比赛中心记录本队首发、五个进球和半场比分。曼联完整首发与全场技术统计尚未核实，不根据换人名单反推。",
+      "other_sources": []
+    },
+    "friendly-manchester-united-atletico-madrid-2026-08-01": {
+      "date": "2026-08-01",
+      "full_time": [
+        2,
+        1
+      ],
+      "half_time": [
+        0,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/under-21s-team/manchester-united-v-atletico-de-madrid-friendly-20260801",
+      "report": "https://www.manutd.com/en/matches/under-21s-team/manchester-united-v-atletico-de-madrid-friendly-20260801",
+      "lineups": {
+        "home": [
+          "Heaton",
+          "Yoro",
+          "Maguire",
+          "Heaven",
+          "Shaw",
+          "Santos",
+          "Mount",
+          "Amad",
+          "Lacey",
+          "Dorgu",
+          "Mbeumo"
+        ],
+        "away": [
+          "Oblak",
+          "Dominguez",
+          "Le Normand",
+          "Hancko",
+          "Ruggeri",
+          "Koke",
+          "Vargas",
+          "Castillo",
+          "Ortiz",
+          "Carlos Martin",
+          "Lookman"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/under-21s-team/manchester-united-v-atletico-de-madrid-friendly-20260801",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 5,
+          "side": "away",
+          "description": "Arnau Ortiz · Goal",
+          "zh": "奥尔蒂斯 · 进球"
+        },
+        {
+          "minute": 53,
+          "side": "home",
+          "description": "Bryan Mbeumo · Penalty goal",
+          "zh": "姆伯莫 · 点球"
+        },
+        {
+          "minute": 74,
+          "side": "home",
+          "description": "Bryan Mbeumo · Goal",
+          "zh": "姆伯莫 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/under-21s-team/manchester-united-v-atletico-de-madrid-friendly-20260801",
+      "stats_note": "Official first-team match report appears under a legacy U21 URL; the first-team fixture is independently confirmed by both clubs. Mbeumo’s second goal is 74′ on the scoreboard versus 75′ in prose; retain the scoreboard. Half-time derived; full-time technical figures unverified.",
+      "stats_note_zh": "曼联一线队官方报告的索引路径含旧U21标签，双方俱乐部均另行确认一线队赛程。姆伯莫第二球结构化记分74分钟、正文75分钟，采用前者。半场据进球计算，技术指标未核实。",
+      "other_sources": [
+        "https://www.manutd.com/en/matches/mens-team/manchester-united-v-atletico-de-madrid-friendly-20260801",
+        "https://en.atleticodemadrid.com/noticias/atleti-to-face-manchester-united-in-the-2026-27-pre-season"
+      ]
+    },
+    "friendly-manchester-city-inter-milan-2026-08-01": {
+      "date": "2026-08-01",
+      "full_time": [
+        1,
+        1
+      ],
+      "half_time": [
+        1,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/news/mens/inter-hong-kong-asia-tour-match-report-63921168",
+      "report": "https://www.mancity.com/news/mens/inter-hong-kong-asia-tour-match-report-63921168",
+      "lineups": {
+        "home": [
+          "Donnarumma",
+          "Lewis",
+          "Khusanov",
+          "Gvardiol",
+          "Mfuni",
+          "Kovacic",
+          "Reijnders",
+          "Semenyo",
+          "Foden",
+          "Savinho",
+          "Mubama"
+        ],
+        "away": [
+          "Martinez",
+          "Pavard",
+          "Augusto",
+          "Bisseck",
+          "Dimarco",
+          "Stankovic",
+          "Diouf",
+          "Mkhitaryan",
+          "Barella",
+          "Iddrissou",
+          "Esposito"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/inter-hong-kong-asia-tour-match-report-63921168",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 14,
+          "side": "home",
+          "description": "Divin Mubama · Goal",
+          "zh": "穆巴马 · 进球"
+        },
+        {
+          "minute": 20,
+          "side": "away",
+          "description": "Benjamin Pavard · Goal",
+          "zh": "帕瓦尔 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/news/mens/inter-hong-kong-asia-tour-match-report-63921168",
+      "stats_note": "Official report confirms both XIs, 1–1 regulation score and 1–3 shootout. Shootout kicks are not goal events. No verified full-time technical figures. Half-time derived.",
+      "stats_note_zh": "官方报告确认双方首发、常规时间1–1、点球大战1–3。点球大战不计比赛进球。全场技术指标未核实，半场据进球计算。",
+      "other_sources": []
+    },
+    "friendly-k-league-all-stars-manchester-city-2026-08-05": {
+      "date": "2026-08-05",
+      "full_time": [
+        1,
+        3
+      ],
+      "half_time": [
+        1,
+        3
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/asia-tour-2026/k-league-all-stars-v-man-city-5-aug-2026?page=Commentary",
+      "report": "https://www.mancity.com/news/mens/k-league-all-stars-seoul-match-report-63921520",
+      "lineups": {
+        "home": [
+          "Song Bum Keun",
+          "Kim Moon Hwan",
+          "Yazan",
+          "Eo Jeong Won",
+          "Lee Ki Hyeok",
+          "Kim Dae Won",
+          "Kim Bong Soo",
+          "Mateus",
+          "Park Tae Jun",
+          "Yago",
+          "Lee Dong Gyeong"
+        ],
+        "away": [
+          "Donnarumma",
+          "Khusanov",
+          "Dias",
+          "Gvardiol",
+          "Ait-Nouri",
+          "Lewis",
+          "Kovacic",
+          "Reijnders",
+          "Semenyo",
+          "Foden",
+          "Mubama"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/k-league-all-stars-seoul-match-report-63921520",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": [
+          1,
+          13
+        ],
+        "corners": [
+          2,
+          3
+        ],
+        "possession": [
+          48,
+          52
+        ]
+      },
+      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/asia-tour-2026/k-league-all-stars-v-man-city-5-aug-2026?page=Commentary",
+      "statistics_sources": {
+        "shots_on_target": "https://www.mancity.com/matchday/fixtures/mens/2026/asia-tour-2026/k-league-all-stars-v-man-city-5-aug-2026?page=Commentary",
+        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/asia-tour-2026/k-league-all-stars-v-man-city-5-aug-2026?page=Commentary",
+        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/asia-tour-2026/k-league-all-stars-v-man-city-5-aug-2026?page=Commentary"
+      },
+      "events": [
+        {
+          "minute": 9,
+          "side": "away",
+          "description": "Rayan Ait-Nouri · Goal",
+          "zh": "艾特-努里 · 进球"
+        },
+        {
+          "minute": 12,
+          "side": "home",
+          "description": "Kim Dae-Won · Goal",
+          "zh": "金大元 · 进球"
+        },
+        {
+          "minute": 20,
+          "side": "away",
+          "description": "Tijjani Reijnders · Goal",
+          "zh": "赖因德斯 · 进球"
+        },
+        {
+          "minute": 23,
+          "side": "away",
+          "description": "Divin Mubama · Goal",
+          "zh": "穆巴马 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/asia-tour-2026/k-league-all-stars-v-man-city-5-aug-2026?page=Commentary",
+      "stats_note": "Match centre records Ait-Nouri at 9′ (prose says eight minutes in), 1–13 on target, 2–3 corners and 48–52 possession. Blocked-shot category unverified; total attempts unknown. Half-time derived.",
+      "stats_note_zh": "比赛中心记载艾特-努里第9分钟（正文称开赛8分钟），射正1–13、角球2–3、控球48–52。封堵射门未核实，总射门留空。半场据进球计算。",
+      "other_sources": []
+    },
+    "friendly-manchester-united-paris-saint-germain-2026-08-08": {
+      "date": "2026-08-08",
+      "full_time": [
+        1,
+        1
+      ],
+      "half_time": [
+        1,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/under-21s-team/paris-saint-germain-v-manchester-united-friendly-20260808",
+      "report": "https://www.manutd.com/en/matches/under-21s-team/paris-saint-germain-v-manchester-united-friendly-20260808",
+      "lineups": {
+        "home": [
+          "Heaton",
+          "Mazraoui",
+          "Maguire",
+          "Heaven",
+          "Shaw",
+          "Santos",
+          "Mount",
+          "Amad",
+          "Lacey",
+          "Dorgu",
+          "Mbeumo"
+        ],
+        "away": [
+          "Safonov",
+          "Boly",
+          "Pacho",
+          "Zabarnyi",
+          "Koukaba",
+          "Mayulu",
+          "Beraldo",
+          "Fernandez",
+          "Mbaye",
+          "Ayari",
+          "Kvaratskhelia"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/under-21s-team/paris-saint-germain-v-manchester-united-friendly-20260808",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 2,
+          "side": "away",
+          "description": "Ibrahim Mbaye · Goal",
+          "zh": "姆巴耶 · 进球"
+        },
+        {
+          "minute": 32,
+          "side": "home",
+          "description": "Bryan Mbeumo · Goal",
+          "zh": "姆伯莫 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/under-21s-team/paris-saint-germain-v-manchester-united-friendly-20260808",
+      "stats_note": "Neutral first-team match: source lists PSG first, but fixture stores United first; sides mapped explicitly. The official scoreboard shows Mbeumo 32′ versus prose 34′. Legacy U21 URL category differs from confirmed first-team fixture. Half-time derived; technical figures unverified.",
+      "stats_note_zh": "中立场一线队比赛：官方来源巴黎列前，本站赛程曼联列前，已明确对应双方。姆伯莫结构化记分32分钟、正文34分钟，采用前者。来源旧U21路径与实际一线队赛事分类不同。半场据进球计算，技术指标未核实。",
+      "other_sources": [
+        "https://www.manutd.com/en/matches/mens-team/paris-saint-germain-v-manchester-united-friendly-20260808?tab=pre-match",
+        "https://www.manutd.com/en/news/report-manchester-united-1-psg-1-aug-2026"
+      ]
+    },
+    "friendly-manchester-city-atletico-madrid-2026-08-09": {
+      "date": "2026-08-09",
+      "full_time": [
+        3,
+        1
+      ],
+      "half_time": [
+        0,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://es.mancity.com/news/mens/cronica-city-3-1-atletico-madrid-asia-tour-2026-63921866",
+      "report": "https://www.mancity.com/news/mens/atletico-madrid-asia-tour-2026-report-63921855",
+      "lineups": {
+        "home": [
+          "Donnarumma",
+          "Nunes",
+          "Reis",
+          "Dias",
+          "Gvardiol",
+          "Reijnders",
+          "Kovacic",
+          "Savinho",
+          "Foden",
+          "Semenyo",
+          "Marmoush"
+        ],
+        "away": [
+          "Oblak",
+          "Dominguez",
+          "Martinez",
+          "Le Normand",
+          "Hancko",
+          "Koke",
+          "Mendoza",
+          "Vargas",
+          "Hjulmand",
+          "Martin",
+          "Lookman"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/atletico-madrid-asia-tour-2026-report-63921855",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 43,
+          "side": "away",
+          "description": "Jorge Domínguez · Goal",
+          "zh": "豪尔赫·多明格斯 · 进球"
+        },
+        {
+          "minute": 57,
+          "side": "home",
+          "description": "Omar Marmoush · Goal",
+          "zh": "马尔穆什 · 进球"
+        },
+        {
+          "minute": 59,
+          "side": "home",
+          "description": "Omar Marmoush · Goal",
+          "zh": "马尔穆什 · 进球"
+        },
+        {
+          "minute": 90,
+          "side": "home",
+          "description": "Rayan Ait-Nouri · Goal",
+          "zh": "艾特-努里 · 进球"
+        }
+      ],
+      "events_source": "https://es.mancity.com/news/mens/cronica-city-3-1-atletico-madrid-asia-tour-2026-63921866",
+      "stats_note": "Official Spanish match report confirms both Marmoush goals, omitted from the English scoreboard display. Full-time technical figures unverified; half-time derived.",
+      "stats_note_zh": "曼城西语官方报道确认英文记分显示漏掉的马尔穆什两球。全场技术指标未核实，半场据进球计算。",
+      "other_sources": [
+        "https://beta.mancity.com/news/mens/atletico-madrid-asia-tour-2026-report-63921855"
+      ]
+    },
+    "friendly-manchester-united-leeds-united-2026-08-12": {
+      "date": "2026-08-12",
+      "full_time": [
+        1,
+        1
+      ],
+      "half_time": [
+        1,
+        1
+      ],
+      "half_time_method": "reported",
+      "half_time_source": "https://www.leedsunited.com/en/matches/mens/manchester-united-fc-v-leeds-united-fc-club-friendlies-20260812",
+      "report": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live",
+      "lineups": {
+        "home": null,
+        "away": [
+          "Trafford",
+          "Muharemovic",
+          "Bijol",
+          "Bornauw",
+          "Bogle",
+          "Longstaff",
+          "Tanaka",
+          "Chadwick",
+          "James",
+          "Aaronson",
+          "Nmecha"
+        ]
+      },
+      "lineups_source": "https://www.leedsunited.com/en/matches/mens/manchester-united-fc-v-leeds-united-fc-club-friendlies-20260812",
+      "formation": {
+        "home": null,
+        "away": "3-4-2-1"
+      },
+      "formation_source": "https://www.leedsunited.com/en/matches/mens/manchester-united-fc-v-leeds-united-fc-club-friendlies-20260812",
+      "statistics": {
+        "shots": [
+          15,
+          13
+        ],
+        "shots_on_target": [
+          4,
+          5
+        ],
+        "corners": [
+          8,
+          0
+        ],
+        "possession": [
+          59,
+          41
+        ]
+      },
+      "stats_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live",
+      "statistics_sources": {
+        "shots": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live",
+        "shots_on_target": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live",
+        "corners": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live",
+        "possession": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live"
+      },
+      "events": [
+        {
+          "minute": 16,
+          "side": "home",
+          "description": "Joshua Zirkzee · Goal",
+          "zh": "齐尔克泽 · 进球"
+        },
+        {
+          "minute": 29,
+          "side": "away",
+          "description": "Brenden Aaronson · Goal",
+          "zh": "阿伦森 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-leeds-united-fc-friendly-20260812?tab=live",
+      "stats_note": "United’s live report records on-target 4–5, off-target 6–4 and blocked 5–4, giving attempts 15–13, corners 8–0 and possession 59–41. Leeds structured centre explicitly lists its eleven and formation; prose XI omits Aaronson. United XI unverified. Shootout 5–4 separate; half-time reported by Leeds.",
+      "stats_note_zh": "曼联官方实时页射正4–5、射偏6–4、封堵5–4，合计总射门15–13，角球8–0、控球59–41。利兹官方结构化比赛中心明确本队十一人和阵型，正文名单遗漏阿伦森。曼联首发未核实。点球大战5–4单列；半场为利兹报告值。",
+      "other_sources": [
+        "https://www.leedsunited.com/en/news/pre-season-report-manchester-united-1-1-leeds-united"
+      ]
+    },
+    "friendly-manchester-united-ac-milan-2026-08-15": {
+      "date": "2026-08-15",
+      "full_time": [
+        2,
+        4
+      ],
+      "half_time": [
+        1,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ac-milan-friendly-20260815",
+      "report": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ac-milan-friendly-20260815",
+      "lineups": {
+        "home": [
+          "Lammens",
+          "Mazraoui",
+          "Maguire",
+          "Heaven",
+          "Shaw",
+          "Santos",
+          "Tielemans",
+          "Amad",
+          "Fernandes",
+          "Dorgu",
+          "Cunha"
+        ],
+        "away": [
+          "Torriani",
+          "Terracciano",
+          "De Winter",
+          "Pavlovic",
+          "Chukwueze",
+          "Musah",
+          "Jashari",
+          "Estupinan",
+          "Loftus-Cheek",
+          "Cisse",
+          "Ramos"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ac-milan-friendly-20260815",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 2,
+          "side": "home",
+          "description": "Harry Maguire · Goal",
+          "zh": "马奎尔 · 进球"
+        },
+        {
+          "minute": 37,
+          "side": "away",
+          "description": "Samuel Chukwueze · Goal",
+          "zh": "丘库埃泽 · 进球"
+        },
+        {
+          "minute": 51,
+          "side": "home",
+          "description": "Patrick Dorgu · Goal",
+          "zh": "多尔古 · 进球"
+        },
+        {
+          "minute": 57,
+          "side": "away",
+          "description": "Alphadjo Cisse · Goal",
+          "zh": "西塞 · 进球"
+        },
+        {
+          "minute": 68,
+          "side": "away",
+          "description": "Gonçalo Ramos · Goal",
+          "zh": "贡萨洛·拉莫斯 · 进球"
+        },
+        {
+          "minute": 71,
+          "side": "away",
+          "description": "Ruben Loftus-Cheek · Goal",
+          "zh": "洛夫图斯-奇克 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ac-milan-friendly-20260815",
+      "stats_note": "Official structured scoreboard and match-details list agree; prose describes the equaliser at 35′ rather than 37′. Use the structured 37′. Half-time derived; technical figures unverified.",
+      "stats_note_zh": "官方结构化记分和比赛明细一致，正文将扳平球写为35分钟而非37分钟。采用结构化37分钟。半场据进球计算，技术指标未核实。",
+      "other_sources": []
+    },
+    "community-shield-arsenal-manchester-city": {
+      "date": "2026-08-16",
+      "full_time": [
+        3,
+        0
+      ],
+      "half_time": [
+        2,
+        0
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/community-shield/arsenal-v-man-city-16-aug-2026?page=Commentary",
+      "report": "https://www.mancity.com/news/mens/arsenal-manchester-city-community-shield-match-report-63922483",
+      "lineups": {
+        "home": [
+          "Raya",
+          "White",
+          "Gabriel",
+          "Mosquera",
+          "Calafiori",
+          "Lewis-Skelly",
+          "Guimaraes",
+          "Odegaard",
+          "Madueke",
+          "Tzolis",
+          "Havertz"
+        ],
+        "away": [
+          "Donnarumma",
+          "Khusanov",
+          "Dias",
+          "Gvardiol",
+          "O’Reilly",
+          "Kovačić",
+          "Anderson",
+          "Semenyo",
+          "Foden",
+          "Doku",
+          "Haaland"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/arsenal-manchester-city-community-shield-match-report-63922483",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": [
+          9,
+          12
+        ],
+        "shots_on_target": null,
+        "corners": [
+          2,
+          4
+        ],
+        "possession": [
+          41,
+          59
+        ]
+      },
+      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/community-shield/arsenal-v-man-city-16-aug-2026?page=Commentary",
+      "statistics_sources": {
+        "shots": "https://www.mancity.com/matchday/fixtures/mens/2026/community-shield/arsenal-v-man-city-16-aug-2026?page=Commentary",
+        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/community-shield/arsenal-v-man-city-16-aug-2026?page=Commentary",
+        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/community-shield/arsenal-v-man-city-16-aug-2026?page=Commentary"
+      },
+      "events": [
+        {
+          "minute": 1,
+          "side": "home",
+          "description": "Riccardo Calafiori · Goal",
+          "zh": "卡拉菲奥里 · 进球"
+        },
+        {
+          "minute": 28,
+          "side": "home",
+          "description": "Kai Havertz · Goal",
+          "zh": "哈弗茨 · 进球"
+        },
+        {
+          "minute": 48,
+          "side": "home",
+          "description": "Martin Odegaard · Goal",
+          "zh": "厄德高 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/community-shield/arsenal-v-man-city-16-aug-2026?page=Commentary",
+      "stats_note": "Club match centre confirms attempts 9–12, corners 2–4 and possession 41–59. On-target figures unverified. Half-time derived.",
+      "stats_note_zh": "俱乐部官方比赛中心确认总射门9–12、角球2–4、控球41–59；射正未核实。半场据进球计算。",
+      "other_sources": []
+    },
+    "premier-league-hull-city-manchester-united": {
+      "date": "2026-08-22",
+      "full_time": [
+        2,
+        0
+      ],
+      "half_time": [
+        2,
+        0
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
+      "report": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
+      "lineups": {
+        "home": [
+          "Tzolakis",
+          "Ajayi",
+          "Egan",
+          "Mendy",
+          "Coyle",
+          "Crooks",
+          "Slater",
+          "Giles",
+          "Belloumi",
+          "Stroud",
+          "McBurnie"
+        ],
+        "away": [
+          "Lammens",
+          "Mazraoui",
+          "Maguire",
+          "Heaven",
+          "Shaw",
+          "Santos",
+          "Tielemans",
+          "Mbeumo",
+          "Fernandes",
+          "Dorgu",
+          "Cunha"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 17,
+          "side": "home",
+          "description": "Semi Ajayi · Goal",
+          "zh": "阿贾伊 · 进球"
+        },
+        {
+          "minute": 38,
+          "side": "home",
+          "description": "Nobel Mendy · Goal",
+          "zh": "门迪 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
+      "stats_note": "Starting XIs and goal events verified. Full-time technical figures were not independently confirmed; all four metrics remain unknown. Half-time derived from goals.",
+      "stats_note_zh": "双方首发和进球时间已核。未独立核实全场技术统计，四项指标均为未知。半场据进球时间计算。",
+      "other_sources": []
+    },
+    "premier-league-crystal-palace-manchester-city": {
+      "date": "2026-08-28",
+      "full_time": [
+        1,
+        4
+      ],
+      "half_time": [
+        0,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/c-palace-v-man-city-28-aug-2026",
+      "report": "https://live.mancity.com/news/mens/crystal-palace-manchester-city-202627-match-report-63923537",
+      "lineups": {
+        "home": [
+          "Henderson",
+          "Khalaili",
+          "Canvot",
+          "Richards",
+          "Tomiyasu",
+          "Mitchell",
+          "Wharton",
+          "Kamada",
+          "Pino",
+          "Nketiah",
+          "Strand Larsen"
+        ],
+        "away": [
+          "Donnarumma",
+          "Khusanov",
+          "Dias",
+          "Gvardiol",
+          "O’Reilly",
+          "Anderson",
+          "Guéhi",
+          "Foden",
+          "Cherki",
+          "Semenyo",
+          "Haaland"
+        ]
+      },
+      "lineups_source": "https://live.mancity.com/news/mens/crystal-palace-manchester-city-202627-match-report-63923537",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 17,
+          "side": "away",
+          "description": "Erling Haaland · Goal",
+          "zh": "哈兰德 · 进球"
+        },
+        {
+          "minute": 54,
+          "side": "away",
+          "description": "Rayan Cherki · Goal",
+          "zh": "切尔基 · 进球"
+        },
+        {
+          "minute": 56,
+          "side": "home",
+          "description": "Gianluigi Donnarumma · Own goal",
+          "zh": "多纳鲁马 · 乌龙球"
+        },
+        {
+          "minute": 59,
+          "side": "away",
+          "description": "Rayan Cherki · Goal",
+          "zh": "切尔基 · 进球"
+        },
+        {
+          "minute": 84,
+          "side": "away",
+          "description": "Erling Haaland · Goal",
+          "zh": "哈兰德 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/c-palace-v-man-city-28-aug-2026",
+      "stats_note": "Donnarumma own goal credited to benefiting Palace. Official structured scoring used. No verified full-time technical figures; half-time derived.",
+      "stats_note_zh": "多纳鲁马乌龙球记入受益方水晶宫，采用官方结构化记分。全场技术指标未核实，半场据进球计算。",
+      "other_sources": []
     }
   },
   "crests": {
