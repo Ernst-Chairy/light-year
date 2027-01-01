@@ -1,0 +1,2 @@
+Matchday Poetic Titles is a renamed, title-only subset of Zhi Mang Xing, Copyright 2018 The Zhi Mang Xing Project Authors. SIL Open Font License 1.1. Original source: https://github.com/google/fonts/tree/main/ofl/zhimangxing
+Only the explicitly included Chinese room-title glyphs are included; the global navigation font and body/data fonts are unchanged. See ZhiMangXing-OFL.txt.
