@@ -29,3 +29,19 @@ html:lang(en) .masthead nav a{letter-spacing:.005em}.masthead nav a::after{conte
 @media(max-width:760px){:root{--bar:66px;--mast-gutter:5.6vw}.masthead .bar{display:flex;justify-content:space-between}.masthead #menu-toggle{display:inline-flex}.masthead nav{position:absolute;right:0;left:0;top:100%;justify-content:center;background:#071531ed;border-bottom:1px solid #8faacb30;flex-wrap:wrap;gap:4px 16px;padding:8px 12px 15px;display:none}.masthead.nav-open nav{display:flex}.masthead nav a{min-height:44px;display:flex;align-items:center}.masthead .headtools{margin-right:-8px}.masthead .headtools .icon{width:37px}.masthead .headtools svg{width:19px;height:19px}.masthead .headtools .language{gap:5px;min-width:51px;padding:0 5px}.masthead .language:before{display:none}.masthead .language svg{width:17px}.masthead .brand img{width:31px}}
 @media(max-width:400px){.masthead .headtools .icon{width:32px}}
 @media(prefers-reduced-motion:reduce){.masthead,.masthead *{transition:none!important}}
+
+/* Constrain intrinsic grid tracks: English club names must wrap even on
+   mid-width tablets, rather than forcing a horizontal document scroll. */
+.nearby-grid,.rail-layout,.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nearby-grid>*,.rail-layout>*,.detail-grid>*{min-width:0}
+.matchrow{grid-template-columns:74px minmax(0,1fr) 58px minmax(0,1fr) 18px;min-width:0}
+.matchrow .home,.matchrow .away,.node span{min-width:0;overflow-wrap:anywhere}
+.node{grid-template-columns:58px minmax(0,1fr) auto}
+@media(max-width:920px) and (min-width:761px){
+ .nearby-grid .matchrow{grid-template-columns:52px minmax(0,1fr) 46px minmax(0,1fr) 12px;gap:6px;font-size:.9rem}
+ .nearby-grid .matchrow .score{font-size:1.1rem}
+}
+@media(max-width:760px){
+ .nearby-grid,.rail-layout,.detail-grid{grid-template-columns:minmax(0,1fr)}
+ .matchrow{grid-template-columns:46px minmax(0,1fr) 45px minmax(0,1fr) 10px}
+}
