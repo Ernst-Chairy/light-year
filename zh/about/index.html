@@ -27,31 +27,27 @@ body[data-edition="about"] {
   isolation:isolate;
   color:#e8e5e4;
   color-scheme:dark;
-  background:
-    radial-gradient(ellipse at 88% 8%,#473b5f46,transparent 46rem),
-    radial-gradient(ellipse at 10% 37%,#2547794b,transparent 45rem),
-    radial-gradient(ellipse at 95% 88%,#44325736,transparent 45rem),
-    linear-gradient(155deg,#0a1731 0%,#10203c 46%,#0d1933 100%);
+  background:#09172d;
 }
 body[data-edition="about"]::before {
-  /* Starlight and a distant, warm reading light on the whole viewport,
-     not a separate rectangular hero treatment. No synthetic background image. */
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:
-    radial-gradient(circle at 6% 18%,#c2d6f38c 0 .8px,transparent 2px),
-    radial-gradient(circle at 14% 51%,#b5c7ee66 0 .7px,transparent 2px),
-    radial-gradient(circle at 8% 81%,#f4d3a985 0 .7px,transparent 2px),
-    radial-gradient(circle at 29% 8%,#a4b9da7e 0 .7px,transparent 2px),
-    radial-gradient(circle at 48% 15%,#b7b4db79 0 .6px,transparent 1.8px),
-    radial-gradient(circle at 69% 6%,#ead0a478 0 .75px,transparent 2.1px),
-    radial-gradient(circle at 96% 16%,#f1d0a8a1 0 .9px,transparent 2.4px),
-    radial-gradient(circle at 93% 58%,#afc5eb5c 0 .7px,transparent 2px),
-    radial-gradient(circle at 84% 84%,#d8b99485 0 .7px,transparent 2px),
-    radial-gradient(circle at 96% 94%,#aec6ef8a 0 .65px,transparent 2px),
-    radial-gradient(ellipse at 81% 18%,#9a784125,transparent 38%),
-    radial-gradient(ellipse at 97% 24%,#7c619b32,transparent 50%),
-    radial-gradient(ellipse at 0% 42%,#3d6ba43a,transparent 52%),
-    radial-gradient(ellipse at 100% 100%,#6b44752d,transparent 50%);
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:#09172d;
+}
+/* The threshold is a fixed, independent landscape; editorial content travels
+   above it. No animation can soften or move the stonework or stars wholesale. */
+.about-nightscape { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.about-nightscape img, .about-nightscape canvas {
+  position:absolute; inset:0; width:100%; height:100%; display:block;
+}
+.about-nightscape img { object-fit:cover; object-position:50% 50%; }
+.about-nightscape::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,#061529bb 0%,#08172d80 38%,#09172b22 78%,#070e1c22 100%),
+             linear-gradient(180deg,#07142720,#08172c05 54%,#07172d61);
+}
+@media(max-aspect-ratio:1/1) {
+  .about-nightscape img { object-position:53% 50%; }
+  .about-nightscape::after { background:linear-gradient(180deg,#06152992 0%,#07162b87 34%,#08172c8f 69%,#071629b5); }
 }
 body[data-edition="about"] .blog-header {
   background:#0c1931dc; border-color:#a3b6d12e;
@@ -320,9 +316,70 @@ html:lang(zh) body[data-edition="about"] .about-copy:not(.about-world)>p:not(.ey
 @media(max-width:375px) {
   body[data-edition="about"] .blog-header .blog-brand { font-size:1.48rem; }
 }
+
+
+/* An open self-portrait: a seam of fine ink, not a sequence of boxed cards. */
+body[data-edition="about"] .blog-header { background:#081427b8; }
+body[data-edition="about"] .about-cover-inner {
+  width:min(1060px,calc(100% - clamp(36px,12vw,176px)));
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
+  grid-template-areas:"back controls" "intro portrait";
+  padding-top:clamp(18px,4vw,48px); padding-bottom:clamp(45px,6vw,88px);
+  gap:clamp(16px,3.8vw,64px);
+}
+body[data-edition="about"] .about-intro { padding-block:clamp(24px,4vw,64px); }
+body[data-edition="about"] .about-cover h1 { color:#f0e3cd; text-shadow:0 2px 24px #010915e0; }
+body[data-edition="about"] .about-cover blockquote { color:#edce9f; text-shadow:0 2px 14px #020b19; }
+body[data-edition="about"] .about-intro .eyebrow { color:#d8dce2; }
+body[data-edition="about"] .about-portrait { width:min(100%,304px); justify-self:start; }
+body[data-edition="about"] .about-portrait img { box-shadow:0 24px 72px #030a18aa; outline-color:#e6c59c66; }
+body[data-edition="about"] .about-copy { width:min(960px,calc(100% - clamp(36px,12vw,176px))); text-shadow:0 2px 12px #020a19,0 1px 3px #020a19; }
+body[data-edition="about"] .about-copy h2 { color:#efcb98; }
+body[data-edition="about"] .about-copy > p:not(.eyebrow) { color:#e9eaf0; }
+body[data-edition="about"] .about-world > p:not(.eyebrow) { color:#e8cfa4; }
+body[data-edition="about"] .about-copy > .eyebrow { color:#c8d4e6; }
+body[data-edition="about"] .about-atlas {
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) auto;
+  padding-block:20px; gap:clamp(18px,3vw,42px);
+}
+body[data-edition="about"] .about-atlas img { box-shadow:0 14px 44px #030b206f; }
+body[data-edition="about"] .about-career {
+  display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-areas:"k link" "title link"; align-items:center;
+  padding-block:clamp(28px,5vw,50px);
+  border-top:1px solid #c8c7d236;
+}
+body[data-edition="about"] .about-career h2 { font-size:clamp(1.55rem,2.4vw,2.4rem); }
+html:lang(zh) body[data-edition="about"] .about-career h2 { font-size:clamp(1.25rem,2.1vw,1.9rem); }
+body[data-edition="about"] .about-career-link {
+  grid-area:link; padding:13px 0; display:flex; justify-content:space-between; align-items:center; gap:16px;
+  color:#e6ccab; border-bottom:1px solid #bcaa8c7a;
+  font:400 clamp(1.08rem,1.65vw,1.43rem)/1.45 var(--about-serif);
+  text-decoration:none;
+}
+html:lang(zh) body[data-edition="about"] .about-career-link { font:400 1.03rem/1.65 var(--about-cn); }
+body[data-edition="about"] .about-career-link:hover { color:#fff0d1; border-color:#f2d2a8; }
+.about-motion-control { grid-area:controls; justify-self:end; display:flex; align-items:center; min-height:44px; border:0; padding:4px 0; background:none; color:#d9d4cb; font-size:.78rem; gap:7px; cursor:pointer; text-shadow:0 1px 9px #061125; }
+.about-motion-control [aria-hidden] { color:#e7c696; font-size:1em; }
+.about-motion-control:hover { color:#fff1d8; }
+.about-motion-control[hidden] { display:none; }
+body[data-edition="about"] .blog-footer { background:#071529b0; }
+@media(max-width:760px) {
+  body[data-edition="about"] .about-cover-inner {
+    width:calc(100% - 38px); grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"back controls" "intro intro" "portrait portrait"; padding-block:10px 37px; gap:13px 9px;
+  }
+  body[data-edition="about"] .about-intro { padding-block:12px 8px; }
+  body[data-edition="about"] .about-portrait { width:min(100%,188px); justify-self:center; }
+  body[data-edition="about"] .about-copy { width:calc(100% - 38px); }
+  body[data-edition="about"] .about-atlas { grid-template-columns:minmax(0,1fr) auto; gap:13px 12px; padding-block:13px; }
+  body[data-edition="about"] .about-career { grid-template-columns:minmax(0,1fr); grid-template-areas:"k" "title" "link"; }
+}
 </style>
+<script defer src="/about/threshold.js?v=531e73ed0b52"></script>
 </head>
 <body data-alt-url="/about/" data-edition="about" class="blog-page">
+<div class="about-nightscape" aria-hidden="true"><img src="/about/threshold.webp?v=5f22f0c17755" alt="" width="1672" height="941" fetchpriority="high"><canvas id="about-sea"></canvas></div>
 <a class="skip" href="#main" data-en="Skip to content" data-zh="跳到内容">跳到内容</a>
 <header class="blog-header"><div class="blog-wrap blog-nav">
 <a class="blog-brand" href="https://www.light-year.space/zh/"><img src="/home/star.svg" alt="" width="38" height="38"><span>Light-year</span></a>
@@ -340,27 +397,33 @@ html:lang(zh) body[data-edition="about"] .about-copy:not(.about-world)>p:not(.ey
 <main class="about-main" id="main">
 <section class="about-cover" aria-labelledby="about-title"><div class="about-cover-inner">
 <a class="back-link" href="https://www.light-year.space/zh/" data-en="← Back to home" data-zh="← 返回首页">← 返回首页</a>
+<button type="button" class="about-motion-control" id="about-motion" aria-pressed="false" hidden><span class="motion-glyph" aria-hidden="true">Ⅱ</span><span class="motion-label" data-en="Pause night" data-zh="暂停夜色">暂停夜色</span></button>
 <div class="about-intro">
-<p class="eyebrow">LIGHT-YEAR / ABOUT</p>
+<p class="eyebrow" data-en="LIGHT-YEAR / ABOUT" data-zh="光年之境 · 关于我">光年之境 · 关于我</p>
 <h1 id="about-title" data-en="Hello, I’m Isaac." data-zh="你好，我是 Isaac。">你好，我是 Isaac。</h1>
 <blockquote data-en="I hope one day I can travel as far as light." data-zh="希望有一天，我也能像光一样走得那么远。">希望有一天，我也能像光一样走得那么远。</blockquote>
 </div>
 <figure class="about-portrait"><img src="/about/isaac-avatar.webp" alt="少年坐在古老石柱与书卷旁，眺望金色天体和远山" width="960" height="960" fetchpriority="high"></figure>
 </div></section>
 <section class="blog-wrap about-copy" aria-labelledby="origin-title">
-<p class="eyebrow">01 / THE ORIGIN</p>
+<p class="eyebrow" data-en="01 / THE ORIGIN" data-zh="01 / 缘起">01 / 缘起</p>
 <h2 id="origin-title" data-en="A name made of curiosity" data-zh="从好奇心开始">从好奇心开始</h2>
 <p data-en="I chose light-year.space for my first domain because I love technology and space. I write about what I’m learning here and build small projects around questions that keep me curious." data-zh="我喜欢技术，也喜欢遥远的星空。选第一个域名时，我把这两个爱好放在了一起。这里有我的学习随笔，也有一些从好奇心开始的小项目。">我喜欢技术，也喜欢遥远的星空。选第一个域名时，我把这两个爱好放在了一起。这里有我的学习随笔，也有一些从好奇心开始的小项目。</p>
 <a class="about-first" href="https://journal.light-year.space/2025/03/12/First-Day/"><span><small data-en="How it began" data-zh="从第一篇读起">从第一篇读起</small><strong lang="en">First Day</strong></span><span aria-hidden="true">↗</span></a>
 </section>
 <section class="blog-wrap about-copy about-world" aria-labelledby="world-title">
-<p class="eyebrow">02 / AN IMAGINED WORLD</p>
+<p class="eyebrow" data-en="02 / AN IMAGINED WORLD" data-zh="02 / 想象的世界">02 / 想象的世界</p>
 <h2 id="world-title" data-en="Lost Land Atlas" data-zh="万国图志">万国图志</h2>
 <p data-en="The gods have departed. The mountains remain." data-zh="诸神已经远去，群山依旧矗立。">诸神已经远去，群山依旧矗立。</p>
 <a class="about-atlas" href="https://atlas.light-year.space/zh/" aria-describedby="atlas-status">
 <img src="/home/art/lost-land-atlas-cover.webp?v=9a4314c5" alt="" width="1774" height="887" loading="lazy">
 <span><small data-en="Lost Land: Miracles · Independent atlas" data-zh="失落之地：神迹 · 独立图志">失落之地：神迹 · 独立图志</small><strong data-en="Enter the atlas" data-zh="进入万国图志">进入万国图志</strong><span id="atlas-status" data-en="Independent online atlas" data-zh="独立在线图志">独立在线图志</span></span><span aria-hidden="true">↗</span>
 </a>
+</section>
+<section class="about-copy about-career" aria-labelledby="career-title">
+<p class="eyebrow" data-en="03 / A CAREER IN THE MAKING" data-zh="03 / 远航">03 / 远航</p>
+<h2 id="career-title" data-en="Career profile" data-zh="职业档案">职业档案</h2>
+<a class="about-career-link" href="https://career.light-year.space/projects/profile/"><span data-en="Read my visual résumé" data-zh="阅读我的可视化简历">阅读我的可视化简历</span><span aria-hidden="true">↗</span></a>
 </section>
 </main>
 <footer class="blog-footer"><div class="blog-wrap"><span>Light-year Space · Isaac Cheney</span></div></footer>
