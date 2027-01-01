@@ -4388,5 +4388,62 @@
       "Pricing and risk",
       "Partner assessment"
     ]
+  },
+  {
+    "id": "geekplus-key-account-project-manager-2027",
+    "company": [
+      "极智嘉",
+      "Geek+"
+    ],
+    "title": [
+      "大客户项目经理（2027届）",
+      "Key account project manager — 2027 graduates"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2027-01-02T04:45:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "独立职位标注急招，但未披露具体申请截止；校招毕业日期区间并非截止日期。",
+      "The individual listing is marked urgent recruitment, but no specific application deadline is given. The graduation window is not a closing date."
+    ],
+    "location": [
+      "上海；岗位涉及客户项目及现场部署，未明确客户地区、境外工作地、外派或出差安排。",
+      "Shanghai; the role covers client projects and on-site deployment. Client regions, overseas base, posting and travel arrangements are not specified."
+    ],
+    "degree": [
+      "本科及以上，物流工程、机械、工业工程、自动化等专业优先，并非明示仅限这些专业；雇主校招FAQ列毕业区间2026年8月—2027年8月。",
+      "Bachelor’s degree or above; logistics engineering, mechanical engineering, industrial engineering and automation are preferred, not explicitly exclusive. The employer’s campus FAQ gives a graduation window from August 2026 through August 2027."
+    ],
+    "work": [
+      "调研客户业务流程、开展数据分析，确认项目范围与实施方案；协调各职能推进现场部署、管理技术风险与进度变更，及时升级问题、维护客户关系并完成物流项目报告。",
+      "Research client workflows and analyze data, establish project scope and implementation plans, and coordinate cross-functional site deployment. Manage technical risks, progress and changes, escalate issues, maintain client relationships and prepare logistics-project reports."
+    ],
+    "requirements": [
+      "熟练运用AI工具、英语流利，具备团队协作意识；自动化相关实习、海外生活或工作经历、相关签证为优先条件，非明确必需。未披露单独英语证书分数。",
+      "Proficiency with AI tools, fluent English and a collaborative team approach. Automation-related internships, overseas living or work experience, or relevant visas are preferred, not explicitly mandatory. No separate English-certificate score is specified."
+    ],
+    "caveat": [
+      "机器人及物流自动化项目交付岗，涉及客户关系但非明确纯销售；须核技术专业适配、项目实施与个人销售指标占比、出差频率。雇主校招公告的通用G-STAR培养及国内/海外轮岗介绍并非此岗保证，上海是明示工作地，不计入海外派驻优先路径。独立职位写本批次限投1岗，而官网校招FAQ写1—2岗、华中科技大学刊载公告写2岗，存在口径不一致；投递前向雇主确认，不假定可投第二岗。单岗薪资及具体截止未披露，投递可见不保证剩余名额或录用。",
+      "A robotics and logistics-automation delivery role with client relationship responsibilities, not explicitly a pure sales position. Confirm technical-major fit, the balance of project implementation and personal sales targets, and travel frequency. The general G-STAR training and domestic/overseas rotation described in the campus campaign are not a promise for this role. Shanghai is the stated base, so it is not counted as a priority overseas assignment pathway. The individual listing says one application in the campaign, while the employer FAQ says one to two and the university-hosted notice says two. Confirm the limit with the employer before applying; do not assume a second application is allowed. No individual salary or exact deadline is disclosed; a visible Apply control does not guarantee remaining places or employment."
+    ],
+    "url": "https://app.mokahr.com/campus_apply/geekplus/168533#/job/2fdbb5a6-5ae2-4a39-b50c-7d23075028ac",
+    "evidence": "https://job.hust.edu.cn/zpinfo1/2407517.htm",
+    "evidence_note": [
+      "1月2日实际核验雇主独立职位，显示上海、全职、2027届、急招及投递控件；雇主同一校招官网FAQ补充毕业区间和投递限制。华中科技大学2026年8月26日刊载的雇主公告补充项目招聘、通用培养及申请限制。未提交申请。",
+      "On 2 January the employer’s individual vacancy displayed Shanghai, full-time, the 2027 cohort, urgent recruitment and an application control. The employer’s campus FAQ on the same portal supplies the graduation window and application-limit guidance. The employer’s 26 August 2026 notice hosted by Huazhong University of Science and Technology adds campaign project roles, general development and application-limit information. No application was submitted."
+    ],
+    "skills": [
+      "Working English",
+      "Project scope",
+      "Project delivery",
+      "Workflow analysis",
+      "Data analysis",
+      "Risk management",
+      "Change management",
+      "Client coordination",
+      "AI tools",
+      "Logistics automation"
+    ]
   }
 ]
