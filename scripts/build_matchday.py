@@ -7,7 +7,7 @@ Run python scripts/build_matchday.py --check in validation.
 from __future__ import annotations
 from pathlib import Path
 from urllib.parse import urlsplit
-import argparse,json,re
+import argparse,hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]/"matchday"
 SITE="https://explore.light-year.space/matchday/"
 LANG_ROOMS=["","calendar","season","archive","city","united"]
@@ -32,14 +32,20 @@ def main():
     records=ROOT/"records.js"
     if args.check:assert records.read_text(encoding="utf-8")==js,"Matchday shared data drift."
     else:records.write_text(js,encoding="utf-8")
+    assets={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()[:12]
+            for name in ("style.css","records.js","app.js","club-names.zh-CN.js")}
     for lang in ("","zh/"):
         for room in LANG_ROOMS:
             route=(room+"/") if room else ""
             p=ROOT/lang/route/"index.html";s=p.read_text(encoding="utf-8")
             assert f'<html lang="{"zh-Hans" if lang else "en"}">' in s,p
             assert f'<link rel="canonical" href="{SITE+lang+route}">' in s,p
-            assert re.search(r'<script src="(?:\.\.?/)*records\.js">',s),p
-            assert re.search(r'<script src="(?:\.\.?/)*app\.js">',s),p
-            assert re.search(r'<script src="(?:\.\.?/)*club-names\.zh-CN\.js">',s),p
+            result=s
+            for name,version in assets.items():
+                pattern=r'((?:src|href)="(?:\.\.?/)*'+re.escape(name)+r')(?:\?v=[a-f0-9]+)?(")'
+                result,count=re.subn(pattern,lambda match: match[1]+"?v="+version+match[2],result)
+                assert count==1,(p,name)
+            if args.check: assert s==result,(p,"stale resource version")
+            elif result!=s:p.write_text(result,encoding="utf-8")
     print(f"Matchday: {len(ids)} unique reviewed fixtures, shared data and twelve native pages synchronized.")
 if __name__=="__main__":main()
