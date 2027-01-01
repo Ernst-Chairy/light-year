@@ -18,6 +18,7 @@ on:
       - scripts/test_orrery_view.py
       - lab/art/matchday.webp
       - scripts/build_matchday.py
+      - scripts/test_matchday_reading_edge.py
       - universe/index.html
       - universe/zh/index.html
       - universe/observatory-home.css
@@ -78,6 +79,12 @@ jobs:
           # When the exact PR diff is unavailable or mixed, retain full review.
           if test "$GITHUB_EVENT_NAME" = pull_request && git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
             changed="$(git diff --name-only HEAD^1 HEAD)"
+            # Matchday's own scrolling paint and shared mast assets require
+            # the independent exact viewport-pixel regression. The original
+            # Explore/Matchday functional and motion checks still run below.
+            if printf '%s\n' "$changed" | grep -qE '^(matchday/(app\.js|style\.css)|scripts/test_matchday_reading_edge\.py|home/poetic-navigation\.(css|js)|lab/poetic-interactions\.css)$'; then
+              MATCHDAY_EDGE_SHOTS=/tmp/portal-views/matchday-reading-edge python scripts/test_matchday_reading_edge.py
+            fi
             # The Learn-only assets are referenced by every Learn reader.
             # Run the actual edge regression even for mixed PRs; scope the
             # portal review only when every path is confined to Learn.
@@ -93,7 +100,7 @@ jobs:
               ORRERY_SHOTS=/tmp/portal-views/orrery python scripts/test_orrery_view.py
               exit 0
             fi
-            if printf '%s\n' "$changed" | grep -qE '^(matchday/|explore/)' && ! printf '%s\n' "$changed" | grep -qvE '^(matchday/|explore/|lab/art/matchday\.webp$|home/explore-walk\.css$|infra/subdomain-router(\.test)?\.mjs$|scripts/(build_matchday|build_zh_portal|test_portal)\.py$|\.github/workflows/(portal-preview|blog-check)\.yml$)'; then
+            if printf '%s\n' "$changed" | grep -qE '^(matchday/|explore/|scripts/test_matchday_reading_edge\.py$)' && ! printf '%s\n' "$changed" | grep -qvE '^(matchday/|explore/|lab/art/matchday\.webp$|home/explore-walk\.css$|infra/subdomain-router(\.test)?\.mjs$|scripts/(build_matchday|build_zh_portal|test_portal|test_matchday_reading_edge)\.py$|\.github/workflows/(portal-preview|blog-check)\.yml$)'; then
               PORTAL_SCOPE=explore python scripts/test_portal.py
               exit 0
             fi
@@ -150,6 +157,10 @@ jobs:
               MUSEUM_SCOPE=career python scripts/test_museum_gateways.py
               exit 0
             fi
+          else
+            # Manual dispatch or an unavailable exact diff: full review plus
+            # the new Matchday visual regression, never a reduced fallback.
+            MATCHDAY_EDGE_SHOTS=/tmp/portal-views/matchday-reading-edge python scripts/test_matchday_reading_edge.py
           fi
           python scripts/test_portal.py
           python scripts/test_museum_gateways.py

@@ -174,3 +174,149 @@ function draw(t){requestAnimationFrame(draw);if(paused){last=t;return}if(t-frame
 let now=performance.now()/1000;sparks=sparks.filter(p=>now-p.t<.85);sparks.forEach(p=>{let q=now-p.t;glow(p.x,p.y,10+q*28,.3*(1-q))})}requestAnimationFrame(draw);
 function motion(){document.body.classList.toggle('paused',paused);$('motion').setAttribute('aria-pressed',String(paused));$('motion').querySelector('path').setAttribute('d',paused?'M8 5l12 7-12 7z':'M9 5v14M15 5v14');$('motion').setAttribute('aria-label',paused?tr('Resume animation','继续动画'):tr('Pause animation','暂停动画'))}$('motion').onclick=()=>{paused=!paused;motion()};reduce.addEventListener('change',e=>{paused=e.matches;motion()});document.body.addEventListener('pointerdown',e=>{if(!paused&&!e.target.closest('button,a,input,select,summary'))sparks.push({x:e.clientX,y:e.clientY,t:performance.now()/1000})});
 function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle').setAttribute('aria-expanded','false');$('menu-toggle').querySelector('path').setAttribute('d','M2.5 6h19m-19 6h19m-19 6h19') }$('menu-toggle').onclick=()=>{let open=$('masthead').classList.toggle('nav-open');$('menu-toggle').setAttribute('aria-expanded',String(open));$('menu-toggle').querySelector('path').setAttribute('d',open?'m5 5 14 14M5 19 19 5':'M2.5 6h19m-19 6h19m-19 6h19')};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('masthead').classList.contains('nav-open')){closeMenu();$('menu-toggle').focus({preventScroll:true})}});$('navigation').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});function scrollMast(){ $('masthead').classList.toggle('scrolled',scrollY>24);}addEventListener('scroll',scrollMast,{passive:true});scrollMast();if(route==='archive'&&!saved){const club=query.get('club')||'manchester-city',competition=query.get('competition')||'all',evidence=query.get('evidence')||'detail';const feature=exhibitionPick(M.filter(m=>matchClub(m,club)&&matchComp(m,competition)&&hasEvidence(m,evidence,club)));if(feature)selected=feature.id}refresh();if(route==='archive'){const index=$('archiveIndex');if(!query.has('club')&&!query.has('evidence')&&!query.has('competition'))index.open=false;$('openArchive').onclick=()=>{index.open=true}}homeOverview();scopeSeason(activeTeam,false);if(route==="team"){document.querySelector('.club-cover h1').insertAdjacentHTML('afterbegin',badge(document.body.dataset.team,'crest-hero'));options("teamFilter",Object.keys(competitions),cp);teamPage();$("teamFilter").onchange=teamPage;}motion();if(route==='archive'&&saved)requestAnimationFrame(()=>$('match').scrollIntoView());
+
+/* Closed mast reading edge. The fixed painted scenes, panel surfaces,
+   canvas and shared mobile push-flow retain their own compositing. Only
+   actual text/control/graphic atoms crossing the mast are separated. */
+(()=>{
+  'use strict';
+  const body=document.body,mast=document.getElementById('masthead'),main=document.querySelector('main');
+  if(!mast||!main||!window.CSS?.supports?.('clip-path','inset(1px)'))return;
+  const foreground=[...main.children].filter(el=>el.matches('section,header,aside,p,footer'));
+  const cuts=new Map(),measure=document.createElement('canvas').getContext('2d');
+  let frame=0,focusFrame=0;
+  const open=()=>body.classList.contains('poetic-menu-disclosed')||mast.hasAttribute('data-poetic-disclosure-open')||mast.querySelector('#menu-toggle[aria-expanded="true"]');
+  const edge=()=>Math.max(0,mast.getBoundingClientRect().bottom);
+  function paint(el,cut){
+    if((cuts.get(el)||0)===cut)return;
+    if(cut>0){el.setAttribute('data-matchday-reading-edge','');el.style.setProperty('--matchday-reading-cut',cut+'px');cuts.set(el,cut);}
+    else{el.removeAttribute('data-matchday-reading-edge');el.style.removeProperty('--matchday-reading-cut');cuts.delete(el);}
+  }
+  function fit(){
+    frame=0;const boundary=edge();
+    if(open()||scrollY<=1||boundary<=0||boundary>innerHeight/2){for(const el of cuts.keys())paint(el,0);return}
+    const active=document.activeElement,focus=active&&active!==body&&active.getBoundingClientRect();
+    const protectFocus=focus&&active!==main&&!foreground.includes(active)&&focus.top<boundary&&focus.bottom>0;
+    const modal=document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not([hidden])');
+    const popover=CSS.supports('selector(:popover-open)')&&document.querySelector(':popover-open');
+    const next=new Map(),range=document.createRange();
+    // The mast's actual lettering and icons do not occupy its blank bottom
+    // padding. Avoid creating a clip layer merely because an unrelated
+    // line-height box grazes that padding (which can change text shadows).
+    const inkBoxes=[],visibleInkBoxes=[];
+    for(const el of mast.querySelectorAll('.brand img,.brand span,#navigation a,.headtools svg,#language-label')){
+      const r=el.getBoundingClientRect();
+      if(r.height<=0||r.width<=0)continue;
+      if(el.matches('img,svg')){
+        inkBoxes.push(r);
+        // The authored star logo is a 48-square viewBox whose painted paths
+        // end at y=43. Allow one extra SVG unit, not the transparent padding.
+        visibleInkBoxes.push(el.matches('.brand img')?{left:r.left,right:r.right,top:r.top,bottom:r.top+r.height*44/48}:r);
+      }
+      else{range.selectNodeContents(el);for(const box of range.getClientRects())if(box.width>0&&box.height>0){inkBoxes.push(box);visibleInkBoxes.push(box);}}
+    }
+    const inkEdge=Math.min(boundary,Math.max(0,...inkBoxes.map(box=>box.bottom))+3);
+    const competes=(box,exact=false)=>(exact?visibleInkBoxes:inkBoxes).some(ink=>
+      box.left<ink.right+(exact?0:6)&&box.right>ink.left-(exact?0:6)&&box.top<ink.bottom+(exact?0:3)&&box.bottom>ink.top-(exact?0:3));
+    function numericInk(el,node,boxes){
+      // A single-line number may have a font-ascent box much taller than
+      // its actual painted digit glyph. Use measured ink only when this
+      // font's metrics agree with the real Range; otherwise keep that Range.
+      if(!measure||boxes.length!==1||!/^\d+(?:[.,]\d+)?$/.test(node.textContent))return null;
+      const style=getComputedStyle(el),box=boxes[0];
+      measure.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+      measure.textAlign='left';measure.textBaseline='alphabetic';
+      if('letterSpacing' in measure)measure.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
+      const m=measure.measureText(node.textContent);
+      if(!Number.isFinite(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent+m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)||
+         Math.abs(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent-box.height)>1)return null;
+      const baseline=box.top+m.fontBoundingBoxAscent;
+      // Numeric OpenType features can adjust advances independently of their
+      // vertical ink. Retain the full layout width as a conservative union.
+      return {left:Math.min(box.left,box.left-m.actualBoundingBoxLeft),right:Math.max(box.right,box.left+m.actualBoundingBoxRight),
+        top:baseline-m.actualBoundingBoxAscent,bottom:baseline+m.actualBoundingBoxDescent};
+    }
+    function visit(el,knownRect){
+      const r=knownRect||el.getBoundingClientRect();
+      if(r.height<=0||r.bottom<=0||r.top>=boundary)return;
+      if((protectFocus&&(el===active||active.contains(el)))||(modal&&(el===modal||modal.contains(el)))||
+         (popover&&(el===popover||popover.contains(el))))return;
+      // Descend panel wrappers, retaining their original gradients and
+      // borders. Inline text, actual controls, badges and chart markers may
+      // be clipped without introducing a continuous full-width seam.
+      const graphic=el.matches('img,svg,input,select,textarea,progress,meter,video,canvas,i.dot');
+      const text=[...el.childNodes].filter(node=>node.nodeType===3&&node.textContent.trim());
+      // Fully withdrawn atoms with ample shadow clearance can leave the mast
+      // clean as before. At the reading boundary itself, make a new clip
+      // layer only for an actual two-dimensional ink collision. A wrapped
+      // fixture name in the horizontal gap after Archive is not competing
+      // with navigation; clipping it can rerasterize its lower text shadow.
+      const entirelyWithin=r.bottom<=boundary-32;
+      const crosses=(box,exact=false)=>box.bottom>0&&box.top<inkEdge&&(entirelyWithin||competes(box,exact));
+      const textCrosses=text.some(node=>{
+        range.selectNodeContents(node);
+        const boxes=[...range.getClientRects()],ink=!entirelyWithin&&numericInk(el,node,boxes);
+        return ink?crosses(ink,true):boxes.some(box=>crosses(box));
+      });
+      if((graphic&&crosses(r))||textCrosses){
+        const focused=protectFocus&&el.contains(active),overlay=(modal&&el.contains(modal))||(popover&&el.contains(popover));
+        if(!focused&&!overlay)next.set(el,Math.max(0,boundary-r.top));
+        return;
+      }
+      if(graphic)return;
+      // The archive's original single-column scrolling result list can
+      // contain all 632 fixtures. Its row rectangles are ordered vertically;
+      // locate the visible boundary in logarithmic reads, not 632 per frame.
+      const children=el.children;
+      if(el.id==='archiveResults'&&children.length>24&&children[0].matches('button.matchrow')&&
+         children[children.length-1].matches('button.matchrow')&&getComputedStyle(el).display==='block'){
+        let low=0,high=children.length;
+        while(low<high){
+          const mid=(low+high)>>1;
+          if(children[mid].getBoundingClientRect().bottom<=0)low=mid+1;else high=mid;
+        }
+        for(let i=Math.max(0,low-1);i<children.length;i++){
+          const child=children[i],box=child.getBoundingClientRect();
+          if(box.top>=boundary)break;
+          visit(child,box);
+        }
+        return;
+      }
+      // Section and calendar/rail wrappers themselves are never masked.
+      for(const child of children)visit(child);
+    }
+    for(const el of foreground)visit(el);
+    // Geometry reads are above; paint writes happen only for the changed
+    // intersecting leaves, preserving every lower element and its layer.
+    for(const el of cuts.keys())if(!next.has(el))paint(el,0);
+    for(const [el,cut] of next)paint(el,cut);
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(fit)}
+  main.addEventListener('focusin',e=>{
+    const target=e.target;
+    if(!foreground.some(el=>el!==target&&el.contains(target)))return;
+    if(focusFrame)cancelAnimationFrame(focusFrame);
+    focusFrame=requestAnimationFrame(()=>{
+      focusFrame=0;if(open()||target!==document.activeElement)return;
+      const r=target.getBoundingClientRect(),boundary=edge();
+      if(r.bottom>0&&r.top<boundary+6&&boundary<innerHeight/2)
+        scrollBy({top:r.top-boundary-8,behavior:'instant'});
+      queue();
+    });
+    queue();
+  });
+  main.addEventListener('focusout',queue);
+  main.addEventListener('toggle',queue,true);
+  main.addEventListener('close',queue,true);
+  addEventListener('scroll',queue,{passive:true});
+  main.addEventListener('scroll',queue,{passive:true,capture:true});
+  addEventListener('resize',queue,{passive:true});
+  addEventListener('pageshow',queue);
+  addEventListener('hashchange',queue);
+  const observer=new MutationObserver(queue);
+  observer.observe(mast,{attributes:true,subtree:true,attributeFilter:['data-poetic-disclosure-open','aria-expanded']});
+  observer.observe(body,{attributes:true,attributeFilter:['class']});
+  observer.observe(main,{childList:true,subtree:true,characterData:true});
+  if('ResizeObserver' in window){const resize=new ResizeObserver(queue);resize.observe(mast);for(const el of foreground)resize.observe(el);}
+  queue();
+})();

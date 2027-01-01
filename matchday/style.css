@@ -197,3 +197,11 @@ body[data-page=home] .hero-season{display:none}
 
 body[data-page=calendar] .scene{--room-art:url(calendar-lights.webp?v=c220d1985c78);--scene-position:50%;--shift-x:-1.8%;--shift-y:1.2%;--art-duration:12s;--room-veil:linear-gradient(90deg,#0a17378c 0%,#0c183b59 36%,#0d193a20 64%,transparent 94%),linear-gradient(0deg,#0c18364d,transparent 60%);background:#0a1532}
 @media(max-width:760px){body[data-page=calendar] .scene{--scene-position:60%}}
+
+/* The actual artwork and translucent panel surfaces keep moving behind the
+   completely transparent mast. Only a passing text/control/graphic atom is
+   clipped at the reading edge, not a whole panel or background layer. */
+main [data-matchday-reading-edge]{
+  clip-path:inset(var(--matchday-reading-cut,0px) -64px -64px -64px);
+}
+main > [id],main :target{scroll-margin-top:calc(var(--bar) + 8px)}
