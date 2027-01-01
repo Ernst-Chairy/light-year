@@ -133,8 +133,8 @@ function excelPath(pathname){
   return excelPages.has(page)?page:null;
 }
 // Exact public project management lessons and fictional practice data.
-const pmPages=new Set(["/project-management/","/project-management/planning/","/project-management/control/"]);
-const pmAssets=new Set(["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv"]);
+const pmPages=new Set(["/project-management/","/project-management/planning/","/project-management/control/","/project-management/evidence/"]);
+const pmAssets=new Set(["/project-management/course.css","/project-management/course.js","/project-management/files/tasks.csv","/project-management/files/budget.csv","/project-management/files/expenses.csv","/project-management/files/risks.csv","/project-management/files/pm-evidence-practice.xlsx","/project-management/files/pm-evidence-reference.xlsx"]);
 function pmPath(pathname){
   const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
   if(pmAssets.has(publicPath))return publicPath;
