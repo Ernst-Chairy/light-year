@@ -3895,5 +3895,58 @@
       "Bilingual reporting",
       "Warehouse automation"
     ]
+  },
+  {
+    "id": "voyah-overseas-business-2027",
+    "company": [
+      "岚图汽车",
+      "VOYAH"
+    ],
+    "title": [
+      "海外事业（2027届校招）",
+      "Overseas business — 2027 graduate recruitment"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2027-01-01T17:47:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网发布于2026年7月31日，未披露单岗截止。2027届校招允许投递3次；2026年9月—2027年8月为毕业区间，并非截止。",
+      "Posted 31 July 2026; no individual closing date disclosed. The 2027 campus campaign permits three applications. September 2026–August 2027 is a graduation window, not an application deadline."
+    ],
+    "location": [
+      "湖北武汉市，海外事业中心，全职；明确须接受定期外派，未披露派驻国家、周期或长期安排。",
+      "Wuhan, Hubei; full-time, Overseas Business Center. Periodic overseas assignments are explicitly required; countries, rotation length and long-term placement are not specified."
+    ],
+    "degree": [
+      "本科及以上，市场营销、工商管理、语言等相关专业；金融或其他相关专业能否通过专业筛选须核实。雇主校招公告列国内院校毕业时间2026年9月—2027年8月，以毕业证为准。",
+      "Bachelor’s degree or above in marketing, business administration, languages or a related field. Confirm whether finance or other related majors meet the employer’s screening criteria. The campus notice covers domestic university graduates from September 2026 through August 2027, based on graduation certificates."
+    ],
+    "work": [
+      "协助海外市场开拓、市场与产品调研，推动海外本地化运营项目，需适应定期外派。",
+      "Support overseas market development and market/product research, and help deliver localized operations projects with periodic overseas assignments."
+    ],
+    "requirements": [
+      "大学英语四级及以上；具有客户意识、目标意识、执行推动能力、团队协作、沟通协调、学习和问题解决能力。实际海外工作语言和其他语种要求未明示。",
+      "CET-4 or above; goal and customer focus, execution, initiative, collaboration, communication and problem-solving skills. Actual overseas working language and any additional language requirements are not stated."
+    ],
+    "caveat": [
+      "官网两处可见申请入口不等于保证名额或录用。市场开拓可能包含销售考核，需核实调研/项目/销售职责及考核比例；定期外派不等于长期驻外，派驻地、轮休、合同及用工安排待核。",
+      "Two visible application controls do not guarantee available places or offers. Market development may include sales targets; confirm the balance of research, project work and sales responsibilities. Periodic overseas assignments do not imply permanent expatriation; verify destination, rotation, contract and employment arrangements."
+    ],
+    "url": "https://app.mokahr.com/campus-recruitment/voyah/146293#/job/20c38056-d892-41a2-a1ca-ebb6807ac6a6",
+    "evidence": "https://career.nankai.edu.cn/correcruit/content/id/116662.html",
+    "evidence_note": [
+      "1月1日两次实见完整官方具体岗位JD与申请按钮（第二次17:45轮）。南开大学刊载雇主2027届校园招聘公告，明确国内毕业区间及网申流程。未提交申请。",
+      "The employer’s full individual job description and visible application controls were observed twice on 1 January, including the 17:45 check. The employer’s 2027 campus notice hosted by Nankai University confirms the domestic graduation window and application process. No application was submitted."
+    ],
+    "skills": [
+      "Market research",
+      "Product research",
+      "Cross-cultural coordination",
+      "Project implementation",
+      "Customer and business analysis",
+      "Working English"
+    ]
   }
 ]
