@@ -3790,5 +3790,57 @@
       "Financial reporting",
       "Project accounting"
     ]
+  },
+  {
+    "id": "aohai-international-epm-4350-2027",
+    "company": [
+      "奥海科技",
+      "AOHAI Technology"
+    ],
+    "title": [
+      "2027届-EPM（项目专员）-国际方向4350",
+      "2027 Campus Hire – EPM Project Specialist, International (4350)"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2027-01-01T13:46:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网职位页2026年9月11日更新，当前仍有投递入口；未公布该岗截止日期或投递限制，投递前复核。",
+      "The vacancy was updated on 11 September 2026 and still displays application controls. No role-specific closing date or application limit is shown; recheck before applying."
+    ],
+    "location": [
+      "广东东莞塘厦镇；国内国际业务协调岗，不保证海外派驻",
+      "Tangxia, Dongguan, Guangdong; a China-based international project coordination role, with no guaranteed overseas assignment"
+    ],
+    "degree": [
+      "本科及以上，2026–2027届应届毕业生，专业不限。高校刊载的雇主校招公告注明毕业区间为2026年7月—2027年7月。",
+      "Bachelor’s degree or above; class of 2026 or 2027; all majors. The employer's campus notice hosted by a university gives a graduation window from July 2026 through July 2027."
+    ],
+    "work": [
+      "担任客户新产品导入（NPI）阶段的主要对接窗口，组建内部项目团队、制定开发与试制计划，统筹准备情况；协调内外资源和各单位进度，主持会议，跟进项目异常问题及处理结果。",
+      "Act as the principal customer contact during new product introduction (NPI); assemble the internal project team, build the development and trial-build schedule, coordinate readiness, resources and progress, lead meetings and track project issues to resolution."
+    ],
+    "requirements": [
+      "较强的抗压能力、逻辑思维、沟通及学习能力。单岗未列英语证书或具体语言要求，也未要求特定专业。",
+      "Strong resilience, logical thinking, communication and learning skills. The individual posting does not specify an English certificate, language threshold or particular field of study."
+    ],
+    "caveat": [
+      "官网将此岗归入营销类，职责包含客户接待及后勤服务，并以产品开发全过程协调为主要工作；需核实实际客户服务比例、销售考核、工作英语要求及技术培训。岗位地点明确为东莞，不能因名称含“国际”而视为外派。",
+      "The employer classifies this role under marketing. Its duties include customer reception and logistical support as well as coordination throughout product development. Confirm the share of customer-service work, any sales targets, working English and technical training. The listed work location is Dongguan; the international label does not establish an overseas posting."
+    ],
+    "url": "https://wecruit.hotjob.cn/SU63be89aabef57c620087b658/pb/posDetail.html?postId=6aa3b475ded00b8cb69c5147&postType=campus",
+    "evidence": "https://job.tju.edu.cn/recruitment/content/type/2/id/6489.html",
+    "evidence_note": [
+      "1月1日实见公司官网具体职位4350，两处“立即投递”按钮、学历、专业不限与职责。天津大学就业网刊载雇主2027全球校招公告补充毕业区间；它不是申请截止日期。未提交申请。",
+      "On 1 January the individual employer vacancy 4350 displayed two application controls, degree eligibility, no major restriction and its duties. The employer's 2027 global campus recruitment notice hosted by Tianjin University supplies the graduation window, not an application deadline. No application was submitted."
+    ],
+    "skills": [
+      "Project planning",
+      "NPI",
+      "Resource coordination",
+      "Schedule tracking",
+      "Issue management"
+    ]
   }
 ]
