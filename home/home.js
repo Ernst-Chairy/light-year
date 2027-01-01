@@ -321,7 +321,7 @@
     if ($('dialog[open]') || e.isComposing || e.defaultPrevented) return;
     if (e.key === 'Escape' && header.classList.contains('nav-open')) {
       menu(false);
-      toggle.focus();
+      toggle.focus({preventScroll:true});
     }
     if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();

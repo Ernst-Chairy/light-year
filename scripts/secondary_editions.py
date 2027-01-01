@@ -1,12 +1,14 @@
 """Native English and Chinese landing editions, from the existing bilingual copy."""
 from pathlib import Path
 import re,html,sys
+from hashlib import sha256
 ROOT=Path(__file__).resolve().parents[1]
 HOSTS={'blog':'journal','epoch':'epoch','universe':'universe','learn':'learn','career':'career'}
 TITLES={'blog':('The Light-Year Journal','光年手记'),'epoch':('Victoria Epoch','Victoria Epoch'),'universe':('Solar Atlas','太阳系百科'),'learn':('The learning library','学习空间'),'career':('Career Compass','远航')}
 def exhibit(source):
-    link='<link rel="stylesheet" href="/home/exhibits.css">'
-    return source if link in source else source.replace('</head>',link+'</head>',1)
+    link='<link rel="stylesheet" href="/home/exhibits.css?v='+sha256((ROOT/'home/exhibits.css').read_bytes()).hexdigest()[:12]+'">'
+    source=re.sub(r'<link rel="stylesheet" href="/home/exhibits\.css(?:\?v=[^"]*)?">', '', source)
+    return source.replace('</head>',link+'</head>',1)
 def edition(source,section,zh=False):
     # Keep the native page and reversible labels in the same generated edition.
     source=re.sub(r'<html lang="[^"]+">','<html lang="'+('zh-Hans' if zh and section=='blog' else 'zh-CN' if zh else 'en')+'">',source,count=1)
@@ -28,7 +30,7 @@ def edition(source,section,zh=False):
     source=re.sub(r'<link rel="canonical"[^>]*>','',source)
     source=re.sub(r'<meta property="og:url" content="[^"]*">',f'<meta property="og:url" content="{base+("zh/" if zh else "")}">',source)
     metadata=f'<link rel="canonical" href="{base+("zh/" if zh else "")}"><link rel="alternate" hreflang="en" href="{base}"><link rel="alternate" hreflang="zh-Hans" href="{base}zh/">'
-    source=source.replace('<script defer src="/home/secondary-gateway.js"></script>','').replace('<link rel="stylesheet" href="/home/exhibits.css">','')
+    source=source.replace('<script defer src="/home/secondary-gateway.js"></script>','')
     source=source.replace('</head>',metadata+'</head>',1)
     script='<script defer src="/home/secondary-gateway.js"></script>'
     if script not in source:source=source.replace('</head>',script+'</head>',1)

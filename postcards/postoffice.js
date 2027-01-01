@@ -116,7 +116,7 @@
   document.documentElement.classList.add('enhanced');
   menu.addEventListener('click',()=>menuState(menu.getAttribute('aria-expanded')!=='true'));
   $('#navigation').addEventListener('click',e=>{if(e.target.closest('a'))menuState(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){menuState(false);menu.focus()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('nav-open')){menuState(false);menu.focus({preventScroll:true})}});
   document.addEventListener('click',e=>{if(!header.contains(e.target))menuState(false)});
   document.addEventListener('focusin',e=>{if(!header.contains(e.target))menuState(false)});
   matchMedia('(max-width:900px)').addEventListener('change',()=>menuState(false));

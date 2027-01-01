@@ -454,7 +454,7 @@ def check_edition(page, key, lang):
         assert page.locator('.about-first').get_attribute('href')=='https://journal.light-year.space/2025/03/12/First-Day/'
         assert page.locator('.about-atlas').get_attribute('href')==f'https://atlas.light-year.space/{lang}'
         assert page.locator('footer a').count()==0
-        assert page.locator('footer').inner_text().strip()=='Light-year Space · Isaac Cheney'
+        assert page.locator('footer').inner_text().strip()==page.evaluate("'© '+new Date().getFullYear()+' Isaac Cheney'")
         assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
         assert page.locator('.about-cover').evaluate("e=>getComputedStyle(e).backgroundImage")=='none'
         assert page.locator('.about-portrait img').evaluate("e=>getComputedStyle(e).animationName")=='none'

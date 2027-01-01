@@ -83,7 +83,7 @@
 body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) {color-scheme:dark;--folio-ink:#e8e8e7;--folio-gold:#d8bc93;--folio-title:#e7d3b7;--folio-muted:#c0c8d7;--folio-rule:#c8a88b4d;--folio-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;--folio-cn:"Noto Serif CJK SC","Songti SC","STSong",serif;--folio-sans:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;min-height:100vh;isolation:isolate;color:var(--folio-ink);background:radial-gradient(ellipse at 84% 3%,#62485238,transparent 32rem),radial-gradient(ellipse at 4% 63%,#314a7237,transparent 42rem),linear-gradient(154deg,#101b36,#172541 50%,#111e36);}
 body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"])::before {content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 83% 13%,#bb925d2a,transparent 24rem),radial-gradient(ellipse at 11% 78%,#526d9b22,transparent 38rem),linear-gradient(90deg,transparent 3%,#dcbd9910 3.07%,transparent 3.14%,transparent 96.9%,#dcbd9910 96.97%,transparent 97.04%);}
 body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-wrap {width:min(1060px,calc(100% - 64px));}
-body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header {background:none;border-color:var(--folio-rule);}
+body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header {background:none;border-color:transparent;}
 body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-nav {min-height:64px;padding:7px 0;gap:10px 24px;}
 body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-brand {font:400 1.7rem/1.13 var(--folio-serif);color:var(--folio-title);}
 body.blog-page:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-brand img {width:34px;height:34px;}
@@ -216,7 +216,7 @@ body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.
 }
 body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header {
   position:relative; top:auto; z-index:20; width:100%; margin:0;
-  background:#151e33f2; border:0; border-bottom:1px solid #b5a08339;
+  background:transparent; border:0; border-bottom:0;
 }
 body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header .blog-nav {
   height:var(--journal-bar); min-height:0; width:calc(100% - 2 * var(--journal-gutter)); max-width:none;
@@ -265,8 +265,8 @@ body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.
   body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header .blog-nav { display:flex; justify-content:space-between; flex-wrap:nowrap; }
   body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]).journal-menu-ready #journal-menu { display:inline-flex; }
   body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header nav {
-    position:absolute; top:100%; inset-inline:0; width:auto; background:#151e33f8;
-    border-bottom:1px solid #b2a17b48; gap:12px 26px; padding:8px 16px 14px; flex-wrap:wrap;
+    position:absolute; top:100%; inset-inline:0; width:auto; background:transparent;
+    border-bottom:0; gap:12px 26px; padding:8px 16px 14px; flex-wrap:wrap;
   }
   body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]).journal-menu-ready .blog-header nav { display:none; }
   body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]).journal-menu-ready .blog-header.menu-open nav { display:flex; }
@@ -291,5 +291,5 @@ body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.
 
 body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header .blog-brand,body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header #blog-language,body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header nav {grid-area:auto;}
 body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-header nav a[aria-current] {text-decoration-thickness:1px;text-underline-offset:7px;}
-body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .blog-header {position:sticky;top:0;backdrop-filter:blur(16px);}
+body.blog-page.fusheng-room:has(.journal-listing[data-collection="fusheng"]) .blog-header {position:sticky;top:0;backdrop-filter:none;}
 body.blog-page.fusheng-room:has(.journal-article[data-article-theme="fusheng"],.journal-listing[data-collection="fusheng"]) .blog-footer .blog-wrap {justify-content:space-between;align-items:center;}

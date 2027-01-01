@@ -1,5 +1,5 @@
 /* Individual rooms of Light-Year. The masthead remains the common threshold. */
-body[data-gateway]:not([data-gateway="epoch"]) .ly-mast,body[data-gateway] .site-header{border-bottom:1px solid #94b1cc26}
+body[data-gateway]:not([data-gateway="epoch"]) .ly-mast,body[data-gateway] .site-header{border-bottom:0}
 body[data-gateway] .kicker,body[data-gateway] .eyebrow{letter-spacing:.09em}
 body[data-gateway="epoch"]{--ink:#29302c;--muted:#53564e;--line:#c8bda7;--gold:#7a502d;--wash:#e9dfca;--ly-surface:#eee6d6;background:#f4efe5;color:var(--ink);color-scheme:light}
 body[data-gateway="epoch"] .mast{background:transparent;color:#f5ecdb;border:0;box-shadow:none;backdrop-filter:none}
@@ -192,7 +192,7 @@ body[data-gateway="blog"] .journal-details h2:lang(zh){font-family:var(--ly-sans
 body[data-gateway]{
  --exhibit-display:var(--ly-display), "Songti SC","Noto Serif CJK SC",serif;
 }
-body[data-gateway]:not([data-gateway="epoch"]) :is(.site-header,.ly-mast,.blog-header){border-bottom:1px solid #a9c1d23a}
+body[data-gateway]:not([data-gateway="epoch"]) :is(.site-header,.ly-mast,.blog-header){border-bottom:0}
 body[data-gateway] :is(.site-brand,.brand,.blog-brand){font-family:var(--exhibit-display)}
 /* Victoria Epoch: bronze, deep walnut and vellum, like a historical folio.
    This is an art-directed entrance, not a white document or black dashboard. */
@@ -330,7 +330,7 @@ body[data-gateway="blog"]{
  color:#283d46;color-scheme:light
 }
 body[data-gateway="blog"] .blog-header{
- background:#1c3043;color:#f0e8d9;border-color:#a5b9c43f;--muted:#d2dce6;--gold:#efdbb7;--white:#f0e8d9;color-scheme:dark
+ background:transparent;color:#f0e8d9;border-color:transparent;--muted:#d2dce6;--gold:#efdbb7;--white:#f0e8d9;color-scheme:dark
 }
 body[data-gateway="blog"] .blog-brand{color:#f0e8d9}
 body[data-gateway="blog"] .blog-wrap{width:min(1250px,90vw)}

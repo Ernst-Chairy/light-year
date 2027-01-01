@@ -4,14 +4,19 @@ Course generators use this one helper; static non-life pages and the native
 library editions use the same idempotent byte-level transform.
 """
 import re
+from pathlib import Path
+from hashlib import sha256
+ROOT=Path(__file__).resolve().parents[1]
 
 # Shared assets are content-versioned by the portal navigation foundation.
-SHARED_CSS = "/home/poetic-navigation.css?v=548e65f58380"
-SHARED_JS = "/home/poetic-navigation.js?v=1cb9872860ac"
-LEARN_CSS = "/home/learn-navigation.css?v=d99f7db8ea78"
+SHARED_CSS = "/home/poetic-navigation.css?v=f921942f662d"
+SHARED_JS = "/home/poetic-navigation.js?v=9dde08f969bf"
+LEARN_CSS = "/home/learn-navigation.css?v=dfcaee8b4fcc"
 LEARN_JS = "/home/learn-navigation.js?v=f088c63d8587"
 
 def with_navigation(source):
+    for asset in ('home/design.css', 'home/learn-reading.js', 'home/learn-sky.js'):
+        source=re.sub(r'((?:href|src)="/'+re.escape(asset)+r')(?:\?v=[^"]*)?"',lambda m:m[1]+'?v='+sha256((ROOT/asset).read_bytes()).hexdigest()[:12]+'"',source)
     # Only the first page mast is changed; content headings and breadcrumbs
     # keep their own reading styles. Defer ordering is intentional: the
     # existing course controller builds the live mast before our opt-in.

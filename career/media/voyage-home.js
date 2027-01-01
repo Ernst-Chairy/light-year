@@ -23,7 +23,7 @@
     menu.setAttribute('aria-expanded',String(open));mast.classList.toggle('menu-open',open);
   });
   nav.addEventListener('click',event=>{if(event.target.closest('a'))close()});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mast.classList.contains('menu-open')){close();menu.focus()}});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&mast.classList.contains('menu-open')){close();menu.focus({preventScroll:true})}});
   toggle.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem(storageKey,String(paused))}catch{}sync()});
   reduced.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);

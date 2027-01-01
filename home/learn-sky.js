@@ -11,7 +11,7 @@
       const label=()=>menu.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'导航菜单':'Navigation menu');
       menu.addEventListener('click',()=>state(menu.getAttribute('aria-expanded')!=='true'));
       nav.addEventListener('click',e=>{if(e.target.closest('a'))state(false)});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){state(false);menu.focus()}});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){state(false);menu.focus({preventScroll:true})}});
       matchMedia('(max-width:900px)').addEventListener('change',()=>state(false));
       new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
       label();

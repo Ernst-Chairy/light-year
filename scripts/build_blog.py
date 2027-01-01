@@ -14,6 +14,7 @@ import json
 import math
 import re
 from pathlib import Path
+from footer_copyright import copyright_notice, copyright_script
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from resequence_fusheng import ordered_numbered
@@ -218,10 +219,10 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 {content}
 </main>
 <footer class="blog-footer"><div class="blog-wrap">
-  <span>Light-year Space · Isaac Cheney</span>
+  {copyright_notice()}
   <a href="{SITE}/">{i18n('返回首页','Home')}</a><a href="/atom.xml">RSS</a>
   <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>
-</div></footer>
+</div>{copyright_script()}</footer>
 </body></html>
 '''
     page = journal_mast(page)
@@ -449,7 +450,6 @@ def listing(entries, zh, en, url, section="blog", subtitle=None, series=None):
         result = result.replace('<p class="eyebrow">LIGHT-YEAR / JOURNAL</p>', '',1)
         result = result.replace('<div class="search-panel filter-panel"', f'<details class="journal-search"><summary><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>{i18n("查找文章","Find an article")}<span class="search-caret" aria-hidden="true">＋</span></summary><div class="search-panel filter-panel"',1)
         result = result.replace('<p id="blog-empty"', '</details><p id="blog-empty"',1)
-        result = result.replace('<span>Light-year Space · Isaac Cheney</span>', '<span>© 2026 Isaac Cheney</span>',1)
         result = result.replace(f'<a href="{SITE}/">{i18n("返回首页","Home")}</a><a href="/atom.xml">RSS</a>', '<a href="/atom.xml">RSS</a>',1)
         result = result.replace('  <a href="https://github.com/Ernst-Chairy/light-year">GitHub</a>\n','',1)
         result = result.replace('</footer>', '</footer><button id="journal-motion" class="journal-motion" type="button" aria-pressed="false" hidden>'+i18n("暂停星光","Pause sky")+'</button>',1)
@@ -739,7 +739,8 @@ def main():
     changed=[]
     for url,contents in routes.items():
         if '<header class="blog-header" data-poetic-navigation="journal">' in contents:
-            contents=re.sub(r'/blog/blog\.js\?v=[A-Za-z0-9]+', '/blog/blog.js?v='+sha256((ROOT/'blog/blog.js').read_bytes()).hexdigest()[:12], contents, count=1)
+            for nav_asset in ('home/home.css', 'blog/blog.css', 'blog/blog.js', 'blog/fusheng.css', 'blog/journal-reader.css', 'blog/observations-room.css'):
+                contents=re.sub(r'((?:href|src)="/'+re.escape(nav_asset)+r')(?:\?v=[^"]*)?"',lambda m:m[1]+'?v='+sha256((ROOT/nav_asset).read_bytes()).hexdigest()[:12]+'"',contents)
         file=output_path(url)
         old=file.read_text(encoding="utf-8") if file.exists() else None
         if old!=contents:

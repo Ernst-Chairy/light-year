@@ -1,7 +1,7 @@
 /* Extend the portal's existing colors and fonts; no external theme runtime. */
 .blog-page { min-height:100vh; display:flex; flex-direction:column; }
 .blog-wrap { width:min(1120px, calc(100% - 48px)); margin-inline:auto; }
-.blog-header { border-bottom:1px solid var(--line); background:#080e1de8; }
+.blog-header { border-bottom:0; background:transparent; }
 .blog-nav { display:flex; align-items:center; min-height:78px; gap:24px; flex-wrap:wrap; padding-block:13px; }
 .blog-brand { font:400 2rem/1 var(--display); display:flex; gap:8px; align-items:center; margin-right:auto; white-space:nowrap; }
 .blog-nav nav { position:static; inset:auto; background:transparent; border:0; padding:0; display:flex; align-items:center; gap:24px; flex-wrap:wrap; color:var(--muted); font-size:.94rem; }

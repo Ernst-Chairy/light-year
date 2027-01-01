@@ -21,7 +21,7 @@ body:is([data-edition="home"],[data-edition="projects"],[data-edition="explore"]
 }
 [data-edition="home"] .scrolled,[data-edition="home"] .nav-open,
 body:is([data-edition="projects"],[data-edition="explore"]) .blog-header{
-  background:#152639f5;border-color:#b4c5d53d;
+  background:transparent;border-color:transparent;
 }
 [data-edition="home"] .button.primary{background:#eadac1}
 [data-edition="home"] .button.secondary{background:#1c365caf;border-color:#c0d3e2a0}

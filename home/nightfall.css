@@ -17,7 +17,7 @@ body[data-edition="home"] {
     linear-gradient(180deg,#06132f 0%,#06132f 15%,#0d1739 24%,#102b58 40%,#183455 57%,#102043 72%,#101631 86%,#08162e 100%);
 }
 [data-edition="home"] .masthead.scrolled,[data-edition="home"] .masthead.nav-open {
-  background:#071531ed; border-color:#8faacb30;
+  background:transparent; border-color:transparent;
 }
 [data-edition="home"] .hero::after {
   background:linear-gradient(to top,#06132f 0%,#06132fed 6%,#06132f77 15%,transparent 31%),

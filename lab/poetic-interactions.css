@@ -3,8 +3,8 @@
 header[data-poetic-interaction] nav a {flex:none}
 :root body header[data-poetic-interaction].masthead nav {gap:clamp(10px,2vw,30px)}
 :root body header[data-poetic-interaction].masthead.nav-open nav {
-  background:linear-gradient(180deg,#081734f7,#091a36ed);border:0;
-  box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+  background:transparent;border:0;
+  box-shadow:none;backdrop-filter:none;
   flex-wrap:wrap;gap:4px 19px;
 }
 :root body header[data-poetic-interaction].lab-head .lab-links {flex-wrap:wrap;gap:4px clamp(9px,2.6vw,36px)}

@@ -39,7 +39,7 @@ body.blog-page:not(.journal-reader):not(.journal-front):not(.observation-room):n
  html:lang(zh) body.blog-page .blog-header[data-poetic-navigation="journal"] nav a{font-size:24px!important}
 }
 @media(max-width:900px){
- html body.blog-page .blog-header[data-poetic-navigation="journal"] nav{background:linear-gradient(180deg,#081734f9,#091a36f7)!important;border:0!important;box-shadow:0 12px 24px #030b2166;gap:8px 22px!important;padding:9px 16px 15px!important}
+ html body.blog-page .blog-header[data-poetic-navigation="journal"] nav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;gap:8px 22px!important;padding:9px 16px 15px!important}
  html body.blog-page .blog-header[data-poetic-navigation="journal"] nav a{font-size:28px!important}
  html:lang(zh) body.blog-page .blog-header[data-poetic-navigation="journal"] nav a{font-size:24px!important}
  body.blog-page:not(.journal-reader):not(.journal-front):not(.observation-room):not(.fusheng-room) .blog-header[data-poetic-navigation="journal"] .blog-nav{min-height:74px;flex-wrap:wrap}

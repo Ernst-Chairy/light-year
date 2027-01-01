@@ -50,7 +50,7 @@ body[data-edition="about"]::before {
 }
 @media(prefers-reduced-motion:reduce){.about-nightscape img,.about-nightscape::before{animation:none;will-change:auto;}}
 body[data-edition="about"] .blog-header {
-  background:#0c1931dc; border-color:#a3b6d12e;
+  background:transparent; border-color:transparent;
   --muted:#c4d0e2; --gold:#d9bd94; color:#eee7df;
 }
 body[data-edition="about"] .blog-brand { color:#eee7df; }
@@ -296,8 +296,8 @@ html:lang(zh) body[data-edition="about"] .about-copy:not(.about-world)>p:not(.ey
   body[data-edition="about"] .blog-header .blog-nav { display:flex; justify-content:space-between; flex-wrap:nowrap; }
   body[data-edition="about"].about-menu-ready .blog-header #about-menu { display:inline-flex; }
   body[data-edition="about"] .blog-header nav {
-    position:absolute; top:100%; inset-inline:0; width:auto; background:#0c1931fa;
-    border-bottom:1px solid #a3b6d12e; gap:4px 22px; padding:8px 16px 14px; flex-wrap:wrap; 
+    position:absolute; top:100%; inset-inline:0; width:auto; background:transparent;
+    border:0;box-shadow:none;backdrop-filter:none; gap:4px 22px; padding:8px 16px 14px; flex-wrap:wrap;
   }
   body[data-edition="about"].about-menu-ready .blog-header nav { display:none; }
   body[data-edition="about"].about-menu-ready .blog-header.menu-open nav { display:flex; }
@@ -319,7 +319,7 @@ html:lang(zh) body[data-edition="about"] .about-copy:not(.about-world)>p:not(.ey
 
 
 /* An open self-portrait: a seam of fine ink, not a sequence of boxed cards. */
-body[data-edition="about"] .blog-header { background:#081427b8; }
+body[data-edition="about"] .blog-header { background:transparent; }
 body[data-edition="about"] .about-cover-inner {
   width:min(1060px,calc(100% - clamp(36px,12vw,176px)));
   grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
@@ -406,8 +406,8 @@ body[data-edition="about"] .blog-header {
   transition:background .35s ease,backdrop-filter .35s ease;
 }
 body[data-edition="about"] .blog-header:is(.scrolled,.menu-open) {
-  background:linear-gradient(180deg,#081734bd,#0817347a);
-  border:0;backdrop-filter:blur(12px);
+  background:transparent;
+  border:0;box-shadow:none;backdrop-filter:none;
 }
 body[data-edition="about"] .blog-header nav a {
   position:relative;font:700 30px/1.25 "LY Chancery",var(--ly-display);
@@ -450,8 +450,8 @@ html:lang(en) body[data-edition="about"] .blog-header #blog-language {
 }
 @media(max-width:900px){
   body[data-edition="about"] .blog-header nav {
-    background:linear-gradient(180deg,#081734f9,#091a36f7);
-    border:0;box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+    background:transparent;
+    border:0;box-shadow:none;backdrop-filter:none;
     padding-block:9px 17px;gap:6px 23px;
   }
   body[data-edition="about"] .blog-header nav a {font-size:30px;}

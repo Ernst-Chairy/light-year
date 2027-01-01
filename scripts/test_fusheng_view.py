@@ -1,5 +1,6 @@
 """Scoped Fusheng folio review: existing published story, chronology and paired editions."""
 import mimetypes
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -8,6 +9,7 @@ from build_blog import POSTS, article_url
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path('/tmp/journal-views')
 HOST='https://journal.light-year.space'
+FUSHENG_CSS='/blog/fusheng.css?v='+sha256((ROOT/'blog/fusheng.css').read_bytes()).hexdigest()[:12]
 FU=sorted([x for x in POSTS if x.get('series')=='fusheng'],key=lambda p:(p['volume'],-1 if p.get('volume_index') else p['chapter']))
 CH=[x for x in FU if not x.get('volume_index')]
 REP={
@@ -29,7 +31,8 @@ def serve(route):
     return route.fulfill(path=file,content_type=mimetypes.guess_type(file.name)[0])
 
 def ensure(page):
-    assert page.locator('link[href="/blog/fusheng.css?v=3"]').count()==1
+    assert page.locator(f'link[href="{FUSHENG_CSS}"]').count()==1
+    assert page.locator('link[href^="/blog/fusheng.css?"]').count()==1
     assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
     assert page.locator('#journal-reader-style,#observations-room-style').count()==0
     assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
@@ -180,7 +183,7 @@ with sync_playwright() as p:
     page.route('**/*',serve)
     for route in ('/','/blog/observations/','/2026/12/29/light-year-a-home-on-the-web/en/'):
         assert page.goto(HOST+route).ok
-        assert page.locator('link[href="/blog/fusheng.css?v=3"]').count()==0
+        assert page.locator('link[href^="/blog/fusheng.css"]').count()==0
     page.close()
     browser.close()
 print('Fusheng: 14 works / 28 real language editions, full cover art, unchanged chapter order and period links, volume navigation, reader controls, seven-width representative screenshots, 82/74/66 mast and keyboard menu, non-sticky immersive readers, separate collection boundary.',flush=True)

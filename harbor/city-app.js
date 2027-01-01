@@ -146,7 +146,7 @@ motion.addEventListener('click',()=>{paused=!paused;applyMotion()});reduced.addE
 document.documentElement.classList.add('enhanced');
 function closeMenu(){$('#masthead').classList.remove('nav-open');$('#menu-toggle').setAttribute('aria-expanded','false');$('#menu-toggle path').setAttribute('d','M2.5 6h19m-19 6h19m-19 6h19')}
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#masthead').classList.toggle('nav-open');$('#menu-toggle').setAttribute('aria-expanded',String(open));$('#menu-toggle path').setAttribute('d',open?'m5 5 14 14M5 19 19 5':'M2.5 6h19m-19 6h19m-19 6h19')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#masthead').classList.contains('nav-open')){closeMenu();$('#menu-toggle').focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#masthead').classList.contains('nav-open')){closeMenu();$('#menu-toggle').focus({preventScroll:true})}});
 $('#navigation').addEventListener('click',closeMenu);
 document.addEventListener('lylanguage',()=>{render();applyMotion()});
 applyMotion();render();
