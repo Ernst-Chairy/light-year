@@ -778,6 +778,27 @@ def check_matchday(browser):
         assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="13"
         assert page.locator('.lineup-side[data-side="home"] li').count()==11
         assert page.locator('.lineup-side[data-side="away"] li').count()==11
+        # Fifth evidence batch: independently reported UEFA vs live discrepancy;
+        # source-bound minutes, genuine zero and partial/missing paired statistics.
+        page.goto(root+"archive/?match=champions-league-manchester-united-sabah-matchday-1",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="21"
+        assert page.locator('[data-metric="shots_on_target"] [data-side="home"]').inner_text()=="9"
+        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="0"
+        assert page.locator('[data-metric="possession"] [data-side="home"]').inner_text()=="56%"
+        assert "2049566_FR.pdf" in page.locator('[data-metric="shots"] .field-ref').first.get_attribute("href")
+        assert page.locator('.event-track .event').count()==4
+        page.goto(root+"archive/?match=efl-cup-manchester-city-norwich-city",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').last.inner_text().startswith("90′")
+        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="0"
+        page.goto(root+"archive/?match=efl-cup-manchester-united-brighton-hove-albion",wait_until="domcontentloaded")
+        assert page.locator('.event-track .event').nth(1).inner_text().startswith("9′")
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="18"
+        assert "2685169" in page.locator('[data-metric="shots"] .field-ref').first.get_attribute("href")
+        page.goto(root+"archive/?match=premier-league-manchester-united-ipswich-town",wait_until="domcontentloaded")
+        assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="33"
+        assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="—"
+        assert page.locator('.event-track .event').count()==7
+        assert page.locator('.lineup-side[data-side="away"] li').count()==11
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
