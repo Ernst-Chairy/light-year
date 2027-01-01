@@ -122,6 +122,11 @@ for(const sub of ['paths','projects','cases','paths/project','paths/management',
   assert.equal(visitorUrl('/career'+route+'?mode=example#main','https://www.light-year.space/'),'https://career.light-year.space'+route+'?mode=example#main');
 }
 for(const path of ['/media/career-directories.css','/career/media/career-directories.css'])assert.equal(originPath('career',path),'/career/media/career-directories.css');
+for(const path of ['/projects/zh','/projects/zh/','/projects/zh/index.html','/career/projects/zh/']) {
+  assert.equal(originPath('career',path),'/career/projects/',path);
+}
+assert.equal(visitorUrl('/career/projects/zh/','https://www.light-year.space/'),'https://career.light-year.space/projects/');
+assert.equal(originPath('career','/projects/zh/private/'),null);
 assert.equal(originPath('career','/projects/private/'),null);
 for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','analysis-brief.md','decision-note.md','evidence-brief.md']){
   const path='/files/'+file;
