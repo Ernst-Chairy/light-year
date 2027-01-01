@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/powerbi-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","model":"model/","measures":"measures/","dashboard":"dashboard/"}
+PAGES={"overview":"","model":"model/","measures":"measures/","dashboard":"dashboard/","quarterly":"quarterly/"}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
@@ -26,7 +26,7 @@ def run():
     original=[html.unescape(x) for x in re.findall(r'<pre class="formula"[^>]*><code>(.*?)</code></pre>',src,re.S)]
     assert len(original)==8
     pages=list((ROOT/"learn/power-bi").rglob("index.html"))
-    assert len(pages)==4
+    assert len(pages)==5
     assert all('/learn/power-bi/course.css' in f.read_text() for f in pages)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -42,7 +42,7 @@ def run():
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
                     assert page.locator("#library-nav a").count()==3
-                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/power-bi/","/learn/power-bi/model/","/learn/power-bi/measures/","/learn/power-bi/dashboard/"]
+                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/power-bi/","/learn/power-bi/model/","/learn/power-bi/measures/","/learn/power-bi/dashboard/","/learn/power-bi/quarterly/"]
                     assert page.locator("body").get_attribute("data-learn-sky")=="course"
                     sky=page.locator(".library-sky")
                     assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
@@ -73,7 +73,7 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"powerbi-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":
-                        assert page.locator(".route-card").count()==3
+                        assert page.locator(".route-card").count()==4
                         assert page.locator(".sql-facts strong").all_text_contents()==["48000","31000","3"]
                         if width==390:
                             with page.expect_download() as info:page.locator('a[download]').click()
@@ -145,6 +145,33 @@ def run():
                         assert page.locator("#forecast").inner_text()=="11,000"
                         page.locator("#language").click()
                         page.locator("#status").select_option("all")
+                    elif name=="quarterly":
+                        assert page.locator("pre.formula").count()==9
+                        assert page.locator("#bi-quarter-select option").count()==19
+                        assert page.locator("#bi-q-revenue").inner_text()=="314,073"
+                        assert page.locator("#bi-q-prior").inner_text()=="220,779"
+                        assert page.locator("#bi-q-yoy").inner_text()=="42.26%"
+                        assert page.locator("#bi-q-margin").inner_text()=="42.63%"
+                        assert page.locator("#bi-q-opmargin").inner_text()=="10.21%"
+                        assert page.locator("#bi-q-delta").inner_text()=="-2.50"
+                        assert page.locator("#bi-q-source").get_attribute("href").endswith("global-e-continues-gmv-revenue-and-profit-growth-third-quarter")
+                        page.locator("#bi-quarter-select").select_option("2022Q1")
+                        assert page.locator("#bi-q-revenue").inner_text()=="76,322"
+                        assert page.locator("#bi-q-prior").inner_text()=="—"
+                        assert page.locator("#bi-q-yoy").inner_text()=="—"
+                        assert page.locator("#bi-q-delta").inner_text()=="—"
+                        assert page.locator("#bi-quarter-bars .bi-track i").count()==1
+                        page.locator("#language").click()
+                        assert page.locator("#bi-quarter-select").input_value()=="2022Q1"
+                        assert page.locator("#bi-q-yoy").inner_text()=="—"
+                        page.locator("#language").click()
+                        page.locator("#bi-quarter-select").select_option("2025Q3")
+                        assert page.locator("#bi-q-revenue").inner_text()=="220,779"
+                        assert page.locator("#bi-quarter-bars .bi-track i").count()==2
+                        assert page.locator("#bi-q-source").get_attribute("href").endswith("global-e-reports-third-quarter-2025-results")
+                        assert page.locator('a[download]').get_attribute('href')=="/learn/power-bi/files/powerbi-quarterly.zip"
+                        page.locator("details summary").all()[4].press("Enter")
+                        assert "865,159" in page.locator("details").last.inner_text()
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                 page.goto(HOST+"/power-bi/")
                 page.locator(".route-card a").first.click()
@@ -174,5 +201,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("48 bilingual responsive page checks; all eight original DAX texts/indentation, real archive download, model reconciliation and all four actual dashboard filters with verified data; unified mast, local bookmarks and fixed visible motion verified.")
+    print("60 bilingual responsive page checks; all eight original DAX texts/indentation, real archive download, model reconciliation and all four actual dashboard filters with verified data; unified mast, local bookmarks and fixed visible motion verified.")
 if __name__=="__main__":run()

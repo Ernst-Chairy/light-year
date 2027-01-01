@@ -1,0 +1,6 @@
+#bi-quarter-bars{display:grid;gap:.8rem;margin:.8rem 0}
+.bi-quarter-row{display:grid;grid-template-columns:4.6rem minmax(0,1fr) minmax(4.7rem,max-content);align-items:center;gap:.65rem;font-variant-numeric:tabular-nums}
+.bi-quarter-row strong{font-size:.88rem;color:#cbd8e7}
+.bi-quarter-row span{text-align:right;color:#dfe6ee}
+#bi-quarter-select{max-width:100%;margin-bottom:.5rem}
+@media(max-width:420px){.bi-quarter-row{grid-template-columns:3.7rem minmax(0,1fr) 4.25rem;gap:.4rem;font-size:.84rem}}

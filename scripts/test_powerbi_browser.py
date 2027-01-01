@@ -46,6 +46,18 @@ def run(browser,origin,out):
         page.locator('#status').select_option('all');verify('all-en')
         page.locator('#language').click()
         assert page.locator('#delayed').inner_text()=='3'
+        page.locator('.excel-pager a[href$="quarterly/"]').click();verify("real-financials")
+        assert page.locator("#bi-quarter-select option").count()==19
+        assert page.locator("#bi-q-yoy").inner_text()=="42.26%"
+        with page.expect_download() as download:page.locator('a[download]').click()
+        assert download.value.suggested_filename=="powerbi-quarterly.zip"
+        assert download.value.path().read_bytes()==(ROOT/'learn/power-bi/files/powerbi-quarterly.zip').read_bytes()
+        page.locator("#bi-quarter-select").select_option("2022Q1")
+        assert page.locator("#bi-q-yoy").inner_text()=="—"
+        page.locator("#language").click()
+        assert page.locator("#bi-quarter-select").input_value()=="2022Q1"
+        assert page.locator("#bi-q-prior").inner_text()=="—"
+        verify("real-financials-en")
         assert not errors,errors
         page.close()
 if __name__=='__main__':

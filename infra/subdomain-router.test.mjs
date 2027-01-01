@@ -277,12 +277,12 @@ for(const p of ["/market-entry/course.css","/market-entry/course.js","/market-en
 for(const p of ["/market-entry/files/trade.csv","/market-entry/unknown/","/market-entry-src/wdi_snapshot.json","/learn/market-entry/private.json","/market-entry/files/"])assert.equal(originPath("learn",p),null);
 console.log("Market evidence lab exact pages and asset allowlist pass.");
 
-for(const route of ["/power-bi/","/power-bi/model/","/power-bi/measures/","/power-bi/dashboard/"]){
+for(const route of ["/power-bi/","/power-bi/model/","/power-bi/measures/","/power-bi/dashboard/","/power-bi/quarterly/"]){
  assert.equal(originPath("learn",route),"/learn"+route);
  assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
  assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
 }
-for(const path of ["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/power-bi/course.css","/power-bi/course.js","/power-bi/files/powerbi-practice.zip","/power-bi/files/powerbi-quarterly.zip","/power-bi/quarterly.css","/power-bi/quarterly.js"])assert.equal(originPath("learn",path),"/learn"+path);
 for(const path of ["/power-bi/files/private.csv","/powerbi-src/check.py","/power-bi/unknown/","/learn/power-bi/private.json","/power-bi/files/"])assert.equal(originPath("learn",path),null);
 for (const host of ['projects','explore']) {
   assert.equal(originPath(host,'/zh/'),'/'+host+'/zh/');
@@ -422,7 +422,7 @@ try{
 console.log("SQL release assets: actual Worker GET/HEAD, version query, both aliases, origin bytes, all five HTML references and strict host/unknown denials passed.");
 
 // Reuse verified public asset check for independent Python and Power BI rooms.
-for(const [course,lessons] of [["python",["","basics/","quality/","report/"]],["power-bi",["","model/","measures/","dashboard/"]]]){
+for(const [course,lessons] of [["python",["","basics/","quality/","report/"]],["power-bi",["","model/","measures/","dashboard/","quarterly/"]]]){
 const assetNames=["course.css","course.js"];
 const expectedCourseAssets=new Map(assetNames.map(name=>{
   const path="/learn/"+course+"/"+name;
@@ -1101,3 +1101,33 @@ try{
  assert.equal(projectEvidenceRequests,8);
 }finally{globalThis.fetch=projectEvidenceFetch;}
 console.log("Project evidence workbooks: exact GET/HEAD, aliases, MIME, bytes and private/host denials passed.");
+
+// Power BI quarterly pack and its two exact new public visual resources.
+const biQuarterBase="/learn/power-bi/";
+const biQuarterAssets=new Map([["quarterly.css","text/css; charset=utf-8"],["quarterly.js","application/javascript; charset=utf-8"],["files/powerbi-quarterly.zip","application/zip"]].map(([name,type])=>{
+ const path=biQuarterBase+name;return [path,{type,body:readFileSync(new URL(".."+path,import.meta.url))}];
+}));
+const biQuarterHtml=readFileSync(new URL("../learn/power-bi/quarterly/index.html",import.meta.url),"utf8");
+const biQuarterFetch=globalThis.fetch;let biQuarterRequests=0;
+globalThis.fetch=async(target,options)=>{
+ const u=new URL(target),item=biQuarterAssets.get(u.pathname);
+ assert.equal(u.origin,"https://www.light-year.space");assert.ok(item);
+ biQuarterRequests++;return new Response(options.method==="HEAD"?null:item.body,{status:200,headers:{"content-type":item.type}});
+};
+try{
+ for(const [path,{type,body}] of biQuarterAssets){
+  assert.ok(biQuarterHtml.includes(path));
+  for(const alias of [path,path.slice("/learn".length)]){
+   for(const method of ["GET","HEAD"]){
+    const response=await router.fetch(new Request("https://learn.light-year.space"+alias,{method}));
+    assert.equal(response.status,200);assert.equal(response.headers.get("content-type"),type);
+    if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),body);
+    else assert.equal((await response.arrayBuffer()).byteLength,0);
+   }
+   for(const host of ["journal","projects","explore","universe","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404);
+  }
+ }
+ for(const path of ["/power-bi/quarterly/private.csv","/power-bi/files/powerbi-quarterly.zip.bak","/powerbi-src/quarterly-check.py","/scripts/powerbi_quarterly.py"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(biQuarterRequests,12);
+}finally{globalThis.fetch=biQuarterFetch;}
+console.log("Power BI quarterly exact archive/CSS/JS, GET/HEAD, aliases, MIME, bytes and private/host denials passed.");

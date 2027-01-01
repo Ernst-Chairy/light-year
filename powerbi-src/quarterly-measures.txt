@@ -1,0 +1,49 @@
+Revenue = SUM(Financials[revenue])
+
+Gross Profit = SUM(Financials[gross_profit])
+
+Operating Profit = SUM(Financials[operating_profit])
+
+Gross Margin = DIVIDE([Gross Profit], [Revenue])
+
+Operating Margin = DIVIDE([Operating Profit], [Revenue])
+
+Prior Year Same Quarter Revenue =
+VAR Q = SELECTEDVALUE('Quarter'[period_key])
+RETURN
+    IF(
+        NOT ISBLANK(Q),
+        CALCULATE(
+            [Revenue],
+            REMOVEFILTERS('Quarter'),
+            'Quarter'[period_key] = Q - 4
+        )
+    )
+
+Revenue YoY =
+VAR PriorRevenue = [Prior Year Same Quarter Revenue]
+RETURN
+    IF(
+        NOT ISBLANK(PriorRevenue),
+        DIVIDE([Revenue] - PriorRevenue, PriorRevenue)
+    )
+
+Prior Year Same Quarter Gross Margin =
+VAR Q = SELECTEDVALUE('Quarter'[period_key])
+RETURN
+    IF(
+        NOT ISBLANK(Q),
+        CALCULATE(
+            [Gross Margin],
+            REMOVEFILTERS('Quarter'),
+            'Quarter'[period_key] = Q - 4
+        )
+    )
+
+Gross Margin Change pp =
+VAR PriorMargin = [Prior Year Same Quarter Gross Margin]
+RETURN
+    IF(
+        NOT ISBLANK(PriorMargin) && NOT ISBLANK([Gross Margin]),
+        100 * ([Gross Margin] - PriorMargin)
+    )
