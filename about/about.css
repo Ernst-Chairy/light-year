@@ -1,9 +1,9 @@
 /* About is a quiet personal folio, not another portal or project grid.
    Both language editions embed this page-scoped source atomically. */
 body[data-edition="about"] {
-  --night:#0a1731;
-  --white:#eee7df;
-  --muted:#becbdf;
+  --night:#06132f;
+  --white:#eff1f7;
+  --muted:#d2d8e4;
   --gold:#d8bb92;
   --line:#a3b6d136;
   --about-serif:Cormorant,Georgia,"Times New Roman",serif;
@@ -11,28 +11,47 @@ body[data-edition="about"] {
   isolation:isolate;
   color:#e8e5e4;
   color-scheme:dark;
-  background:#09172d;
+  background:#06132f;
 }
 body[data-edition="about"]::before {
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
-  background:#09172d;
+  background:#06132f;
 }
-/* The threshold is a fixed, independent landscape; editorial content travels
-   above it. No animation can soften or move the stonework or stars wholesale. */
-.about-nightscape { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
-.about-nightscape img, .about-nightscape canvas {
-  position:absolute; inset:0; width:100%; height:100%; display:block;
+/* About has its own approved painted star-scroll in Home's night palette.
+   This fixed layer remains behind every actual About illustration. */
+.about-nightscape { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; background:#06132f; }
+.about-nightscape img {
+  display:block;position:absolute;left:50%;top:0;max-width:none;width:max(calc(100vw + 28px),calc(100svh * .70));height:auto;
+  transform:translate3d(calc(-50% + var(--art-x,0px)),var(--art-y,0px),0);will-change:transform;
+  transform-origin:50% 30%;animation:about-sky-drift 11s ease-in-out infinite alternate;
 }
-.about-nightscape img { object-fit:cover; object-position:50% 50%; }
+.about-nightscape canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;z-index:2;}
 .about-nightscape::after {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(90deg,#061529bb 0%,#08172d80 38%,#09172b22 78%,#070e1c22 100%),
-             linear-gradient(180deg,#07142720,#08172c05 54%,#07172d61);
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#04112f28 0%,#05132f0b 38%,#07163023 100%),
+    linear-gradient(90deg,#06132f0b,#06132f13 50%,#06132f0b);
 }
-@media(max-aspect-ratio:1/1) {
-  .about-nightscape img { object-position:53% 50%; }
-  .about-nightscape::after { background:linear-gradient(180deg,#06152992 0%,#07162b87 34%,#08172c8f 69%,#071629b5); }
+/* Air and nebula shine gently and independently of the words. The actual
+   painting drifts a few pixels; the soft illumination follows the sky arcs. */
+.about-nightscape::before {
+  content:"";position:absolute;inset:-5%;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 13% 24%,#96acfa43,transparent 32%),
+    radial-gradient(ellipse at 92% 65%,#a1b5ff4b,transparent 33%),
+    radial-gradient(ellipse at 22% 91%,#a0a4ed2d,transparent 29%);
+  animation:about-nebula-light 6.4s ease-in-out infinite alternate;
+  mix-blend-mode:screen;
 }
+@keyframes about-sky-drift {
+  from {translate:-4px -4px;scale:1.012}
+  to {translate:5px 5px;scale:1.021}
+}
+@keyframes about-nebula-light {
+  0% {opacity:.24;transform:translate3d(-2%,-2%,0) scale(1.04)}
+  48% {opacity:.72;}
+  100% {opacity:.88;transform:translate3d(3%,2%,0) scale(1.1)}
+}
+.about-nightscape[data-motion="paused"] img,.about-nightscape[data-motion="paused"]::before {animation-play-state:paused;will-change:auto;}
+@media(prefers-reduced-motion:reduce){.about-nightscape img,.about-nightscape::before{animation:none;will-change:auto;}}
 body[data-edition="about"] .blog-header {
   background:#0c1931dc; border-color:#a3b6d12e;
   --muted:#c4d0e2; --gold:#d9bd94; color:#eee7df;

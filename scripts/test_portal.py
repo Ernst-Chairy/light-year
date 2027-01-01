@@ -342,15 +342,22 @@ def check_about_motion(browser):
         page.goto("https://www.light-year.space/about/")
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         bg=page.locator(".about-nightscape")
-        canvas=page.locator("#about-sea")
+        canvas=page.locator("#night-atmosphere")
         before=bg.bounding_box()
         page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
         assert page.locator(".about-portrait").evaluate("e=>e.getBoundingClientRect().bottom<0")
         assert bg.bounding_box()==before
+        # The original shared Home meteor/twinkle engine is actually alive.
+        page.wait_for_function("Number(document.querySelector('#night-atmosphere').dataset.meteorCount)>=1")
         sample="e=>e.toDataURL()"
         first=canvas.evaluate(sample)
+        art=page.locator(".about-nightscape img")
+        flow=art.evaluate("e=>getComputedStyle(e).translate")
+        glow=bg.evaluate("e=>getComputedStyle(e,'::before').opacity")
         page.wait_for_timeout(1300)
         assert canvas.evaluate(sample)!=first
+        assert art.evaluate("e=>getComputedStyle(e).translate")!=flow
+        assert bg.evaluate("e=>getComputedStyle(e,'::before').opacity")!=glow
         page.screenshot(path=OUT/f"about-background-{width}-a.png")
         page.wait_for_timeout(1100)
         page.screenshot(path=OUT/f"about-background-{width}-b.png")
@@ -359,12 +366,22 @@ def check_about_motion(browser):
         still=canvas.evaluate(sample)
         page.wait_for_timeout(800)
         assert canvas.evaluate(sample)==still
+        assert art.evaluate("e=>getComputedStyle(e).animationPlayState")=="paused"
+        assert bg.evaluate("e=>getComputedStyle(e,'::before').animationPlayState")=="paused"
         page.locator("#about-motion").evaluate("b=>b.click()")
         assert bg.get_attribute("data-motion")=="playing"
         page.wait_for_timeout(250)
         assert canvas.evaluate(sample)!=still
+        # A blank tap generates the same Home diffraction star, no navigation.
+        page.mouse.click(6,height//2)
+        assert page.locator(".pointer-starlight").count()==1
+        assert int(canvas.get_attribute("data-response-count"))>=1
+        page.emulate_media(reduced_motion="reduce")
+        page.wait_for_function("document.querySelector('.about-nightscape').dataset.motion==='paused'")
+        assert art.evaluate("e=>getComputedStyle(e).animationName")=="none"
+        page.emulate_media(reduced_motion="no-preference")
     page.close()
-    print("About fixed background moves independently of avatar/map, and pauses exactly, desktop and mobile.",flush=True)
+    print("About fixed original star painting, actual Home meteors/click feedback, drifting nebula, pause and reduced motion on desktop and mobile.",flush=True)
 
 def check_edition(page, key, lang):
     host = "www" if key == "about" else key
@@ -415,7 +432,7 @@ def check_edition(page, key, lang):
         assert page.locator('.about-copy').count()==3
         assert page.locator('.about-career-link').get_attribute('href')=='https://career.light-year.space/projects/profile/'
         assert page.locator('.about-career-link img').evaluate("async i=>{await i.decode();return i.naturalWidth===900&&i.naturalHeight===600&&i.src.includes('/about/career-departure.webp?v=')}")
-        assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1672 && i.naturalHeight===941")
+        assert page.locator('.about-nightscape img').evaluate("i=>i.naturalWidth===1024 && i.naturalHeight===1536 && i.src.includes('/about/personal-night-scroll.webp?v=')")
         page.wait_for_function("document.querySelector('.about-nightscape').dataset.ready==='true'")
         assert page.locator('.about-nightscape').get_attribute('data-motion')=='paused'
         assert page.locator('.about-portrait img').evaluate("i=>i.naturalWidth>0 && i.src.endsWith('/about/isaac-avatar.webp')")
