@@ -428,6 +428,11 @@
       "pathway": "mixed-option",
       "evidence_sha256": "52541b235f6a810701419d4d9506f3755c5fccc1399674711074d3bba88397d1",
       "decision_zh": "海外市场管理校招明确要求接受全球外派，实际初始工作地、国别、培训顺序、派驻期限及最终分配未披露，故派驻选项/分配未定，不视作固定境外任职或长期保证；销售链路及渠道、零售、电商策略为混合管理方向。"
+    },
+    "xyz-robotics-global-business-market-development-trainee-2027": {
+      "pathway": "training-conditional",
+      "evidence_sha256": "f37f31ca69408ad80a41252934a3419c367dfae5ceb4d8ee21db68f85798d9c1",
+      "decision_zh": "上海培养0—6个月；试用考核通过后拟协助德国工作签证并长期在欧洲任职。严格归国内培养后有条件外派，非保证签证、国别、驻地、岗位方向或长期聘用；无日本定向。"
     }
   }
 }
