@@ -179,12 +179,42 @@ def run():
             page.evaluate("scrollTo(0,500)")
             assert page.locator('.postoffice-sky').bounding_box()==box
             page.locator('#motion-control').click()
-            art_frozen=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
+            # The user control updates the pause state synchronously, but CSS
+            # transform animations pause on the next compositor frame. Do not
+            # mistake that pending final frame for continued background motion.
+            # Require both named animations to really settle into paused state.
+            page.wait_for_function("""() => {
+                const sky=document.querySelector('.postoffice-sky');
+                const names=['postal-deep-sea','postal-near-current'];
+                const a=document.getAnimations().filter(x=>names.includes(x.animationName));
+                return document.body.dataset.motionPaused==='true' &&
+                    document.querySelector('#motion-control').getAttribute('aria-pressed')==='true' &&
+                    ['::before','::after'].every(p=>getComputedStyle(sky,p).animationPlayState==='paused') &&
+                    a.length===2 && a.every(x=>x.playState==='paused'&&!x.pending);
+            }""")
+            page.evaluate("""async () => {
+                const names=['postal-deep-sea','postal-near-current'];
+                await Promise.all(document.getAnimations().filter(a=>names.includes(a.animationName)).map(a=>a.ready));
+                await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            }""")
+            paint_snapshot="""e=>({
+                transforms:['::before','::after'].map(p=>getComputedStyle(e,p).transform),
+                clocks:document.getAnimations().filter(a=>['postal-deep-sea','postal-near-current'].includes(a.animationName))
+                    .map(a=>[a.animationName,a.playState,a.currentTime]).sort((a,b)=>a[0].localeCompare(b[0]))
+            })"""
+            art_frozen=sky.evaluate(paint_snapshot)
+            assert len(art_frozen['clocks'])==2 and all(c[1]=='paused' for c in art_frozen['clocks'])
             frozen=page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")
             page.wait_for_timeout(350)
             assert page.locator('#postoffice-motion').evaluate("c=>c.toDataURL()")==frozen
-            assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")==art_frozen
+            assert sky.evaluate(paint_snapshot)==art_frozen, 'both painted transforms and animation clocks must freeze'
             page.locator('#motion-control').click()
+            page.wait_for_function("""() => {
+                const names=['postal-deep-sea','postal-near-current'];
+                const a=document.getAnimations().filter(x=>names.includes(x.animationName));
+                return document.body.dataset.motionPaused==='false' && a.length===2 &&
+                    a.every(x=>x.playState==='running'&&!x.pending);
+            }""")
             composed(page)
             page.wait_for_function("Number(document.querySelector('#route-chart').dataset.deliveryProgress)>.18")
             assert 0<page.locator('#mail-trail').evaluate('e=>Number(e.style.strokeDashoffset)')<100
