@@ -11,8 +11,8 @@ ROOT=Path(__file__).resolve().parents[1]
 # Shared assets are content-versioned by the portal navigation foundation.
 SHARED_CSS = "/home/poetic-navigation.css?v=f921942f662d"
 SHARED_JS = "/home/poetic-navigation.js?v=9dde08f969bf"
-LEARN_CSS = "/home/learn-navigation.css?v=dfcaee8b4fcc"
-LEARN_JS = "/home/learn-navigation.js?v=f088c63d8587"
+LEARN_CSS = "/home/learn-navigation.css?v=422584dec980"
+LEARN_JS = "/home/learn-navigation.js?v=ea6c4978a9b1"
 
 def with_navigation(source):
     for asset in ('home/design.css', 'home/learn-reading.js', 'home/learn-sky.js'):
