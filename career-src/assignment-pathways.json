@@ -408,6 +408,16 @@
       "pathway": "periodic",
       "evidence_sha256": "d0ead3de89ef5eb62da616e6f33a68820f1233bf49fa20e86e6ce44b465de8c7",
       "decision_zh": "广州国内国际产品营销岗；官方明确『能接受根据业务需要开展海外出差或跨时区协作』，仅按需出差，不证明定期频率、长期派驻或常驻。"
+    },
+    "xiaomi-international-product-marketing-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "258d2244d783820c689c7632188dd019f3a087d423452aa71dc7ac116aecf976",
+      "decision_zh": "北京市场类正式校招，全球手机新品发布、市场及传播协作职责明示；未见实际境外工作地、出差频率或派驻承诺。"
+    },
+    "xiaomi-gtm-specialist-2027": {
+      "pathway": "domestic",
+      "evidence_sha256": "83520bd7ca7de27e110553925e8d728f2e879096238004654d3934fed6ec5760",
+      "decision_zh": "深圳市场类正式校招，GTM规划、分析、研发及销售支持；单岗未明确面向任何海外地区、国际业务或派驻安排，公司国际化背景不构成外派证据。"
     }
   }
 }
