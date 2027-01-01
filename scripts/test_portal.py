@@ -96,6 +96,25 @@ def check_home(page):
                          ("非寿险", "non-life")):
         page.fill("#query", query)
         assert page.locator(f'#matches a[href="https://learn.light-year.space/{route}/"]').count() == 1
+    # Published Career readers and the job radar must be discoverable as distinct
+    # destinations in both language editions, not silently resolve to Learn labs.
+    career_queries = (
+        ("jobs/", "2027 校招岗位雷达", "2027 graduate job radar"),
+        ("jobs/briefings/", "校招日报", "Graduate job briefings"),
+        ("cases/business-performance/", "跨境业务经营分析", "Cross-border business performance"),
+        ("cases/market-entry-project/", "东南亚市场进入与海外项目管理", "Southeast Asia market entry"),
+    )
+    for route, zh_title, en_title in career_queries:
+        url = f"https://career.light-year.space/{route}"
+        assert (ROOT / "career" / route / "index.html").is_file()
+        for query in (zh_title, en_title):
+            page.fill("#query", query)
+            link = page.locator(f'#matches a[href="{url}"]')
+            assert link.count() == 1, (query, url)
+            assert link.locator("span").inner_text().startswith(en_title if is_english else zh_title)
+    page.fill("#query", "真实数据")
+    for route in ("cases/business-performance/", "cases/market-entry-project/"):
+        assert page.locator(f'#matches a[href="https://career.light-year.space/{route}"]').count() == 1
     page.fill("#query", "Excel")
     search_edition = "en" if is_english else "zh"
     page.screenshot(path=OUT / f"home-search-excel-390-{search_edition}.png", animations="disabled")
