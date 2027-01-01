@@ -661,8 +661,8 @@ console.log("Career voyage exact public assets: Worker GET/HEAD, origin bytes an
 // Radar's existing public CSS and shared opt-in voyage controller are
 // versioned; retain both true Worker aliases and reject unknown media.
 const radarPublicAssets=new Map([
- ["/career/jobs/jobs.css",["text/css; charset=utf-8","?v=desk-1"]],
- ["/career/jobs/jobs.js",["application/javascript; charset=utf-8","?v=desk-1"]],
+ ["/career/jobs/jobs.css",["text/css; charset=utf-8",hashedQuery("/career/jobs/jobs.css")]],
+ ["/career/jobs/jobs.js",["application/javascript; charset=utf-8",hashedQuery("/career/jobs/jobs.js")]],
  ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 const radarBriefDates=readdirSync(new URL("../career/jobs/briefings/",import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()&&/^20\d{2}-\d{2}-\d{2}$/.test(e.name)).map(e=>e.name).sort();
