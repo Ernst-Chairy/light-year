@@ -1,0 +1,76 @@
+/* Original fictional route folio, scoped to lesson seven. */
+.directions-lesson{--dir-line:#9db8db52;--dir-ink:#edf0f7;--dir-muted:#c4d1e6;--dir-warm:#e6cda6;--dir-route:#a8d5de;--dir-dark:#142945}
+.directions-lesson [hidden]{display:none!important}
+.directions-lesson .directions-intro{line-height:1.75}
+.directions-lesson .privacy-note{color:var(--dir-muted);font-size:.83rem;line-height:1.6}
+.directions-lesson :is(.direction-map-section,.direction-section){border-top:1px solid var(--dir-line);padding:15px 0 6px;margin:15px 0}
+.directions-lesson :is(.direction-section,.direction-map-section)>h2{font:400 clamp(1.4rem,2.85vw,1.95rem)/1.3 var(--ly-display,Georgia,serif);margin:0 0 6px;color:var(--dir-ink)}
+html:lang(zh) .directions-lesson :is(.direction-section,.direction-map-section)>h2{font:500 clamp(1.28rem,2.4vw,1.65rem)/1.5 "Noto Serif CJK SC","Songti SC",serif}
+.directions-lesson .direction-caption,.directions-lesson .direction-section>p{color:var(--dir-muted);font-size:.91rem;line-height:1.65;max-width:72ch;margin:.35rem 0 .65rem}
+.directions-lesson .direction-map{margin:12px 0 6px;max-width:100%;padding:clamp(10px,2vw,20px);border:1px solid var(--dir-line);border-radius:3px;background:radial-gradient(ellipse at 12% 12%,#30466d8a,#0c1e37c9)}
+.directions-lesson .direction-map :is(.direction-origin,.direction-node){display:flex;align-items:center;gap:9px;min-width:0;position:relative}
+.directions-lesson .direction-map :is(.direction-origin,.direction-node)>div{min-width:0;line-height:1.3}
+.directions-lesson .direction-map strong{display:block;color:var(--dir-ink);font-size:clamp(1rem,2vw,1.35rem);font-weight:550;line-height:1.65;white-space:normal}
+.directions-lesson .direction-map rt{font-size:.53em;color:var(--dir-muted)}
+.directions-lesson .direction-map :is(small,.map-label){display:block;color:var(--dir-muted);font-size:.72rem;line-height:1.4}
+.directions-lesson .map-node-dot{height:13px;width:13px;border:2px solid var(--dir-route);border-radius:50%;background:var(--dir-dark);flex:0 0 auto}
+.directions-lesson .direction-origin{border-bottom:1px solid var(--dir-line);padding:0 0 10px}
+.directions-lesson .direction-lines{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:10px;margin-top:10px}
+.directions-lesson .direction-line{position:relative;min-width:0;padding:0 10px 7px;border-left:3px solid var(--dir-route);border-radius:1px}
+.directions-lesson .direction-other{border-color:#899bb4}
+.directions-lesson .direction-other .map-node-dot{border-color:#899bb4}
+.directions-lesson .direction-map[data-choice="7"] [data-route="7"],.directions-lesson .direction-map[data-choice="3"] [data-route="3"]{background:#42628568;outline:1px solid #c6dff1;outline-offset:2px}
+.directions-lesson .direction-map[data-choice="other"] .direction-line{outline:1px dashed #b5b8c6}
+.directions-lesson .direction-segment{display:flex;gap:9px;align-items:center;padding:7px 0;min-width:0;color:var(--dir-ink)}
+.directions-lesson .map-route-badge{display:inline-block;padding:3px 9px;line-height:1.7;font-size:.95rem;color:#142945;background:#b5d5df;border-radius:2px}
+.directions-lesson .map-route-badge rt{color:#203952}
+.directions-lesson .direction-other .map-route-badge{background:#aebdcd}
+.directions-lesson .direction-arrow{color:var(--dir-route);font-weight:600;line-height:1;font-size:1.25rem}
+.directions-lesson .map-walk{font-size:.82rem;color:var(--dir-muted)}
+.directions-lesson .direction-destination .map-node-dot{background:#e6cda6;border-color:#e6cda6}
+.directions-lesson .map-other-note,.directions-lesson .direction-map figcaption{font-size:.77rem;color:var(--dir-muted);line-height:1.55;margin:.65rem 0 0}
+.directions-lesson .direction-map figcaption{border-top:1px solid var(--dir-line);padding-top:8px}
+.directions-lesson .direction-dialogue-row{display:grid;grid-template-columns:minmax(70px,.24fr) minmax(0,1fr);gap:8px 15px;align-items:baseline;border-top:1px solid var(--dir-line);padding:9px 0}
+.directions-lesson .direction-speaker{font-size:.78rem;color:var(--dir-muted)}
+.directions-lesson :is(.direction-dialogue-row,.direction-pattern,.direction-answer) p[lang=ja]{font-size:clamp(1.05rem,2.1vw,1.23rem);color:var(--dir-ink);margin:.2rem 0;line-height:1.8;font-family:"Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif}
+.directions-lesson ruby rt{color:#c1d7ed;font-size:.55em;text-shadow:none}
+.directions-lesson .direction-translation{color:#e0ceae;font-size:.92rem;margin:.25rem 0;line-height:1.5}
+.directions-lesson .direction-explain{color:var(--dir-muted);font-size:.86rem;margin:.2rem 0 .5rem;line-height:1.65}
+.directions-lesson .direction-pattern{padding:9px 0;border-top:1px solid var(--dir-line)}
+.directions-lesson .direction-wordbank{border-top:1px solid var(--dir-line);padding:10px 0}
+.directions-lesson :is(.direction-wordbank,.direction-question) h3{color:var(--dir-ink);font-size:1rem;font-weight:550;margin:0 0 6px}
+.directions-lesson .direction-wordbank dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:.65rem 0 0;gap:6px 12px}
+.directions-lesson .direction-wordbank dl>div{border-top:1px solid #9db8db32;padding:5px 0;min-width:0}
+.directions-lesson .direction-wordbank dt{font-size:1rem;color:var(--dir-ink);line-height:1.75}
+.directions-lesson .direction-wordbank dd{font-size:.78rem;color:var(--dir-muted);margin:0}
+.directions-lesson .direction-question{padding:13px 0;border-top:1px solid var(--dir-line);scroll-margin-top:100px}
+.directions-lesson .direction-question-ja{font-size:1.13rem;line-height:1.8;margin:.45rem 0;color:var(--dir-ink);font-family:"Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif}
+.directions-lesson .direction-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0}
+.directions-lesson .direction-options button,.directions-lesson button.direction-reset{min-height:44px;min-width:0;border:1px solid #9bb9d0a6;border-radius:3px;background:#172c49;color:#edf0f7;font:500 .87rem/1.5 var(--ly-sans,system-ui);text-align:left;overflow-wrap:anywhere;padding:8px 10px;cursor:pointer}
+.directions-lesson .direction-options button[lang=ja]{font-size:1rem;line-height:1.7}
+.directions-lesson .direction-options button.direction-correct{background:#c7e0d9;color:#153735;border-color:#d9efe9}
+.directions-lesson .direction-options button.direction-incorrect{background:#382b38;color:#f3d8d3;border-color:#cc9a9a}
+.directions-lesson .direction-options button.direction-selected{outline:2px solid #efd7ab;outline-offset:2px}
+.directions-lesson :is(button,summary):focus-visible{outline:3px solid #f4d7a5;outline-offset:3px}
+.directions-lesson .direction-options button:hover,.directions-lesson button.direction-reset:hover{border-color:#f1d7aa}
+.directions-lesson .direction-feedback{min-height:1.35rem;color:var(--dir-muted);font-size:.84rem;margin:.3rem 0}
+.directions-lesson .direction-answer{border-block:1px solid #9db8db35;padding:4px 0;margin:.4rem 0 0}
+.directions-lesson .direction-answer summary{font-size:.87rem;color:var(--dir-warm);min-height:44px;padding:8px 0;cursor:pointer}
+.directions-lesson .direction-answer p:not([lang=ja]){font-size:.85rem;line-height:1.6;color:var(--dir-muted);margin:.3rem 0 .7rem}
+.directions-lesson button.direction-reset{margin:.4rem 0;display:inline-flex;align-items:center}
+.directions-lesson .direction-sources a{color:#d3e5ef;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:700px){
+ .directions-lesson .direction-dialogue-row{grid-template-columns:1fr;gap:2px;padding:9px 0}
+ .directions-lesson .direction-wordbank dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .directions-lesson .direction-options{grid-template-columns:1fr}
+ .directions-lesson .direction-section,.directions-lesson .direction-map-section{padding:12px 0 4px;margin:12px 0}
+}
+@media(max-width:400px){
+ .directions-lesson .direction-map{padding:9px}
+ .directions-lesson .direction-lines{gap:6px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+ .directions-lesson .direction-line{padding-inline:6px;border-left-width:2px}
+ .directions-lesson .direction-map :is(.direction-origin,.direction-node){gap:5px}
+ .directions-lesson .map-node-dot{width:10px;height:10px}
+ .directions-lesson .direction-map .map-label{font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){.directions-lesson *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

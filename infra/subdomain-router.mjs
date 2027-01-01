@@ -98,11 +98,13 @@ function nonLifePath(pathname) {
 const japanesePages = new Set([
   "/japanese/kana/", "/japanese/lessons/", "/japanese/lessons/greetings/",
   "/japanese/lessons/introductions/", "/japanese/lessons/clarification/",
-  "/japanese/lessons/particles/", "/japanese/lessons/verbs/", "/japanese/lessons/daily-schedule/",
+  "/japanese/lessons/particles/", "/japanese/lessons/verbs/", "/japanese/lessons/daily-schedule/", "/japanese/lessons/directions/",
   "/japanese/practice/", "/japanese/practice/grammar/", "/japanese/roadmap/"
 ]);
+const japaneseDirectionsAssets = new Set(["/japanese/lessons/directions/directions.css","/japanese/lessons/directions/directions.js"]);
 function japanesePath(pathname) {
   const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
+  if (japaneseDirectionsAssets.has(publicPath)) return publicPath;
   const page=publicPath.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
   return japanesePages.has(page)?page:null;
 }

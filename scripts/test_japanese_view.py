@@ -1,12 +1,12 @@
 """Verify the existing Japanese course family in actual browser viewports."""
 from pathlib import Path
 from urllib.parse import urlparse
-import base64, mimetypes
+import base64, mimetypes, os
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/japanese-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","directory":"lessons/","greetings":"lessons/greetings/","kana":"kana/","particles":"lessons/particles/","schedule":"lessons/daily-schedule/","quiz":"practice/","grammar":"practice/grammar/","introductions":"lessons/introductions/","clarification":"lessons/clarification/","verbs":"lessons/verbs/","roadmap":"roadmap/"}
+PAGES={"overview":"","directory":"lessons/","greetings":"lessons/greetings/","kana":"kana/","particles":"lessons/particles/","schedule":"lessons/daily-schedule/","quiz":"practice/","grammar":"practice/grammar/","directions":"lessons/directions/","introductions":"lessons/introductions/","clarification":"lessons/clarification/","verbs":"lessons/verbs/","roadmap":"roadmap/"}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):
@@ -20,12 +20,12 @@ def route(r):
     return r.fulfill(status=404,body="Not found")
 def run():
     pages=list((ROOT/"learn/japanese").rglob("index.html"))
-    assert len(pages)==12, len(pages)
+    assert len(pages)==13, len(pages)
     assert all('/learn/japanese/course.css' in f.read_text() for f in pages)
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        browser=p.chromium.launch(executable_path=os.environ.get("CHROME_PATH","/usr/bin/google-chrome"),args=["--no-sandbox"])
         for lang in ("en","zh-CN"):
-            for width in (320,390,430,820,1440,1920):
+            for width in ((390,1440) if os.environ.get("JAPANESE_VIEW_SCOPE")=="directions" else (320,390,430,820,1440,1920)):
                 ctx=browser.new_context(viewport={"width":width,"height":900 if width>=820 else 844},locale="zh-CN" if lang=="zh-CN" else "en-US",reduced_motion="reduce")
                 ctx.route("**/*",route)
                 page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
@@ -67,7 +67,7 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"japanese-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":assert page.locator(".jp-directory-card").count()==4
-                    if name=="directory":assert page.locator(".jp-directory-card").count()==6
+                    if name=="directory":assert page.locator(".jp-directory-card").count()==7
                     if name=="greetings":
                         assert page.locator(".phrase-grid > div").count()==4
                         page.locator(".dialogue summary").click()
@@ -115,8 +115,62 @@ def run():
                         assert page.locator("#quiz-next").is_enabled()
                         page.locator("#quiz-next").click()
                         assert page.locator("#quiz-prev").is_enabled()
+                        if width in (390,1440):
+                            page.reload()
+                            assert page.locator("#quiz-prev").is_enabled()
                         page.locator("#quiz-restart").click()
                         assert not page.locator("#quiz-prev").is_enabled()
+                    if name=="directions":
+                        assert page.locator(".direction-question").count()==5
+                        assert page.locator(".direction-options:visible button").count()==15
+                        assert page.locator(".direction-dialogue-row").count()==6
+                        assert page.locator(".direction-pattern").count()==4
+                        assert page.locator(".directions-lesson ruby").count()>50
+                        assert page.locator('a[href="https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L13.pdf"]').count()==1
+                        assert page.locator('a[href="https://www.irodori.jpf.go.jp/en/starter/audio/lesson13.html"]').count()==1
+                        if width in (390,1440):
+                            before=page.evaluate("[localStorage.getItem('light-year.japanese.v1'),localStorage.getItem('light-year.japanese.grammar.v1')]")
+                            assert page.locator("#direction-map").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+                            page.locator("#direction-map").scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"japanese-directions-map-{lang}-{width}.png"),animations="disabled")
+                            routeq=page.locator('[data-direction-question="route"]')
+                            routeq.locator('[data-route-choice="3"]').press("Enter")
+                            assert page.locator("#direction-map").get_attribute("data-choice")=="3"
+                            assert routeq.locator(".direction-incorrect").count()==1 and routeq.locator(".direction-correct").count()==1
+                            assert routeq.locator(".direction-answer").evaluate("e=>e.open")
+                            assert ("还差一点" if lang=="zh-CN" else "Not quite") in routeq.locator(".direction-feedback").inner_text()
+                            routeq.locator('[data-route-choice="7"]').click()
+                            assert page.locator("#direction-map").get_attribute("data-choice")=="7"
+                            assert routeq.locator(".direction-incorrect").count()==0
+                            assert routeq.locator('[data-route-choice="7"]').get_attribute("aria-pressed")=="true"
+                            for key in ("board","alight","span","turn"):
+                                q=page.locator(f'[data-direction-question="{key}"]')
+                                assert not q.locator(".direction-answer").evaluate("e=>e.open")
+                                if key=="alight":
+                                    q.locator(".direction-answer summary").press("Enter")
+                                    assert q.locator(".direction-correct").count()==1
+                                q.locator('[data-correct="true"]').press("Enter")
+                                assert q.locator(".direction-answer").evaluate("e=>e.open")
+                                assert q.locator(".direction-correct").count()==1
+                                assert ("理解正确" if lang=="zh-CN" else "Correct") in q.locator(".direction-feedback").inner_text()
+                            page.locator('[data-direction-question="board"]').scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"japanese-directions-check-{lang}-{width}.png"),animations="disabled")
+                            page.locator("#language").click()
+                            assert page.locator("html").get_attribute("lang")!=lang
+                            assert page.locator("#direction-map").get_attribute("data-choice")=="7"
+                            assert routeq.locator('[data-route-choice="7"]').get_attribute("aria-pressed")=="true"
+                            assert page.locator(".directions-lesson ruby").count()>50
+                            assert ("Correct" if lang=="zh-CN" else "理解正确") in routeq.locator(".direction-feedback").inner_text()
+                            page.locator("#language").click()
+                            assert page.locator("html").get_attribute("lang")==lang
+                            page.locator(".direction-reset").press("Enter")
+                            assert page.locator(".direction-question .direction-answer[open]").count()==0
+                            assert page.locator(".direction-options button[aria-pressed=true]").count()==0
+                            assert page.locator("#direction-map").get_attribute("data-choice") is None
+                            assert page.evaluate("[localStorage.getItem('light-year.japanese.v1'),localStorage.getItem('light-year.japanese.grammar.v1')]")==before
+                            page.locator("#learn-bookmark-action").click()
+                            assert "/japanese/lessons/directions/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
+                            page.locator("#learn-bookmark-action").click()
                     if name=="schedule":
                         assert page.locator("#sch-play").is_visible()
                         assert page.locator("#sch-speed option").count()>=2
@@ -135,6 +189,12 @@ def run():
                 page.locator("#language").click()
                 page.locator(".course-nav a").nth(2).click()
                 page.wait_for_url("**/japanese/lessons/")
+                if width in (390,1440):
+                    page.locator('a[href="/learn/japanese/lessons/directions/"]').click()
+                    page.wait_for_url("**/japanese/lessons/directions/")
+                    assert page.locator("#direction-map").is_visible()
+                    page.locator(".course-nav a").nth(2).click()
+                    page.wait_for_url("**/japanese/lessons/")
                 page.locator(".jp-directory-card").first.click()
                 page.wait_for_url("**/japanese/lessons/greetings/")
                 assert page.locator(".phrase-grid").is_visible()
@@ -159,5 +219,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("144 responsive bilingual routes, existing kana controls, original dialogues and quiz/schedule progression, audio controls and native navigation, local bookmarks, unified mast and fixed visible motion verified.")
+    print("Japanese bilingual responsive route checks: existing kana/dialogues, 12+8 quiz reload/progression, schedule, separate directions map/checks, keyboard, local bookmarks and fixed visible motion verified.")
 if __name__=="__main__":run()

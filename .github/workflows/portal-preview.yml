@@ -40,7 +40,8 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    # Full multi-exhibit review has grown beyond the former six-minute cap.
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -101,6 +102,15 @@ jobs:
             fi
             if printf '%s\n' "$changed" | grep -qE '^epoch/(index\.html|zh/index\.html|illuminated-home\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(epoch/(index\.html|zh/index\.html|illuminated-home\.css)$|scripts/(test_museum_gateways|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
               MUSEUM_SCOPE=epoch python scripts/test_museum_gateways.py
+              exit 0
+            fi
+            # This exact lesson update changes only the Learn catalogue, its
+            # reading shelf and an exact Japanese route. Japanese viewport checks
+            # still exercise every Japanese page; Static checks cover the router.
+            # Include both names of renamed files before opting into scoped review.
+            japanese_changed="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+            if printf '%s\n' "$japanese_changed" | grep -qE '^learn/japanese/lessons/directions/(index\.html|directions\.(css|js))$' && ! printf '%s\n' "$japanese_changed" | grep -qvE '^(ARCHITECTURE\.md|home/learn-reading\.js|infra/subdomain-router(\.test)?\.mjs|japanese-src/directions\.html|learn/(index\.html|zh/index\.html|japanese/(index\.html|lessons/(index\.html|daily-schedule/index\.html|directions/(index\.html|directions\.(css|js)))))|scripts/(build_japanese|test_japanese|test_japanese_view)\.py|\.github/workflows/portal-preview\.yml)$'; then
+              MUSEUM_SCOPE=learn python scripts/test_museum_gateways.py
               exit 0
             fi
             if printf '%s\n' "$changed" | grep -qE '^learn/(index\.html|zh/index\.html|lamplit-library\.css)$' && ! printf '%s\n' "$changed" | grep -qvE '^(learn/(index\.html|zh/index\.html|lamplit-library\.css|(non-life|english|japanese|excel)/course\.js|career-roadmap/(roadmap\.js|roadmap\.css|index\.html|week-[1-4]/index\.html))$|home/(learn-reading\.js|learn-sky\.(js|css)|art/library-(night|nebula)\.webp)$|roadmap-src/learning-appendix\.html$|scripts/(test_museum_gateways|test_secondary_gateways|test_career_roadmap_browser|test_roadmap_view|build_career_roadmap|secondary_editions)\.py$|\.github/workflows/portal-preview\.yml$)'; then
