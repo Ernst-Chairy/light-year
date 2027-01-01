@@ -44,6 +44,69 @@ def source_checks():
         assert nav.count('aria-current="page"')==1,p
     return pages
 
+def verify_reading_edge(page,offset,menu=False):
+    """Actual closed foreground edge; do not clip artwork or change layout."""
+    page.wait_for_function("document.body.classList.contains('voyage-enhanced')")
+    page.evaluate("document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'})")
+    page.wait_for_function("!document.querySelector('[data-career-reading-edge]')")
+    sky=page.locator(".voyage-stage").bounding_box()
+    mast=page.locator("#career-poetic-mast")
+    page.evaluate("y=>window.scrollTo({top:y,behavior:'instant'})",offset)
+    page.wait_for_function("!!document.querySelector('[data-career-reading-edge]')")
+    assert mast.evaluate("e=>{const s=getComputedStyle(e);return s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.backgroundImage==='none'&&s.boxShadow==='none'&&s.backdropFilter==='none'}")
+    assert page.locator(".voyage-stage").bounding_box()==sky
+    assert page.locator(".voyage-stage[data-career-reading-edge],#career-poetic-mast[data-career-reading-edge]").count()==0
+    coord=page.locator("[data-career-reading-edge]").evaluate_all("""es=>es.map(e=>{const r=e.getBoundingClientRect(),edge=document.querySelector('#career-poetic-mast').getBoundingClientRect().bottom;return [r.top+parseFloat(e.style.getPropertyValue('--career-reading-cut')),Math.min(r.bottom,edge),getComputedStyle(e).clipPath]})""")
+    assert coord and all(abs(a-b)<=1.1 and clip.startswith('inset(') for a,b,clip in coord),coord
+    if page.locator("main.radar").count():
+        assert page.locator("main.radar[data-career-reading-edge]").count()==0
+        if page.evaluate("innerWidth>900") and offset>=630:
+            assert abs(page.locator(".radar-controls").bounding_box()["y"]-mast.bounding_box()["height"])<=1.1
+    if menu:
+        y=page.evaluate("scrollY")
+        page.locator("#voyage-menu").press("Enter")
+        page.wait_for_function("document.body.classList.contains('poetic-menu-disclosed') && !document.querySelector('[data-career-reading-edge]')")
+        assert page.locator("#voyage-nav").is_visible()
+        assert page.locator("[data-poetic-menu-space]").count()==1
+        page.keyboard.press("Escape")
+        page.wait_for_function("!document.body.classList.contains('poetic-menu-disclosed') && !!document.querySelector('[data-career-reading-edge]')")
+        assert page.locator("#voyage-nav").is_hidden() and page.locator("[data-poetic-menu-space]").count()==0
+        assert abs(page.evaluate("scrollY")-y)<=1
+        assert page.locator(".voyage-stage").bounding_box()==sky
+    page.evaluate("document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'})")
+    page.wait_for_function("!document.querySelector('[data-career-reading-edge]')")
+    assert page.locator(".voyage-stage").bounding_box()==sky
+
+def verify_reader_focus(page):
+    """Exercise a real case input, then synthetic native overlays in the local test DOM."""
+    control=page.locator("#q-gmv")
+    # A newly focused control behind the mast comes just into view.
+    control.evaluate("e=>{document.activeElement.blur();const edge=document.querySelector('#career-poetic-mast').getBoundingClientRect().bottom;scrollTo({top:e.getBoundingClientRect().top+scrollY-edge/2,behavior:'instant'})}")
+    page.wait_for_function("document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    control.evaluate("e=>e.focus({preventScroll:true})")
+    page.wait_for_function("document.activeElement.id==='q-gmv' && document.activeElement.getBoundingClientRect().top>=document.querySelector('#career-poetic-mast').getBoundingClientRect().bottom+5")
+    manual=control.evaluate("e=>{const edge=document.querySelector('#career-poetic-mast').getBoundingClientRect().bottom;scrollTo({top:e.getBoundingClientRect().top+scrollY-edge/2,behavior:'instant'});return scrollY}")
+    page.wait_for_function("!document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    assert page.evaluate("scrollY")==manual and control.evaluate("e=>e===document.activeElement")
+    control.evaluate("e=>e.blur()")
+    page.wait_for_function("document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    assert page.evaluate("scrollY")==manual
+    page.evaluate("""()=>{const d=document.createElement('dialog');d.id='test-reading-dialog';d.innerHTML='<button>Close</button>';document.querySelector('main').append(d);d.showModal()}""")
+    page.wait_for_function("!document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    assert page.locator('#test-reading-dialog').is_visible()
+    page.evaluate("()=>{const d=document.querySelector('#test-reading-dialog');d.close();d.remove();document.activeElement.blur();window.scrollTo({top:430,behavior:'instant'})}")
+    page.wait_for_function("document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    page.evaluate("""()=>{const d=document.createElement('div');d.id='test-reading-popover';d.setAttribute('popover','manual');d.textContent='Test overlay';document.querySelector('main').append(d);d.showPopover()}""")
+    page.wait_for_function("!document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    assert page.locator('#test-reading-popover').is_visible()
+    # Removal before the queued toggle event bubbles must not leave clipping off.
+    page.evaluate("()=>{const d=document.querySelector('#test-reading-popover');d.hidePopover();d.remove()}")
+    page.wait_for_function("document.querySelector('main').hasAttribute('data-career-reading-edge')")
+    page.evaluate("location.hash='debrief'")
+    page.wait_for_function("document.querySelector('#debrief').getBoundingClientRect().top>=document.querySelector('#career-poetic-mast').getBoundingClientRect().bottom && document.querySelector('#debrief').getBoundingClientRect().top<innerHeight")
+    page.evaluate("history.replaceState(null,'',location.pathname);document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'})")
+    page.wait_for_function("!document.querySelector('[data-career-reading-edge]')")
+
 def inspect(page,relative,lang,width,font_loads):
     path="/" if relative=="index.html" else "/"+relative.removesuffix("index.html")
     if relative=="index.html" and lang=="zh-CN":path="/zh/"
@@ -101,6 +164,10 @@ def inspect(page,relative,lang,width,font_loads):
         assert mast.evaluate("e=>getComputedStyle(e).backgroundImage==='none' && getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)' && getComputedStyle(e).backdropFilter==='none' && getComputedStyle(e).borderBottomWidth==='0px' && getComputedStyle(e).boxShadow==='none'"),(relative,lang,width,"mast must remain transparent while scrolling")
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_function("!document.querySelector('#career-poetic-mast').classList.contains('scrolled')")
+    if relative in ("index.html","jobs/index.html","cases/global-e-bridge/index.html","projects/profile/index.html") and width in (390,1440):
+        offset={"index.html":228,"jobs/index.html":630,"cases/global-e-bridge/index.html":430,"projects/profile/index.html":390}[relative]
+        verify_reading_edge(page,offset,menu=(width==390))
+        if relative=="cases/global-e-bridge/index.html":verify_reader_focus(page)
     if relative=="jobs/index.html":
         jobs=json.loads((ROOT/"career-src/jobs.json").read_text())
         assert page.locator(".job-card").count()==len(jobs)
@@ -112,7 +179,7 @@ def inspect(page,relative,lang,width,font_loads):
 def run():
     pages=source_checks()
     OUT.mkdir(parents=True,exist_ok=True)
-    representatives={'index.html','jobs/index.html','jobs/briefings/index.html','projects/index.html','projects/profile/index.html','paths/project/index.html','cases/margin/index.html','cases/business-performance/index.html','evidence/index.html'}
+    representatives={'index.html','jobs/index.html','jobs/briefings/index.html','projects/index.html','projects/profile/index.html','paths/project/index.html','cases/margin/index.html','cases/business-performance/index.html','cases/global-e-bridge/index.html','evidence/index.html'}
     count=0
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get("CAREER_NAV_CHROMIUM","/usr/bin/google-chrome"),args=["--no-sandbox"])

@@ -423,3 +423,15 @@ header#career-poetic-mast #voyage-nav a:focus-visible {
   header#career-poetic-mast #voyage-nav a { font-size:27px; }
   html:lang(zh) header#career-poetic-mast #voyage-nav a { font-size:24px; }
 }
+
+/* The mast remains an entirely transparent foreground layer. As Career's
+   scrolling reading content passes its lower edge, clip only the foreground;
+   the independently fixed night sea and nav remain untouched. The established
+   mobile menu continues to own its own push-flow and clipping when disclosed. */
+html body[data-section="career"] [data-career-reading-edge]:not([data-poetic-menu-foreground]){
+  clip-path:inset(var(--career-reading-cut,0px) -16px -16px -16px);
+}
+html body[data-section="career"] .job-list[data-career-list-border-under-mast]{border-top-color:transparent;}
+html body[data-section="career"] :is(main:target,main :target,.voyage-utility :target){
+  scroll-margin-top:calc(var(--voyage-bar,66px) + 12px);
+}
