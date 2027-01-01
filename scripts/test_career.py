@@ -84,6 +84,8 @@ def check(browser,base,live=False,out=None):
         page.locator('.resource-pair a[href*="/2026-12-29/"]').click()
         assert 'First edition' in page.locator('h1').inner_text()
         page.goto(base);assert page.locator('html').get_attribute('lang')=='en'
+        page.locator('#paths a[href="/career/paths/"]').click()
+        assert page.url.rstrip('/').endswith('/paths')
         for key in PATHS:
             page.locator('#path-'+key+' .source').click()
             assert page.url.rstrip('/').endswith('/paths/'+key)
@@ -92,6 +94,7 @@ def check(browser,base,live=False,out=None):
             assert page.locator('h1').inner_text().isascii()
             capture(key)
             page.locator('.reader .crumb a').first.click()
+        page.goto(base.rstrip('/')+'/cases/')
         for key in CASES:
             page.locator(f'#cases a[href*="/{key}/"]').click()
             assert page.url.rstrip('/').endswith('/cases/'+key)
@@ -138,7 +141,7 @@ def check(browser,base,live=False,out=None):
             name=file.value.suggested_filename
             assert file.value.path().read_bytes()==(ROOT/'career/files'/name).read_bytes()
             page.locator('.reader .crumb a').first.click()
-        page.locator('#evidence .step-link').click();page.locator('#track').select_option('bi');page.locator('.check input').first.check()
+        page.locator('main a[href="/career/evidence/"]').click();page.locator('#track').select_option('bi');page.locator('.check input').first.check()
         assert page.locator('#count').inner_text()=='1 / 4'
         page.reload();assert page.locator('#count').inner_text()=='0 / 4'
         assert not errors,errors

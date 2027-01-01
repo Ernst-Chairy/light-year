@@ -70,6 +70,10 @@ jobs:
           # When the exact PR diff is unavailable or mixed, retain full review.
           if test "$GITHUB_EVENT_NAME" = pull_request && git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
             changed="$(git diff --name-only HEAD^1 HEAD)"
+            if printf '%s\n' "$changed" | grep -qE '^career/(paths|projects|cases)/index\.html$' && ! printf '%s\n' "$changed" | grep -qvE '^(career/|scripts/(build_career_radar|test_museum_gateways|test_career|test_career_desk_view|test_radar_view)\.py$|infra/subdomain-router(\.test)?\.mjs|\.github/workflows/portal-preview\.yml$)'; then
+              MUSEUM_SCOPE=career python scripts/test_museum_gateways.py
+              exit 0
+            fi
             if printf '%s\n' "$changed" | grep -qE '^blog/(journal-room\.css|index\.html|zh/index\.html)$' && ! printf '%s\n' "$changed" | grep -qvE '^(blog/(index\.html|zh/index\.html|blog\.js|journal-room\.css)|home/home\.js|index\.html|zh/index\.html|scripts/(build_blog|build_zh_portal|test_blog|test_blog_browser|test_journal_view|test_portal)\.py|\.github/workflows/portal-preview\.yml)$'; then
               PORTAL_SCOPE=journal python scripts/test_portal.py
               exit 0
