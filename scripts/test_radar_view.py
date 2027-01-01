@@ -51,8 +51,8 @@ def run():
                     page.wait_for_function("document.documentElement.lang === "+repr(lang)+" && document.body.classList.contains('voyage-enhanced')")
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
-                    assert page.locator("#voyage-nav a").all_text_contents()==(["Radar","Paths","Cases"] if lang=="en" else ["雷达","航线","案例"])
-                    assert page.locator("#voyage-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/career/jobs/","https://career.light-year.space/#paths","https://career.light-year.space/#cases"]
+                    assert page.locator("#voyage-nav a").all_text_contents()==(["Radar","Paths","Projects","Cases"] if lang=="en" else ["雷达","航线","项目","案例"])
+                    assert page.locator("#voyage-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/career/jobs/","/career/paths/","/career/projects/","/career/cases/"]
                     assert page.locator(".voyage-footer a").count()==0 and "Isaac Cheney" in page.locator(".voyage-footer").inner_text()
                     assert page.locator(".voyage-utility a[href='/career/evidence/']").count()==1
                     sky=page.locator(".voyage-stage")

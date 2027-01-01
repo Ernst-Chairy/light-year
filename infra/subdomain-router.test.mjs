@@ -113,12 +113,14 @@ for(const path of ["/non-life/inference/bayes/lab/private/","/non-life/katex/fon
 }
 console.log("All 53 explicit non-life page paths, aliases, math assets and deny paths passed.");
 // Public Career deep links, aliases and original downloadable worksheets only.
-for(const sub of ['paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','cases/business-performance','cases/market-entry-project','evidence']){
+for(const sub of ['paths','projects','cases','paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','cases/business-performance','cases/market-entry-project','evidence']){
   const route='/'+sub+'/';
   for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])
     assert.equal(originPath('career',p),'/career'+route,p);
   assert.equal(visitorUrl('/career'+route+'?mode=example#main','https://www.light-year.space/'),'https://career.light-year.space'+route+'?mode=example#main');
 }
+for(const path of ['/media/career-directories.css','/career/media/career-directories.css'])assert.equal(originPath('career',path),'/career/media/career-directories.css');
+assert.equal(originPath('career','/projects/private/'),null);
 for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','analysis-brief.md','decision-note.md','evidence-brief.md']){
   const path='/files/'+file;
   assert.equal(originPath('career',path),'/career'+path);

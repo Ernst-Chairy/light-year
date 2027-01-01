@@ -20,7 +20,7 @@ def serve(route):
         path = f'/{ROUTES[host]}{path}'
     elif host=='learn' and path.split('/')[1] in ('non-life','japanese','english','excel','project-management','sql','python','power-bi','career-roadmap','market-entry'):
         path = '/learn'+path
-    elif host=='career' and path.split('/')[1] in ('jobs','paths','cases','evidence','media'):
+    elif host=='career' and path.split('/')[1] in ('jobs','paths','projects','cases','evidence','media'):
         path='/career'+path
     if path.endswith('/'):
         path += 'index.html'
@@ -96,15 +96,13 @@ with sync_playwright() as p:
                 assert page.locator('.compass').get_attribute('viewBox')=='0 0 360 360'
                 assert page.locator('.compass').evaluate("e=>getComputedStyle(e).animationName==='none'")
                 path_routes=['project','management','bi','finance']
-                assert page.locator('.path .source').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/career/paths/{s}/' for s in path_routes]
-                assert page.locator('.resource-pair .step-link').count()==2
-                assert page.locator('.portfolio-dossier').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/career/cases/business-performance/','/career/cases/market-entry-project/']
-                assert all(page.locator('.portfolio-dossier h3').all_text_contents())
-                assert page.locator('#voyage-nav a').count()==3
-                assert page.locator('#voyage-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/career/jobs/','#paths','#cases']
-                assert page.locator('#voyage-nav a').all_text_contents()==(['Radar','Paths','Cases'] if lang=='en' else ['雷达','航线','案例'])
+                assert page.locator('.career-door .career-door-link').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/career/projects/','/career/paths/','/career/cases/']
+                assert page.locator('.portfolio-dossier,.path .source,.resource-pair .step-link').count()==0
+                assert page.locator('#voyage-nav a').count()==4
+                assert page.locator('#voyage-nav a').evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==['/career/jobs/','/career/paths/','/career/projects/','/career/cases/']
+                assert page.locator('#voyage-nav a').all_text_contents()==(['Radar','Paths','Projects','Cases'] if lang=='en' else ['雷达','航线','项目','案例'])
                 assert page.locator('.voyage-footer a').count()==0 and 'Isaac Cheney' in page.locator('.voyage-footer').inner_text()
-                assert page.locator('#sources .voyage-learn').count()==1
+                assert page.locator('#evidence .voyage-learn').count()==1
             widths=(320,360,390,430,768,820,1024,1440,1920) if host in ('universe','epoch','learn','career') else (320,390,820,1440)
             for width in widths:
                 page.set_viewport_size({'width':width,'height':844 if host in ('universe','epoch','learn','career') and width<=430 else 900})
@@ -112,7 +110,7 @@ with sync_playwright() as p:
                 assert page.locator('h1').first.is_visible()
                 if host=='career':
                     cta=page.locator('.hero .primary').bounding_box()
-                    first=page.locator('.path').first.bounding_box()
+                    first=page.locator('.career-feature').bounding_box()
                     assert cta['y']+cta['height']<=460,(width,lang,cta)
                     if width in (390,1440):
                         assert first['y']+first['height']<=844,(width,lang,first)
@@ -585,14 +583,38 @@ with sync_playwright() as p:
                 assert page.locator('#job-search').input_value()=='' and page.locator('#job-state').input_value()=='current'
                 page.locator('.radar-meta a').click()
                 assert page.url.endswith('/jobs/briefings/') and page.locator('h1').is_visible()
+                page.set_viewport_size({'width':1440,'height':900})
+                for room,selector,expected in (
+                    ('paths','#paths a[href^="/career/paths/"]',4),
+                    ('projects','#projects .portfolio-dossier',2),
+                    ('cases','#cases a[href^="/career/cases/"]',2),
+                    ('jobs','.job-card',total),
+                ):
+                    page.locator(f'#voyage-nav a[href="/career/{room}/"]').click()
+                    assert page.url.endswith(f'/{room}/') and not '#' in page.url
+                    assert page.locator('h1').is_visible()
+                    assert page.locator(selector).count()==expected,(room,selector,page.locator(selector).count())
+                    assert page.locator(f'#voyage-nav a[aria-current="page"][href="/career/{room}/"]').count()==1
+                    assert page.locator('html').get_attribute('lang').startswith(lang)
+                    if room!='jobs':
+                        for w in (390,820,1440):
+                            page.set_viewport_size({'width':w,'height':844 if w==390 else 900})
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(room,w,lang)
+                            assert page.locator('.voyage-stage').evaluate("e=>getComputedStyle(e).position==='fixed'")
+                            page.screenshot(path=OUT/f'career-directory-{room}-{w}-{lang}.png',animations='disabled')
+                        start=page.locator('html').get_attribute('lang')
+                        page.locator('#language').click()
+                        assert page.locator('html').get_attribute('lang')!=start and page.url.endswith(f'/{room}/')
+                        page.locator('#language').click()
+                        assert page.locator('html').get_attribute('lang')==start
                 for path in path_routes:
-                    page.goto(url)
-                    page.locator(f'.path .source[href="/career/paths/{path}/"]').click()
+                    page.goto('https://career.light-year.space/paths/')
+                    page.locator(f'#paths a[href="/career/paths/{path}/"]').click()
                     assert page.url.endswith(f'/paths/{path}/') and page.locator('h1').is_visible()
                     assert page.locator('#career-compass-style').count()==0
                 for project in ('business-performance','market-entry-project'):
-                    page.goto(url)
-                    page.locator(f'#cases a[href="/career/cases/{project}/"]').click()
+                    page.goto('https://career.light-year.space/projects/')
+                    page.locator(f'#projects a[href="/career/cases/{project}/"]').click()
                     assert page.url.endswith(f'/cases/{project}/') and page.locator('h1').is_visible()
                     assert page.locator('#career-compass-style').count()==0
                     assert page.locator('body').get_attribute('data-career-room')=='cases'
@@ -630,16 +652,16 @@ with sync_playwright() as p:
                     assert page.locator('html').get_attribute('lang')!=before_lang
                     page.locator('#language').click()
                     assert page.locator('html').get_attribute('lang')==before_lang
-                page.goto(url)
+                page.goto('https://career.light-year.space/cases/')
                 page.locator('#cases a[href="/career/cases/rollout/"]').click()
                 baseline=page.locator('#rollout-result').inner_text()
                 page.locator('#recovery').select_option('vendor')
                 assert page.locator('#rollout-result').inner_text()!=baseline
-                page.goto(url)
+                page.goto('https://career.light-year.space/cases/')
                 page.locator('#cases a[href="/career/cases/margin/"]').click()
                 assert page.url.endswith('/cases/margin/') and page.locator('h1').is_visible()
-                page.goto(url)
-                page.locator('#evidence a').click()
+                page.goto('https://career.light-year.space/cases/')
+                page.locator('main a[href="/career/evidence/"]').click()
                 assert page.url.endswith('/evidence/') and page.locator('#count').inner_text()=='0 / 4'
                 page.locator('#checks input').first.check()
                 assert page.locator('#count').inner_text()=='1 / 4'

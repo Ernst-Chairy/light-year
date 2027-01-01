@@ -11,7 +11,7 @@ def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("career.light-year.space","light-year.space","www.light-year.space"):return r.abort()
     path=url.path
-    if path.startswith(("/paths/","/cases/","/jobs/","/evidence/","/files/","/media/")):path="/career"+path
+    if path.startswith(("/paths/","/projects/","/cases/","/jobs/","/evidence/","/files/","/media/")):path="/career"+path
     if path=="/":path="/career/"
     if path.endswith("/"):path+="index.html"
     f=ROOT/path.lstrip("/")
@@ -33,11 +33,11 @@ def run():
                     pathway=name in ("project","management","bi","finance")
                     if name in PAGES:
                         page.wait_for_function("document.body.classList.contains('voyage-enhanced')")
-                        assert page.locator("#voyage-nav a").all_text_contents()==(["Radar","Paths","Cases"] if lang=="en" else ["雷达","航线","案例"])
-                        assert page.locator("#voyage-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/career/jobs/","/career/#paths","/career/#cases"]
+                        assert page.locator("#voyage-nav a").all_text_contents()==(["Radar","Paths","Projects","Cases"] if lang=="en" else ["雷达","航线","项目","案例"])
+                        assert page.locator("#voyage-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/career/jobs/","/career/paths/","/career/projects/","/career/cases/"]
                         assert page.locator(".voyage-footer a").count()==0 and "Isaac Cheney" in page.locator(".voyage-footer").inner_text()
                         if name=="evidence":assert page.locator(".voyage-utility a[href='https://learn.light-year.space/']").count()==1
-                        else:assert page.locator(".voyage-utility a[href='/career/#evidence']").count()==1
+                        else:assert page.locator(".voyage-utility a[href='/career/evidence/']").count()==1
                         sky=page.locator(".voyage-stage")
                         assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
                         assert page.locator(".voyage-scene").evaluate("e=>getComputedStyle(e).backgroundImage.includes('/career/media/career-night-lighthouse.webp')")
