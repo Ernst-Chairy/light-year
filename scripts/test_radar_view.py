@@ -146,6 +146,66 @@ def verify_assignment(page,lang,width,expected,paths):
     page.locator("#reset-jobs").click()
     print(f"Assignment pathways: {lang} {width}px, exact mapped badges, combined and nine single filters, independent status/deadline/keyword controls and bilingual persistence",flush=True)
 
+def verify_discovery(page,ctx,lang,width):
+    # Exercise a real linked entry and every local interaction. No third-party calls.
+    page.goto(HOST+"/jobs/",wait_until="domcontentloaded")
+    page.locator('.discovery-entry').click()
+    assert page.url.endswith("/jobs/discover/")
+    page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    assert page.locator("h1").inner_text()==("Discover jobs" if lang=="en" else "招聘发现")
+    assert page.locator("#query-term option").count()==24
+    assert page.locator("#query-term optgroup").count()==5
+    assert page.locator("#query-result").input_value()==("Overseas project management" if lang=="en" else "海外项目管理")
+    query=page.locator("#query-result")
+    before=page.evaluate("JSON.stringify({local:localStorage,session:sessionStorage})")
+    cookie=page.context.cookies()
+    requests=[];page.on("request",lambda r:requests.append((r.method,r.url,r.post_data)))
+    page.locator("#query-term").select_option("overseas-gtm")
+    page.locator("#query-cohort").select_option("campus2027")
+    page.locator("#query-sector").select_option("electronics")
+    page.locator("#query-location").select_option("japan")
+    page.locator("#query-language").select_option("zh")
+    expected="海外GTM 2027届校招 消费电子 日本"
+    assert query.input_value()==expected and query.get_attribute("readonly") is not None
+    ctx.grant_permissions(["clipboard-read","clipboard-write"],origin=HOST)
+    page.locator("#query-copy").click()
+    expect(page.locator("#query-status")).to_contain_text("Copied" if lang=="en" else "已复制")
+    assert page.evaluate("navigator.clipboard.readText()")==expected
+    page.locator("#query-language").select_option("en")
+    assert query.input_value()=="International go-to-market 2027 graduate Consumer electronics Japan"
+    page.evaluate("Object.defineProperty(navigator.clipboard,'writeText',{value:()=>Promise.reject(new Error('test unavailable'))})")
+    page.locator("#query-copy").click()
+    expect(page.locator("#query-status")).to_contain_text("Automatic copying is unavailable" if lang=="en" else "无法自动复制")
+    assert query.evaluate("(e)=>e.selectionStart===0 && e.selectionEnd===e.value.length && e===document.activeElement")
+    assert page.evaluate("JSON.stringify({local:localStorage,session:sessionStorage})")==before
+    assert page.context.cookies()==cookie
+    assert not requests, requests
+    links=page.locator(".channel-list a")
+    assert links.evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==[
+      "https://career.nankai.edu.cn/","https://www.nowcoder.com/jobs/school/jobs","https://www.zhipin.com/","https://www.yingjiesheng.com/","https://www.24365.ncss.cn/student/jobs/index.html","https://www.linkedin.com/jobs/"]
+    assert links.evaluate_all("es=>es.every(e=>e.target==='_blank' && e.rel==='noopener noreferrer' && !new URL(e.href).search)")
+    names=links.evaluate_all("es=>es.map(e=>e.getAttribute('aria-label'))")
+    assert len(set(names))==6 and all(name.startswith("Open " if lang=="en" else "打开") for name in names)
+    assert page.locator(".verification-list li").count()==5
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+    if width in (390,820,1440):
+        page.screenshot(path=str(OUT/f"discovery-composed-{lang}-{width}.png"))
+    page.locator("#language").click()
+    page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+    assert query.input_value()=="International go-to-market 2027 graduate Consumer electronics Japan"
+    expect(page.locator("#query-status")).to_contain_text("无法自动复制" if lang=="en" else "Automatic copying is unavailable")
+    page.locator("#language").click()
+    page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    page.locator("#query-reset").click()
+    assert page.locator("#query-term").evaluate("e=>document.activeElement===e")
+    assert query.input_value()==("Overseas project management" if lang=="en" else "海外项目管理")
+    assert page.locator("#query-cohort").input_value()=="none"
+    page.reload(wait_until="domcontentloaded")
+    assert query.input_value()==("Overseas project management" if lang=="en" else "海外项目管理")
+    page.locator(".crumb a").click()
+    assert page.url.endswith("/jobs/") and page.locator(".discovery-entry").is_visible()
+    ctx.clear_permissions()
+
 def run():
     jobs=json.loads((ROOT/"career-src/jobs.json").read_text(encoding="utf-8"))
     expected={j["id"]:j for j in jobs}
@@ -161,12 +221,12 @@ def run():
     dates=sorted(p.stem for p in (ROOT/"career-src/briefings").glob("*.json"))
     assert dates and len(set(dates))==len(dates)
     pages=list((ROOT/"career/jobs").rglob("index.html"))
-    expected_paths={"index.html","briefings/index.html",*(f"briefings/{day}/index.html" for day in dates)}
+    expected_paths={"index.html","briefings/index.html","discover/index.html",*(f"briefings/{day}/index.html" for day in dates)}
     assert {str(f.relative_to(ROOT/"career/jobs")) for f in pages}==expected_paths
     # Exercise both historical bookends and the most recent edition, without making
     # the mobile smoke check grow linearly as daily briefs accumulate.
     editions=sorted(set(dates[:2]+dates[-1:]))
-    PAGES={"radar":"jobs/","briefings":"jobs/briefings/",**{f"edition-{d}":f"jobs/briefings/{d}/" for d in editions}}
+    PAGES={"radar":"jobs/","discovery":"jobs/discover/","briefings":"jobs/briefings/",**{f"edition-{d}":f"jobs/briefings/{d}/" for d in editions}}
     assert all('/career/jobs/jobs.css' in f.read_text() for f in pages)
     original=(ROOT/"career/jobs/index.html").read_text(encoding="utf-8")
     ids=re.findall(r'<article id="([^"]+)" class="job-card"', original)
@@ -321,6 +381,8 @@ def run():
                             assert page.locator(".job-card").count()==len(expected)
                             page.locator("#language").click()
                             page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                    elif name=="discovery":
+                        verify_discovery(page,ctx,lang,width)
                     else:
                         f=ROOT/"career"/path/"index.html"
                         src=f.read_text(encoding="utf-8")

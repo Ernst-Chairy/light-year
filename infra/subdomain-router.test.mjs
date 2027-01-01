@@ -204,12 +204,12 @@ for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons
 }
 for(const path of ["/english/lessons/unknown/","/english/practice/private.json","/english/lessons/data-brief/course.js","/english-src/data-brief.html","/learn/english/test_course.py","/english/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
 console.log("Seven English child routes, aliases and explicit unknown-resource denials passed.");
-for(const route of ['/jobs/','/jobs/briefings/','/jobs/briefings/2026-12-29/']){
+for(const route of ['/jobs/','/jobs/discover/','/jobs/briefings/','/jobs/briefings/2026-12-29/']){
  for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])assert.equal(originPath('career',p),'/career'+route,p);
  assert.equal(visitorUrl('/career'+route,'https://www.light-year.space/'),'https://career.light-year.space'+route);
 }
-for(const p of ['/jobs/jobs.js','/jobs/jobs.css'])assert.equal(originPath('career',p),'/career'+p);
-for(const p of ['/jobs/jobs.json','/career-src/jobs.json','/jobs/briefings/private/','/jobs/briefings/2026-12-29/private.html','/jobs/files/resume.pdf','/jobs/%2e%2e/'])assert.equal(originPath('career',p),null,p);
+for(const p of ['/jobs/jobs.js','/jobs/jobs.css','/jobs/discover/discover.js','/jobs/discover/discover.css'])assert.equal(originPath('career',p),'/career'+p);
+for(const p of ['/jobs/jobs.json','/career-src/jobs.json','/jobs/briefings/private/','/jobs/briefings/2026-12-29/private.html','/jobs/files/resume.pdf','/jobs/discover/private.json','/jobs/discover/discover.css.bak','/jobs/discover/unknown/','/jobs/%2e%2e/'])assert.equal(originPath('career',p),null,p);
 for(const key of ['journal','explore','projects','learn','epoch','universe'])assert.equal(originPath(key,'/jobs/'),null,key);
 console.log('Career job radar, date-only briefing index aliases and blocked private paths passed.');
 
@@ -666,7 +666,7 @@ const radarPublicAssets=new Map([
  ["/career/media/voyage-home.js",["application/javascript; charset=utf-8",hashedQuery("/career/media/voyage-home.js")]]
 ].map(([path,[type,query]])=>[path,{type,query,body:readFileSync(new URL(".."+path,import.meta.url))}]));
 const radarBriefDates=readdirSync(new URL("../career/jobs/briefings/",import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()&&/^20\d{2}-\d{2}-\d{2}$/.test(e.name)).map(e=>e.name).sort();
-for(const lesson of ["","briefings/",...radarBriefDates.map(day=>"briefings/"+day+"/")]){
+for(const lesson of ["","discover/","briefings/",...radarBriefDates.map(day=>"briefings/"+day+"/")]){
  const markup=readFileSync(new URL("../career/jobs/"+lesson+"index.html",import.meta.url),"utf8");
  const links=[...markup.matchAll(/<(?:link\b[^>]*\brel="stylesheet"[^>]*\bhref|script\b[^>]*\bsrc)="([^"]+)"/g)].map(m=>m[1]);
  for(const ref of links){
@@ -711,6 +711,35 @@ try{
  assert.equal(radarRequests.length,16);
 }finally{globalThis.fetch=radarFetch;}
 console.log("Radar versioned public CSS, workspace script and controller: Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
+const discoveryAssets=new Map([
+ ["/career/jobs/discover/discover.css","text/css; charset=utf-8"],
+ ["/career/jobs/discover/discover.js","application/javascript; charset=utf-8"]
+].map(([path,type])=>[path,{type,query:hashedQuery(path),body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const discoveryHtml=readFileSync(new URL("../career/jobs/discover/index.html",import.meta.url),"utf8");
+for(const [path,entry] of discoveryAssets){
+ assert.ok(discoveryHtml.includes(path+entry.query));
+ assert.equal(visitorUrl(path+entry.query,"https://www.light-year.space/career/jobs/discover/"),"https://career.light-year.space"+path.slice("/career".length)+entry.query);
+}
+const discoveryFetch=globalThis.fetch,discoveryRequests=[];
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target),asset=discoveryAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);assert.equal(url.search,asset.query);
+ discoveryRequests.push([url.pathname,options.method]);return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of discoveryAssets) for(const alias of [path,path.slice("/career".length)]){
+  for(const method of ["GET","HEAD"]){
+   const res=await router.fetch(new Request("https://career.light-year.space"+alias+asset.query,{method}));
+   assert.equal(res.status,200);assert.equal(res.headers.get("content-type"),asset.type);
+   if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);else assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ["journal","explore","projects","learn","epoch","universe"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias+asset.query))).status,404);
+ }
+ for(const path of ["/jobs/discover/private.json","/jobs/discover/discover.js.bak","/jobs/discover/unknown/"])assert.equal((await router.fetch(new Request("https://career.light-year.space"+path))).status,404);
+ assert.equal(discoveryRequests.length,8);
+}finally{globalThis.fetch=discoveryFetch;}
+console.log("Discovery exact assets: content hashes, actual Worker GET/HEAD, MIME/bytes, aliases, other host and private-path rejection passed.");
+
 
 // Existing Career stylesheet and explicit opt-in controller are versioned
 // for the four pathways. No public allowlist expands in this change.
