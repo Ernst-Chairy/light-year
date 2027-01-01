@@ -311,10 +311,16 @@ with sync_playwright() as p:
                 elif host not in ('epoch','learn','career') and width in (390,1440):
                     page.screenshot(path=OUT/f'museum-{host}-{width}-{lang}.png',full_page=True,animations='disabled')
             if host=='journal':
+                # The editorial Journal front places its controls inside a native details disclosure.
+                assert not page.locator('#blog-search').is_visible()
+                page.locator('.journal-search summary').click()
+                assert page.locator('#blog-search').is_visible()
                 page.locator('#blog-search').fill('plan')
                 assert page.locator('.journal-card:visible').count()>0
                 page.locator('#blog-reset').click()
                 assert page.locator('#blog-search').input_value()==''
+                page.locator('.journal-search summary').click()
+                assert not page.locator('#blog-search').is_visible()
             if host=='universe':
                 page.goto(url+'?ref=review')
                 page.locator('#language').click()

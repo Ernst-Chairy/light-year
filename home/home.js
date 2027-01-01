@@ -199,6 +199,17 @@
     external: link.target === '_blank'
   }));
   projects.push({path:root.lang==='en'?'https://career.light-year.space/':'https://career.light-year.space/zh/',title:{zh:'远航 · 职业探索',en:'Career Compass'},tag:{zh:'职业',en:'Career'},terms:'职业 项目管理 经营分析 数据分析 商业智能 金融 职业方向 career business analysis project management finance',desc:{zh:'职业方向与可验证的成果清单',en:'Career paths and evidence-based practice'},image:'/home/art/study.webp'});
+  // Career's public research dossiers and radar are distinct from the Learn practice labs.
+  // These shared bilingual readers use the remembered edition, not invented /zh/ routes.
+  for (const [route, zh, en, descZh, descEn, terms, tagZh, tagEn] of [
+    ['jobs/', '2027 校招岗位雷达', '2027 graduate job radar', '核验招聘来源、职位资格及海外派驻类型', 'Verified recruitment sources, eligibility and overseas assignment types', '求职 招聘 校招 岗位 实习 职位 海外工作 应届生 job search recruitment careers vacancies graduate recruitment', '岗位', 'Jobs'],
+    ['jobs/briefings/', '校招日报', 'Graduate job briefings', '招聘动向、技能要求与面试准备', 'Hiring developments, skills and interview preparation', '职业 日报 简历 面试 工作岗位 招聘总结 career briefing job digest interview resume CV', '日报', 'Briefings'],
+    ['cases/business-performance/', '跨境业务经营分析', 'Cross-border business performance', '真实零售交易数据、净发票金额与跨境客户分析', 'Authentic retail transactions, net invoice value and customer-market analysis', '真实数据 UCI Online Retail 零售 经营分析 跨境业务 Excel SQL Python 数据集 发票 订单 real data sales orders datasets portfolio', '研究案例', 'Research case'],
+    ['cases/market-entry-project/', '东南亚市场进入与海外项目管理', 'Southeast Asia market entry', '世界银行数据与真实物流投资项目证据', 'World Bank data and documented logistics investments', '真实数据 海外项目管理 东南亚 越南 泰国 马来西亚 物流 京东 World Bank Vietnam Thailand Malaysia logistics overseas project management portfolio', '研究案例', 'Research case']
+  ]) {
+    projects.push({path:'https://career.light-year.space/'+route,title:{zh,en},
+      tag:{zh:tagZh,en:tagEn},desc:{zh:descZh,en:descEn},terms,image:'/home/art/study.webp'});
+  }
   projects.push({ path: root.lang==='en'?'https://learn.light-year.space/':'https://learn.light-year.space/zh/', title: {zh:'学习空间',en:'Learning space'}, tag:{zh:'学习',en:'Learn'}, terms:'课程 学习路线 英语 日语 数据技能 programming SQL language courses roadmap', desc:{zh:'课程展馆与学习路线',en:'Course collection and learning pathways'},image:'/home/art/study.webp' });
   projects.push({ path:'https://learn.light-year.space/non-life/', title:{zh:'非寿险精算',en:'Non-life actuarial science'}, tag:{zh:'课程',en:'Course'}, terms:'精算 保险 损失模型 概率 贝叶斯 免赔额 统计 信度 actuarial insurance probability credibility Bayesian', desc:{zh:'图解、公式与逐步习题',en:'Visual explanations, formulas and worked exercises'},image:'/home/art/study.webp' });
   // The remaining eight courses and four-week pathway are public Learn entry points. Their interior language
