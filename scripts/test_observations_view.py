@@ -1,12 +1,12 @@
 """Offline social Observations issue and reader acceptance; never publish."""
-import mimetypes
+import mimetypes, os, hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from build_blog import POSTS, article_url
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=Path('/tmp/journal-views')
+OUT=Path(os.environ.get('JOURNAL_VIEWS','/tmp/journal-views'))
 HOST='https://journal.light-year.space'
 OBS=[x for x in POSTS if x.get('series')=='observations']
 
@@ -29,6 +29,10 @@ def ensure(page):
     assert page.locator('#observations-room-style').count()==1
     assert page.evaluate("getComputedStyle(document.body,'::before').position")=='fixed'
     assert page.locator('#journal-reader-style').count()==0
+    assert page.locator('.observation-sky').evaluate("e=>getComputedStyle(e).position==='fixed'")
+    assert page.locator('.observation-night-art').evaluate("e=>getComputedStyle(e).backgroundImage.includes('observations-rain-night.webp')")
+    assert page.locator('#observation-motion').get_attribute('aria-pressed')=='true'
+    assert page.locator('.observation-rain').evaluate("c=>c.width>0&&c.height>0")
     assert page.locator('.blog-footer a[href="/atom.xml"]').count()==1
     assert page.locator('.blog-footer a').count()==1
     assert page.locator('#journal-menu').count()==1
@@ -46,6 +50,8 @@ def menu_test(page, lang, filename):
     page.set_viewport_size({'width':390,'height':844})
     menu=page.locator('#journal-menu')
     nav=page.locator('#journal-navigation')
+    page.wait_for_timeout(150)  # Let the actual matchMedia resize/menu-close event settle.
+    assert menu.get_attribute('aria-expanded')=='false'
     menu.focus()
     page.keyboard.press('Enter')
     assert menu.get_attribute('aria-expanded')=='true' and nav.is_visible()
@@ -62,7 +68,7 @@ def links(page):
     return page.locator('.journal-card:visible h2 a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
 
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel='chrome')
+    browser=p.chromium.launch(executable_path=os.environ['CHROMIUM_PATH'],args=['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']) if 'CHROMIUM_PATH' in os.environ else p.chromium.launch(channel='chrome')
     OUT.mkdir(parents=True,exist_ok=True)
     for lang in ('en','zh-CN'):
         page=browser.new_page(locale='en-US' if lang=='en' else 'zh-CN',reduced_motion='reduce')
@@ -98,6 +104,9 @@ with sync_playwright() as p:
         page.goto(url)
         page.set_viewport_size({'width':1440,'height':900})
         assert links(page)==expected
+        assert not page.locator('.observation-filters').evaluate("e=>e.open")
+        page.locator('.observation-filters summary').click()
+        assert page.locator('.observation-filters').evaluate("e=>e.open")
         page.locator('#blog-sort').select_option('oldest')
         assert links(page)==list(reversed(expected))
         page.locator('#blog-search').fill('OECD')
@@ -112,6 +121,7 @@ with sync_playwright() as p:
         assert page.locator('html').get_attribute('lang').startswith(other) and len(links(page))==1
         page.reload()
         assert page.locator('#blog-topic').input_value()=='AI' and len(links(page))==1
+        assert page.locator('.observation-filters').evaluate('e=>e.open')
         page.locator('#blog-reset').click()
         page.locator('#blog-language').click()
         assert links(page)==expected
@@ -190,11 +200,38 @@ with sync_playwright() as p:
             assert page.locator('.article-body').get_attribute('lang')==lang
         assert not errors,errors
         page.close()
+    # Genuine motion and pause with an independent fixed layer, while article
+    # artwork is off-screen. No test-only animation or forced style changes.
+    for lang,width in (('zh-CN',390),('en',1440)):
+        page=browser.new_page(locale=lang,viewport={'width':width,'height':844 if width==390 else 900},reduced_motion='no-preference')
+        page.route('**/*',serve)
+        assert page.goto(HOST+article_url(OBS[0],lang)).ok
+        rain=page.locator('.observation-rain');sky=page.locator('.observation-sky')
+        page.locator('.article-body h2').first.scroll_into_view_if_needed()
+        page.wait_for_timeout(300)
+        assert page.locator('.article-cover').bounding_box()['y']+page.locator('.article-cover').bounding_box()['height']<0
+        bbox=sky.bounding_box()
+        a=rain.evaluate('c=>c.toDataURL()')
+        page.screenshot(path=OUT/f'observation-motion-a-{lang}-{width}.png')
+        page.wait_for_timeout(6000)
+        assert rain.evaluate('c=>c.toDataURL()')!=a
+        page.screenshot(path=OUT/f'observation-motion-b-{lang}-{width}.png')
+        page.evaluate('scrollBy(0,350)')
+        assert sky.bounding_box()==bbox
+        page.locator('#observation-motion').click()
+        assert page.locator('#observation-motion').get_attribute('aria-pressed')=='true'
+        frozen=rain.evaluate('c=>c.toDataURL()')
+        page.wait_for_timeout(500)
+        assert rain.evaluate('c=>c.toDataURL()')==frozen
+        page.locator('#observation-motion').click()
+        page.wait_for_timeout(500)
+        assert rain.evaluate('c=>c.toDataURL()')!=frozen
+        page.close()
     page=browser.new_page()
     page.route('**/*',serve)
     for target in ('/','/blog/fusheng/','/2026/12/29/light-year-a-home-on-the-web/en/'):
         assert page.goto(HOST+target).ok
-        assert page.locator('#observations-room-style').count()==0,target
+        assert page.locator('#observations-room-style,.observation-sky').count()==0,target
     page.close()
     browser.close()
 print('Observations: real native paired articles and index language, seven widths, shared 82/74/66 mast and keyboard menu, single actual entry count, evidence/source labels, full illustrations, existing search/tag/sort/reset, reading size, details, queue thought experiment, independent collections.',flush=True)

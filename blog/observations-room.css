@@ -336,3 +336,55 @@ body.observation-room .article-hero h1:lang(zh),body.observation-room .journal-d
 
 /* Preserve the two meaning-bearing phrases of this already published Chinese headline. */
 body.observation-room .article-hero h1:lang(zh) .headline-phrase {display:block;max-width:100%;white-space:nowrap;}
+
+/* The city's windows — one living fixed scene, distinct from Journal and Fusheng. */
+body.observation-room {background:#0b1730;--reader-ink:#eeedf0;--reader-title:#f0ddc9;--reader-gold:#e6c39a;--reader-muted:#cdd3df;--reader-rule:#dec5a65c;}
+body.observation-room::before {background:none;position:fixed;}
+body.observation-room .observation-sky {position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;}
+body.observation-room .observation-night-art {position:absolute;inset:0;background:url('/blog/media/observations-rain-night.webp?v=f9babcbd0afd') 65% 50%/cover no-repeat;}
+body.observation-room .observation-rain,body.observation-room .observation-reading-veil {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+body.observation-room .observation-reading-veil {background:linear-gradient(90deg,#09162d28 0%,#09172f43 48%,#0a172d0d 85%),linear-gradient(180deg,#09172d05,#09172d38);}
+body.observation-room:has(.journal-article) .observation-reading-veil {background:radial-gradient(ellipse at 42% 50%,#071326bd 0%,#08162d90 44%,#0b18325e 62%,#101a3233 100%);}
+body.observation-room .blog-header {background:#0c1937dd;border-bottom-color:#dbbf9850;backdrop-filter:blur(12px);}
+body.observation-room .journal-tools #observation-motion {display:inline-flex;align-items:center;justify-content:center;min-width:35px;height:40px;background:none;border:0;color:#e6d4bc;padding:0;}
+body.observation-room #observation-motion svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+body.observation-room main:has(.journal-intro) {padding-top:clamp(22px,5vw,62px);}
+body.observation-room .journal-intro {max-width:100%;grid-template-columns:1fr;padding-bottom:clamp(22px,3.4vw,42px);margin-bottom:20px;}
+body.observation-room .journal-intro>div:first-child {max-width:720px;}
+body.observation-room .journal-intro h1 {font-size:clamp(3.3rem,7vw,5.3rem);text-shadow:0 2px 20px #07132c80;}
+body.observation-room .journal-intro h1:lang(zh) {font-size:clamp(2.2rem,5.1vw,3.9rem);letter-spacing:.035em;}
+body.observation-room .journal-intro .lead {max-width:58ch;font-size:clamp(.9rem,1.6vw,1.12rem);color:#e1e5ef;line-height:1.8;text-shadow:0 1px 5px #071226;}
+body.observation-room .filter-panel {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding:0 0 12px;border-bottom:0;}
+body.observation-room .observation-filters {min-width:0;background:none;color:#e5d0b6;}
+body.observation-room .observation-filters summary {font-size:.87rem;cursor:pointer;padding:7px 0;min-height:38px;width:fit-content;list-style:none;display:flex;align-items:center;gap:9px;}
+body.observation-room .observation-filters summary::before {content:'+';font-size:1.1rem;color:#e4c69b;}
+body.observation-room .observation-filters[open] summary::before {content:'−';}
+body.observation-room .observation-filters[open] .filter-grid {margin-top:5px;}
+body.observation-room .filter-status {justify-content:flex-end;min-height:38px;}
+body.observation-room .observation-issue {display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-block:1px solid var(--reader-rule);padding:10px 0;color:#e4c39d;}
+body.observation-room .observation-issue h2 {font:400 1.16rem/1.25 var(--reader-serif);letter-spacing:.035em;margin:0;color:#f0ddc9;}
+body.observation-room .observation-issue>span {letter-spacing:.1em;font-variant-numeric:tabular-nums;font-size:.81rem;}
+body.observation-room .journal-card:not([hidden]) {padding-block:clamp(20px,3vw,35px);border-bottom-color:#e3c49c69;}
+body.observation-room .journal-card:not([hidden]):first-child {padding-block:clamp(22px,4vw,45px);}
+body.observation-room .journal-details h2,body.observation-room .journal-details p,body.observation-room .article-hero h1,body.observation-room .article-deck {text-shadow:0 1px 5px #061123bd;}
+body.observation-room .journal-details p {color:#e4e7ef;}
+body.observation-room .journal-details .micro {color:#dfd5d0;}
+body.observation-room .journal-picture img {box-shadow:0 10px 30px #060e267d;}
+body.observation-room .article-body {color:#f1eff2;text-shadow:0 1px 3px #071325cf;}
+body.observation-room .article-body .data-figure {background:#101d35b8;box-shadow:none;}
+body.observation-room .article-body details {background:#0b1834af;}
+body.observation-room .reading-tools {color:#d7dce8;}
+body.observation-room .blog-footer {background:#08162f79;color:#e1deea;}
+@media(max-width:760px){
+ body.observation-room .observation-night-art {background-position:82% 50%;}
+ body.observation-room .observation-reading-veil {background:linear-gradient(100deg,#07142d70,#08162e38);}
+ body.observation-room:has(.journal-article) .observation-reading-veil {background:linear-gradient(90deg,#07152e9c,#07152ea6 53%,#07152e80);}
+ body.observation-room .filter-panel {gap:4px;}
+ body.observation-room .filter-panel:has(.observation-filters[open]) {grid-template-columns:1fr;}
+ body.observation-room .filter-panel:has(.observation-filters[open]) .filter-status {justify-content:space-between;}
+ body.observation-room .journal-tools #observation-motion {min-width:29px;}
+ body.observation-room .journal-intro h1 {font-size:clamp(2.7rem,10vw,3.3rem);}
+ body.observation-room .journal-intro h1:lang(zh) {font-size:clamp(2rem,8vw,2.9rem);}
+ body.observation-room .journal-intro .lead {font-size:.88rem;line-height:1.65;}
+ body.observation-room .journal-card:not([hidden]):first-child {padding-block:21px 24px;}
+}
