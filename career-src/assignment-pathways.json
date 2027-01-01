@@ -403,6 +403,11 @@
       "pathway": "periodic",
       "evidence_sha256": "0fe5bc27446fa57557c810a5cc0b13fdf1dbb0fa3ad26354f26381463dbce234",
       "decision_zh": "嘉兴／苏州岗位，越南客户现场可能出差，每年3个月可能含国内，非海外常驻。"
+    },
+    "xpeng-overseas-product-marketing-trainee-2027": {
+      "pathway": "periodic",
+      "evidence_sha256": "d0ead3de89ef5eb62da616e6f33a68820f1233bf49fa20e86e6ce44b465de8c7",
+      "decision_zh": "广州国内国际产品营销岗；官方明确『能接受根据业务需要开展海外出差或跨时区协作』，仅按需出差，不证明定期频率、长期派驻或常驻。"
     }
   }
 }
