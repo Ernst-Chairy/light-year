@@ -174,3 +174,116 @@ function draw(t){requestAnimationFrame(draw);if(paused){last=t;return}if(t-frame
 let now=performance.now()/1000;sparks=sparks.filter(p=>now-p.t<.85);sparks.forEach(p=>{let q=now-p.t;glow(p.x,p.y,10+q*28,.3*(1-q))})}requestAnimationFrame(draw);
 function motion(){document.body.classList.toggle('paused',paused);$('motion').setAttribute('aria-pressed',String(paused));$('motion').querySelector('path').setAttribute('d',paused?'M8 5l12 7-12 7z':'M9 5v14M15 5v14');$('motion').setAttribute('aria-label',paused?tr('Resume animation','继续动画'):tr('Pause animation','暂停动画'))}$('motion').onclick=()=>{paused=!paused;motion()};reduce.addEventListener('change',e=>{paused=e.matches;motion()});document.body.addEventListener('pointerdown',e=>{if(!paused&&!e.target.closest('button,a,input,select,summary'))sparks.push({x:e.clientX,y:e.clientY,t:performance.now()/1000})});
 function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle').setAttribute('aria-expanded','false');$('menu-toggle').querySelector('path').setAttribute('d','M2.5 6h19m-19 6h19m-19 6h19') }$('menu-toggle').onclick=()=>{let open=$('masthead').classList.toggle('nav-open');$('menu-toggle').setAttribute('aria-expanded',String(open));$('menu-toggle').querySelector('path').setAttribute('d',open?'m5 5 14 14M5 19 19 5':'M2.5 6h19m-19 6h19m-19 6h19')};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('masthead').classList.contains('nav-open')){closeMenu();$('menu-toggle').focus({preventScroll:true})}});$('navigation').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});function scrollMast(){ $('masthead').classList.toggle('scrolled',scrollY>24);}addEventListener('scroll',scrollMast,{passive:true});scrollMast();if(route==='archive'&&!saved){const club=query.get('club')||'manchester-city',competition=query.get('competition')||'all',evidence=query.get('evidence')||'detail';const feature=exhibitionPick(M.filter(m=>matchClub(m,club)&&matchComp(m,competition)&&hasEvidence(m,evidence,club)));if(feature)selected=feature.id}refresh();if(route==='archive'){const index=$('archiveIndex');if(!query.has('club')&&!query.has('evidence')&&!query.has('competition'))index.open=false;$('openArchive').onclick=()=>{index.open=true}}homeOverview();scopeSeason(activeTeam,false);if(route==="team"){document.querySelector('.club-cover h1').insertAdjacentHTML('afterbegin',badge(document.body.dataset.team,'crest-hero'));options("teamFilter",Object.keys(competitions),cp);teamPage();$("teamFilter").onchange=teamPage;}motion();if(route==='archive'&&saved)requestAnimationFrame(()=>$('match').scrollIntoView());
+
+/* Closed mast reading edge. The fixed painted scenes, panel surfaces,
+   canvas and shared mobile push-flow retain their own compositing. Only
+   actual text/control/graphic atoms crossing the mast are separated. */
+(()=>{
+  'use strict';
+  const body=document.body,mast=document.getElementById('masthead'),main=document.querySelector('main');
+  if(!mast||!main||!window.CSS?.supports?.('clip-path','inset(1px)'))return;
+  const foreground=[...main.children].filter(el=>el.matches('section,header,aside,p,footer'));
+  const cuts=new Map();
+  let frame=0,focusFrame=0;
+  const open=()=>body.classList.contains('poetic-menu-disclosed')||mast.hasAttribute('data-poetic-disclosure-open')||mast.querySelector('#menu-toggle[aria-expanded="true"]');
+  const edge=()=>Math.max(0,mast.getBoundingClientRect().bottom);
+  function paint(el,cut){
+    if((cuts.get(el)||0)===cut)return;
+    if(cut>0){el.setAttribute('data-matchday-reading-edge','');el.style.setProperty('--matchday-reading-cut',cut+'px');cuts.set(el,cut);}
+    else{el.removeAttribute('data-matchday-reading-edge');el.style.removeProperty('--matchday-reading-cut');cuts.delete(el);}
+  }
+  function fit(){
+    frame=0;const boundary=edge();
+    if(open()||scrollY<=1||boundary<=0||boundary>innerHeight/2){for(const el of cuts.keys())paint(el,0);return}
+    const active=document.activeElement,focus=active&&active!==body&&active.getBoundingClientRect();
+    const protectFocus=focus&&active!==main&&!foreground.includes(active)&&focus.top<boundary&&focus.bottom>0;
+    const modal=document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not([hidden])');
+    const popover=CSS.supports('selector(:popover-open)')&&document.querySelector(':popover-open');
+    const next=new Map(),range=document.createRange();
+    // The mast's actual lettering and icons do not occupy its blank bottom
+    // padding. Avoid creating a clip layer merely because an unrelated
+    // line-height box grazes that padding (which can change text shadows).
+    let inkBottom=0;
+    for(const el of mast.querySelectorAll('.brand img,.brand span,#navigation a,.headtools svg,#language-label')){
+      const r=el.getBoundingClientRect();
+      if(r.height<=0||r.width<=0)continue;
+      if(el.matches('img,svg'))inkBottom=Math.max(inkBottom,r.bottom);
+      else{range.selectNodeContents(el);for(const box of range.getClientRects())inkBottom=Math.max(inkBottom,box.bottom);}
+    }
+    const inkEdge=Math.min(boundary,inkBottom+3);
+    function visit(el,knownRect){
+      const r=knownRect||el.getBoundingClientRect();
+      if(r.height<=0||r.bottom<=0||r.top>=boundary)return;
+      if((protectFocus&&(el===active||active.contains(el)))||(modal&&(el===modal||modal.contains(el)))||
+         (popover&&(el===popover||popover.contains(el))))return;
+      // Descend panel wrappers, retaining their original gradients and
+      // borders. Inline text, actual controls, badges and chart markers may
+      // be clipped without introducing a continuous full-width seam.
+      const graphic=el.matches('img,svg,input,select,textarea,progress,meter,video,canvas,i.dot');
+      const text=[...el.childNodes].filter(node=>node.nodeType===3&&node.textContent.trim());
+      const textCrosses=text.some(node=>{
+        range.selectNodeContents(node);
+        return [...range.getClientRects()].some(box=>box.bottom>0&&box.top<inkEdge);
+      });
+      if((graphic&&r.top<inkEdge)||textCrosses){
+        const focused=protectFocus&&el.contains(active),overlay=(modal&&el.contains(modal))||(popover&&el.contains(popover));
+        if(!focused&&!overlay)next.set(el,Math.max(0,boundary-r.top));
+        return;
+      }
+      if(graphic)return;
+      // The archive's original single-column scrolling result list can
+      // contain all 632 fixtures. Its row rectangles are ordered vertically;
+      // locate the visible boundary in logarithmic reads, not 632 per frame.
+      const children=el.children;
+      if(el.id==='archiveResults'&&children.length>24&&children[0].matches('button.matchrow')&&
+         children[children.length-1].matches('button.matchrow')&&getComputedStyle(el).display==='block'){
+        let low=0,high=children.length;
+        while(low<high){
+          const mid=(low+high)>>1;
+          if(children[mid].getBoundingClientRect().bottom<=0)low=mid+1;else high=mid;
+        }
+        for(let i=Math.max(0,low-1);i<children.length;i++){
+          const child=children[i],box=child.getBoundingClientRect();
+          if(box.top>=boundary)break;
+          visit(child,box);
+        }
+        return;
+      }
+      // Section and calendar/rail wrappers themselves are never masked.
+      for(const child of children)visit(child);
+    }
+    for(const el of foreground)visit(el);
+    // Geometry reads are above; paint writes happen only for the changed
+    // intersecting leaves, preserving every lower element and its layer.
+    for(const el of cuts.keys())if(!next.has(el))paint(el,0);
+    for(const [el,cut] of next)paint(el,cut);
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(fit)}
+  main.addEventListener('focusin',e=>{
+    const target=e.target;
+    if(!foreground.some(el=>el!==target&&el.contains(target)))return;
+    if(focusFrame)cancelAnimationFrame(focusFrame);
+    focusFrame=requestAnimationFrame(()=>{
+      focusFrame=0;if(open()||target!==document.activeElement)return;
+      const r=target.getBoundingClientRect(),boundary=edge();
+      if(r.bottom>0&&r.top<boundary+6&&boundary<innerHeight/2)
+        scrollBy({top:r.top-boundary-8,behavior:'instant'});
+      queue();
+    });
+    queue();
+  });
+  main.addEventListener('focusout',queue);
+  main.addEventListener('toggle',queue,true);
+  main.addEventListener('close',queue,true);
+  addEventListener('scroll',queue,{passive:true});
+  main.addEventListener('scroll',queue,{passive:true,capture:true});
+  addEventListener('resize',queue,{passive:true});
+  addEventListener('pageshow',queue);
+  addEventListener('hashchange',queue);
+  const observer=new MutationObserver(queue);
+  observer.observe(mast,{attributes:true,subtree:true,attributeFilter:['data-poetic-disclosure-open','aria-expanded']});
+  observer.observe(body,{attributes:true,attributeFilter:['class']});
+  observer.observe(main,{childList:true,subtree:true,characterData:true});
+  if('ResizeObserver' in window){const resize=new ResizeObserver(queue);resize.observe(mast);for(const el of foreground)resize.observe(el);}
+  queue();
+})();
