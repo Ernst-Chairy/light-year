@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 import argparse,hashlib,json,re
+from atlas_navigation import navigation_assets
 
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/"epoch-src"
@@ -19,7 +20,7 @@ def navigation(p):
     for slug,zh,en in NAV:
         ar=' aria-current="page"' if slug==active else ''
         links.append(f'<a href="{route(slug)}"{ar}>{bi(zh,en)}</a>')
-    return '<header class="mast ly-mast"><a class="brand ly-brand" href="https://light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small>/ EPOCH</small></a><nav aria-label="Historical atlas">'+''.join(links)+'</nav><button id="language" type="button" aria-label="Switch to English">EN</button></header>'
+    return '<header class="mast ly-mast" data-poetic-navigation="atlas"><a class="brand ly-brand" href="https://light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small>/ EPOCH</small></a><nav aria-label="Historical atlas">'+''.join(links)+'</nav><button id="language" type="button" aria-label="Switch to English">EN</button></header>'
 def crumbs(p):
     if not p["slug"]:return ""
     chain=[]
@@ -79,7 +80,7 @@ def render(p):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{title}</title><meta name="description" content="{title}"><link rel="canonical" href="{HOST+rel}">
 <link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset_version('/epoch/atlas.css')}"><link rel="stylesheet" href="{asset_version('/home/design.css')}">
-<script defer src="{asset_version('/epoch/atlas.js')}"></script>{legacy_tag}</head>
+<script defer src="{asset_version('/epoch/atlas.js')}"></script>{legacy_tag}{navigation_assets()}</head>
 <body class="epoch-hierarchy {'epoch-home' if not slug else 'epoch-page'}" data-section="history"><a class="skip" href="#main">{bi('跳到正文','Skip to content')}</a>
 {navigation(p)}
 <main id="main">

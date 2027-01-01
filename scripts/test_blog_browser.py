@@ -67,6 +67,10 @@ try:
             assert page.locator(".series-pending").is_visible()
             continue
         assert page.locator("#blog-sort").input_value()==("oldest" if series=="fusheng" else "latest")
+        # Observation room deliberately folds its existing search controls on plain URLs.
+        # Open the actual disclosure before exercising the same filtering assertions.
+        if page.locator(".observation-filters").count() and not page.locator(".observation-filters").evaluate("e=>e.open"):
+            page.locator(".observation-filters summary").click()
         page.locator("#blog-search").fill("no-match-series-test")
         assert page.locator("#blog-empty").is_visible()
         assert page.url.startswith(url+path+"?")
@@ -333,8 +337,15 @@ try:
                     adjacentPosition:next ? getComputedStyle(next).position : null,
                     adjacentAfterBody:body && next ? next.getBoundingClientRect().top>=body.getBoundingClientRect().bottom-1 : true};
             }""")
-            assert navigation["position"]=="static",(width,path,navigation)
-            assert navigation["headerContainsNav"],(width,path,navigation)
+            if width<=900:
+                # The established unified mobile mast uses a controlled absolute menu.
+                assert navigation["position"]=="absolute",(width,path,navigation)
+                assert page.locator("#journal-menu").is_visible()
+                assert page.locator("#journal-menu").get_attribute("aria-controls")=="journal-navigation"
+                assert not page.locator("#journal-navigation").is_visible()
+            else:
+                assert navigation["position"]=="static",(width,path,navigation)
+                assert navigation["headerContainsNav"],(width,path,navigation)
             assert navigation["adjacentPosition"] in (None,"static"),(width,path,navigation)
             assert navigation["adjacentAfterBody"],(width,path,navigation)
             if "/First-Day/" in path:

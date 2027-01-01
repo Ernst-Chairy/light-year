@@ -9,6 +9,7 @@ from html import escape
 import json
 import argparse
 import re
+from atlas_navigation import navigation_assets
 
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/"universe-src"
@@ -42,7 +43,7 @@ def header(p):
     for slug,zh,en in NAV:
         current=' aria-current="page"' if slug==active else ''
         links.append(f'<a href="{route(slug)}"{current}>{bi(zh,en)}</a>')
-    return '<header class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="English / 中文">English</button></header>\n<nav class="shell site-nav" aria-label="Atlas chapters">'+''.join(links)+'</nav>'
+    return '<header data-poetic-navigation="atlas"><div class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="English / 中文">English</button></div>\n<nav class="shell site-nav" aria-label="Atlas chapters">'+''.join(links)+'</nav></header>'
 
 def body(p):
     text=(SRC/p["source"]).read_text(encoding="utf-8").strip()
@@ -71,7 +72,7 @@ def render(p):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{description}</title><meta name="description" content="{description}"><link rel="canonical" href="{HOST+rel}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}</head>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets()}</head>
 <body class="{'atlas-page' if rel else 'atlas-home'}"><a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
 {header(p)}
 <main id="main" class="shell {'atlas-reading' if rel else ''}">

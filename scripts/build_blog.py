@@ -181,10 +181,12 @@ def layout(title, description, url, content, *, section="blog", article=False, l
     nav = [(SITE + "/", "主站", "Home", "home"), ("/blog/", "博客", "Blog", "blog"),
            ("/blog/observations/", "社会观察", "Observations", "observations"), ("/blog/fusheng/", "浮生录", "Fusheng", "fusheng")]
     links = "".join(
-        f'<a href="{href}"' + (' aria-current="page"' if active == section else '') +
+        f'<a href="{href}"' + ((' aria-current="location"' if article else ' aria-current="page"') if active == section else '') +
         f'>{i18n(zh,en)}</a>' for href,zh,en,active in nav
     )
     series_styles = '\n<link rel="stylesheet" href="/blog/fusheng-series.css?v=2">' if section == "fusheng" and not article else ""
+    nav_assets = '\n'.join(f'<link rel="stylesheet" href="/{file}?v={sha256((ROOT/file).read_bytes()).hexdigest()[:12]}">' for file in ('home/poetic-navigation.css','blog/navigation-art.css'))
+    nav_script = f'<script defer src="/home/poetic-navigation.js?v={sha256((ROOT/"home/poetic-navigation.js").read_bytes()).hexdigest()[:12]}"></script>'
     page = f'''<!doctype html>
 <html lang="{locale}">
 <head>
@@ -201,11 +203,13 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css?v=7">{chr(10) + '<link rel="stylesheet" href="/blog/blog-listing.css?v=3">' if not article else ""}{chr(10) + '<link rel="stylesheet" href="/blog/fusheng.css?v=2">' if section=="fusheng" else ""}{series_styles}
+{nav_assets}
+{nav_script}
 {'<link rel="stylesheet" id="journal-reader-style" href="/blog/journal-reader.css?v=1">' + chr(10) if reading_room else ""}{'<link rel="stylesheet" id="observations-room-style" href="/blog/observations-room.css?v=1">' + chr(10) if section == "observations" else ""}<script src="/blog/blog.js?v=7" defer></script>
 </head>
 <body class="blog-page{' journal-reader' if reading_room else ' observation-room' if section=='observations' else ''}"{locale_attrs}>
 <a class="skip" href="#main">{i18n('跳到内容','Skip to content')}</a>
-<header class="blog-header"><div class="blog-wrap blog-nav">
+<header class="blog-header" data-poetic-navigation="journal"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="{SITE}/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
   <nav aria-label="Navigation">{links}</nav>
   <button type="button" id="blog-language" aria-label="{'切换为中文' if locale=='en' else 'Switch to English'}">{"中" if locale=="en" else "EN"}</button>
@@ -220,6 +224,7 @@ def layout(title, description, url, content, *, section="blog", article=False, l
 </div></footer>
 </body></html>
 '''
+    page = journal_mast(page)
     if section == 'observations':
         return observations_shell(page, listing=not article)
     if section == 'fusheng':
@@ -336,7 +341,9 @@ def magazine_cards(entries):
     return "".join(parts)
 
 def journal_mast(page):
-    """Shared exact native Journal header; independent series do not opt in."""
+    """Idempotent Journal mast: all published readers retain existing routes."""
+    if 'id="journal-navigation"' in page:
+        return page
     page = page.replace('<nav aria-label="Navigation">', '<nav id="journal-navigation" aria-label="Navigation">', 1)
     page = page.replace('<button type="button" id="blog-language"', '<div class="journal-tools"><button type="button" id="blog-language"', 1)
     return page.replace('</button>\n</div></header>', '</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>\n</div></header>', 1)
@@ -731,6 +738,8 @@ def main():
         routes[path]=home_latest(output_path(path).read_text(encoding="utf-8"),locale)
     changed=[]
     for url,contents in routes.items():
+        if '<header class="blog-header" data-poetic-navigation="journal">' in contents:
+            contents=re.sub(r'/blog/blog\.js\?v=[A-Za-z0-9]+', '/blog/blog.js?v='+sha256((ROOT/'blog/blog.js').read_bytes()).hexdigest()[:12], contents, count=1)
         file=output_path(url)
         old=file.read_text(encoding="utf-8") if file.exists() else None
         if old!=contents:

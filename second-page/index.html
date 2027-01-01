@@ -14,14 +14,17 @@
 <link rel="alternate" type="application/atom+xml" title="Light-year Space" href="/atom.xml">
 <link rel="stylesheet" href="/home/home.css?v=3">
 <link rel="stylesheet" href="/blog/blog.css?v=7">
-<script src="/blog/blog.js?v=7" defer></script>
+<link rel="stylesheet" href="/home/poetic-navigation.css?v=548e65f58380">
+<link rel="stylesheet" href="/blog/navigation-art.css?v=ec295614c0f3">
+<script defer src="/home/poetic-navigation.js?v=1cb9872860ac"></script>
+<script src="/blog/blog.js?v=8816b5830fbb" defer></script>
 </head>
 <body class="blog-page">
 <a class="skip" href="#main"><span data-en="Skip to content">跳到内容</span></a>
-<header class="blog-header"><div class="blog-wrap blog-nav">
+<header class="blog-header" data-poetic-navigation="journal"><div class="blog-wrap blog-nav">
   <a class="blog-brand" href="https://www.light-year.space/"><img src="/home/star.svg" width="38" height="38" alt=""><span>Light-year</span></a>
-  <nav aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home">主站</span></a><a href="/blog/" aria-current="page"><span data-en="Blog">博客</span></a><a href="/blog/observations/"><span data-en="Observations">社会观察</span></a><a href="/blog/fusheng/"><span data-en="Fusheng">浮生录</span></a></nav>
-  <button type="button" id="blog-language" aria-label="Switch to English">EN</button>
+  <nav id="journal-navigation" aria-label="Navigation"><a href="https://www.light-year.space/"><span data-en="Home">主站</span></a><a href="/blog/" aria-current="location"><span data-en="Blog">博客</span></a><a href="/blog/observations/"><span data-en="Observations">社会观察</span></a><a href="/blog/fusheng/"><span data-en="Fusheng">浮生录</span></a></nav>
+  <div class="journal-tools"><button type="button" id="blog-language" aria-label="Switch to English">EN</button><button type="button" id="journal-menu" aria-controls="journal-navigation" aria-expanded="false" aria-label="Navigation menu / 导航菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 <main id="main" class="blog-wrap">
 <article class="journal-article" data-article-theme="original" itemscope itemtype="https://schema.org/BlogPosting">

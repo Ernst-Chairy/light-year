@@ -5,6 +5,7 @@ Course builders provide their own trusted, authored lesson body and navigation
 records. All labels, URLs and attributes passed as data are escaped.
 """
 from html import escape
+from learn_navigation import with_navigation
 
 def h(value):
     return escape(str(value),quote=True)
@@ -28,4 +29,4 @@ def commercial_shell(*, section, zh, en, canonical, main_classes, nav, footer,
     masthead='<header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="'+h(nav_label)+'">'+links(nav)+'</nav><button type="button" id="language" aria-label="Switch to English">EN</button></header>'
     main=f'<main class="{h(main_classes)}" id="main">{body}</main><footer class="shell footer">{links(footer)}</footer></body></html>'
     separator='\n' if spacious_markup else ''
-    return head+'\n'+separator.join([opening,masthead,main])
+    return with_navigation(head+'\n'+separator.join([opening,masthead,main]))

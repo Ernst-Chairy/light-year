@@ -1,0 +1,19 @@
+/* Interactive galleries: only header navigation participates in the shared
+   signature. Game, scientific and football interfaces keep original styling. */
+header[data-poetic-interaction] nav a {flex:none}
+:root body header[data-poetic-interaction].masthead nav {gap:clamp(10px,2vw,30px)}
+:root body header[data-poetic-interaction].masthead.nav-open nav {
+  background:linear-gradient(180deg,#081734f7,#091a36ed);border:0;
+  box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+  flex-wrap:wrap;gap:4px 19px;
+}
+:root body header[data-poetic-interaction].lab-head .lab-links {flex-wrap:wrap;gap:4px clamp(9px,2.6vw,36px)}
+@media(max-width:1120px){
+  :root body header[data-poetic-interaction] nav a{font-size:27px}
+  html:lang(zh) body header[data-poetic-interaction] nav a{font-size:23px}
+}
+@media(max-width:480px){
+  :root body header[data-poetic-interaction] nav a{font-size:25px}
+  html:lang(zh) body header[data-poetic-interaction] nav a{font-size:22px}
+  :root body header[data-poetic-interaction].lab-head .lab-links{justify-content:center;gap:0 11px}
+}

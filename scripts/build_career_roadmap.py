@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import argparse, html, runpy
+from learn_navigation import with_navigation
 ROOT=Path(__file__).resolve().parents[1]
 WEEKS=runpy.run_path(str(ROOT/'roadmap-src/career.py'))['WEEKS']
 BASE='/learn/career-roadmap/'
@@ -56,6 +57,7 @@ def main():
         assert all(urlsplit(r[0]).scheme=='https' for r in w['resources'])
     pages={'index.html':home(),**{f'week-{i}/index.html':week(i,w) for i,w in enumerate(WEEKS,1)}}
     for path,content in pages.items():
+        content=with_navigation(content)
         dest=OUT/path
         if args.check:assert dest.read_text(encoding='utf-8')==content,path
         else:dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(content,encoding='utf-8')

@@ -1,0 +1,108 @@
+/* Learn's two navigation tiers. The shared signature fonts stay local to
+   the mast and the original course navigation, not lessons, formulas or art. */
+html body[data-learn-sky] header.library-mast[data-poetic-navigation]{
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+}
+/* A closed mast is ink suspended over the page even after scrolling.
+   No backdrop, fill, rectangular shadow or border; legibility comes from
+   the individual lettering. Only the opened mobile dropdown has a surface. */
+html body[data-learn-sky] header.library-mast[data-poetic-navigation]:is(.scrolled,.menu-open){
+  background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+}
+html body[data-learn-sky] header.library-mast[data-poetic-navigation] :is(.library-brand,#language,#library-menu){
+  text-shadow:0 1px 4px #031028,0 0 6px #031028dd;
+}
+html body[data-learn-sky] header.library-mast[data-poetic-navigation].scrolled :is(#library-nav a,.library-brand span,#language,#library-menu){
+  /* Paint the narrow outline behind each glyph, never a nav background. */
+  -webkit-text-stroke:1px #071329;paint-order:stroke fill;
+  text-shadow:0 0 1px #071329,0 0 4px #071329,0 1px 7px #071329,0 0 10px #071329;
+}
+html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav a{
+  font:700 30px/1.12 "Light Year Navigation Tangerine",Cormorant,Georgia,serif;
+  letter-spacing:.012em;min-height:44px;padding:3px 1px 8px;
+  text-decoration:none;white-space:nowrap;color:#e2e8f7;
+}
+html:lang(zh) body header.library-mast[data-poetic-navigation] #library-nav a{
+  font:400 25px/1.2 "Light Year Navigation Brush","Kaiti SC","KaiTi",serif;
+  letter-spacing:.055em;
+}
+/* The second row remains the original horizontally scrollable course nav.
+   Its slightly smaller optical size distinguishes the route hierarchy. */
+html body .course-subnav[data-poetic-navigation] .course-nav{
+  border:0;background:transparent;gap:clamp(16px,2.5vw,30px);
+  overflow-x:auto;scrollbar-width:thin;scroll-padding-inline:3px;
+  padding-inline:3px;min-width:0;
+}
+html body .course-subnav[data-poetic-navigation] .course-nav a{
+  position:relative;flex:none;display:inline-flex;align-items:center;
+  min-height:44px;padding:3px 2px 8px;border:0;
+  color:#dce7f8;font:700 27px/1.12 "Light Year Navigation Tangerine",Cormorant,Georgia,serif;
+  letter-spacing:.012em;text-decoration:none;white-space:nowrap;
+  text-shadow:0 1px 5px #031028d6;
+  transition:color .24s ease,text-shadow .24s ease;
+}
+html:lang(zh) body .course-subnav[data-poetic-navigation] .course-nav a{
+  font:400 22px/1.2 "Light Year Navigation Brush","Kaiti SC","KaiTi",serif;
+  letter-spacing:.045em;
+}
+html body :is(header.library-mast[data-poetic-navigation] #library-nav,.course-subnav[data-poetic-navigation] .course-nav) a[aria-current]{
+  color:#efd2a4;text-decoration:none;text-shadow:0 0 8px #efd2a447,0 1px 5px #031028d6;border:0;
+}
+html body .course-subnav[data-poetic-navigation] .course-nav a::after{
+  content:"";position:absolute;left:50%;bottom:2px;width:7px;height:7px;border:0;
+  background:#ebc58b;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 60%,50% 100%,41% 60%,0 50%,41% 40%);
+  opacity:0;transform:translateX(-50%) scale(.6);transition:opacity .2s,transform .2s;
+}
+html body .course-subnav[data-poetic-navigation] .course-nav a:is([aria-current],:hover)::after{
+  opacity:1;transform:translateX(-50%) scale(1);filter:drop-shadow(0 0 4px #e9c993)
+}
+html body :is(header.library-mast[data-poetic-navigation] #library-nav,.course-subnav[data-poetic-navigation] .course-nav) a:hover{
+  color:#f5dfba;text-shadow:0 0 11px #f9d8a46c,0 1px 5px #031028d6;
+}
+html body .course-subnav[data-poetic-navigation] .course-nav a:focus-visible{
+  outline:1px solid #e8c89c;outline-offset:-2px;border-radius:2px;
+}
+@media(min-width:901px) and (max-width:1120px){
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav{gap:clamp(12px,1.8vw,22px)}
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav a{font-size:28px}
+  html:lang(zh) body header.library-mast[data-poetic-navigation] #library-nav a{font-size:24px}
+}
+@media(max-width:900px){
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav{
+    background:transparent;border:0;box-shadow:none;backdrop-filter:none;
+    padding-block:9px 17px;gap:5px 23px;
+  }
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation].menu-open #library-nav{
+    background:#081734f7;border:0;
+    box-shadow:0 14px 25px #040d2480;backdrop-filter:blur(16px);
+  }
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav a{font-size:29px}
+  html:lang(zh) body header.library-mast[data-poetic-navigation] #library-nav a{font-size:25px}
+}
+@media(max-width:650px){
+  html body .course-subnav[data-poetic-navigation] .course-nav{gap:16px}
+  html body .course-subnav[data-poetic-navigation] .course-nav a{font-size:25px}
+  html:lang(zh) body .course-subnav[data-poetic-navigation] .course-nav a{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .course-subnav[data-poetic-navigation] .course-nav a,
+  html body .course-subnav[data-poetic-navigation] .course-nav a::after{transition:none}
+}
+/* Fade only the seam where the existing library hero meets the transparent
+   mast. No artwork or hero layout changes. */
+html body[data-section="catalogue"][data-gateway="learn"] .library-hero::after{
+  mask-image:linear-gradient(to bottom,transparent 0,#000 36px,#000 58%,transparent 100%);
+}
+html body[data-section="catalogue"][data-gateway="learn"] .library-landscape{
+  mask-image:linear-gradient(to bottom,transparent 0,#000 36px,#000 65%,#000c 76%,transparent 100%);
+}
+@media(max-width:760px){
+  html body[data-section="catalogue"][data-gateway="learn"] .library-landscape{
+    mask-image:linear-gradient(to bottom,transparent 0,#000 36px,#000 61%,#000c 73%,transparent 100%);
+  }
+}
+@media(max-width:360px){
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav{gap:3px 11px;padding-inline:9px}
+  html body[data-learn-sky] header.library-mast[data-poetic-navigation] #library-nav a{font-size:26px}
+  html:lang(zh) body header.library-mast[data-poetic-navigation] #library-nav a{font-size:24px}
+}
