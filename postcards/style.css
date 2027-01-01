@@ -87,3 +87,99 @@ body[data-lab="postcards"] :is(a,button,input,textarea,select,summary):focus-vis
  body[data-lab="postcards"] .stationery{padding:13px}
  body[data-lab="postcards"] .stationery label{font-size:.87rem}
 }
+
+/* The Star Post Office: a living sky, a real letter and an orbital route.
+   The original drawing canvas and all exported pixels remain untouched. */
+body[data-lab="postcards"]{--night:#07132d;--bar:82px;--gutter:max(5.5vw,(100vw - 1350px)/2);--white:#f1f2fb;--soft:#d3dfef;--muted:#b9c8dd;--gold:#e6cea1;--line:#afc7e843;background:#07132d;position:relative}
+body[data-lab="postcards"]::before{content:none}
+.postoffice-sky{position:fixed;inset:0;background:linear-gradient(90deg,#07152b24,#07132d10 52%,#07132d32),url("postoffice-nebula.webp?v=72f7166b8890") center/cover no-repeat;z-index:-3;pointer-events:none;}
+.postoffice-sky::after{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 14% 35%,#9cacf42b,transparent 38%),radial-gradient(ellipse at 84% 72%,#cda8e627,transparent 42%);transform:translate3d(-2%,1%,0);animation:postal-nebula 18s ease-in-out infinite alternate;pointer-events:none}
+@keyframes postal-nebula{to{transform:translate3d(3%,-2%,0);opacity:.55}}
+#postoffice-motion{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+[data-motion-paused="true"] .postoffice-sky::after,[data-motion-paused="true"] .seal-glow{animation-play-state:paused}
+[data-lab=postcards] .masthead{background:transparent}
+[data-lab=postcards] .masthead:is(.scrolled,.nav-open){background:#0b1831ec;border-color:#9baccd38;backdrop-filter:blur(17px)}
+[data-lab=postcards] .bar.wrap{width:calc(100% - 2 * max(7.8vw,(100vw - 1250px)/2))}
+[data-lab=postcards] .tools [data-passport]{color:var(--gold);gap:6px;font-size:.85rem;white-space:nowrap}
+[data-lab=postcards] .tools [data-passport] b{padding:1px 6px}
+[data-lab=postcards] .tools .language{display:inline-flex;align-items:center;justify-content:center}
+[data-lab=postcards] main{padding-block:calc(var(--bar) + clamp(18px,2.7vw,36px)) 35px}
+[data-lab=postcards] .lab-title{display:grid;grid-template-columns:1fr minmax(220px,430px);align-items:end;gap:8px 34px;border:0;border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:23px}
+.folio{font-weight:500;font-size:.69rem;letter-spacing:.17em;color:#b7ccee;margin:0 0 6px;line-height:1.6}
+[data-lab=postcards] .lab-title h1{font:400 clamp(2.65rem,5vw,4.55rem)/1.1 Cormorant,Georgia,"Noto Serif CJK SC","Songti SC",serif;color:#f2e9d7;letter-spacing:.02em;margin:0;text-shadow:0 3px 18px #0a132c7d}
+[data-lab=postcards] .lab-title h1:lang(en){font:400 clamp(2.85rem,5vw,4.6rem)/1.05 var(--display);letter-spacing:-.035em}
+[data-lab=postcards] .lab-title>p{font-size:.98rem;color:#d2deef;text-wrap:pretty;margin:0;line-height:1.65}
+.mail-grid{grid-template-columns:minmax(0,1.22fr) minmax(300px,.78fr);gap:clamp(25px,4vw,62px);align-items:start}
+.route-room{min-width:0}
+.route-heading,.letter-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.route-heading h2,.letter-heading h2,.composer-title{font:400 clamp(1.5rem,3vw,2.3rem)/1.15 Cormorant,Georgia,"Noto Serif CJK SC","Songti SC",serif;color:#f1e6d4;margin:0;font-weight:400}
+.route-heading h2:lang(en),.letter-heading h2:lang(en),.composer-title:lang(en){font-family:var(--display)}
+#route-destination{color:#f2d4a1;font-size:.92rem;font-variant-numeric:tabular-nums;text-align:right;padding-bottom:2px}
+#orbit-map{width:100%;height:clamp(220px,21vw,280px);position:relative;margin:10px auto 0;background:radial-gradient(ellipse at 50% 50%,#14284c80,transparent 70%);isolation:isolate;overflow:visible}
+#route-chart,#orbit-destinations{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#route-orbits ellipse{stroke:#a6bbdf51;stroke-width:.75;fill:none;vector-effect:non-scaling-stroke}
+#mail-route{fill:none;stroke:#f4d293;stroke-width:1.6;stroke-dasharray:1.5 1.8;opacity:.84;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#route-chart[data-sealed="true"] #mail-route{stroke:#f9dda8;stroke-width:2;filter:drop-shadow(0 0 3px #f7d39f99);stroke-dasharray:none}
+#earth-location circle{fill:#7bb7f9;stroke:#e5f4ff;stroke-width:1.3;filter:drop-shadow(0 0 4px #8bd1fc)}
+#earth-location text{fill:#adcdf4;font-size:12px;font-family:var(--reading);paint-order:stroke;stroke:#081932;stroke-width:3px;stroke-linejoin:round}
+#mail-courier{fill:#fff3db;stroke:#fff3db;stroke-width:1;filter:drop-shadow(0 0 4px #f9d6a4) drop-shadow(0 0 9px #f4c578)}
+#orbit-destinations{pointer-events:none}
+#orbit-destinations button{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;min-height:40px;display:grid;place-items:center;border:0;background:transparent;padding:0;pointer-events:auto;border-radius:50%;color:#e4eaf8;touch-action:manipulation}
+#orbit-destinations button i{display:block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6,transparent 52%),var(--planet);border:1px solid #eee8dc5c;box-shadow:0 0 7px var(--planet);transition:transform .2s}
+#orbit-destinations button[data-planet="sun"] i{width:17px;height:17px;box-shadow:0 0 15px #f4ca81a0}
+#orbit-destinations button[data-planet="5"] i{box-shadow:0 0 9px var(--planet),0 0 0 4px #ecd0a554}
+#orbit-destinations button[aria-pressed="true"] i{outline:1px solid #f8dfb2;outline-offset:5px;transform:scale(1.22)}
+#orbit-destinations button:is(:hover,:focus-visible) i{transform:scale(1.3)}
+#orbit-destinations button span{position:absolute;top:calc(50% + 9px);left:50%;transform:translateX(-50%);font-size:.71rem;font-weight:500;line-height:1.1;white-space:nowrap;text-shadow:0 1px 5px #07132d,0 1px 6px #07132d;background:#07132d80;padding:2px 3px;border-radius:2px;pointer-events:none}
+#orbit-destinations button:not([aria-pressed="true"]):not(:hover):not(:focus-visible) span{opacity:.82}
+#orbit-destinations button[aria-pressed="true"] span{color:#ffdfaa;background:#0d1a34}
+.chart-note,.delivery-status{font-size:.78rem;line-height:1.55;margin:5px 0;color:#c2ccdf;text-wrap:pretty}
+.delivery-status{color:#dbc69d;min-height:2.3em}
+.letter-room{margin-top:13px;padding-top:15px;border-top:1px solid var(--line)}
+.letter-heading{margin-bottom:13px}
+.letter-heading .folio{margin:0;flex:0 0 auto}
+.letter-heading h2{font-size:clamp(1.15rem,2.5vw,1.75rem);text-align:right}
+[data-lab=postcards] .paper{position:relative;isolation:isolate;aspect-ratio:1500/1120;background:#f6e8cf;overflow:hidden;border-radius:2px;box-shadow:0 7px 25px #060c269c,0 0 30px #e7cba722;perspective:1200px}
+#letter{position:relative;width:100%;height:auto;filter:none;transform:none}
+#open-letter{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(154deg,#f9eedc,#e9dac2 73%,#dbcaad);border:0;border-radius:0;color:#77624b;text-shadow:none;opacity:1;transform-origin:50% 0;z-index:2;padding:0;cursor:pointer;transition:opacity .42s .36s}
+#open-letter:disabled{opacity:1;cursor:default}
+.envelope-fold,.envelope-face{position:absolute;inset:0;pointer-events:none}
+.envelope-fold{z-index:2;clip-path:polygon(0 0,100% 0,50% 61%);background:linear-gradient(175deg,#fff4e1,#e9d4b0);transform-origin:top;transition:transform .72s cubic-bezier(.25,.8,.2,1);filter:drop-shadow(0 2px 1px #8f77533b)}
+.envelope-face{clip-path:polygon(0 32%,50% 61%,100% 32%,100% 100%,0 100%);background:linear-gradient(210deg,#ece0cd,#f1e4cf 65%,#ded1bb);border-bottom:1px solid #cbb999}
+.envelope-inscription{position:relative;z-index:3;display:flex;align-items:center;flex-direction:column;gap:9px;color:#66523c;text-shadow:none}
+.envelope-inscription>span:not(.envelope-mark){font:500 .72rem/1.4 var(--reading);letter-spacing:.13em}
+.envelope-mark{width:49px;height:49px;display:grid;place-items:center;border-radius:50%;background:#956a55;color:#fff0d6;box-shadow:inset 0 0 0 3px #bc9175,0 3px 9px #77513f66;font-size:1.5rem}
+.envelope-inscription strong{font:400 clamp(1.65rem,4vw,3.25rem)/1.15 var(--display),Georgia,"Noto Serif CJK SC",serif;color:#5d4a37}
+.envelope-inscription small{font-size:.83rem;color:#6f5945}
+#open-letter:hover .envelope-mark{box-shadow:inset 0 0 0 3px #cfa98e,0 3px 15px #88654b99}
+#paper[data-open="true"] #open-letter{opacity:0;pointer-events:none}
+#paper[data-open="true"] .envelope-fold{transform:rotateX(168deg)}
+#paper[data-open="true"] .envelope-inscription{opacity:0;transition:opacity .15s}
+.seal-glow{position:absolute;right:4%;bottom:10%;width:22%;aspect-ratio:1;pointer-events:none;opacity:0;border:2px solid #e3ba79;border-radius:50%;transform:scale(.78);box-shadow:0 0 12px #f7c75f88,inset 0 0 12px #f7c75f44;z-index:1}
+.stamp-flash .seal-glow{animation:seal-light .8s ease-out both}
+@keyframes seal-light{12%{opacity:.85;transform:scale(.82)}100%{opacity:0;transform:scale(1.2)}}
+[data-lab=postcards] .stationery{background:#0b193969;border:0;border-left:1px solid #afc7e843;border-radius:0;padding:0 0 4px clamp(19px,2.8vw,35px);box-shadow:none;min-width:0}
+[data-lab=postcards] .stationery .composer-title{font-size:clamp(1.9rem,3vw,2.6rem);margin:0 0 23px}
+[data-lab=postcards] .stationery h2:not(.composer-title){font-size:1.05rem}
+[data-lab=postcards] #scenes{margin:12px 0 20px}
+[data-lab=postcards] .stationery label{color:#e0e6f1}
+[data-lab=postcards] .stationery :is(input,textarea,select){border:1px solid #b5c6e24f;background:#0b1a34bb;box-shadow:none;min-height:44px;border-radius:2px}
+[data-lab=postcards] .stationery textarea{min-height:108px}
+[data-lab=postcards] .actions .primary{background:#e2c99e;color:#172039;border-color:#e2c99e}
+[data-lab=postcards] .actions .secondary{background:#0b1a34a0}
+[data-lab=postcards] .transit{margin-top:13px;padding-bottom:10px}
+[data-lab=postcards] .note{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:#d2dfef}
+[data-lab=postcards] footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:20px 0 28px;color:#c2cde0;font-size:.82rem}
+@media(max-width:1080px){[data-lab=postcards]{--bar:74px}[data-lab=postcards] .bar.wrap{width:88%}}
+@media(max-width:970px){.mail-grid{grid-template-columns:minmax(0,1fr);gap:25px;max-width:680px;margin-inline:auto}[data-lab=postcards] .stationery{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;background:transparent}[data-lab=postcards] .stationery .composer-title{margin-bottom:15px}}
+@media(max-width:760px){[data-lab=postcards]{--bar:66px;--gutter:5.6vw}[data-lab=postcards] .bar.wrap{width:88.8%}[data-lab=postcards] .brand img{width:31px}[data-lab=postcards] .tools{gap:2px}[data-lab=postcards] .tools [data-passport] span{display:none}[data-lab=postcards] .tools [data-passport]{gap:2px}[data-lab=postcards] .tools [data-passport] b{font-size:.73rem;padding:1px 3px}[data-lab=postcards] .lab-title{grid-template-columns:1fr;gap:8px;padding-bottom:16px;margin-bottom:16px}[data-lab=postcards] .lab-title h1{font-size:clamp(2.3rem,9vw,3.4rem)}[data-lab=postcards] .lab-title h1:lang(en){font-size:clamp(2.6rem,10vw,3.5rem)}[data-lab=postcards] .lab-title>p{font-size:.86rem}.route-heading h2{font-size:1.55rem}.route-heading #route-destination{font-size:.78rem}.letter-heading{gap:9px}.letter-heading h2{font-size:1.12rem}.letter-heading .folio{font-size:.62rem}#orbit-map{height:225px}#orbit-destinations button{width:36px;height:36px;min-height:36px}#orbit-destinations button span{font-size:.62rem}#earth-location text{font-size:14px}.envelope-mark{width:40px;height:40px}.envelope-inscription{gap:6px}.envelope-inscription small{font-size:.73rem}.studio{scroll-margin-top:calc(var(--bar) + 8px)}}
+@media(max-width:390px){[data-lab=postcards] .brand{font-size:1.45rem;gap:5px}[data-lab=postcards] .tools .icon{width:30px}[data-lab=postcards] .tools [data-passport] svg{width:17px}[data-lab=postcards] .tools .language{min-width:45px;padding:0 3px;gap:3px}.route-heading h2{font-size:1.42rem}.route-heading #route-destination{max-width:47%}#orbit-map{height:220px}.envelope-inscription>span:not(.envelope-mark){font-size:.61rem}}
+@media(prefers-reduced-motion:reduce){.postoffice-sky::after,.stamp-flash .seal-glow{animation:none}#open-letter,.envelope-fold,#paper[data-open="true"] .envelope-inscription,#orbit-destinations button i{transition:none}}
+[data-motion-paused="true"] #open-letter,[data-motion-paused="true"] .envelope-fold,[data-motion-paused="true"] #paper[data-open="true"] .envelope-inscription{transition:none}
+
+/* Keep mast and map controls consistent at narrow viewports. */
+#orbit-leaders line{stroke:#c4d4f074;stroke-width:.8;stroke-dasharray:2 2;vector-effect:non-scaling-stroke}
+#orbit-leaders circle{stroke:#fff8;stroke-width:.7;vector-effect:non-scaling-stroke}
+#orbit-leaders circle.chosen{stroke:#ffe4b0;stroke-width:2}
+@media(max-width:1080px){body[data-lab="postcards"]{--bar:74px}body[data-lab="postcards"] .brand img{width:34px}}
+@media(max-width:760px){body[data-lab="postcards"]{--bar:66px;--gutter:5.6vw}body[data-lab="postcards"] .brand img{width:31px}}
