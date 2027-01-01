@@ -46,6 +46,11 @@ def main():
         events=detail.get("events") or []
         if events and all(event.get("side") in ("home","away") for event in events):
             assert [sum(event["side"]==side for event in events) for side in ("home","away")]==match["score"]["ft"], (match_id,"goal count mismatch")
+            if detail.get("half_time") is not None:
+                # These complete goal timelines use the base minute for half-time
+                # accounting (45+N is first-half; all shootout kicks excluded).
+                minute=lambda e:int(str(e["minute"]).split("+",1)[0])
+                assert [sum(event["side"]==side and minute(event)<=45 for event in events) for side in ("home","away")]==detail["half_time"], (match_id,"half-time chronology mismatch")
         for key in ("report","stats_source","lineups_source","formation_source","events_source","half_time_source"):
             source=detail.get(key)
             if isinstance(source,str):assert urlsplit(source).scheme=="https" and urlsplit(source).hostname, (match_id,key,"invalid source")
