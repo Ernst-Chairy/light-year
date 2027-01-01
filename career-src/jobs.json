@@ -3738,5 +3738,57 @@
       "Workshop facilitation",
       "Data analytics"
     ]
+  },
+  {
+    "id": "jereh-overseas-finance-j14028-2027",
+    "company": [
+      "杰瑞集团",
+      "Jereh Group"
+    ],
+    "title": [
+      "27届-海外财务专员（J14028）",
+      "2027 Campus Hire – Overseas Finance Specialist (J14028)"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2027-01-01T12:46:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网显示2026年9月2日发布；单岗截止日期与投递限制未公布，投递前复核。",
+      "Posted on 2 September 2026; no role-specific closing date or application limit is shown. Recheck before applying."
+    ],
+    "location": [
+      "国外；明确为海外全职岗，具体国家与驻地未公布",
+      "Overseas; explicitly a full-time role abroad, but the country and site are unspecified"
+    ],
+    "degree": [
+      "2027届，本科及以上；官网要求经济学、管理学相关专业。高校刊载的雇主校招公告列会计、税务、财务管理、财政学、金融学等专业。",
+      "Class of 2027; bachelor’s degree or above, in economics, management or a related field. The employer’s campus notice hosted by a university lists accounting, taxation, financial management, public finance, finance and related majors."
+    ],
+    "work": [
+      "计算、申报并缴纳各项税费，定期核对税务账户；负责油气开发项目的财务核算和财务报表。",
+      "Calculate, file and pay taxes; reconcile tax accounts regularly; handle financial accounting and reporting for oil and gas development projects."
+    ],
+    "requirements": [
+      "官网要求以英语作为工作语言，具备良好英语口语及书面能力；高校刊载的雇主公告列大学英语六级（CET-6）。该公告写明英语作为工作语言优先，但应以当前单岗要求为准。",
+      "The current employer posting requires English as a working language and strong spoken and written English. The university-hosted employer notice specifies CET-6 and describes working English as preferred; follow the current role’s stricter wording."
+    ],
+    "caveat": [
+      "实际国别、项目驻地、派驻期限、轮休、安全保障、劳动合同与培训安排须核实；相邻专业是否满足筛选由雇主判定。雇主校招公告拟招5人，不代表剩余名额；当前入口可见不保证仍有名额或录取。",
+      "Confirm country, project site, assignment length, leave rotation, safety arrangements, contract and any training with the employer. Acceptance of adjacent disciplines is subject to employer screening. The campus notice advertised five hires, not five remaining seats; a visible application entry does not establish capacity or selection."
+    ],
+    "url": "https://future.jereh.com/campus/detail?jobAdId=738a5638-86d9-4a44-b3a0-5ac43e6703cd",
+    "evidence": "https://jdjyw.jlu.edu.cn/portal/recruit/details?id=5c03a6bf9c5d45a8805e64b30a1e7e44",
+    "evidence_note": [
+      "1月1日实际查看杰瑞集团校招独立职位页J14028，明确2027届、全职、国外、本科及以上，显示“立即投递”；吉林大学就业网刊载雇主2027届公告，补充CET-6、专业和计划招聘人数。未提交申请。",
+      "On 1 January the individual Jereh campus vacancy J14028 was checked live: class of 2027, full-time, overseas, bachelor’s degree or above, and an application control was visible. The employer’s 2027 campus notice hosted by Jilin University provides the supplementary CET-6, majors and planned headcount. No application was submitted."
+    ],
+    "skills": [
+      "English",
+      "Accounting",
+      "Tax reconciliation",
+      "Financial reporting",
+      "Project accounting"
+    ]
   }
 ]
