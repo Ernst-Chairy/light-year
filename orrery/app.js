@@ -3,7 +3,8 @@
   const {$, t, read, save, stamp, notify} = LY;
   const O = Orbit, {sin,cos,PI,round,min,max,abs} = Math, tau = 2*PI;
   const canvas = $('#space'), ctx = canvas.getContext('2d');
-  const stars = document.createElement('canvas');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let viewFocus = false, camera = {z:1,dx:0,dy:0}, cameraTween = null, cameraFrame = 0;
   const day = $('#date');
   const today = () => O.parse(O.date(min(O.max,max(O.min,Date.now()))));
   const params = new URLSearchParams(location.search);
@@ -32,6 +33,7 @@
   ];
   function choose(i) {
     selected = i;
+    approach(true);
     touched.add(i);
     save('orrery.v1',[...touched]);
     if(touched.size>=3) stamp('orrery');
@@ -95,56 +97,75 @@
     if(i===5) rings(0,PI);
     c.restore();
   }
+  function approach(active) {
+    viewFocus=active;
+    $('#overview').hidden=!active;
+    cancelAnimationFrame(cameraFrame);
+    cameraTween=reduced.matches ? null : {from:{...camera},start:performance.now()};
+    function step(){
+      paint();
+      if(cameraTween)cameraFrame=requestAnimationFrame(step);
+    }
+    step();
+  }
   function resize() {
     width = canvas.clientWidth; height = canvas.clientHeight;
     scale = min(2,window.devicePixelRatio||1);
-    canvas.width = stars.width = round(width*scale);
-    canvas.height = stars.height = round(height*scale);
-    const s=stars.getContext('2d');
-    for(const c of [ctx,s]) c.setTransform(scale,0,0,scale,0,0);
-    for(let j=0;j<width*height/230;j++){
-      const x=Math.random()*width, y=Math.random()*height;
-      s.globalAlpha=.16+Math.random()*.65;
-      disk(s,x,y,Math.random()**4*.9+.25,j%7?'#d1e4ff':'#ffdea5');
-      if(j%43===0) glow(s,x,y,5,'#a9d3ff88');
-    }
+    canvas.width = round(width*scale);
+    canvas.height = round(height*scale);
+    ctx.setTransform(scale,0,0,scale,0,0);
     paint();
   }
   function paint(){
     if(!width||!height)return;
     const data=O.names.map((_,i)=>O.elements(i,now)), cx=width/2,cy=height/2+5;
-    const radius=min(width*.455,(height-73)/2/(cos(tilt)+.024));
+    const radius=min(width*.440,(height-92)/2/(cos(tilt)+.024));
     const small = width<510;
     const planetSize=(small ? .74 : 1)*(spaced?1:.72);
-    const project=([x,y,z],i)=>{
+    const baseProject=([x,y,z],i)=>{
       const r=spaced?radius*(i+1.4)/8.65/data[i].a:radius/30.6;
       return [cx+(x*cos(spin)-y*sin(spin))*r,cy-((x*sin(spin)+y*cos(spin))*cos(tilt)+z*sin(tilt))*r];
     };
+    const target=baseProject(data[selected].xyz,selected);
+    const z=viewFocus ? (small?1.17:1.34) : 1;
+    // The same uniform camera scale transforms every orbit and planet. A
+    // partial pan approaches the selected planet while preserving context.
+    const dx=viewFocus ? max(-width*.20,min(width*.20,(cx-target[0])*z*.64)) : 0;
+    const dy=viewFocus ? max(-height*.20,min(height*.20,(cy-target[1])*z*.64)) : 0;
+    const goal={z,dx,dy};
+    if(cameraTween){
+      const u=min(1,max(0,(performance.now()-cameraTween.start)/700)),ease=u*u*(3-2*u);
+      camera={z:cameraTween.from.z+(goal.z-cameraTween.from.z)*ease,dx:cameraTween.from.dx+(goal.dx-cameraTween.from.dx)*ease,dy:cameraTween.from.dy+(goal.dy-cameraTween.from.dy)*ease};
+      if(u>=1)cameraTween=null;
+    }else camera=goal;
+    const transform=([x,y])=>[cx+(x-cx)*camera.z+camera.dx,cy+(y-cy)*camera.z+camera.dy];
+    const project=(xyz,i)=>transform(baseProject(xyz,i));
+    const [sx,sy]=transform([cx,cy]);
     ctx.clearRect(0,0,width,height);
-    ctx.drawImage(stars,0,0,width,height);
     data.forEach((d,i)=>{
       ctx.beginPath();
       for(let k=0;k<=144;k++) ctx.lineTo(...project(d.position(k*tau/144),i));
-      ctx.strokeStyle=i===selected?O.colors[i]+'dd':'#afcbfa57';
-      ctx.lineWidth=i===selected?1.4:1;
-      ctx.stroke();
+      ctx.strokeStyle=i===selected?'#c2e2fff2':'#a8c9f16b';
+      ctx.lineWidth=i===selected?2.1:1;
+      if(i===selected){ctx.shadowColor='#a7d2ff';ctx.shadowBlur=7;}
+      ctx.stroke();ctx.shadowBlur=0;
     });
-    const sr=(small?9:14)*(spaced?1:.6);
-    glow(ctx,cx,cy,sr*6,'#ff9c379e'); glow(ctx,cx,cy,sr*2.5,'#ffbb44f5');
-    disk(ctx,cx,cy,sr,'#ffd486'); disk(ctx,cx,cy,sr*.86,'#fff8ca');
+    const sr=(small?10:16)*(spaced?1:.6)*camera.z;
+    glow(ctx,sx,sy,sr*6,'#f2a85c83'); glow(ctx,sx,sy,sr*2.5,'#ffd17ed9');
+    disk(ctx,sx,sy,sr,'#ffd486'); disk(ctx,sx,sy,sr*.86,'#fff8dc');
     hits=data.map((d,i)=>{
       const [x,y]=project(d.xyz,i);
-      return {x,y,r:[4,6,7,5,13,10,8,8][i]*planetSize,i};
+      return {x,y,r:[4,6,7,5,13,10,8,8][i]*planetSize*Math.sqrt(camera.z),i};
     });
     const order=hits.filter(p=>p.i!==selected).concat(hits[selected]);
     for(const {x,y,r,i} of order) {
-      globe(ctx,i,x,y,r,Math.atan2(cy-y,cx-x));
+      globe(ctx,i,x,y,r,Math.atan2(sy-y,sx-x));
       if(i===selected){
         ctx.beginPath();ctx.arc(x,y,r+5,0,tau); ctx.strokeStyle='#ffdfa6'; ctx.lineWidth=1.4; ctx.stroke();
       }
     }
     const boxes=hits.map(({x,y,r})=>[x-r-2,y-r-2,x+r+2,y+r+2]);
-    boxes.push([cx-sr,cy-sr,cx+sr,cy+sr],[width-215,0,width,44],[0,height-28,185,height]);
+    boxes.push([sx-sr,sy-sr,sx+sr,sy+sr],[width-260,0,width,44],[0,height-28,185,height]);
     ctx.font=(small?'11':'13')+'px system-ui, sans-serif';
     ctx.textAlign='center'; ctx.textBaseline='middle';
     for(const {x,y,r,i} of order.reverse()){
@@ -155,7 +176,7 @@
         if(boxes.some(([l,u,h,d])=>a+half>l&&a-half<h&&b+9>u&&b-9<d)) continue;
         boxes.push([a-half,b-9,a+half,b+9]);
         ctx.lineWidth=3;ctx.strokeStyle='#08102dcc';ctx.strokeText(label,a,b);
-        ctx.fillStyle=i===selected?'#ffe1a6':'#dae4fa';ctx.fillText(label,a,b);
+        ctx.fillStyle=i===selected?'#f4faff':'#dbe8fc';ctx.fillText(label,a,b);
         break;
       }
     }
@@ -213,7 +234,8 @@
     refresh();
   }
   $('#run').onclick=()=>play(!run);
-  $('#scale').onclick=()=>{spaced=!spaced;refresh();};
+  $('#scale').onclick=()=>{spaced=!spaced;approach(false);refresh();};
+  $('#overview').onclick=()=>approach(false);
   $('#tilt').onclick=()=>{tilt=tilt===0 ? .97 : 0;refresh();};
   $('#today').onclick=()=>{now=today();play(false);};
   day.onfocus=()=>play(false);
@@ -241,14 +263,17 @@
       const b=canvas.getBoundingClientRect();
       const distance=p=>Math.hypot(e.clientX-b.left-p.x,e.clientY-b.top-p.y);
       const nearest=hits.slice().sort((a,b)=>distance(a)-distance(b))[0];
-      if(distance(nearest)<max(15,nearest.r+6)) choose(nearest.i);
+      if(nearest&&distance(nearest)<max(15,nearest.r+6)) choose(nearest.i);
     }
     drag=null;
   };
   canvas.onpointercancel=()=>{drag=null;};
+  canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();spin+=(e.key==='ArrowLeft'?-1:1)*.15;paint();}else if(e.key==='Escape'){approach(false);}});
+  reduced.addEventListener('change',()=>{if(reduced.matches){cameraTween=null;cancelAnimationFrame(cameraFrame);paint();}});
   document.addEventListener('lylanguage',refresh);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false);});
   new ResizeObserver(resize).observe(canvas);
   resize();
   refresh();
+  if(matchMedia('(max-width:760px)').matches)$('#planet-details').open=false;
 })();

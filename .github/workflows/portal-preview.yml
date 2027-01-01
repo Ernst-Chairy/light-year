@@ -14,6 +14,8 @@ on:
       - projects/**
       - explore/**
       - matchday/**
+      - orrery/**
+      - scripts/test_orrery_view.py
       - lab/art/matchday.webp
       - scripts/build_matchday.py
       - universe/index.html
@@ -73,6 +75,10 @@ jobs:
           # When the exact PR diff is unavailable or mixed, retain full review.
           if test "$GITHUB_EVENT_NAME" = pull_request && git rev-parse --verify HEAD^1 >/dev/null 2>&1; then
             changed="$(git diff --name-only HEAD^1 HEAD)"
+            if printf '%s\n' "$changed" | grep -qE '^(orrery/|scripts/test_orrery_view\.py$)' && ! printf '%s\n' "$changed" | grep -qvE '^(orrery/|scripts/test_orrery_view\.py$|\.github/workflows/portal-preview\.yml$)'; then
+              ORRERY_SHOTS=/tmp/portal-views/orrery python scripts/test_orrery_view.py
+              exit 0
+            fi
             if printf '%s\n' "$changed" | grep -qE '^(matchday/|explore/)' && ! printf '%s\n' "$changed" | grep -qvE '^(matchday/|explore/|lab/art/matchday\.webp$|home/explore-walk\.css$|infra/subdomain-router(\.test)?\.mjs$|scripts/(build_matchday|build_zh_portal|test_portal)\.py$|\.github/workflows/(portal-preview|blog-check)\.yml$)'; then
               PORTAL_SCOPE=explore python scripts/test_portal.py
               exit 0
@@ -124,6 +130,7 @@ jobs:
           fi
           python scripts/test_portal.py
           python scripts/test_museum_gateways.py
+          ORRERY_SHOTS=/tmp/portal-views/orrery python scripts/test_orrery_view.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
