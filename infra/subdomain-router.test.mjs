@@ -793,3 +793,12 @@ try{
  assert.equal(caseRequests.length,8);
 }finally{globalThis.fetch=caseFetch;}
 console.log("Career cases/evidence versioned public CSS/controller: actual Worker GET/HEAD exact origin bytes, MIME/version, both aliases and host/unknown denial.");
+
+// Matchday exposes only the reviewed edition routes, illustration and factual data.
+for (const path of ['/matchday/','/matchday/index.html','/matchday/zh/','/matchday/zh/index.html','/matchday/stadium.webp','/matchday/fixtures.json','/matchday/match-details.json']) {
+  assert.equal(originPath('explore',path),path);
+  for (const other of ['journal','projects','universe','epoch','career','learn']) assert.equal(originPath(other,path),null);
+}
+for (const path of ['/matchday/private.json','/matchday/zh/secret.html','/matchday/%2e%2e/','/matchday/build.py']) assert.equal(originPath('explore',path),null);
+assert.equal(originPath('explore','/matchday'),'/matchday/');
+assert.equal(originPath('explore','/matchday/zh'),'/matchday/zh/');
