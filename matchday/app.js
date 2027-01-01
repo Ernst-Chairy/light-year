@@ -183,7 +183,7 @@ function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle'
   const body=document.body,mast=document.getElementById('masthead'),main=document.querySelector('main');
   if(!mast||!main||!window.CSS?.supports?.('clip-path','inset(1px)'))return;
   const foreground=[...main.children].filter(el=>el.matches('section,header,aside,p,footer'));
-  const cuts=new Map();
+  const cuts=new Map(),measure=document.createElement('canvas').getContext('2d');
   let frame=0,focusFrame=0;
   const open=()=>body.classList.contains('poetic-menu-disclosed')||mast.hasAttribute('data-poetic-disclosure-open')||mast.querySelector('#menu-toggle[aria-expanded="true"]');
   const edge=()=>Math.max(0,mast.getBoundingClientRect().bottom);
@@ -203,15 +203,39 @@ function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle'
     // The mast's actual lettering and icons do not occupy its blank bottom
     // padding. Avoid creating a clip layer merely because an unrelated
     // line-height box grazes that padding (which can change text shadows).
-    const inkBoxes=[];
+    const inkBoxes=[],visibleInkBoxes=[];
     for(const el of mast.querySelectorAll('.brand img,.brand span,#navigation a,.headtools svg,#language-label')){
       const r=el.getBoundingClientRect();
       if(r.height<=0||r.width<=0)continue;
-      if(el.matches('img,svg'))inkBoxes.push(r);
-      else{range.selectNodeContents(el);for(const box of range.getClientRects())if(box.width>0&&box.height>0)inkBoxes.push(box);}
+      if(el.matches('img,svg')){
+        inkBoxes.push(r);
+        // The authored star logo is a 48-square viewBox whose painted paths
+        // end at y=43. Allow one extra SVG unit, not the transparent padding.
+        visibleInkBoxes.push(el.matches('.brand img')?{left:r.left,right:r.right,top:r.top,bottom:r.top+r.height*44/48}:r);
+      }
+      else{range.selectNodeContents(el);for(const box of range.getClientRects())if(box.width>0&&box.height>0){inkBoxes.push(box);visibleInkBoxes.push(box);}}
     }
     const inkEdge=Math.min(boundary,Math.max(0,...inkBoxes.map(box=>box.bottom))+3);
-    const competes=box=>inkBoxes.some(ink=>box.left<ink.right+6&&box.right>ink.left-6&&box.top<ink.bottom+3&&box.bottom>ink.top-3);
+    const competes=(box,exact=false)=>(exact?visibleInkBoxes:inkBoxes).some(ink=>
+      box.left<ink.right+(exact?0:6)&&box.right>ink.left-(exact?0:6)&&box.top<ink.bottom+(exact?0:3)&&box.bottom>ink.top-(exact?0:3));
+    function numericInk(el,node,boxes){
+      // A single-line number may have a font-ascent box much taller than
+      // its actual painted digit glyph. Use measured ink only when this
+      // font's metrics agree with the real Range; otherwise keep that Range.
+      if(!measure||boxes.length!==1||!/^\d+(?:[.,]\d+)?$/.test(node.textContent))return null;
+      const style=getComputedStyle(el),box=boxes[0];
+      measure.font=[style.fontStyle,style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+      measure.textAlign='left';measure.textBaseline='alphabetic';
+      if('letterSpacing' in measure)measure.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
+      const m=measure.measureText(node.textContent);
+      if(!Number.isFinite(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent+m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)||
+         Math.abs(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent-box.height)>1)return null;
+      const baseline=box.top+m.fontBoundingBoxAscent;
+      // Numeric OpenType features can adjust advances independently of their
+      // vertical ink. Retain the full layout width as a conservative union.
+      return {left:Math.min(box.left,box.left-m.actualBoundingBoxLeft),right:Math.max(box.right,box.left+m.actualBoundingBoxRight),
+        top:baseline-m.actualBoundingBoxAscent,bottom:baseline+m.actualBoundingBoxDescent};
+    }
     function visit(el,knownRect){
       const r=knownRect||el.getBoundingClientRect();
       if(r.height<=0||r.bottom<=0||r.top>=boundary)return;
@@ -228,10 +252,11 @@ function closeMenu(){ $('masthead').classList.remove('nav-open');$('menu-toggle'
       // fixture name in the horizontal gap after Archive is not competing
       // with navigation; clipping it can rerasterize its lower text shadow.
       const entirelyWithin=r.bottom<=boundary-32;
-      const crosses=box=>box.bottom>0&&box.top<inkEdge&&(entirelyWithin||competes(box));
+      const crosses=(box,exact=false)=>box.bottom>0&&box.top<inkEdge&&(entirelyWithin||competes(box,exact));
       const textCrosses=text.some(node=>{
         range.selectNodeContents(node);
-        return [...range.getClientRects()].some(crosses);
+        const boxes=[...range.getClientRects()],ink=!entirelyWithin&&numericInk(el,node,boxes);
+        return ink?crosses(ink,true):boxes.some(box=>crosses(box));
       });
       if((graphic&&crosses(r))||textCrosses){
         const focused=protectFocus&&el.contains(active),overlay=(modal&&el.contains(modal))||(popover&&el.contains(popover));
