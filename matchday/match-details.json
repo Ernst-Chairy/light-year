@@ -3931,6 +3931,963 @@
         "https://www.manutd.com/en/matches/mens-team/manchester-united-v-manchester-city-fc-premier-league-20260913",
         "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-united-v-man-city-13-sept-2026"
       ]
+    },
+    "premier-league-manchester-city-sunderland": {
+      "date": "2026-09-20",
+      "full_time": [
+        5,
+        3
+      ],
+      "half_time": [
+        3,
+        2
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-sunderland-20-sept-2026",
+      "report": "https://www.mancity.com/news/mens/city-v-sunderland-match-report-20-september-63925504",
+      "lineups": {
+        "home": [
+          "Donnarumma",
+          "Nunes",
+          "Dias",
+          "Guéhi",
+          "Gvardiol",
+          "Anderson",
+          "Fernández",
+          "Ndiaye",
+          "Cherki",
+          "Semenyo",
+          "Haaland"
+        ],
+        "away": [
+          "Roefs",
+          "Meunier",
+          "Mukiele",
+          "Ballard",
+          "Danso",
+          "Methalie",
+          "Xhaka",
+          "Sadiki",
+          "Le Fee",
+          "Angulo",
+          "Brobbey"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/team-news-city-sunderland-20-september-63925499",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": [
+          16,
+          17
+        ],
+        "shots_on_target": null,
+        "corners": [
+          6,
+          5
+        ],
+        "possession": [
+          55,
+          45
+        ]
+      },
+      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-sunderland-20-sept-2026",
+      "statistics_sources": {
+        "shots": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-sunderland-20-sept-2026",
+        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-sunderland-20-sept-2026",
+        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-sunderland-20-sept-2026"
+      },
+      "events": [
+        {
+          "minute": 9,
+          "side": "home",
+          "description": "Enzo Fernández · Goal",
+          "zh": "恩佐·费尔南德斯 · 进球"
+        },
+        {
+          "minute": 12,
+          "side": "away",
+          "description": "Brian Brobbey · Goal",
+          "zh": "布罗比 · 进球"
+        },
+        {
+          "minute": 29,
+          "side": "home",
+          "description": "Rayan Cherki · Goal",
+          "zh": "切尔基 · 进球"
+        },
+        {
+          "minute": 33,
+          "side": "away",
+          "description": "Brian Brobbey · Goal",
+          "zh": "布罗比 · 进球"
+        },
+        {
+          "minute": 43,
+          "side": "home",
+          "description": "Antoine Semenyo · Goal",
+          "zh": "塞门约 · 进球"
+        },
+        {
+          "minute": 57,
+          "side": "home",
+          "description": "Antoine Semenyo · Goal",
+          "zh": "塞门约 · 进球"
+        },
+        {
+          "minute": 59,
+          "side": "away",
+          "description": "Brian Brobbey · Goal",
+          "zh": "布罗比 · 进球"
+        },
+        {
+          "minute": 81,
+          "side": "home",
+          "description": "Erling Haaland · Goal",
+          "zh": "哈兰德 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-sunderland-20-sept-2026",
+      "stats_note": "Official club full-time aggregate explicitly gives attempts, corners and possession. On-target values were not confirmed. Half-time derived from the structured scoreboard.",
+      "stats_note_zh": "俱乐部全场汇总明确提供总射门、角球和控球，射正未确认。半场据官方结构化记分计算。",
+      "other_sources": []
+    },
+    "efl-cup-manchester-city-norwich-city": {
+      "date": "2026-09-17",
+      "full_time": [
+        5,
+        0
+      ],
+      "half_time": [
+        2,
+        0
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/efl-cup/man-city-v-norwich-17-sept-2026?page=Commentary%2F",
+      "report": "https://live.mancity.com/news/mens/manchester-city-v-norwich-carabao-cup-match-report-63925263",
+      "lineups": {
+        "home": [
+          "Rulli",
+          "Lewis",
+          "Khusanov",
+          "Reis",
+          "O’Reilly",
+          "Bouaddi",
+          "Kovačić",
+          "Samba",
+          "Allan",
+          "Aït-Nouri",
+          "Cherki"
+        ],
+        "away": [
+          "Grimshaw",
+          "Fisher",
+          "Alves",
+          "Darling",
+          "Yongwa",
+          "Wright",
+          "Field",
+          "Crnac",
+          "Slimane",
+          "Diallo",
+          "Kvistgaarden"
+        ]
+      },
+      "lineups_source": "https://live.mancity.com/news/mens/manchester-city-v-norwich-carabao-cup-match-report-63925263",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": [
+          6,
+          0
+        ],
+        "corners": [
+          2,
+          3
+        ],
+        "possession": [
+          66,
+          34
+        ]
+      },
+      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/efl-cup/man-city-v-norwich-17-sept-2026?page=Commentary%2F",
+      "statistics_sources": {
+        "shots_on_target": "https://www.mancity.com/matchday/fixtures/mens/2026/efl-cup/man-city-v-norwich-17-sept-2026?page=Commentary%2F",
+        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/efl-cup/man-city-v-norwich-17-sept-2026?page=Commentary%2F",
+        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/efl-cup/man-city-v-norwich-17-sept-2026?page=Commentary%2F"
+      },
+      "events": [
+        {
+          "minute": 29,
+          "side": "home",
+          "description": "Floyd Samba · Goal",
+          "zh": "桑巴 · 进球"
+        },
+        {
+          "minute": 32,
+          "side": "home",
+          "description": "Rayan Cherki · Goal",
+          "zh": "切尔基 · 进球"
+        },
+        {
+          "minute": 48,
+          "side": "home",
+          "description": "Allan · Goal",
+          "zh": "阿兰 · 进球"
+        },
+        {
+          "minute": 54,
+          "side": "home",
+          "description": "Floyd Samba · Goal",
+          "zh": "桑巴 · 进球"
+        },
+        {
+          "minute": 90,
+          "side": "home",
+          "description": "Ryan McAidoo · Goal",
+          "zh": "麦卡杜 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/efl-cup/man-city-v-norwich-17-sept-2026?page=Commentary%2F",
+      "stats_note": "Official match centre shows 6–0 on target, 2–3 corners and 66–34 possession, but not a complete shot total. McAidoo is 90′ on the structured scoreboard; the written report mentions both 89′ and one minute into added time. Retain scoreboard minute; no duplicate or inferred stoppage. Half-time derived.",
+      "stats_note_zh": "官方比赛中心明确提供射正6–0、角球2–3、控球66–34；总射门不完整。麦卡杜的官方结构化记分为90分钟，而文字报道分别称89分钟和补时1分钟；采用结构化记分，不重复、不擅定补时。半场据进球计算。",
+      "other_sources": []
+    },
+    "champions-league-porto-manchester-city-matchday-1": {
+      "date": "2026-09-08",
+      "full_time": [
+        0,
+        2
+      ],
+      "half_time": [
+        0,
+        0
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+      "report": "https://www.mancity.com/news/mens/fc-porto-v-man-city-ucl-match-report-8-sept-63924488",
+      "lineups": {
+        "home": [
+          "D. Costa",
+          "A. Costa",
+          "Pérez",
+          "Kiwior",
+          "Fernandes",
+          "Rosario",
+          "Varela",
+          "Veiga",
+          "W Gomes",
+          "Pepê",
+          "Silva"
+        ],
+        "away": [
+          "Donnarumma",
+          "Nunes",
+          "Dias",
+          "Guéhi",
+          "Gvardiol",
+          "Bouaddi",
+          "Fernández",
+          "Foden",
+          "Cherki",
+          "Semenyo",
+          "Haaland"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/fc-porto-v-man-city-ucl-match-report-8-sept-63924488",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": [
+          0,
+          10
+        ],
+        "corners": [
+          2,
+          5
+        ],
+        "possession": [
+          36,
+          64
+        ]
+      },
+      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+      "statistics_sources": {
+        "shots_on_target": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026"
+      },
+      "events": [
+        {
+          "minute": 47,
+          "side": "away",
+          "description": "Erling Haaland · Goal",
+          "zh": "哈兰德 · 进球"
+        },
+        {
+          "minute": "90+1",
+          "side": "away",
+          "description": "Erling Haaland · Goal",
+          "zh": "哈兰德 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+      "stats_note": "Club commentary gives paired on-target, off-target, corners and possession; no complete total attempts or blocked category was confirmed. Half-time derived from goal minutes.",
+      "stats_note_zh": "俱乐部赛后文字汇总明确提供双方射正、射偏、角球和控球；总射门与封堵分类未完整确认。半场据进球计算。",
+      "other_sources": []
+    },
+    "premier-league-manchester-city-coventry-city": {
+      "date": "2026-09-05",
+      "full_time": [
+        1,
+        0
+      ],
+      "half_time": [
+        1,
+        0
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-coventry-5-sept-2026",
+      "report": "https://www.mancity.com/news/mens/manchester-city-v-coventry-city-match-report-63924211",
+      "lineups": {
+        "home": [
+          "Donnarumma",
+          "Khusanov",
+          "Dias",
+          "Guéhi",
+          "Gvardiol",
+          "Anderson",
+          "Fernández",
+          "Ndiaye",
+          "Cherki",
+          "Semenyo",
+          "Haaland"
+        ],
+        "away": [
+          "Rushworth",
+          "van Ewijk",
+          "Amenda",
+          "Thomas",
+          "Pinnock",
+          "Dasilva",
+          "Onyeka",
+          "Grimes",
+          "Rudoni",
+          "Mason-Clark",
+          "Awoniyi"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/manchester-city-v-coventry-city-match-report-63924211",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 26,
+          "side": "home",
+          "description": "Erling Haaland · Goal",
+          "zh": "哈兰德 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-coventry-5-sept-2026",
+      "stats_note": "Confirmed post-match starting XIs include Fernández after O’Reilly withdrew in warm-up. No full-time technical figures verified; pre-match season statistics are not match statistics. Half-time derived.",
+      "stats_note_zh": "赛后名单确认奥赖利热身退出后恩佐·费尔南德斯首发。未核实全场技术指标，不以赛前赛季统计代替本场。半场据进球计算。",
+      "other_sources": [
+        "https://www.mancity.com/news/mens/manchester-city-v-coventry-city-team-news-63924206"
+      ]
+    },
+    "premier-league-manchester-city-bournemouth": {
+      "date": "2026-08-23",
+      "full_time": [
+        2,
+        1
+      ],
+      "half_time": [
+        0,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-bmouth-23-aug-2026",
+      "report": "https://www.mancity.com/news/mens/manchester-city-v-bournemouth-202627-premier-league-match-report-63923083",
+      "lineups": {
+        "home": [
+          "Donnarumma",
+          "Khusanov",
+          "Dias",
+          "Guéhi",
+          "Gvardiol",
+          "Lewis",
+          "Anderson",
+          "O’Reilly",
+          "Semenyo",
+          "Foden",
+          "Haaland"
+        ],
+        "away": [
+          "Petrovic",
+          "Smith",
+          "Hill",
+          "Silva",
+          "Truffert",
+          "Cook",
+          "Scott",
+          "Tavernier",
+          "Rayan",
+          "Kluivert",
+          "Evanilson"
+        ]
+      },
+      "lineups_source": "https://www.mancity.com/news/mens/manchester-city-v-bournemouth-202627-premier-league-match-report-63923083",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": [
+          6,
+          4
+        ],
+        "corners": [
+          8,
+          3
+        ],
+        "possession": [
+          66,
+          34
+        ]
+      },
+      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-bmouth-23-aug-2026",
+      "statistics_sources": {
+        "shots_on_target": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-bmouth-23-aug-2026",
+        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-bmouth-23-aug-2026",
+        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-bmouth-23-aug-2026"
+      },
+      "events": [
+        {
+          "minute": 26,
+          "side": "away",
+          "description": "Marcus Tavernier · Goal",
+          "zh": "塔韦尼耶 · 进球"
+        },
+        {
+          "minute": 84,
+          "side": "home",
+          "description": "Marc Guéhi · Goal",
+          "zh": "格伊 · 进球"
+        },
+        {
+          "minute": "90+1",
+          "side": "home",
+          "description": "Joško Gvardiol · Goal",
+          "zh": "格瓦迪奥尔 · 进球"
+        }
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-bmouth-23-aug-2026",
+      "stats_note": "Official club full-time note lists on-target, off-target, corners and possession only. Total attempts not independently confirmed. Half-time derived.",
+      "stats_note_zh": "俱乐部全场文字汇总提供射正、射偏、角球和控球；总射门未独立确认。半场据进球计算。",
+      "other_sources": []
+    },
+    "premier-league-fulham-manchester-united": {
+      "date": "2026-09-20",
+      "full_time": [
+        1,
+        1
+      ],
+      "half_time": [
+        0,
+        0
+      ],
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/overview",
+      "report": "https://www.manutd.com/en/matches/mens-team/fulham-fc-v-manchester-united-premier-league-20260920",
+      "lineups": {
+        "home": [
+          "Leno",
+          "Castagne",
+          "Affengruber",
+          "Bassey",
+          "Robinson",
+          "Berge",
+          "Charles",
+          "Bobb",
+          "King",
+          "Iwobi",
+          "Garcia"
+        ],
+        "away": [
+          "Lammens",
+          "Dalot",
+          "Maguire",
+          "Martinez",
+          "Shaw",
+          "Tielemans",
+          "Mainoo",
+          "Mbeumo",
+          "Fernandes",
+          "Rashford",
+          "Cunha"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/mens-team/fulham-fc-v-manchester-united-premier-league-20260920",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 63,
+          "side": "home",
+          "description": "Lisandro Martínez · Own goal",
+          "zh": "利桑德罗·马丁内斯 · 乌龙球"
+        },
+        {
+          "minute": 89,
+          "side": "away",
+          "description": "Matheus Cunha · Goal",
+          "zh": "库尼亚 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/fulham-fc-v-manchester-united-premier-league-20260920",
+      "stats_note": "The own goal belongs to benefiting Fulham. The report’s 26 attempts concern the first half combined, not each team’s full-time total. All full-time technical figures remain unknown. Half-time independently reported by the league.",
+      "stats_note_zh": "乌龙球记入受益方富勒姆。报道所称26次射门为上半场合计，非双方全场独立统计，故四项全场技术指标留空。半场为联赛官方报告值。",
+      "other_sources": []
+    },
+    "efl-cup-manchester-united-brighton-hove-albion": {
+      "date": "2026-09-16",
+      "full_time": [
+        2,
+        3
+      ],
+      "half_time": [
+        2,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-brighton-hove-albion-league-cup-20260916",
+      "report": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-brighton-hove-albion-league-cup-20260916",
+      "lineups": {
+        "home": [
+          "Darlow",
+          "Dalot",
+          "Yoro",
+          "Heaven",
+          "Mazraoui",
+          "Santos",
+          "Tielemans",
+          "Lacey",
+          "Mount",
+          "Rashford",
+          "Šeško"
+        ],
+        "away": [
+          "Steele",
+          "Costinha",
+          "Vuskovic",
+          "Struijk",
+          "Hadjam",
+          "Boscagli",
+          "Gross",
+          "O’Riley",
+          "Yalcouye",
+          "Chema",
+          "Kostoulas"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-brighton-hove-albion-league-cup-20260916",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": [
+          12,
+          18
+        ],
+        "shots_on_target": [
+          4,
+          5
+        ],
+        "corners": [
+          4,
+          3
+        ],
+        "possession": null
+      },
+      "stats_source": "https://www.brightonandhovealbion.com/match-centre-stats?gameId=2685169",
+      "statistics_sources": {
+        "shots": "https://www.brightonandhovealbion.com/match-centre-stats?gameId=2685169",
+        "shots_on_target": "https://www.brightonandhovealbion.com/match-centre-stats?gameId=2685169",
+        "corners": "https://www.brightonandhovealbion.com/match-centre-stats?gameId=2685169"
+      },
+      "events": [
+        {
+          "minute": 8,
+          "side": "home",
+          "description": "Shea Lacey · Goal",
+          "zh": "莱西 · 进球"
+        },
+        {
+          "minute": 9,
+          "side": "home",
+          "description": "Mason Mount · Goal",
+          "zh": "芒特 · 进球"
+        },
+        {
+          "minute": "45+1",
+          "side": "away",
+          "description": "Charalampos Kostoulas · Goal",
+          "zh": "科斯图拉斯 · 进球"
+        },
+        {
+          "minute": 65,
+          "side": "away",
+          "description": "Pascal Groß · Goal",
+          "zh": "格罗斯 · 进球"
+        },
+        {
+          "minute": 69,
+          "side": "away",
+          "description": "Maxim De Cuyper · Goal",
+          "zh": "德库伊珀 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-brighton-hove-albion-league-cup-20260916",
+      "stats_note": "United’s structured scoreboard records Mount 9′, while its prose and Brighton’s scoreboard say 10′; retain United scoreboard minute. Brighton’s official match centre confirms attempts, on-target and corners. Its possession team-label order is inconsistent with the other rows, so possession remains unknown. Half-time derived.",
+      "stats_note_zh": "曼联结构化记分芒特9分钟，而正文和布莱顿记分为10分钟；采用曼联结构化记分。布莱顿官方比赛中心明确总射门、射正、角球；控球栏球队标签与其他行顺序不一致，暂置未知。半场据进球计算。",
+      "other_sources": []
+    },
+    "champions-league-manchester-united-sabah-matchday-1": {
+      "date": "2026-09-10",
+      "full_time": [
+        4,
+        0
+      ],
+      "half_time": [
+        3,
+        0
+      ],
+      "half_time_method": "reported",
+      "half_time_source": "https://www.uefa.com/newsfiles/UCL/2027/2049566_FR.pdf#page=1",
+      "report": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-sabah-fk-uefa-champions-league-20260910",
+      "lineups": {
+        "home": [
+          "Lammens",
+          "Mazraoui",
+          "Yoro",
+          "Martinez",
+          "Dorgu",
+          "Tielemans",
+          "Mainoo",
+          "Mbeumo",
+          "Fernandes",
+          "Cunha",
+          "Šeško"
+        ],
+        "away": [
+          "Pokatilov",
+          "Zedadka",
+          "Dashdamirov",
+          "McCarthy",
+          "Puchacz",
+          "Rakhmonaliev",
+          "Lepinjica",
+          "Parris",
+          "Simic",
+          "Nwachukwu",
+          "Mickels"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-sabah-fk-uefa-champions-league-20260910",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": [
+          21,
+          11
+        ],
+        "shots_on_target": [
+          9,
+          0
+        ],
+        "corners": [
+          7,
+          2
+        ],
+        "possession": [
+          56,
+          44
+        ]
+      },
+      "stats_source": "https://www.uefa.com/newsfiles/UCL/2027/2049566_FR.pdf#page=1",
+      "statistics_sources": {
+        "shots": "https://www.uefa.com/newsfiles/UCL/2027/2049566_FR.pdf#page=1",
+        "shots_on_target": "https://www.uefa.com/newsfiles/UCL/2027/2049566_FR.pdf#page=1",
+        "corners": "https://www.uefa.com/newsfiles/UCL/2027/2049566_FR.pdf#page=1",
+        "possession": "https://www.uefa.com/newsfiles/UCL/2027/2049566_FR.pdf#page=1"
+      },
+      "events": [
+        {
+          "minute": 27,
+          "side": "home",
+          "description": "Matheus Cunha · Goal",
+          "zh": "库尼亚 · 进球"
+        },
+        {
+          "minute": 42,
+          "side": "home",
+          "description": "Bruno Fernandes · Goal",
+          "zh": "布鲁诺·费尔南德斯 · 进球"
+        },
+        {
+          "minute": 45,
+          "side": "home",
+          "description": "Benjamin Šeško · Goal",
+          "zh": "谢什科 · 进球"
+        },
+        {
+          "minute": 68,
+          "side": "home",
+          "description": "Lisandro Martínez · Goal",
+          "zh": "利桑德罗·马丁内斯 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-sabah-fk-uefa-champions-league-20260910",
+      "stats_note": "UEFA full-time report explicitly gives attempts 21–11, on target 9–0, corners 7–2, possession 56–44 and half-time 3–0. The club live panel instead shows 10–0 on target and 58–42 possession; retain the competition report consistently, without blending metrics.",
+      "stats_note_zh": "欧足联全场报告明确记录射门21–11、射正9–0、角球7–2、控球56–44及半场3–0。俱乐部实时页射正10–0、控球58–42口径不同；统一保留赛事官方报告，不混用。",
+      "other_sources": [
+        "https://www.manutd.com/en/matches/mens-team/manchester-united-v-sabah-fk-uefa-champions-league-20260910?tab=live"
+      ]
+    },
+    "premier-league-everton-manchester-united": {
+      "date": "2026-09-06",
+      "full_time": [
+        2,
+        2
+      ],
+      "half_time": [
+        0,
+        0
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/mens-team/everton-fc-v-manchester-united-premier-league-20260906",
+      "report": "https://www.manutd.com/en/news/report-everton-v-united-6-sep-2026",
+      "lineups": {
+        "home": [
+          "Pickford",
+          "Rohl",
+          "Tarkowski",
+          "Branthwaite",
+          "Mykolenko",
+          "Armstrong",
+          "Garner",
+          "Johnson",
+          "Dewsbury-Hall",
+          "George",
+          "Barry"
+        ],
+        "away": [
+          "Lammens",
+          "Dalot",
+          "Maguire",
+          "Martinez",
+          "Shaw",
+          "Tielemans",
+          "Mainoo",
+          "Mbeumo",
+          "Fernandes",
+          "Rashford",
+          "Cunha"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/news/report-everton-v-united-6-sep-2026",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": null,
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": null,
+      "statistics_sources": {},
+      "events": [
+        {
+          "minute": 46,
+          "side": "away",
+          "description": "Bryan Mbeumo · Goal",
+          "zh": "姆伯莫 · 进球"
+        },
+        {
+          "minute": 83,
+          "side": "home",
+          "description": "Tyrique George · Goal",
+          "zh": "乔治 · 进球"
+        },
+        {
+          "minute": 88,
+          "side": "away",
+          "description": "Benjamin Šeško · Goal",
+          "zh": "谢什科 · 进球"
+        },
+        {
+          "minute": "90+6",
+          "side": "home",
+          "description": "Ainsley Maitland-Niles · Goal",
+          "zh": "梅特兰-奈尔斯 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/everton-fc-v-manchester-united-premier-league-20260906",
+      "stats_note": "Starting XIs and goal events verified. Full-time technical figures were not independently confirmed; all four metrics remain unknown. Half-time derived from goals.",
+      "stats_note_zh": "双方首发和进球时间已核。未独立核实全场技术统计，四项指标均为未知。半场据进球时间计算。",
+      "other_sources": []
+    },
+    "premier-league-manchester-united-ipswich-town": {
+      "date": "2026-08-30",
+      "full_time": [
+        5,
+        2
+      ],
+      "half_time": [
+        1,
+        1
+      ],
+      "half_time_method": "derived",
+      "half_time_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ipswich-town-premier-league-20260830",
+      "report": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ipswich-town-premier-league-20260830",
+      "lineups": {
+        "home": [
+          "Lammens",
+          "Dalot",
+          "Maguire",
+          "Martinez",
+          "Shaw",
+          "Mainoo",
+          "Tielemans",
+          "Mbeumo",
+          "Fernandes",
+          "Rashford",
+          "Cunha"
+        ],
+        "away": [
+          "Scherpen",
+          "O’Shea",
+          "Diop",
+          "Greaves",
+          "Davis",
+          "Lukic",
+          "Nunez",
+          "Fatawu",
+          "Enciso",
+          "Maeda",
+          "Emersonn"
+        ]
+      },
+      "lineups_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ipswich-town-premier-league-20260830",
+      "formation": {
+        "home": null,
+        "away": null
+      },
+      "formation_source": null,
+      "statistics": {
+        "shots": [
+          33,
+          null
+        ],
+        "shots_on_target": null,
+        "corners": null,
+        "possession": null
+      },
+      "stats_source": "https://www.manutd.com/en/matches/mens-team/everton-fc-v-manchester-united-premier-league-20260906",
+      "statistics_sources": {
+        "shots": "https://www.manutd.com/en/matches/mens-team/everton-fc-v-manchester-united-premier-league-20260906"
+      },
+      "events": [
+        {
+          "minute": 29,
+          "side": "away",
+          "description": "Leif Davis · Goal",
+          "zh": "戴维斯 · 进球"
+        },
+        {
+          "minute": 40,
+          "side": "home",
+          "description": "Bruno Fernandes · Goal",
+          "zh": "布鲁诺·费尔南德斯 · 进球"
+        },
+        {
+          "minute": 56,
+          "side": "home",
+          "description": "Jacob Greaves · Own goal",
+          "zh": "格里夫斯 · 乌龙球"
+        },
+        {
+          "minute": 61,
+          "side": "home",
+          "description": "Bruno Fernandes · Penalty goal",
+          "zh": "布鲁诺·费尔南德斯 · 点球"
+        },
+        {
+          "minute": 68,
+          "side": "home",
+          "description": "Bruno Fernandes · Goal",
+          "zh": "布鲁诺·费尔南德斯 · 进球"
+        },
+        {
+          "minute": 82,
+          "side": "home",
+          "description": "Bryan Mbeumo · Goal",
+          "zh": "姆伯莫 · 进球"
+        },
+        {
+          "minute": "90+1",
+          "side": "away",
+          "description": "Chuba Akpom · Goal",
+          "zh": "阿克蓬 · 进球"
+        }
+      ],
+      "events_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-ipswich-town-premier-league-20260830",
+      "stats_note": "The subsequent United–Everton official report explicitly records United’s 33 attempts in the preceding Ipswich game. Ipswich attempts and other technical figures were not verified; no paired sample manufactured. Own goal credited to benefiting United. Half-time derived.",
+      "stats_note_zh": "随后曼联客战埃弗顿的官方报告明确回顾上一场伊普斯维奇比赛曼联总射门33次；伊普斯维奇总射门和其他技术指标未核实，不构造双边统计样本。乌龙球记入受益方曼联，半场据进球计算。",
+      "other_sources": []
     }
   },
   "crests": {
