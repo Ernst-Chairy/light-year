@@ -138,7 +138,7 @@ with sync_playwright() as p:
             assert page.locator('.article-body #source-1 a').count()==1
             texts=page.locator('.article-body').inner_text()
             refs=page.locator('.article-body a').evaluate_all("xs=>xs.map(a=>a.getAttribute('href'))")
-            name='desk' if 'empty' in target else 'city'
+            name='desk' if 'the-empty-desk' in target else ('city' if 'the-city-and-fifteen-minutes' in target else 'wage' if 'seventy-cents-and-an-hour' in target else 'article-'+post['date'])
             for width,height in ((320,844),(360,800),(390,844),(430,932),(820,1180),(1440,900),(1920,1080)):
                 page.set_viewport_size({'width':width,'height':height})
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(target,width)
@@ -172,11 +172,24 @@ with sync_playwright() as p:
                     page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}.png',animations='disabled')
                     page.evaluate("window.scrollTo(0,window.scrollY+document.querySelector('.article-body').getBoundingClientRect().top-document.querySelector('.blog-header').offsetHeight-12)")
                     page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-text.png',animations='disabled')
-                    page.locator('.article-body .data-figure').first.scroll_into_view_if_needed()
-                    page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-figure.png',animations='disabled')
+                    if page.locator('.article-body .data-figure').count():
+                        page.locator('.article-body .data-figure').first.scroll_into_view_if_needed()
+                        page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-figure.png',animations='disabled')
+                    elif name=='wage':
+                        page.locator('.article-body table').scroll_into_view_if_needed()
+                        page.screenshot(path=OUT/f'observation-{name}-{lang}-{width}-table.png',animations='disabled')
             menu_test(page,lang,f'observation-{name}-menu-{lang}-390.png')
-            page.locator('.article-body details summary').first.click()
-            assert page.locator('.article-body details[open]').count()>0
+            if name in ('city','desk'):
+                page.locator('.article-body details summary').first.click()
+                assert page.locator('.article-body details[open]').count()>0
+            elif name=='wage':
+                assert page.locator('.article-body table tbody tr').count()==2
+                values=page.locator('.article-body table tbody tr').all_inner_texts()
+                for expected,actual in zip(('2026','2027'),values):
+                    assert expected in actual, (target,values)
+                assert all(x in texts for x in ('13.90','14.60','603','633','43.38','43.36'))
+                assert page.locator('.article-body ol li[id^="source-"]').count()==6
+                assert page.locator('.article-body #source-5 a').get_attribute('href')=='https://www.gesetze-im-internet.de/sgb_4/__8.html'
             size=page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
             page.locator('button[data-reading-size="large"]').click()
             assert page.locator('.article-body').evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")>size
