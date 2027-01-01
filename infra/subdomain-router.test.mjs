@@ -188,7 +188,7 @@ for (const route of ["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicl
 for (const path of ['/epoch-src/manifest.json','/epoch/test_atlas.py','/chronicle/unknown/','/dossiers/private/','/dossiers/postal-union/private.json','/epoch-src/dossiers-postal-union.fragment']) assert.equal(originPath('epoch',path),null,path);
 for (const host of ['journal','explore','projects','learn','universe','career']) assert.equal(originPath(host,'/chronicle/revolution/'),null);
 
-for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions","lessons/clarification","lessons/particles","lessons/verbs","lessons/daily-schedule","practice","practice/grammar","roadmap"]){
+for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions","lessons/clarification","lessons/particles","lessons/verbs","lessons/daily-schedule","lessons/directions","practice","practice/grammar","roadmap"]){
  const path="/japanese/"+suffix+"/";
  for(const prefix of ["","/learn"])for(const alias of [path,path.slice(0,-1),path+"index.html"])
   assert.equal(originPath("learn",prefix+alias),"/learn"+path,prefix+alias);
@@ -196,7 +196,7 @@ for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions
  for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,path),null,key+path);
 }
 for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
-console.log("Eleven Japanese child routes, aliases, and explicit unknown-resource denials passed.");
+console.log("Twelve Japanese child routes, aliases, and explicit unknown-resource denials passed.");
 
 for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","lessons/listen-retell","practice","roadmap"]){
  const path="/english/"+suffix+"/";
@@ -972,3 +972,33 @@ try{
  assert.equal(retellRequests.length,8);
 }finally{globalThis.fetch=retellFetch;}
 console.log("English listen–retell assets: actual GET/HEAD, versioned bytes, aliases, MIME and strict other-host/private denials passed.");
+
+// Directions uses the exact seventh lesson and two content-versioned local assets.
+const directionsAssets=new Map([
+ ["/learn/japanese/lessons/directions/directions.css","text/css; charset=utf-8"],
+ ["/learn/japanese/lessons/directions/directions.js","application/javascript; charset=utf-8"]
+].map(([path,type])=>[path,{type,query:hashedQuery(path),body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const directionsHtml=readFileSync(new URL("../learn/japanese/lessons/directions/index.html",import.meta.url),"utf8");
+for(const [path,entry] of directionsAssets){
+ assert.ok(directionsHtml.includes(path+entry.query));
+ assert.equal(visitorUrl(path+entry.query,"https://www.light-year.space/learn/japanese/lessons/directions/"),"https://learn.light-year.space"+path.slice("/learn".length)+entry.query);
+}
+const directionsFetch=globalThis.fetch,directionsRequests=[];
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target),asset=directionsAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);assert.equal(url.search,asset.query);
+ directionsRequests.push([url.pathname,options.method]);return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of directionsAssets) for(const alias of [path,path.slice("/learn".length)]){
+  for(const method of ["GET","HEAD"]){
+   const res=await router.fetch(new Request("https://learn.light-year.space"+alias+asset.query,{method}));
+   assert.equal(res.status,200);assert.equal(res.headers.get("content-type"),asset.type);
+   if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);else assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ["journal","explore","projects","universe","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias+asset.query))).status,404);
+ }
+ for(const path of ["/japanese/lessons/directions/private.json","/japanese/lessons/directions/directions.js.bak","/learn/japanese/lessons/directions/unknown/"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(directionsRequests.length,8);
+}finally{globalThis.fetch=directionsFetch;}
+console.log("Japanese directions exact assets: actual GET/HEAD, versioned bytes, aliases, MIME and strict other-host/private denials passed.");
