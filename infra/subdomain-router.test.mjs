@@ -198,7 +198,7 @@ for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions
 for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
 console.log("Eleven Japanese child routes, aliases, and explicit unknown-resource denials passed.");
 
-for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","practice","roadmap"]){
+for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","lessons/listen-retell","practice","roadmap"]){
  const path="/english/"+suffix+"/";
  for(const prefix of ["","/learn"])for(const alias of [path,path.slice(0,-1),path+"index.html"])
   assert.equal(originPath("learn",prefix+alias),"/learn"+path,prefix+alias);
@@ -206,7 +206,7 @@ for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons
  for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,path),null,key+path);
 }
 for(const path of ["/english/lessons/unknown/","/english/practice/private.json","/english/lessons/data-brief/course.js","/english-src/data-brief.html","/learn/english/test_course.py","/english/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
-console.log("Seven English child routes, aliases and explicit unknown-resource denials passed.");
+console.log("Eight English child routes, aliases and explicit unknown-resource denials passed.");
 for(const route of ['/jobs/','/jobs/discover/','/jobs/briefings/','/jobs/briefings/2026-12-29/']){
  for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])assert.equal(originPath('career',p),'/career'+route,p);
  assert.equal(visitorUrl('/career'+route,'https://www.light-year.space/'),'https://career.light-year.space'+route);
@@ -942,3 +942,33 @@ try{
  assert.equal(seasonRequests.length,8);
 }finally{globalThis.fetch=seasonFetch;}
 console.log("Solar seasons exact assets: content hashes, actual Worker GET/HEAD, aliases, MIME/bytes and host/private denials passed.");
+
+// Listening room: exact page and two content-addressed local-only assets.
+const retellAssets=new Map([
+ ["/learn/english/lessons/listen-retell/listen-retell.css","text/css; charset=utf-8"],
+ ["/learn/english/lessons/listen-retell/listen-retell.js","application/javascript; charset=utf-8"]
+].map(([path,type])=>[path,{type,query:hashedQuery(path),body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const retellHtml=readFileSync(new URL("../learn/english/lessons/listen-retell/index.html",import.meta.url),"utf8");
+for(const [path,entry] of retellAssets){
+ assert.ok(retellHtml.includes(path+entry.query));
+ assert.equal(visitorUrl(path+entry.query,"https://www.light-year.space/learn/english/lessons/listen-retell/"),"https://learn.light-year.space"+path.slice("/learn".length)+entry.query);
+}
+const retellFetch=globalThis.fetch,retellRequests=[];
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target),asset=retellAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);assert.equal(url.search,asset.query);
+ retellRequests.push([url.pathname,options.method]);return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of retellAssets) for(const alias of [path,path.slice("/learn".length)]){
+  for(const method of ["GET","HEAD"]){
+   const res=await router.fetch(new Request("https://learn.light-year.space"+alias+asset.query,{method}));
+   assert.equal(res.status,200);assert.equal(res.headers.get("content-type"),asset.type);
+   if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);else assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ["journal","explore","projects","universe","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias+asset.query))).status,404);
+ }
+ for(const path of ["/english/lessons/listen-retell/private.json","/english/lessons/listen-retell/listen-retell.js.bak","/learn/english/lessons/listen-retell/unknown/"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(retellRequests.length,8);
+}finally{globalThis.fetch=retellFetch;}
+console.log("English listen–retell assets: actual GET/HEAD, versioned bytes, aliases, MIME and strict other-host/private denials passed.");

@@ -2,13 +2,15 @@
 from pathlib import Path
 from html import escape as e
 import argparse,re
+from hashlib import sha256
 from learn_navigation import with_navigation
 ROOT=Path(__file__).resolve().parents[1]; SRC=ROOT/'english-src'; OUT=ROOT/'learn/english';BASE='/learn/english/';HOST='https://learn.light-year.space/english/'
 LESSONS=[
  ('introduction','让自我介绍值得继续聊','Make an introduction worth hearing','兴趣、时态与接续问题','Interests, tenses and follow-up questions'),
  ('opinion','表达观点，再让观点更精确','Make a claim, then make it precise','理由、证据与限制','Reasons, evidence and limits'),
  ('project-update','清楚地汇报项目进度','Give a clear project update','已经完成、待核实、下一步','Completed work, uncertainty and next steps'),
- ('data-brief','把数据讲成听得懂的故事','Tell the story behind the numbers','增长率、百分点和证据边界','Growth rates, percentage points and evidence')]
+ ('data-brief','把数据讲成听得懂的故事','Tell the story behind the numbers','增长率、百分点和证据边界','Growth rates, percentage points and evidence'),
+ ('listen-retell','先听懂，再用自己的话复述','Listen for meaning, then retell','三段商务场景，听一遍、60秒复述、自检','Three workplace scenarios: listen once, retell, self-check')]
 def tr(tag,z,n,attrs=''):return f'<{tag} {attrs} data-en="{e(n,quote=True)}">{e(z)}</{tag}>'
 def link(path,z,n,cls=''):return tr('a',z,n,f'href="{BASE+path}" class="{cls}"')
 def fragment(name):return (SRC/(name+'.html')).read_text()
@@ -20,16 +22,21 @@ def crumb(z,n,lesson=False):return '<nav class="en-crumb" aria-label="Breadcrumb
 def shell(slug,z,n,body):
  canonical=HOST+(slug+'/' if slug else '')
  nav=''.join(link(p,zh,en) for p,zh,en in [('','总览','Overview'),('lessons/','小课','Lessons'),('practice/','练习','Practice'),('roadmap/','路线','Roadmap')])
+ extras=''
+ if slug=='lessons/listen-retell':
+  assets={ext:sha256((OUT/slug/('listen-retell.'+ext)).read_bytes()).hexdigest()[:12] for ext in ('css','js')}
+  extras=f'<link rel="stylesheet" href="{BASE}{slug}/listen-retell.css?v={assets["css"]}"><script defer src="{BASE}{slug}/listen-retell.js?v={assets["js"]}"></script>'
+
  return f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{e(z)} · Light-Year Learn</title><meta name="description" content="{e(z+' · '+n)}"><link rel="canonical" href="{canonical}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/home/learn-sky.css"><link rel="stylesheet" href="/learn/english/course.css?v=library-2"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/english/course.js?v=library-2"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d"><title>{e(z)} · Light-Year Learn</title><meta name="description" content="{e(z+' · '+n)}"><link rel="canonical" href="{canonical}"><link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/learn/portal.css"><link rel="stylesheet" href="/home/learn-sky.css"><link rel="stylesheet" href="/learn/english/course.css?v=library-2"><link rel="stylesheet" href="/home/design.css"><script defer src="/learn/english/course.js?v=library-2"></script>{extras}</head>
 <body data-section="english" data-en-page="{e(slug or 'home')}" data-title-zh="{e(z,quote=True)}" data-title-en="{e(n,quote=True)}"><a class="skip" href="#main" data-en="Skip to content">跳到内容</a>
 <header class="header shell ly-mast"><a class="brand ly-brand" href="https://learn.light-year.space/"><img src="/home/star.svg" width="35" height="35" alt="">Light-Year <small> / LEARN</small></a><nav aria-label="Course navigation">{nav}</nav><button id="language" type="button" aria-label="Switch to English">EN</button></header><main class="shell en-main" id="main">{body}</main><footer class="shell footer">{link('','← 自然英语','← English in practice')}<a href="https://learn.light-year.space/" data-en="Course catalogue">学习空间</a><a href="#main" data-en="Back to top ↑">返回顶部 ↑</a></footer></body></html>
 '''
 pages={}
-home='''<section class="english-hero en-home-hero"><div><p class="kicker">03 / ENGLISH IN PRACTICE</p><h1 lang="en">Make your<br>meaning heard.</h1><p class="lead" data-en="Turn what you know into something you can say.">把认识的英语变成说得出来的英语。</p><p class="intro" data-en="Four original lessons for learners with a reading foundation: conversation, reasoned opinions, project updates and interpreting figures.">面向已有阅读基础的学习者：四节原创小课，从对话、观点、项目汇报到解释数据。</p>'''+link('lessons/','浏览小课 →','Browse lessons →','primary')+' '+link('practice/','做个小测','Try the quiz','secondary')+'''</div><div class="hero-notes" aria-label="Learning rhythm"><span lang="en" class="note-mark">Aa</span><span class="note-number">05 <small data-en="min · Listen">分钟 · 听</small></span><span class="note-number">15 <small data-en="min · Speak">分钟 · 说</small></span><span class="note-number">10 <small data-en="min · Reflect">分钟 · 复盘</small></span><span class="quiet" data-en="A 30-minute session, not a race.">30分钟，不必赶进度。</span></div></section>'''
-home+='<section class="section en-home-directory" id="study"><p class="kicker">YOUR READING ROOM</p>'+tr('h2','从这里开始','Choose your next step')+'<div class="en-directory">'+card('lessons/','01','四节独立小课','Four short lessons','从真实对话走向表达与分析','From conversation to analytical briefings')+card('practice/','02','十二道互动练习','12-question practice','原练习与进度完整保留，逐题解析','Original quiz, saved progress and bilingual feedback')+card('roadmap/','03','语言与考试路线','Language and exam paths','30分钟节奏与 TOEIC、IELTS、TOEFL','Daily routine and paths to TOEIC, IELTS, TOEFL')+'</div></section>'
+home='''<section class="english-hero en-home-hero"><div><p class="kicker">03 / ENGLISH IN PRACTICE</p><h1 lang="en">Make your<br>meaning heard.</h1><p class="lead" data-en="Turn what you know into something you can say.">把认识的英语变成说得出来的英语。</p><p class="intro" data-en="Five original lessons for learners with a reading foundation: conversation, reasoned opinions, project updates, interpreting figures, and listening to retell.">面向已有阅读基础的学习者：五节原创小课，从对话、观点、项目汇报、解释数据到听力复述。</p>'''+link('lessons/','浏览小课 →','Browse lessons →','primary')+' '+link('practice/','做个小测','Try the quiz','secondary')+'''</div><div class="hero-notes" aria-label="Learning rhythm"><span lang="en" class="note-mark">Aa</span><span class="note-number">05 <small data-en="min · Listen">分钟 · 听</small></span><span class="note-number">15 <small data-en="min · Speak">分钟 · 说</small></span><span class="note-number">10 <small data-en="min · Reflect">分钟 · 复盘</small></span><span class="quiet" data-en="A 30-minute session, not a race.">30分钟，不必赶进度。</span></div></section>'''
+home+='<section class="section en-home-directory" id="study"><p class="kicker">YOUR READING ROOM</p>'+tr('h2','从这里开始','Choose your next step')+'<div class="en-directory">'+card('lessons/','01','五节独立小课','Five short lessons','从对话、分析汇报到听力复述','From conversation and analysis to listening and retelling')+card('practice/','02','十二道互动练习','12-question practice','原练习与进度完整保留，逐题解析','Original quiz, saved progress and bilingual feedback')+card('roadmap/','03','语言与考试路线','Language and exam paths','30分钟节奏与 TOEIC、IELTS、TOEFL','Daily routine and paths to TOEIC, IELTS, TOEFL')+'</div></section>'
 pages['']=('自然英语','English in practice',home)
-pages['lessons']=('小课目录','Lesson catalogue',crumb('小课目录','Lesson catalogue')+heading('一次练好一个表达','One communication task at a time','先读英文，再不看示范完成口语任务；最后对比结构。','Read the English first. Speak without the sample, then compare the structure.')+'<div class="en-directory">'+''.join(card('lessons/'+slug+'/',f'{i:02}',z,n,dz,dn) for i,(slug,z,n,dz,dn) in enumerate(LESSONS,1))+'</div>')
+pages['lessons']=('小课目录','Lesson catalogue',crumb('小课目录','Lesson catalogue')+heading('一次练好一个表达','One communication task at a time','先学习表达，再不看示范完成口语任务。第五课先听一遍，再复述并核对。','Study the expressions, then speak without the sample. In lesson five, listen first, retell and review.')+'<div class="en-directory">'+''.join(card('lessons/'+slug+'/',f'{i:02}',z,n,dz,dn) for i,(slug,z,n,dz,dn) in enumerate(LESSONS,1))+'</div>')
 for i,(slug,z,n,dz,dn) in enumerate(LESSONS):
  body=crumb(z,n,True)+lesson_fragment(slug)+'<nav class="en-pager" aria-label="Lesson navigation">'
  if i:body+=link('lessons/'+LESSONS[i-1][0]+'/','← 上一课','← Previous lesson','secondary')

@@ -110,11 +110,13 @@ function japanesePath(pathname) {
 // English reading rooms are exact public routes.
 const englishPages = new Set([
   "/english/lessons/", "/english/lessons/introduction/", "/english/lessons/opinion/",
-  "/english/lessons/project-update/", "/english/lessons/data-brief/",
+  "/english/lessons/project-update/", "/english/lessons/data-brief/", "/english/lessons/listen-retell/",
   "/english/practice/", "/english/roadmap/"
 ]);
+const englishListenAssets = new Set(["/english/lessons/listen-retell/listen-retell.css","/english/lessons/listen-retell/listen-retell.js"]);
 function englishPath(pathname) {
   const publicPath=pathname.startsWith("/learn/") ? pathname.slice("/learn".length) : pathname;
+  if (englishListenAssets.has(publicPath)) return publicPath;
   const page=publicPath.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
   return englishPages.has(page)?page:null;
 }

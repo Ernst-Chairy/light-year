@@ -983,7 +983,7 @@ try:
                 page.screenshot(path=str(out/f"english-{label}-{width}.png"),animations="disabled")
     page.goto(url+"/learn/english/#lessons")
     page.wait_for_url("**/learn/english/lessons/")
-    assert page.locator(".en-directory-card").count()==4
+    assert page.locator(".en-directory-card").count()==5
     page.locator('a[href="/learn/english/lessons/data-brief/"]').click()
     assert page.locator(".en-example tbody tr").count()==3
     page.locator(".en-check summary").nth(1).click()
