@@ -519,6 +519,36 @@ def check_edition(page, key, lang):
         page.set_viewport_size({"width": width, "height": 850})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (url, width, page.evaluate("() => [...document.querySelectorAll('body *')].filter(e=>{let r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)&&!e.closest('#night-backdrop,#night-atmosphere,svg')}).slice(0,10).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])"))
         if key == "www":
+            # The Home display layer uses genuinely loaded local script fonts,
+            # not a simulated font name or a screenshot of text.
+            expected_title="Light Year Navigation Tangerine"
+            heading_face="Light Year Home Script" if lang else expected_title
+            assert page.locator('#site-title').evaluate("(e,f)=>getComputedStyle(e).fontFamily.includes(f)",expected_title)
+            assert page.locator('.wish').evaluate("(e,f)=>getComputedStyle(e).fontFamily.includes(f)",heading_face)
+            assert page.locator('.section-head h2').evaluate_all("(els,f)=>els.every(e=>getComputedStyle(e).fontFamily.includes(f))",heading_face)
+            for selector in ('#featured h3','#explore .destination h3','#projects .project h3'):
+                for title in page.locator(selector).all():
+                    expected=expected_title if title.evaluate("e=>e.matches(':lang(en)')") else heading_face
+                    assert title.evaluate("(e,f)=>getComputedStyle(e).fontFamily.includes(f)",expected),(url,width,selector)
+            assert page.evaluate("""async()=>{
+              const els=[...document.querySelectorAll('#site-title,.wish,.section-head h2,#featured h3,#explore .destination h3,#projects .project h3')];
+              for(const e of els){const c=getComputedStyle(e),family=c.fontFamily.split(',')[0];
+                if(!(await document.fonts.load(c.fontWeight+' '+c.fontSize+' '+family,e.textContent)).length)return false;
+                if(!document.fonts.check(c.fontWeight+' '+c.fontSize+' '+family,e.textContent))return false;
+                const range=document.createRange();range.selectNodeContents(e);
+                const block=e.getBoundingClientRect();
+                if([...range.getClientRects()].some(r=>r.left<block.left-2||r.right>block.right+2||r.left< -1||r.right>innerWidth+1))return false;
+              }
+              const title=document.querySelector('#site-title').getBoundingClientRect(),wish=document.querySelector('.wish').getBoundingClientRect(),buttons=document.querySelector('.paths').getBoundingClientRect(),hero=document.querySelector('.hero').getBoundingClientRect();
+              return title.bottom<=wish.top+1&&wish.bottom<=buttons.top+1&&buttons.bottom<=hero.bottom&&title.top>=hero.top;
+            }"""),(url,width,'actual font loading and text bounds')
+            if lang:
+                assert page.locator('#featured p').evaluate("e=>getComputedStyle(e).fontFamily.includes('Songti SC')")
+                assert page.locator('#journal .post h3').first.evaluate("e=>getComputedStyle(e).fontFamily.includes('Songti SC')&&!getComputedStyle(e).fontFamily.includes('Home Script')")
+            else:
+                assert not page.locator('#journal .post h3').first.evaluate("e=>getComputedStyle(e).fontFamily.includes('Navigation Tangerine')")
+            if width in (390,1440):
+                page.screenshot(path=OUT/f"home-poetry-{width}-{'zh' if lang else 'en'}.png",animations="disabled")
             # Regression: decorative layers must NEVER take up document flow,
             # even when visiting an existing page with cached external assets.
             assert page.locator('#night-backdrop').evaluate("e=>getComputedStyle(e).position")== 'fixed'

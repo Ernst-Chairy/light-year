@@ -1,0 +1,6 @@
+Light Year Home Script is a renamed, local WOFF subset of Zhi Mang Xing Regular (志莽行书), used for the fixed homepage poetic motto and exhibition section/project headings, not long reading text.
+Upstream: https://github.com/google/fonts/tree/main/ofl/zhimangxing
+Original TTF SHA256: 644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969
+SIL Open Font License 1.1; the complete license is in navigation-brush-OFL.txt.
+Latin uses the existing Tangerine Bold (700) licensed via navigation-tangerine-OFL.txt.
+Verified fixed phrases: 希望有一天，我也能像光一样走得那么远。 / 山海之间 / 万国图志 / 互动探索 / 太阳系轨道仪 / 雾港纪事 / 星际明信片 / 世界与作品 / 太阳系与航天百科 / 金融市场图鉴 / 光年手记

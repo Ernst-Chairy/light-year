@@ -1,0 +1,75 @@
+/* A poetic typographic layer for Home only: a signed title and a brush-written
+   motto, exhibition captions distinct from comfortable reading typography.
+   No background, layout grid, nav, interactive control or animation changes. */
+@font-face {
+  font-family:"Light Year Home Script";
+  src:url("/home/type/home-poetry-script.woff?v=4f23002f30bc") format("woff");
+  font-style:normal;font-weight:400;font-display:swap;
+}
+body[data-edition="home"] {
+  --home-chancery:"Light Year Navigation Tangerine",Cormorant,Georgia,serif;
+  --home-brush:"Light Year Home Script","Kaiti SC","KaiTi","Noto Serif CJK SC",serif;
+  --home-reading-zh:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+}
+/* The unchanged English name is the signature even in the Chinese edition. */
+body[data-edition="home"] .hero #site-title {
+  font:700 clamp(5.8rem,9.6vw,10.2rem)/.94 var(--home-chancery);
+  font-synthesis:none;letter-spacing:.012em;margin-block:15px 12px;
+  margin-inline:0;max-width:min(100%,64rem);
+  color:#e7c688;text-shadow:0 2px 20px #07132f94;
+}
+body[data-edition="home"] .hero .wish:lang(en) {
+  font:700 clamp(2.15rem,3.2vw,3.25rem)/1.12 var(--home-chancery);
+  font-synthesis:none;letter-spacing:.012em;
+  color:#f0e7d9;max-width:38rem;
+}
+body[data-edition="home"] .hero .wish:lang(zh) {
+  font:400 clamp(1.65rem,2.55vw,2.48rem)/1.53 var(--home-brush);
+  font-synthesis:none;letter-spacing:.035em;
+  color:#f0e7d9;max-width:39rem;
+}
+/* Section titles are the chapter headings of the night-time exhibition. */
+body[data-edition="home"] .section-head h2:lang(en) {
+  font:700 clamp(2.75rem,4.3vw,4.05rem)/1.05 var(--home-chancery);
+  font-synthesis:none;letter-spacing:0;
+}
+body[data-edition="home"] .section-head h2:lang(zh) {
+  font:400 clamp(1.9rem,3.1vw,2.8rem)/1.28 var(--home-brush);
+  font-synthesis:none;letter-spacing:.06em;
+}
+body[data-edition="home"] :is(#featured h3,#explore .destination h3,#projects .project h3):lang(en) {
+  font:700 clamp(2.2rem,3.6vw,3.3rem)/1.08 var(--home-chancery);
+  font-synthesis:none;letter-spacing:.012em;
+}
+body[data-edition="home"] :is(#featured h3,#explore .destination h3,#projects .project h3):lang(zh) {
+  font:400 clamp(1.62rem,2.35vw,2.35rem)/1.38 var(--home-brush);
+  font-synthesis:none;letter-spacing:.025em;
+}
+body[data-edition="home"] #featured h3:lang(en) {font-size:clamp(2.8rem,4.4vw,4.25rem)}
+body[data-edition="home"] #featured h3:lang(zh) {font-size:clamp(2.1rem,3.4vw,3.15rem)}
+body[data-edition="home"] #explore .explore-companions .destination h3:lang(en) {font-size:clamp(1.95rem,2.8vw,2.6rem)}
+body[data-edition="home"] #explore .explore-companions .destination h3:lang(zh) {font-size:clamp(1.5rem,2.15vw,1.95rem)}
+/* Articles are not fixed labels; keep dynamically published titles legible.
+   Chinese literary reading uses Song-style serif, not the decorative subset. */
+html:lang(zh) body[data-edition="home"] :is(#featured .project p,#explore .destination p,#projects .project p,#journal .post p,#journal .post h3) {
+  font-family:var(--home-reading-zh);
+  font-synthesis:none;
+}
+@media(max-width:760px) {
+  body[data-edition="home"] .hero #site-title {
+    font-size:clamp(3.55rem,15.4vw,5.35rem);
+    line-height:.99;margin-block:15px 11px;margin-inline:auto;
+  }
+  body[data-edition="home"] .hero .wish:lang(en) {
+    font-size:clamp(1.7rem,6.15vw,2.35rem);line-height:1.12;margin-inline:auto;
+  }
+  body[data-edition="home"] .hero .wish:lang(zh) {
+    font-size:clamp(1.31rem,5.2vw,1.8rem);line-height:1.46;margin-inline:auto;
+  }
+  body[data-edition="home"] .section-head h2:lang(en) {font-size:clamp(2.4rem,7.1vw,3.15rem)}
+  body[data-edition="home"] .section-head h2:lang(zh) {font-size:clamp(1.9rem,6.55vw,2.4rem)}
+}
+@media(max-width:360px) {
+  body[data-edition="home"] .section-head h2:lang(en) {font-size:2.2rem}
+  body[data-edition="home"] #projects .project h3:lang(zh) {font-size:1.52rem}
+}
