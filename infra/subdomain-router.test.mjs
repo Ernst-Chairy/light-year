@@ -188,15 +188,15 @@ for (const route of ["/", "/chronicle/", "/chronicle/fragile-peace/", "/chronicl
 for (const path of ['/epoch-src/manifest.json','/epoch/test_atlas.py','/chronicle/unknown/','/dossiers/private/','/dossiers/postal-union/private.json','/epoch-src/dossiers-postal-union.fragment']) assert.equal(originPath('epoch',path),null,path);
 for (const host of ['journal','explore','projects','learn','universe','career']) assert.equal(originPath(host,'/chronicle/revolution/'),null);
 
-for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions","lessons/clarification","lessons/particles","lessons/verbs","lessons/daily-schedule","lessons/directions","practice","practice/grammar","roadmap"]){
+for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions","lessons/clarification","lessons/particles","lessons/verbs","lessons/daily-schedule","lessons/directions","lessons/appointments","practice","practice/grammar","roadmap"]){
  const path="/japanese/"+suffix+"/";
  for(const prefix of ["","/learn"])for(const alias of [path,path.slice(0,-1),path+"index.html"])
   assert.equal(originPath("learn",prefix+alias),"/learn"+path,prefix+alias);
  assert.equal(visitorUrl("/learn"+path+"index.html#main","https://www.light-year.space/"),"https://learn.light-year.space"+path+"#main");
  for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,path),null,key+path);
 }
-for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
-console.log("Twelve Japanese child routes, aliases, and explicit unknown-resource denials passed.");
+for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/japanese-src/appointments.html","/japanese/lessons/appointments/private.json","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
+console.log("Thirteen Japanese child routes, aliases, and explicit unknown-resource denials passed.");
 
 for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","lessons/listen-retell","lessons/interview","practice","roadmap"]){
  const path="/english/"+suffix+"/";
@@ -548,7 +548,7 @@ console.log(course+" release assets: actual Worker GET/HEAD, version query, both
 }
 
 // Reuse verified public asset check for independent English and Japanese rooms.
-for(const [course,lessons] of [["english",["","lessons/data-brief/","lessons/","lessons/introduction/","lessons/opinion/","lessons/project-update/","practice/","roadmap/"]],["japanese",["","kana/","lessons/clarification/","lessons/daily-schedule/","lessons/greetings/","lessons/","lessons/introductions/","lessons/particles/","lessons/verbs/","practice/grammar/","practice/","roadmap/"]]]){
+for(const [course,lessons] of [["english",["","lessons/data-brief/","lessons/","lessons/introduction/","lessons/opinion/","lessons/project-update/","practice/","roadmap/"]],["japanese",["","kana/","lessons/clarification/","lessons/daily-schedule/","lessons/appointments/","lessons/greetings/","lessons/","lessons/introductions/","lessons/particles/","lessons/verbs/","practice/grammar/","practice/","roadmap/"]]]){
 const assetNames=["course.css","course.js"];
 const expectedCourseAssets=new Map(assetNames.map(name=>{
   const path="/learn/"+course+"/"+name;

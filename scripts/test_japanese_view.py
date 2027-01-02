@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/japanese-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","directory":"lessons/","greetings":"lessons/greetings/","kana":"kana/","particles":"lessons/particles/","schedule":"lessons/daily-schedule/","quiz":"practice/","grammar":"practice/grammar/","directions":"lessons/directions/","introductions":"lessons/introductions/","clarification":"lessons/clarification/","verbs":"lessons/verbs/","roadmap":"roadmap/"}
+PAGES={"overview":"","directory":"lessons/","greetings":"lessons/greetings/","kana":"kana/","particles":"lessons/particles/","schedule":"lessons/daily-schedule/","quiz":"practice/","grammar":"practice/grammar/","directions":"lessons/directions/","appointments":"lessons/appointments/","introductions":"lessons/introductions/","clarification":"lessons/clarification/","verbs":"lessons/verbs/","roadmap":"roadmap/"}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):
@@ -20,7 +20,7 @@ def route(r):
     return r.fulfill(status=404,body="Not found")
 def run():
     pages=list((ROOT/"learn/japanese").rglob("index.html"))
-    assert len(pages)==13, len(pages)
+    assert len(pages)==14, len(pages)
     assert all('/learn/japanese/course.css' in f.read_text() for f in pages)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get("CHROME_PATH","/usr/bin/google-chrome"),args=["--no-sandbox"])
@@ -67,7 +67,7 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"japanese-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":assert page.locator(".jp-directory-card").count()==4
-                    if name=="directory":assert page.locator(".jp-directory-card").count()==7
+                    if name=="directory":assert page.locator(".jp-directory-card").count()==8
                     if name=="greetings":
                         assert page.locator(".phrase-grid > div").count()==4
                         page.locator(".dialogue summary").click()
@@ -120,6 +120,27 @@ def run():
                             assert page.locator("#quiz-prev").is_enabled()
                         page.locator("#quiz-restart").click()
                         assert not page.locator("#quiz-prev").is_enabled()
+                    if name=="appointments":
+                        assert page.locator(".appointment-check").count()==6
+                        assert page.locator(".appointment-lesson ruby").count()>=40
+                        assert page.locator(".appointment-check[open]").count()==0
+                        before=page.evaluate("[localStorage.getItem('light-year.japanese.v1'),localStorage.getItem('light-year.japanese.grammar.v1')]")
+                        for check in page.locator(".appointment-check").all():
+                            check.locator("summary").press("Enter")
+                            assert check.evaluate("e=>e.open")
+                            assert check.locator("p").first.is_visible()
+                            check.locator("summary").press("Enter")
+                            assert not check.evaluate("e=>e.open")
+                        assert page.evaluate("[localStorage.getItem('light-year.japanese.v1'),localStorage.getItem('light-year.japanese.grammar.v1')]")==before
+                        if width in (390,1440):
+                            page.locator("#learn-bookmark-action").click()
+                            assert "/japanese/lessons/appointments/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
+                            page.locator("#learn-bookmark-return").click()
+                            page.wait_for_url("**/#bookmarks")
+                            page.locator('#saved-routes a[href="/japanese/lessons/appointments/"]').click()
+                            page.wait_for_url("**/japanese/lessons/appointments/")
+                            assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="true"
+                            page.locator("#learn-bookmark-action").click()
                     if name=="directions":
                         assert page.locator(".direction-question").count()==5
                         assert page.locator(".direction-options:visible button").count()==15

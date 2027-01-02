@@ -18,6 +18,7 @@ LESSONS=[
  ('verbs','动词礼貌形与时间','Polite verb forms and time','昨日、本を読みました。','ます・ません・ました','Habit, future, past, negative'),
  ('daily-schedule','用日语安排一天','Making plans in Japanese','午後四時半から授業です。','钟点、时间段、听读','Clock time, intervals and listening'),
  ('directions','城市里的第一段路','Ask and follow directions','駅でバスに乗ります。','上车、下车、方向与路线图','Boarding, alighting, directions and a route map'),
+ ('appointments','约时间与改约','Make and change an appointment','水曜日の午後2時はいかがですか。','礼貌约见、改约与确认','Suggest a time, reschedule and confirm'),
 ]
 def tr(tag, zh,en,attrs=''):
  return f'<{tag} {attrs} data-en="{e(en,quote=True)}">{e(zh)}</{tag}>'
@@ -41,6 +42,8 @@ def shell(slug,zh,en,content):
  nav=''.join([link('','总览','Overview'),link('kana/','假名','Kana'),link('lessons/','课程','Lessons'),link('practice/','练习','Practice'),link('roadmap/','路线','Roadmap')])
  title=f'{zh} · Light-Year Learn'
  extras=''
+ if slug=='lessons/appointments':
+  extras=f'<script defer src="/home/learn-reading.js?v={sha256((ROOT/'home/learn-reading.js').read_bytes()).hexdigest()[:12]}"></script>'
  if slug=='lessons/directions':
   assets={ext:sha256((OUT/slug/('directions.'+ext)).read_bytes()).hexdigest()[:12] for ext in ('css','js')}
   extras=f'<link rel="stylesheet" href="{BASE}{slug}/directions.css?v={assets["css"]}"><script defer src="{BASE}{slug}/directions.js?v={assets["js"]}"></script>'
@@ -55,8 +58,8 @@ def shell(slug,zh,en,content):
 </body></html>
 '''
 pages={}
-home='''<section class="jp-hero jp-home-hero"><div><p class="kicker">02 / JAPANESE FOUNDATIONS</p><h1 lang="ja">はじめの一歩。</h1><p class="lead" data-en="A little Japanese, every day.">每天一点，走向真正的日语表达。</p><p class="intro" data-en="Review kana, then try seven short lessons and two quizzes. A growing beginner course, not the full JLPT N5 syllabus.">先巩固假名，再选七节小课和两个练习室之一。这是入门课程，不等同于完整 JLPT N5 大纲。</p>'''+link('lessons/','查看课程 →','Browse lessons →','primary')+' '+link('practice/','先做练习','Try a quiz','secondary')+'''</div><div class="jp-art" aria-hidden="true"><span>あ</span><i>ア</i><b>一歩 · IPPO</b><small>LISTEN / NOTICE / SPEAK</small></div></section>'''
-home+='<section class="section jp-home-directory" id="study"><p class="kicker">YOUR READING ROOM</p>'+tr('h2','从哪里开始？','Choose your next step')+'<div class="jp-directory jp-home-cards">'+card('kana/','01','假名与音拍','Kana and sound patterns','46基础假名、浊音、拗音、促音与长音','46 basic kana, sound marks and timing','あ・ア・きゃ')+card('lessons/','02','七节独立小课','Seven short lessons','从生活句型到城市里的第一段路','From conversations to getting around town','日本語を勉強します。')+card('practice/','03','练习室','Practice rooms','原12题小测；另有8题语法训练','12 original review questions plus eight grammar questions')+card('roadmap/','04','从入门到 N1','Road to N1','逐步积累；官方听力与每日节奏','Staged goals and official listening')+'</div></section>'
+home='''<section class="jp-hero jp-home-hero"><div><p class="kicker">02 / JAPANESE FOUNDATIONS</p><h1 lang="ja">はじめの一歩。</h1><p class="lead" data-en="A little Japanese, every day.">每天一点，走向真正的日语表达。</p><p class="intro" data-en="Review kana, then try eight short lessons and two quizzes. A growing beginner course, not the full JLPT N5 syllabus.">先巩固假名，再选八节小课和两个练习室之一。这是入门课程，不等同于完整 JLPT N5 大纲。</p>'''+link('lessons/','查看课程 →','Browse lessons →','primary')+' '+link('practice/','先做练习','Try a quiz','secondary')+'''</div><div class="jp-art" aria-hidden="true"><span>あ</span><i>ア</i><b>一歩 · IPPO</b><small>LISTEN / NOTICE / SPEAK</small></div></section>'''
+home+='<section class="section jp-home-directory" id="study"><p class="kicker">YOUR READING ROOM</p>'+tr('h2','从哪里开始？','Choose your next step')+'<div class="jp-directory jp-home-cards">'+card('kana/','01','假名与音拍','Kana and sound patterns','46基础假名、浊音、拗音、促音与长音','46 basic kana, sound marks and timing','あ・ア・きゃ')+card('lessons/','02','八节独立小课','Eight short lessons','从生活句型到问路与约见','From conversation to directions and appointments','日本語を勉強します。')+card('practice/','03','练习室','Practice rooms','原12题小测；另有8题语法训练','12 original review questions plus eight grammar questions')+card('roadmap/','04','从入门到 N1','Road to N1','逐步积累；官方听力与每日节奏','Staged goals and official listening')+'</div></section>'
 pages['']=('日语入门','Japanese foundations',home)
 pages['kana']=('假名与音拍','Kana and sound patterns',crumb('','假名与音拍','Kana and sound patterns')+heading('假名与音拍','Kana and sound patterns')+fragment('kana')+fragment('kana-sounds')+'<div class="jp-pager">'+link('lessons/greetings/','开始第一课 →','Start lesson 1 →','primary')+'</div>')
 pages['lessons']=('小课目录','Lesson catalogue',crumb('','小课目录','Lesson catalogue')+heading('一次学好一句话','One small lesson at a time','从问候到完整动作句。每节约10–15分钟；一节不需要一次学完。','From greetings to everyday actions. Allow 10–15 minutes per lesson, or take it at your own pace.')+cards())
