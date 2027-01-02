@@ -1265,3 +1265,139 @@ try{
  assert.equal(careerMarketRequests,6);
 }finally{globalThis.fetch=careerMarketFetch;}
 console.log('Market development public route and brief GET/HEAD bytes, aliases and privacy passed.');
+
+
+// Solar Atlas: the old exact edge allowlist missed published observational
+// plates and atmospheric/exhibit assets. Exercise both public URL spellings,
+// versioned requests, byte identity, content type and strict host/filename scope.
+const solarArtPaths = [
+  "/sky/observatory.css",
+  "/sky/observatory.js",
+  "/sky/solar-brush.woff",
+  "/sky/FONT-NOTICE.txt",
+  "/sky/archives.svg",
+  "/sky/distance.svg",
+  "/sky/exploration.svg",
+  "/sky/observatory.svg",
+  "/sky/other-worlds.svg",
+  "/sky/planet-earth.svg",
+  "/sky/planet-jupiter.svg",
+  "/sky/planet-mars.svg",
+  "/sky/planet-mercury.svg",
+  "/sky/planet-neptune.svg",
+  "/sky/planet-saturn.svg",
+  "/sky/planet-uranus.svg",
+  "/sky/planet-venus.svg",
+  "/sky/planetary.svg",
+  "/sky/settlement.svg",
+  "/sky/world-oceans.svg",
+  "/sky/world-rhythm.svg",
+  "/sky/world-solar.svg",
+  "/plates/observations.css",
+  "/plates/earth-thumb.webp",
+  "/plates/earth.webp",
+  "/plates/jupiter-thumb.webp",
+  "/plates/jupiter.webp",
+  "/plates/mars-thumb.webp",
+  "/plates/mars.webp",
+  "/plates/mercury-thumb.webp",
+  "/plates/mercury.webp",
+  "/plates/neptune-thumb.webp",
+  "/plates/neptune.webp",
+  "/plates/saturn-thumb.webp",
+  "/plates/saturn.webp",
+  "/plates/uranus-thumb.webp",
+  "/plates/uranus.webp",
+  "/plates/venus-thumb.webp",
+  "/plates/venus.webp",
+  "/worlds/ocean-worlds/exhibit.css",
+  "/worlds/ocean-worlds/art/hidden-sea-landscape.webp",
+  "/worlds/ocean-worlds/art/hidden-sea-portrait.webp",
+  "/settlement/water-loop/exhibit.css",
+  "/settlement/water-loop/art/second-life-landscape.webp",
+  "/settlement/water-loop/art/second-life-portrait.webp",
+  "/planets/energy-balance/exhibit.css",
+  "/planets/energy-balance/art/sunlight-ledger-landscape.webp",
+  "/planets/energy-balance/art/sunlight-ledger-portrait.webp",
+  "/spaceflight/missions/exhibit.css",
+  "/spaceflight/missions/art/letters-to-stars-landscape.webp",
+  "/spaceflight/missions/art/letters-to-stars-portrait.webp",
+];
+const solarTypes={css:"text/css; charset=utf-8",js:"application/javascript; charset=utf-8",woff:"font/woff",svg:"image/svg+xml",webp:"image/webp",txt:"text/plain; charset=utf-8"};
+const solarFiles=new Map(solarArtPaths.map(path=>{
+ const full="/universe"+path,body=readFileSync(new URL(".."+full,import.meta.url));
+ return [full,{body,type:solarTypes[path.split(".").at(-1)],query:hashedQuery(full)}];
+}));
+assert.equal(solarFiles.size,51);
+// The actual generated entry and stylesheet references must be admitted,
+// not just an abstract mock list. The four scene CSS files and both artwork
+// orientations are addressed with their original content-derived versions.
+const sceneRooms=[
+ ["worlds/ocean-worlds","hidden-sea"],
+ ["settlement/water-loop","second-life"],
+ ["planets/energy-balance","sunlight-ledger"],
+ ["spaceflight/missions","letters-to-stars"]
+];
+for(const [room,image] of sceneRooms){
+ const base="/universe/"+room;
+ const html=readFileSync(new URL(".."+base+"/index.html",import.meta.url),"utf8");
+ const css=readFileSync(new URL(".."+base+"/exhibit.css",import.meta.url),"utf8");
+ assert.ok(html.includes(base+"/exhibit.css"+hashedQuery(base+"/exhibit.css")));
+ for(const mode of ["landscape","portrait"]){
+  const asset=base+"/art/"+image+"-"+mode+".webp";
+  const version=hashedQuery(asset);
+  assert.ok(html.includes(asset+version),asset);
+  assert.ok(css.includes(asset+version),asset);
+ }
+}
+const solarRoot=readFileSync(new URL("../universe/index.html",import.meta.url),"utf8");
+for(const path of ["/universe/sky/observatory.css","/universe/sky/observatory.js"])assert.ok(solarRoot.includes(path+hashedQuery(path)));
+const skyStyle=readFileSync(new URL("../universe/sky/observatory.css",import.meta.url),"utf8");
+for(const path of solarArtPaths.filter(x=>x.endsWith(".svg")||x.endsWith(".woff")))assert.ok(skyStyle.includes("/universe"+path+hashedQuery("/universe"+path)),path);
+for(const name of ["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"]){
+ const html=readFileSync(new URL("../universe/planets/"+name+"/index.html",import.meta.url),"utf8");
+ const directory=readFileSync(new URL("../universe/planets/index.html",import.meta.url),"utf8");
+ const full="/universe/plates/"+name+".webp",thumb="/universe/plates/"+name+"-thumb.webp";
+ assert.ok(html.includes(full+hashedQuery(full)));
+ assert.ok(directory.includes(thumb+hashedQuery(thumb)));
+}
+const solarAssetFetch=globalThis.fetch;
+let solarCalls=0;
+globalThis.fetch=async(target,options)=>{
+ const u=new URL(target),asset=solarFiles.get(u.pathname);
+ assert.equal(u.origin,"https://www.light-year.space");assert.ok(asset,u.pathname);
+ assert.equal(u.search,asset.query);assert.ok(["GET","HEAD"].includes(options.method));
+ solarCalls++;
+ return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type,"content-length":String(asset.body.length)}});
+};
+try{
+ for(const [full,asset] of solarFiles){
+  const pretty=full.slice("/universe".length);
+  assert.equal(originPath("universe",full),full);assert.equal(originPath("universe",pretty),full);
+  assert.equal(visitorUrl(full+asset.query,"https://www.light-year.space/universe/"),"https://universe.light-year.space"+pretty+asset.query);
+  for(const alias of [full,pretty])for(const method of ["GET","HEAD"]){
+   const response=await router.fetch(new Request("https://universe.light-year.space"+alias+asset.query,{method}));
+   assert.equal(response.status,200,alias);assert.equal(response.headers.get("content-type"),asset.type,alias);
+   assert.equal(response.headers.get("content-length"),String(asset.body.length),alias);
+   assert.equal(response.headers.get("x-light-year-subdomain"),"universe",alias);
+   if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),asset.body,alias);
+   else assert.equal((await response.arrayBuffer()).byteLength,0,alias);
+  }
+  for(const host of ["journal","explore","projects","learn","epoch","career"])
+   for(const alias of [full,pretty])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias+asset.query))).status,404,host+alias);
+ }
+ for(const path of [
+  "/sky/","/sky/private.txt","/sky/observatory.js.bak","/sky/%2e%2e/private.txt",
+  "/plates/","/plates/earth.png","/plates/private.json",
+  "/worlds/ocean-worlds/art/","/worlds/ocean-worlds/art/README.md","/worlds/ocean-worlds/art/hidden-sea-landscape.png",
+  "/settlement/water-loop/art/private.png","/planets/energy-balance/exhibit.css.bak",
+  "/spaceflight/missions/art/","/spaceflight/missions/art/README.md","/spaceflight/missions/art/letters-to-stars-landscape.png",
+  "/spaceflight/missions/art/letters-to-stars-test.webp","/universe-src/spaceflight-missions.fragment","/universe/test_atlas_browser.py",
+  "/atlas/author/","/lost-land-miracles/","/universe/sky/secret.svg"
+ ]){
+  assert.equal(originPath("universe",path),null,path);
+  assert.equal((await router.fetch(new Request("https://universe.light-year.space"+path))).status,404,path);
+ }
+ assert.equal(solarCalls,solarFiles.size*4);
+}finally{globalThis.fetch=solarAssetFetch;}
+console.log("Solar Atlas exact 51 artwork, font, observation and exhibit assets: 204 versioned GET/HEAD byte/MIME/length checks, aliases, other-host and private-source denials passed.");
