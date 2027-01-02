@@ -453,6 +453,11 @@
       "pathway": "international-domestic",
       "evidence_sha256": "3421f1296ebada8f59779455e3eb0742437faa0adbc17af9dd3a3f1cda002509",
       "decision_zh": "深圳正式校招，多方向含明确国际物流和海外区域供应链职责，但实际选择未定；无境外工作/派驻承诺。"
+    },
+    "xiaomi-international-service-channel-operations-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "a03f3f2466bbb358a41a5c0bf4e1f5336f8359f435ffc01aa441829bebea15ac",
+      "decision_zh": "北京国际服务体系正式校招，优秀者有机会海外分支外派；非保证，未列国内培养周期或国家、期限。"
     }
   }
 }
