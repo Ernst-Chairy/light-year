@@ -16,6 +16,9 @@ def route(r):
     elif path.startswith(("/python/","/career-roadmap/")):path="/learn"+path
     if path.endswith("/"):path+="index.html"
     f=ROOT/path.lstrip("/")
+    if f==ROOT/"learn/python/files/python-market-evidence.zip":
+        assert f.is_file()
+        return r.fulfill(status=200,body=f.read_bytes(),headers={"content-type":"application/zip","content-disposition":'attachment; filename="python-market-evidence.zip"'})
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
 def run():

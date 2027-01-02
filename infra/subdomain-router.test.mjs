@@ -1145,6 +1145,7 @@ try{
   for(const method of ["GET","HEAD"]){
    const response=await router.fetch(new Request("https://learn.light-year.space"+alias,{method}));
    assert.equal(response.status,200);assert.equal(response.headers.get("content-type"),"application/zip");
+   assert.equal(response.headers.get("content-disposition"),'attachment; filename="python-market-evidence.zip"');
    if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),pythonMarketBytes);
    else assert.equal((await response.arrayBuffer()).byteLength,0);
   }

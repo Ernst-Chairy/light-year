@@ -353,6 +353,12 @@ export default {
     const safe = new Response(result.body,result);
     safe.headers.delete("set-cookie");
     safe.headers.set("X-Light-Year-Subdomain",key);
+    // Serve the exact new public practice archive as an attachment, even when
+    // a browser handles an intercepted download as a normal navigation.
+    if(key==="learn" && path==="/learn/python/files/python-market-evidence.zip" && result.status===200){
+      safe.headers.set("Content-Disposition",'attachment; filename="python-market-evidence.zip"');
+    }
+
     if (request.method==="HEAD" || result.status!==200 || !result.headers.get("content-type")?.includes("text/html")) return safe;
     // Links to other collections move to their own verified domains; shared
     // static assets keep same-origin paths and are served above.
