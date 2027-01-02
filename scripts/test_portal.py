@@ -763,8 +763,8 @@ def check_matchday(browser):
         assert page.locator('[data-metric="shots"] [data-side="home"]').inner_text()=="16"
         assert page.locator('[data-metric="shots"] [data-side="away"]').inner_text()=="6"
         assert page.locator('[data-metric="shots_on_target"] [data-side="home"]').inner_text()=="3"
-        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="—"
-        assert page.locator('[data-metric="possession"] [data-side="away"]').inner_text()=="—"
+        assert page.locator('[data-metric="shots_on_target"] [data-side="away"]').inner_text()=="2"
+        assert page.locator('[data-metric="possession"] [data-side="away"]').inner_text()=="45.3%"
         assert page.locator('.event-track .event').count()==1
         assert page.evaluate("window.MATCHDAY_DATA.matches.filter(m=>m.id==='premier-league-manchester-united-manchester-city').length")==1
         page.goto(root+"archive/?match=champions-league-manchester-city-paris-saint-germain-matchday-2",wait_until="domcontentloaded")
@@ -886,7 +886,11 @@ def check_matchday(browser):
             ('premier-league-hull-city-manchester-united','2645198/hull-city-vs-manchester-united',[8,21,4,5,1,6,28.3,71.7,3,8,0,3,10,9,2,1,0,0],('5-4-1','4-2-3-1'),2),
             ('premier-league-everton-manchester-united','2645218/everton-vs-manchester-united',[18,14,6,3,4,3,45.1,54.9,5,5,3,1,7,11,3,3,0,0],('4-2-3-1','4-2-3-1'),4),
             ('premier-league-fulham-manchester-united','2645239/fulham-vs-manchester-united',[12,29,6,6,3,13,42.4,57.6,5,10,1,2,9,5,3,0,0,0],('4-2-3-1','4-2-3-1'),2),
-            ('premier-league-manchester-city-fulham','2645302/manchester-city-vs-fulham',[15,5,3,4,8,6,58.3,41.7,4,0,2,2,8,11,1,3,0,0],('4-2-3-1','4-3-3'),2)]
+            ('premier-league-manchester-city-fulham','2645302/manchester-city-vs-fulham',[15,5,3,4,8,6,58.3,41.7,4,0,2,2,8,11,1,3,0,0],('4-2-3-1','4-3-3'),2),
+            ('premier-league-brentford-manchester-city','2645327/brentford-vs-manchester-city',[14,17,4,7,7,4,54.1,45.9,8,2,3,1,19,15,1,1,0,0],('4-2-3-1','4-2-3-1'),2),
+            ('premier-league-manchester-city-chelsea','2645343/manchester-city-vs-chelsea',[15,7,6,3,13,5,68,32,2,2,2,0,14,9,2,4,0,0],('4-2-3-1','4-2-3-1'),6),
+            ('premier-league-manchester-city-hull-city','2645352/manchester-city-vs-hull-city',[25,6,5,4,5,4,77.8,22.2,9,1,1,1,11,8,1,4,0,0],('4-2-3-1','5-3-2'),3),
+            ('premier-league-manchester-united-manchester-city','2645232/manchester-united-vs-manchester-city',[16,6,3,2,6,7,54.7,45.3,9,1,4,1,17,10,1,2,0,1],('4-2-3-1','4-2-3-1'),1)]
         for jid,source,values,formations,goals in pl_formations:
             page.goto(root+"archive/?match="+jid,wait_until="domcontentloaded")
             official='https://www.premierleague.com/en/match/'+source
