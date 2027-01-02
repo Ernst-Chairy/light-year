@@ -78,6 +78,22 @@ def life_exhibit_assets(p):
 def life_exhibit_layer(p):
     return '<div class="life-exhibit-paint" aria-hidden="true"></div>' if p["slug"]=="settlement/water-loop" else ""
 
+def energy_exhibit_assets(p):
+    if p["slug"]!="planets/energy-balance":
+        return ""
+    folder=PUBLIC/"planets"/"energy-balance"
+    origin="/universe/planets/energy-balance"
+    css=sha256((folder/"exhibit.css").read_bytes()).hexdigest()[:12]
+    assets=[]
+    for mode in ("landscape","portrait"):
+        name=f"sunlight-ledger-{mode}.webp"
+        version=sha256((folder/"art"/name).read_bytes()).hexdigest()[:12]
+        assets.append(f'<link rel="preload" as="image" href="{origin}/art/{name}?v={version}" media="(orientation: {mode})">')
+    return "".join(assets)+f'<link rel="stylesheet" href="{origin}/exhibit.css?v={css}">'
+
+def energy_exhibit_layer(p):
+    return '<div class="energy-exhibit-paint" aria-hidden="true"></div>' if p["slug"]=="planets/energy-balance" else ""
+
 def sky_room(slug):
     return {"":"observatory","scale":"distance","planets":"planetary","worlds":"other-worlds",
             "spaceflight":"exploration","settlement":"settlement","sources":"archives",
@@ -166,8 +182,8 @@ def render(p):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{description}</title><meta name="description" content="{description}"><link rel="canonical" href="{HOST+rel}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}{observed_assets(p)}{ocean_exhibit_assets(p)}{life_exhibit_assets(p)}</head>
-<body class="{'atlas-page' if rel else 'atlas-home'}" data-solar-room="{sky_room(p["slug"])}" data-solar-page="{escape(p["slug"] or "observatory")}"><div class="solar-sky" aria-hidden="true"></div>{ocean_exhibit_layer(p)}{life_exhibit_layer(p)}<a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}{observed_assets(p)}{ocean_exhibit_assets(p)}{life_exhibit_assets(p)}{energy_exhibit_assets(p)}</head>
+<body class="{'atlas-page' if rel else 'atlas-home'}" data-solar-room="{sky_room(p["slug"])}" data-solar-page="{escape(p["slug"] or "observatory")}"><div class="solar-sky" aria-hidden="true"></div>{ocean_exhibit_layer(p)}{life_exhibit_layer(p)}{energy_exhibit_layer(p)}<a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
 {header(p)}
 <main id="main" class="shell {'atlas-reading' if rel else ''}">
 {crumbs(p)}
