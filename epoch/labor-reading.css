@@ -1,0 +1,110 @@
+/* Dossier III: the light in an ordinary home. Original atmospheric paintings
+   are modern imagined scenes, never documentary evidence. The chronological
+   register uses only the three dates already established in this dossier. */
+@font-face{font-family:"Epoch Labor Brush";src:url('/epoch/type/labor-heading-brush.woff?v=ffd01146343b') format('woff');font-style:normal;font-weight:400;font-display:swap}
+body.epoch-hierarchy.epoch-page[data-epoch-desk="labor-and-insurance"]{
+ --labor-scene:url('/epoch/art/labor-dawn-landscape.webp?v=085e25b0cc95');
+ --labor-shade:linear-gradient(90deg,#24213ab0 0%,#27293e90 44%,#25253c25 76%,#2d243515),linear-gradient(180deg,#271e3692,transparent 36%,#36303965);
+ --labor-paper:#f1e8d8;--labor-print:#3d342f;--labor-copper:#865344;--labor-green:#426259;
+ background:#332d3b!important;
+}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"]::before{background:none!important;opacity:0;pointer-events:none}
+body[data-epoch-desk="labor-and-insurance"] .epoch-atmosphere::before{background:var(--labor-shade),var(--labor-scene) center center/cover no-repeat;opacity:1;mask-image:none;inset:0}
+body[data-epoch-desk="labor-and-insurance"] .epoch-atmosphere::after{
+ inset:0;mask-image:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 78% 45%,#edc99a61,transparent 18%),radial-gradient(ellipse at 54% 34%,#d2b0ae42,transparent 24%),linear-gradient(106deg,transparent 40%,#d7bfdf18 60%,transparent 82%);
+ animation:epoch-labor-dawn 20s ease-in-out infinite alternate;opacity:.38;transform:none;
+}
+@keyframes epoch-labor-dawn{
+ 0%{opacity:.28;transform:translate3d(-.9%,.2%,0)}
+ 48%{opacity:.63;transform:translate3d(.2%,-.2%,0)}
+ 100%{opacity:.45;transform:translate3d(1.4%,.35%,0)}
+}
+body[data-epoch-desk="labor-and-insurance"][data-epoch-still] .epoch-atmosphere::after{animation:none;transform:none;opacity:.44}
+@media(orientation:portrait){
+ body.epoch-hierarchy.epoch-page[data-epoch-desk="labor-and-insurance"]{
+  --labor-scene:url('/epoch/art/labor-dawn-portrait.webp?v=81cccfac4914');
+  --labor-shade:linear-gradient(180deg,#292238cf 0%,#26243c8c 34%,#2b26334c 69%,#29233529),linear-gradient(90deg,#2524373d,transparent);
+ }
+ body[data-epoch-desk="labor-and-insurance"] .epoch-atmosphere::after{background:radial-gradient(ellipse at 78% 48%,#efc9934d,transparent 16%),radial-gradient(ellipse at 47% 53%,#ecc4a633,transparent 25%),linear-gradient(145deg,transparent 20%,#d0b9e01c 52%,transparent 77%)}
+}
+@media(prefers-reduced-motion:reduce){body[data-epoch-desk="labor-and-insurance"] .epoch-atmosphere::after{animation:none!important;transform:none;opacity:.44}}
+
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .epoch-crumb{color:#f1e8da;text-shadow:0 1px 8px #252037}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .epoch-crumb a{color:#f5d6b0}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .epoch-dossier-reader{max-width:1200px!important;width:min(1200px,calc(100% - 64px));padding-top:2px}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-article{background:none;border:0;color:#f3e5d9}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-page-header{
+ max-width:none;min-height:clamp(300px,30vw,395px);margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(40px,6.6vw,85px) 0 22px;border:0;text-shadow:0 2px 10px #2a2334,0 0 30px #29243bbf;
+}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-summary{display:block;max-width:850px;width:100%;position:relative}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-num{position:absolute;left:0;top:2px;font:400 clamp(2.55rem,4.65vw,4.5rem)/1 Georgia,serif;letter-spacing:-.06em;color:#e7cba6;padding-right:12px;border-right:1px solid #ddc1a477}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-name{min-width:0;padding-left:clamp(65px,7vw,103px)}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-name>.eyebrow{font-size:.72rem;letter-spacing:.19em;color:#f6d7b6;display:block}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-title{margin:13px 0 12px;line-height:1.08;max-width:100%;text-wrap:wrap}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-title-main{display:block;color:#fff3df;font:700 clamp(3.2rem,6.55vw,6.1rem)/1.07 "Light Year Navigation Tangerine",Georgia,serif}
+html:lang(zh) body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-title-main{font:400 clamp(2.55rem,4.6vw,4.45rem)/1.34 "Epoch Labor Brush","Noto Serif CJK SC",serif;letter-spacing:.035em}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-title-tail{display:block;color:#f3dfcd;font:400 clamp(1.35rem,2.35vw,2.1rem)/1.45 Georgia,"Noto Serif CJK SC",serif;letter-spacing:.005em}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-subtitle{display:block;max-width:55ch;color:#f3e5d7;font:400 clamp(.96rem,1.38vw,1.16rem)/1.7 Georgia,"Noto Serif CJK SC",serif;padding-left:12px;border-left:2px solid #d2a579ad}
+body[data-epoch-desk="labor-and-insurance"] .labor-art-credit{align-self:flex-end;color:#fff1df;font:400 .73rem/1.5 var(--ly-sans,system-ui,sans-serif);margin:25px 0 0;text-shadow:0 1px 10px #231e31;text-align:right}
+
+/* A chronological register, not a quantitative time series. The three dates
+   are taken solely from the original body; equal spacing represents order. */
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-chronology{
+ width:min(1000px,100%);margin:0 auto;padding:22px clamp(22px,5vw,70px) 25px;background:linear-gradient(112deg,#e9d8c4,#e6dacb 55%,#d9d8c7);color:var(--labor-print);border-top:5px double #ac8067;box-shadow:0 18px 55px #241c3666;
+}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:#6d4236;font:400 clamp(.97rem,1.8vw,1.2rem)/1.4 Georgia,"Noto Serif CJK SC",serif;margin-bottom:16px}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology figcaption small{font:400 .72rem/1.5 var(--ly-sans,system-ui,sans-serif);color:#665c51;text-align:right}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li{position:relative;min-width:0;padding:14px 15px 0 0;border-top:1px solid #9c7b62}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#986a51;box-shadow:0 0 0 2px #e4d7c7}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li:nth-child(2)::before{background:#647269}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li:nth-child(3)::before{background:#4c6b61}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li>strong{display:block;color:#794f40;font:400 clamp(1.65rem,3vw,2.65rem)/1.15 Georgia,"Noto Serif CJK SC",serif;letter-spacing:-.035em;white-space:nowrap;margin-bottom:5px}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li:nth-child(2)>strong{color:#5f5d52}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li:nth-child(3)>strong{color:#3f6056}
+body[data-epoch-desk="labor-and-insurance"] .labor-chronology li>span{display:block;color:#4d4940;font:400 .9rem/1.45 Georgia,"Noto Serif CJK SC",serif;overflow-wrap:normal}
+
+/* The open insurance register has a continuous calm page, marginal green
+   analysis and restrained ruled reference rows, not a stack of cards. */
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .epoch-dossier-reader .dossier-body{
+ width:min(1000px,100%);max-width:none;margin:0 auto;padding:clamp(30px,5vw,58px) clamp(24px,6.5vw,88px) clamp(35px,5vw,65px);color:var(--labor-print);
+ background:linear-gradient(110deg,#f6efe4,#f0e7d7 52%,#ebe3d3);border-top:1px solid #ad8e78;border-bottom:5px double #a1876b;box-shadow:0 18px 55px #211c346d;position:relative
+}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body>.eyebrow{font:400 clamp(1.18rem,2.2vw,1.6rem)/1.55 Georgia,"Noto Serif CJK SC",serif;color:var(--labor-copper);letter-spacing:.02em;margin-bottom:12px}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body>p{color:var(--labor-print);line-height:1.92;font-size:clamp(1.02rem,1.45vw,1.16rem)}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .dossier-lens{
+ max-width:78ch;border:0;border-left:3px solid #648077;border-block:1px solid #9ea99b;background:linear-gradient(100deg,#aab9a330,#aab9a30a);border-radius:0;padding:19px 22px;margin:26px auto 22px;
+}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .dossier-lens h4{font:400 1.07rem/1.5 Georgia,"Noto Serif CJK SC",serif;color:#406057;margin-bottom:8px}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .dossier-lens p{color:#384b42;line-height:1.88}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .question{font-style:italic;color:#604d3e;margin-block:27px;padding:0 0 0 15px;border-left:1px solid #b69174;background:none}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .question b{display:block;color:#835242;font-style:normal;font-weight:400;letter-spacing:.03em;margin:0 0 5px}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body :is(.related,.dossier-refs){border:0;border-top:2px solid #a88d77;padding-top:12px;color:var(--labor-print);margin-top:30px}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body :is(.related,.dossier-refs) h4{font:400 1.13rem/1.5 Georgia,"Noto Serif CJK SC",serif;color:#774f3f}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body :is(.related,.dossier-refs) ul{list-style:none;padding:0;margin:0}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body :is(.related,.dossier-refs) li{padding:10px 0;margin:0;border-bottom:1px solid #aa90766e;min-width:0}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body :is(.related,.dossier-refs) a{color:#395f58;text-decoration-color:#395f58}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .dossier-refs small{color:#756252}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] .foot{color:#f5e8d9;text-shadow:0 1px 8px #211d36}
+body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] .foot a{color:#f6ddba}
+@media(max-width:760px){
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .epoch-dossier-reader{width:calc(100% - 26px)}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-page-header{min-height:0;padding:25px 3px 18px}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-num{position:static;display:inline-block;font-size:2.3rem;margin:0 0 12px}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-name{padding-left:0}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-title-main{font-size:clamp(2.8rem,10.4vw,4.2rem)}
+ html:lang(zh) body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-title-main{font-size:clamp(1.55rem,7.25vw,3.1rem);letter-spacing:.018em;line-height:1.33}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-title-tail{font-size:clamp(1.2rem,4.95vw,1.66rem)}
+ body[data-epoch-desk="labor-and-insurance"] .labor-art-credit{text-align:left;align-self:flex-start;margin-top:21px;font-size:.67rem}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .labor-chronology{padding:16px 17px 20px}
+ body[data-epoch-desk="labor-and-insurance"] .labor-chronology figcaption{display:block;margin-bottom:14px}
+ body[data-epoch-desk="labor-and-insurance"] .labor-chronology figcaption small{display:block;text-align:left;margin-top:4px}
+ body[data-epoch-desk="labor-and-insurance"] .labor-chronology li{padding:10px 7px 0 0}
+ body[data-epoch-desk="labor-and-insurance"] .labor-chronology li>strong{font-size:clamp(1.13rem,5.8vw,1.8rem)}
+ html:lang(zh) body[data-epoch-desk="labor-and-insurance"] .labor-chronology li:nth-child(2)>strong{font-size:clamp(.92rem,3.9vw,1.4rem);line-height:1.47}
+ body[data-epoch-desk="labor-and-insurance"] .labor-chronology li>span{font-size:.76rem}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .epoch-dossier-reader .dossier-body{padding:23px 19px 30px}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .dossier-lens{padding:15px}
+ body.epoch-hierarchy[data-epoch-desk="labor-and-insurance"] #main .dossier-body .dossier-refs small{display:block;margin-left:0;margin-top:4px}
+}
