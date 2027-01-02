@@ -120,6 +120,8 @@ def with_folio(source):
         tags+=f'<link rel="preload" as="image" media="(orientation: landscape)" href="{asset_version("/epoch/art/postal-letters-landscape.webp")}"><link rel="preload" as="image" media="(orientation: portrait)" href="{asset_version("/epoch/art/postal-letters-portrait.webp")}"><link rel="stylesheet" href="{asset_version("/epoch/postal-reading.css")}">'
     if 'data-epoch-desk="labor-and-insurance"' in source:
         tags+=f'<link rel="preload" as="image" media="(orientation: landscape)" href="{asset_version("/epoch/art/labor-dawn-landscape.webp")}"><link rel="preload" as="image" media="(orientation: portrait)" href="{asset_version("/epoch/art/labor-dawn-portrait.webp")}"><link rel="stylesheet" href="{asset_version("/epoch/labor-reading.css")}">'
+    if 'data-epoch-desk="haiti-sovereignty"' in source:
+        tags+=f'<link rel="preload" as="image" media="(orientation: landscape)" href="{asset_version("/epoch/art/haiti-horizon-landscape.webp")}"><link rel="preload" as="image" media="(orientation: portrait)" href="{asset_version("/epoch/art/haiti-horizon-portrait.webp")}"><link rel="stylesheet" href="{asset_version("/epoch/haiti-reading.css")}">'
     return source.replace("</head>",tags+"</head>",1)
 
 def main():
