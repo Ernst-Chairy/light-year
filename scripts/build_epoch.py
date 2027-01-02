@@ -113,7 +113,10 @@ from secondary_editions import edition, exhibit
 
 def with_folio(source):
     # Insert after shared exhibit CSS, including the existing inline home edition.
-    return source.replace("</head>",f'<link rel="stylesheet" href="{asset_version("/epoch/folio.css")}"><script defer src="{asset_version("/epoch/folio.js")}"></script></head>',1)
+    tags=f'<link rel="stylesheet" href="{asset_version("/epoch/folio.css")}"><script defer src="{asset_version("/epoch/folio.js")}"></script>'
+    if 'data-epoch-desk="meiji-land-tax"' in source:
+        tags+=f'<link rel="preload" as="image" media="(orientation: landscape)" href="{asset_version("/epoch/art/meiji-field-landscape.webp")}"><link rel="preload" as="image" media="(orientation: portrait)" href="{asset_version("/epoch/art/meiji-field-portrait.webp")}"><link rel="stylesheet" href="{asset_version("/epoch/meiji-reading.css")}">'
+    return source.replace("</head>",tags+"</head>",1)
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");opt=parser.parse_args()

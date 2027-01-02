@@ -1,0 +1,114 @@
+/* A single deep historical dossier, not a new theme imposed on the atlas.
+   The original two atmospheric paintings are illustrative, never archival evidence. */
+@font-face{font-family:"Epoch Meiji Brush";src:url('/epoch/type/meiji-heading-brush.woff?v=f4e4480068c8') format('woff');font-weight:400;font-style:normal;font-display:swap}
+body.epoch-hierarchy.epoch-page[data-epoch-desk="meiji-land-tax"] {
+ --meiji-field:url('/epoch/art/meiji-field-landscape.webp?v=b05bd8869961');
+ --meiji-wash:linear-gradient(90deg,#0f1c32b0,#18283e52 47%,#18263818 100%),linear-gradient(180deg,#0c182c66,transparent 45%,#14222c33);
+ --meiji-ink:#382b26;--meiji-rule:#a98f70;--meiji-seal:#914f3d;--meiji-green:#345d56;
+ background:#14263a!important;
+}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"]::before{background:none!important;opacity:0;pointer-events:none}
+body[data-epoch-desk="meiji-land-tax"] .epoch-atmosphere::before{
+ background:var(--meiji-wash),var(--meiji-field) center center / cover no-repeat;
+ opacity:1;mask-image:none;inset:0;
+}
+body[data-epoch-desk="meiji-land-tax"] .epoch-atmosphere::after{
+ inset:0;mask-image:none;background:
+ radial-gradient(ellipse at 92% 65%,#ffc18348,transparent 14%),
+ radial-gradient(ellipse at 48% 73%,#c0d3ec31,transparent 23%),
+ radial-gradient(ellipse at 58% 38%,#a4bdde1f,transparent 18%);
+ mix-blend-mode:screen;animation:epoch-meiji-lamplight 12s ease-in-out infinite alternate;opacity:.28;transform:none;
+}
+@keyframes epoch-meiji-lamplight{
+ 0%{transform:translate3d(-.5%,.3%,0);opacity:.21}
+ 100%{transform:translate3d(.7%,-.25%,0);opacity:.8}
+}
+body[data-epoch-desk="meiji-land-tax"][data-epoch-still] .epoch-atmosphere::after{animation:none;transform:none;opacity:.38}
+@media(orientation:portrait){
+ body.epoch-hierarchy.epoch-page[data-epoch-desk="meiji-land-tax"]{
+  --meiji-field:url('/epoch/art/meiji-field-portrait.webp?v=75d0b6b4af2f');
+  --meiji-wash:linear-gradient(180deg,#14253dc7 0%,#1e304c6b 37%,#17283e19 72%,#172b374a),linear-gradient(90deg,#12223e66,transparent 86%);
+ }
+ body[data-epoch-desk="meiji-land-tax"] .epoch-atmosphere::after{
+  background:radial-gradient(ellipse at 85% 72%,#ffbc7445,transparent 16%),radial-gradient(ellipse at 35% 53%,#a8c2d42d,transparent 25%),radial-gradient(ellipse at 31% 31%,#e0d6e729,transparent 22%);
+ }
+}
+@media(prefers-reduced-motion:reduce){body[data-epoch-desk="meiji-land-tax"] .epoch-atmosphere::after{animation:none!important;transform:none;opacity:.38}}
+/* Header: one human-scale scene, own literary title over the landscape. */
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .epoch-crumb{color:#f1e7d7;text-shadow:0 1px 8px #091729}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .epoch-crumb a{color:#eed4a9}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .epoch-dossier-reader{max-width:1180px!important;width:min(1180px,calc(100% - 64px));padding-top:3px}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-article{border:0;background:none;color:#efe9da}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-page-header{
+ max-width:none;min-height:clamp(280px,28vw,380px);padding:clamp(38px,6vw,76px) 0 20px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;
+ border:0;text-shadow:0 2px 14px #0e1e33,0 0 30px #0e1e32b0;
+}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,2.4vw,36px);max-width:900px;align-items:start}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-num{font:400 clamp(3.7rem,7vw,6.25rem)/.91 Georgia,serif;color:#dac3a1;opacity:.96;letter-spacing:-.07em;margin-top:3px}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-name{min-width:0;max-width:800px}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-name>.eyebrow{font-size:.75rem;letter-spacing:.17em;color:#f1daba}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title{margin:8px 0 13px;line-height:1.1;max-width:100%;text-wrap:wrap}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-main{display:block;font:700 clamp(3.55rem,6.2vw,6.2rem)/1.06 "Light Year Navigation Tangerine",Georgia,serif;color:#f6e8d3;letter-spacing:0}
+html:lang(zh) body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-main{font:400 clamp(2.6rem,5vw,5.1rem)/1.32 "Epoch Meiji Brush","Noto Serif CJK SC",serif;letter-spacing:.045em}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-tail{display:block;font:400 clamp(1.42rem,2.35vw,2.15rem)/1.35 Georgia,"Noto Serif CJK SC",serif;color:#f0e1cc;letter-spacing:.01em}
+html:lang(zh) body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-tail{font:400 clamp(1.2rem,2.35vw,1.85rem)/1.5 "Noto Serif CJK SC","Songti SC",serif}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-subtitle{display:block;max-width:57ch;color:#f1e3cf;font:400 clamp(.95rem,1.3vw,1.15rem)/1.7 Georgia,"Noto Serif CJK SC",serif}
+body[data-epoch-desk="meiji-land-tax"] .meiji-art-credit{align-self:flex-end;margin:32px 0 0;padding:3px 0 3px 12px;border-left:1px solid #e5c5a780;font:400 .71rem/1.5 var(--ly-sans,system-ui,sans-serif);color:#f6e8d5;text-shadow:0 1px 7px #0c1b2d}
+/* An actual continuous paper folio, with an editorial margin and two ruled registers. */
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body{
+ width:min(920px,100%);max-width:none;margin:0 auto;padding:clamp(28px,5.4vw,60px) clamp(22px,7vw,87px);
+ color:var(--meiji-ink);background:linear-gradient(110deg,#f5eddd,#e9ddc3);border-top:4px double #b0906a;border-bottom:4px double #b0906a;
+ box-shadow:0 18px 50px #0b182f68;position:relative;
+}
+body[data-epoch-desk="meiji-land-tax"] .dossier-body::before{content:"";position:absolute;left:clamp(10px,2.6vw,33px);top:20px;bottom:20px;width:1px;background:#b08f7662;pointer-events:none}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body>.eyebrow{font:400 clamp(1.16rem,2.05vw,1.54rem)/1.52 Georgia,"Noto Serif CJK SC",serif;color:#925d47;letter-spacing:.02em;border-color:#a18b6b65;margin:1.8rem auto .85rem;padding-top:1.3rem}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body>.eyebrow:first-child{margin-top:0;padding-top:0}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body>p{font-size:clamp(1rem,1.4vw,1.16rem);line-height:1.92;color:#362b27}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .epoch-debt-schedule{
+ max-width:680px;width:100%;border:0;border-block:2px solid #a78a64;border-radius:0;margin:1.7rem auto 2rem;padding:1.2rem 0 1.05rem;background:transparent;color:var(--meiji-ink);box-shadow:none;
+}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .epoch-debt-schedule h3{font:400 clamp(1.18rem,2.15vw,1.45rem)/1.45 Georgia,"Noto Serif CJK SC",serif;color:#6e4b39;margin:0 0 .6rem}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .epoch-debt-schedule>p,body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .epoch-debt-schedule figcaption{
+ color:#594637;font-size:.88rem;line-height:1.75;margin:.7rem 0 0;
+}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .epoch-debt-schedule figcaption{border-top:1px solid #aa906d80;padding-top:.65rem}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .epoch-debt-schedule figcaption a{color:#365d54;text-decoration-color:#547f71}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-flow{gap:0;margin:1rem 0 1.2rem;border-top:1px solid #ab906f80}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-flow li{grid-template-columns:3.5rem minmax(0,1fr);gap:1px 13px;border:0;border-bottom:1px solid #ab906f80;border-radius:0;padding:.8rem 0;background:none;color:var(--meiji-ink)}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-flow li::before{
+ font:400 1.45rem/1.3 Georgia,serif;place-items:start end;width:auto;height:auto;color:#a66b50;border:0;border-right:1px solid #ab906f80;border-radius:0;padding-right:.7rem;
+}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-flow li strong{font:600 1.02rem/1.5 Georgia,"Noto Serif CJK SC",serif;color:#533d2c}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-flow li p{font:400 .91rem/1.65 Georgia,"Noto Serif CJK SC",serif;color:#5d4b3d;margin:.18rem 0 0}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-burden-grid{gap:0;border-top:1px solid #ab906f80;border-bottom:1px solid #ab906f80;margin:1.15rem 0 .8rem}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card{background:none;border:0;border-radius:0;padding:1.02rem 1.05rem 1.12rem;color:#4a362a}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card:first-child{padding-left:0;border-right:1px solid #ab906f80}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card:last-child{padding-right:0}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card .eyebrow{color:#705340;font-size:.76rem;font-weight:500;letter-spacing:.07em}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate{font:400 clamp(2.2rem,4.2vw,3.2rem)/1.12 Georgia,serif;color:#8c4e39;margin-bottom:.2em}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card>p:not(.eyebrow){color:#664b38;font-size:.85rem;font-variant-numeric:tabular-nums}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-burden-row{font-size:.82rem;gap:.45rem;color:#4b3a30}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-burden-row>strong{color:#4b3a30}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-track{height:10px;background:#d6c4a7;border-radius:0;outline:1px solid #b39a7942}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-track>i{background:#45695f;border-radius:0}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-burden-row:last-child .meiji-track>i{background:#a4674e}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] .foot{color:#eeded0;text-shadow:0 1px 8px #0a1427}
+body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] .foot a{color:#f0d9b8}
+@media(max-width:760px){
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .epoch-dossier-reader{width:calc(100% - 28px)}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-page-header{min-height:0;padding:28px 2px 18px}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-summary{display:block}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-num{display:block;font-size:2.45rem;letter-spacing:-.02em;line-height:1;margin:0 0 10px}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-main{font-size:clamp(3rem,11vw,4.55rem);line-height:1.04}
+ html:lang(zh) body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-main{font-size:clamp(1.75rem,7.8vw,3.1rem);line-height:1.26;letter-spacing:.025em;white-space:nowrap}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-tail{font-size:clamp(1.25rem,5.3vw,1.65rem)}
+ html:lang(zh) body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-title .meiji-title-tail{font-size:clamp(1.18rem,5.1vw,1.55rem)}
+ body[data-epoch-desk="meiji-land-tax"] .meiji-art-credit{align-self:flex-start;margin:21px 0 0;font-size:.68rem}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body{padding:23px 20px 28px;width:100%}
+ body[data-epoch-desk="meiji-land-tax"] .dossier-body::before{left:8px}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-flow li{grid-template-columns:2.5rem minmax(0,1fr);column-gap:10px}
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card:first-child,body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card:last-child{padding-inline:0}
+}
+@media(max-width:650px){
+ body.epoch-hierarchy[data-epoch-desk="meiji-land-tax"] #main .dossier-body .meiji-rate-card:first-child{border-right:0;border-bottom:1px solid #ab906f80}
+}
