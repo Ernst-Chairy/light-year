@@ -96,7 +96,7 @@ with sync_playwright() as p:
                 assert page.evaluate("""async()=>{const i=new Image();i.src='/career/media/career-night-lighthouse.webp';await i.decode();return [i.naturalWidth,i.naturalHeight]}""")==[1672,941]
                 assert page.locator('.compass').get_attribute('viewBox')=='0 0 360 360'
                 assert page.locator('.compass').evaluate("e=>getComputedStyle(e).animationName==='none'")
-                path_routes=['project','management','bi','finance']
+                path_routes=['project','management','bi','finance','market-development']
                 assert page.locator('.career-door .career-door-link').evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==['/career/projects/','/career/paths/','/career/cases/']
                 assert page.locator('.portfolio-dossier,.path .source,.resource-pair .step-link').count()==0
                 assert page.locator('#voyage-nav a').count()==5
@@ -600,7 +600,7 @@ with sync_playwright() as p:
                 assert page.url.endswith('/jobs/briefings/') and page.locator('h1').is_visible()
                 page.set_viewport_size({'width':1440,'height':900})
                 for room,selector,expected in (
-                    ('paths','#paths a[href^="/career/paths/"]',4),
+                    ('paths','#paths a[href^="/career/paths/"]',5),
                     ('projects','#projects .portfolio-dossier',3),
                     ('cases','#cases a[href^="/career/cases/"]',4),
                     ('jobs','.job-card',total),
@@ -609,6 +609,8 @@ with sync_playwright() as p:
                     assert page.url.endswith(f'/{room}/') and not '#' in page.url
                     assert page.locator('h1').is_visible()
                     assert page.locator(selector).count()==expected,(room,selector,page.locator(selector).count())
+                    if room=='paths':
+                        assert page.locator(selector).evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[f'/career/paths/{path}/' for path in path_routes]
                     if room=='cases':
                         assert page.locator(selector).evaluate_all("links=>links.map(a=>a.getAttribute('href'))")==[
                             '/career/cases/rollout/','/career/cases/margin/','/career/cases/global-e-bridge/','/career/cases/sea-market-screen/',
