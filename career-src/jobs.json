@@ -4719,5 +4719,59 @@
       "Cross-team project delivery",
       "Customer and competitor analysis"
     ]
+  },
+  {
+    "id": "wondershare-business-management-2027",
+    "company": [
+      "万兴科技",
+      "Wondershare"
+    ],
+    "title": [
+      "经营管理专员",
+      "Business management specialist"
+    ],
+    "category": "domestic",
+    "status": "open",
+    "checked": "2027-01-02T11:44:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "官网单岗未披露截止；2026-11-16发布，1月2日实见立即投递。",
+      "No individual deadline published; posted 16 Nov 2026, with Apply observed on 2 January."
+    ],
+    "location": [
+      "湖南长沙；正式全职校招。校招页公示12–20K元/月，实际待遇待核；未披露境外工作或派驻。",
+      "Changsha, Hunan; full-time campus hire. Campaign listing advertises RMB 12–20k/month, actual terms unconfirmed; no overseas workplace or assignment stated."
+    ],
+    "degree": [
+      "本科及以上；统计、数学、经济、信息管理、计算机、财务、工商管理、人力资源等优先。制度管理方向明确2027届，经营分析方向的精确毕业届别未单独列出。",
+      "Bachelor’s or above; statistics, mathematics, economics, information management, computing, finance, management or HR preferred. Governance track explicitly targets 2027 graduates; exact cohort for business analysis is not separately stated."
+    ],
+    "work": [
+      "两方向由业务需要与个人意愿匹配：经营分析方向分析经营数据、监控指标、输出报告，支持战略执行跟踪、健康度评价及资源配置；制度管理方向协助建立、修订、落实与维护制度。",
+      "Two tracks allocated by business demand and individual preference: business analysis measures operating performance and produces reports for strategy tracking, business health and resource allocation; governance supports creation, revision, implementation and maintenance of policies."
+    ],
+    "requirements": [
+      "熟悉Excel、Office，基础数据分析意识；经营分析方向了解SQL、Python、Power BI、Tableau至少一种或愿意学习者优先，对商业分析有兴趣并接受导师培养。制度管理方向钉钉和AI工具优先。要求沟通协同、细致执行及结构化写作。",
+      "Excel and Office familiarity, basic analytical awareness; in the analysis track, familiarity with or willingness to learn at least one of SQL, Python, Power BI or Tableau is preferred, plus interest in analysis and mentor-led training. DingTalk and AI tools are preferred for governance. Communication, coordination, execution, attention to detail and structured writing."
+    ],
+    "caveat": [
+      "这是科技企业国内经营分析备选，不是驻外或国际市场开拓。经营分析方向和具体毕业月份应向雇主核实，分方向意愿不保证分配。官网清单薪资为区间展示，核实基本薪酬、绩效、税前口径与其他待遇。",
+      "Domestic business-analysis alternative at a tech company, not overseas placement or international market development. Confirm the analysis-track eligibility and graduation window; preference does not guarantee allocation. The advertised pay range is indicative: confirm base, performance pay, gross-pay definition and benefits."
+    ],
+    "url": "https://wondersharecampus.zhiye.com/campus/detail?jobAdId=e5043a2f-2a2b-47c6-938c-dd0fc9fe4397&activityGuid=7f3dde44-9809-4e94-a095-23962bb60242&ActivityJumpPage=PortalPage",
+    "evidence": "https://wondersharecampus.zhiye.com/Campus/jobs?ActivityJumpPage=PortalPage&activityGuid=7f3dde44-9809-4e94-a095-23962bb60242",
+    "evidence_note": [
+      "1月2日实见独立职位详情、立即投递按钮、全职、长沙及岗位两方向；同一雇主2027全球校招清单列12–20K月薪区间及2026-11-16发布日期。未提交申请。",
+      "Live employer listing on 2 January showed the individual role, Apply, full-time Changsha employment and both tracks; its 2027 campaign list showed RMB 12–20k/month and posted 16 Nov 2026. No application submitted."
+    ],
+    "skills": [
+      "Excel",
+      "Business performance analysis",
+      "KPI monitoring",
+      "SQL / Python / Power BI / Tableau",
+      "Cross-functional collaboration",
+      "Business reporting",
+      "AI tools"
+    ]
   }
 ]
