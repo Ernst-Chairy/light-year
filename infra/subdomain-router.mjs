@@ -204,9 +204,65 @@ function careerResource(path) {
 // Exact public Solar Atlas hierarchy; never expose scripts, source fragments or arbitrary paths.
 const universePages = new Set(["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/planets/seasons/", "/worlds/", "/worlds/moons/", "/worlds/moons/resonance/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]);
 const universeAssets = new Set(["/atlas.css","/atlas.js","/atlas-legacy.js","/light-time/light-time.css","/light-time/light-time.js","/sun-weather.css","/sun-weather.js","/planets/seasons/seasons.css","/planets/seasons/seasons.js","/worlds/moons/resonance/resonance.css","/worlds/moons/resonance/resonance.js"]);
+// Exact published Solar Atlas scenery, observational plates and page exhibits.
+// The earlier Pages-origin assets were omitted from the edge allowlist;
+// retain the fixed public files, never grant a whole directory or source path.
+const universeArtAssets = new Set([
+  "/sky/observatory.css",
+  "/sky/observatory.js",
+  "/sky/solar-brush.woff",
+  "/sky/FONT-NOTICE.txt",
+  "/sky/archives.svg",
+  "/sky/distance.svg",
+  "/sky/exploration.svg",
+  "/sky/observatory.svg",
+  "/sky/other-worlds.svg",
+  "/sky/planet-earth.svg",
+  "/sky/planet-jupiter.svg",
+  "/sky/planet-mars.svg",
+  "/sky/planet-mercury.svg",
+  "/sky/planet-neptune.svg",
+  "/sky/planet-saturn.svg",
+  "/sky/planet-uranus.svg",
+  "/sky/planet-venus.svg",
+  "/sky/planetary.svg",
+  "/sky/settlement.svg",
+  "/sky/world-oceans.svg",
+  "/sky/world-rhythm.svg",
+  "/sky/world-solar.svg",
+  "/plates/observations.css",
+  "/plates/earth-thumb.webp",
+  "/plates/earth.webp",
+  "/plates/jupiter-thumb.webp",
+  "/plates/jupiter.webp",
+  "/plates/mars-thumb.webp",
+  "/plates/mars.webp",
+  "/plates/mercury-thumb.webp",
+  "/plates/mercury.webp",
+  "/plates/neptune-thumb.webp",
+  "/plates/neptune.webp",
+  "/plates/saturn-thumb.webp",
+  "/plates/saturn.webp",
+  "/plates/uranus-thumb.webp",
+  "/plates/uranus.webp",
+  "/plates/venus-thumb.webp",
+  "/plates/venus.webp",
+  "/worlds/ocean-worlds/exhibit.css",
+  "/worlds/ocean-worlds/art/hidden-sea-landscape.webp",
+  "/worlds/ocean-worlds/art/hidden-sea-portrait.webp",
+  "/settlement/water-loop/exhibit.css",
+  "/settlement/water-loop/art/second-life-landscape.webp",
+  "/settlement/water-loop/art/second-life-portrait.webp",
+  "/planets/energy-balance/exhibit.css",
+  "/planets/energy-balance/art/sunlight-ledger-landscape.webp",
+  "/planets/energy-balance/art/sunlight-ledger-portrait.webp",
+  "/spaceflight/missions/exhibit.css",
+  "/spaceflight/missions/art/letters-to-stars-landscape.webp",
+  "/spaceflight/missions/art/letters-to-stars-portrait.webp",
+]);
 function universeResource(path) {
   const part = path.startsWith("/universe/") ? path.slice("/universe".length) : path;
-  if (universeAssets.has(part)) return part;
+  if (universeAssets.has(part) || universeArtAssets.has(part)) return part;
   const normalized = part.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1/");
   return universePages.has(normalized) ? normalized : null;
 }

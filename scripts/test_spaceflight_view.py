@@ -17,6 +17,71 @@ def route(r):
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+def verify_mission_exhibit(page,lang,width):
+    paint=page.locator(".mission-exhibit-paint")
+    assert paint.count()==1 and paint.get_attribute("aria-hidden")=="true"
+    assert paint.evaluate("e=>{const s=getComputedStyle(e);return s.position==='fixed'&&s.pointerEvents==='none'}")
+    mode=page.evaluate("matchMedia('(orientation: portrait)').matches?'portrait':'landscape'")
+    art="letters-to-stars-"+mode+".webp"
+    bg=paint.evaluate("e=>getComputedStyle(e).backgroundImage")
+    assert art in bg and ("letters-to-stars-landscape.webp" not in bg if mode=="portrait" else "letters-to-stars-portrait.webp" not in bg)
+    image=page.evaluate(r"""async()=>{const e=document.querySelector('.mission-exhibit-paint');
+      const url=getComputedStyle(e).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)[1];
+      const i=new Image();i.src=url;await i.decode();return [i.naturalWidth,i.naturalHeight];
+    }""")
+    assert image==([1024,1536] if mode=="portrait" else [1672,941])
+    assert page.evaluate("a=>performance.getEntriesByType('resource').filter(r=>r.name.includes('letters-to-stars-')).every(r=>r.name.includes(a))",art)
+    assert page.locator(".mission-exhibit-name").inner_text()==("Letters to the Stars" if lang=="en" else "寄往星海")
+    note=page.locator(".mission-art-note")
+    assert note.is_visible() and "AI" in note.inner_text()
+    assert ("not mission photography" if lang=="en" else "非任何任务实拍") in note.inner_text()
+    assert page.locator(".mission-register-note").is_visible()
+    assert page.locator(".mission-filter-count").all_text_contents()==["15","9","1","5"]
+    assert page.locator(".mission-filter").evaluate_all("es=>es.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)")
+    assert page.locator(".mission-date").evaluate_all("es=>es.map(e=>e.childNodes[0].textContent)")==["2026-04","2026-07","2026-09","2026-10","2026-12","2026-12-09","2027","2028","2028","2028–34","~2029","2029","2029","2030","2031"]
+    assert page.evaluate("""()=>{
+        const es=[...document.querySelectorAll('header .brand,header #language,header .solar-motion,header .site-nav a')];
+        const boxes=es.map(e=>e.getBoundingClientRect());
+        return ['header[data-poetic-navigation]','.site-header','.site-nav'].every(s=>getComputedStyle(document.querySelector(s)).backgroundColor==='rgba(0, 0, 0, 0)')
+           && boxes.every((a,i)=>boxes.slice(i+1).every(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<=1));
+    }"""),(lang,width,"transparent and nonoverlapping nav")
+    assert page.locator(".solar-motion").is_disabled()
+    assert paint.evaluate("e=>getComputedStyle(e,'::before').animationName==='none'&&getComputedStyle(e,'::after').animationName==='none'")
+    if width in (390,1440):
+        bounds=paint.bounding_box()
+        page.locator(".mission").last.scroll_into_view_if_needed()
+        assert paint.bounding_box()==bounds
+        page.evaluate("window.scrollTo(0,0)")
+        page.emulate_media(reduced_motion="no-preference")
+        page.wait_for_function("!document.querySelector('.solar-motion').disabled")
+        toggle=page.locator(".solar-motion")
+        if toggle.get_attribute("aria-pressed")=="true":toggle.click()
+        page.wait_for_function("""()=>document.body.dataset.solarMotion==='running'
+          && document.getAnimations().filter(a=>['mission-stellar-drift','mission-distant-light'].includes(a.animationName)).length===2""")
+        page.evaluate("""async()=>{
+          const effects=document.getAnimations().filter(a=>['mission-stellar-drift','mission-distant-light'].includes(a.animationName));
+          await Promise.all(effects.map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        }""")
+        frame="e=>['::before','::after'].map(p=>[getComputedStyle(e,p).transform,getComputedStyle(e,p).opacity])"
+        initial=paint.evaluate(frame)
+        page.wait_for_function("""initial=>{
+          const e=document.querySelector('.mission-exhibit-paint');
+          return ['::before','::after'].every((p,i)=>{const s=getComputedStyle(e,p);
+            return s.transform!==initial[i][0]||s.opacity!==initial[i][1]});
+        }""",arg=initial,timeout=8000)
+        toggle.click()
+        page.wait_for_function("""()=>{const effects=document.getAnimations().filter(a=>['mission-stellar-drift','mission-distant-light'].includes(a.animationName));
+          return document.body.dataset.solarMotion==='paused'&&effects.length===2&&effects.every(a=>a.playState==='paused'&&!a.pending)}""")
+        page.evaluate("""async()=>{await Promise.all(document.getAnimations().map(a=>a.ready));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}""")
+        frozen=paint.evaluate(frame)
+        page.evaluate("async()=>{for(let i=0;i<30;i++)await new Promise(requestAnimationFrame)}")
+        assert toggle.get_attribute("aria-pressed")=="true" and paint.evaluate(frame)==frozen
+        toggle.click()
+        page.emulate_media(reduced_motion="reduce")
+        page.wait_for_function("document.querySelector('.solar-motion').disabled")
+        assert paint.evaluate("e=>getComputedStyle(e,'::before').animationName==='none'&&getComputedStyle(e,'::after').animationName==='none'")
+    print(f"Mission exhibit {lang} {width}: {mode} composition, chronological records and derived counts, transparent nav and accessible ambient motion",flush=True)
+
 def run():
     assert len(list((ROOT/"universe/spaceflight").rglob("index.html")))==5
     with sync_playwright() as p:
@@ -31,6 +96,7 @@ def run():
                     page.wait_for_function("document.documentElement.lang === "+repr(lang))
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
+                    if name!="missions":assert page.locator(".mission-exhibit-paint").count()==0
                     assert page.locator(".site-nav a").count()==6
                     assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
                     assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--flight-paper').trim()==='#dce9f4'")
@@ -74,6 +140,7 @@ def run():
                         if name=="history":
                             item=".history-entry";button=".history-filter";key="history";field="destination";n=11;date=item+" time"
                         else:
+                            verify_mission_exhibit(page,lang,width)
                             item=".mission";button=".mission-filter";key="mission";field="mission-status";n=15;date=item+" .mission-date"
                         assert page.locator(item).count()==n
                         assert page.locator(item+" h3").all_text_contents()==[html.unescape(x) for x in re.findall(r'<h3>(.*?)</h3>',source)]
