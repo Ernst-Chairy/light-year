@@ -1,0 +1,258 @@
+{
+  "reuse_policy": [
+    "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+    "https://www.usgs.gov/media/images/mercury-messenger-color-mdis"
+  ],
+  "note": "Noncommercial educational archival display; attribution supplied, no agency endorsement. Only resized and converted for web; original framing and colors preserved. Display sizes are not comparisons of physical diameters.",
+  "planets": {
+    "mercury": {
+      "source": "https://www.usgs.gov/media/images/mercury-messenger-color-mdis",
+      "image_id": "PIA16853",
+      "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington",
+      "date_zh": "MESSENGER 主任务 · 2013 发布",
+      "date_en": "MESSENGER prime mission · released 2013",
+      "kind_zh": "增强色表面拼图（色彩非肉眼所见）",
+      "kind_en": "Enhanced-color surface mosaic (not visual color)",
+      "alt_zh": "水星的增强色表面与撞击坑",
+      "alt_en": "Enhanced-color Mercury surface and impact craters",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Mercury_cropped_transparent.png",
+        "width": 1013,
+        "height": 1012,
+        "sha256": "6c14e00b3f45f39f9073f6824ff68a14407751d1b001140f6a87351fa8dc11e6",
+        "bytes": 1851348
+      },
+      "large": {
+        "width": 720,
+        "height": 719,
+        "sha256": "7ea43f6318af70a39e98ec6d8977ae3dc3e60fbfbe535c9df747267d8abf72f8",
+        "bytes": 201722
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "5f5c8ffb4d283044532f769768ed51fc3673181e87688f733145b6b06db09a77",
+        "bytes": 9852
+      }
+    },
+    "venus": {
+      "source": "https://science.nasa.gov/photojournal/venus-from-mariner-10/",
+      "image_id": "PIA23791, Fig. A",
+      "credit": "NASA/JPL-Caltech",
+      "date_zh": "水手10号 · 1974-02-07/08",
+      "date_en": "Mariner 10 · 7–8 Feb 1974",
+      "kind_zh": "重处理伪彩色云层合成图",
+      "kind_en": "Reprocessed false-color cloud composite",
+      "alt_zh": "金星云层的浅色伪彩色合成图",
+      "alt_en": "Pale false-color Venus cloud composite",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia23/pia23791/figures/PIA23791_fig1.jpg",
+        "width": 1096,
+        "height": 1096,
+        "sha256": "bccc262e573cfb4fb5931463198a9df31566a8e1d800cfe424088fe26c974ffa",
+        "bytes": 44270
+      },
+      "large": {
+        "width": 720,
+        "height": 720,
+        "sha256": "a106d473cc00be1739f765faf8511aed141e243660cdddb8c99b667c86a98d62",
+        "bytes": 15518
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "2500e70f14fe77a2fb630ac0f251f7714d6bd4fd01998ac763c70a3ada231ac7",
+        "bytes": 1250
+      }
+    },
+    "earth": {
+      "source": "https://science.nasa.gov/resource/the-blue-marble/",
+      "image_id": "AS17-148-22727",
+      "credit": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+      "date_zh": "阿波罗17号 · 1972-12-07",
+      "date_en": "Apollo 17 · 7 Dec 1972",
+      "kind_zh": "蓝色弹珠 · 航天员摄影",
+      "kind_en": "Blue Marble · astronaut photograph",
+      "alt_zh": "地球非洲、海洋与云层",
+      "alt_en": "Earth with Africa, ocean and clouds",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030600/a030613/blue_marble_apollo_17_19721207_print.jpg",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "13419b34c17722be52b4a71a7f0beb3ecc8673183c8a2cee8572d5cd9bbe3f93",
+        "bytes": 265324
+      },
+      "large": {
+        "width": 720,
+        "height": 720,
+        "sha256": "dd80d601276b11621d8ce6f93600ddeb5f130c6dab9078c4416e69400191d188",
+        "bytes": 94474
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "ef8e6d93621795a77b25d5f873aa8c395a7ffaa53d15f578f8587d770ab985b6",
+        "bytes": 4466
+      }
+    },
+    "mars": {
+      "source": "https://science.nasa.gov/resource/mars-planet-globe/",
+      "image_id": "Viking 1 globe mosaic",
+      "credit": "NASA/JPL-Caltech",
+      "date_zh": "海盗1号 · 1980",
+      "date_en": "Viking 1 · 1980",
+      "kind_zh": "影像拼接并投影为全球视图",
+      "kind_en": "Observation mosaic projected as a globe",
+      "alt_zh": "火星红色地表与水手谷",
+      "alt_en": "Mars with reddish terrain and Valles Marineris",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/mars/resources/detail_files/6/6453_mars-globe-valles-marineris-enhanced-full2.jpg?w=1024&h=1024&fit=clip",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "5e09f5a52b4d599e6192f9ad67d3ed559369e86fcdea1fc9c32df05937e3ab1f",
+        "bytes": 114110
+      },
+      "large": {
+        "width": 720,
+        "height": 720,
+        "sha256": "f6641c689c8ea6f03fd3e7ba0b2f162242900434e0c70612c71a13444046a08f",
+        "bytes": 73310
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "55f0eb270d375a058711bc28a8f15f4932ba8ae159004a062a98f906c462aff6",
+        "bytes": 3118
+      }
+    },
+    "jupiter": {
+      "source": "https://science.nasa.gov/photojournal/jupiter/",
+      "image_id": "PIA00343",
+      "credit": "NASA/JPL/USGS",
+      "date_zh": "旅行者号 · 1979；1990 重处理",
+      "date_en": "Voyager · 1979; reprocessed 1990",
+      "kind_zh": "增强色全球观测图",
+      "kind_en": "Enhanced-color global observation",
+      "alt_zh": "木星云带与大红斑",
+      "alt_en": "Jupiter cloud belts and Great Red Spot",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00343/jpeg/PIA00343.jpg?w=840&h=840&fit=clip",
+        "width": 840,
+        "height": 840,
+        "sha256": "0e948c49b41658cfb8dd2dddd07368f2c4cb31d3cb32d02590d9a235158fd6cc",
+        "bytes": 41961
+      },
+      "large": {
+        "width": 720,
+        "height": 720,
+        "sha256": "cb262e60cb0ef2fa04f8f0fde8c7c1feff46b692020b0e3c073451782422ff0e",
+        "bytes": 32212
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "b4fd131f37c30b9d194980292f6f9722719ff6f01d13b3a3afdedb9708db0893",
+        "bytes": 2448
+      }
+    },
+    "saturn": {
+      "source": "https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/",
+      "image_id": "PIA06193",
+      "credit": "NASA/JPL/Space Science Institute",
+      "date_zh": "卡西尼号 · 2004-10-06",
+      "date_en": "Cassini · 6 Oct 2004",
+      "kind_zh": "自然色拼接图；保留完整环系",
+      "kind_en": "Natural-color mosaic with full rings",
+      "alt_zh": "土星与完整环系",
+      "alt_en": "Saturn and its complete ring system",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia06/pia06193/PIA06193.jpg?w=1024&h=523&fit=clip",
+        "width": 1024,
+        "height": 523,
+        "sha256": "71a01112f0133f6ec7afecea9dbcd8d9535b740864ba770f33bc29a811ffae42",
+        "bytes": 23572
+      },
+      "large": {
+        "width": 720,
+        "height": 368,
+        "sha256": "0b49c616b3f6817c7e8a7fbb24c90f4ae946de910a4f8f72fd540f0182c4c06e",
+        "bytes": 11258
+      },
+      "small": {
+        "width": 144,
+        "height": 74,
+        "sha256": "6d6cd5fb9c92ea9a1da39b207904f0e79a0ea563209c1b04fbe23ca8d369d04e",
+        "bytes": 1066
+      }
+    },
+    "uranus": {
+      "source": "https://science.nasa.gov/photojournal/uranus-as-seen-by-nasas-voyager-2/",
+      "image_id": "PIA18182",
+      "credit": "NASA/JPL-Caltech",
+      "date_zh": "旅行者2号 · 1986",
+      "date_en": "Voyager 2 · 1986",
+      "kind_zh": "航天器观测影像",
+      "kind_en": "Spacecraft observation",
+      "alt_zh": "天王星浅蓝绿色圆盘",
+      "alt_en": "Pale blue-green Uranus disk",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia18/pia18182/PIA18182.jpg?w=1024&h=1024&fit=clip",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "3b1510a687636ac10d10cefe39182fbea7fac9b8968a0f436f6e61c579135e8b",
+        "bytes": 32543
+      },
+      "large": {
+        "width": 720,
+        "height": 720,
+        "sha256": "89c4c02b65912012915ba06f50632f7565bfe7c4f47b71db96aa2b0aabef64e7",
+        "bytes": 12306
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "cfb02449d256254360a1c88fb42595ca1f6477febedb3101f8761cd16abbf93c",
+        "bytes": 1168
+      }
+    },
+    "neptune": {
+      "source": "https://science.nasa.gov/photojournal/neptune-full-disk-view/",
+      "image_id": "PIA01492",
+      "credit": "NASA/JPL",
+      "date_zh": "旅行者2号 · 1989",
+      "date_en": "Voyager 2 · 1989",
+      "kind_zh": "滤镜合成图；色彩并非原始肉眼色",
+      "kind_en": "Filtered composite; not a direct visual-color image",
+      "alt_zh": "海王星的蓝色处理图与风暴",
+      "alt_en": "Processed blue Neptune with storms",
+      "retrieved": "2027-01-02",
+      "download": {
+        "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia01/pia01492/PIA01492.jpg?w=1024&h=1022&fit=clip",
+        "width": 1024,
+        "height": 1022,
+        "sha256": "3c0068a130ed1eefe6eff518b086e9f27b343a753fc0486c52801a2e2b91ba42",
+        "bytes": 68902
+      },
+      "large": {
+        "width": 720,
+        "height": 719,
+        "sha256": "5fb82fe19a68c27ce27765a1133779a692b1cf81b765630d9f4a2fb16a90e221",
+        "bytes": 41458
+      },
+      "small": {
+        "width": 144,
+        "height": 144,
+        "sha256": "7c5ca5bd0eabc98a03f72eec58c9d03ae0f86e5c271d40a9d378216272a093fa",
+        "bytes": 1464
+      }
+    }
+  }
+}
