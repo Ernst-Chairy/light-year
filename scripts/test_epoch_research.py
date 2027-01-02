@@ -113,6 +113,20 @@ def run():
             page.wait_for_function("prior=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform!==prior",arg=before,timeout=10000)
             control.click();assert control.get_attribute('aria-pressed')=='true'
             assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+            for width,height,art in ((390,844,'postal-letters-portrait.webp'),(1440,900,'postal-letters-landscape.webp')):
+                page.set_viewport_size({"width":width,"height":height})
+                page.goto(HOST+"/dossiers/postal-union/")
+                assert page.evaluate("a=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes(a)",art)
+                control=page.locator('.epoch-light-toggle')
+                assert control.get_attribute('aria-pressed')=='true'
+                assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+                control.click();assert control.get_attribute('aria-pressed')=='false'
+                assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='epoch-postal-window'")
+                before=page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform")
+                page.wait_for_function("prior=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform!==prior",arg=before,timeout=10000)
+                control.click();assert control.get_attribute('aria-pressed')=='true'
+                assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+            page.set_viewport_size({"width":390,"height":844})
             page.goto(HOST+"/method/")
             assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('compass.svg')")
             page.goto(HOST+"/sources/")

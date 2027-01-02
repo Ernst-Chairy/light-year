@@ -93,6 +93,24 @@ def run():
                         elif name=="postal-union":
                             assert page.locator(".postal-card[data-charge]").evaluate_all("es=>es.map(e=>e.dataset.charge)")==["25","50","50","75"]
                             assert page.locator(".postal-ledger-row").evaluate_all("es=>es.map(e=>e.dataset.balance)")==["23","2","0"]
+                            assert page.locator(".postal-card[data-charge]").evaluate_all("es=>es.map(e=>[e.dataset.weight,e.dataset.units,e.dataset.rate])")==[["15","1","25"],["16","2","25"],["30","2","25"],["31","3","25"]]
+                            assert page.locator(".postal-ledger-row").evaluate_all("es=>es.map(e=>[e.dataset.office,e.dataset.transfer])")==[["A","-2"],["B","2"],["C","0"]]
+                            assert page.locator(".postal-card[data-charge]>strong").all_text_contents()==["25 c","50 c","50 c","75 c"]
+                            assert page.locator(".postal-ledger-row>strong").all_text_contents()==["23 F","2 F","0 F"]
+                            portrait=page.evaluate("matchMedia('(orientation: portrait)').matches")
+                            art='postal-letters-portrait.webp' if portrait else 'postal-letters-landscape.webp'
+                            other='postal-letters-landscape.webp' if portrait else 'postal-letters-portrait.webp'
+                            assert page.evaluate("a=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes(a)",art)
+                            assert page.evaluate("a=>!performance.getEntriesByType('resource').some(e=>e.name.includes(a))",other)
+                            assert page.evaluate("""async (a)=>{const u=[...document.querySelectorAll('link[rel=preload][as=image]')].find(e=>e.href.includes(a));if(!u||!matchMedia(u.media).matches)return false;const i=new Image();i.src=u.href;await i.decode();return i.naturalWidth=== (a.includes('portrait')?1024:1672)&&i.naturalHeight===(a.includes('portrait')?1536:941)}""",art)
+                            assert page.locator('.postal-art-credit').is_visible()
+                            title=page.locator('.dossier-title')
+                            assert title.text_content()==('A letter across frontiers: the Treaty of Bern and postal order' if lang=='en' else '让信件越过国界：伯尔尼条约与邮政制度')
+                            family='Epoch Postal Brush' if lang=='zh-CN' else 'Light Year Navigation Tangerine'
+                            assert title.locator('.postal-title-main').evaluate("""async (h,f)=>{const s=getComputedStyle(h),faces=await document.fonts.load(s.fontWeight+' '+s.fontSize+' "'+f+'"',h.textContent);const r=document.createRange();r.selectNodeContents(h);const t=r.getBoundingClientRect();return s.fontFamily.includes(f)&&faces.length>0&&faces.every(x=>x.status==='loaded')&&t.left>=-1&&t.right<=innerWidth+1&&t.height>0}""",family)
+                            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+                            assert page.locator('.postal-card').evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
+                            assert page.locator('.postal-card[data-units]').evaluate_all("es=>es.every(e=>parseFloat(getComputedStyle(e.querySelector('p'),'::after').width)===17*Number(e.dataset.units)&&e.getBoundingClientRect().right<=innerWidth+1)")
                             target=page.locator(".postal-ledger")
                         else: target=None
                         if target is not None:
