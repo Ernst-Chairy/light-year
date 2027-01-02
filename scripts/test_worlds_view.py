@@ -77,6 +77,88 @@ def run():
                         assert page.locator(".ocean-column").evaluate_all("es=>es.every(e=>e.getAttribute('aria-label').includes('not to scale'))")
                         assert page.locator(".ocean-mission").count()==3
                         assert page.locator("#ocean-titan .ocean-evidence").inner_text()==("Earlier model challenged" if lang=="en" else "既有模型受挑战")
+
+                        # The independently designed painted room is decorative.
+                        # Check the real orientation-specific file and title geometry,
+                        # direct evidence index, original diagrams and shared pause.
+                        paint=page.locator(".ocean-exhibit-paint")
+                        assert paint.count()==1 and paint.get_attribute("aria-hidden")=="true"
+                        assert paint.evaluate("e=>getComputedStyle(e).position==='fixed'&&getComputedStyle(e).pointerEvents==='none'")
+                        mode="portrait" if page.evaluate("matchMedia('(orientation: portrait)').matches") else "landscape"
+                        art=f"hidden-sea-{mode}.webp"
+                        assert art in paint.evaluate("e=>getComputedStyle(e).backgroundImage")
+                        assert page.locator('link[rel="preload"][as="image"][href*="hidden-sea-"]').count()==2
+                        page.wait_for_function("a=>performance.getEntriesByType('resource').some(r=>r.name.includes(a))",arg=art)
+                        assert page.evaluate("a=>performance.getEntriesByType('resource').filter(r=>r.name.includes('hidden-sea-')).every(r=>r.name.includes(a))",art)
+                        note=page.locator(".ocean-visual-note")
+                        assert note.is_visible() and "AI" in note.inner_text()
+                        assert ("spacecraft image" if lang=="en" else "非特定天体实拍") in note.inner_text()
+                        assert page.locator(".ocean-title-phrase:visible").count()==2
+                        assert page.locator(".ocean-title-phrase:visible").evaluate_all("""els=>els.every(e=>{
+                            const r=document.createRange();r.selectNodeContents(e);
+                            const rects=[...r.getClientRects()].filter(b=>b.width>0);
+                            return rects.every(b=>b.left>=-1&&b.right<=innerWidth+1)
+                              && rects.every(b=>Math.abs(b.top-rects[0].top)<1);
+                        })"""),(lang,width,"clause title")
+                        index=page.locator(".ocean-exhibit-index a")
+                        assert index.evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["#ocean-europa","#ocean-enceladus","#ocean-ganymede","#ocean-titan"]
+                        assert index.evaluate_all("es=>es.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)")
+                        assert page.locator(".ocean-card").evaluate_all("es=>es.every(e=>getComputedStyle(e).display==="+repr("block" if width<=640 else "grid")+")")
+                        assert page.locator(".solar-motion").is_disabled()
+                        assert paint.evaluate("e=>getComputedStyle(e,'::before').animationName==='none'")
+                        if width in (390,1440):
+                            bounds=paint.bounding_box()
+                            for target in ("europa","enceladus","ganymede","titan"):
+                                page.locator(f'.ocean-exhibit-index a[href="#ocean-{target}"]').click()
+                                page.wait_for_url("**/#ocean-"+target)
+                                page.wait_for_function("id=>{const b=document.getElementById(id).getBoundingClientRect();return b.top>=-2&&b.top<innerHeight}",arg="ocean-"+target)
+                                assert paint.bounding_box()==bounds
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+                            assert page.url.endswith("#ocean-titan")
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                            page.emulate_media(reduced_motion="no-preference")
+                            page.wait_for_function("!document.querySelector('.solar-motion').disabled")
+                            toggle=page.locator(".solar-motion")
+                            if toggle.get_attribute("aria-pressed")=="true":toggle.click()
+                            assert toggle.get_attribute("aria-pressed")=="false"
+                            page.wait_for_function("""()=>{
+                                const e=document.querySelector('.ocean-exhibit-paint');
+                                return document.body.dataset.solarMotion==='running' && getComputedStyle(e,'::before').animationPlayState==='running';
+                            }""")
+                            # Rendering can briefly lag media emulation on a busy
+                            # desktop. Wait for a genuinely changed computed frame,
+                            # rather than assuming a fixed subsecond delay suffices.
+                            initial=paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity]")
+                            page.wait_for_function("""initial=>{
+                                const e=document.querySelector('.ocean-exhibit-paint'), s=getComputedStyle(e,'::before');
+                                return s.transform!==initial[0] || s.opacity!==initial[1];
+                            }""",arg=initial,timeout=6000)
+                            toggle.click()
+                            # CSS animation pause commits asynchronously. The rendered
+                            # sample must be taken only after both real animations have
+                            # acknowledged their paused state, not on a guessed timer.
+                            page.wait_for_function("""()=>{
+                                const e=document.querySelector('.ocean-exhibit-paint');
+                                return document.body.dataset.solarMotion==='paused'
+                                    && getComputedStyle(e,'::before').animationPlayState==='paused'
+                                    && getComputedStyle(e,'::after').animationPlayState==='paused';
+                            }""")
+                            page.evaluate("""async()=>{
+                                const effects=document.getAnimations().filter(a=>['ocean-reflected-light','ocean-ice-glint'].includes(a.animationName));
+                                await Promise.all(effects.map(a=>a.ready));
+                                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                            }""")
+                            page.wait_for_function("""()=>document.getAnimations().filter(a=>['ocean-reflected-light','ocean-ice-glint'].includes(a.animationName)).every(a=>a.playState==='paused'&&!a.pending)""")
+                            frozen=paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity,getComputedStyle(e,'::after').opacity]")
+                            page.wait_for_timeout(350)
+                            assert toggle.get_attribute("aria-pressed")=="true" and paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity,getComputedStyle(e,'::after').opacity]")==frozen
+                            toggle.click()
+                            page.emulate_media(reduced_motion="reduce")
+                            page.wait_for_function("document.querySelector('.solar-motion').disabled")
+                            assert paint.evaluate("e=>getComputedStyle(e,'::before').animationName==='none'")
+                        print(f"Ocean exhibition {lang} {width}: exact {mode} art, fixed decoration, native title, 4 evidence anchors, original columns and reduced-motion",flush=True)
                         if width in (390,820,1440):
                             page.locator("#ocean-europa").scroll_into_view_if_needed()
                             page.screenshot(path=str(OUT/f"world-ocean-columns-{lang}-{width}.png"),animations="disabled")
