@@ -1,7 +1,7 @@
 """Verify the original eight planet profiles and both observational experiments."""
 from pathlib import Path
 from urllib.parse import urlparse
-import mimetypes, re, html, math, os
+import mimetypes, re, html, math, os, json
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/planet-views"); OUT.mkdir(exist_ok=True)
@@ -10,6 +10,7 @@ PLANETS=("mercury","venus","earth","mars","jupiter","saturn","uranus","neptune")
 PAGES={"directory":"",**{name:name+"/" for name in PLANETS},"compare":"compare/","energy":"energy-balance/","seasons":"seasons/"}
 PHOTO=("directory","earth","saturn","compare","energy","seasons")
 EXPECTED=(4879,12104,12742,6779,139820,116460,50724,49244)
+OBSERVED=json.loads((ROOT/"universe-src/observed-plates.json").read_text())["planets"]
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("universe.light-year.space","light-year.space","www.light-year.space"):return r.abort()
@@ -47,6 +48,12 @@ def run():
                         page.screenshot(path=str(OUT/f"planet-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="directory":
                         assert page.locator("#planets-grid article").evaluate_all("es=>es.map(e=>e.id)")==list(PLANETS)
+                        thumbs=page.locator("#planets-grid .observed-thumb img")
+                        assert thumbs.count()==8
+                        for key,thumb in zip(PLANETS,thumbs.all()):
+                            thumb.scroll_into_view_if_needed();thumb.evaluate("i=>i.decode()")
+                            assert thumb.evaluate("i=>[i.naturalWidth,i.naturalHeight]")==[OBSERVED[key]["small"]["width"],OBSERVED[key]["small"]["height"]]
+                        page.evaluate("window.scrollTo(0,0)")
                         for group,number in (("rock",4),("gas",2),("ice",2),("all",8)):
                             page.locator(f'.planet-filter[data-filter="{group}"]').click()
                             assert page.locator("#planets-grid article:not([hidden])").count()==number
@@ -76,8 +83,22 @@ def run():
                         assert not page.locator(".deep-profile").evaluate("e=>e.open")
                         page.locator(".deep-profile summary").click()
                         assert page.locator(".deep-profile").evaluate("e=>e.open")
-                        box=page.locator(".planet-heading .orb").bounding_box()
-                        assert abs(box["width"]-box["height"])<1
+                        # Photographic archive frames preserve the complete original
+                        # field (including Saturn's rings), not a forced square orb.
+                        plate=page.locator(".planet-heading .observed-plate")
+                        img=plate.locator("img")
+                        img.evaluate("(i)=>i.decode()")
+                        assert plate.get_attribute("data-world")==name
+                        rec=OBSERVED[name]
+                        assert img.evaluate("(i)=>[i.naturalWidth,i.naturalHeight]")==[rec["large"]["width"],rec["large"]["height"]]
+                        assert plate.locator(".plate-source").get_attribute("href")==rec["source"]
+                        assert rec["credit"] in plate.locator(".plate-credit").inner_text()
+                        assert img.evaluate("""i=>{
+                            const a=i.getBoundingClientRect(),b=i.closest('.plate-window').getBoundingClientRect(),
+                            c=i.closest('figure').querySelector('figcaption').getBoundingClientRect();
+                            return a.width<=b.width+1 && a.height<=b.height+1 &&
+                                c.top>=b.bottom && getComputedStyle(i).objectFit==='contain';
+                        }"""),(name,lang,width)
                         assert page.locator(".atlas-related a").count()>=2
                     elif name=="compare":
                         assert page.locator("#comparison tbody tr").count()==8
