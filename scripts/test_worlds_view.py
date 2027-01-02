@@ -136,11 +136,24 @@ def run():
                                 return s.transform!==initial[0] || s.opacity!==initial[1];
                             }""",arg=initial,timeout=6000)
                             toggle.click()
-                            page.wait_for_timeout(100)
-                            frozen=paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity]")
+                            # CSS animation pause commits asynchronously. The rendered
+                            # sample must be taken only after both real animations have
+                            # acknowledged their paused state, not on a guessed timer.
+                            page.wait_for_function("""()=>{
+                                const e=document.querySelector('.ocean-exhibit-paint');
+                                return document.body.dataset.solarMotion==='paused'
+                                    && getComputedStyle(e,'::before').animationPlayState==='paused'
+                                    && getComputedStyle(e,'::after').animationPlayState==='paused';
+                            }""")
+                            page.evaluate("""async()=>{
+                                const effects=document.getAnimations().filter(a=>['ocean-reflected-light','ocean-ice-glint'].includes(a.animationName));
+                                await Promise.all(effects.map(a=>a.ready));
+                                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                            }""")
+                            page.wait_for_function("""()=>document.getAnimations().filter(a=>['ocean-reflected-light','ocean-ice-glint'].includes(a.animationName)).every(a=>a.playState==='paused'&&!a.pending)""")
+                            frozen=paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity,getComputedStyle(e,'::after').opacity]")
                             page.wait_for_timeout(350)
-                            assert toggle.get_attribute("aria-pressed")=="true" and paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity]")==frozen
-                            assert paint.evaluate("e=>getComputedStyle(e,'::after').animationPlayState==='paused'")
+                            assert toggle.get_attribute("aria-pressed")=="true" and paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity,getComputedStyle(e,'::after').opacity]")==frozen
                             toggle.click()
                             page.emulate_media(reduced_motion="reduce")
                             page.wait_for_function("document.querySelector('.solar-motion').disabled")
