@@ -3,6 +3,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import base64,mimetypes,zipfile
 from playwright.sync_api import sync_playwright
+from test_design import serve
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/python-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
@@ -140,8 +141,20 @@ def run():
                                 assert "/python/market/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
                                 page.locator("#learn-bookmark-action").click()
                                 assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="false"
-                                with page.expect_download() as info:page.locator('a[download][href$="python-market-evidence.zip"]').click()
-                                assert info.value.path().read_bytes()==(ROOT/"learn/python/files/python-market-evidence.zip").read_bytes()
+                                archive=ROOT/"learn/python/files/python-market-evidence.zip"
+                                assert page.locator('a[download][href$="python-market-evidence.zip"]').get_attribute("href")=="/learn/python/files/python-market-evidence.zip"
+                                # Chromium's download request can leave Playwright's
+                                # HTTPS route-interception context (observed canceled
+                                # downloads). Verify the unchanged real page and actual
+                                # click over the repository's real HTTP test server.
+                                with serve(ROOT) as origin:
+                                    real=browser.new_page(viewport={"width":width,"height":844},locale="zh-CN" if lang=="zh-CN" else "en-US",accept_downloads=True,reduced_motion="reduce")
+                                    assert real.goto(origin+"/learn/python/market/").ok
+                                    download_link=real.locator('a[download][href$="python-market-evidence.zip"]')
+                                    assert download_link.is_visible()
+                                    with real.expect_download() as info:download_link.click()
+                                    assert info.value.path().read_bytes()==archive.read_bytes()
+                                    real.close()
                     if width==390 and name=="overview":
                         with page.expect_download() as info:
                             page.locator('a[download][href$="python-practice.zip"]').click()
@@ -197,5 +210,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("48 actual bilingual route checks; eight method disclosures, actual outcomes, code copy, original 9-member practice pack, language/navigation, local bookmarks, unified mast and fixed visible motion verified.")
+    print("60 actual bilingual route checks; eleven method disclosures, actual outcomes, code copy, original nine-member practice pack and new real-data archive actual download, language/navigation, local bookmarks, unified mast and fixed visible motion verified.")
 if __name__=="__main__":run()
