@@ -9,8 +9,8 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/sql-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","basics":"basics/","joins":"joins/","analysis":"analysis/","quarterly":"quarterly/"}
-COUNTS={"basics":5,"joins":5,"analysis":6,"quarterly":6}
+PAGES={"overview":"","basics":"basics/","joins":"joins/","analysis":"analysis/","quarterly":"quarterly/","market":"market/"}
+COUNTS={"basics":5,"joins":5,"analysis":6,"quarterly":6,"market":5}
 def serve_fixture(r,path):
     if path in ("/","/zh/"):path="/learn"+path
     elif path.startswith(("/sql/","/career-roadmap/")):path="/learn"+path
@@ -23,7 +23,7 @@ def route(r):
     if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
     return serve_fixture(r,url.path)
 
-DOWNLOAD_NAMES=("rollout.sql","run_sql.py","answers.sql","quarterly.sql","quarterly-answers.sql","quarterly-brief.md")
+DOWNLOAD_NAMES=("rollout.sql","run_sql.py","answers.sql","quarterly.sql","quarterly-answers.sql","quarterly-brief.md","market.sql","market-answers.sql")
 # Chromium's native <a download> requests bypass context.route(). Do not let a
 # pre-merge check fetch unchanged or stale production files. Serve the exact
 # same generated pages and their real download paths from a candidate-only
@@ -33,6 +33,7 @@ DOWNLOAD_HTTP={
     "/sql/":"learn/sql/index.html",
     "/sql/analysis/":"learn/sql/analysis/index.html",
     "/sql/quarterly/":"learn/sql/quarterly/index.html",
+    "/sql/market/":"learn/sql/market/index.html",
     **{prefix+name:"learn/sql/files/"+name for prefix in ("/learn/sql/files/","/sql/files/") for name in DOWNLOAD_NAMES},
 }
 
@@ -95,7 +96,7 @@ def verify_downloads(page,download_page,origin,requests,lang,names):
 def run():
     subprocess.run([sys.executable,str(ROOT/"scripts/test_sql_runner.py")],check=True)
     pages=list((ROOT/"learn/sql").rglob("index.html"))
-    assert len(pages)==5
+    assert len(pages)==6
     assert all('/learn/sql/course.css' in f.read_text() for f in pages)
     with candidate_download_server() as (download_origin,download_requests),sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv("CHROME_PATH","/usr/bin/google-chrome"),args=["--no-sandbox"])
@@ -115,7 +116,7 @@ def run():
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
                     assert page.locator("#library-nav a").count()==3
-                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/sql/","/learn/sql/basics/","/learn/sql/joins/","/learn/sql/analysis/","/learn/sql/quarterly/"]
+                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/sql/","/learn/sql/basics/","/learn/sql/joins/","/learn/sql/analysis/","/learn/sql/quarterly/","/learn/sql/market/"]
                     assert page.locator("body").get_attribute("data-learn-sky")=="course"
                     sky=page.locator(".library-sky")
                     assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
@@ -146,10 +147,11 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"sql-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":
-                        assert page.locator(".route-card").count()==4
+                        assert page.locator(".route-card").count()==5
                         assert page.locator('.route-card a[href="/learn/sql/quarterly/"]').count()==1
+                        assert page.locator('.route-card a[href="/learn/sql/market/"]').count()==1
                         assert page.locator(".sql-schema>div").count()==6
-                        assert page.locator(".sql-facts strong").all_text_contents()==["6 + 1","16 + 6","4"]
+                        assert page.locator(".sql-facts strong").all_text_contents()==["10","16 + 11","5"]
                     else:
                         assert page.locator(".query-sheet").count()==COUNTS[name]
                         for detail in page.locator(".query-sheet details").all():
@@ -216,8 +218,15 @@ def run():
                             assert not page.locator("#quarter-gap pre").is_visible()
                             page.locator("#quarter-gap details summary").click()
                             assert page.locator("#quarter-gap tbody tr").nth(1).inner_text().split()[-1]=="NULL"
-                    if width==390 and name in ("overview","analysis","quarterly"):
-                        names=("rollout.sql","run_sql.py") if name=="overview" else ("answers.sql",) if name=="analysis" else ("quarterly.sql","run_sql.py","quarterly-answers.sql","quarterly-brief.md")
+                        elif name=="market":
+                            assert page.locator("#market-grain tbody tr").inner_text().split()==["720","713","7"]
+                            assert page.locator("#market-missing tbody tr").count()==7
+                            assert page.locator("#market-common tbody tr").first.inner_text().split()==["MYS","2024","30659850"]
+                            assert page.locator("#market-growth tbody tr").first.inner_text().split()==["VNM","9.97"]
+                            assert page.locator("#market-negative tbody tr").inner_text().split()==["THA","2020","-0.86"]
+                            assert page.locator('a[href="https://career.light-year.space/cases/market-entry-project/market-data.csv"]').count()==1
+                    if width==390 and name in ("overview","analysis","quarterly","market"):
+                        names=("rollout.sql","run_sql.py") if name=="overview" else ("answers.sql",) if name=="analysis" else ("quarterly.sql","run_sql.py","quarterly-answers.sql","quarterly-brief.md") if name=="quarterly" else ("market.sql","run_sql.py","market-answers.sql")
                         verify_downloads(page,download_page,download_origin,download_requests,lang,names)
                 page.goto(HOST+"/sql/")
                 page.locator("#language").click()
@@ -260,9 +269,21 @@ def run():
                     assert page.locator("#saved-routes a").get_attribute("href")=="/sql/quarterly/"
                     page.locator("#saved-routes button").click()
                     assert page.locator("#saved-routes li").count()==0
+                    page.locator("#open-sql").click()
+                    page.locator('.route-card a[href="/learn/sql/market/"]').click()
+                    page.wait_for_url("**/sql/market/")
+                    page.locator("#learn-bookmark-action").click()
+                    assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")==["/sql/market/"]
+                    page.reload()
+                    assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="true"
+                    page.locator("#learn-bookmark-return").click()
+                    page.wait_for_url("**/#bookmarks")
+                    assert page.locator("#saved-routes a").get_attribute("href")=="/sql/market/"
+                    page.locator("#saved-routes button").click()
+                    assert page.locator("#saved-routes li").count()==0
                 assert not errors,errors
                 if download_ctx:download_ctx.close()
                 ctx.close()
         browser.close()
-    print("60 actual bilingual page checks; all original 16 plus six actual-quarter result disclosures, copy feedback, original and new byte-identical downloads, original SQLite read-only runner, library mast, fixed visible motion, local bookmarks and bilingual navigation verified.")
+    print("72 actual bilingual page checks; all original 16 plus six actual-quarter and five market result disclosures, copy feedback, original and new byte-identical downloads, original SQLite read-only runner, library mast, fixed visible motion, local bookmarks and bilingual navigation verified.")
 if __name__=="__main__":run()

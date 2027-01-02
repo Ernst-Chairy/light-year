@@ -3,13 +3,13 @@ from pathlib import Path
 import sqlite3
 import sys
 
-DATASETS = {"rollout": "rollout.sql", "quarterly": "quarterly.sql"}
+DATASETS = {"rollout": "rollout.sql", "quarterly": "quarterly.sql", "market": "market.sql"}
 
 def connect(dataset="rollout"):
     if sqlite3.sqlite_version_info < (3, 25, 0):
         raise RuntimeError("SQLite 3.25+ is needed for window functions.")
     if dataset not in DATASETS:
-        raise ValueError("Choose rollout or quarterly.")
+        raise ValueError("Choose rollout, quarterly or market.")
     db = sqlite3.connect(":memory:")
     db.executescript(Path(__file__).with_name(DATASETS[dataset]).read_text(encoding="utf-8"))
     db.execute("PRAGMA query_only = ON")
@@ -48,12 +48,13 @@ def show(db, query):
 def main():
     args = sys.argv[1:]
     if len(args) > 1 or (args and args[0] not in DATASETS):
-        print("Usage: python run_sql.py [rollout|quarterly]", file=sys.stderr)
+        print("Usage: python run_sql.py [rollout|quarterly|market]", file=sys.stderr)
         return 2
     dataset = args[0] if args else "rollout"
     db = connect(dataset)
     print("Light-Year SQL practice (local, synthetic data, read-only)." if dataset == "rollout" else
-          "Light-Year SQL practice (local, public reported quarterly data, read-only).")
+          "Light-Year SQL practice (local, public reported quarterly data, read-only)." if dataset == "quarterly" else
+          "Light-Year SQL practice (local, public WDI market data, read-only).")
     print("Paste one SELECT or WITH statement; end with ;. Type quit to exit.")
     buf = []
     try:

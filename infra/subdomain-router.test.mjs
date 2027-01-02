@@ -250,12 +250,12 @@ for(const path of ["/project-management/course.css","/project-management/course.
 for(const path of ["/project-management/files/private.csv","/project-management/files/pm-evidence-reference.xlsx.bak","/project-management/evidence/private.xlsx","/pm-src/tasks.csv","/project-management/unknown/","/learn/project-management/private.json","/project-management/files/"])assert.equal(originPath("learn",path),null);
 console.log("Project delivery rooms, assets, exact aliases and denied private paths passed.");
 
-for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/","/sql/quarterly/"]){
+for(const route of ["/sql/","/sql/basics/","/sql/joins/","/sql/analysis/","/sql/quarterly/","/sql/market/"]){
  assert.equal(originPath("learn",route),"/learn"+route);
  assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
  assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
 }
-for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py","/sql/files/quarterly.sql","/sql/files/quarterly-answers.sql","/sql/files/quarterly-brief.md"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","/sql/files/answers.sql","/sql/files/run_sql.py","/sql/files/quarterly.sql","/sql/files/quarterly-answers.sql","/sql/files/quarterly-brief.md","/sql/files/market.sql","/sql/files/market-answers.sql"])assert.equal(originPath("learn",path),"/learn"+path);
 for(const path of ["/sql/files/private.sql","/sql-src/queries.py","/sql-src/quarterly.py","/sql/unknown/","/learn/sql/private.csv","/sql/files/","/sql/quarterly/private.csv","/sql/files/quarterly.sql.bak","/sql/files/quarterly-brief.md/private"])assert.equal(originPath("learn",path),null);
 console.log("SQL course, local practice downloads, exact aliases and denied private paths passed.");
 
@@ -1005,7 +1005,7 @@ console.log("Japanese directions exact assets: actual GET/HEAD, versioned bytes,
 
 
 // Public quarterly financial lesson downloads, never source internals/private paths.
-const quarterDownloads=new Map(["quarterly.sql","quarterly-answers.sql","quarterly-brief.md"].map(name=>{
+const quarterDownloads=new Map(["quarterly.sql","quarterly-answers.sql","quarterly-brief.md","market.sql","market-answers.sql"].map(name=>{
   const path="/learn/sql/files/"+name;
   return [path,readFileSync(new URL(".."+path,import.meta.url))];
 }));
@@ -1033,10 +1033,10 @@ try{
       }
     }
   }
-  for(const path of ["/sql-src/quarterly.py","/sql/files/quarterly.sql.bak","/sql/files/quarterly-brief.md/private","/sql/quarterly/private.csv"]){
+  for(const path of ["/sql-src/quarterly.py","/sql/files/quarterly.sql.bak","/sql/files/quarterly-brief.md/private","/sql/quarterly/private.csv","/sql-src/market.py","/sql/files/market.sql.bak","/sql/market/private.csv"]){
     assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404,path);
   }
-  assert.equal(quarterDownloadFetches,12);
+  assert.equal(quarterDownloadFetches,20);
 }finally{globalThis.fetch=oldQuarterDownloadFetch;}
 console.log("SQL quarterly exact public downloads, GET/HEAD, aliases, worker scope and private-path denials passed.");
 
@@ -1208,3 +1208,24 @@ try{
  assert.equal(interviewRequests,2);
 }finally{globalThis.fetch=interviewFetch;}
 console.log("English interview HEAD, public aliases and private-source denials passed.");
+
+// New SQL market room follows the same public HEAD contract; source internals stay private.
+const sqlMarketPath="/learn/sql/market/";
+const sqlMarketBytes=readFileSync(new URL(".."+sqlMarketPath+"index.html",import.meta.url));
+assert.ok(sqlMarketBytes.includes('id="market-common"'));
+const sqlMarketFetch=globalThis.fetch;let marketHeadRequests=0;
+globalThis.fetch=async(target,options)=>{
+ const u=new URL(target);assert.equal(u.origin,"https://www.light-year.space");assert.equal(u.pathname,sqlMarketPath);
+ assert.equal(options.method,"HEAD");marketHeadRequests++;return new Response(null,{status:200,headers:{"content-type":"text/html; charset=utf-8","content-length":String(sqlMarketBytes.length)}});
+};
+try{
+ for(const alias of [sqlMarketPath,sqlMarketPath.slice("/learn".length)]){
+  const r=await router.fetch(new Request("https://learn.light-year.space"+alias,{method:"HEAD"}));
+  assert.equal(r.status,200);assert.equal(r.headers.get("content-type"),"text/html; charset=utf-8");
+  assert.equal(r.headers.get("content-length"),String(sqlMarketBytes.length));assert.equal((await r.arrayBuffer()).byteLength,0);
+  for(const host of ["journal","explore","universe","career","epoch","projects"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404);
+ }
+ for(const path of ["/sql/market/private.json","/sql/market/unknown/","/sql-src/market.py"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(marketHeadRequests,2);
+}finally{globalThis.fetch=sqlMarketFetch;}
+console.log("SQL market public HEAD aliases and private-source denials passed.");
