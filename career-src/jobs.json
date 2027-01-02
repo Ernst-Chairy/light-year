@@ -4880,5 +4880,60 @@
       "Working English",
       "International business"
     ]
+  },
+  {
+    "id": "iwhalecloud-boss-product-manager-trainee-j18136-2027",
+    "company": [
+      "浩鲸科技",
+      "iWhaleCloud"
+    ],
+    "title": [
+      "产品经理管培生—长沙（J18136，2027届）",
+      "Product manager trainee — Changsha (J18136, 2027 graduates)"
+    ],
+    "category": "international",
+    "status": "open",
+    "checked": "2027-01-02T14:45:36+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "单岗截止日期未公布；毕业时间窗口不等于投递截止日",
+      "No individual closing date published; the graduation window is not an application deadline"
+    ],
+    "location": [
+      "长沙全职；接受短期适度海外差旅，未承诺长期驻外",
+      "Changsha, full-time; short overseas business trips expected, no long-term overseas posting promised"
+    ],
+    "degree": [
+      "2027届统招本科及以上；专业不限，经管、产品、互联网、计算机相关专业优先；2026.09.01–2027.07.31毕业（内地以毕业证为准）",
+      "2027 graduates with a bachelor's degree or higher, any major; business/economics, product, Internet or computing fields preferred. Mainland graduation certificate dated 1 Sep 2026 through 31 Jul 2027"
+    ],
+    "work": [
+      "参与BOSS产品／业务线用户需求和竞品调研，梳理产品痛点，协助设计PRD和原型；协调研发、测试与上线全流程交付；分析上线数据并迭代，配合售前、宣传及用户增长、留存和转化工作。",
+      "Research user and competitor needs for the BOSS product/business line and identify priorities; assist with product requirements and prototypes; coordinate engineering, testing and launch; review post-launch data and improve the product; support presales, promotion, user growth, retention and conversion."
+    ],
+    "requirements": [
+      "英语六级及以上并能独立用英语与客户交流，熟练使用AI、原型设计与Office工具；具备产品思维、需求拆解和跨部门项目协作能力。产品实习、独立PRD或原型、校园项目和互联网赛事经历优先。",
+      "CET-6 or above and ability to communicate independently with customers in English; proficiency with AI, prototyping and Office tools; product thinking, requirements analysis and cross-functional project coordination. Product internships, independent PRDs or prototypes, campus projects or Internet-sector competitions are preferred."
+    ],
+    "caveat": [
+      "该岗为境内国际项目备选，非常驻海外或国内培养后必然派驻；具体国家、差旅频率、轮岗／培养周期、单岗薪资及考核未披露。英语证书不等于独立工作能力，需核实项目交付与商业化指标的实际占比。与南京J18086为不同职位；企业校招每人仅能选择2个志愿，成功投递后不可修改。官网有投递控件不保证受理或录用。",
+      "A domestic international-project backup rather than a guaranteed expatriate or training-to-overseas role. Country, travel frequency, rotation/training length, role-specific compensation and performance targets are unspecified. A language certificate alone does not establish independent working fluency; clarify the balance of product delivery and commercial metrics. Separate from Nanjing J18086; the employer permits two applications and does not allow changes after successful submission. An Apply control does not guarantee acceptance or hiring."
+    ],
+    "url": "https://iwhalecloud1.zhiye.com/campus/detail?jobAdId=6407e5d6-4813-44d0-a11a-e4eba63bff13",
+    "evidence": "https://career.cup.edu.cn/news/view/aid/96654/tag/xwzp",
+    "evidence_note": [
+      "1月2日实际打开企业官网独立职位，见长沙全职、2027届、完整任职要求和“立即投递”，发布时间为2026年8月31日；中国石油大学（北京）12月14日刊载的雇主招聘公告确认毕业区间与两志愿限制。未登录或提交申请。",
+      "On 2 January the employer's live detail showed a full-time Changsha role for 2027 graduates, complete requirements, a visible Apply control and the posting date of 31 Aug 2026. The employer's 14 December campaign notice on China University of Petroleum (Beijing)'s careers site verifies the graduation window and two-choice restriction. No login or application submitted."
+    ],
+    "skills": [
+      "English",
+      "Market research",
+      "Product requirements",
+      "Prototyping",
+      "Project coordination",
+      "Data analysis",
+      "AI tools",
+      "Office"
+    ]
   }
 ]
