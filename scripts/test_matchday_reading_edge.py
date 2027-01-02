@@ -7,6 +7,7 @@ cropped-out row, overlay, panel shift or artwork repaint is accepted.
 """
 import os
 from hashlib import sha256
+from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from test_portal import serve
@@ -156,7 +157,7 @@ def run():
             lang="zh" if edition else "en"
             for width,height in VIEWPORTS:
                 page=browser.new_page(viewport={"width":width,"height":height},locale="zh-CN" if edition else "en-US",reduced_motion="reduce")
-                page.set_default_timeout(10000);page.route("**/*",serve)
+                page.clock.set_fixed_time(datetime(2027,1,2,12,tzinfo=timezone.utc));page.set_default_timeout(10000);page.route("**/*",serve)
                 errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
                 for room in ROOMS:
                     root=BASE+edition
@@ -199,6 +200,7 @@ def run():
                 print(f"Matchday {lang} {width}: six native rooms, twelve exact pixel pairs, focus and original menus passed",flush=True)
         # No clipping support: leave the original interacting page intact.
         page=browser.new_page(viewport={"width":390,"height":844},locale="en-US",reduced_motion="reduce")
+        page.clock.set_fixed_time(datetime(2027,1,2,12,tzinfo=timezone.utc))
         page.add_init_script("""const real=CSS.supports.bind(CSS);
           CSS.supports=(...args)=>args[0]==='clip-path'?false:real(...args)""")
         page.route("**/*",serve);page.goto(BASE+"calendar/")

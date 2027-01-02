@@ -739,6 +739,20 @@ def check_matchday(browser):
                         assert page.locator('#archiveClub').input_value()==club
                         assert page.locator('#archiveEvidence').input_value()=='metric:shots'
                         assert page.locator('#archiveResults [data-match]').count()==expected_record['shots']
+            # The Jan 1 UTC fixture is a verified result, not an old scheduled
+            # placeholder. The calendar starts at the actual local date.
+            from datetime import datetime, timezone
+            page.clock.set_fixed_time(datetime(2027,1,2,12,tzinfo=timezone.utc))
+            page.goto(root+'calendar/',wait_until='domcontentloaded')
+            assert page.locator('button.day[data-day="2027-01-02"]').get_attribute('aria-current')=='true'
+            page.locator('button.day[data-day="2027-01-01"]').click()
+            result=page.locator('#calendarResults [data-match="premier-league-leeds-united-everton"]')
+            assert result.locator('.score').inner_text()=='3 – 1'
+            assert ('已完赛' if lang else 'Finished') in result.inner_text()
+            result.click()
+            page.wait_for_url('**/archive/?match=premier-league-leeds-united-everton*')
+            assert page.locator('#matchDetail .fixture-title .score').inner_text()=='3 – 1'
+            assert page.locator('#matchDetail a[href="https://www.premierleague.com/en/news/4815157/report"]').count()>=1
             # Published zero is not missing; the official fixture has two actual
             # XIs. Remove one side only in this isolated browser to test defensive
             # rendering of legitimately incomplete records, not a published claim.
