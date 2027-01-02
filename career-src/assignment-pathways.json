@@ -478,6 +478,11 @@
       "pathway": "international-domestic",
       "evidence_sha256": "f62e90b82a87ddf20247e7d77fe6a885de3345ad4a1c480f3ebe66fcabce2bff",
       "decision_zh": "广州正式校招，实际非欧订单与跨境交付经营分析；要求接受出差但未明示境外出差，未承诺外派或境外定岗，按境内国际业务分类。"
+    },
+    "goodwe-international-management-trainee-2027": {
+      "pathway": "long-term",
+      "evidence_sha256": "316ec5bc162d2af11a89ba72061a20a16e731c60aa68ede0a32d44f215aeb6c1",
+      "decision_zh": "官网地点栏苏州，但独立职责明确要求常驻东南亚（泰国、印尼、菲律宾等）；实际轮岗时间、地点和国别须核，不因长期驻外要求而承诺录用。"
     }
   }
 }
