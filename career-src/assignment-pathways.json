@@ -473,6 +473,11 @@
       "pathway": "domestic",
       "evidence_sha256": "54d8ad4f152d93aaefd4e42972ec6cd22449a540b1cae545289e3b3ee63212f4",
       "decision_zh": "长沙全职校招，经营分析或制度管理方向由业务需要与个人意愿共同决定，未披露海外地点、国际业务职责、海外差旅或派驻承诺；导师培养不等于外派。"
+    },
+    "xpeng-overseas-accessories-operations-trainee-2027": {
+      "pathway": "international-domestic",
+      "evidence_sha256": "f62e90b82a87ddf20247e7d77fe6a885de3345ad4a1c480f3ebe66fcabce2bff",
+      "decision_zh": "广州正式校招，实际非欧订单与跨境交付经营分析；要求接受出差但未明示境外出差，未承诺外派或境外定岗，按境内国际业务分类。"
     }
   }
 }
