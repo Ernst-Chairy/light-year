@@ -880,6 +880,37 @@ def check_matchday(browser):
             else:
                 assert page.locator('[data-goalless="verified"]').count()==0
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),jid
+        # Four further official PL Stats and Lineups tabs: do not infer player
+        # positioning just because the team-level formations are published.
+        pl_formations=[
+            ('premier-league-hull-city-manchester-united','2645198/hull-city-vs-manchester-united',[8,21,4,5,1,6,28.3,71.7,3,8,0,3,10,9,2,1,0,0],('5-4-1','4-2-3-1'),2),
+            ('premier-league-everton-manchester-united','2645218/everton-vs-manchester-united',[18,14,6,3,4,3,45.1,54.9,5,5,3,1,7,11,3,3,0,0],('4-2-3-1','4-2-3-1'),4),
+            ('premier-league-fulham-manchester-united','2645239/fulham-vs-manchester-united',[12,29,6,6,3,13,42.4,57.6,5,10,1,2,9,5,3,0,0,0],('4-2-3-1','4-2-3-1'),2),
+            ('premier-league-manchester-city-fulham','2645302/manchester-city-vs-fulham',[15,5,3,4,8,6,58.3,41.7,4,0,2,2,8,11,1,3,0,0],('4-2-3-1','4-3-3'),2)]
+        for jid,source,values,formations,goals in pl_formations:
+            page.goto(root+"archive/?match="+jid,wait_until="domcontentloaded")
+            official='https://www.premierleague.com/en/match/'+source
+            for i,metric in enumerate(('shots','shots_on_target','corners','possession','shots_off_target','offsides','fouls','yellow_cards','red_cards')):
+                line=page.locator('[data-metric="'+metric+'"]')
+                suffix='%' if metric=='possession' else ''
+                assert line.locator('[data-side="home"]').inner_text()==str(values[2*i])+suffix,(jid,metric)
+                assert line.locator('[data-side="away"]').inner_text()==str(values[2*i+1])+suffix,(jid,metric)
+                assert line.locator('.field-ref').first.get_attribute("href")==official+'/stats',(jid,metric)
+            for side,form in zip(('home','away'),formations):
+                block=page.locator('.lineup-side[data-side="'+side+'"]')
+                assert block.locator('li').count()==11,(jid,side)
+                assert block.locator('.lineup-formation strong').inner_text()==form,(jid,side)
+                assert block.locator('.lineup-formation .field-ref').get_attribute('href')==official+'/lineups',(jid,side)
+            assert page.locator('.pitch').count()==0,(jid,'no implied spatial positions')
+            assert page.locator('.event-track .event').count()==goals
+            assert page.evaluate("id=>window.MATCHDAY_OVERLAY.matches[id].half_time_method",jid)=="reported"
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),jid
+            if not page.locator('#archiveIndex').evaluate('e=>e.open'):
+                page.locator('#archiveIndex summary').click()
+            assert page.locator('#archiveEvidence').is_visible()
+            page.locator('#archiveEvidence').select_option('formation')
+            assert page.locator('#archiveEvidence').input_value()=='formation'
+            assert page.locator('#archiveResults [data-match="'+jid+'"]').is_visible()
         page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
     for width,room in ((1440,''),(390,'calendar/'),(1440,'season/'),(390,'archive/'),(1440,'city/'),(390,'united/')):

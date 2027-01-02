@@ -2147,8 +2147,8 @@
         0,
         1
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.mancity.com/news/mens/manchester-city-v-fulham-premier-league-21-nov-match-report-63930859",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
       "report": "https://www.mancity.com/news/mens/manchester-city-v-fulham-premier-league-21-nov-match-report-63930859",
       "lineups": {
         "home": [
@@ -2180,18 +2180,60 @@
       },
       "lineups_source": "https://www.mancity.com/news/mens/manchester-city-v-fulham-premier-league-21-nov-match-report-63930859",
       "formation": {
-        "home": null,
-        "away": null
+        "home": "4-2-3-1",
+        "away": "4-3-3"
       },
-      "formation_source": null,
+      "formation_source": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/lineups",
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          15,
+          5
+        ],
+        "shots_on_target": [
+          3,
+          4
+        ],
+        "corners": [
+          8,
+          6
+        ],
+        "possession": [
+          58.3,
+          41.7
+        ],
+        "shots_off_target": [
+          4,
+          0
+        ],
+        "offsides": [
+          2,
+          2
+        ],
+        "fouls": [
+          8,
+          11
+        ],
+        "yellow_cards": [
+          1,
+          3
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "corners": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "possession": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats"
+      },
       "events": [
         {
           "minute": 16,
@@ -2207,9 +2249,11 @@
         }
       ],
       "events_source": "https://www.mancity.com/news/mens/manchester-city-v-fulham-premier-league-21-nov-match-report-63930859",
-      "stats_note": "The club report confirms both XIs and both goals. Half-time is derived from the goal minutes. Paired technical statistics were not verified.",
-      "stats_note_zh": "官方战报确认双方首发和两粒进球，半场比分由进球时间推导。未核实双方技术统计，保留缺失。",
-      "other_sources": []
+      "stats_note": "The official competition match centre independently confirms the final and half-time scores; its nine paired full-time technical observations and both listed starting formations are displayed. The original club starting XI lists agree with the league player names and are retained in their original order; no individual positions or other event minutes are inferred.",
+      "stats_note_zh": "英超官方比赛中心独立核实全场与半场比分、九组双方全场技术指标与双方首发阵型。联赛公布球员与原俱乐部首发名单一致，保留原顺序；不推断球员实际站位及其他事件分钟。",
+      "other_sources": [
+        "https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/lineups"
+      ]
     },
     "premier-league-nottingham-forest-manchester-city": {
       "date": "2026-11-07",
@@ -4809,18 +4853,60 @@
       },
       "lineups_source": "https://www.manutd.com/en/matches/mens-team/fulham-fc-v-manchester-united-premier-league-20260920",
       "formation": {
-        "home": null,
-        "away": null
+        "home": "4-2-3-1",
+        "away": "4-2-3-1"
       },
-      "formation_source": null,
+      "formation_source": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/lineups",
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          12,
+          29
+        ],
+        "shots_on_target": [
+          6,
+          6
+        ],
+        "corners": [
+          3,
+          13
+        ],
+        "possession": [
+          42.4,
+          57.6
+        ],
+        "shots_off_target": [
+          5,
+          10
+        ],
+        "offsides": [
+          1,
+          2
+        ],
+        "fouls": [
+          9,
+          5
+        ],
+        "yellow_cards": [
+          3,
+          0
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "corners": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "possession": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats"
+      },
       "events": [
         {
           "minute": 63,
@@ -4836,9 +4922,11 @@
         }
       ],
       "events_source": "https://www.manutd.com/en/matches/mens-team/fulham-fc-v-manchester-united-premier-league-20260920",
-      "stats_note": "The own goal belongs to benefiting Fulham. The report’s 26 attempts concern the first half combined, not each team’s full-time total. All full-time technical figures remain unknown. Half-time independently reported by the league.",
-      "stats_note_zh": "乌龙球记入受益方富勒姆。报道所称26次射门为上半场合计，非双方全场独立统计，故四项全场技术指标留空。半场为联赛官方报告值。",
-      "other_sources": []
+      "stats_note": "The official competition match centre independently confirms the final and half-time scores; its nine paired full-time technical observations and both listed starting formations are displayed. The original club starting XI lists agree with the league player names and are retained in their original order; no individual positions or other event minutes are inferred. The club report’s 26 attempts refer to the combined first half, not full-time team totals. The own goal remains credited to benefiting Fulham.",
+      "stats_note_zh": "英超官方比赛中心独立核实全场与半场比分、九组双方全场技术指标与双方首发阵型。联赛公布球员与原俱乐部首发名单一致，保留原顺序；不推断球员实际站位及其他事件分钟。俱乐部所述26次射门是上半场合计，非全场双方射门；乌龙球仍记入受益方富勒姆。",
+      "other_sources": [
+        "https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/lineups"
+      ]
     },
     "efl-cup-manchester-united-brighton-hove-albion": {
       "date": "2026-09-16",
@@ -5060,8 +5148,8 @@
         0,
         0
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.manutd.com/en/matches/mens-team/everton-fc-v-manchester-united-premier-league-20260906",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
       "report": "https://www.manutd.com/en/news/report-everton-v-united-6-sep-2026",
       "lineups": {
         "home": [
@@ -5093,18 +5181,60 @@
       },
       "lineups_source": "https://www.manutd.com/en/news/report-everton-v-united-6-sep-2026",
       "formation": {
-        "home": null,
-        "away": null
+        "home": "4-2-3-1",
+        "away": "4-2-3-1"
       },
-      "formation_source": null,
+      "formation_source": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/lineups",
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          18,
+          14
+        ],
+        "shots_on_target": [
+          6,
+          3
+        ],
+        "corners": [
+          4,
+          3
+        ],
+        "possession": [
+          45.1,
+          54.9
+        ],
+        "shots_off_target": [
+          5,
+          5
+        ],
+        "offsides": [
+          3,
+          1
+        ],
+        "fouls": [
+          7,
+          11
+        ],
+        "yellow_cards": [
+          3,
+          3
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "corners": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "possession": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats"
+      },
       "events": [
         {
           "minute": 46,
@@ -5132,9 +5262,11 @@
         }
       ],
       "events_source": "https://www.manutd.com/en/matches/mens-team/everton-fc-v-manchester-united-premier-league-20260906",
-      "stats_note": "Starting XIs and goal events verified. Full-time technical figures were not independently confirmed; all four metrics remain unknown. Half-time derived from goals.",
-      "stats_note_zh": "双方首发和进球时间已核。未独立核实全场技术统计，四项指标均为未知。半场据进球时间计算。",
-      "other_sources": []
+      "stats_note": "The official competition match centre independently confirms the final and half-time scores; its nine paired full-time technical observations and both listed starting formations are displayed. The original club starting XI lists agree with the league player names and are retained in their original order; no individual positions or other event minutes are inferred.",
+      "stats_note_zh": "英超官方比赛中心独立核实全场与半场比分、九组双方全场技术指标与双方首发阵型。联赛公布球员与原俱乐部首发名单一致，保留原顺序；不推断球员实际站位及其他事件分钟。",
+      "other_sources": [
+        "https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/lineups"
+      ]
     },
     "premier-league-manchester-united-ipswich-town": {
       "date": "2026-08-30",
@@ -6028,8 +6160,8 @@
         2,
         0
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
       "report": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
       "lineups": {
         "home": [
@@ -6061,18 +6193,60 @@
       },
       "lineups_source": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
       "formation": {
-        "home": null,
-        "away": null
+        "home": "5-4-1",
+        "away": "4-2-3-1"
       },
-      "formation_source": null,
+      "formation_source": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/lineups",
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          8,
+          21
+        ],
+        "shots_on_target": [
+          4,
+          5
+        ],
+        "corners": [
+          1,
+          6
+        ],
+        "possession": [
+          28.3,
+          71.7
+        ],
+        "shots_off_target": [
+          3,
+          8
+        ],
+        "offsides": [
+          0,
+          3
+        ],
+        "fouls": [
+          10,
+          9
+        ],
+        "yellow_cards": [
+          2,
+          1
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "corners": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "possession": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats"
+      },
       "events": [
         {
           "minute": 17,
@@ -6088,9 +6262,11 @@
         }
       ],
       "events_source": "https://www.manutd.com/en/matches/mens-team/hull-city-v-manchester-united-premier-league-20260822",
-      "stats_note": "Starting XIs and goal events verified. Full-time technical figures were not independently confirmed; all four metrics remain unknown. Half-time derived from goals.",
-      "stats_note_zh": "双方首发和进球时间已核。未独立核实全场技术统计，四项指标均为未知。半场据进球时间计算。",
-      "other_sources": []
+      "stats_note": "The official competition match centre independently confirms the final and half-time scores; its nine paired full-time technical observations and both listed starting formations are displayed. The original club starting XI lists agree with the league player names and are retained in their original order; no individual positions or other event minutes are inferred.",
+      "stats_note_zh": "英超官方比赛中心独立核实全场与半场比分、九组双方全场技术指标与双方首发阵型。联赛公布球员与原俱乐部首发名单一致，保留原顺序；不推断球员实际站位及其他事件分钟。",
+      "other_sources": [
+        "https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/lineups"
+      ]
     },
     "premier-league-crystal-palace-manchester-city": {
       "date": "2026-08-28",
