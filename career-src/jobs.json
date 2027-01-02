@@ -4555,5 +4555,60 @@
       "International logistics",
       "Customs compliance"
     ]
+  },
+  {
+    "id": "xiaomi-international-service-channel-operations-2027",
+    "company": [
+      "小米",
+      "Xiaomi"
+    ],
+    "title": [
+      "渠道运营专员（国际服务体系）",
+      "Channel operations specialist — international service network"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2027-01-02T08:44:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "独立职位未披露截止",
+      "Individual closing date not disclosed"
+    ],
+    "location": [
+      "北京，正式校招；优秀者有机会外派海外分支机构，未承诺派驻国家、期限或培养周期。",
+      "Beijing, regular graduate recruitment; strong performers may be posted to overseas branches. Country, posting duration and training period are not guaranteed."
+    ],
+    "degree": [
+      "2027届本科及以上应届毕业生，专业不限；集团校招毕业区间2026.09.01–2027.08.31。",
+      "2027 graduates, bachelor’s or above, any major; campaign graduation window 1 September 2026–31 August 2027."
+    ],
+    "work": [
+      "海外售后渠道指标统计与改进、服务网点建设和翻新协调、物料采购需求和海外调拨、服务商评审与管理、门店与工单指标监控。",
+      "Analyse and improve overseas after-sales channel metrics, coordinate service outlet construction and refurbishment, materials demand and overseas allocation, provider reviews, and shop/work-order performance monitoring."
+    ],
+    "requirements": [
+      "通过CET-6且口语熟练；逻辑和跨团队多任务管理能力；熟悉主流AI工具并用于工作流程；愿意外派。小语种和AI应用成果优先。",
+      "Passed CET-6 with proficient spoken English; logical thinking and cross-team multitasking; ability to use mainstream AI tools in workflows; willingness to relocate abroad. Additional languages and successful AI applications preferred."
+    ],
+    "caveat": [
+      "这是国际维修服务网络的运营与项目协调岗，不是新产品GTM或纯市场开发；招聘说明优秀者可获外派机会，非定向保证，也未说明国内轮岗或培训时长。需核实实际外派机制、国家、待遇及口语工作要求；官网投递入口不保证剩余名额。",
+      "This is international service-network operations and project coordination, not product GTM or pure market development. The employer states possible overseas posting for strong performers, not a guaranteed assignment, and does not specify domestic rotations or training duration. Confirm posting mechanism, countries, compensation and spoken-English requirements; a visible Apply button does not guarantee remaining places."
+    ],
+    "url": "https://xiaomi.jobs.f.mioffice.cn/campus/position/7670885336150460718/detail",
+    "evidence": "https://hr.xiaomi.com/website/campus.html",
+    "evidence_note": [
+      "1月2日实际雇主独立岗位显示热招、北京、运营类、2027届校招正式岗位及投递按钮，职责、四项任务和五条要求完整。集团校园招聘页补充毕业区间。未投递或联系雇主。",
+      "On 2 January the employer’s vacancy displayed active recruitment, Beijing, operations, the 2027 regular graduate programme and an Apply button, with all tasks and requirements visible. The employer campus page confirms the graduation window. No application or contact."
+    ],
+    "skills": [
+      "Data analysis",
+      "Process improvement",
+      "Cross-team coordination",
+      "Project coordination",
+      "Service-channel management",
+      "Operational metrics",
+      "AI tools",
+      "Working English"
+    ]
   }
 ]
