@@ -90,3 +90,16 @@ Five already represented completed fixtures were manually checked in the officia
 | City–Leeds (2 Dec) | 2–0 / 2–0 | 11–9 | 3–1 | 5–5 | 51.1–48.9 | [2645322](https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats) |
 
 Everton's verified 0–0 has an expressly empty goal chronology, not an unavailable event record; other event minutes remain unrecorded. Arsenal half-time moves from derived to officially reported, with the original source retained. The other four original goal timelines and all original starting elevens are unchanged. Source-specific counts are presented as factual observations, not a copy of the provider database or a claim of consistent tracking. All other 55 detail objects, 632 fixtures and 41 crests are unchanged. Aggregate coverage is now 60 details, 57 double XI, 60 verified goal chronologies/half-times (one goalless), 44 at least one paired core metric, 36 shots, 39 on target, 43 corners and 42 possession. Wrexham's unverified friendly details remain unavailable.
+
+## January 2, 2027 — four further Premier League statistics and starting formations
+
+Manually reviewed the official match-specific Stats and Lineups tabs for four completed fixtures. Each has nine paired final observations and two starting formations, with the original goal chronologies and eleven-player lists unchanged (league XI membership independently agrees; list order is not an individual position). The official half-times confirm the previous values; three derived half-times now have directly reported competition sources. The Fulham–United own goal stays credited to Fulham, not the player's team.
+
+| Match (home–away) | Final / HT | Shots | On target | Corners | Possession | Formations | Stats / lineups |
+|---|---|---|---|---|---|---|---|
+| Hull–United (22 Aug) | 2–0 / 2–0 | 8–21 | 4–5 | 1–6 | 28.3–71.7 | 5-4-1 / 4-2-3-1 | [stats](https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/stats), [lineups](https://www.premierleague.com/en/match/2645198/hull-city-vs-manchester-united/lineups) |
+| Everton–United (6 Sep) | 2–2 / 0–0 | 18–14 | 6–3 | 4–3 | 45.1–54.9 | 4-2-3-1 / 4-2-3-1 | [stats](https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/stats), [lineups](https://www.premierleague.com/en/match/2645218/everton-vs-manchester-united/lineups) |
+| Fulham–United (20 Sep) | 1–1 / 0–0 | 12–29 | 6–6 | 3–13 | 42.4–57.6 | 4-2-3-1 / 4-2-3-1 | [stats](https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/stats), [lineups](https://www.premierleague.com/en/match/2645239/fulham-vs-manchester-united/lineups) |
+| City–Fulham (21 Nov) | 1–1 / 0–1 | 15–5 | 3–4 | 8–6 | 58.3–41.7 | 4-2-3-1 / 4-3-3 | [stats](https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats), [lineups](https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/lineups) |
+
+All other 56 records, 632 fixtures and 41 crests unchanged. The archive still has 60 match details and 57 double XIs; 48 with paired core metrics, 40 paired shots, 43 on target, 47 corners and 46 possession. Four additional matches have explicitly sourced formations on both sides. No xG, tracking coordinates, protected imagery, provider prose or database export copied. Missing fields outside these observed facts remain unavailable.
