@@ -159,13 +159,13 @@ assert.equal(originPath("universe","/light-time/unknown.txt"),null);
 for(const host of ["journal","explore","projects","learn","epoch","career"]) assert.equal(originPath(host,"/light-time/"),null);
 
 // Explicit pretty paths, legacy origin paths and deny examples for the atlas.
-for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/planets/seasons/", "/worlds/", "/worlds/moons/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]) {
+for (const route of ["/", "/scale/", "/planets/", "/planets/mercury/", "/planets/venus/", "/planets/earth/", "/planets/mars/", "/planets/jupiter/", "/planets/saturn/", "/planets/uranus/", "/planets/neptune/", "/planets/compare/", "/planets/energy-balance/", "/planets/seasons/", "/worlds/", "/worlds/moons/", "/worlds/moons/resonance/", "/worlds/ocean-worlds/", "/worlds/sun-weather/", "/spaceflight/", "/spaceflight/updates/", "/spaceflight/launchers/", "/spaceflight/missions/", "/spaceflight/history/", "/settlement/", "/settlement/environments/", "/settlement/water-loop/", "/sources/", "/light-time/"]) {
   assert.equal(originPath('universe',route),'/universe'+route,route);
   assert.equal(originPath('universe','/universe'+route),'/universe'+route);
   assert.equal(originPath('universe',route+'index.html'),'/universe'+route);
   assert.equal(visitorUrl('/universe'+route+'?lang=en#main','https://www.light-year.space/'),'https://universe.light-year.space'+route+'?lang=en#main');
 }
-for (const asset of ['/sun-weather.css','/sun-weather.js','/planets/seasons/seasons.css','/planets/seasons/seasons.js']) {
+for (const asset of ['/sun-weather.css','/sun-weather.js','/planets/seasons/seasons.css','/planets/seasons/seasons.js','/worlds/moons/resonance/resonance.css','/worlds/moons/resonance/resonance.js']) {
   assert.equal(originPath('universe',asset),'/universe'+asset);
   assert.equal(originPath('universe','/universe'+asset),'/universe'+asset);
   assert.equal(originPath('epoch',asset),null);
@@ -1155,3 +1155,33 @@ try{
  assert.equal(pythonMarketRequests,4);
 }finally{globalThis.fetch=pythonMarketFetch;}
 console.log("Python market evidence archive: exact GET/HEAD, aliases, MIME, bytes and private/host denials passed.");
+
+// Galilean resonance: exact new public chapter and two content-addressed assets.
+const resonanceAssets=new Map([
+ ["/universe/worlds/moons/resonance/resonance.css","text/css; charset=utf-8"],
+ ["/universe/worlds/moons/resonance/resonance.js","application/javascript; charset=utf-8"]
+].map(([path,type])=>[path,{type,query:hashedQuery(path),body:readFileSync(new URL(".."+path,import.meta.url))}]));
+const resonanceHtml=readFileSync(new URL("../universe/worlds/moons/resonance/index.html",import.meta.url),"utf8");
+for(const [path,entry] of resonanceAssets){
+ assert.ok(resonanceHtml.includes(path+entry.query));
+ assert.equal(visitorUrl(path+entry.query,"https://www.light-year.space/universe/worlds/moons/resonance/"),"https://universe.light-year.space"+path.slice("/universe".length)+entry.query);
+}
+const resonanceFetch=globalThis.fetch;let resonanceRequests=0;
+globalThis.fetch=async(target,options)=>{
+ const url=new URL(target),asset=resonanceAssets.get(url.pathname);
+ assert.equal(url.origin,"https://www.light-year.space");assert.ok(asset);assert.equal(url.search,asset.query);
+ resonanceRequests++;return new Response(options.method==="HEAD"?null:asset.body,{status:200,headers:{"content-type":asset.type}});
+};
+try{
+ for(const [path,asset] of resonanceAssets) for(const alias of [path,path.slice("/universe".length)]){
+  for(const method of ["GET","HEAD"]){
+   const res=await router.fetch(new Request("https://universe.light-year.space"+alias+asset.query,{method}));
+   assert.equal(res.status,200);assert.equal(res.headers.get("content-type"),asset.type);
+   if(method==="GET")assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);else assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ["journal","explore","projects","learn","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias+asset.query))).status,404);
+ }
+ for(const path of ["/worlds/moons/resonance/private.json","/worlds/moons/resonance/resonance.js.bak","/worlds/moons/resonance/unknown/","/universe-src/worlds-resonance.fragment"])assert.equal((await router.fetch(new Request("https://universe.light-year.space"+path))).status,404);
+ assert.equal(resonanceRequests,8);
+}finally{globalThis.fetch=resonanceFetch;}
+console.log("Galilean resonance exact assets: versioned GET/HEAD, bytes, MIME and route restrictions passed.");

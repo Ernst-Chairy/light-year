@@ -122,3 +122,17 @@ assert "https://science.nasa.gov/blogs/parker-solar-probe/2026/12/09/nasas-parke
 all_links=set(href for a in audits.values() for href in a.hrefs if href.startswith("https://") and "light-year.space" not in href)
 assert len(all_links)>=92,len(all_links)
 print(f"Solar Atlas: {len(pages)+1} independently addressable pages including light-time, {len(old_anchors)} bookmark IDs, all preserved feature counts, {len(all_links)} external references.")
+
+# Unrounded values in the NSSDCA Jovian satellite table and independent ratios.
+from decimal import Decimal
+fragment=(ROOT/"universe-src/worlds-resonance.fragment").read_text()
+rows=re.findall(r'<tr data-res-moon="(\w+)" data-a="([\d.]+)" data-period="([\d.]+)" data-phase="(\d+)"><th.*?</th><td>([\d.]+)</td><td>([\d.]+)</td><td>([\d.]+)</td><td>([\d.]+)</td>',fragment)
+expected=[("io","421.8","1.769138","0.004"),("europa","671.1","3.551181","0.009"),("ganymede","1070.4","7.154553","0.001"),("callisto","1882.7","16.689017","0.007")]
+assert len(rows)==4
+for (key,a,period,phase,a2,p2,e,ratio),ref in zip(rows,expected):
+ assert (key,a,period,e)==ref and a==a2 and period==p2
+ assert Decimal(ratio)==(Decimal("7.154553")/Decimal(period)).quantize(Decimal(".001"))
+for parent in ("worlds/moons","worlds/ocean-worlds"):assert "/universe/worlds/moons/resonance/" in audits[parent].hrefs
+assert "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html?level=1" in audits["worlds/moons/resonance"].hrefs
+assert all(id in audits["worlds/moons/resonance"].ids for id in ("res-time","res-model","res-play","res-reset","res-count-io","res-count-europa","res-count-ganymede","res-count-callisto"))
+print("Four source moons and ratios, precise hierarchy and source links passed.")

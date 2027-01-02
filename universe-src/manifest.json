@@ -120,6 +120,13 @@
       "source": "worlds-moons.fragment"
     },
     {
+      "slug": "worlds/moons/resonance",
+      "zh": "木星四月的轨道共鸣",
+      "en": "Orbital resonance of Jupiter’s moons",
+      "parent": "worlds/moons",
+      "source": "worlds-resonance.fragment"
+    },
+    {
       "slug": "worlds/ocean-worlds",
       "zh": "冰下海洋的证据",
       "en": "Evidence for ocean worlds",

@@ -70,6 +70,10 @@ def render(p):
     if p["slug"]=="planets/seasons":
         assets={ext:sha256((PUBLIC/"planets/seasons"/f"seasons.{ext}").read_bytes()).hexdigest()[:12] for ext in ("css","js")}
         extras=f'<link rel="stylesheet" href="/universe/planets/seasons/seasons.css?v={assets["css"]}"><script src="/universe/planets/seasons/seasons.js?v={assets["js"]}" defer></script>'
+    if p["slug"]=="worlds/moons/resonance":
+        directory=PUBLIC/"worlds/moons/resonance"
+        assets={ext:sha256((directory/f"resonance.{ext}").read_bytes()).hexdigest()[:12] for ext in ("css","js")}
+        extras=f'<link rel="stylesheet" href="/universe/worlds/moons/resonance/resonance.css?v={assets["css"]}"><script src="/universe/worlds/moons/resonance/resonance.js?v={assets["js"]}" defer></script>'
     description=escape(p["zh"]+" · "+p["en"]+" — Light-Year Solar Atlas")
     footer='<footer class="shell">'+copyright_notice()+'<a href="https://light-year.space/">'+bi("返回个人门户","Return to Light-Year")+'</a><a href="/universe/">'+bi("百科目录","Atlas directory")+'</a><a href="https://light-year.space/orrery/">'+bi("太阳系轨道实验室","Orrery")+'</a><a href="#main">'+bi("回到顶部 ↑","Back to top ↑")+'</a>'+copyright_script()+'</footer>'
     return f'''<!doctype html>
