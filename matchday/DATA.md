@@ -103,3 +103,18 @@ Manually reviewed the official match-specific Stats and Lineups tabs for four co
 | City–Fulham (21 Nov) | 1–1 / 0–1 | 15–5 | 3–4 | 8–6 | 58.3–41.7 | 4-2-3-1 / 4-3-3 | [stats](https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/stats), [lineups](https://www.premierleague.com/en/match/2645302/manchester-city-vs-fulham/lineups) |
 
 All other 56 records, 632 fixtures and 41 crests unchanged. The archive still has 60 match details and 57 double XIs; 48 with paired core metrics, 40 paired shots, 43 on target, 47 corners and 46 possession. Four additional matches have explicitly sourced formations on both sides. No xG, tracking coordinates, protected imagery, provider prose or database export copied. Missing fields outside these observed facts remain unavailable.
+
+## January 2, 2027 — four further City league records
+
+The official competition match centre's Stats and Lineups tabs directly report nine paired full-time technical counts and two starting formations for each fixture. Three former club XIs match the league membership (original order retained); City–Hull gains its first verified double XI and explicit goal-beneficiary sides. All other events and full-time results remain unchanged.
+
+| Match (home–away) | Final / HT | Shots | On target | Corners | Possession | Formations | Source |
+|---|---|---|---|---|---|---|---|
+| Brentford–City (5 Dec) | 1–1 / 0–1 | 14–17 | 4–7 | 7–4 | 54.1–45.9 | 4-2-3-1 / 4-2-3-1 | [stats](https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats), [lineups](https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/lineups) |
+| City–Chelsea (12 Dec) | 3–3 / 0–1 | 15–7 | 6–3 | 13–5 | 68–32 | 4-2-3-1 / 4-2-3-1 | [stats](https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats), [lineups](https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/lineups) |
+| City–Hull (19 Dec) | 2–1 / 1–0 | 25–6 | 5–4 | 5–4 | 77.8–22.2 | 4-2-3-1 / 5-3-2 | [stats](https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats), [lineups](https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/lineups) |
+| United–City (13 Sep) | 0–1 / 0–0 | 16–6 | 3–2 | 6–7 | 54.7–45.3 | 4-2-3-1 / 4-2-3-1 | [stats](https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats), [lineups](https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/lineups) |
+
+Brentford and Chelsea's earlier club reports respectively labelled Brentford and City as 4-3-3; the league lists 4-2-3-1, with the same XI members. Retain original club citations and describe this discrepancy. City–Hull possession was previously rounded to 78–22 and Derby United's to 55%; current values are the directly reported league precision. Chelsea's existing club-source completed passes and xG remain separately sourced, not conflated with league measurements. City–Hull existing woodwork values retain their earlier source. No new xG, player coordinates, substitutions, or tactical positions are inferred; the red card in the derby is a count, not an additional goal. No protected images or provider prose are imported.
+
+60 distinct details, 58 with both XIs; 49 with at least one paired core metric, 42 paired shots, 46 on target, 49 corners and 48 possession. Eight have both starting formations. The 56 unchanged detail records, 632 fixtures, 41 crests and the original art and scripts are preserved.

@@ -169,7 +169,10 @@
     },
     "premier-league-manchester-city-hull-city": {
       "statistics": {
-        "shots": null,
+        "shots": [
+          25,
+          6
+        ],
         "shots_on_target": [
           5,
           4
@@ -183,8 +186,8 @@
           4
         ],
         "possession": [
-          78,
-          22
+          77.8,
+          22.2
         ],
         "offsides": [
           1,
@@ -201,23 +204,30 @@
         "woodwork": [
           1,
           0
+        ],
+        "red_cards": [
+          0,
+          0
         ]
       },
       "events": [
         {
           "minute": 42,
           "description": "Haaland · Goal",
-          "zh": "哈兰德 · 进球"
+          "zh": "哈兰德 · 进球",
+          "side": "home"
         },
         {
           "minute": 76,
           "description": "Haaland · Goal",
-          "zh": "哈兰德 · 进球"
+          "zh": "哈兰德 · 进球",
+          "side": "home"
         },
         {
           "minute": 86,
           "description": "Ilyas Ansah · Goal",
-          "zh": "伊利亚斯·安萨 · 进球"
+          "zh": "伊利亚斯·安萨 · 进球",
+          "side": "away"
         }
       ],
       "half_time": [
@@ -225,10 +235,66 @@
         0
       ],
       "report": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-hull-19-dec-2026",
-      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-hull-19-dec-2026",
-      "stats_note": "Total shots not derived: blocked category unavailable and off-target definition uncertain. Half-time 1–0 derived from reported goal times.",
-      "stats_note_zh": "总射门未推算：封堵数据缺失，射偏统计口径不确定。半场1–0由公开进球时间推算。",
-      "half_time_method": "derived"
+      "stats_source": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+      "stats_note": "League directly reports total attempts 25–6, possession 77.8–22.2 (club rounded to 78–22), all nine paired facts and both starting elevens and formations. Preserve original goal minutes and woodwork counts with club provenance; half-time is directly reported.",
+      "stats_note_zh": "联赛直接公布总射门25–6、控球77.8–22.2（俱乐部四舍五入78–22）、九组双方技术指标及双方首发和阵型。原进球分钟和击中门框数保留俱乐部来源，半场改为直接公布。",
+      "half_time_method": "reported",
+      "lineups": {
+        "home": [
+          "Donnarumma",
+          "Khusanov",
+          "Dias",
+          "Guéhi",
+          "Gvardiol",
+          "Fernández",
+          "Anderson",
+          "Ndiaye",
+          "Cherki",
+          "Doku",
+          "Haaland"
+        ],
+        "away": [
+          "Tzolakis",
+          "Norton-Cuffy",
+          "Ajayi",
+          "Egan",
+          "Mendy",
+          "Coyle",
+          "Crooks",
+          "Gourna-Douath",
+          "Slater",
+          "Belloumi",
+          "Thomas"
+        ]
+      },
+      "lineups_source": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/lineups",
+      "formation": {
+        "home": "4-2-3-1",
+        "away": "5-3-2"
+      },
+      "formation_source": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/lineups",
+      "statistics_sources": {
+        "woodwork": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-hull-19-dec-2026",
+        "shots": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "corners": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "possession": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats"
+      },
+      "half_time_source": "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/stats",
+      "other_sources": [
+        "https://www.premierleague.com/en/match/2645352/manchester-city-vs-hull-city/lineups"
+      ],
+      "date": "2026-12-19",
+      "full_time": [
+        2,
+        1
+      ],
+      "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-hull-19-dec-2026"
     },
     "premier-league-newcastle-united-manchester-city": {
       "date": "2026-12-26",
@@ -481,7 +547,7 @@
         1
       ],
       "half_time_method": "reported",
-      "half_time_source": "https://www.mancity.com/news/mens/manchester-city-v-chelsea-match-report-12-december-2026-63932691",
+      "half_time_source": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
       "report": "https://www.mancity.com/news/mens/manchester-city-v-chelsea-match-report-12-december-2026-63932691",
       "lineups": {
         "home": [
@@ -513,16 +579,19 @@
       },
       "lineups_source": "https://www.chelseafc.com/en/news/article/match-report-manchester-city-3-3-chelsea",
       "formation": {
-        "home": "4-3-3",
+        "home": "4-2-3-1",
         "away": "4-2-3-1"
       },
-      "formation_source": "https://www.chelseafc.com/en/news/article/match-report-manchester-city-3-3-chelsea",
+      "formation_source": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/lineups",
       "statistics": {
         "shots": [
           15,
           7
         ],
-        "shots_on_target": null,
+        "shots_on_target": [
+          6,
+          3
+        ],
         "corners": [
           13,
           5
@@ -542,16 +611,37 @@
         "xg": [
           3.27,
           1.53
+        ],
+        "shots_off_target": [
+          2,
+          2
+        ],
+        "offsides": [
+          2,
+          0
+        ],
+        "yellow_cards": [
+          2,
+          4
+        ],
+        "red_cards": [
+          0,
+          0
         ]
       },
-      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
+      "stats_source": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
       "statistics_sources": {
-        "shots": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
-        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
-        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
-        "fouls": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
+        "shots": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "corners": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "possession": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
         "passes_completed": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
-        "xg": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026"
+        "xg": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/stats"
       },
       "events": [
         {
@@ -592,10 +682,12 @@
         }
       ],
       "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
-      "stats_note": "City matchday scoreboard displays Rogers 74′; Chelsea report calls it the 75th minute. Retain City scoreboard convention (no extra event). Total shots reported directly; shots on target not provided.",
-      "stats_note_zh": "曼城官方比赛中心显示罗杰斯74′，切尔西战报称第75分钟；采用曼城记分牌口径，不重复计入。总射门为直接公布数，射正数缺失。",
+      "stats_note": "Nine paired league match facts, including shots on target, are directly observed. The league lists both 4-2-3-1, whereas Chelsea’s report described City 4-3-3; XI membership agrees. Retain distinct club xG and completed passes with their original source, not the league’s differently defined values. Rogers 74′ in league/City scoreboard, 75th in Chelsea prose; own goal belongs to City.",
+      "stats_note_zh": "英超直接公布九组双方技术指标，含射正。联赛列双方4-2-3-1；切尔西战报此前称曼城4-3-3，首发名单成员相同。此前俱乐部xG和完成传球保留各自来源，不混用联赛口径。罗杰斯记分牌74′、切尔西文字第75分钟；乌龙球归曼城。",
       "other_sources": [
-        "https://www.chelseafc.com/en/news/article/match-report-manchester-city-3-3-chelsea"
+        "https://www.chelseafc.com/en/news/article/match-report-manchester-city-3-3-chelsea",
+        "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-chelsea-12-dec-2026",
+        "https://www.premierleague.com/en/match/2645343/manchester-city-vs-chelsea/lineups"
       ]
     },
     "champions-league-barcelona-manchester-city-matchday-6": {
@@ -720,7 +812,7 @@
         1
       ],
       "half_time_method": "reported",
-      "half_time_source": "https://live.mancity.com/news/mens/brentford-man-city-202627-match-report-63932095",
+      "half_time_source": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
       "report": "https://live.mancity.com/news/mens/brentford-man-city-202627-match-report-63932095",
       "lineups": {
         "home": [
@@ -752,18 +844,60 @@
       },
       "lineups_source": "https://www.brentfordfc.com/en/news/match-reports-brentford-1-manchester-city-1-premier-league-05-12-2026-igor-thiago",
       "formation": {
-        "home": "4-3-3",
+        "home": "4-2-3-1",
         "away": "4-2-3-1"
       },
-      "formation_source": "https://www.brentfordfc.com/en/news/match-reports-brentford-1-manchester-city-1-premier-league-05-12-2026-igor-thiago",
+      "formation_source": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/lineups",
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          14,
+          17
+        ],
+        "shots_on_target": [
+          4,
+          7
+        ],
+        "corners": [
+          7,
+          4
+        ],
+        "possession": [
+          54.1,
+          45.9
+        ],
+        "shots_off_target": [
+          8,
+          2
+        ],
+        "offsides": [
+          3,
+          1
+        ],
+        "fouls": [
+          19,
+          15
+        ],
+        "yellow_cards": [
+          1,
+          1
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "corners": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "possession": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/stats"
+      },
       "events": [
         {
           "minute": 45,
@@ -779,11 +913,12 @@
         }
       ],
       "events_source": "https://live.mancity.com/news/mens/brentford-man-city-202627-match-report-63932095",
-      "stats_note": "City's official scoreboard labels Thiago 88′; Brentford's report uses the 89th minute. Adopt City scoreboard convention. No verified aggregate figures.",
-      "stats_note_zh": "曼城官方记分牌标注蒂亚戈88′，布伦特福德战报称第89分钟；采用曼城记分牌口径。完整统计未核实。",
+      "stats_note": "The league confirms nine paired facts and labels both starting formations 4-2-3-1; the Brentford club report labelled its own 4-3-3. Preserve the club source and original XI order. League and City scoreboard show Thiago 88′; Brentford prose uses the 89th minute.",
+      "stats_note_zh": "英超官方核实九组双方技术指标，并列双方首发4-2-3-1；布伦特福德战报此前列本队4-3-3，保留该源与原首发顺序。英超与曼城记分牌显示蒂亚戈88′，布伦特福德文字为第89分钟。",
       "other_sources": [
         "https://www.brentfordfc.com/en/news/match-reports-brentford-1-manchester-city-1-premier-league-05-12-2026-igor-thiago",
-        "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/brentford-v-man-city-5-dec-2026?page=commentary"
+        "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/brentford-v-man-city-5-dec-2026?page=commentary",
+        "https://www.premierleague.com/en/match/2645327/brentford-vs-manchester-city/lineups"
       ]
     },
     "premier-league-manchester-city-leeds-united": {
@@ -4241,8 +4376,8 @@
         0,
         0
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.manutd.com/en/news/report-united-v-man-city-13-sep-2026",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
       "report": "https://www.manutd.com/en/news/report-united-v-man-city-13-sep-2026",
       "lineups": {
         "home": [
@@ -4274,10 +4409,10 @@
       },
       "lineups_source": "https://www.manutd.com/en/news/report-united-v-man-city-13-sep-2026",
       "formation": {
-        "home": null,
-        "away": null
+        "home": "4-2-3-1",
+        "away": "4-2-3-1"
       },
-      "formation_source": null,
+      "formation_source": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/lineups",
       "statistics": {
         "shots": [
           16,
@@ -4285,19 +4420,48 @@
         ],
         "shots_on_target": [
           3,
-          null
+          2
         ],
-        "corners": null,
+        "corners": [
+          6,
+          7
+        ],
         "possession": [
-          55,
-          null
+          54.7,
+          45.3
+        ],
+        "shots_off_target": [
+          9,
+          1
+        ],
+        "offsides": [
+          4,
+          1
+        ],
+        "fouls": [
+          17,
+          10
+        ],
+        "yellow_cards": [
+          1,
+          2
+        ],
+        "red_cards": [
+          0,
+          1
         ]
       },
-      "stats_source": "https://live.mancity.com/news/mens/manchester-derby-old-trafford-stats-september-2026-63925064",
+      "stats_source": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
       "statistics_sources": {
-        "shots": "https://live.mancity.com/news/mens/manchester-derby-old-trafford-stats-september-2026-63925064",
-        "shots_on_target": "https://live.mancity.com/news/mens/manchester-derby-old-trafford-stats-september-2026-63925064",
-        "possession": "https://live.mancity.com/news/mens/manchester-derby-old-trafford-stats-september-2026-63925064"
+        "shots": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "possession": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "corners": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/stats"
       },
       "events": [
         {
@@ -4308,11 +4472,13 @@
         }
       ],
       "events_source": "https://www.manutd.com/en/news/report-united-v-man-city-13-sep-2026",
-      "stats_note": "City’s official analysis explicitly gives both shot totals (United 16, City 6), United’s on-target count 3 and United’s possession 55%. City’s corresponding on-target and possession numbers and both corner values were not independently reported and remain unknown; no complement inferred. Half-time derived. One shared derby fixture, not duplicated.",
-      "stats_note_zh": "曼城官方赛后分析明确列出双方总射门（曼联16、曼城6）、曼联射正3和控球55%。曼城对应射正及控球、双方角球未独立确认，不推算。半场据进球时间计算。曼市德比仅一条共享比赛记录。",
+      "stats_note": "The official competition match centre confirms both lineups and formations, 0–0 at half-time, nine paired facts and possession 54.7–45.3 (earlier City article rounded United to 55%). City’s red card is a count, not a new goal or inferred event. One shared derby fixture; original XI list order and Haaland’s goal retained.",
+      "stats_note_zh": "英超比赛中心核实双方名单与阵型、半场0–0、九组双方技术指标与控球54.7–45.3（此前曼城战报将曼联四舍五入为55%）。曼城红牌仅记录数量，非新增进球或推测事件。德比仅一条共享比赛，保留原首发顺序及哈兰德进球。",
       "other_sources": [
         "https://www.manutd.com/en/matches/mens-team/manchester-united-v-manchester-city-fc-premier-league-20260913",
-        "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-united-v-man-city-13-sept-2026"
+        "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-united-v-man-city-13-sept-2026",
+        "https://live.mancity.com/news/mens/manchester-derby-old-trafford-stats-september-2026-63925064",
+        "https://www.premierleague.com/en/match/2645232/manchester-united-vs-manchester-city/lineups"
       ]
     },
     "premier-league-manchester-city-sunderland": {
