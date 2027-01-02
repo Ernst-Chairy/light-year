@@ -1,0 +1,154 @@
+/* Second Life — editorial exhibit over an original imagined orbital habitat.
+   The scene is decorative: existing NASA evidence and physics remain separate. */
+body[data-solar-page="settlement/water-loop"]{
+ --life-paint:url("/universe/settlement/water-loop/art/second-life-landscape.webp?v=4dbf3a2e331e");
+ --life-paper:#eef5ed;--life-rule:#accbc17d;--life-text:#e3efec;
+ --life-muted:#c1d9d7;--life-brass:#e3c6a8;--life-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ isolation:isolate;
+}
+body[data-solar-page="settlement/water-loop"] .life-exhibit-paint{
+ position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+ background:linear-gradient(180deg,#1124359e,#193a4130 24%,#102b343d 75%,#122d38a0),
+ linear-gradient(90deg,#132c3de8 0%,#18383ab6 35%,#173c3e40 64%,#12313013 100%),
+ var(--life-paint) right center/cover no-repeat;
+}
+body[data-solar-page="settlement/water-loop"] .solar-sky{z-index:-1;opacity:.18;background-image:linear-gradient(90deg,#153346a0,transparent 72%),var(--sky-art)}
+/* Slow, softly travelling reflected light on the imagined water and glass.
+   Real frame changes, governed by the same project-wide pause and system preference. */
+body[data-solar-page="settlement/water-loop"] .life-exhibit-paint::before{
+ content:"";position:absolute;inset:-8%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 80% 64%,#bae9c861 0%,#bddfce1e 26%,transparent 47%),
+ radial-gradient(ellipse at 96% 20%,#e7cfbb40 0%,#b0dfd520 24%,transparent 42%);
+ opacity:.33;transform:translate3d(-3%,.5%,0);animation:life-green-light 23s ease-in-out infinite paused;
+}
+body[data-solar-page="settlement/water-loop"] .life-exhibit-paint::after{
+ content:"";position:absolute;inset:30% -18% -15% 42%;pointer-events:none;
+ background:repeating-radial-gradient(ellipse at 73% 100%,transparent 0 17px,#daf9d51a 19px,transparent 22px 49px);
+ mask-image:radial-gradient(ellipse at 60% 65%,#000 0%,#0009 22%,transparent 67%);
+ mix-blend-mode:screen;opacity:.5;animation:life-water-reflection 15s ease-in-out infinite paused;
+}
+body[data-solar-page="settlement/water-loop"][data-solar-motion="running"] .life-exhibit-paint::before,
+body[data-solar-page="settlement/water-loop"][data-solar-motion="running"] .life-exhibit-paint::after{animation-play-state:running}
+@keyframes life-green-light{0%,100%{transform:translate3d(-3%,.5%,0);opacity:.33}50%{transform:translate3d(2%,1.6%,0);opacity:.88}}
+@keyframes life-water-reflection{0%,100%{transform:translate3d(-1%,0,0) scale(.98);opacity:.25}50%{transform:translate3d(2%,-2%,0) scale(1.035);opacity:.67}}
+@media(prefers-reduced-motion:reduce){
+ body[data-solar-page="settlement/water-loop"] .life-exhibit-paint::before,
+ body[data-solar-page="settlement/water-loop"] .life-exhibit-paint::after{animation:none!important}
+}
+@media(orientation:portrait){
+ body[data-solar-page="settlement/water-loop"]{--life-paint:url("/universe/settlement/water-loop/art/second-life-portrait.webp?v=64e0cc318af5")}
+ body[data-solar-page="settlement/water-loop"] .life-exhibit-paint{
+  background:linear-gradient(180deg,#10283bba,#15363742 38%,#142e3895 100%),
+  linear-gradient(90deg,#122e3eae 0%,#193c405f 46%,#15333d24 100%),var(--life-paint) right center/cover no-repeat;
+ }
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .section-head{
+ width:min(100%,725px);max-width:100%;padding:clamp(14px,2.4vw,33px) 0 14px;margin:0 0 14px;
+}
+html:root:lang(en) body[data-solar-page="settlement/water-loop"] #water-loop .section-head h1{
+ font-size:clamp(2.7rem,5.25vw,4.55rem)!important;line-height:1.05!important;letter-spacing:0!important;text-wrap:balance;margin:7px 0 14px!important;
+}
+html:root:lang(zh) body[data-solar-page="settlement/water-loop"] #water-loop .section-head h1{
+ font-size:clamp(2.45rem,4.15vw,3.7rem)!important;line-height:1.29!important;text-wrap:balance;margin:7px 0 14px!important;
+}
+.life-title-phrase{display:inline-block;white-space:nowrap;max-width:100%}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .section-head>p:not(.life-visual-note){
+ max-width:62ch;color:#e9f2ef;font-size:clamp(.95rem,1.25vw,1.08rem);line-height:1.78;text-shadow:0 1px 9px #102e3f;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-visual-note{
+ max-width:62ch;border-left:1px solid var(--life-rule);padding:4px 11px;margin:12px 0 0;color:#deeee7;
+ font:400 .77rem/1.58 system-ui,sans-serif;text-shadow:0 1px 6px #102833;
+}
+.life-visual-note strong{color:#ead6b9;letter-spacing:.05em;font-weight:600}
+body[data-solar-page="settlement/water-loop"] .life-exhibit-index{
+ display:flex;align-items:center;flex-wrap:wrap;gap:2px 20px;padding:6px 0 7px;
+ margin:0 0 16px;border-block:1px solid var(--life-rule);
+ background:linear-gradient(90deg,#18313dc7,#1d3b39ad 58%,#1c413e6b);
+}
+.life-exhibit-index .life-index-label{padding:0 9px 0 12px;color:#d0e3df;font-size:.73rem;letter-spacing:.09em}
+.life-exhibit-index a{display:inline-flex;min-height:44px;align-items:center;gap:8px;padding:0 3px;color:#f0f4ec;font-size:.91rem;border-bottom:1px solid transparent}
+.life-exhibit-index a:hover,.life-exhibit-index a:focus-visible{color:#f6ddbb;border-bottom-color:#ecd0ac}
+.life-exhibit-index .folio-n{color:#bedbd0;font:400 .78rem/1.4 Georgia,serif}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio{
+ border:0;border-block:1px solid var(--life-rule);border-radius:0;margin:0 0 17px;padding:clamp(14px,2.1vw,28px);
+ box-shadow:none;background:linear-gradient(110deg,#132e3ce9,#193a3ce9 72%,#24463ed6);scroll-margin-top:24px;min-width:0;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio h2{
+ font:400 clamp(1.55rem,2.55vw,2.2rem)/1.3 var(--life-serif);color:var(--life-paper);margin:0 0 8px;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio h3{
+ font:400 clamp(1.17rem,1.8vw,1.6rem)/1.4 var(--life-serif);color:var(--life-paper);margin:1px 0 10px;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio p{
+ color:var(--life-text);line-height:1.78;margin:8px 0;font-size:clamp(.92rem,1.1vw,1.02rem);
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio p.note{color:var(--life-muted);font-size:.85rem;line-height:1.65}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-lab{
+ display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:0 clamp(18px,4vw,55px);align-items:start;
+}
+.water-lab>h2,.water-lab>p,.water-lab>.table-wrap,.water-lab>noscript{grid-column:1/-1}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls{
+ grid-template-columns:1fr;gap:8px;margin:15px 0 10px;padding:12px 0 0;border-top:1px solid var(--life-rule);
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls label{color:#edf6ec;gap:2px}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls input{accent-color:#bce1cc}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls select,
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls button{background:#1a383d;color:#edf4eb;border:1px solid #a6cbb69c;border-radius:4px}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls button:hover{border-color:#efc9a5;color:#f6ddbb}
+.life-results{min-width:0;align-self:center;margin:15px 0 0}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 13px;border-block:1px solid var(--life-rule);
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux>div{
+ border:0;border-bottom:1px solid var(--life-rule);border-right:1px solid var(--life-rule);border-radius:0;background:transparent;padding:15px 12px;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux>div:nth-child(2n){border-right:0}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux>div:nth-child(n+3){border-bottom:0}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux>div>span{color:var(--life-muted);font-size:.85rem}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux strong{
+ font:400 clamp(1.25rem,2.35vw,2.05rem)/1.25 var(--life-serif);color:#eff7ee;white-space:nowrap;font-variant-numeric:tabular-nums;margin:5px 0;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux>div:last-child strong{color:#f3d4b1}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-split{height:1.4rem;border-radius:0;border:1px solid #c9e5d3a8}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-split span:first-child,html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-swatch.water-reuse{background:#a1d6bd}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-split span:last-child,html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-swatch.water-loss{background:#d9b089}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-key{color:#e0efeb;font-size:.85rem}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .table-wrap{margin:13px 0 0;border:0}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop #water-data caption{color:var(--life-muted);text-align:left;padding:0 0 8px;font-size:.84rem}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop #water-data :is(td,th){background:transparent;color:#e7f2eb;border-color:#9bc7b75e;padding:12px 9px}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop #water-data thead th{color:#d6e9e0;font-size:.88rem}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-track{background:#244b49}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-flow{gap:3px}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-flow>div{
+ border:0;border-block:1px solid var(--life-rule);border-radius:0;background:linear-gradient(90deg,#2854498a,#20504c53);color:#edf5eb;padding:12px 4px;min-height:57px;
+ display:flex;align-items:center;justify-content:center;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-return{color:#d8eee5;border-color:#b8dfca;background:none}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-formula{
+ background:#0000;border:0;border-block:1px solid var(--life-rule);border-radius:0;color:#edf6e9;font:400 clamp(1rem,1.9vw,1.34rem)/1.48 var(--life-serif);padding:9px 5px;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio .grid.two{
+ gap:clamp(16px,3vw,38px);align-items:start;
+}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-coupling .grid.two>article{border:0;border-top:1px solid var(--life-rule);padding:12px 0;background:none}
+html:root body[data-solar-page="settlement/water-loop"] #water-loop a.source{color:#c3e5d5;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:750px){
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-lab{display:block}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .water-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 11px}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux>div{padding:10px 8px}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux strong{font-size:clamp(1.1rem,4.6vw,1.45rem)}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio .grid.two{grid-template-columns:1fr;gap:18px}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-folio{padding:13px 10px;margin-bottom:13px}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .section-head{padding-top:10px;margin-bottom:8px}
+ html:root:lang(en) body[data-solar-page="settlement/water-loop"] #water-loop .section-head h1{font-size:clamp(2.45rem,9vw,3.45rem)!important}
+ html:root:lang(zh) body[data-solar-page="settlement/water-loop"] #water-loop .section-head h1{font-size:clamp(2.2rem,8.6vw,3.3rem)!important}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .life-exhibit-index{gap:1px 9px}
+ .life-exhibit-index .life-index-label{width:100%;padding-left:3px}
+ .life-exhibit-index a{font-size:.8rem;gap:4px}
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop #water-data :is(td,th){font-size:.79rem;padding:9px 3px}
+}
+@media(max-width:360px){
+ html:root body[data-solar-page="settlement/water-loop"] #water-loop .energy-flux strong{font-size:1.05rem}
+ html:root:lang(en) body[data-solar-page="settlement/water-loop"] #water-loop .section-head h1{font-size:2.24rem!important}
+ .life-index-label{font-size:.7rem}.life-exhibit-index a{font-size:.76rem}
+}
