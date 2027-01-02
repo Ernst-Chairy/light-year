@@ -71,6 +71,48 @@ def run():
                         page.goto(HOST+"/"+excluded,wait_until="domcontentloaded")
                         assert not page.evaluate("getComputedStyle(document.body).getPropertyValue('--epochref-paper').trim()")
                 ctx.close()
+        # The historical reading rooms have distinct engraved backgrounds and a
+        # working fixed lamplight layer. Test the real display font, motion
+        # preference, persistence, and contrasting paper in the browser.
+        for lang, root in (("en-US","/"),("zh-CN","/zh/")):
+            ctx=browser.new_context(viewport={"width":390,"height":844},locale=lang,reduced_motion="no-preference")
+            ctx.route("**/*",route)
+            page=ctx.new_page()
+            page.goto(HOST+root)
+            page.evaluate("document.fonts.ready")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere')).position==='fixed'")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('watchwork.svg')")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='epoch-lamplight'")
+            if lang=="zh-CN":
+                assert page.locator('.cover-note h2').evaluate("e=>getComputedStyle(e).fontFamily.includes('Epoch Folio Brush')&&[...document.fonts].some(f=>f.family.includes('Epoch Folio Brush')&&f.status==='loaded')")
+            prior=page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform")
+            page.wait_for_timeout(800)
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform")!=prior
+            control=page.locator('.epoch-light-toggle')
+            assert control.get_attribute('aria-pressed')=='false'
+            control.click()
+            assert control.get_attribute('aria-pressed')=='true'
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+            page.goto(HOST+"/chronicle/revolution/")
+            assert page.locator('.epoch-light-toggle').get_attribute('aria-pressed')=='true'
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('balance.svg')")
+            assert page.locator('.epoch-era-reader .entries').evaluate("e=>getComputedStyle(e).backgroundImage.includes('244, 236, 219')")
+            page.goto(HOST+"/dossiers/")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('folios.svg')")
+            page.goto(HOST+"/dossiers/meiji-land-tax/")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('balance.svg')")
+            assert page.locator('.dossier-body').evaluate("e=>{let c=getComputedStyle(e);return c.backgroundImage.includes('245, 237, 221') && c.color==='rgb(51, 39, 36)'}")
+            page.goto(HOST+"/method/")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('compass.svg')")
+            page.goto(HOST+"/sources/")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('bindings.svg')")
+            control=page.locator('.epoch-light-toggle')
+            control.click()
+            assert control.get_attribute('aria-pressed')=='false'
+            page.emulate_media(reduced_motion="reduce")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+            assert not control.is_visible()
+            ctx.close()
         browser.close()
     print("Epoch research desk: 24 bilingual page/viewport combinations, all four editorial principles, 93 preserved original reference records and native language/navigation.")
 if __name__=="__main__":run()

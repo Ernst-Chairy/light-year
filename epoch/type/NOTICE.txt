@@ -1,0 +1,2 @@
+Epoch Folio Brush is a renamed subset of Zhi Mang Xing Regular (志莽行书), SIL OFL 1.1. Original TTF SHA256: 644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969. Complete license: /home/type/navigation-brush-OFL.txt. Original upstream: https://github.com/googlefonts/zhimangxing. Used for short Chinese historical-gateway and chronology headings only; essay and data type remain reading fonts.
+Characters: 、一不与业个中人伸全公十历变史命和国复大宪家崩工帝平并序延弱战族旧明是本条案档民河沿法物球生的直知秩线终结而脆观解诞读资辟近远长问阅非革题黎，：

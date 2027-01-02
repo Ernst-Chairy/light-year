@@ -1,0 +1,239 @@
+/* Victoria Epoch: the reading rooms share a binding, not an identical canvas.
+   The four abstract engravings are new ornaments, not historical evidence. */
+@font-face {
+ font-family:"Epoch Folio Brush";font-style:normal;font-weight:400;font-display:swap;
+ src:url("/epoch/type/folio-brush.woff?v=f41f8c61e02d") format("woff");
+}
+body.epoch-hierarchy[data-epoch-room] {
+ --epoch-engraving:url("/epoch/art/watchwork.svg?v=7a89680dc725");
+ --epoch-glow:#a36c49;--epoch-marginal:#72474b;--epoch-night:#172139;
+ --epoch-serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;
+ --epoch-parchment:#f1e8d5;--epoch-print:#332724;--epoch-wine:#864f48;
+ position:relative;isolation:isolate;
+}
+body.epoch-hierarchy[data-epoch-room="era"]{--epoch-glow:#a67750;--epoch-night:#22243a}
+body.epoch-hierarchy[data-epoch-room="dossiers"],body.epoch-hierarchy[data-epoch-room="dossier"]{
+ --epoch-engraving:url("/epoch/art/folios.svg?v=e8baf84ae678");--epoch-glow:#b47d58;--epoch-marginal:#815147;--epoch-night:#272333
+}
+body.epoch-hierarchy[data-epoch-room="method"]{
+ --epoch-engraving:url("/epoch/art/compass.svg?v=2e1789744fc1");--epoch-glow:#b68555;--epoch-marginal:#3d565d;--epoch-night:#1c2939
+}
+body.epoch-hierarchy[data-epoch-room="sources"]{
+ --epoch-engraving:url("/epoch/art/bindings.svg?v=329d8d200293");--epoch-glow:#b67c4a;--epoch-marginal:#55414a;--epoch-night:#2b2332
+}
+body.epoch-hierarchy.epoch-page[data-epoch-room][data-section]{
+ background:radial-gradient(ellipse at 92% 9%,color-mix(in srgb,var(--epoch-glow) 15%,transparent),transparent 37rem),
+ radial-gradient(ellipse at 0% 80%,color-mix(in srgb,var(--epoch-marginal) 28%,transparent),transparent 52rem),
+ linear-gradient(135deg,#151d2e,var(--epoch-night) 58%,#151d2c)!important;
+ background-attachment:fixed!important;
+}
+.epoch-atmosphere,.epoch-atmosphere::before,.epoch-atmosphere::after{
+ position:fixed;inset:0;pointer-events:none
+}
+.epoch-atmosphere{overflow:hidden;z-index:-1;isolation:isolate}
+.epoch-atmosphere::before{
+ content:"";background:var(--epoch-engraving) no-repeat right -8vw top 4vh / clamp(390px,56vw,960px) auto;
+ opacity:.16;mask-image:linear-gradient(110deg,transparent 27%,#000 69%,#000 100%);
+}
+body[data-epoch-room="home"] .epoch-atmosphere::before{
+ background-position:right -12vw top -20vh;opacity:.10
+}
+.epoch-atmosphere::after{
+ content:"";inset:-18%;background:
+ radial-gradient(ellipse at 84% 22%,color-mix(in srgb,var(--epoch-glow) 25%,transparent),transparent 35%),
+ radial-gradient(ellipse at 12% 66%,color-mix(in srgb,var(--epoch-marginal) 32%,transparent),transparent 41%);
+ transform:translate3d(-1%,1%,0);opacity:.48;animation:epoch-lamplight 18s ease-in-out infinite alternate;
+}
+@keyframes epoch-lamplight{
+ 0%{transform:translate3d(-3%,2%,0);opacity:.4}
+ 100%{transform:translate3d(4%,-3%,0);opacity:.72}
+}
+body[data-epoch-still] .epoch-atmosphere::after {animation:none;transform:none;opacity:.44}
+body.epoch-hierarchy .epoch-light-toggle{
+ align-self:center;cursor:pointer;padding:.35rem .6rem;min-height:44px;border:1px solid #bda17a63;
+ border-radius:0;color:#e8d4b3;background:transparent;font:inherit;font-size:.8rem;white-space:nowrap;
+}
+body.epoch-hierarchy .epoch-light-toggle:hover, body.epoch-hierarchy .epoch-light-toggle[aria-pressed=true]{
+ background:#7e514944;border-color:#d2b68b;
+}
+.epoch-light-toggle .epoch-light-icon{display:inline-block;font-size:.9rem;margin-right:.35rem}
+.epoch-light-toggle .zh{display:none}html:lang(zh) .epoch-light-toggle .zh{display:inline}html:lang(zh) .epoch-light-toggle .en{display:none}
+@media(prefers-reduced-motion:reduce){
+ .epoch-atmosphere::after{animation:none!important;transform:none;opacity:.44}
+ body.epoch-hierarchy .epoch-light-toggle{display:none}
+}
+@media(max-width:620px){
+ .epoch-atmosphere::before{
+   opacity:.10;background-position:right -130px top 11vh;background-size:420px auto;
+   mask-image:linear-gradient(115deg,transparent 15%,#000 100%);
+ }
+ body[data-epoch-room="home"] .epoch-atmosphere::before{background-position:right -180px top -55px;opacity:.1}
+}
+
+/* The entrance is a collector's print, not a second background image. */
+body.epoch-home[data-gateway="epoch"][data-epoch-room] .epoch-gateway h1 em{
+ color:#e6c3a0;font-style:italic;letter-spacing:-.04em;
+}
+body.epoch-home[data-gateway="epoch"][data-epoch-room] .epoch-cover-image{
+ box-shadow:0 11px 35px #080c195c,0 0 0 2px #bc936e23;
+}
+body.epoch-home[data-gateway="epoch"][data-epoch-room] .cover-note h2{
+ font-style:italic;
+}
+html:lang(zh) body.epoch-home[data-gateway="epoch"][data-epoch-room] :is(.cover-note h2,#periods h2){
+ font-family:"Epoch Folio Brush",var(--epoch-serif);font-weight:400;font-style:normal;letter-spacing:.035em;
+}
+html:lang(zh) body.epoch-home[data-gateway="epoch"][data-epoch-room] .cover-note h2{
+ font-size:clamp(1.5rem,2.9vw,2.65rem);line-height:1.19;
+}
+
+/* Chronology: numbered cast-ink register over the watchwork room.
+   Each full chapter is a single unboxed luminous reading roll. */
+body.epoch-hierarchy.epoch-page[data-epoch-room] #main :is(.intro,.dossier-section,.method .wrap,.source-list){
+ position:relative;
+}
+body.epoch-hierarchy.epoch-page[data-epoch-room] #main :is(.intro,.dossier-section,.method .wrap,.source-list)>h1{
+ font-family:var(--ly-display),var(--epoch-serif);font-weight:400;letter-spacing:-.025em;
+}
+html:lang(zh) body.epoch-hierarchy.epoch-page[data-epoch-room] #main :is(.intro,.dossier-section,.method .wrap,.source-list,.era-head)>div>h1,
+html:lang(zh) body.epoch-hierarchy.epoch-page[data-epoch-room] #main :is(.intro,.dossier-section,.method .wrap,.source-list)>h1{
+ font-family:"Epoch Folio Brush",var(--epoch-serif);font-weight:400;letter-spacing:.025em;line-height:1.25;
+}
+body[data-epoch-room="chronicle"] #main .filters{
+ background:linear-gradient(120deg,#ad815011,#172136b0);border-color:#c5a07765;
+}
+body[data-epoch-room="chronicle"] #main .tools :is(select,input,button){
+ background:#232639e8;border-color:#b18e6859;color:#eee2cc
+}
+body[data-epoch-room="chronicle"] #main .timeline .era-head{
+ border-bottom-color:#cba77984;
+}
+body[data-epoch-room="chronicle"] #main .timeline .entry{
+ position:relative;border-bottom-color:#937c6466;
+}
+body[data-epoch-room="chronicle"] #main .timeline .entry .date::after{
+ content:"";position:absolute;top:2rem;left:0;width:6px;height:6px;
+ background:#bf966e;transform:rotate(45deg);opacity:.65;
+}
+body[data-epoch-room="chronicle"] #main .timeline .entry .date{padding-left:13px}
+body[data-epoch-room="era"] #main .epoch-era-reader .entries{
+ padding:clamp(14px,3vw,35px);
+ color:var(--epoch-print);
+ background:linear-gradient(105deg,#f4ecdbee,#eadfc7f5 95%);
+ border-top:3px double #b0906a;border-bottom:3px double #b0906a;
+ box-shadow:0 12px 50px #090e1b4a;
+}
+body[data-epoch-room="era"] #main .epoch-era-reader .entries .entry{
+ padding-block:clamp(17px,3vw,30px);border-bottom-color:#997c624f;
+}
+body[data-epoch-room="era"] #main .epoch-era-reader .entries .entry:last-child{border-bottom:0}
+body[data-epoch-room="era"] #main .epoch-era-reader .entries .entry:target {
+ background:#e8d4ae;box-shadow:none;
+}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .entry-content{
+ border-color:#9d7b5e56;
+}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry :is(h3,p){color:var(--epoch-print)}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry h3{font-family:var(--epoch-serif);font-size:clamp(1.25rem,2.2vw,1.7rem)}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .date a{color:#745234;font-variant-numeric:lining-nums}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .badge{color:#56463c;border-color:#9f7d605e;background:transparent}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .badge.society{color:#873f4b}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .badge.institutions{color:#365f4d}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .badge.economy{color:#82501e}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .badge.order{color:#485a77}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .lens{
+ background:#c4aa7830;color:#4b3730;border-color:#997751;border-left:2px solid #997751;border-radius:0
+}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .lens :is(b,p){color:#593c2d}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .region-tags>span{color:#5f5142;border-color:#9d7b5e65}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .references a{color:#375b69;text-decoration-color:#375b69}
+body[data-epoch-room="era"] #main .epoch-era-reader .entry .dossier-link a{color:#774336}
+body[data-epoch-room="era"] #main .epoch-era-reader .entries :focus-visible{outline-color:#804b36}
+
+/* Eleven essays: the reading surface becomes one continuous paper folio.
+   The title, register number and header remain on the night binding. */
+body[data-epoch-room="dossier"] #main .epoch-dossier-reader .dossier-body{
+ max-width:100%;padding:clamp(20px,4.5vw,55px) clamp(16px,5.8vw,78px);
+ margin:0;color:var(--epoch-print);
+ background:linear-gradient(110deg,#f5eddd,#e9ddc3);
+ border-top:4px double #b0906a;border-bottom:4px double #b0906a;
+ box-shadow:0 18px 68px #0b101b58;
+}
+body[data-epoch-room="dossier"] #main .dossier-body > :is(p,.eyebrow,.question){
+ color:var(--epoch-print);
+}
+body[data-epoch-room="dossier"] #main .dossier-body>p{font-family:var(--epoch-serif);font-size:clamp(1.02rem,1.4vw,1.15rem);line-height:1.85}
+body[data-epoch-room="dossier"] #main .dossier-body>.eyebrow{color:#855342;letter-spacing:.035em;font-size:1.22rem}
+body[data-epoch-room="dossier"] #main .dossier-body>.question b{color:#53372c}
+body[data-epoch-room="dossier"] #main .dossier-body .dossier-lens{
+ background:#d3b98850;border-color:#976c4d;color:#53372c;border-radius:0
+}
+body[data-epoch-room="dossier"] #main .dossier-body .dossier-lens :is(h4,p){color:#53372c}
+body[data-epoch-room="dossier"] #main .dossier-body :is(.related,.dossier-refs){
+ border-color:#a387687c;color:#493d31
+}
+body[data-epoch-room="dossier"] #main .dossier-body :is(.related,.dossier-refs) h4{color:#80563b}
+body[data-epoch-room="dossier"] #main .dossier-body :is(.related,.dossier-refs) a{color:#375b69;text-decoration-color:#375b69}
+body[data-epoch-room="dossier"] #main .dossier-body .dossier-refs small{color:#695748}
+body[data-epoch-room="dossier"] #main .dossier-body>p a{color:#375b69}
+body[data-epoch-room="dossier"] #main .dossier-body :focus-visible{outline:2px solid #864f48;outline-offset:3px}
+body[data-epoch-room="dossier"] #main .dossier-body :is(.epoch-debt-ledger,.epoch-debt-schedule) {
+ /* Deliberate contrasting dark, ink-stained evidence plates; original
+    scales, values and tabular numerals are not restyled into decoration. */
+ border-color:#8d7155;border-radius:0;margin-block:1.4rem;
+}
+body[data-epoch-room="dossier"] #main .epoch-dossier-reader .dossier-title{
+ text-wrap:balance;font-family:var(--ly-display),var(--epoch-serif);font-size:clamp(1.8rem,4.1vw,3.15rem);
+}
+html:lang(zh) body[data-epoch-room="dossier"] #main .epoch-dossier-reader .dossier-title{
+ font-family:var(--epoch-serif);font-size:clamp(1.65rem,3.4vw,2.65rem);line-height:1.5;
+}
+body[data-epoch-room="dossiers"] #main .dossier-directory .epoch-era-tile:hover{
+ background:linear-gradient(90deg,#a8693b33,transparent);
+}
+
+/* Separate method and index chambers: the principles are an engraved spread;
+   the catalog is ruled archive slips, two columns of genuine source links. */
+body[data-epoch-room="method"] #main .principles article{
+ background:linear-gradient(105deg,#8a785123,transparent 80%);
+ border-top:1px solid #ad94716f;padding-inline:clamp(8px,2vw,22px)
+}
+body[data-epoch-room="sources"] #main .source-list ol{
+ background:linear-gradient(135deg,#f3ead8,#e8dbc1);color:#4a382d;
+ border-top:4px double #b0906a;border-bottom:4px double #b0906a;
+ padding:clamp(18px,3.5vw,42px) clamp(20px,3vw,46px) clamp(16px,3vw,34px) clamp(42px,4vw,67px);
+ box-shadow:0 14px 40px #0b101b49;
+}
+body[data-epoch-room="sources"] #main .source-list li{border-bottom-color:#a287655c;color:#704c36}
+body[data-epoch-room="sources"] #main .source-list li a{
+ color:#365764;text-decoration-color:#5d7880;line-height:1.65
+}
+body[data-epoch-room="sources"] #main .source-list li a:hover{color:#7a4937;text-decoration:underline}
+body[data-epoch-room="sources"] #main .source-list li a:focus-visible{outline-color:#864f48}
+@media(max-width:620px){
+ body[data-epoch-room="era"] #main .epoch-era-reader .entries{padding:13px}
+ body[data-epoch-room="era"] #main .epoch-era-reader .entry .entry-content{border:0;padding-inline:0}
+ body[data-epoch-room="chronicle"] #main .timeline .entry .date::after{top:1.95rem}
+ body[data-epoch-room="dossier"] #main .epoch-dossier-reader .dossier-body{padding:19px 15px 23px}
+ body[data-epoch-room="dossier"] #main .dossier-body>.eyebrow{font-size:1.08rem}
+ body[data-epoch-room="sources"] #main .source-list ol{padding-inline:32px 13px}
+}
+body[data-epoch-room="sources"] #main .source-list li::marker{color:#785139}
+/* Chapter-specific marginal engravings and light: period labels still come
+   solely from the historical source. Additional abstract motifs are decorative. */
+body[data-epoch-room="era"][data-epoch-desk="revolution"]{--epoch-engraving:url("/epoch/art/balance.svg?v=652cb2e5a8c8");--epoch-glow:#ad7751;--epoch-night:#2f2336}
+body[data-epoch-room="era"][data-epoch-desk="restoration"]{--epoch-engraving:url("/epoch/art/railway.svg?v=c50210e6960d");--epoch-glow:#d19461;--epoch-night:#252d37}
+body[data-epoch-room="era"][data-epoch-desk="nations"]{--epoch-engraving:url("/epoch/art/constitution.svg?v=1ebf4426fd81");--epoch-glow:#ad8669;--epoch-night:#293144}
+body[data-epoch-room="era"][data-epoch-desk="global-capital"]{--epoch-engraving:url("/epoch/art/compass.svg?v=2e1789744fc1");--epoch-glow:#c29550;--epoch-night:#212d3b}
+body[data-epoch-room="era"][data-epoch-desk="great-war"]{--epoch-engraving:url("/epoch/art/broken-dial.svg?v=cbc0d3ec1f17");--epoch-glow:#9f6863;--epoch-night:#2c2535}
+body[data-epoch-room="era"][data-epoch-desk="fragile-peace"]{--epoch-engraving:url("/epoch/art/folios.svg?v=e8baf84ae678");--epoch-glow:#bd9466;--epoch-night:#2e2a42}
+body[data-epoch-room="dossier"][data-epoch-desk="fiscal-power"],body[data-epoch-room="dossier"][data-epoch-desk="meiji-land-tax"]{--epoch-engraving:url("/epoch/art/balance.svg?v=652cb2e5a8c8");--epoch-night:#302a37}
+body[data-epoch-room="dossier"][data-epoch-desk="citizenship"],body[data-epoch-room="dossier"][data-epoch-desk="parliamentary-power"]{--epoch-engraving:url("/epoch/art/constitution.svg?v=1ebf4426fd81");--epoch-night:#293345}
+body[data-epoch-room="dossier"][data-epoch-desk="labor-and-insurance"]{--epoch-engraving:url("/epoch/art/watchwork.svg?v=7a89680dc725");--epoch-night:#2c2e37}
+body[data-epoch-room="dossier"][data-epoch-desk="infrastructure-and-empire"],body[data-epoch-room="dossier"][data-epoch-desk="postal-union"]{--epoch-engraving:url("/epoch/art/railway.svg?v=c50210e6960d");--epoch-night:#263840}
+body[data-epoch-room="dossier"][data-epoch-desk="east-asia"],body[data-epoch-room="dossier"][data-epoch-desk="zollverein"]{--epoch-engraving:url("/epoch/art/compass.svg?v=2e1789744fc1");--epoch-night:#2c3542}
+body[data-epoch-room="dossier"][data-epoch-desk="haiti-sovereignty"]{--epoch-engraving:url("/epoch/art/folios.svg?v=e8baf84ae678");--epoch-night:#392b38}
+body[data-epoch-room="dossier"][data-epoch-desk="institutions-of-peace"]{--epoch-engraving:url("/epoch/art/broken-dial.svg?v=cbc0d3ec1f17");--epoch-night:#342b3c}
+/* Keep long painted title lines balanced rather than leaving a lone glyph. */
+body.epoch-hierarchy.epoch-page[data-epoch-room] #main :is(.intro,.dossier-section,.method .wrap,.source-list,.era-head)>h1,
+body.epoch-hierarchy.epoch-page[data-epoch-room] #main .era-head>div>h1{text-wrap:balance}
