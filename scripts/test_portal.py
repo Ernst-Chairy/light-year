@@ -871,8 +871,12 @@ def check_matchday(browser):
                 assert page.locator('[data-goalless="verified"]').is_visible()
                 assert page.locator('.chronology-head .field-ref').get_attribute('href')=='https://www.premierleague.com/en/match/'+report
                 assert page.locator('.match-chronology .no-data').count()==0
+                if not page.locator('#archiveIndex').evaluate('e=>e.open'):
+                    page.locator('#archiveIndex summary').click()
+                assert page.locator('#archiveEvidence').is_visible()
                 page.locator('#archiveEvidence').select_option('events')
-                assert page.locator('#archiveResults [data-match="'+jid+'"]').count()==1
+                assert page.locator('#archiveEvidence').input_value()=='events'
+                assert page.locator('#archiveResults [data-match="'+jid+'"]').is_visible()
             else:
                 assert page.locator('[data-goalless="verified"]').count()==0
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),jid
