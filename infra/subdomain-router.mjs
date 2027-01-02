@@ -151,8 +151,8 @@ function sqlPath(pathname){
   return sqlPages.has(page)?page:null;
 }
 // Exact Python teaching pages; the archive contains only synthetic sample files and code.
-const pythonPages=new Set(["/python/","/python/basics/","/python/quality/","/python/report/"]);
-const pythonAssets=new Set(["/python/course.css","/python/course.js","/python/files/python-practice.zip"]);
+const pythonPages=new Set(["/python/","/python/basics/","/python/quality/","/python/report/","/python/market/"]);
+const pythonAssets=new Set(["/python/course.css","/python/course.js","/python/files/python-practice.zip","/python/files/python-market-evidence.zip"]);
 function pythonPath(pathname){
  const publicPath=pathname.startsWith("/learn/")?pathname.slice("/learn".length):pathname;
  if(pythonAssets.has(publicPath))return publicPath;

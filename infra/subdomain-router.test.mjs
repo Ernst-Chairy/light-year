@@ -259,13 +259,13 @@ for(const path of ["/sql/course.css","/sql/course.js","/sql/files/rollout.sql","
 for(const path of ["/sql/files/private.sql","/sql-src/queries.py","/sql-src/quarterly.py","/sql/unknown/","/learn/sql/private.csv","/sql/files/","/sql/quarterly/private.csv","/sql/files/quarterly.sql.bak","/sql/files/quarterly-brief.md/private"])assert.equal(originPath("learn",path),null);
 console.log("SQL course, local practice downloads, exact aliases and denied private paths passed.");
 
-for(const route of ["/python/","/python/basics/","/python/quality/","/python/report/"]){
+for(const route of ["/python/","/python/basics/","/python/quality/","/python/report/","/python/market/"]){
  assert.equal(originPath("learn",route),"/learn"+route);
  assert.equal(originPath("learn",route.slice(0,-1)),"/learn"+route);
  assert.equal(originPath("learn","/learn"+route+"index.html"),"/learn"+route);
 }
-for(const path of ["/python/course.css","/python/course.js","/python/files/python-practice.zip"])assert.equal(originPath("learn",path),"/learn"+path);
-for(const path of ["/python/files/private.csv","/python-src/solution.py","/python/unknown/","/learn/python/private.json","/python/files/"])assert.equal(originPath("learn",path),null);
+for(const path of ["/python/course.css","/python/course.js","/python/files/python-practice.zip","/python/files/python-market-evidence.zip"])assert.equal(originPath("learn",path),"/learn"+path);
+for(const path of ["/python/files/private.csv","/python-src/solution.py","/python/unknown/","/learn/python/private.json","/python/files/","/python/market/private.csv","/python/files/python-market-evidence.zip.bak","/python-src/market-solution.py"])assert.equal(originPath("learn",path),null);
 console.log("Python course rooms and practice archive exact paths and deny paths passed.");
 
 for(const route of ["/market-entry/","/market-entry/macro/","/market-entry/trade/","/market-entry/financial-model/","/market-entry/working-capital/"]){
@@ -1131,3 +1131,26 @@ try{
  assert.equal(biQuarterRequests,12);
 }finally{globalThis.fetch=biQuarterFetch;}
 console.log("Power BI quarterly exact archive/CSS/JS, GET/HEAD, aliases, MIME, bytes and private/host denials passed.");
+
+// Exact new real-data Python archive (public only through the explicit allowlist).
+const pythonMarketPath="/learn/python/files/python-market-evidence.zip";
+const pythonMarketBytes=readFileSync(new URL(".."+pythonMarketPath,import.meta.url));
+const pythonMarketFetch=globalThis.fetch;let pythonMarketRequests=0;
+globalThis.fetch=async(target,options)=>{
+ const u=new URL(target);assert.equal(u.origin,"https://www.light-year.space");assert.equal(u.pathname,pythonMarketPath);
+ pythonMarketRequests++;return new Response(options.method==="HEAD"?null:pythonMarketBytes,{status:200,headers:{"content-type":"application/zip"}});
+};
+try{
+ for(const alias of [pythonMarketPath,pythonMarketPath.slice("/learn".length)]){
+  for(const method of ["GET","HEAD"]){
+   const response=await router.fetch(new Request("https://learn.light-year.space"+alias,{method}));
+   assert.equal(response.status,200);assert.equal(response.headers.get("content-type"),"application/zip");
+   if(method==="GET")assert.deepEqual(Buffer.from(await response.arrayBuffer()),pythonMarketBytes);
+   else assert.equal((await response.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ["journal","projects","explore","universe","epoch","career"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404);
+ }
+ for(const path of ["/python/market/private.csv","/python/files/python-market-evidence.zip.bak","/python-src/market-solution.py","/scripts/python_market.py"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(pythonMarketRequests,4);
+}finally{globalThis.fetch=pythonMarketFetch;}
+console.log("Python market evidence archive: exact GET/HEAD, aliases, MIME, bytes and private/host denials passed.");

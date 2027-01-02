@@ -122,6 +122,19 @@ def check(browser,origin,out):
         assert page.locator('#forecast strong').all_inner_texts()==['48000','7000','2']
         page.locator('#language').click()
         assert page.locator('h1').inner_text()=='指标、图表与导出'
+        page.locator('.excel-pager a[href$="market/"]').click()
+        assert page.locator('h1').inner_text()=='真实市场证据：五国数据对账'
+        for name in ('coverage','pivot','ports','reconcile'):page.locator('#market-'+name+' summary').click()
+        assert page.locator('#market-coverage tbody tr').count()==9
+        assert page.locator('#market-pivot strong').all_inner_texts()==['80','75','5']
+        assert page.locator('#market-ports tbody tr').count()==5
+        assert page.locator('#market-reconcile strong').all_inner_texts()==['9','80','5']
+        audit('market')
+        with page.expect_download() as download:page.locator('a[download][href$="python-market-evidence.zip"]').click()
+        assert download.value.path().read_bytes()==(ROOT/'learn/python/files/python-market-evidence.zip').read_bytes()
+        page.locator('#language').click()
+        assert page.locator('h1').inner_text()=='Real market evidence: five-country data audit'
+        audit('market-en')
         assert not errors,errors
         page.close()
 if __name__=='__main__':

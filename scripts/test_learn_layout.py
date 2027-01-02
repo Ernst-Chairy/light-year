@@ -21,7 +21,7 @@ assert custom.index('id="code-critical"')<custom.index('/learn/portal.css')
 # All six related courses share the document shell while keeping their
 # own exact routes, CSS/JS, bilingual navigation and authored main content.
 root=Path(__file__).resolve().parents[1]
-for course,section,count in [('excel','excel',5),('project-management','project-management',4),('sql','sql',5),('python','python',4),('power-bi','powerbi',5),('market-entry','market-entry',5)]:
+for course,section,count in [('excel','excel',5),('project-management','project-management',4),('sql','sql',5),('python','python',5),('power-bi','powerbi',5),('market-entry','market-entry',5)]:
     pages=sorted((root/'learn'/course).glob('**/index.html'))
     assert len(pages)==count,(course,len(pages))
     for page in pages:
