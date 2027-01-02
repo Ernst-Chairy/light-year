@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/english-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","directory":"lessons/","introduction":"lessons/introduction/","opinion":"lessons/opinion/","update":"lessons/project-update/","data":"lessons/data-brief/","retell":"lessons/listen-retell/","quiz":"practice/","roadmap":"roadmap/"}
+PAGES={"overview":"","directory":"lessons/","introduction":"lessons/introduction/","opinion":"lessons/opinion/","update":"lessons/project-update/","data":"lessons/data-brief/","retell":"lessons/listen-retell/","interview":"lessons/interview/","quiz":"practice/","roadmap":"roadmap/"}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):
@@ -20,7 +20,7 @@ def route(r):
     return r.fulfill(status=404,body="Not found")
 def run():
     pages=list((ROOT/"learn/english").rglob("index.html"))
-    assert len(pages)==9
+    assert len(pages)==10
     assert all('/learn/english/course.css' in f.read_text() for f in pages)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get("CHROME_PATH","/usr/bin/google-chrome"),args=["--no-sandbox"])
@@ -67,7 +67,7 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"english-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":assert page.locator(".en-directory-card").count()==3
-                    if name=="directory":assert page.locator(".en-directory-card").count()==5
+                    if name=="directory":assert page.locator(".en-directory-card").count()==6
                     if name in ("introduction","opinion","update","data"):
                         assert page.locator(".phrase-grid > div").count()==3
                         assert page.locator(".phrase-grid p[lang=en]").count()==3
@@ -160,6 +160,32 @@ def run():
                             page.locator("#learn-bookmark-action").click()
                             assert "/english/lessons/listen-retell/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
                             page.locator("#learn-bookmark-action").click()
+                    if name=="interview":
+                        cases=page.locator(".interview-case")
+                        assert cases.count()==3
+                        assert page.locator(".interview-review[open]").count()==0
+                        assert page.locator(".interview-followup[open]").count()==0
+                        state=page.evaluate("localStorage.getItem('light-year.english.v1')")
+                        for i in range(3):
+                            case=cases.nth(i)
+                            assert case.locator(".interview-question").is_visible()
+                            assert case.locator(".interview-sample").is_hidden()
+                            case.locator(".interview-followup summary").press("Enter")
+                            assert case.locator(".interview-followup p[lang=en]").is_visible()
+                            assert case.locator(".interview-sample").is_hidden()
+                            case.locator(".interview-review summary").press("Enter")
+                            assert case.locator(".interview-sample").is_visible()
+                            assert case.locator(".interview-checks input").count()==2
+                            case.locator(".interview-checks input").first.check()
+                        page.locator("#language").click()
+                        assert page.locator(".interview-review[open]").count()==3
+                        assert cases.first.locator(".interview-checks input").first.is_checked()
+                        page.locator("#language").click()
+                        assert page.locator("html").get_attribute("lang")==lang
+                        assert page.evaluate("localStorage.getItem('light-year.english.v1')")==state
+                        page.locator("#learn-bookmark-action").click()
+                        assert "/english/lessons/interview/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
+                        page.locator("#learn-bookmark-action").click()
                     if name=="quiz":
                         assert page.locator(".answers button").count()==4
                         page.locator(".answers button").first.click()
