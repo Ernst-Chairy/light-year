@@ -2,12 +2,15 @@
 from pathlib import Path
 from urllib.parse import urlparse
 import base64, mimetypes, re, html, csv, sqlite3
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
 from playwright.sync_api import sync_playwright
 from test_career_poetic_nav import verify_reader_focus
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/desk-views"); OUT.mkdir(exist_ok=True)
 HOST="https://career.light-year.space"
-PAGES={"project":"paths/project/","management":"paths/management/","bi":"paths/bi/","finance":"paths/finance/","margin":"cases/margin/","rollout":"cases/rollout/","evidence":"evidence/"}
+PAGES={"project":"paths/project/","management":"paths/management/","bi":"paths/bi/","finance":"paths/finance/","market-development":"paths/market-development/","margin":"cases/margin/","rollout":"cases/rollout/","evidence":"evidence/"}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("career.light-year.space","light-year.space","www.light-year.space"):return r.abort()
@@ -18,6 +21,40 @@ def route(r):
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+# Chrome can cancel a native attachment transfer when its HTTPS request is
+# fulfilled by Playwright's interception layer. Keep the exact virtual-host
+# HTTP-byte check and use a real loopback static server to exercise the same
+# native authored anchor, with no mocked download response.
+class QuietStatic(SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+def verify_native_download(page, href):
+    assert href.startswith("/career/"),href
+    expected=(ROOT/href.lstrip("/")).read_bytes()
+    assert page.locator(f'a[download][href="{href}"]').count()>=1
+    payload=page.evaluate("""async href=>{const r=await fetch(href);if(!r.ok)throw Error(r.status);return Array.from(new Uint8Array(await r.arrayBuffer()))}""",href)
+    assert bytes(payload)==expected,href
+    path=urlparse(page.url).path
+    if not path.startswith("/career/"):path="/career"+path
+    with ThreadingHTTPServer(("127.0.0.1",0),partial(QuietStatic,directory=str(ROOT))) as server:
+        thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+        native=page.context.browser.new_page(accept_downloads=True,java_script_enabled=False)
+        try:
+            native.goto(f"http://127.0.0.1:{server.server_port}"+path)
+            anchor=native.locator(f'a[download][href="{href}"]').first
+            # Some original case downloads live inside closed worked-solution
+            # disclosures. Open the native summaries in document order, as a
+            # reader does; do not remove hidden state or force the link.
+            for disclosure in anchor.locator("xpath=ancestor::details").all():
+                if disclosure.get_attribute("open") is None:
+                    disclosure.locator(":scope > summary").click()
+                    assert disclosure.get_attribute("open") is not None,href
+            assert anchor.is_visible(),href
+            with native.expect_download() as info:anchor.click()
+            assert info.value.suggested_filename==Path(href).name,href
+            assert info.value.path().read_bytes()==expected,href
+            print(f"Native HTTP download checked: {href}",flush=True)
+        finally:
+            native.close();server.shutdown();thread.join()
 def verify_real_case(page, lang, width, native_download=True):
     source=ROOT/"career/cases/business-performance/company-quarter.csv"
     data={r["period"]:r for r in csv.DictReader(source.open()) if r["period"] in ("2025Q3","2026Q3")}
@@ -89,9 +126,7 @@ def verify_real_case(page, lang, width, native_download=True):
             assert a.get_attribute("download") is not None
             payload=page.evaluate("""async href=>{const r=await fetch(href);if(!r.ok)throw Error(r.status);return Array.from(new Uint8Array(await r.arrayBuffer()))}""",href)
             assert bytes(payload)==(ROOT/href.lstrip("/")).read_bytes()
-            if native_download:
-                with page.expect_download() as info:a.click()
-                assert info.value.path().read_bytes()==(ROOT/href.lstrip("/")).read_bytes()
+            if native_download:verify_native_download(page,href)
     # Language selection is the shared navigation preference, not a stored answer.
     assert all(method=="GET" and payload is None for method,url,payload in requests),requests
     page.reload(wait_until="domcontentloaded")
@@ -178,9 +213,7 @@ def verify_sea_case(page,lang,width,native_download=True):
             href=a.get_attribute("href")
             payload=page.evaluate("""async href=>{const r=await fetch(href);if(!r.ok)throw Error(r.status);return Array.from(new Uint8Array(await r.arrayBuffer()))}""",href)
             assert bytes(payload)==(ROOT/href.lstrip("/")).read_bytes()
-            if native_download:
-                with page.expect_download() as info:a.click()
-                assert info.value.path().read_bytes()==(ROOT/href.lstrip("/")).read_bytes()
+            if native_download:verify_native_download(page,href)
     assert all(method=="GET" and payload is None for method,url,payload in requests),requests
     page.reload(wait_until="domcontentloaded")
     assert actual()==["IDN","MYS","VNM"] and page.locator("#sea-score").inner_text()==""
@@ -199,7 +232,7 @@ def run():
                     page.wait_for_function("document.documentElement.lang === "+repr(lang))
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
-                    pathway=name in ("project","management","bi","finance")
+                    pathway=name in ("project","management","bi","finance","market-development")
                     if name in PAGES:
                         page.wait_for_function("document.body.classList.contains('voyage-enhanced')")
                         assert page.locator("#voyage-nav a").all_text_contents()==(["Career","Projects","Paths","Cases","Radar"] if lang=="en" else ["远航","项目","航线","案例","雷达"])
@@ -307,7 +340,7 @@ def run():
                         assert page.locator("input:not([type=checkbox]),textarea,input[type=file]").count()==0
                         assert page.locator("#count").inner_text()=="0 / 4"
                         assert page.locator("#checks input").count()==4
-                        for route_name in ("project","management","bi","finance"):
+                        for route_name in ("project","management","bi","finance","market-development"):
                             page.locator("#track").select_option(route_name)
                             assert page.locator("#checks input").count()==4
                             page.locator("#checks input").nth(0).check()
@@ -339,8 +372,32 @@ def run():
                         if width==390:
                             for link in page.locator("a[download]").all():
                                 path=link.get_attribute("href")
-                                with page.expect_download() as info:link.click()
-                                assert info.value.path().read_bytes()==(ROOT/path.lstrip("/")).read_bytes(),path
+                                verify_native_download(page,path)
+                        if name=="market-development":
+                            assert page.locator("#market-gates li").count()==4
+                            assert page.locator("#market-metrics li").count()==4
+                            assert page.locator(".market-path-check").count()==3
+                            assert page.locator(".market-path-check[open]").count()==0
+                            before=page.evaluate("JSON.stringify(sessionStorage)")
+                            for summary in page.locator(".market-path-check summary").all():
+                                summary.press("Enter")
+                            assert page.locator(".market-path-check[open]").count()==3
+                            open_before=page.locator(".market-path-check[open]").count()
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+                            assert page.locator(".market-path-check[open]").count()==open_before
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                            assert page.evaluate("JSON.stringify(sessionStorage)")==before
+                            assert page.locator('a[href="/career/cases/sea-market-screen/"]').count()==1
+                            assert page.locator('a[href="/career/cases/market-entry-project/"]').count()==1
+                            if width in (390,1440):
+                                page.goto(HOST+"/paths/")
+                                assert page.locator(".directory-rail li").count()==5
+                                page.locator('#path-market-development a').click()
+                                page.wait_for_url("**/paths/market-development/")
+                                assert page.locator("#market-gates li").count()==4
+                            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                         if name in ("margin","rollout"):
                             sheet=page.locator(".sheet")
                             expected_rows=4 if name=="margin" else 5
@@ -392,5 +449,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("Career inner desk: 84 bilingual page/viewport combinations, six original downloads, unchanged data and all simulated decisions, local-only checklists; six additional Global-e and six Southeast Asia real-data views; all four pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
+    print("Career inner desk: 96 bilingual page/viewport combinations, seven original downloads, unchanged data and all simulated decisions, local-only checklists; six additional Global-e and six Southeast Asia real-data views; all five pathways, both real case tools and ephemeral checklist unified mast and genuine fixed sea motion.")
 if __name__=="__main__":run()

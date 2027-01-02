@@ -179,7 +179,7 @@ def inspect(page,relative,lang,width,font_loads):
 def run():
     pages=source_checks()
     OUT.mkdir(parents=True,exist_ok=True)
-    representatives={'index.html','jobs/index.html','jobs/briefings/index.html','projects/index.html','projects/profile/index.html','paths/project/index.html','cases/margin/index.html','cases/business-performance/index.html','cases/global-e-bridge/index.html','evidence/index.html'}
+    representatives={'index.html','jobs/index.html','jobs/briefings/index.html','projects/index.html','projects/profile/index.html','paths/project/index.html','paths/market-development/index.html','cases/margin/index.html','cases/business-performance/index.html','cases/global-e-bridge/index.html','evidence/index.html'}
     count=0
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.environ.get("CAREER_NAV_CHROMIUM","/usr/bin/google-chrome"),args=["--no-sandbox"])

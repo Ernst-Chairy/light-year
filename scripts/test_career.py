@@ -4,9 +4,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from test_design import serve, ROOT
 
-PATHS=('project','management','bi','finance')
+PATHS=('project','management','bi','finance','market-development')
 CASES=('rollout','margin')
-FILES=('channel-ledger.csv','rollout-tasks.csv','reconcile.sql','decision-note.md','analysis-brief.md','evidence-brief.md')
+FILES=('channel-ledger.csv','rollout-tasks.csv','reconcile.sql','decision-note.md','analysis-brief.md','evidence-brief.md','market-discovery-brief.md')
 
 def figures():
     f=ROOT/'career/files'

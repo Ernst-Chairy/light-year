@@ -122,7 +122,7 @@ for(const path of ["/non-life/inference/bayes/lab/private/","/non-life/katex/fon
 }
 console.log("All 53 explicit non-life page paths, aliases, math assets and deny paths passed.");
 // Public Career deep links, aliases and original downloadable worksheets only.
-for(const sub of ['paths','projects','projects/profile','cases','paths/project','paths/management','paths/bi','paths/finance','cases/rollout','cases/margin','cases/global-e-bridge','cases/sea-market-screen','cases/business-performance','cases/market-entry-project','evidence']){
+for(const sub of ['paths','projects','projects/profile','cases','paths/project','paths/management','paths/bi','paths/finance','paths/market-development','cases/rollout','cases/margin','cases/global-e-bridge','cases/sea-market-screen','cases/business-performance','cases/market-entry-project','evidence']){
   const route='/'+sub+'/';
   for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])
     assert.equal(originPath('career',p),'/career'+route,p);
@@ -134,10 +134,12 @@ for(const path of ['/projects/zh','/projects/zh/','/projects/zh/index.html','/ca
 }
 assert.equal(visitorUrl('/career/projects/zh/','https://www.light-year.space/'),'https://career.light-year.space/projects/');
 assert.equal(originPath('career','/projects/zh/private/'),null);
+assert.equal(originPath('career','/paths/market-development/private/'),null);
+assert.equal(originPath('career','/files/market-discovery-brief-private.md'),null);
 assert.equal(originPath('career','/projects/private/'),null);
 assert.equal(originPath('career','/projects/profile/private/'),null);
 assert.equal(originPath('career','/projects/profile/resume.pdf'),null);
-for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','analysis-brief.md','decision-note.md','evidence-brief.md']){
+for(const file of ['channel-ledger.csv','rollout-tasks.csv','reconcile.sql','analysis-brief.md','decision-note.md','evidence-brief.md','market-discovery-brief.md']){
   const path='/files/'+file;
   assert.equal(originPath('career',path),'/career'+path);
   assert.equal(visitorUrl('/career'+path,'https://www.light-year.space/'),'https://career.light-year.space'+path);
@@ -1229,3 +1231,37 @@ try{
  assert.equal(marketHeadRequests,2);
 }finally{globalThis.fetch=sqlMarketFetch;}
 console.log("SQL market public HEAD aliases and private-source denials passed.");
+
+// Market-development path and public blank template: exact GET/HEAD, aliases, other-host and private denials.
+const marketPath='/paths/market-development/';
+const marketBrief='/files/market-discovery-brief.md';
+for(const host of ['journal','explore','learn','universe','epoch','projects']){
+ for(const path of [marketPath,marketBrief])assert.equal(originPath(host,path),null);
+}
+assert.equal(originPath('career','/career'+marketBrief),'/career'+marketBrief);
+assert.equal(originPath('career','/career'+marketPath+'index.html'),'/career'+marketPath);
+const marketCareerAssets=new Map([
+ ['/career'+marketPath,{body:readFileSync(new URL('../career'+marketPath+'index.html',import.meta.url)),type:'text/html; charset=utf-8',methods:['HEAD']}],
+ ['/career'+marketBrief,{body:readFileSync(new URL('../career'+marketBrief,import.meta.url)),type:'text/plain; charset=utf-8',methods:['GET','HEAD']}]
+]);
+const careerMarketFetch=globalThis.fetch;
+let careerMarketRequests=0;
+globalThis.fetch=async(target,options)=>{
+ const u=new URL(target),asset=marketCareerAssets.get(u.pathname);
+ assert.equal(u.origin,'https://www.light-year.space');assert.ok(asset);
+ assert.ok(asset.methods.includes(options.method));careerMarketRequests++;
+ return new Response(options.method==='HEAD'?null:asset.body,{status:200,headers:{'content-type':asset.type,'content-length':String(asset.body.length)}});
+};
+try{
+ for(const [path,asset] of marketCareerAssets) for(const alias of [path,path.slice('/career'.length)]) {
+  for(const method of asset.methods) {
+   const res=await router.fetch(new Request('https://career.light-year.space'+alias,{method}));
+   assert.equal(res.status,200);assert.equal(res.headers.get('content-length'),String(asset.body.length));
+   if(method==='GET')assert.deepEqual(Buffer.from(await res.arrayBuffer()),asset.body);
+   else assert.equal((await res.arrayBuffer()).byteLength,0);
+  }
+  for(const host of ['journal','explore','learn','universe','epoch','projects'])assert.equal((await router.fetch(new Request('https://'+host+'.light-year.space'+alias))).status,404);
+ }
+ assert.equal(careerMarketRequests,6);
+}finally{globalThis.fetch=careerMarketFetch;}
+console.log('Market development public route and brief GET/HEAD bytes, aliases and privacy passed.');
