@@ -100,8 +100,19 @@ def run():
             page.goto(HOST+"/dossiers/")
             assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('folios.svg')")
             page.goto(HOST+"/dossiers/meiji-land-tax/")
-            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('balance.svg')")
-            assert page.locator('.dossier-body').evaluate("e=>{let c=getComputedStyle(e);return c.backgroundImage.includes('245, 237, 221') && c.color==='rgb(51, 39, 36)'}")
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('meiji-field-portrait.webp')")
+            assert page.locator('.dossier-body').evaluate("e=>{let c=getComputedStyle(e);return c.backgroundImage.includes('245, 237, 221') && c.color==='rgb(56, 43, 38)'}")
+            # Pause follows the user across pages; the painted field is fixed and
+            # its own gentle lamplight moves only when the user resumes.
+            control=page.locator('.epoch-light-toggle')
+            assert control.get_attribute('aria-pressed')=='true'
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+            control.click();assert control.get_attribute('aria-pressed')=='false'
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='epoch-meiji-lamplight'")
+            before=page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform")
+            page.wait_for_function("prior=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform!==prior",arg=before,timeout=10000)
+            control.click();assert control.get_attribute('aria-pressed')=='true'
+            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
             page.goto(HOST+"/method/")
             assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('compass.svg')")
             page.goto(HOST+"/sources/")

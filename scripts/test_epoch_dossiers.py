@@ -61,6 +61,23 @@ def run():
                             assert page.locator(".meiji-rate").all_text_contents()==["3%","2.5%"]
                             assert page.locator(".meiji-burden-row>strong").all_text_contents()==["25.00%","50.00%","20.83%","41.67%"]
                             assert page.locator(".meiji-track i").evaluate_all("es=>es.map(e=>parseFloat(e.style.width))")==[25,50,20.8333,41.6667]
+                            # Only this dossier has an original scenic reading room. Verify
+                            # the selected orientation, real decoded art and hand-lettered
+                            # title, exact existing financial values, and constrained wrapping.
+                            portrait=page.evaluate("matchMedia('(orientation: portrait)').matches")
+                            art='meiji-field-portrait.webp' if portrait else 'meiji-field-landscape.webp'
+                            other='meiji-field-landscape.webp' if portrait else 'meiji-field-portrait.webp'
+                            assert page.evaluate("a=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes(a)",art)
+                            assert page.evaluate("a=>!performance.getEntriesByType('resource').some(e=>e.name.includes(a))",other)
+                            assert page.evaluate("""async (a)=>{const u=[...document.querySelectorAll('link[rel=preload][as=image]')].find(e=>e.href.includes(a));if(!u||!matchMedia(u.media).matches)return false;const i=new Image();i.src=u.href;await i.decode();return i.naturalWidth=== (a.includes('portrait')?1024:1672)&&i.naturalHeight===(a.includes('portrait')?1536:941)}""",art)
+                            assert page.locator('.meiji-art-credit').is_visible()
+                            title=page.locator('.dossier-title')
+                            assert title.text_content()==('One parcel, two ledgers: the political economy of Meiji land taxation' if lang=='en' else '一块土地，两份账簿：明治地租改革的政治经济学')
+                            family='Epoch Meiji Brush' if lang=='zh-CN' else 'Light Year Navigation Tangerine'
+                            assert title.locator('.meiji-title-main').evaluate("""async (h,f)=>{const s=getComputedStyle(h),faces=await document.fonts.load(s.fontWeight+' '+s.fontSize+' "'+f+'"',h.textContent);const r=document.createRange();r.selectNodeContents(h);const t=r.getBoundingClientRect();return s.fontFamily.includes(f)&&faces.length>0&&faces.every(x=>x.status==='loaded')&&t.left>=-1&&t.right<=innerWidth+1&&t.height>0}""",family)
+                            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+                            assert page.locator('.meiji-track i').evaluate_all("es=>es.every(e=>Math.abs(e.getBoundingClientRect().width/e.parentNode.getBoundingClientRect().width*100-parseFloat(e.style.width))<.9)")
+                            assert page.locator('.meiji-rate-card').evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
                             target=page.locator(".meiji-burden")
                         elif name=="haiti-sovereignty":
                             assert page.locator(".epoch-debt-equation strong").all_text_contents()==["24","6","30"]
