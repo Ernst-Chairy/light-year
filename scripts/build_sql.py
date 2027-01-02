@@ -1,6 +1,6 @@
 """Build executable SQLite practice and bilingual lessons from the PM course inputs."""
 from __future__ import annotations
-import argparse,csv,html,sqlite3,sys
+import argparse,csv,html,sqlite3,sys,hashlib
 from pathlib import Path
 from learn_layout import commercial_shell
 ROOT=Path(__file__).resolve().parents[1]
@@ -139,7 +139,7 @@ def shell(path,z,e,body):
         main_classes='shell excel-main sql-main',
         nav=[(BASE,'总览','Overview'),(BASE+'basics/','基础查询','Basics'),(BASE+'joins/','汇总关联','Joins'),(BASE+'analysis/','经营分析','Analysis'),(BASE+'quarterly/','季度','Quarters'),(BASE+'market/','市场','Markets')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-2/','第二周学习路线','Week 2 pathway'),('https://learn.light-year.space/project-management/','项目管理实战','Project delivery case')],
-        body=body,styles=('/home/learn-sky.css','/learn/sql/course.css?v=library-2'),scripts=('/learn/sql/course.js?v=library-2',))
+        body=body,styles=('/home/learn-sky.css','/learn/sql/course.css?v=library-2'),scripts=('/learn/sql/course.js?v=library-2',)+(('/home/learn-reading.js?v='+hashlib.sha256((ROOT/'home/learn-reading.js').read_bytes()).hexdigest()[:12],) if path=='market/' else ()))
 home=title('FIELD GUIDE','SQL 经营分析实战','SQL for business analysis',('从原创海外项目台账入门，再进入实际公开公司财报。理解数据粒度、独立写查询，最后输出可复核的经营分析。','Start with the fictional overseas rollout, then move into actual public company disclosures. Understand row grain, write queries independently and produce auditable operating analysis.'))
 home+='<div class="scope-note">'+p('前三课使用原创模拟项目，第四课使用Global-e公开实际季度财报，第五课使用世界银行公开数据；三套数据库分开。结果经过 SQLite 执行核对；浏览器不执行你输入的 SQL。下载本地练习器独立运行，无账户、远程服务或个人数据记录。','The first three lessons use an original fictional project, the fourth actual public Global-e quarterly disclosures and the fifth public World Bank data, in three separate databases. Results are verified by SQLite. The browser does not execute your SQL. Use the downloadable local runner independently, without an account, remote service or personal records.')+'</div>'
 home+='<div class="sql-facts">'+''.join('<div><strong>'+n+'</strong>'+b('span',z,e)+'</div>' for n,z,e in [('10','项目 / 财报 / 市场表','Project / quarterly / market tables'),('16 + 11','合成与真实查询','Fictional + real-data queries'),('5','独立实战课','Lessons')])+'</div>'

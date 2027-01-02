@@ -148,7 +148,7 @@ def run():
                         page.screenshot(path=str(OUT/f"sql-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":
                         assert page.locator(".route-card").count()==5
-                        assert page.locator('.route-card a[href="/learn/sql/quarterly/","/learn/sql/market/"]').count()==1
+                        assert page.locator('.route-card a[href="/learn/sql/quarterly/"]').count()==1
                         assert page.locator('.route-card a[href="/learn/sql/market/"]').count()==1
                         assert page.locator(".sql-schema>div").count()==6
                         assert page.locator(".sql-facts strong").all_text_contents()==["10","16 + 11","5"]
@@ -258,7 +258,7 @@ def run():
                     assert page.locator("#open-sql").is_visible()
                     page.locator("#open-sql").click()
                     page.wait_for_url("**/sql/")
-                    page.locator('.route-card a[href="/learn/sql/quarterly/","/learn/sql/market/"]').click()
+                    page.locator('.route-card a[href="/learn/sql/quarterly/"]').click()
                     page.wait_for_url("**/sql/quarterly/")
                     page.locator("#learn-bookmark-action").click()
                     assert page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")==["/sql/quarterly/"]
