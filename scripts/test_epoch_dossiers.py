@@ -17,6 +17,48 @@ def route(r):
     f=ROOT/path.lstrip("/")
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
+def verify_zollverein_reader(page,lang,width):
+    guide=page.locator(".zoll-guide")
+    assert guide.is_visible() and page.locator("#epoch-zollverein-reader-style").count()==1
+    assert guide.locator("h2").inner_text()==("Read this dossier through its evidence" if lang=="en" else "循着史料读下去")
+    assert guide.locator(".zoll-evidence-link strong").all_text_contents()==["420,301 → 510,628","100 − 10 = 90","58"]
+    assert page.locator(".zoll-kind").all_text_contents()==(["A / RETROSPECTIVE ESTIMATES","B / ILLUSTRATIVE ONLY","C / STATUTORY ALLOCATION"] if lang=="en" else ["A / 回溯估算","B / 虚构教学算例","C / 条约法定构成"])
+    ids=["zoll-area","zoll-settlement","zoll-votes","zoll-border","zoll-controls","zoll-accounts","zoll-legislation","zoll-analysis","zoll-sources"]
+    links=guide.locator("a")
+    assert links.evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["#"+i for i in ids]
+    assert links.evaluate_all("es=>es.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)")
+    assert page.evaluate("ids=>ids.every(id=>document.querySelectorAll('#'+id).length===1)",ids)
+    assert page.locator(".zoll-chapter").count()==4
+    assert page.locator(".zoll-area-bar>strong").all_text_contents()==["420,301","447,507","492,621","510,628"]
+    assert page.locator(".zoll-vote-bar>strong").all_text_contents()==["17","6","4","4","3","3","21"]
+    assert page.locator(".zoll-area-scale .zoll-scale-track").inner_text().split()==["0","550,000"]
+    assert page.locator(".zoll-votes-scale .zoll-scale-track").inner_text().split()==["0","58"]
+    assert page.locator(".zoll-threshold").inner_text()==("30 votes: majority threshold only if all 58 votes are valid." if lang=="en" else "30 票：仅当 58 票均有效时的过半门槛。")
+    assert page.locator(".epoch-debt-track i").evaluate_all("es=>es.every(e=>Math.abs(e.getBoundingClientRect().width/e.parentElement.getBoundingClientRect().width*100-parseFloat(e.style.width))<.9)")
+    assert page.locator(".zoll-vote-bar .epoch-debt-track").evaluate_all("es=>es.every(e=>Math.abs(parseFloat(getComputedStyle(e,'::after').left)/e.getBoundingClientRect().width-30/58)<.012)")
+    rows=page.locator(".zoll-table tbody tr")
+    assert rows.evaluate_all("es=>es.map(e=>Array.from(e.cells).map(c=>c.textContent.trim()))")==[["A","60%","70","54","-16"],["B","30%","20","27","+7"],["C","10%","0","9","+9"],["Total" if lang=="en" else "总计","100%","90","90","0"]]
+    # All table cells are printed on the new warm folio; signs stay readable
+    # without relying on colour, and positive/negative values have clear contrast.
+    assert page.locator(".zoll-table tbody tr:not(:last-child) td").evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgb(239, 226, 201)')")
+    assert page.locator(".zoll-table [data-settlement='-16'] td:last-child").evaluate("e=>getComputedStyle(e).color==='rgb(130, 62, 50)'")
+    assert page.locator(".zoll-table [data-settlement='7'] td:last-child").evaluate("e=>getComputedStyle(e).color==='rgb(54, 94, 69)'")
+    assert page.locator(".zoll-table th[scope='row']").count()==4
+    assert page.locator(".zoll-table th[scope='col']").count()==5
+    assert page.locator(".zoll-table").evaluate("e=>e.scrollWidth<=e.clientWidth+1"),(lang,width,"table overflow")
+    assert page.locator(".mast").evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
+    if width in (390,1440):
+        for id in ids:
+            guide.locator(f'a[href="#{id}"]').click()
+            page.wait_for_url("**/#"+id)
+            page.wait_for_function("id=>{const r=document.getElementById(id).getBoundingClientRect();return r.top>=-2&&r.top<innerHeight}",arg=id)
+        page.locator("#language").click()
+        page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+        assert page.url.endswith("#zoll-sources")
+        page.locator("#language").click()
+        page.wait_for_function("document.documentElement.lang === "+repr(lang))
+    print(f"Zollverein {lang} {width}: source-typed index, 9 valid anchors, exact scales, votes, settlement table and original content",flush=True)
+
 def run():
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -30,6 +72,7 @@ def run():
                     page.wait_for_function("document.documentElement.lang === "+repr(lang))
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
+                    if name!="zollverein":assert page.locator("#epoch-zollverein-reader-style,.zoll-guide").count()==0
                     assert page.locator(".mast nav a").count()==5
                     assert page.evaluate("getComputedStyle(document.body,'::before').position==='fixed'")
                     assert page.evaluate("getComputedStyle(document.body).getPropertyValue('--dossier-paper').trim()==='#eee4d2'")
@@ -105,6 +148,7 @@ def run():
                             assert page.locator('.mast').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
                             target=page.locator(".epoch-debt-schedule")
                         elif name=="zollverein":
+                            verify_zollverein_reader(page,lang,width)
                             assert page.locator(".zoll-table tbody tr").count()==4
                             assert page.locator(".zoll-table tbody tr[data-settlement]").evaluate_all("es=>es.map(e=>e.dataset.settlement)")==["-16","7","9"]
                             assert page.locator(".zoll-vote-bar").count()==7

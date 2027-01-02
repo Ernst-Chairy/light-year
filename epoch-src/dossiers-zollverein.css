@@ -1,0 +1,177 @@
+/* A page-local reading index and three documentary evidence folios. No image,
+   font, external stylesheet, or routing dependency is introduced by this room.
+   Existing atmospheric art, ordinary article text and shared controls remain. */
+body[data-epoch-desk="zollverein"] #d09{
+ --zoll-paper:#f3e9d6;--zoll-paper-deep:#e4d4b7;--zoll-ink:#3e342b;
+ --zoll-muted:#5b4c3d;--zoll-rule:#9d8463;--zoll-brick:#805143;
+ --zoll-green:#436955;--zoll-olive:#536c62;--zoll-numeral:Georgia,"Noto Serif CJK SC",serif;
+}
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-guide,.zoll-area,.zoll-settlement,.zoll-votes,.zoll-chapter,#zoll-analysis,#zoll-sources){scroll-margin-top:clamp(20px,4vw,46px)}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide{
+ max-width:70ch;width:100%;margin:0 auto clamp(23px,4vw,42px);padding:clamp(13px,2.3vw,23px);
+ background:linear-gradient(115deg,var(--zoll-paper),var(--zoll-paper-deep));
+ color:var(--zoll-ink);border-block:3px double var(--zoll-rule);
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide-kicker{
+ font:.8rem/1.3 system-ui,sans-serif;color:var(--zoll-brick);letter-spacing:.13em;
+ margin:0 0 7px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide h2{
+ font:400 clamp(1.3rem,2.5vw,1.85rem)/1.35 var(--zoll-numeral);color:#473a2e;margin:0 0 8px;letter-spacing:0
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide-intro{
+ font:400 .87rem/1.65 system-ui,sans-serif;color:var(--zoll-muted);margin:0 0 12px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-index{
+ border-block:1px solid #a389648a;margin:0 0 14px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link{
+ display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;align-items:center;gap:9px 12px;min-height:59px;
+ padding:10px 3px;border-bottom:1px solid #a3896452;color:var(--zoll-ink);text-decoration:none;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link:last-child{border-bottom:0}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link:hover,
+body[data-epoch-desk="zollverein"] #d09 .zoll-chapter-index a:hover{
+ background:#c6ab7a38;color:#654637;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-letter{
+ font:400 1.1rem/1.4 var(--zoll-numeral);color:var(--zoll-brick);border-right:1px solid #a389648a;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-copy{font:500 .91rem/1.45 system-ui,sans-serif;min-width:0}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-copy small{display:block;font:400 .73rem/1.4 system-ui,sans-serif;color:var(--zoll-muted);margin-top:3px}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link strong{
+ font:400 clamp(1.02rem,1.8vw,1.3rem)/1.35 var(--zoll-numeral);font-variant-numeric:tabular-nums;color:#395d49;white-space:nowrap
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link:nth-child(2) strong{color:#815c3b}
+body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link:nth-child(3) strong{color:#775042}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide-chapters{
+ font:600 .74rem/1.4 system-ui,sans-serif;letter-spacing:.075em;color:var(--zoll-brick);margin:0 0 3px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-chapter-index{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-chapter-index a{
+ display:flex;align-items:center;gap:7px;min-height:44px;border-bottom:1px solid #a3896450;
+ font:400 .85rem/1.45 system-ui,sans-serif;color:var(--zoll-ink);padding:2px 4px;text-decoration:none;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide-number{
+ font:400 .85rem/1.4 var(--zoll-numeral);color:var(--zoll-brick);min-width:1.5rem
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-guide a:focus-visible,
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-area,.zoll-settlement,.zoll-votes) :focus-visible{
+ outline:2px solid #805143;outline-offset:3px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-chapter{
+ font-size:clamp(1.04rem,2vw,1.33rem);font-family:var(--zoll-numeral);line-height:1.5;letter-spacing:.035em;
+}
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-area,.zoll-settlement,.zoll-votes){
+ max-width:70ch;margin:1.45rem auto;padding:clamp(13px,2.3vw,23px);border:0;border-block:3px double var(--zoll-rule);
+ border-radius:0;background:linear-gradient(120deg,#f2e7d0,#e5d5b8);color:var(--zoll-ink);
+ box-shadow:none;min-width:0;
+}
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-area,.zoll-settlement,.zoll-votes) .zoll-kind{
+ margin:0 0 7px;color:var(--zoll-brick);font:600 .72rem/1.45 system-ui,sans-serif;letter-spacing:.1em
+}
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-area,.zoll-settlement,.zoll-votes) h3{
+ font:400 clamp(1.18rem,2.25vw,1.55rem)/1.4 var(--zoll-numeral);color:var(--zoll-ink);margin:0 0 12px;
+}
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-area,.zoll-settlement,.zoll-votes) figcaption{
+ font:400 .84rem/1.7 system-ui,sans-serif;color:var(--zoll-muted);margin:16px 0 0;
+ border-top:1px solid #a389648a;padding:10px 0 0;overflow-wrap:anywhere
+}
+body[data-epoch-desk="zollverein"] #d09 :is(.zoll-area,.zoll-settlement,.zoll-votes) figcaption a{
+ color:#315e67;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px
+}
+body[data-epoch-desk="zollverein"] #d09 .epoch-debt-bar{
+ font:.87rem/1.4 system-ui,sans-serif;color:#493d32;font-variant-numeric:tabular-nums;gap:.55rem
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-area :is(.epoch-debt-bar,.zoll-scale){
+ grid-template-columns:3rem minmax(0,1fr) 5rem
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-votes :is(.epoch-debt-bar,.zoll-scale){
+ grid-template-columns:minmax(5.6rem,8.5rem) minmax(0,1fr) 2.1rem
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-scale{
+ display:grid;align-items:end;gap:.55rem;font:400 .72rem/1.4 system-ui,sans-serif;color:var(--zoll-muted);
+ font-variant-numeric:tabular-nums
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-scale>span:last-child{text-align:right;white-space:nowrap}
+body[data-epoch-desk="zollverein"] #d09 .zoll-scale-track{
+ display:flex;justify-content:space-between;gap:5px;border-bottom:1px solid #a389648a;padding-bottom:3px;
+}
+body[data-epoch-desk="zollverein"] #d09 .epoch-debt-bars{gap:10px;margin:10px 0 0}
+body[data-epoch-desk="zollverein"] #d09 .epoch-debt-track{
+ height:13px;border-radius:0;background:#d2c4a4;overflow:hidden;position:relative;
+}
+body[data-epoch-desk="zollverein"] #d09 .epoch-debt-track i{
+ border-radius:0;background:#527967
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-votes .epoch-debt-track i{background:#8a634b}
+body[data-epoch-desk="zollverein"] #d09 .zoll-votes .epoch-debt-track::after{
+ content:"";position:absolute;top:0;bottom:0;left:51.7241%;border-left:1px dashed #634b39;pointer-events:none
+}
+body[data-epoch-desk="zollverein"] #d09 .epoch-debt-bar strong{
+ color:#3f5849;text-align:right;white-space:nowrap
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-votes .epoch-debt-bar strong{color:#744c3d}
+body[data-epoch-desk="zollverein"] #d09 .zoll-threshold{
+ margin:8px 0 5px;color:var(--zoll-muted);font:400 .76rem/1.6 system-ui,sans-serif
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-threshold-mark{
+ display:inline-block;border-left:2px dashed #634b39;height:12px;width:7px;margin-right:5px;vertical-align:-2px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table{
+ border-radius:0;overflow-x:auto;max-width:100%;outline-offset:4px
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table table{
+ min-width:0;max-width:100%;width:100%;table-layout:fixed;border-collapse:collapse;
+ font:400 .86rem/1.4 system-ui,sans-serif;color:var(--zoll-ink);font-variant-numeric:tabular-nums
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table thead{background:#cbb88f;color:#41382d}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table th,
+body[data-epoch-desk="zollverein"] #d09 .zoll-table td{
+ white-space:normal;overflow-wrap:normal;padding:10px 5px;border-bottom:1px solid #a389648a
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table th:first-child{width:15%;text-align:left}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table tbody tr:last-child{color:#3e342b;font-weight:700;border-top:2px double #88704d;background:#ccb78c47}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table td:last-child{color:#3e342b;font-weight:650}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table [data-settlement="-16"] td:last-child{color:#8a483d}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table :is([data-settlement="7"],[data-settlement="9"]) td:last-child{color:#42684e}
+@media(max-width:500px){
+ body[data-epoch-desk="zollverein"] #d09 .zoll-guide{padding:12px}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link{grid-template-columns:1.3rem minmax(0,1fr);gap:4px 7px;padding:9px 2px}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-letter{grid-row:span 2;align-self:start}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-evidence-link strong{grid-column:2;font-size:1.12rem}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-chapter-index{gap:0 9px}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-chapter-index a{font-size:.78rem;gap:4px;padding-inline:1px}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-guide-number{min-width:1.05rem}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-area :is(.epoch-debt-bar,.zoll-scale){grid-template-columns:2.6rem minmax(0,1fr) 4rem;gap:.35rem}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-votes :is(.epoch-debt-bar,.zoll-scale){grid-template-columns:minmax(4.5rem,6rem) minmax(0,1fr) 1.7rem;gap:.35rem}
+ body[data-epoch-desk="zollverein"] #d09 .epoch-debt-bar{font-size:.78rem}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-table table{font-size:.73rem}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-table th,
+ body[data-epoch-desk="zollverein"] #d09 .zoll-table td{padding:8px 3px}
+}
+@media(max-width:350px){
+ body[data-epoch-desk="zollverein"] #d09 .zoll-guide{padding:10px}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-chapter-index{grid-template-columns:1fr}
+ body[data-epoch-desk="zollverein"] #d09 .zoll-table table{font-size:.68rem}
+}
+/* The general atlas table paints individual cells; neutralize those dark
+   cells inside this documentary folio so red/green signed values remain clear
+   on both the complete root edition and the current edge fallback. */
+body[data-epoch-desk="zollverein"] #d09 .zoll-table thead th{
+ background:#cbb88f!important;color:#41382d!important;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table tbody :is(th,td){
+ background:#efe2c9!important;color:#3e342b!important;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table tbody tr:last-child :is(th,td){
+ background:#dfcda8!important;color:#3e342b!important;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table [data-settlement="-16"] td:last-child{
+ color:#823e32!important;
+}
+body[data-epoch-desk="zollverein"] #d09 .zoll-table :is([data-settlement="7"],[data-settlement="9"]) td:last-child{
+ color:#365e45!important;
+}
