@@ -39,13 +39,27 @@ def crumbs(p):
     nodes.append('<span aria-current="page">'+bi(chain[0]["zh"],chain[0]["en"])+'</span>')
     return '<nav class="atlas-crumb" aria-label="Breadcrumb">'+'<span class="crumb-divider" aria-hidden="true">/</span>'.join(nodes)+'</nav>'
 
+def sky_assets():
+    folder=PUBLIC/"sky"
+    hashes={ext:sha256((folder/f"observatory.{ext}").read_bytes()).hexdigest()[:12] for ext in ("css","js")}
+    return f'<link rel="stylesheet" href="/universe/sky/observatory.css?v={hashes["css"]}"><script defer src="/universe/sky/observatory.js?v={hashes["js"]}"></script>'
+
+def sky_room(slug):
+    return {"":"observatory","scale":"distance","planets":"planetary","worlds":"other-worlds",
+            "spaceflight":"exploration","settlement":"settlement","sources":"archives",
+            "light-time":"distance"}[slug.split("/")[0]]
+
+def sky_control():
+    return '<button type="button" class="solar-motion" aria-label="Pause ambient sky" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path class="pause" d="M9 8V16M15 8V16"/><path class="play" d="M10 8l6 4-6 4z"/></svg></button>'
+
+
 def header(p):
     active=p["slug"].split("/")[0]
     links=[]
     for slug,zh,en in NAV:
         current=' aria-current="page"' if slug==active else ''
         links.append(f'<a href="{route(slug)}"{current}>{bi(zh,en)}</a>')
-    return '<header data-poetic-navigation="atlas"><div class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><button id="language" type="button" aria-label="English / 中文">English</button></div>\n<nav class="shell site-nav" aria-label="Atlas chapters">'+''.join(links)+'</nav></header>'
+    return '<header data-poetic-navigation="atlas"><div class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><div class="solar-controls">'+sky_control()+'<button id="language" type="button" aria-label="English / 中文">English</button></div></div>\n<nav class="shell site-nav" aria-label="Atlas chapters">'+''.join(links)+'</nav></header>'
 
 def body(p):
     text=(SRC/p["source"]).read_text(encoding="utf-8").strip()
@@ -81,8 +95,8 @@ def render(p):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{description}</title><meta name="description" content="{description}"><link rel="canonical" href="{HOST+rel}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}</head>
-<body class="{'atlas-page' if rel else 'atlas-home'}"><a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}</head>
+<body class="{'atlas-page' if rel else 'atlas-home'}" data-solar-room="{sky_room(p["slug"])}" data-solar-page="{escape(p["slug"] or "observatory")}"><div class="solar-sky" aria-hidden="true"></div><a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
 {header(p)}
 <main id="main" class="shell {'atlas-reading' if rel else ''}">
 {crumbs(p)}
