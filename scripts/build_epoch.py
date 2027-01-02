@@ -114,6 +114,12 @@ from secondary_editions import edition, exhibit
 def with_folio(source):
     # Insert after shared exhibit CSS, including the existing inline home edition.
     tags=f'<link rel="stylesheet" href="{asset_version("/epoch/folio.css")}"><script defer src="{asset_version("/epoch/folio.js")}"></script>'
+    # A compact page-local editorial style for the long Zollverein reading
+    # index and its evidence displays. It does not load any new public asset.
+    if 'data-epoch-desk="zollverein"' in source:
+        css=(SRC/"dossiers-zollverein.css").read_text(encoding="utf-8")
+        if "</style" in css.lower():raise ValueError("Unsafe closing style tag in Zollverein editorial source")
+        tags+='<style id="epoch-zollverein-reader-style">'+chr(10)+css+chr(10)+'</style>'
     if 'data-epoch-desk="meiji-land-tax"' in source:
         tags+=f'<link rel="preload" as="image" media="(orientation: landscape)" href="{asset_version("/epoch/art/meiji-field-landscape.webp")}"><link rel="preload" as="image" media="(orientation: portrait)" href="{asset_version("/epoch/art/meiji-field-portrait.webp")}"><link rel="stylesheet" href="{asset_version("/epoch/meiji-reading.css")}">'
     if 'data-epoch-desk="postal-union"' in source:
