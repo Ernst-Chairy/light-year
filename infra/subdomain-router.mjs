@@ -151,8 +151,8 @@ function sqlPath(pathname){
   return sqlPages.has(page)?page:null;
 }
 // Exact Python teaching pages; the archive contains only synthetic sample files and code.
-const pythonPages=new Set(["/python/","/python/basics/","/python/quality/","/python/report/"]);
-const pythonAssets=new Set(["/python/course.css","/python/course.js","/python/files/python-practice.zip"]);
+const pythonPages=new Set(["/python/","/python/basics/","/python/quality/","/python/report/","/python/market/"]);
+const pythonAssets=new Set(["/python/course.css","/python/course.js","/python/files/python-practice.zip","/python/files/python-market-evidence.zip"]);
 function pythonPath(pathname){
  const publicPath=pathname.startsWith("/learn/")?pathname.slice("/learn".length):pathname;
  if(pythonAssets.has(publicPath))return publicPath;
@@ -353,6 +353,12 @@ export default {
     const safe = new Response(result.body,result);
     safe.headers.delete("set-cookie");
     safe.headers.set("X-Light-Year-Subdomain",key);
+    // Serve the exact new public practice archive as an attachment, even when
+    // a browser handles an intercepted download as a normal navigation.
+    if(key==="learn" && path==="/learn/python/files/python-market-evidence.zip" && result.status===200){
+      safe.headers.set("Content-Disposition",'attachment; filename="python-market-evidence.zip"');
+    }
+
     if (request.method==="HEAD" || result.status!==200 || !result.headers.get("content-type")?.includes("text/html")) return safe;
     // Links to other collections move to their own verified domains; shared
     // static assets keep same-origin paths and are served above.

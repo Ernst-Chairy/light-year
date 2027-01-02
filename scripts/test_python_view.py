@@ -3,11 +3,12 @@ from pathlib import Path
 from urllib.parse import urlparse
 import base64,mimetypes,zipfile
 from playwright.sync_api import sync_playwright
+from test_design import serve
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/python-views"); OUT.mkdir(exist_ok=True)
 HOST="https://learn.light-year.space"
-PAGES={"overview":"","basics":"basics/","quality":"quality/","report":"report/"}
-COUNTS={"basics":3,"quality":3,"report":2}
+PAGES={"overview":"","basics":"basics/","quality":"quality/","report":"report/","market":"market/"}
+COUNTS={"basics":3,"quality":3,"report":2,"market":4}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("learn.light-year.space","light-year.space","www.light-year.space"):return r.abort()
@@ -16,11 +17,14 @@ def route(r):
     elif path.startswith(("/python/","/career-roadmap/")):path="/learn"+path
     if path.endswith("/"):path+="index.html"
     f=ROOT/path.lstrip("/")
+    if f==ROOT/"learn/python/files/python-market-evidence.zip":
+        assert f.is_file()
+        return r.fulfill(status=200,body=f.read_bytes(),headers={"content-type":"application/zip","content-disposition":'attachment; filename="python-market-evidence.zip"'})
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
 def run():
     pages=list((ROOT/"learn/python").rglob("index.html"))
-    assert len(pages)==4
+    assert len(pages)==5
     assert all('/learn/python/course.css' in f.read_text() for f in pages)
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -36,7 +40,7 @@ def run():
                     page.evaluate("document.fonts.ready")
                     assert page.locator("h1").is_visible()
                     assert page.locator("#library-nav a").count()==3
-                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/python/","/learn/python/basics/","/learn/python/quality/","/learn/python/report/"]
+                    assert page.locator(".course-nav a").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["/learn/python/","/learn/python/basics/","/learn/python/quality/","/learn/python/report/","/learn/python/market/"]
                     assert page.locator("body").get_attribute("data-learn-sky")=="course"
                     sky=page.locator(".library-sky")
                     assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && e.getBoundingClientRect().width===innerWidth && e.getBoundingClientRect().height===innerHeight")
@@ -67,8 +71,8 @@ def run():
                     if width in (390,820,1440):
                         page.screenshot(path=str(OUT/f"python-{name}-{lang}-{width}.png"),animations="disabled")
                     if name=="overview":
-                        assert page.locator(".route-card").count()==3
-                        assert page.locator(".sql-facts strong").all_text_contents()==["3","5","4","6","5","3"]
+                        assert page.locator(".route-card").count()==4
+                        assert page.locator(".sql-facts strong").all_text_contents()==["4","5","4","6","5","3"]
                     else:
                         assert page.locator("details").count()==COUNTS[name]
                         for detail in page.locator("details").all():
@@ -125,6 +129,32 @@ def run():
                             if width in (390,820,1440):
                                 page.locator(".cost-chart").scroll_into_view_if_needed()
                                 page.screenshot(path=str(OUT/f"python-chart-{lang}-{width}.png"),animations="disabled")
+                        elif name=="market":
+                            assert page.locator("#market-coverage tbody tr").count()==9
+                            assert page.locator("#market-pivot strong").all_inner_texts()==["80","75","5"]
+                            assert page.locator("#market-ports tbody tr").count()==5
+                            assert "30659850" in page.locator("#market-ports tbody").inner_text()
+                            assert page.locator("#market-reconcile strong").all_inner_texts()==["9","80","5"]
+                            if width==390:
+                                page.locator("#learn-bookmark-action").click()
+                                assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="true"
+                                assert "/python/market/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
+                                page.locator("#learn-bookmark-action").click()
+                                assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="false"
+                                archive=ROOT/"learn/python/files/python-market-evidence.zip"
+                                assert page.locator('a[download][href$="python-market-evidence.zip"]').get_attribute("href")=="/learn/python/files/python-market-evidence.zip"
+                                # Chromium's download request can leave Playwright's
+                                # HTTPS route-interception context (observed canceled
+                                # downloads). Verify the unchanged real page and actual
+                                # click over the repository's real HTTP test server.
+                                with serve(ROOT) as origin:
+                                    real=browser.new_page(viewport={"width":width,"height":844},locale="zh-CN" if lang=="zh-CN" else "en-US",accept_downloads=True,reduced_motion="reduce")
+                                    assert real.goto(origin+"/learn/python/market/").ok
+                                    download_link=real.locator('a[download][href$="python-market-evidence.zip"]')
+                                    assert download_link.is_visible()
+                                    with real.expect_download() as info:download_link.click()
+                                    assert info.value.path().read_bytes()==archive.read_bytes()
+                                    real.close()
                     if width==390 and name=="overview":
                         with page.expect_download() as info:
                             page.locator('a[download][href$="python-practice.zip"]').click()
@@ -180,5 +210,5 @@ def run():
                 assert not errors,errors
                 ctx.close()
         browser.close()
-    print("48 actual bilingual route checks; eight method disclosures, actual outcomes, code copy, original 9-member practice pack, language/navigation, local bookmarks, unified mast and fixed visible motion verified.")
+    print("60 actual bilingual route checks; eleven method disclosures, actual outcomes, code copy, original nine-member practice pack and new real-data archive actual download, language/navigation, local bookmarks, unified mast and fixed visible motion verified.")
 if __name__=="__main__":run()

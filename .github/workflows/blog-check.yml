@@ -51,6 +51,7 @@ jobs:
           python scripts/test_sql_runner.py
           python scripts/build_python_course.py --check
           python scripts/test_python_course.py
+          python scripts/test_python_market.py
           python scripts/build_powerbi.py --check
           python scripts/test_powerbi_quarterly.py
           python scripts/build_market_entry.py --check
