@@ -819,6 +819,34 @@ def check_matchday(browser):
         assert page.locator('.lineup-side[data-side="away"] li').count()==0
         assert page.locator('.event-track .event').count()==5
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        # Five additional actual UEFA full-time reports: one source per displayed
+        # metric, half-time preserved, nominal alternative club values disclosed.
+        additions=[
+            ('champions-league-porto-manchester-city-matchday-1','2049555', [5,20,0,10,2,5,41,59,7,1,10,17],2),
+            ('champions-league-manchester-city-aek-athens-matchday-3','2049591',[16,11,6,3,8,3,60,40,0,1,6,10],6),
+            ('champions-league-manchester-city-napoli-matchday-5','2049626',[17,9,7,3,9,3,62,38,0,2,9,9],4),
+            ('champions-league-barcelona-manchester-city-matchday-6','2049644',[16,8,6,3,5,4,54,46,2,2,14,18],3),
+            ('champions-league-manchester-united-rb-leipzig-matchday-6','2049647',[8,28,5,7,2,5,51,49,4,2,17,16],2)]
+        for jid,report,values,goals in additions:
+            page.goto(root+"archive/?match="+jid,wait_until="domcontentloaded")
+            for i,metric in enumerate(('shots','shots_on_target','corners','possession','offsides','fouls')):
+                line=page.locator('[data-metric="'+metric+'"]')
+                suffix='%' if metric=='possession' else ''
+                assert line.locator('[data-side="home"]').inner_text()==str(values[2*i])+suffix,(jid,metric)
+                assert line.locator('[data-side="away"]').inner_text()==str(values[2*i+1])+suffix,(jid,metric)
+                assert line.locator('.field-ref').first.get_attribute("href").endswith(report+'_FR.pdf#page=1'),(jid,metric)
+            assert page.locator('.lineup-side[data-side="home"] li').count()==11
+            assert page.locator('.lineup-side[data-side="away"] li').count()==11
+            assert page.locator('.event-track .event').count()==goals
+            assert page.locator('.pitch').count()==0
+            assert page.evaluate("id=>window.MATCHDAY_OVERLAY.matches[id].half_time_method",jid)=="reported"
+            if jid.startswith('champions-league-porto'):
+                assert '36%' in page.locator('#matchDetail').inner_text() and '64%' in page.locator('#matchDetail').inner_text()
+                assert page.locator('.sourcelist a[href*="fc-porto-v-man-city-8-sept-2026"]').count()>=1
+            if 'aek-athens' in jid:
+                assert '7–3' in page.locator('#matchDetail').inner_text() and '64%' in page.locator('#matchDetail').inner_text()
+                assert page.locator('.sourcelist a[href*="man-city-v-aek-athens-20-oct-2026"]').count()>=1
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),jid
         page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
     for width,room in ((1440,''),(390,'calendar/'),(1440,'season/'),(390,'archive/'),(1440,'city/'),(390,'united/')):

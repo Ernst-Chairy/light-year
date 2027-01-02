@@ -537,13 +537,40 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          16,
+          8
+        ],
+        "shots_on_target": [
+          6,
+          3
+        ],
+        "corners": [
+          5,
+          4
+        ],
+        "possession": [
+          54,
+          46
+        ],
+        "offsides": [
+          2,
+          2
+        ],
+        "fouls": [
+          14,
+          18
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1",
+      "statistics_sources": {
+        "shots": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1",
+        "shots_on_target": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1",
+        "corners": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1",
+        "possession": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1",
+        "offsides": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1",
+        "fouls": "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1"
+      },
       "events": [
         {
           "minute": 34,
@@ -565,11 +592,12 @@
         }
       ],
       "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/barcelona-v-man-city-8-dec-2026",
-      "stats_note": "Barcelona's official match centre independently reported HT 1:0. No aggregate figures were available in accessible official match text.",
-      "stats_note_zh": "巴塞罗那官方比赛中心独立确认半场1:0；可访问官方比赛文字未列出完整统计。",
+      "stats_note": "UEFA official full-time report provides the six paired metrics and independently agrees with Barcelona’s reported HT 1–0.",
+      "stats_note_zh": "欧足联官方终场报告提供六项双边统计，与巴塞罗那官方比赛中心半场1–0一致。",
       "other_sources": [
         "https://www.fcbarcelona.com/en/matches/141538/fc-barcelona-man-city-uefa-champions-league-2026-2027",
-        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-league-phase-fixtures-a/"
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-league-phase-fixtures-a/",
+        "https://www.uefa.com/newsfiles/UCL/2027/2049644_FR.pdf#page=1"
       ]
     },
     "premier-league-brentford-manchester-city": {
@@ -821,8 +849,8 @@
         0,
         0
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-napoli-24-nov-2026",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
       "report": "https://www.mancity.com/news/mens/manchester-city-v-napoli-uefa-champions-league-match-report-63931143",
       "lineups": {
         "home": [
@@ -859,13 +887,40 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          17,
+          9
+        ],
+        "shots_on_target": [
+          7,
+          3
+        ],
+        "corners": [
+          9,
+          3
+        ],
+        "possession": [
+          62,
+          38
+        ],
+        "offsides": [
+          0,
+          2
+        ],
+        "fouls": [
+          9,
+          9
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
+      "statistics_sources": {
+        "shots": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
+        "shots_on_target": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
+        "corners": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
+        "possession": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
+        "offsides": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1",
+        "fouls": "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1"
+      },
       "events": [
         {
           "minute": 55,
@@ -893,9 +948,12 @@
         }
       ],
       "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-napoli-24-nov-2026",
-      "stats_note": "Use the official matchday scoreboard's 67′ for Bouaddi; report narrative uses the preceding minute. Napoli report's team list identifies De Bruyne as starter, Giovane as replacement. No aggregate figures verified.",
-      "stats_note_zh": "布阿迪采用官方比赛中心67′；正文时间表述存在一分钟差异。战报首发名单中德布劳内为首发、乔瓦内为替换球员。无核实完整统计。",
-      "other_sources": []
+      "stats_note": "Six paired full-time metrics and HT 0–0 directly reported by UEFA. The official scoreboard and UEFA both record Bouaddi 67′ (a club narrative differs by a minute). Club report’s starting XI lists De Bruyne, with Giovane a replacement.",
+      "stats_note_zh": "欧足联直接发布六项终场双边统计及半场0–0。布阿迪67′与记分栏及欧足联一致（俱乐部正文存在一分钟差异）；俱乐部名单中德布劳内为首发、乔瓦内为替补。",
+      "other_sources": [
+        "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-napoli-24-nov-2026",
+        "https://www.uefa.com/newsfiles/UCL/2027/2049626_FR.pdf#page=1"
+      ]
     },
     "premier-league-manchester-united-nottingham-forest": {
       "lineups": {
@@ -1300,14 +1358,32 @@
         "away": null
       },
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
+        "shots": [
+          8,
+          28
+        ],
+        "shots_on_target": [
+          5,
+          7
+        ],
         "shots_off_target": null,
         "blocked_shots": null,
-        "corners": null,
-        "possession": null,
-        "offsides": null,
-        "fouls": null,
+        "corners": [
+          2,
+          5
+        ],
+        "possession": [
+          51,
+          49
+        ],
+        "offsides": [
+          4,
+          2
+        ],
+        "fouls": [
+          17,
+          16
+        ],
         "yellow_cards": null
       },
       "events": [
@@ -1328,15 +1404,15 @@
         1,
         0
       ],
-      "half_time_method": "derived",
+      "half_time_method": "reported",
       "report": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-rb-leipzig-uefa-champions-league-20261208",
-      "stats_source": "https://rbleipzig.com/en/news/manchester-united-champions-league-review-martin-demichelis-christoph-baumgartner-ridle-baku",
-      "stats_note": "Leipzig and United independently reported 28 Leipzig attempts. Paired home totals and other comparative metrics were not verified from accessible official pages and remain null. Half-time 1–0 derived from goal times.",
-      "stats_note_zh": "莱比锡和曼联官方均确认客队28次射门；未能从可访问的正式页面核实主队及其他双边统计，故留空。 半场比分 1–0 由进球时间推导。",
+      "stats_source": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
+      "stats_note": "UEFA official full-time report confirms six paired metrics and HT 1–0. Leipzig’s 28 attempts also agree with the two clubs’ earlier reports; off-target, blocks and yellow-card counts are not inferred.",
+      "stats_note_zh": "欧足联官方终场报告提供六项双边统计及半场1–0。莱比锡28次射门与两家俱乐部此前公布一致；不推算射偏、封堵或黄牌数。",
       "lineups_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-rb-leipzig-uefa-champions-league-20261208",
       "formation_source": null,
       "events_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-rb-leipzig-uefa-champions-league-20261208",
-      "half_time_source": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-rb-leipzig-uefa-champions-league-20261208",
+      "half_time_source": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
       "stat_sources": {},
       "date": "2026-12-08",
       "full_time": [
@@ -1346,8 +1422,17 @@
       "other_sources": [
         "https://www.uefa.com/uefachampionsleague/match/2049647--man-utd-vs-leipzig/",
         "https://www.manutd.com/en/news/vote-for-your-player-of-the-match-v-rb-leipzig",
-        "https://rbleipzig.com/en/news/manchester-united-champions-league-review-martin-demichelis-christoph-baumgartner-ridle-baku"
-      ]
+        "https://rbleipzig.com/en/news/manchester-united-champions-league-review-martin-demichelis-christoph-baumgartner-ridle-baku",
+        "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1"
+      ],
+      "statistics_sources": {
+        "shots": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
+        "shots_on_target": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
+        "corners": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
+        "possession": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
+        "offsides": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1",
+        "fouls": "https://www.uefa.com/newsfiles/UCL/2027/2049647_FR.pdf#page=1"
+      }
     },
     "premier-league-manchester-united-coventry-city": {
       "lineups": {
@@ -3044,8 +3129,8 @@
         2,
         0
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.mancity.com/news/mens/city-v-aek-athens-match-report-63928115",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
       "report": "https://www.mancity.com/news/mens/city-v-aek-athens-match-report-63928115",
       "lineups": {
         "home": [
@@ -3082,9 +3167,12 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
+        "shots": [
+          16,
+          11
+        ],
         "shots_on_target": [
-          7,
+          6,
           3
         ],
         "corners": [
@@ -3092,15 +3180,26 @@
           3
         ],
         "possession": [
-          64,
-          36
+          60,
+          40
+        ],
+        "offsides": [
+          0,
+          1
+        ],
+        "fouls": [
+          6,
+          10
         ]
       },
-      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-aek-athens-20-oct-2026",
+      "stats_source": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
       "statistics_sources": {
-        "shots_on_target": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-aek-athens-20-oct-2026",
-        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-aek-athens-20-oct-2026",
-        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-aek-athens-20-oct-2026"
+        "shots_on_target": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
+        "corners": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
+        "possession": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
+        "shots": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
+        "offsides": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1",
+        "fouls": "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1"
       },
       "events": [
         {
@@ -3141,9 +3240,12 @@
         }
       ],
       "events_source": "https://www.mancity.com/news/mens/city-v-aek-athens-match-report-63928115",
-      "stats_note": "The official scoreboard and full-time match centre list Foden at 65 minutes; one narrative sentence says 66. Retain the scoreboard minute once. Total shots are not derived from on/off target without blocked attempts. Half-time derived.",
-      "stats_note_zh": "官方记分栏及终场比赛中心均列福登第65分钟进球；赛报一处叙述为66分钟。保留记分栏时间一次。缺少封堵射门，未推算总射门。半场据进球时间计算。",
-      "other_sources": []
+      "stats_note": "UEFA full-time report provides six consistent paired metrics and HT 2–0. City club figures were 7–3 on target and 64%–36% possession; UEFA reports 6–3 and 60%–40%. The display follows the competition report for all six, with the alternate club figures recorded here. Foden’s 65′ matches the scoreboard and UEFA report (one club prose sentence says 66′); no duplicate goal.",
+      "stats_note_zh": "欧足联终场报告提供六项同口径双边统计及半场2–0。曼城俱乐部曾给出射正7–3、控球64%–36%，欧足联为6–3、60%–40%；展示统一采用欧足联口径，保留俱乐部数值供对照。福登65′与记分栏及欧足联一致（俱乐部正文一处66′），不重复入球。",
+      "other_sources": [
+        "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/man-city-v-aek-athens-20-oct-2026",
+        "https://www.uefa.com/newsfiles/UCL/2027/2049591_FR.pdf#page=1"
+      ]
     },
     "premier-league-manchester-city-ipswich-town": {
       "date": "2026-10-17",
@@ -4170,8 +4272,8 @@
         0,
         0
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
       "report": "https://www.mancity.com/news/mens/fc-porto-v-man-city-ucl-match-report-8-sept-63924488",
       "lineups": {
         "home": [
@@ -4208,7 +4310,10 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
+        "shots": [
+          5,
+          20
+        ],
         "shots_on_target": [
           0,
           10
@@ -4218,15 +4323,26 @@
           5
         ],
         "possession": [
-          36,
-          64
+          41,
+          59
+        ],
+        "offsides": [
+          7,
+          1
+        ],
+        "fouls": [
+          10,
+          17
         ]
       },
-      "stats_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+      "stats_source": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
       "statistics_sources": {
-        "shots_on_target": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
-        "corners": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
-        "possession": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026"
+        "shots_on_target": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
+        "corners": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
+        "possession": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
+        "shots": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
+        "offsides": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1",
+        "fouls": "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1"
       },
       "events": [
         {
@@ -4243,9 +4359,12 @@
         }
       ],
       "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
-      "stats_note": "Club commentary gives paired on-target, off-target, corners and possession; no complete total attempts or blocked category was confirmed. Half-time derived from goal minutes.",
-      "stats_note_zh": "俱乐部赛后文字汇总明确提供双方射正、射偏、角球和控球；总射门与封堵分类未完整确认。半场据进球计算。",
-      "other_sources": []
+      "stats_note": "UEFA full-time report provides a consistent six-metric sample and directly confirms HT 0–0. City club commentary used 36%–64% possession; the competition report gives 41%–59%. Both are documented; the paired display uses UEFA’s figures for this match.",
+      "stats_note_zh": "欧足联终场报告统一提供六项双边统计，直接核实半场0–0。曼城俱乐部比赛中心曾给出36%–64%控球，欧足联为41%–59%；两种口径均记录，成对技术统计采用同一欧足联口径。",
+      "other_sources": [
+        "https://www.mancity.com/matchday/fixtures/mens/2026/champions-league/fc-porto-v-man-city-8-sept-2026",
+        "https://www.uefa.com/newsfiles/UCL/2027/2049555_FR.pdf#page=1"
+      ]
     },
     "premier-league-manchester-city-coventry-city": {
       "date": "2026-09-05",
