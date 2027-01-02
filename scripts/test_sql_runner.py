@@ -52,3 +52,21 @@ assert 'quarter_count\n19\n1 row(s)' in r.stdout and 'SQL error:' in r.stdout,r.
 r=subprocess.run([sys.executable,str(PUBLIC/'run_sql.py'),'../private.sql'],text=True,capture_output=True)
 assert r.returncode==2 and 'Usage:' in r.stderr
 print('SQL runner: original 16 queries and 6 verified real-quarter queries; independent seeds, exact data, write/attach/PRAGMA/function rejection and multiline CLI passed.')
+from market import LESSON as MARKET_LESSON,SCHEMA as MARKET_SCHEMA,DATA as MARKET_DATA,SOURCE_SHA as MARKET_SHA
+assert sha256((ROOT/'career/cases/market-entry-project/market-data.csv').read_bytes()).hexdigest()==MARKET_SHA
+assert (PUBLIC/'market.sql').read_text()==MARKET_SCHEMA
+with runner.connect("market") as db:
+    assert db.execute('SELECT COUNT(*),COUNT(value) FROM observations').fetchone()==(720,713)
+    assert db.execute('SELECT COUNT(*) FROM countries').fetchone()==(5,)
+    assert db.execute('SELECT COUNT(*) FROM indicators').fetchone()==(9,)
+    assert {(c,y,i):v for c,y,i,v in db.execute('SELECT iso3,year,indicator,value FROM observations')}=={k:None if v is None else float(v) for k,v in MARKET_DATA.items()}
+    for id,title,prompt,sql,explanation,rows in MARKET_LESSON:
+        assert db.execute(sql).fetchall()==rows,id
+    for statement in ['DELETE FROM observations','UPDATE observations SET value=0','CREATE TABLE unexpected(x)','ATTACH DATABASE ":memory:" AS other','PRAGMA query_only=OFF',"SELECT load_extension('x')","SELECT readfile('x')","SELECT writefile('x','a')"]:
+        try:db.execute(statement)
+        except sqlite3.DatabaseError:pass
+        else:raise AssertionError('unexpected write/attach/unsafe function: '+statement)
+    assert db.execute("SELECT COUNT(*) FROM sqlite_master WHERE name IN ('tasks','quarterly_reports')").fetchone()==(0,)
+r=subprocess.run([sys.executable,str(PUBLIC/'run_sql.py'),'market'],input='SELECT COUNT(value) AS observed FROM observations;\nDELETE FROM observations;\nquit\n',text=True,capture_output=True,check=True)
+assert 'observed\n713\n1 row(s)' in r.stdout and 'SQL error:' in r.stdout,r.stdout
+print('Market: 720 exact keys, seven NULLs, five independent expected actual SQL queries, separate read-only runner.')
