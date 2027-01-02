@@ -39,12 +39,14 @@ function sideLineup(m,side){let o=overlayOf(m),v=own(o.lineups,side)?o.lineups[s
 function fullXI(m,side){let players=sideLineup(m,side);return players.length===11&&new Set(players.map(p=>typeof p==='string'?p:p.name)).size===11}
 function formationFor(m,side){let o=overlayOf(m),source=o.formation||o.formations||{},v=own(source,side)?source[side]:m.formation?.[side];return typeof v==='string'&&v.trim()?v.trim():null}
 function eventList(m){let o=overlayOf(m),v=own(o,'events')?o.events:m.events;return Array.isArray(v)?v.filter(e=>e&&e.minute!=null&&(e.description||e.zh)):[]}
+function verifiedGoalless(m){const o=overlayOf(m);return complete(m)&&m.score.ft.every(v=>v===0)&&o.goalless_verified===true&&Array.isArray(o.events)&&o.events.length===0&&Boolean(fieldSource(m,'events'))}
+function hasEventEvidence(m){return eventList(m).length>0||verifiedGoalless(m)}
 function knownMetrics(m,sides=SIDES){return Object.keys(STATS).filter(k=>sides.some(side=>statValue(m,k,side)!==null))}
 function complete(m){return m.status==='finished'&&Array.isArray(m.score?.ft)&&m.score.ft.length===2&&m.score.ft.every(v=>numeric(v)!==null)}
 function evidenceSides(m,club){return club==='all'?SIDES:club==='focus'?SIDES.filter(s=>m.focus?.includes(m[s+'_id'])):SIDES.filter(s=>m[s+'_id']===club)}
 function hasEvidence(m,kind,club='all'){
  const sides=evidenceSides(m,club);if(!sides.length)return false;
- const lineup=sides.some(s=>sideLineup(m,s).length),formation=sides.some(s=>formationFor(m,s)),stats=knownMetrics(m,sides).length>0,events=eventList(m).length>0;
+ const lineup=sides.some(s=>sideLineup(m,s).length),formation=sides.some(s=>formationFor(m,s)),stats=knownMetrics(m,sides).length>0,events=hasEventEvidence(m);
  if(kind==='lineup')return lineup;if(kind==='full-lineup')return sides.some(s=>fullXI(m,s));if(kind==='formation')return formation;if(kind==='statistics')return stats;if(kind==='events')return events;
  if(kind.startsWith('metric:'))return sides.some(s=>statValue(m,kind.slice(7),s)!==null);
  return kind==='all'||lineup||formation||stats||events||both(overlayOf(m).half_time)!=null;
@@ -102,7 +104,7 @@ function renderMatch(){
  const note=o.stats_note_zh&&zh?o.stats_note_zh:o.stats_note;
  const nXI=SIDES.filter(side=>fullXI(m,side)).length,nForm=SIDES.filter(side=>formationFor(m,side)).length,nStats=knownMetrics(m).length;
  const coverage='<div class="match-coverage">'+[[nXI+'/2',tr('starting XIs','首发名单')],[nForm+'/2',tr('formations','阵型')],[nStats,tr('verified metrics','项技术指标')],[events.length,tr('recorded events','项比赛事件')]].map(([n,label])=>'<span><strong>'+n+'</strong> '+label+'</span>').join('')+'</div>';
- const chronology='<section class="match-chronology"><div class="chronology-head"><h3>'+tr('Match chronology','比赛事件')+'</h3>'+fieldRefs(m,'events')+'</div>'+(eventRows?'<div class="event-track">'+eventRows+'</div>':'<p class="no-data">'+tr('No verified event-by-minute record is published in this snapshot.','快照暂无已核实的逐分钟比赛事件。')+'</p>')+'</section>';
+ const chronology='<section class="match-chronology"><div class="chronology-head"><h3>'+tr('Match chronology','比赛事件')+'</h3>'+fieldRefs(m,'events')+'</div>'+(eventRows?'<div class="event-track">'+eventRows+'</div>':verifiedGoalless(m)?'<p class="evidence-note" data-goalless="verified">'+tr('Verified goalless draw (0–0). No goals to place on the timeline; other event minutes are not recorded.','已核实的0–0平局：进球时间线为空；其他事件的分钟未记录。')+'</p>':'<p class="no-data">'+tr('No verified event-by-minute record is published in this snapshot.','快照暂无已核实的逐分钟比赛事件。')+'</p>')+'</section>';
  $('matchDetail').innerHTML='<p class="detail-meta"><span class="badge">'+cp(m.competition)+'</span> · '+round(m)+' · '+status(m)+'</p><div class="fixture-title"><div class="tname'+clubAccent(m.home_id)+'">'+badge(m.home_id,'large')+'<span>'+team(m.home)+'</span></div><strong class="score">'+score(m)+'</strong><div class="tname'+clubAccent(m.away_id)+'">'+badge(m.away_id,'large')+'<span>'+team(m.away)+'</span></div></div><p class="detail-meta">'+esc(m.date)+' · '+esc(sourceDate)+(half?' · '+tr('Half-time','半场')+' '+half.join('–')+halfLabel+' '+fieldRefs(m,'half_time'):'')+(m.score?.penalties?' · '+tr('Penalties','点球')+' '+m.score.penalties.join('–'):'')+'</p>'+coverage+chronology+'<div class="detail-grid"><div><h3>'+tr('Lineups and formation','首发与阵型')+'</h3>'+matchPitch(m)+'</div><div><h3>'+tr('Match statistics','比赛统计')+'</h3>'+statrows+'<p class="no-data">'+tr('— = not published / unavailable. A reported zero is shown as 0. No zero-filled comparisons.','— 表示来源未公布或无可用数据；实际公布的零显示为 0，不以零填补缺失。')+'</p>'+(note?'<p class="evidence-note">'+(zh&&!o.stats_note_zh?tr('Source note: ','来源原文（英文）：'):'')+esc(note)+'</p>':'')+'</div></div><div class="sourcelist">'+reference(m)+refLink(sourceURL(o.report),tr('Official club report','俱乐部官方报道'))+refLink(sourceURL(o.stats_source),tr('Official match statistics','官方比赛统计'))+refLink(sourceURL(m.reference_url),tr('Match reference','比赛原始来源'))+([...new Set((o.other_sources||[]).map(x=>sourceURL(x)).filter(Boolean))].map(u=>refLink(u,tr('Additional verified source','其他已核实来源'))).join(''))+'</div>';
 }
 function sampleCoverage(rows,id){
@@ -110,7 +112,7 @@ function sampleCoverage(rows,id){
  const lineups=completed.filter(m=>fullXI(m,side(m))).length;
  const formations=completed.filter(m=>formationFor(m,side(m))).length;
  const statistics=completed.filter(m=>knownMetrics(m,[side(m)]).length).length;
- const events=completed.filter(m=>eventList(m).length).length;
+ const events=completed.filter(hasEventEvidence).length;
  return {completed,lineups,formations,statistics,events};
 }
 function sources(){

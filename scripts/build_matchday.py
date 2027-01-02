@@ -43,6 +43,8 @@ def main():
         if detail.get("half_time") is not None:
             assert len(detail["half_time"])==2 and all(0<=h<=f for h,f in zip(detail["half_time"],match["score"]["ft"])), (match_id,"invalid half-time")
             assert detail.get("half_time_method","derived") in ("reported","derived"), (match_id,"half-time provenance")
+        if detail.get("goalless_verified") is not None:
+            assert detail["goalless_verified"] is True and detail.get("events")==[] and match["score"]["ft"]==[0,0] and detail.get("half_time")==[0,0] and detail.get("half_time_method")=="reported" and isinstance(detail.get("events_source"),str) and urlsplit(detail["events_source"]).scheme=="https", (match_id,"invalid verified goalless chronology")
         events=detail.get("events") or []
         if events and all(event.get("side") in ("home","away") for event in events):
             assert [sum(event["side"]==side for event in events) for side in ("home","away")]==match["score"]["ft"], (match_id,"goal count mismatch")
