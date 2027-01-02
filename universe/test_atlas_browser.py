@@ -31,14 +31,42 @@ try:
         assert page.locator(".profile-link").count()==8
         assert page.locator(".deep-profile").count()==0
         planets=["mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"]
+        assert page.locator("#planets-grid .observed-thumb img").count()==8
+        assert page.locator("#planets-grid .orb").count()==0
+        for image in page.locator("#planets-grid .observed-thumb img").all():
+            image.scroll_into_view_if_needed()
+            image.evaluate("(img)=>img.decode()")
+            assert image.evaluate("(img)=>img.naturalWidth>0 && img.naturalHeight>0")
+        page.evaluate("window.scrollTo(0,0)")
         for planet in planets:
             page.locator(f'.profile-link[href="/universe/planets/{planet}/"]').click()
             assert page.url==root_url+f"planets/{planet}/"
             assert page.locator(f"article#{planet}").count()==1
             assert page.locator(".deep-profile[open]").count()==1
             assert page.locator(".facts").count()==1
+            image=page.locator(".observed-plate .plate-window img")
+            image.evaluate("(img)=>img.decode()")
+            assert image.evaluate("(img)=>img.naturalWidth>0 && img.naturalHeight>0")
+            assert page.locator(".observed-plate .plate-credit").inner_text()
+            assert page.locator(".observed-plate .plate-source").get_attribute("href").startswith("https://")
+            assert page.locator(".observed-plate").get_attribute("data-world")==planet
+            for lang in ("zh-CN","en"):
+                assert page.locator("html").get_attribute("lang")==lang
+                for width in (320,390,768,1440):
+                    page.set_viewport_size({"width":width,"height":850})
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(planet,width,lang)
+                    observed=image.evaluate("""img=>{
+                        const i=img.getBoundingClientRect(),box=img.closest('.plate-window').getBoundingClientRect(),
+                         cap=img.closest('figure').querySelector('figcaption').getBoundingClientRect();
+                        return i.width<=box.width+1 && i.height<=box.height+1 && i.top>=box.top-1 &&
+                         cap.top>=box.bottom && cap.width>0 && getComputedStyle(img).objectFit==='contain';
+                    }""")
+                    assert observed,(planet,width,lang,"observation image/caption geometry")
+                page.locator("#language").click()
+            page.set_viewport_size({"width":1280,"height":850})
             page.locator('.atlas-crumb a[href="/universe/planets/"]').click()
         page.goto(root_url+"planets/compare/")
+        assert page.locator(".observed-plate,.observed-thumb").count()==0
         for w in [320, 390, 768, 1024, 1440]:
             page.set_viewport_size({"width": w, "height": 850})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), w
@@ -333,7 +361,9 @@ try:
         assert pause.get_attribute("aria-pressed")=="false"
         sky=page.locator(".solar-sky")
         initial=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
-        page.wait_for_timeout(450)
+        # A loaded browser can defer compositing frames; require an actual
+        # transform change within a bounded window, not a fixed subsecond delay.
+        page.wait_for_function("(before)=>getComputedStyle(document.querySelector('.solar-sky'),'::before').transform!==before",arg=initial,timeout=10000)
         assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")!=initial
         pause.click()
         assert pause.get_attribute("aria-pressed")=="true"

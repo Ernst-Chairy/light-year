@@ -19,6 +19,7 @@ PUBLIC=ROOT/"universe"
 HOST="https://universe.light-year.space/"
 DATA=json.loads((SRC/"manifest.json").read_text(encoding="utf-8"))
 PAGES={p["slug"]:p for p in DATA["pages"]}
+OBSERVED=json.loads((SRC/"observed-plates.json").read_text(encoding="utf-8"))["planets"]
 NAV=[("","总览","Overview"),("planets","行星","Planets"),("worlds","其他天体","Other worlds"),("spaceflight","航天探索","Exploration"),("settlement","未来居住","Settlement"),("sources","资料","Sources")]
 
 def bi(zh,en):
@@ -61,8 +62,45 @@ def header(p):
         links.append(f'<a href="{route(slug)}"{current}>{bi(zh,en)}</a>')
     return '<header data-poetic-navigation="atlas"><div class="shell site-header"><a class="brand" href="https://light-year.space/" aria-label="Light-Year home"><img class="mark atlas-star" src="/home/star.svg" width="35" height="35" alt=""> Light-Year<span class="divider">/</span><span class="brand-sub">SOLAR ATLAS</span></a><div class="solar-controls">'+sky_control()+'<button id="language" type="button" aria-label="English / 中文">English</button></div></div>\n<nav class="shell site-nav" aria-label="Atlas chapters">'+''.join(links)+'</nav></header>'
 
+def observed_assets(p):
+    slug=p["slug"]
+    if slug!="planets" and not (slug.startswith("planets/") and slug.split("/")[-1] in OBSERVED):
+        return ""
+    version=sha256((PUBLIC/"plates"/"observations.css").read_bytes()).hexdigest()[:12]
+    return f'<link rel="stylesheet" href="/universe/plates/observations.css?v={version}">'
+
+def observed_img(key, thumbnail=False):
+    rec=OBSERVED[key]
+    entry=rec["small" if thumbnail else "large"]
+    filename=key+("-thumb" if thumbnail else "")+".webp"
+    actual=sha256((PUBLIC/"plates"/filename).read_bytes()).hexdigest()
+    assert actual==entry["sha256"], filename
+    alt="" if thumbnail else escape(rec["alt_zh"]+" / "+rec["alt_en"],quote=True)
+    return f'<img src="/universe/plates/{filename}?v={actual[:12]}" width="{entry["width"]}" height="{entry["height"]}" alt="{alt}" decoding="async"'+(' loading="lazy"' if thumbnail else ' fetchpriority="high"')+'>'
+
+def observed_body(p,text):
+    slug=p["slug"]
+    marker=lambda key: rf'<span class="orb orb-{key}"[^>]*></span>'
+    if slug=="planets":
+        for key in OBSERVED:
+            text,n=re.subn(marker(key),f'<span class="observed-thumb" aria-hidden="true">{observed_img(key,True)}</span>',text,count=1)
+            assert n==1,key
+        note='<p class="observed-intro">'+bi("行星图像来自真实航天观测档案；部分为增强色、拼接或投影图。展览图不按直径比例绘制，各行星档案附任务、年代及来源，物理尺度仍以对比实验室为准。","The portraits come from actual space-mission archives, including enhanced-color images, mosaics and projections. They are not shown to scale; each planetary reading has mission, date and source. Use the comparison lab for physical dimensions.")+'</p>'
+        text=text.replace('<div class="filter">',note+'<div class="filter">',1)
+    elif slug.startswith("planets/") and slug.split("/")[-1] in OBSERVED:
+        key=slug.split("/")[-1];r=OBSERVED[key]
+        plate=f'<figure class="observed-plate" data-world="{key}"><div class="plate-window">{observed_img(key)}</div><figcaption><span class="plate-label">{bi("观测档案","OBSERVATION ARCHIVE")}<span>{escape(r["image_id"])}</span></span>{bi(r["date_zh"],r["date_en"])} · {bi(r["kind_zh"],r["kind_en"])}<span class="plate-credit">{escape(r["credit"])}</span><a class="plate-source" href="{escape(r["source"],quote=True)}" target="_blank" rel="noopener noreferrer">{bi("原始图像与说明","Original image and caption")}</a></figcaption></figure>'
+        text,n=re.subn(marker(key),lambda _:plate,text,count=1)
+        assert n==1,key
+        text=text.replace('class="planet-heading"','class="planet-heading observed-heading"',1).replace('</figure><div>','</figure><div class="observed-heading-text">',1)
+        n='<p class="observational-note">'+bi("历史观测图，不代表行星当前状态或相对大小。","Archival observation, not a live view or relative-size comparison.")+'</p>'
+        text=text.replace('</h2></div></div>','</h2>'+n+'</div></div>',1)
+        text=text.replace("原始资料 ↗","原始资料",1).replace("Primary source ↗","Primary source",1)
+    return text
+
+
 def body(p):
-    text=(SRC/p["source"]).read_text(encoding="utf-8").strip()
+    text=observed_body(p,(SRC/p["source"]).read_text(encoding="utf-8").strip())
     if not p["slug"]:return text
     # Promote the first existing section title to h1. Hubs and the comparison
     # page have their own page heading above the preserved section content.
@@ -95,7 +133,7 @@ def render(p):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{description}</title><meta name="description" content="{description}"><link rel="canonical" href="{HOST+rel}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}</head>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}{observed_assets(p)}</head>
 <body class="{'atlas-page' if rel else 'atlas-home'}" data-solar-room="{sky_room(p["slug"])}" data-solar-page="{escape(p["slug"] or "observatory")}"><div class="solar-sky" aria-hidden="true"></div><a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
 {header(p)}
 <main id="main" class="shell {'atlas-reading' if rel else ''}">

@@ -1,0 +1,55 @@
+/* Observation plates: archival imagery belongs to the educational readings,
+   not the schematic/calculate-to-scale orbit and diameter instruments. */
+body[data-solar-page="planets"] #planets-grid .observed-thumb{
+  flex:none;width:clamp(64px,7.4vw,96px);aspect-ratio:1;display:grid;place-items:center;min-width:0;
+  position:relative;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at center,#0b1729 0%,#08132344 72%,transparent 74%);
+}
+body[data-solar-page="planets"] #planets-grid .observed-thumb img{
+  display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 14px #07132485);border-radius:50%;
+}
+body[data-solar-page="planets"] .observed-intro{
+  border-block:1px solid #95b1d13b;padding:.7rem 0;color:#c9dcee;line-height:1.6;
+  font-size:.79rem;margin:.85rem 0 .3rem;
+}
+body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading.observed-heading{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(18px,5vw,58px);
+  padding:clamp(14px,2.8vw,30px) clamp(10px,2vw,20px);
+  background:radial-gradient(ellipse at 23% 42%,#2c4f7a2e,transparent 72%);border-block-color:#9fc3e144;
+}
+.observed-heading .observed-plate{
+  margin:0;min-width:0;max-width:100%;position:relative;
+  padding:0 0 .25rem;border-bottom:1px solid #aac9df44;
+}
+.observed-plate .plate-window{
+  height:clamp(260px,25vw,350px);position:relative;overflow:hidden;
+  /* Neutral black field matches the original astronomical exposures. The
+     observed plate remains visually distinct from the drifting decorative sky. */
+  background:#020305;isolation:isolate;border:1px solid #a0bfdb38;
+}
+.observed-plate .plate-window img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;max-width:100%;max-height:100%}
+.observed-plate[data-world="mercury"] .plate-window img{padding:8px}
+.observed-plate[data-world="saturn"] .plate-window{height:clamp(170px,18vw,245px)}
+.observed-plate .plate-window::after{content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid #aac8dc16}
+.observed-plate figcaption{font-size:.74rem;color:#bbd0e8;line-height:1.52;margin-top:.65rem;overflow-wrap:anywhere}
+.observed-plate .plate-label{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem .8rem;margin:0 0 .26rem;font-size:.66rem;letter-spacing:.08em;color:#d9bf91}
+.observed-plate .plate-credit{display:block;margin:.25rem 0 0;line-height:1.45;color:#bbd0e8}
+.observed-plate .plate-source{display:inline-block;padding-block:3px;color:#f0d1a1;text-decoration:underline;text-underline-offset:3px}
+/* A vector stroke, not a font-dependent arrow glyph. */
+.observed-plate .plate-source::after,.atlas-planet-detail:has(.observed-plate) > .source::after {
+ content:"";display:inline-block;width:10px;height:10px;vertical-align:-.03em;margin-inline-start:5px;
+ background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4 3h5v5' stroke='black' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.observed-plate .plate-source:focus-visible{outline:2px solid #ead3a9;outline-offset:4px}
+.observed-heading .observed-heading-text{min-width:0}
+.observed-heading .observed-heading-text .observational-note{font-size:.85rem;line-height:1.56;color:#b7cde5;margin:.75rem 0 0;max-width:32ch}
+@media(max-width:700px){
+ body.atlas-page:has(.site-nav a[aria-current="page"][href$="/planets/"]) .atlas-planet-detail .planet-heading.observed-heading{
+   grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 0 14px;text-align:left;
+ }
+ .observed-heading .observed-heading-text{grid-row:1}
+ .observed-heading .observed-plate{max-width:min(100%,440px);width:100%;justify-self:center}
+ .observed-plate .plate-window{height:clamp(215px,75vw,302px)}
+ .observed-plate[data-world="saturn"] .plate-window{height:clamp(145px,53vw,220px)}
+ .observed-heading .observed-heading-text .observational-note{font-size:.8rem;margin:.35rem 0 0;max-width:100%}
+ body[data-solar-page="planets"] #planets-grid .observed-thumb{width:72px}
+}
