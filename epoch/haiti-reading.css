@@ -1,0 +1,108 @@
+/* Dossier VIII — the horizon belongs to no ledger.
+   Modern imagined coastal paintings are deliberately separated from archival
+   evidence. The financing bridge and treaty schedule retain original data. */
+@font-face{font-family:"Epoch Haiti Brush";src:url('/epoch/type/haiti-heading-brush.woff?v=dcb6dc47edc2') format('woff');font-style:normal;font-weight:400;font-display:swap}
+body.epoch-hierarchy.epoch-page[data-epoch-desk="haiti-sovereignty"]{
+ --haiti-scene:url('/epoch/art/haiti-horizon-landscape.webp?v=79ae7fd1cb10');
+ --haiti-shade:linear-gradient(100deg,#173047c2 0%,#1f3c4b80 42%,#20384521 76%,#22313d08),linear-gradient(180deg,#1a304b82,transparent 34%,#19364150);
+ --haiti-print:#343b36;--haiti-ocean:#31635f;--haiti-rust:#965a47;--haiti-rule:#989d86;
+ background:#253c4b!important;
+}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"]::before{background:none!important;opacity:0;pointer-events:none}
+body[data-epoch-desk="haiti-sovereignty"] .epoch-atmosphere::before{background:var(--haiti-shade),var(--haiti-scene) center center/cover no-repeat;opacity:1;mask-image:none;inset:0}
+body[data-epoch-desk="haiti-sovereignty"] .epoch-atmosphere::after{
+ inset:0;mask-image:none;mix-blend-mode:screen;
+ background:radial-gradient(ellipse at 68% 72%,#85d5d14d,transparent 22%),radial-gradient(ellipse at 61% 51%,#f6bd9d47,transparent 18%),linear-gradient(167deg,transparent 49%,#b4d1dc21 63%,transparent 77%);
+ animation:epoch-haiti-tide 18s ease-in-out infinite alternate;opacity:.38;transform:none;
+}
+@keyframes epoch-haiti-tide{
+ 0%{opacity:.24;transform:translate3d(-1.1%,.3%,0)}
+ 54%{opacity:.68;transform:translate3d(.4%,-.25%,0)}
+ 100%{opacity:.42;transform:translate3d(1.5%,.35%,0)}
+}
+body[data-epoch-desk="haiti-sovereignty"][data-epoch-still] .epoch-atmosphere::after{animation:none;transform:none;opacity:.40}
+@media(orientation:portrait){
+ body.epoch-hierarchy.epoch-page[data-epoch-desk="haiti-sovereignty"]{
+  --haiti-scene:url('/epoch/art/haiti-horizon-portrait.webp?v=56fa321b5669');
+  --haiti-shade:linear-gradient(180deg,#172f48b5 0%,#2441558a 32%,#25434e35 68%,#24414b4d),linear-gradient(101deg,#16314b46,transparent);
+ }
+ body[data-epoch-desk="haiti-sovereignty"] .epoch-atmosphere::after{
+  background:radial-gradient(ellipse at 47% 64%,#83d1cf46,transparent 25%),radial-gradient(ellipse at 70% 45%,#f1c09b30,transparent 23%),linear-gradient(155deg,transparent 34%,#b1cbdb1c 55%,transparent 79%)
+ }
+}
+@media(prefers-reduced-motion:reduce){body[data-epoch-desk="haiti-sovereignty"] .epoch-atmosphere::after{animation:none!important;transform:none;opacity:.40}}
+
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .epoch-crumb{color:#f1eee4;text-shadow:0 1px 9px #183243}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .epoch-crumb a{color:#fae2c2}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .epoch-dossier-reader{max-width:1220px!important;width:min(1220px,calc(100% - 64px));padding-top:3px}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-article{background:none;border:0;color:#f0eadf}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-page-header{
+ max-width:none;min-height:clamp(298px,31vw,421px);margin:0 auto;padding:clamp(35px,6.7vw,84px) 0 22px;border:0;display:flex;flex-direction:column;justify-content:space-between;
+ text-shadow:0 2px 14px #143043,0 0 28px #173549b3
+}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-summary{display:block;width:min(800px,100%);padding-left:clamp(16px,3vw,43px);border-left:1px solid #f1d3aa85;position:relative}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-num{display:inline-block;font:400 clamp(1.9rem,3.25vw,3.4rem)/1 Georgia,serif;color:#f3d8b5;letter-spacing:-.04em;margin-bottom:10px}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-name{min-width:0}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-name>.eyebrow{font-size:.74rem;letter-spacing:.18em;color:#f0d9b9;display:block;line-height:1.45}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-title{margin:10px 0 13px;line-height:1.1;max-width:100%;text-wrap:wrap}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .haiti-title-main{display:block;color:#fff1e1;font:700 clamp(3.35rem,7.5vw,7.2rem)/1.02 "Light Year Navigation Tangerine",Georgia,serif;letter-spacing:.006em}
+html:lang(zh) body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .haiti-title-main{font:400 clamp(2.8rem,5.5vw,5.6rem)/1.31 "Epoch Haiti Brush","Noto Serif CJK SC",serif;letter-spacing:.045em}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .haiti-title-tail{display:block;color:#f7e2cb;font:400 clamp(1.4rem,2.6vw,2.2rem)/1.5 Georgia,"Noto Serif CJK SC",serif;letter-spacing:.01em}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-subtitle{display:block;max-width:55ch;color:#eff1e7;font:400 clamp(.96rem,1.45vw,1.19rem)/1.75 Georgia,"Noto Serif CJK SC",serif}
+body[data-epoch-desk="haiti-sovereignty"] .haiti-art-credit{align-self:flex-end;border-bottom:1px solid #ebd0aa6b;padding-bottom:4px;color:#fff2df;font:400 .72rem/1.5 var(--ly-sans,system-ui,sans-serif);text-shadow:0 1px 9px #153141;margin:24px 0 0}
+
+/* One long archival folio rather than multiple cards; the water stays behind
+   opaque paper. Colored marginal rules echo ink on maritime records. */
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .epoch-dossier-reader .dossier-body{
+ width:min(980px,100%);max-width:none;margin:0 auto;padding:clamp(30px,5vw,58px) clamp(24px,6.8vw,88px);
+ background:linear-gradient(116deg,#f5eedf,#f1e9d8 54%,#e7e6d5);color:var(--haiti-print);border-block:5px double #819f94;box-shadow:0 18px 62px #152b3d83;position:relative
+}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body::before{content:"";position:absolute;top:0;bottom:0;left:clamp(10px,2.6vw,38px);width:3px;border-left:1px solid #7e9f966b;border-right:1px solid #7e9f963b;pointer-events:none}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body>.eyebrow{font:400 clamp(1.16rem,2.05vw,1.52rem)/1.55 Georgia,"Noto Serif CJK SC",serif;color:#37645e;letter-spacing:.015em;border-top-color:#a39a8185;margin-top:2rem;padding-top:1.35rem}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body>.eyebrow:first-child{margin-top:0;padding-top:0}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body>p{font-size:clamp(1.02rem,1.45vw,1.15rem);line-height:1.93;color:var(--haiti-print)}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body :is(.epoch-debt-ledger,.epoch-debt-schedule){
+ width:100%;max-width:680px;padding:16px 0 15px;margin:1.8rem auto 2rem;background:transparent;border:0;border-block:2px solid #8c9b86;border-radius:0;color:var(--haiti-print);box-shadow:none;
+}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body :is(.epoch-debt-ledger,.epoch-debt-schedule) h3{font:400 clamp(1.15rem,2.12vw,1.5rem)/1.5 Georgia,"Noto Serif CJK SC",serif;color:#3a5a51;margin:0 0 12px}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body :is(.epoch-debt-ledger,.epoch-debt-schedule) :is(p,figcaption){font:400 .87rem/1.72 Georgia,"Noto Serif CJK SC",serif;color:#585c4f}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation{padding:13px 0 15px;border-top:1px solid #939e886b;border-bottom:1px solid #939e886b;gap:10px}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation>div{
+ background:none;border:0;border-radius:0;padding:.2rem .13rem;color:#4e5449;font:400 .91rem/1.55 Georgia,"Noto Serif CJK SC",serif;gap:6px
+}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation>span{font:400 clamp(1.4rem,3vw,2.1rem)/1 Georgia,serif;color:#777e6a}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation strong{font:400 clamp(2.25rem,5vw,4.2rem)/1.12 Georgia,serif;color:var(--haiti-ocean);font-variant-numeric:lining-nums tabular-nums}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation>div:nth-of-type(2) strong{color:#785e4b}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation>div:nth-of-type(3) strong{color:var(--haiti-rust)}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-bars{gap:0;margin:1.1rem 0;border-top:1px solid #a8a58c9e;border-bottom:1px solid #a8a58c9e}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-bar{padding:11px 0;border-bottom:1px solid #a8a58c65;font:400 .9rem/1.5 Georgia,serif;color:#4f574d;grid-template-columns:6.25rem minmax(0,1fr) 2.6rem;gap:.65rem;font-variant-numeric:lining-nums tabular-nums}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-bar:last-child{border-bottom:0}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-track{height:12px;border-radius:0;background:#aab5a53d;position:relative;box-shadow:inset 1px 0 #3e6b5c80}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-track i{border-radius:0;background:linear-gradient(90deg,#688c80,#366b64)}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-bar strong{font:400 1.06rem/1 Georgia,serif;color:#415d52}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-schedule figcaption{margin-top:15px;padding-top:10px;border-top:1px solid #a8a58c82}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .dossier-lens{background:#96ada01c;border:0;border-left:3px solid #7e9386;border-block:1px solid #99a699;border-radius:0;padding:18px 22px;color:#3e554b}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .dossier-lens :is(h4,p){color:#3e554b}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body :is(.related,.dossier-refs){border-color:#94a19088}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body :is(.related,.dossier-refs) h4{color:#486759;font:400 1.14rem/1.5 Georgia,"Noto Serif CJK SC",serif}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body :is(.related,.dossier-refs) a{color:#39635c;text-decoration-color:#39635c}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] .foot{color:#f4efe3;text-shadow:0 1px 8px #163344}
+body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] .foot a{color:#f7dfbb}
+
+@media(max-width:760px){
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .epoch-dossier-reader{width:calc(100% - 27px)}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-page-header{min-height:0;padding:24px 2px 17px}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-summary{padding-left:11px}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-num{font-size:2.1rem;margin-bottom:7px}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .haiti-title-main{font-size:clamp(3.1rem,12.2vw,4.7rem)}
+ html:lang(zh) body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .haiti-title-main{font-size:clamp(1.9rem,8.2vw,3.25rem);letter-spacing:.02em}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .haiti-title-tail{font-size:clamp(1.19rem,5vw,1.6rem)}
+ body[data-epoch-desk="haiti-sovereignty"] .haiti-art-credit{align-self:flex-start;margin-top:20px;font-size:.67rem}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .epoch-dossier-reader .dossier-body{padding:23px 21px 28px}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body::before{left:7px}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation{gap:4px}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-equation>div{font-size:.76rem}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-bar{grid-template-columns:5.25rem minmax(0,1fr) 1.9rem;gap:.4rem;font-size:.79rem}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .epoch-debt-bar strong{font-size:.91rem}
+ body.epoch-hierarchy[data-epoch-desk="haiti-sovereignty"] #main .dossier-body .dossier-lens{padding:15px}
+}

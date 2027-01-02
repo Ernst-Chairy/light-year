@@ -83,6 +83,26 @@ def run():
                             assert page.locator(".epoch-debt-equation strong").all_text_contents()==["24","6","30"]
                             assert page.locator(".epoch-debt-bar").count()==6
                             assert page.locator(".epoch-debt-track i").evaluate_all("es=>es.map(e=>parseFloat(e.style.width))")==[50,53.3333,56.6667,60,80,100]
+                            assert page.locator(".epoch-debt-bar").evaluate_all("es=>es.map(e=>[e.dataset.annual,e.dataset.years])")==[["1.5","5"],["1.6","5"],["1.7","5"],["1.8","5"],["2.4","5"],["3.0","5"]]
+                            assert page.locator(".epoch-debt-bar>strong").all_text_contents()==["1.5","1.6","1.7","1.8","2.4","3.0"]
+                            assert page.locator(".epoch-debt-bar>span:first-child").all_text_contents()==["1838–1842","1843–1847","1848–1852","1853–1857","1858–1862","1863–1867"]
+                            assert page.locator(".epoch-debt-track i").evaluate_all("es=>es.every(e=>Math.abs(e.getBoundingClientRect().width/e.parentNode.getBoundingClientRect().width*100-parseFloat(e.style.width))<.9)")
+                            assert page.locator(".epoch-debt-equation>div").evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&e.scrollWidth<=e.clientWidth+1)")
+                            assert page.locator(".epoch-debt-ledger,.epoch-debt-schedule").evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&e.getBoundingClientRect().right<=innerWidth+1)")
+                            assert page.locator(".dossier-refs a").count()==7 and page.locator(".related a").count()==6
+                            portrait=page.evaluate("matchMedia('(orientation: portrait)').matches")
+                            art='haiti-horizon-portrait.webp' if portrait else 'haiti-horizon-landscape.webp'
+                            other='haiti-horizon-landscape.webp' if portrait else 'haiti-horizon-portrait.webp'
+                            assert page.evaluate("a=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes(a)",art)
+                            assert page.evaluate("a=>!performance.getEntriesByType('resource').some(e=>e.name.includes(a))",other)
+                            assert page.evaluate("""async (a)=>{const u=[...document.querySelectorAll('link[rel=preload][as=image]')].find(e=>e.href.includes(a));if(!u||!matchMedia(u.media).matches)return false;const i=new Image();i.src=u.href;await i.decode();return i.naturalWidth=== (a.includes('portrait')?1024:1672)&&i.naturalHeight===(a.includes('portrait')?1536:941)}""",art)
+                            assert page.locator('.haiti-art-credit').is_visible()
+                            title=page.locator('.dossier-title')
+                            assert title.text_content()==('What price freedom? Haiti, debt and sovereignty' if lang=='en' else '自由如何被标价？海地的独立、债务与主权')
+                            family='Epoch Haiti Brush' if lang=='zh-CN' else 'Light Year Navigation Tangerine'
+                            assert title.locator('.haiti-title-main').evaluate("""async (h,f)=>{const s=getComputedStyle(h),faces=await document.fonts.load(s.fontWeight+' '+s.fontSize+' "'+f+'"',h.textContent);const r=document.createRange();r.selectNodeContents(h);const t=r.getBoundingClientRect();return s.fontFamily.includes(f)&&faces.length>0&&faces.every(x=>x.status==='loaded')&&t.left>=-1&&t.right<=innerWidth+1&&t.height>0}""",family)
+                            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+                            assert page.locator('.mast').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
                             target=page.locator(".epoch-debt-schedule")
                         elif name=="zollverein":
                             assert page.locator(".zoll-table tbody tr").count()==4
