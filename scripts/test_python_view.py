@@ -132,6 +132,11 @@ def run():
                             assert "30659850" in page.locator("#market-ports tbody").inner_text()
                             assert page.locator("#market-reconcile strong").all_inner_texts()==["9","80","5"]
                             if width==390:
+                                page.locator("#learn-bookmark-action").click()
+                                assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="true"
+                                assert "/python/market/" in page.evaluate("JSON.parse(localStorage.getItem('light-year.learn.bookmarks.v1'))")
+                                page.locator("#learn-bookmark-action").click()
+                                assert page.locator("#learn-bookmark-action").get_attribute("aria-pressed")=="false"
                                 with page.expect_download() as info:page.locator('a[download][href$="python-market-evidence.zip"]').click()
                                 assert info.value.path().read_bytes()==(ROOT/"learn/python/files/python-market-evidence.zip").read_bytes()
                     if width==390 and name=="overview":

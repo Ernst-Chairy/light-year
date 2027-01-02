@@ -1,6 +1,6 @@
 """Generate bilingual Python lessons and deterministic practice archive."""
 from __future__ import annotations
-import argparse, html, io, sys, tempfile, zipfile
+import argparse, html, io, sys, tempfile, zipfile, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/'python-src'; OUT=ROOT/'learn/python'; BASE='/learn/python/'
@@ -27,7 +27,7 @@ def shell(path,z,e,body):
         main_classes='shell excel-main sql-main python-main',
         nav=[(BASE,'总览','Overview'),(BASE+'basics/','读取','Import'),(BASE+'quality/','清洗关联','Clean & join'),(BASE+'report/','指标导出','Report'),(BASE+'market/','真实市场','Real market')],
         footer=[('https://learn.light-year.space/','学习空间','Learning library'),('https://learn.light-year.space/career-roadmap/week-3/','第三周学习路线','Week 3 pathway'),('https://learn.light-year.space/sql/','SQL 经营实战','SQL practice')],
-        body=body,styles=('/home/learn-sky.css','/learn/python/course.css?v=library-2',),scripts=('/learn/python/course.js?v=library-2',),
+        body=body,styles=('/home/learn-sky.css','/learn/python/course.css?v=library-2',),scripts=('/learn/python/course.js?v=library-2',)+(('/home/learn-reading.js?v='+hashlib.sha256((ROOT/'home/learn-reading.js').read_bytes()).hexdigest()[:12],) if path=='market/' else ()),
         critical_style=('python-critical','body[data-section=python]{overflow-wrap:anywhere}.python-main .formula,.python-main .table-wrap{box-sizing:border-box;min-width:0;max-width:100%;overflow-x:auto}.python-main .formula,.python-main .formula code{white-space:pre-wrap;overflow-wrap:anywhere}.python-main .cost-chart svg{max-width:100%;height:auto}'))
 def pager(path,z,e):
     return '<nav class="excel-pager" aria-label="Lesson navigation">'+a(BASE,'← 课程总览','← Overview',' class="secondary"')+a(path,z,e,' class="primary"')+'</nav>'
