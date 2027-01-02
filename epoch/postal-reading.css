@@ -1,0 +1,120 @@
+/* Dossier XI: a letter from the far shore. Atmospheric paintings are modern
+   imagined scenes, separate from the historical text and its primary sources. */
+@font-face{font-family:"Epoch Postal Brush";src:url('/epoch/type/postal-heading-brush.woff?v=a5c8b76d459a') format('woff');font-style:normal;font-weight:400;font-display:swap}
+body.epoch-hierarchy.epoch-page[data-epoch-desk="postal-union"]{
+ --postal-night:url('/epoch/art/postal-letters-landscape.webp?v=1042fb418417');
+ --postal-shade:linear-gradient(90deg,#17213ca8 0%,#21294282 43%,#1a213329 78%,#181b2c15),linear-gradient(180deg,#171e3693,transparent 39%,#211c2952);
+ --postal-ink:#362e2d;--postal-ruled:#a58b76;--postal-red:#864c4a;--postal-cool:#36585e;
+ background:#29283c!important;
+}
+body.epoch-hierarchy[data-epoch-desk="postal-union"]::before{background:none!important;opacity:0;pointer-events:none}
+body[data-epoch-desk="postal-union"] .epoch-atmosphere::before{background:var(--postal-shade),var(--postal-night) center center/cover no-repeat;opacity:1;mask-image:none;inset:0}
+body[data-epoch-desk="postal-union"] .epoch-atmosphere::after{
+ inset:0;mask-image:none;mix-blend-mode:screen;background:
+ radial-gradient(ellipse at 89% 49%,#ffd09253,transparent 12%),
+ radial-gradient(ellipse at 65% 49%,#e3cba24d,transparent 10%),
+ radial-gradient(ellipse at 65% 61%,#9daed63c,transparent 17%);
+ opacity:.27;transform:none;animation:epoch-postal-window 14s ease-in-out infinite alternate;
+}
+@keyframes epoch-postal-window{
+ 0%{opacity:.22;transform:translate3d(-.25%,.2%,0)}
+ 45%{opacity:.72;transform:translate3d(.35%,-.3%,0)}
+ 67%{opacity:.38;transform:translate3d(.25%,-.06%,0)}
+ 100%{opacity:.62;transform:translate3d(.8%,.2%,0)}
+}
+body[data-epoch-desk="postal-union"][data-epoch-still] .epoch-atmosphere::after{animation:none;transform:none;opacity:.41}
+@media(orientation:portrait){
+ body.epoch-hierarchy.epoch-page[data-epoch-desk="postal-union"]{
+  --postal-night:url('/epoch/art/postal-letters-portrait.webp?v=e4e6c2a52460');
+  --postal-shade:linear-gradient(180deg,#182437b5 0%,#2023388c 36%,#201e2f44 65%,#17182d4d),linear-gradient(95deg,#18213765,#18213730);
+ }
+ body[data-epoch-desk="postal-union"] .epoch-atmosphere::after{
+  background:radial-gradient(ellipse at 14% 47%,#ffc8884c,transparent 13%),radial-gradient(ellipse at 81% 50%,#ffcc9c39,transparent 12%),radial-gradient(ellipse at 71% 31%,#d3c8ee24,transparent 24%);
+ }
+}
+@media(prefers-reduced-motion:reduce){body[data-epoch-desk="postal-union"] .epoch-atmosphere::after{animation:none!important;transform:none;opacity:.41}}
+/* The title is a letter's salutation, not a generic article card. */
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .epoch-crumb{color:#f3e9dc;text-shadow:0 1px 9px #1a2134}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .epoch-crumb a{color:#f0d6b1}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .epoch-dossier-reader{max-width:1180px!important;width:min(1180px,calc(100% - 64px));padding-top:4px}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-article{background:none;border:0;color:#f1e9db}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-page-header{
+ max-width:none;min-height:clamp(282px,28vw,374px);margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(35px,6vw,72px) 0 20px;border:0;
+ text-shadow:0 2px 14px #172036,0 0 30px #1a1d35c2;
+}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-summary{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:18px;max-width:830px;width:100%}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-num{font:400 clamp(2.6rem,4.9vw,4.65rem)/1 Georgia,serif;letter-spacing:-.075em;color:#dfc8a8;padding-right:16px;border-right:1px solid #e2c59883}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-name{min-width:0;max-width:770px}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-name>.eyebrow{font-size:.74rem;letter-spacing:.18em;color:#f1d7b6;display:block;line-height:1.55}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title{margin:9px 0 14px;line-height:1.1;max-width:100%;text-wrap:wrap}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-main{display:block;color:#fbebd8;font:700 clamp(3.2rem,6.35vw,6.1rem)/1.06 "Light Year Navigation Tangerine",Georgia,serif;letter-spacing:.002em}
+html:lang(zh) body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-main{font:400 clamp(2.7rem,5.25vw,5.15rem)/1.28 "Epoch Postal Brush","Noto Serif CJK SC",serif;letter-spacing:.045em}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-tail{display:block;color:#f3e3ce;font:400 clamp(1.35rem,2.3vw,2rem)/1.42 Georgia,"Noto Serif CJK SC",serif;letter-spacing:.015em}
+html:lang(zh) body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-tail{font:400 clamp(1.3rem,2.25vw,1.9rem)/1.5 "Noto Serif CJK SC","Songti SC",serif}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-subtitle{display:block;max-width:56ch;font:400 clamp(.94rem,1.25vw,1.12rem)/1.75 Georgia,"Noto Serif CJK SC",serif;color:#f0e4d1;position:relative;padding-top:13px}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-subtitle::before{content:"";position:absolute;left:0;top:0;width:48px;height:1px;background:#e3bc8eaf}
+body[data-epoch-desk="postal-union"] .postal-art-credit{align-self:flex-end;border-left:1px solid #e6c4a181;padding:4px 0 4px 11px;font:400 .71rem/1.5 var(--ly-sans,system-ui,sans-serif);color:#fff0df;margin:28px 0 0;text-shadow:0 1px 10px #171e31}
+/* Separate archival letter-paper surface; no picture or animated effects pass over text. */
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body{
+ width:min(940px,100%);max-width:none;margin:0 auto;padding:clamp(26px,5vw,58px) clamp(22px,7vw,86px);
+ background:linear-gradient(145deg,#f7efe4 0%,#eee5d8 52%,#ece0ce 100%);color:var(--postal-ink);border-block:4px double #ab8978;box-shadow:0 18px 54px #141e3085;position:relative;
+}
+body[data-epoch-desk="postal-union"] .dossier-body::before{content:"";position:absolute;top:20px;bottom:21px;left:clamp(9px,2.4vw,34px);right:clamp(9px,2.4vw,34px);border-inline:1px solid #b49b8780;pointer-events:none}
+body[data-epoch-desk="postal-union"] .dossier-body::after{content:"";position:absolute;top:0;right:0;width:clamp(19px,3vw,36px);height:clamp(19px,3vw,36px);background:linear-gradient(225deg,#a78a7155 0 49%,#f8f0dfb0 51% 100%);clip-path:polygon(0 0,100% 0,100% 100%);pointer-events:none}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body>.eyebrow{font:400 clamp(1.15rem,2.1vw,1.52rem)/1.55 Georgia,"Noto Serif CJK SC",serif;color:#87574b;border-top-color:#9e826d69;letter-spacing:.015em;margin:1.8rem auto .75rem;padding-top:1.15rem}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body>.eyebrow:first-child{margin-top:0;padding-top:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body>p{color:var(--postal-ink);font-size:clamp(1.01rem,1.4vw,1.15rem);line-height:1.91}
+/* A rate schedule printed as a single ruled timetable, and a matched three-office
+   settlement register. Values, units and captions remain original source HTML. */
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-example{
+ max-width:680px;width:100%;border:0;border-block:2px solid #a78a73;border-radius:0;margin:1.65rem auto 1.9rem;padding:1rem 0 .95rem;background:none;color:var(--postal-ink);box-shadow:none;
+}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-example h3{font:400 clamp(1.15rem,2vw,1.43rem)/1.45 Georgia,"Noto Serif CJK SC",serif;margin:0 0 .7rem;color:#68483f}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-example figcaption{color:#594b40;font:400 .87rem/1.75 Georgia,"Noto Serif CJK SC",serif;border-top:1px solid #a78a7380;padding-top:.68rem;margin:.65rem 0 0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-grid{margin:.9rem 0;border-top:1px solid #b69b858a;border-bottom:1px solid #b69b858a;gap:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-grid:not(.postal-ledger){grid-template-columns:1fr}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card{background:none;border:0;border-radius:0;color:#41352f;min-width:0;padding:.9rem .7rem;box-shadow:none}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .postal-grid:not(.postal-ledger) .postal-card{
+ display:grid;grid-template-columns:minmax(3rem,.68fr) minmax(4rem,.9fr) minmax(0,1.48fr);align-items:center;column-gap:14px;padding-inline:0;border-bottom:1px solid #b69b8570;
+}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .postal-grid:not(.postal-ledger) .postal-card:last-child{border-bottom:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card .eyebrow{font:400 .86rem/1.5 Georgia,"Noto Serif CJK SC",serif;color:#6a5146;letter-spacing:.02em;text-transform:none}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card>strong{font:400 clamp(1.78rem,3.3vw,2.65rem)/1.12 Georgia,serif;color:var(--postal-red);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;margin:.13rem 0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card>p{font:400 .88rem/1.62 Georgia,"Noto Serif CJK SC",serif;color:#594a3f;margin:0;min-width:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card[data-units="1"]{--postal-steps:1}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card[data-units="2"]{--postal-steps:2}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card[data-units="3"]{--postal-steps:3}
+/* One small abstract postage mark per existing 15g step, not a replica stamp. */
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card[data-units]>p::after{content:"";display:block;width:calc(var(--postal-steps)*17px);height:9px;margin-top:5px;background:repeating-linear-gradient(90deg,#965b5388 0 13px,transparent 13px 17px);border-radius:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row{padding:1rem 15px .95rem;border-right:1px solid #b69b858a;position:relative}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row:first-child{padding-left:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row:last-child{padding-right:0;border-right:0}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row>strong{margin:.5rem 0;color:#81564d}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row[data-office="B"]>strong{color:var(--postal-cool)}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row[data-office="C"]>strong{color:#554b47}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row>p{padding-top:8px;border-top:1px solid #ab907a70}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] .foot{color:#f0e2d2;text-shadow:0 1px 8px #131b2f}
+body.epoch-hierarchy[data-epoch-desk="postal-union"] .foot a{color:#f3dcb9}
+@media(max-width:760px){
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .epoch-dossier-reader{width:calc(100% - 28px)}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-page-header{min-height:0;padding:24px 3px 19px}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-summary{display:block}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-num{display:inline-block;font-size:2.35rem;margin-bottom:11px;padding-right:9px}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-main{font-size:clamp(2.87rem,10.9vw,4.2rem);line-height:1.06}
+ html:lang(zh) body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-main{font-size:clamp(1.9rem,8.2vw,3.4rem);line-height:1.26;letter-spacing:.025em;white-space:nowrap}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-tail{font-size:clamp(1.2rem,5.25vw,1.62rem)}
+ html:lang(zh) body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-title .postal-title-tail{font-size:clamp(1.18rem,5.1vw,1.5rem)}
+ body[data-epoch-desk="postal-union"] .postal-art-credit{align-self:flex-start;font-size:.67rem;margin:20px 0 0}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body{padding:23px 20px 27px;width:100%}
+ body[data-epoch-desk="postal-union"] .dossier-body::before{left:8px;right:8px}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .postal-grid:not(.postal-ledger) .postal-card{grid-template-columns:minmax(2.8rem,.6fr) minmax(3.4rem,.8fr) minmax(0,1.25fr);gap:6px;padding:.8rem 0}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-card>strong{font-size:clamp(1.42rem,6vw,1.96rem)}
+}
+@media(max-width:650px){
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger{grid-template-columns:1fr}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:6px 14px;align-items:baseline;border-right:0;border-bottom:1px solid #b69b858a;padding-inline:0}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row:last-child{border-bottom:0}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row>strong{text-align:right;margin:0}
+ body.epoch-hierarchy[data-epoch-desk="postal-union"] #main .dossier-body .postal-ledger .postal-ledger-row>p{grid-column:1/-1}
+}
