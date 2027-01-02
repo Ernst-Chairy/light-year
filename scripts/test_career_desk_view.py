@@ -41,6 +41,13 @@ def verify_native_download(page, href):
         try:
             native.goto(f"http://127.0.0.1:{server.server_port}"+path)
             anchor=native.locator(f'a[download][href="{href}"]').first
+            # Some original case downloads live inside closed worked-solution
+            # disclosures. Open the native summaries in document order, as a
+            # reader does; do not remove hidden state or force the link.
+            for disclosure in anchor.locator("xpath=ancestor::details").all():
+                if disclosure.get_attribute("open") is None:
+                    disclosure.locator(":scope > summary").click()
+                    assert disclosure.get_attribute("open") is not None,href
             assert anchor.is_visible(),href
             with native.expect_download() as info:anchor.click()
             assert info.value.suggested_filename==Path(href).name,href
