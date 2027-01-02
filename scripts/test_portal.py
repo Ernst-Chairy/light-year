@@ -847,6 +847,35 @@ def check_matchday(browser):
                 assert '7–3' in page.locator('#matchDetail').inner_text() and '64%' in page.locator('#matchDetail').inner_text()
                 assert page.locator('.sourcelist a[href*="man-city-v-aek-athens-20-oct-2026"]').count()>=1
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),jid
+        # Official Premier League full-time stats: decimal possession and explicit
+        # source labels survive both native language editions. Goalless != missing.
+        pl_updates=[
+            ('premier-league-everton-manchester-city','2645368/everton-vs-manchester-city/stats',[11,9,3,1,4,4,42.3,57.7,6,5,3,0,11,9,0,2,0,0],0),
+            ('premier-league-newcastle-united-manchester-city','2645363/newcastle-united-vs-manchester-city/stats',[12,12,5,6,6,4,50.4,49.6,5,2,5,0,14,15,0,1,0,0],3),
+            ('premier-league-liverpool-manchester-united','2645301/liverpool-vs-manchester-united/stats',[28,10,11,3,15,5,63.1,36.9,7,5,2,2,15,7,1,0,0,1],4),
+            ('premier-league-arsenal-manchester-city','2645305/arsenal-vs-manchester-city/stats',[13,15,5,5,6,3,55.7,44.3,5,4,3,0,18,14,4,4,0,0],4),
+            ('premier-league-manchester-city-leeds-united','2645322/manchester-city-vs-leeds-united/stats',[11,9,3,1,5,5,51.1,48.9,4,5,0,1,9,13,0,0,0,0],2)]
+        for jid,report,values,goals in pl_updates:
+            page.goto(root+"archive/?match="+jid,wait_until="domcontentloaded")
+            for i,metric in enumerate(('shots','shots_on_target','corners','possession','shots_off_target','offsides','fouls','yellow_cards','red_cards')):
+                line=page.locator('[data-metric="'+metric+'"]')
+                suffix='%' if metric=='possession' else ''
+                assert line.locator('[data-side="home"]').inner_text()==str(values[2*i])+suffix,(jid,metric)
+                assert line.locator('[data-side="away"]').inner_text()==str(values[2*i+1])+suffix,(jid,metric)
+                assert line.locator('.field-ref').first.get_attribute("href")=='https://www.premierleague.com/en/match/'+report,(jid,metric)
+            assert page.locator('.lineup-side[data-side="home"] li').count()==11
+            assert page.locator('.lineup-side[data-side="away"] li').count()==11
+            assert page.locator('.event-track .event').count()==goals
+            assert page.evaluate("id=>window.MATCHDAY_OVERLAY.matches[id].half_time_method",jid)=="reported"
+            if goals==0:
+                assert page.locator('[data-goalless="verified"]').is_visible()
+                assert page.locator('.chronology-head .field-ref').get_attribute('href')=='https://www.premierleague.com/en/match/'+report
+                assert page.locator('.match-chronology .no-data').count()==0
+                page.locator('#archiveEvidence').select_option('events')
+                assert page.locator('#archiveResults [data-match="'+jid+'"]').count()==1
+            else:
+                assert page.locator('[data-goalless="verified"]').count()==0
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),jid
         page.close()
     # Actual CSS-painted motion, separate from canvas lights, and pause state.
     for width,room in ((1440,''),(390,'calendar/'),(1440,'season/'),(390,'archive/'),(1440,'city/'),(390,'united/')):

@@ -98,7 +98,74 @@
           "Haaland"
         ]
       },
-      "report": "https://www.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163"
+      "report": "https://www.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163",
+      "statistics": {
+        "shots": [
+          11,
+          9
+        ],
+        "shots_on_target": [
+          3,
+          1
+        ],
+        "corners": [
+          4,
+          4
+        ],
+        "possession": [
+          42.3,
+          57.7
+        ],
+        "shots_off_target": [
+          6,
+          5
+        ],
+        "offsides": [
+          3,
+          0
+        ],
+        "fouls": [
+          11,
+          9
+        ],
+        "yellow_cards": [
+          0,
+          2
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
+      },
+      "stats_source": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "corners": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "possession": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats"
+      },
+      "date": "2026-12-29",
+      "full_time": [
+        0,
+        0
+      ],
+      "half_time": [
+        0,
+        0
+      ],
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+      "events": [],
+      "events_source": "https://www.premierleague.com/en/match/2645368/everton-vs-manchester-city/stats",
+      "goalless_verified": true,
+      "lineups_source": "https://www.mancity.com/news/mens/everton-v-city-team-news-december-29-63934163",
+      "stats_note": "Premier League full-time match centre shows 0–0 at half-time and full-time; this confirms no goal events. The prior official club XI remains intact. Other event minutes are not recorded. The nine paired technical counts/rates are the final league figures; possession retains the original one-decimal precision.",
+      "stats_note_zh": "英超官方全场统计页确认半场及终场均为0–0，因此进球时间线为已核实空记录。原官方俱乐部首发保留；未记录其他事件分钟。九组技术指标取联赛终场公布值，控球率保留一位小数。"
     },
     "premier-league-manchester-city-hull-city": {
       "statistics": {
@@ -211,13 +278,55 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          12,
+          12
+        ],
+        "shots_on_target": [
+          5,
+          6
+        ],
+        "corners": [
+          6,
+          4
+        ],
+        "possession": [
+          50.4,
+          49.6
+        ],
+        "shots_off_target": [
+          5,
+          2
+        ],
+        "offsides": [
+          5,
+          0
+        ],
+        "fouls": [
+          14,
+          15
+        ],
+        "yellow_cards": [
+          0,
+          1
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "corners": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "possession": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645363/newcastle-united-vs-manchester-city/stats"
+      },
       "events": [
         {
           "minute": 17,
@@ -239,8 +348,8 @@
         }
       ],
       "events_source": "https://www.newcastleunited.com/en/matches/mens-team/newcastle-united-v-manchester-city-english-premier-league-20261226",
-      "stats_note": "The canonical men's match centre confirmed score and goal times but did not expose aggregate match statistics in accessible text. Duplicate youth/women URL variants surfaced incompatible categorization, so their statistics were excluded.",
-      "stats_note_zh": "男足一线队官方比赛中心确认比分和进球时间，但未公开显示可核实的完整统计；不采用路径归类不一致的重复页面统计。",
+      "stats_note": "Independently reviewed the Premier League full-time scoreboard and nine paired technical observations, preserving the league’s decimal possession as published. Both teams, date, full-time and half-time agree with the existing club record; existing starting XI and goal chronology remain independently attributed. No blocked-shot or tracking data inferred.",
+      "stats_note_zh": "独立核对英超官方终场比分及九组配对技术指标，控球率保留原始一位小数。双方、日期、终场及半场与原俱乐部记录一致；原首发及进球时间仍独立归属其原来源。不推算封堵射门或追踪位置。",
       "other_sources": [
         "https://www.newcastleunited.com/en/news/man-city-h-report-26-27",
         "https://www.mancity.com/news/mens/newcastle-v-city-2026-team-news-63933904"
@@ -725,13 +834,55 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          11,
+          9
+        ],
+        "shots_on_target": [
+          3,
+          1
+        ],
+        "corners": [
+          5,
+          5
+        ],
+        "possession": [
+          51.1,
+          48.9
+        ],
+        "shots_off_target": [
+          4,
+          5
+        ],
+        "offsides": [
+          0,
+          1
+        ],
+        "fouls": [
+          9,
+          13
+        ],
+        "yellow_cards": [
+          0,
+          0
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "corners": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "possession": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645322/manchester-city-vs-leeds-united/stats"
+      },
       "events": [
         {
           "minute": 28,
@@ -747,8 +898,8 @@
         }
       ],
       "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/man-city-v-leeds-2-dec-2026",
-      "stats_note": "Both clubs independently published matching starting XIs, score and scorers. Leeds report explicitly records HT 2–0. No full-match aggregate figures verified.",
-      "stats_note_zh": "两家俱乐部公布的首发、比分和进球球员一致；利兹联战报明确半场2–0。完整全场统计未核实。",
+      "stats_note": "Independently reviewed the Premier League full-time scoreboard and nine paired technical observations, preserving the league’s decimal possession as published. Both teams, date, full-time and half-time agree with the existing club record; existing starting XI and goal chronology remain independently attributed. No blocked-shot or tracking data inferred.",
+      "stats_note_zh": "独立核对英超官方终场比分及九组配对技术指标，控球率保留原始一位小数。双方、日期、终场及半场与原俱乐部记录一致；原首发及进球时间仍独立归属其原来源。不推算封堵射门或追踪位置。",
       "other_sources": [
         "https://www.leedsunited.com/en/news/full-time-report-as-leeds-united-fall-to-defeat-at-manchester-city"
       ]
@@ -763,8 +914,8 @@
         1,
         1
       ],
-      "half_time_method": "derived",
-      "half_time_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/arsenal-v-man-city-29-nov-2026",
+      "half_time_method": "reported",
+      "half_time_source": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
       "report": "https://www.mancity.com/news/mens/arsenal-v-city-november-29-premier-league-match-report-63931564",
       "lineups": {
         "home": [
@@ -801,13 +952,55 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          13,
+          15
+        ],
+        "shots_on_target": [
+          5,
+          5
+        ],
+        "corners": [
+          6,
+          3
+        ],
+        "possession": [
+          55.7,
+          44.3
+        ],
+        "shots_off_target": [
+          5,
+          4
+        ],
+        "offsides": [
+          3,
+          0
+        ],
+        "fouls": [
+          18,
+          14
+        ],
+        "yellow_cards": [
+          4,
+          4
+        ],
+        "red_cards": [
+          0,
+          0
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "corners": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "possession": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645305/arsenal-vs-manchester-city/stats"
+      },
       "events": [
         {
           "minute": 34,
@@ -835,9 +1028,11 @@
         }
       ],
       "events_source": "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/arsenal-v-man-city-29-nov-2026",
-      "stats_note": "Aggregate match statistics could not be verified from an official public source; null denotes unavailable, not zero.",
-      "stats_note_zh": "未从公开官方资料核实全场统计，null 表示暂无数据，并非零。",
-      "other_sources": []
+      "stats_note": "Independently reviewed the Premier League full-time scoreboard and nine paired technical observations, preserving the league’s decimal possession as published. Both teams, date, full-time and half-time agree with the existing club record; existing starting XI and goal chronology remain independently attributed. No blocked-shot or tracking data inferred.",
+      "stats_note_zh": "独立核对英超官方终场比分及九组配对技术指标，控球率保留原始一位小数。双方、日期、终场及半场与原俱乐部记录一致；原首发及进球时间仍独立归属其原来源。不推算封堵射门或追踪位置。",
+      "other_sources": [
+        "https://www.mancity.com/matchday/fixtures/mens/2026/premier-league/arsenal-v-man-city-29-nov-2026"
+      ]
     },
     "champions-league-manchester-city-napoli-matchday-5": {
       "date": "2026-11-24",
@@ -2458,13 +2653,55 @@
       },
       "formation_source": null,
       "statistics": {
-        "shots": null,
-        "shots_on_target": null,
-        "corners": null,
-        "possession": null
+        "shots": [
+          28,
+          10
+        ],
+        "shots_on_target": [
+          11,
+          3
+        ],
+        "corners": [
+          15,
+          5
+        ],
+        "possession": [
+          63.1,
+          36.9
+        ],
+        "shots_off_target": [
+          7,
+          5
+        ],
+        "offsides": [
+          2,
+          2
+        ],
+        "fouls": [
+          15,
+          7
+        ],
+        "yellow_cards": [
+          1,
+          0
+        ],
+        "red_cards": [
+          0,
+          1
+        ]
       },
-      "stats_source": null,
-      "statistics_sources": {},
+      "stats_source": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+      "statistics_sources": {
+        "shots": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "shots_on_target": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "corners": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "possession": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "shots_off_target": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "offsides": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "fouls": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "yellow_cards": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats",
+        "red_cards": "https://www.premierleague.com/en/match/2645301/liverpool-vs-manchester-united/stats"
+      },
       "events": [
         {
           "minute": 10,
@@ -2492,8 +2729,8 @@
         }
       ],
       "events_source": "https://www.manutd.com/en/matches/mens-team/liverpool-v-manchester-united-premier-league-20261122?tab=post-match",
-      "stats_note": "The official report records a 2–0 half-time score and both starting XIs. Full-match technical totals were not verified.",
-      "stats_note_zh": "官方赛报确认半场2–0及双方首发。未核实完整比赛技术统计。",
+      "stats_note": "Independently reviewed the Premier League full-time scoreboard and nine paired technical observations, preserving the league’s decimal possession as published. Both teams, date, full-time and half-time agree with the existing club record; existing starting XI and goal chronology remain independently attributed. No blocked-shot or tracking data inferred.",
+      "stats_note_zh": "独立核对英超官方终场比分及九组配对技术指标，控球率保留原始一位小数。双方、日期、终场及半场与原俱乐部记录一致；原首发及进球时间仍独立归属其原来源。不推算封堵射门或追踪位置。",
       "other_sources": []
     },
     "premier-league-manchester-united-aston-villa": {
