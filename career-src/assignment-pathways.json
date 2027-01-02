@@ -463,6 +463,11 @@
       "pathway": "mixed-option",
       "evidence_sha256": "5dc864c0fec1460e74e3c39525c98f0393d48e60c1c482ad62ad317f1476ecb8",
       "decision_zh": "深圳正式岗位，三阶段跨境经营培养；海外业务轮岗及出差、部分区域岗位需驻派，但未说明培养后分配、国别、期限或所有学员驻外保证。"
+    },
+    "agibot-zd-overseas-commercial-sales-a254001-2027": {
+      "pathway": "mixed-option",
+      "evidence_sha256": "8be6f97ba644c7e8c0324683c90b9433c20af86624c810c2a218d9cc824a51ba",
+      "decision_zh": "上海正式校招，明确按业务需海外出差、轮岗或阶段性驻外；无长期驻派、国别和培养后外派承诺。"
     }
   }
 }
