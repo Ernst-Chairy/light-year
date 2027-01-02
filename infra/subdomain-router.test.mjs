@@ -198,15 +198,15 @@ for(const suffix of ["kana","lessons","lessons/greetings","lessons/introductions
 for (const path of ["/japanese/lessons/unknown/","/japanese/practice/private.json","/japanese/lessons/particles/course.js","/japanese-src/particles.html","/learn/japanese/test_course.py","/japanese/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
 console.log("Twelve Japanese child routes, aliases, and explicit unknown-resource denials passed.");
 
-for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","lessons/listen-retell","practice","roadmap"]){
+for(const suffix of ["lessons","lessons/introduction","lessons/opinion","lessons/project-update","lessons/data-brief","lessons/listen-retell","lessons/interview","practice","roadmap"]){
  const path="/english/"+suffix+"/";
  for(const prefix of ["","/learn"])for(const alias of [path,path.slice(0,-1),path+"index.html"])
   assert.equal(originPath("learn",prefix+alias),"/learn"+path,prefix+alias);
  assert.equal(visitorUrl("/learn"+path+"index.html#main","https://www.light-year.space/"),"https://learn.light-year.space"+path+"#main");
  for(const key of ["journal","projects","explore","universe","epoch","career"])assert.equal(originPath(key,path),null,key+path);
 }
-for(const path of ["/english/lessons/unknown/","/english/practice/private.json","/english/lessons/data-brief/course.js","/english-src/data-brief.html","/learn/english/test_course.py","/english/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
-console.log("Eight English child routes, aliases and explicit unknown-resource denials passed.");
+for(const path of ["/english/lessons/unknown/","/english/practice/private.json","/english/lessons/data-brief/course.js","/english-src/data-brief.html","/english-src/interview.html","/english/lessons/interview/private.json","/learn/english/test_course.py","/english/lessons/%2e%2e/"])assert.equal(originPath("learn",path),null,path);
+console.log("Nine English child routes, aliases and explicit unknown-resource denials passed.");
 for(const route of ['/jobs/','/jobs/discover/','/jobs/briefings/','/jobs/briefings/2026-12-29/']){
  for(const p of [route,route.slice(0,-1),route+'index.html','/career'+route,'/career'+route+'index.html'])assert.equal(originPath('career',p),'/career'+route,p);
  assert.equal(visitorUrl('/career'+route,'https://www.light-year.space/'),'https://career.light-year.space'+route);
@@ -1185,3 +1185,26 @@ try{
  assert.equal(resonanceRequests,8);
 }finally{globalThis.fetch=resonanceFetch;}
 console.log("Galilean resonance exact assets: versioned GET/HEAD, bytes, MIME and route restrictions passed.");
+
+// English interview lesson: public origin and HEAD through both route spellings.
+// GET HTML is rewritten by Cloudflare's runtime HTMLRewriter, which Node does
+// not provide; authored HTML is checked separately and live GET after deploy.
+const interviewPath="/learn/english/lessons/interview/";
+const interviewBytes=readFileSync(new URL(".."+interviewPath+"index.html",import.meta.url));
+assert.ok(interviewBytes.includes('class="interview-followup"'));
+const interviewFetch=globalThis.fetch;let interviewRequests=0;
+globalThis.fetch=async(target,options)=>{
+ const u=new URL(target);assert.equal(u.origin,"https://www.light-year.space");assert.equal(u.pathname,interviewPath);
+ assert.equal(options.method,"HEAD");interviewRequests++;return new Response(null,{status:200,headers:{"content-type":"text/html; charset=utf-8","content-length":String(interviewBytes.length)}});
+};
+try{
+ for(const alias of [interviewPath,interviewPath.slice("/learn".length)]){
+  const r=await router.fetch(new Request("https://learn.light-year.space"+alias,{method:"HEAD"}));
+  assert.equal(r.status,200);assert.equal(r.headers.get("content-type"),"text/html; charset=utf-8");
+  assert.equal(r.headers.get("content-length"),String(interviewBytes.length));assert.equal((await r.arrayBuffer()).byteLength,0);
+  for(const host of ["journal","explore","universe","career","epoch","projects"])assert.equal((await router.fetch(new Request("https://"+host+".light-year.space"+alias))).status,404);
+ }
+ for(const path of ["/english/lessons/interview/private.json","/english/lessons/interview/unknown/","/english-src/interview.html"])assert.equal((await router.fetch(new Request("https://learn.light-year.space"+path))).status,404);
+ assert.equal(interviewRequests,2);
+}finally{globalThis.fetch=interviewFetch;}
+console.log("English interview HEAD, public aliases and private-source denials passed.");

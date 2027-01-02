@@ -12,7 +12,7 @@ class Inspect(HTMLParser):
   if tag=='h1':self.h1+=1
   if 'href'in a:self.href.append(a['href'])
   if a.get('lang')=='en':self.lang.append(tag)
-assert len(pages)==9 and len(LESSONS)==5
+assert len(pages)==10 and len(LESSONS)==6
 for slug,(z,n,body) in pages.items():
  t=(OUT/slug/'index.html').read_text();i=Inspect();i.feed(t)
  assert i.h1==1 and len(i.ids)==len(set(i.ids)),slug
@@ -24,7 +24,7 @@ for slug,(z,n,body) in pages.items():
  assert ('quiz-progress' in i.ids)==(slug=='practice'),slug
  if slug.startswith('lessons/'):assert lesson_fragment(slug.split('/')[1]) in t and i.lang
 root=(OUT/'index.html').read_text();assert root.count('class="en-directory-card"')==3 and 'class="lesson"' not in root and 'quiz-progress' not in root
-assert (OUT/'lessons/index.html').read_text().count('class="en-directory-card"')==5
+assert (OUT/'lessons/index.html').read_text().count('class="en-directory-card"')==6
 data=(OUT/'lessons/data-brief/index.html').read_text()
 assert data.count('<details>')==4 and 'five percentage points' in data and '16.7%' in data
 r=Inspect();r.feed(fragment('roadmap'));assert all(h in (OUT/'roadmap/index.html').read_text() for h in r.href)
@@ -43,4 +43,12 @@ for ext in ['css','js']:
 source=(OUT/'lessons/listen-retell/listen-retell.js').read_text()
 assert 'localService === true' in source and 'pending.voice = voice;' in source
 assert all(x not in source for x in ('getUserMedia','SpeechRecognition','localStorage','sessionStorage','fetch('))
-print('Nine English pages, five original lessons, 12 original questions, on-device-only listening fallback, resource and bookmark compatibility passed.')
+interview=(OUT/'lessons/interview/index.html').read_text()
+assert interview.count('class="task interview-case"')==3
+assert interview.count('class="interview-followup"')==interview.count('class="interview-review"')==3
+assert interview.count('type="checkbox"')==6
+assert 'not employer questions or personal achievements' in interview
+assert 'I do not have a measured business impact' in interview
+assert '/english/lessons/interview/' in (OUT.parent.parent/'home/learn-reading.js').read_text()
+assert '/learn/english/lessons/interview/' in retell
+print('Ten English pages, six original lessons, three interview follow-ups, 12 original questions, on-device-only listening fallback, resource and bookmark compatibility passed.')
