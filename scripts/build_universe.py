@@ -94,6 +94,32 @@ def energy_exhibit_assets(p):
 def energy_exhibit_layer(p):
     return '<div class="energy-exhibit-paint" aria-hidden="true"></div>' if p["slug"]=="planets/energy-balance" else ""
 
+def mission_exhibit_assets(p):
+    if p["slug"]!="spaceflight/missions":
+        return ""
+    folder=PUBLIC/"spaceflight"/"missions"
+    origin="/universe/spaceflight/missions"
+    css=sha256((folder/"exhibit.css").read_bytes()).hexdigest()[:12]
+    assets=[]
+    for mode in ("landscape","portrait"):
+        name=f"letters-to-stars-{mode}.webp"
+        version=sha256((folder/"art"/name).read_bytes()).hexdigest()[:12]
+        assets.append(f'<link rel="preload" as="image" href="{origin}/art/{name}?v={version}" media="(orientation: {mode})">')
+    return "".join(assets)+f'<link rel="stylesheet" href="{origin}/exhibit.css?v={css}">'
+
+def mission_exhibit_layer(p):
+    return '<div class="mission-exhibit-paint" aria-hidden="true"></div>' if p["slug"]=="spaceflight/missions" else ""
+
+def mission_filter_counts(text):
+    # The registries are updated separately; count records at build time instead
+    # of copying numbers into a label that could later become stale.
+    from collections import Counter
+    counts=Counter(re.findall(r'<li class="mission" data-mission-status="([^"]+)">',text))
+    counts["all"]=sum(counts.values())
+    def add(m):
+        return m.group(1)+f'<span class="mission-filter-count">{counts[m.group(2)]}</span></button>'
+    return re.sub(r'(<button class="mission-filter[^"]*"[^>]*data-mission="(all|flight|done|plan)"[^>]*>.*?)</button>',add,text)
+
 def sky_room(slug):
     return {"":"observatory","scale":"distance","planets":"planetary","worlds":"other-worlds",
             "spaceflight":"exploration","settlement":"settlement","sources":"archives",
@@ -150,6 +176,7 @@ def observed_body(p,text):
 
 def body(p):
     text=observed_body(p,(SRC/p["source"]).read_text(encoding="utf-8").strip())
+    if p["slug"]=="spaceflight/missions":text=mission_filter_counts(text)
     if not p["slug"]:return text
     # Promote the first existing section title to h1. Hubs and the comparison
     # page have their own page heading above the preserved section content.
@@ -182,8 +209,8 @@ def render(p):
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e1d">
 <title>{description}</title><meta name="description" content="{description}"><link rel="canonical" href="{HOST+rel}">
-<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}{observed_assets(p)}{ocean_exhibit_assets(p)}{life_exhibit_assets(p)}{energy_exhibit_assets(p)}</head>
-<body class="{'atlas-page' if rel else 'atlas-home'}" data-solar-room="{sky_room(p["slug"])}" data-solar-page="{escape(p["slug"] or "observatory")}"><div class="solar-sky" aria-hidden="true"></div>{ocean_exhibit_layer(p)}{life_exhibit_layer(p)}{energy_exhibit_layer(p)}<a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
+<link rel="icon" href="/home/star.svg" type="image/svg+xml"><link rel="stylesheet" href="/universe/atlas.css"><script src="/universe/atlas.js" defer></script>{route_script}{extras}{navigation_assets(solar=True)}{sky_assets()}{observed_assets(p)}{ocean_exhibit_assets(p)}{life_exhibit_assets(p)}{energy_exhibit_assets(p)}{mission_exhibit_assets(p)}</head>
+<body class="{'atlas-page' if rel else 'atlas-home'}" data-solar-room="{sky_room(p["slug"])}" data-solar-page="{escape(p["slug"] or "observatory")}"><div class="solar-sky" aria-hidden="true"></div>{ocean_exhibit_layer(p)}{life_exhibit_layer(p)}{energy_exhibit_layer(p)}{mission_exhibit_layer(p)}<a class="skip" href="#main">{bi('跳转到内容','Skip to content')}</a>
 {header(p)}
 <main id="main" class="shell {'atlas-reading' if rel else ''}">
 {crumbs(p)}

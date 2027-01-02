@@ -1,0 +1,171 @@
+/* Letters to the Stars: an imagined celestial scene, not a named mission,
+   spacecraft design, observation, or measured trajectory. Only this room. */
+body[data-solar-page="spaceflight/missions"]{
+ --mission-paint:url("/universe/spaceflight/missions/art/letters-to-stars-landscape.webp?v=3aed08d1d688");
+ --mission-ink:#f3eef6;--mission-muted:#d6cde4;--mission-rule:#c7b7d366;--mission-brass:#f0d3b0;
+ --mission-flight:#b9e1ec;--mission-done:#bde2cc;--mission-plan:#d4c8f0;
+ --mission-serif:Georgia,"Noto Serif CJK SC","Songti SC",serif;
+ --sky-glow:#b8a0d7;--sky-tint:#f5d7bd;
+ isolation:isolate;
+}
+body[data-solar-page="spaceflight/missions"]::before{background:none!important}
+body[data-solar-page="spaceflight/missions"] .mission-exhibit-paint{
+ position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+ background:linear-gradient(180deg,#151c38a6 0%,#1d214a25 30%,#1e1e472d 65%,#151d36a6 100%),
+ linear-gradient(90deg,#141d38d9 0%,#1b2545bd 32%,#2827474d 66%,#3429410c 100%),
+ var(--mission-paint) right center/cover no-repeat;
+}
+body[data-solar-page="spaceflight/missions"] .solar-sky{z-index:-1;opacity:.25;background-image:none}
+body[data-solar-page="spaceflight/missions"] .mission-exhibit-paint::before{
+ content:"";position:absolute;inset:-12%;pointer-events:none;
+ background:radial-gradient(ellipse at 83% 45%,#f0c49555 0%,#b18de34d 18%,#8e93dc18 37%,transparent 58%),
+ radial-gradient(ellipse at 86% 12%,#b9c9ff53 0%,#b29bdd22 24%,transparent 51%);
+ mix-blend-mode:screen;opacity:.34;transform:translate3d(-2%,1%,0);
+ animation:mission-stellar-drift 24s ease-in-out infinite paused;
+}
+body[data-solar-page="spaceflight/missions"] .mission-exhibit-paint::after{
+ content:"";position:absolute;inset:-12% -10% -9% 25%;pointer-events:none;
+ background:conic-gradient(from 205deg at 92% 68%,transparent 0deg,#fbcfad44 6deg,transparent 15deg,#bfbbf62c 24deg,transparent 32deg,#e9d3f11e 45deg,transparent 57deg 360deg);
+ mask-image:radial-gradient(ellipse at 81% 63%,#000 0%,#0009 32%,transparent 77%);
+ mix-blend-mode:screen;transform-origin:92% 68%;opacity:.34;
+ animation:mission-distant-light 18s ease-in-out infinite paused;
+}
+body[data-solar-page="spaceflight/missions"][data-solar-motion="running"] .mission-exhibit-paint::before,
+body[data-solar-page="spaceflight/missions"][data-solar-motion="running"] .mission-exhibit-paint::after{animation-play-state:running}
+@keyframes mission-stellar-drift{0%,100%{transform:translate3d(-2%,1%,0);opacity:.32}50%{transform:translate3d(2.5%,-1.6%,0);opacity:.78}}
+@keyframes mission-distant-light{0%,100%{transform:rotate(-1.8deg);opacity:.32}50%{transform:rotate(2.2deg);opacity:.76}}
+@media(prefers-reduced-motion:reduce){
+ body[data-solar-page="spaceflight/missions"] .mission-exhibit-paint::before,
+ body[data-solar-page="spaceflight/missions"] .mission-exhibit-paint::after{animation:none!important}
+}
+@media(orientation:portrait){
+ body[data-solar-page="spaceflight/missions"]{--mission-paint:url("/universe/spaceflight/missions/art/letters-to-stars-portrait.webp?v=e6af87bcbfe7")}
+ body[data-solar-page="spaceflight/missions"] .mission-exhibit-paint{
+  background:linear-gradient(180deg,#152138aa,#22254128 42%,#1e2249a8 100%),
+  linear-gradient(90deg,#1b2345b8,#27294468 56%,#262b5125),var(--mission-paint) right center/cover no-repeat;
+ }
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions{
+ border:0;padding-top:clamp(12px,2.6vw,36px);
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .section-head{
+ max-width:min(100%,720px);width:100%;margin:0 0 clamp(18px,3.5vw,40px);padding:0;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-exhibit-name{
+ color:var(--mission-brass);font:400 clamp(1.12rem,2vw,1.55rem)/1.4 var(--mission-serif);letter-spacing:.06em;
+ margin:9px 0 2px;text-shadow:0 2px 9px #141a34
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .section-head h1{
+ color:#f6eff6!important;line-height:1.12!important;text-wrap:balance;max-width:100%;margin:2px 0 14px!important;
+}
+html:root:lang(en) body[data-solar-page="spaceflight/missions"] #missions .section-head h1{
+ font-size:clamp(3rem,5.4vw,5rem)!important;letter-spacing:0!important
+}
+html:root:lang(zh) body[data-solar-page="spaceflight/missions"] #missions .section-head h1{
+ font-size:clamp(2.42rem,4.4vw,3.8rem)!important;line-height:1.32!important
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .section-head>p:not(.mission-exhibit-name):not(.mission-art-note){
+ color:var(--mission-ink);font-size:clamp(.95rem,1.24vw,1.075rem);line-height:1.75;max-width:63ch;text-shadow:0 2px 9px #161b38;margin:0 0 12px
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-art-note{
+ border-left:1px solid var(--mission-rule);padding:4px 0 4px 11px;max-width:61ch;
+ color:var(--mission-muted);font-size:.78rem;line-height:1.65;margin:12px 0 0;
+ text-shadow:0 1px 7px #12182b
+}
+.mission-art-note strong{display:block;letter-spacing:.055em;color:var(--mission-brass);font-size:.78rem;margin-bottom:2px}
+body[data-solar-page="spaceflight/missions"] .mission-register-head{
+ max-width: min(100%,880px);padding:14px 0 6px;
+ border-block:1px solid var(--mission-rule);background:linear-gradient(90deg,#222944e8,#292d4dc4 55%,#35354c80);
+}
+body[data-solar-page="spaceflight/missions"] .mission-register-label{
+ color:var(--mission-brass);font:400 clamp(1.45rem,2.15vw,2rem)/1.3 var(--mission-serif);
+ margin:0 14px 5px;
+}
+body[data-solar-page="spaceflight/missions"] .mission-register-note{
+ color:var(--mission-muted);font-size:.86rem;line-height:1.65;margin:0 14px 8px;max-width:69ch;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-controls{
+ display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:0 10px 1px;margin:0;border:0;background:none;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-filter{
+ display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;padding:6px 9px;
+ background:transparent;color:var(--mission-muted);border:0;border-bottom:1px solid transparent;border-radius:0;
+ font-size:.89rem;white-space:nowrap
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-filter-count{
+ font:400 .94rem/1.3 var(--mission-serif);color:var(--mission-brass);font-variant-numeric:tabular-nums;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-filter:is(.active,[aria-pressed="true"]){
+ color:#fff3e4;border-bottom:2px solid #e4bc97;background:linear-gradient(180deg,transparent,#c7a4c22b)
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission-filter:hover{color:#fff3e4;border-bottom-color:var(--mission-brass)}
+html:root body[data-solar-page="spaceflight/missions"] #missions .timeline{
+ width:min(100%,880px);max-width:100%;list-style:none;
+ padding:0 0 0 0;margin:7px 0 0;border:0;position:relative;
+ background:linear-gradient(90deg,#19233de6,#232a46eb 40%,#30344fc4 73%,#3f39528f);
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .timeline::before{
+ content:"";position:absolute;left:20px;top:0;bottom:0;width:1px;pointer-events:none;
+ background:linear-gradient(180deg,#d9c4a19c,#c7b7d36f 80%,transparent)
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission{
+ --status-ink:var(--mission-flight);position:relative;display:grid;
+ grid-template-columns:minmax(118px,.48fr) minmax(0,1.7fr);align-items:start;gap:14px 28px;
+ margin:0 17px 0 35px;padding:clamp(15px,2vw,23px) 0;
+ border:0;border-bottom:1px solid var(--mission-rule);background:none;border-radius:0;min-width:0
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission[data-mission-status="done"]{--status-ink:var(--mission-done)}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission[data-mission-status="plan"]{--status-ink:var(--mission-plan)}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission::before{
+ position:absolute;left:-20px;top:clamp(25px,3vw,34px);width:10px;height:10px;border:2px solid #202541;
+ border-radius:50%;background:var(--status-ink);box-shadow:0 0 0 1px var(--status-ink);
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission[data-mission-status="plan"]::before{
+ background:#232944;box-shadow:0 0 0 1px var(--status-ink);border:2px dotted var(--status-ink)
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission[data-mission-status="done"]::before{
+ background:var(--status-ink);box-shadow:0 0 0 1px var(--status-ink),0 0 0 4px #bde2cc23
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission .mission-date{
+ color:var(--mission-brass);font:400 clamp(1.11rem,1.5vw,1.4rem)/1.3 var(--mission-serif);font-variant-numeric:tabular-nums;
+ display:flex;flex-direction:column;align-items:flex-start;gap:5px;white-space:nowrap;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission .badge{
+ color:var(--status-ink);font:500 .78rem/1.45 system-ui,sans-serif;border:0;border-radius:0;padding:0;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission .badge::before{content:none}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission h3{
+ color:#fbf1f4;font:400 clamp(1.32rem,2.03vw,1.78rem)/1.36 var(--mission-serif);margin:0 0 7px;overflow-wrap:anywhere;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission p{
+ color:var(--mission-ink);font-size:clamp(.91rem,1.05vw,1rem);line-height:1.75;margin:0 0 4px;overflow-wrap:anywhere;max-width:60ch;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission a.source{
+ color:#c8e5f2;font-size:.85rem;line-height:1.45;min-height:44px;text-decoration-color:#c8e5f288;
+}
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission a.source:hover{color:var(--mission-brass)}
+@media(max-width:700px){
+ html:root body[data-solar-page="spaceflight/missions"] #missions .section-head{margin-bottom:20px}
+ html:root:lang(en) body[data-solar-page="spaceflight/missions"] #missions .section-head h1{font-size:clamp(2.75rem,8.7vw,3.8rem)!important}
+ html:root:lang(zh) body[data-solar-page="spaceflight/missions"] #missions .section-head h1{font-size:clamp(2.05rem,7.2vw,3.1rem)!important}
+ html:root body[data-solar-page="spaceflight/missions"] #missions .timeline::before{left:9px}
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission{
+  grid-template-columns:minmax(0,1fr);margin:0 10px 0 24px;gap:8px;padding:16px 0 17px
+ }
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission::before{left:-20px;top:23px}
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission .mission-date{
+  flex-direction:row;align-items:baseline;gap:9px 13px;flex-wrap:wrap;font-size:1.13rem;
+ }
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission h3{font-size:1.27rem;margin-bottom:5px}
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission-controls{gap:0 6px;padding-inline:6px}
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission-filter{font-size:.83rem;padding:5px 7px;gap:6px}
+}
+@media(max-width:350px){
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission-filter{font-size:.77rem;padding-inline:6px;gap:4px}
+ html:root body[data-solar-page="spaceflight/missions"] #missions .mission-controls{gap:0 3px;padding-inline:4px}
+}
+/* Keep the original external-source arrow visible even in English browsers
+   where the shared serif/sans fallback lacks that glyph. */
+html:root body[data-solar-page="spaceflight/missions"] #missions .mission a.source [lang="en"]{
+ font-family:Arial,"DejaVu Sans","Noto Sans Symbols 2",sans-serif;
+}
