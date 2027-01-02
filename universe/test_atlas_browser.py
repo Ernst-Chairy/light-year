@@ -361,7 +361,9 @@ try:
         assert pause.get_attribute("aria-pressed")=="false"
         sky=page.locator(".solar-sky")
         initial=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
-        page.wait_for_timeout(450)
+        # A loaded browser can defer compositing frames; require an actual
+        # transform change within a bounded window, not a fixed subsecond delay.
+        page.wait_for_function("(before)=>getComputedStyle(document.querySelector('.solar-sky'),'::before').transform!==before",arg=initial,timeout=10000)
         assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")!=initial
         pause.click()
         assert pause.get_attribute("aria-pressed")=="true"
