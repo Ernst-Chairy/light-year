@@ -4988,5 +4988,61 @@
       "Brand and product operations",
       "Working English"
     ]
+  },
+  {
+    "id": "imile-overseas-business-analysis-english-2027",
+    "company": [
+      "艾麦供应链（iMile）",
+      "iMile"
+    ],
+    "title": [
+      "商业分析专员（驻外，英语；2027届）",
+      "Overseas business analyst — English (2027 graduates)"
+    ],
+    "category": "overseas",
+    "status": "open",
+    "checked": "2027-01-02T16:49:00+08:00",
+    "deadline": null,
+    "deadline_note": [
+      "雇主独立职位未公布申请截止日期。",
+      "No application closing date is shown on the employer’s individual listing."
+    ],
+    "location": [
+      "官方地点栏深圳，标题明确驻外（英语）；企业2027校招列境外工作地区为中东、拉美、澳新等，单岗国家、派驻时点、期限及是否先国内轮岗未公布。",
+      "Shenzhen in the employer’s location field, with overseas assignment in the English-track title. The wider graduate campaign names the Middle East, Latin America, Australia and New Zealand, but not this role’s country, posting start, duration or any prior domestic rotation."
+    ],
+    "degree": [
+      "2027届正式校招；企业在高校公布的整批校招接受本科及以上、2026年11月—2027年7月海内外应届毕业生，单岗未另列学历。独立JD要求统计学、经济学、数学、数据科学等相关专业；邻近专业录用口径待核。",
+      "Full-time 2027 graduate intake. The employer’s university-published campaign accepts bachelor’s degrees and above and mainland/overseas graduates from November 2026 through July 2027; the individual listing does not separately specify a degree level. It requests statistics, economics, mathematics, data science or related majors; confirm eligibility of adjacent fields."
+    ],
+    "work": [
+      "收集、清洗和整理经营数据，编制日常经营分析报告；分析运营结构和业务数据，识别优化机会及成本控制策略；参与年度预算和业务规划，跟踪资源执行并分析差异；为业务部门提供财务分析支持；参加数据处理自动化项目、优化数据系统效率及准确性。",
+      "Prepare and clean operating data for regular management reports; analyse operations and identify business improvements and cost-control opportunities. Support annual budgets and business plans, track resource deployment and analyse variances; partner with business teams on financial analysis; contribute to data automation and improve system efficiency and accuracy."
+    ],
+    "requirements": [
+      "熟悉基础会计准则及相关财务法规，具备财务分析思维、数据可视化能力和跨财务/业务/管理团队沟通能力；熟练SQL、Python等数据处理语言及可使用BI工具均为优先条件。标题标注英语方向，独立JD未明确外语证书或具体口语等级，实际工作语言水平待核。",
+      "Familiarity with basic accounting standards and financial regulations, financial-analysis judgement, data-visualisation ability and communication across finance, business and management teams. SQL/Python and BI-tool proficiency are preferred rather than stated hard requirements. The title specifies the English track, but the individual listing gives no language certificate or speaking threshold; actual working-language requirements need confirmation."
+    ],
+    "caveat": [
+      "该岗为运营经营分析与财务业务伙伴的复合工作，而非纯销售或会计记账；需确认分析与预算/财务支持实际占比、绩效指标和自动化项目内容。标题明确驻外而平台栏深圳，不等于已承诺长期常驻，国家、签证、合同、外派期限、薪资及具体培养周期未披露。企业整体训练营、双导师及驻外福利不等于单岗具体保证；有英语证书并不证明工作能力。官网投递控件不保证受理或录用。",
+      "This blends commercial/operating analysis and financial business partnering, rather than pure sales or bookkeeping. Confirm the share of analytics versus budget/finance support, performance metrics and automation-project scope. The overseas title and Shenzhen location field do not prove long-term residence; country, visa, contract, duration, pay and role-specific training period remain unstated. Programme-wide training and overseas benefits are not individual guarantees; an English certificate does not establish working proficiency. The Apply control does not guarantee acceptance or hiring."
+    ],
+    "url": "https://j1szxceol43.jobs.feishu.cn/652950/position/7677802569476868362/detail",
+    "evidence": "https://dljt.bysjy.com.cn/detail/online?id=3594235",
+    "evidence_note": [
+      "1月2日实际查看企业官网42个校招职位、驻外筛选21个及独立商业分析正式27届详情，完整职责、专业技能要求、深圳栏及“投递”按钮均可见。大连交通大学9月7日刊载的厂商校招正文、招聘职位标签均实读，证实全批毕业窗口、本科及以上、商业分析序列及培养框架。未登录或提交。",
+      "On 2 January, the employer’s live portal showed 42 graduate roles (21 in the overseas filter), and the individual business analyst detail showed full-time 2027 intake, duties, major/skills, Shenzhen and an Apply control. The employer’s 7 September campaign and job tab on Dalian Jiaotong University’s careers site establish the campaign-wide graduation window, bachelor’s-and-above eligibility, commercial analysis track and training framework. No login or application submitted."
+    ],
+    "skills": [
+      "Business analysis",
+      "Budget planning",
+      "Variance analysis",
+      "Cost analysis",
+      "Data visualisation",
+      "SQL",
+      "Python",
+      "BI",
+      "Financial business partnering"
+    ]
   }
 ]
