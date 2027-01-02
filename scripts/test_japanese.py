@@ -16,7 +16,7 @@ class Inspect(HTMLParser):
   if a.get('lang')=='ja':self.lang.append(tag)
   if a.get('id')=='quiz':self.quiz.append(a.get('data-quiz','starter'))
 
-assert len(pages)==13 and len(LESSONS)==7
+assert len(pages)==14 and len(LESSONS)==8
 for slug,(zh,en,body) in pages.items():
  path=OUT/slug/'index.html';t=path.read_text()
  i=Inspect();i.feed(t)
@@ -37,7 +37,7 @@ for slug,(zh,en,body) in pages.items():
 root=(OUT/'index.html').read_text()
 assert 'id="kana-grid"' not in root and 'id="quiz"' not in root and 'class="lesson"' not in root
 assert root.count('class="jp-directory-card"')==4
-assert (OUT/'lessons/index.html').read_text().count('class="jp-directory-card"')==7
+assert (OUT/'lessons/index.html').read_text().count('class="jp-directory-card"')==8
 js=(OUT/'course.js').read_text()
 assert "'light-year.japanese.v1'" in js and "'light-year.japanese.grammar.v1'" in js
 assert "const q=grammar?grammarQuestions:starterQuestions" in js
@@ -58,4 +58,9 @@ for ext in ('css','js'):
 source=(OUT/'lessons/directions/directions.js').read_text()
 assert all(x not in source for x in ('localStorage','sessionStorage','fetch(','getUserMedia','SpeechRecognition'))
 assert '/japanese/lessons/directions/' in (ROOT/'home/learn-reading.js').read_text()
-print('13 Japanese pages, 7 original lessons, separate 12+8 quizzes, fictional directions and 5 independent checks, kana, source fragments and bookmark compatibility passed.')
+appointment=(OUT/'lessons/appointments/index.html').read_text()
+assert appointment.count('class="reveal appointment-check"')==6
+assert appointment.count('<ruby>')>=40
+assert 'No recording is collected' in appointment
+assert '/japanese/lessons/appointments/' in (ROOT/'home/learn-reading.js').read_text()
+print('14 Japanese pages, 8 original lessons, separate 12+8 quizzes, fictional directions and 5 independent checks, kana, source fragments and bookmark compatibility passed.')
