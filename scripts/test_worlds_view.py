@@ -123,9 +123,18 @@ def run():
                             toggle=page.locator(".solar-motion")
                             if toggle.get_attribute("aria-pressed")=="true":toggle.click()
                             assert toggle.get_attribute("aria-pressed")=="false"
+                            page.wait_for_function("""()=>{
+                                const e=document.querySelector('.ocean-exhibit-paint');
+                                return document.body.dataset.solarMotion==='running' && getComputedStyle(e,'::before').animationPlayState==='running';
+                            }""")
+                            # Rendering can briefly lag media emulation on a busy
+                            # desktop. Wait for a genuinely changed computed frame,
+                            # rather than assuming a fixed subsecond delay suffices.
                             initial=paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity]")
-                            page.wait_for_timeout(520)
-                            assert paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity]")!=initial
+                            page.wait_for_function("""initial=>{
+                                const e=document.querySelector('.ocean-exhibit-paint'), s=getComputedStyle(e,'::before');
+                                return s.transform!==initial[0] || s.opacity!==initial[1];
+                            }""",arg=initial,timeout=6000)
                             toggle.click()
                             page.wait_for_timeout(100)
                             frozen=paint.evaluate("e=>[getComputedStyle(e,'::before').transform,getComputedStyle(e,'::before').opacity]")
