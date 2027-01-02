@@ -293,6 +293,64 @@ try:
                 page.screenshot(path=str(out/f"solar-light-time-{w}.png"),full_page=True,animations="disabled")
         page.reload()
         assert page.locator("html").get_attribute("lang")=="en"
+
+        # The sky is decoration only: verify actual loaded heading glyphs, all
+        # room assets, a fixed non-interactive scene, and the real pause state.
+        room_art={"observatory":"observatory","planetary":"planetary","other-worlds":"other-worlds",
+                  "exploration":"exploration","settlement":"settlement","archives":"archives","distance":"distance"}
+        seen=set()
+        for path in ["", "scale/", "planets/", "worlds/", "spaceflight/", "settlement/", "sources/", "light-time/"]:
+            assert page.goto(root_url+path).ok
+            room=page.locator("body").get_attribute("data-solar-room")
+            seen.add(room)
+            sky=page.locator(".solar-sky")
+            assert sky.count()==1 and sky.get_attribute("aria-hidden")=="true"
+            art=sky.evaluate("e=>getComputedStyle(e).backgroundImage")
+            assert f"/universe/sky/{room_art[room]}.svg?v=" in art,(path,art)
+            assert sky.evaluate("e=>getComputedStyle(e).position==='fixed' && getComputedStyle(e).pointerEvents==='none'")
+            for lang in ("en","zh-CN"):
+                if page.locator("html").get_attribute("lang")!=lang:page.locator("#language").click()
+                page.evaluate("document.fonts.ready")
+                family="Solar Atlas Brush" if lang=="zh-CN" else "Light Year Navigation Tangerine"
+                loaded=page.locator("h1").evaluate("""async (e,f)=> {
+                    const faces=await document.fonts.load('40px "'+f+'"',e.innerText);
+                    return getComputedStyle(e).fontFamily.includes(f) && faces.length>0
+                      && faces.every(face=>face.status==='loaded');
+                }""",family)
+                assert loaded,(path,lang,family)
+                for w in (320,390,1440):
+                    page.set_viewport_size({"width":w,"height":844 if w<600 else 900})
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(path,lang,w)
+                    assert page.locator("h1").evaluate("""e=>{
+                        const r=document.createRange();r.selectNodeContents(e);
+                        return [...r.getClientRects()].every(b=>!b.width||(b.left>=-1&&b.right<=innerWidth+1));
+                    }"""),(path,lang,w,"title")
+                    assert page.locator(".solar-motion").evaluate("e=>e.getBoundingClientRect().width>=44&&e.getBoundingClientRect().height>=44")
+        assert seen==set(room_art)
+        page.goto(root_url+"worlds/")
+        pause=page.locator(".solar-motion")
+        if pause.get_attribute("aria-pressed")=="true":pause.click()
+        assert pause.get_attribute("aria-pressed")=="false"
+        sky=page.locator(".solar-sky")
+        initial=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
+        page.wait_for_timeout(450)
+        assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")!=initial
+        pause.click()
+        assert pause.get_attribute("aria-pressed")=="true"
+        page.wait_for_timeout(100)
+        frozen=sky.evaluate("e=>getComputedStyle(e,'::before').transform")
+        page.wait_for_timeout(350)
+        assert sky.evaluate("e=>getComputedStyle(e,'::before').transform")==frozen
+        page.goto(root_url+"planets/")
+        assert page.locator(".solar-motion").get_attribute("aria-pressed")=="true"
+        page.locator(".solar-motion").click()
+        page.emulate_media(reduced_motion="reduce")
+        page.wait_for_function("document.querySelector('.solar-motion').disabled")
+        assert page.locator(".solar-motion").is_disabled()
+        assert page.locator(".solar-sky").evaluate("e=>getComputedStyle(e,'::before').animationName==='none'")
+        page.emulate_media(reduced_motion="no-preference")
+        page.wait_for_function("!document.querySelector('.solar-motion').disabled")
+        assert page.locator(".solar-motion").is_enabled()
         assert not errors, errors
         browser.close()
         print("Solar Atlas v2: responsive sizes, comparisons, language and filters passed")

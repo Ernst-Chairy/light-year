@@ -1,0 +1,2 @@
+Solar Atlas Chinese display-heading subset of Zhi Mang Xing Regular (志莽行书), distributed under SIL Open Font License 1.1. See /home/type/navigation-brush-OFL.txt for full license. This is a subset for fixed Solar Atlas headings only; body and scientific text retain the established readable faces.
+Original source SHA-256: 644e0cae9b40f0b10ab729a01bd32032e3973bac22be3dccae01bf6ae7fde969

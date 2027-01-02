@@ -1,0 +1,156 @@
+/* The celestial rooms: decorative atmospheric engraving, not scientific
+   diagrams. Actual model/data geometry, approved entrance painting, and
+   table/body typography remain owned by their original stylesheets. */
+@font-face {
+  font-family: "Solar Atlas Brush";
+  src: url("/universe/sky/solar-brush.woff?v=d7fa4a2e0102") format("woff");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+body[data-solar-room] {
+  isolation:isolate;
+  --sky-ink:#e8effc;
+  --sky-glow:#759ccf;
+  --sky-tint:#89b6e1;
+  --sky-art:url("/universe/sky/observatory.svg?v=dba5194354fa");
+}
+body[data-solar-room="planetary"] {
+  --sky-art:url("/universe/sky/planetary.svg?v=03eacb4af7fc");
+  --sky-glow:#759ccf;--sky-tint:#b3cceb;
+}
+body[data-solar-room="other-worlds"] {
+  --sky-art:url("/universe/sky/other-worlds.svg?v=bea0a569b790");
+  --sky-glow:#829ac8;--sky-tint:#b3dbea;
+}
+body[data-solar-room="exploration"] {
+  --sky-art:url("/universe/sky/exploration.svg?v=3680f1a95b45");
+  --sky-glow:#a382b3;--sky-tint:#ebcfb5;--sky-ink:#f3e9e2;
+}
+body[data-solar-room="settlement"] {
+  --sky-art:url("/universe/sky/settlement.svg?v=7f5aaa822203");
+  --sky-glow:#8aa6bb;--sky-tint:#dfc4a5;--sky-ink:#ecedf7;
+}
+body[data-solar-room="archives"] {
+  --sky-art:url("/universe/sky/archives.svg?v=22cfe46ca381");
+  --sky-glow:#7795bc;--sky-tint:#ddd0b0;
+}
+body[data-solar-room="distance"] {
+  --sky-art:url("/universe/sky/distance.svg?v=37def38c4633");
+  --sky-glow:#899dd8;--sky-tint:#d3def6;
+}
+/* The planetary field changes temperature from rocky inner worlds to icy
+   giants. Its ornament is a stylized decorative plate, not a planet image. */
+body[data-solar-page="planets/mercury"]{--sky-art:url("/universe/sky/planet-mercury.svg?v=b1ac4956ba2a");--sky-glow:#b69ca1;--sky-tint:#cfbcb5}
+body[data-solar-page="planets/venus"]{--sky-art:url("/universe/sky/planet-venus.svg?v=91e7ee016b37");--sky-glow:#cba78b;--sky-tint:#e8d1aa}
+body[data-solar-page="planets/earth"]{--sky-art:url("/universe/sky/planet-earth.svg?v=a8facce21bf9");--sky-glow:#6dacd4;--sky-tint:#b6dfeb}
+body[data-solar-page="planets/mars"]{--sky-art:url("/universe/sky/planet-mars.svg?v=0c360b6f33aa");--sky-glow:#c08b80;--sky-tint:#e6b5a1}
+body[data-solar-page="planets/jupiter"]{--sky-art:url("/universe/sky/planet-jupiter.svg?v=ec061a5e378c");--sky-glow:#d0a98c;--sky-tint:#e2c5af}
+body[data-solar-page="planets/saturn"]{--sky-art:url("/universe/sky/planet-saturn.svg?v=c7317f0be9d2");--sky-glow:#c3ac83;--sky-tint:#e3cfac}
+body[data-solar-page="planets/uranus"]{--sky-art:url("/universe/sky/planet-uranus.svg?v=39e70f56ecff");--sky-glow:#70b1c6;--sky-tint:#b4dfdf}
+body[data-solar-page="planets/neptune"]{--sky-art:url("/universe/sky/planet-neptune.svg?v=070f251843f8");--sky-glow:#7a97d9;--sky-tint:#c0cff4}
+body[data-solar-page="worlds/ocean-worlds"]{--sky-art:url("/universe/sky/world-oceans.svg?v=8494aede2a9f");--sky-glow:#649dbd;--sky-tint:#b4e6ef}
+body[data-solar-page="worlds/sun-weather"]{--sky-art:url("/universe/sky/world-solar.svg?v=dbb8d8bf08c0");--sky-glow:#ba9383;--sky-tint:#eed0ae}
+body[data-solar-page="worlds/moons/resonance"]{--sky-art:url("/universe/sky/world-rhythm.svg?v=b68a55b5de4c");--sky-glow:#b2a6cf;--sky-tint:#d6cced}
+body[data-solar-page="settlement/water-loop"]{--sky-glow:#75aecc;--sky-tint:#b8dbeb}
+body[data-solar-page="settlement/environments"]{--sky-glow:#bba19d;--sky-tint:#e8d6bb}
+.solar-sky {
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background-image:linear-gradient(100deg,#0a1a3190,transparent 72%),var(--sky-art);
+  background-position:center,right center;
+  background-size:cover,cover;
+  opacity:.92;
+}
+.solar-sky::before{
+  content:"";position:absolute;inset:-8%;
+  background:radial-gradient(ellipse at 84% 21%,color-mix(in srgb,var(--sky-glow) 26%,transparent),transparent 42%),
+    radial-gradient(ellipse at 9% 85%,color-mix(in srgb,var(--sky-glow) 12%,transparent),transparent 37%);
+  opacity:.69;transform:translate3d(-1%,0,0);
+}
+.solar-sky::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 90% 13%,#f5e7c4b0 0 1px,transparent 3px),
+    radial-gradient(circle at 82% 56%,#c5d9ff9c 0 .6px,transparent 2.5px),
+    radial-gradient(circle at 9% 71%,#d9e9ffa0 0 1px,transparent 3px),
+    radial-gradient(circle at 40% 5%,#dceaff9a 0 .6px,transparent 2px);
+  opacity:.5;
+}
+@keyframes solar-ambient-drift {
+  0%,100%{transform:translate3d(-1%,0,0);opacity:.55}
+  50%{transform:translate3d(2%,1.5%,0);opacity:.93}
+}
+@keyframes solar-sidereal-glint {0%,100%{opacity:.31}50%{opacity:.89}}
+.solar-sky::before {animation:solar-ambient-drift 38s ease-in-out infinite paused}
+.solar-sky::after {animation:solar-sidereal-glint 13s ease-in-out infinite paused}
+body[data-solar-motion="running"] .solar-sky::before,
+body[data-solar-motion="running"] .solar-sky::after {animation-play-state:running}
+@media(prefers-reduced-motion:reduce){
+  .solar-sky::before,.solar-sky::after{animation:none!important}
+}
+body[data-solar-room] .solar-controls{
+  flex:none;display:flex;align-items:center;gap:2px;
+}
+body[data-solar-room] .solar-motion {
+  min-width:44px;min-height:44px;width:44px;padding:0;display:grid;place-items:center;
+  border:0;background:transparent;color:#cfdef0;border-radius:50%;font-size:24px;line-height:1;
+  box-shadow:none;transition:color .2s;
+}
+body[data-solar-room] .solar-motion:hover,body[data-solar-room] .solar-motion:focus-visible{color:#f1dfb8}
+.solar-motion svg{width:21px;height:21px;overflow:visible;stroke:currentColor;fill:none;stroke-width:1.4}
+.solar-motion .play{display:none}
+.solar-motion[aria-pressed="true"] .pause{display:none}
+.solar-motion[aria-pressed="true"] .play{display:block}
+body[data-solar-room] .solar-motion:disabled {opacity:.5;cursor:default}
+
+/* Artistic lettering belongs on the captions of the rooms, not the science.
+   Use existing Tangerine; the Chinese subset is confined to fixed headings.
+   Increased ascender/descender space prevents clipping the brush strokes. */
+html:root:lang(en) body[data-solar-room] main h1 {
+  font-family:"Light Year Navigation Tangerine",Georgia,serif!important;
+  font-size:clamp(3.4rem,6.6vw,5.2rem)!important;
+  font-weight:700!important;line-height:1.14!important;letter-spacing:.012em!important;
+  color:var(--sky-ink)!important;text-shadow:0 2px 24px color-mix(in srgb,var(--sky-glow) 26%,transparent);
+  max-width:100%;padding-inline:3px;text-wrap:balance;
+}
+html:root:lang(zh) body[data-solar-room] main h1{
+  font-family:"Solar Atlas Brush","KaiTi","Noto Serif CJK SC",serif!important;
+  font-size:clamp(2.75rem,5vw,4.1rem)!important;
+  font-weight:400!important;line-height:1.3!important;letter-spacing:.04em!important;
+  color:var(--sky-ink)!important;text-shadow:0 2px 24px color-mix(in srgb,var(--sky-glow) 26%,transparent);
+  max-width:100%;padding-inline:3px;text-wrap:balance;
+}
+/* Longer Chinese captions stay whole on wide layouts instead of leaving an
+   orphan brush character or question mark on a line. At mobile widths,
+   balanced wrapping is preferable to reducing below a readable size. */
+html:root:lang(zh) body:is([data-solar-page="worlds/ocean-worlds"],[data-solar-page="worlds/moons"],[data-solar-page="worlds/sun-weather"],[data-solar-page="worlds/moons/resonance"],[data-solar-page="spaceflight/history"],[data-solar-page="settlement/environments"],[data-solar-page="settlement/water-loop"],[data-solar-page="planets/seasons"]) main h1 {
+  font-size:clamp(2.5rem,4.15vw,3.45rem)!important;
+}
+html:root body.atlas-home[data-solar-room] .atlas-gateway h1{margin-block:9px 12px}
+html:root:lang(en) body.atlas-home[data-solar-room] #topics .section-head h2{
+  font:700 clamp(2.7rem,4.4vw,3.8rem)/1.12 "Light Year Navigation Tangerine",Georgia,serif!important;
+  letter-spacing:.01em;
+}
+html:root:lang(zh) body.atlas-home[data-solar-room] #topics .section-head h2{
+  font:400 clamp(2rem,3.5vw,2.8rem)/1.32 "Solar Atlas Brush","KaiTi",serif!important;
+  letter-spacing:.045em;
+}
+/* The already-selected wide painting remains unfiltered and uncropped.
+   Its thin brass edge recalls the framing of a gallery print. */
+html:root body.atlas-home[data-solar-room] .atlas-cover img {
+  border-color:#d3c39d70;box-shadow:0 3px 35px #050f256e;
+}
+html:root body[data-solar-room] main .eyebrow {color:var(--sky-tint)}
+/* Fine framing on reading headers only, distinct from the objective figure
+   and table aesthetics. Preserve title structure and screen-reader text. */
+body[data-solar-room]:not(.atlas-home) main :is(.section-head,.atlas-page-heading,.light-intro) h1::after {
+  content:"";display:block;width:clamp(42px,7vw,86px);height:1px;
+  margin-top:8px;background:linear-gradient(90deg,var(--sky-tint),transparent);
+}
+@media(max-width:700px){
+  .solar-sky{background-size:cover,auto 100%;background-position:center,72% center;opacity:.66}
+  html:root:lang(en) body[data-solar-room] main h1{font-size:clamp(2.7rem,10vw,3.7rem)!important;line-height:1.12!important}
+  html:root:lang(zh) body[data-solar-room] main h1{font-size:clamp(2.3rem,8.4vw,3.1rem)!important;line-height:1.27!important}
+  html:root:lang(zh) body:is([data-solar-page="worlds/ocean-worlds"],[data-solar-page="worlds/moons"],[data-solar-page="worlds/sun-weather"],[data-solar-page="worlds/moons/resonance"],[data-solar-page="spaceflight/history"],[data-solar-page="settlement/environments"],[data-solar-page="settlement/water-loop"],[data-solar-page="planets/seasons"]) main h1{font-size:clamp(2.3rem,8.4vw,3.1rem)!important;}
+  html:root body.atlas-home[data-solar-room] .atlas-gateway h1{margin-block:5px 7px}
+  html:root:lang(en) body.atlas-home[data-solar-room] #topics .section-head h2{font-size:clamp(2.2rem,8.3vw,3rem)!important}
+  html:root:lang(zh) body.atlas-home[data-solar-room] #topics .section-head h2{font-size:clamp(1.85rem,7vw,2.4rem)!important}
+  body[data-solar-room] .solar-controls{gap:0}
+}
