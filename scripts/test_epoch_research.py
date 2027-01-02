@@ -126,6 +126,19 @@ def run():
                 page.wait_for_function("prior=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform!==prior",arg=before,timeout=10000)
                 control.click();assert control.get_attribute('aria-pressed')=='true'
                 assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+            for width,height,art in ((390,844,'labor-dawn-portrait.webp'),(1440,900,'labor-dawn-landscape.webp')):
+                page.set_viewport_size({"width":width,"height":height})
+                page.goto(HOST+"/dossiers/labor-and-insurance/")
+                assert page.evaluate("a=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes(a)",art)
+                control=page.locator('.epoch-light-toggle')
+                assert control.get_attribute('aria-pressed')=='true'
+                assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+                control.click();assert control.get_attribute('aria-pressed')=='false'
+                assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='epoch-labor-dawn'")
+                before=page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform")
+                page.wait_for_function("prior=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').transform!==prior",arg=before,timeout=10000)
+                control.click();assert control.get_attribute('aria-pressed')=='true'
+                assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
             page.set_viewport_size({"width":390,"height":844})
             page.goto(HOST+"/method/")
             assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes('compass.svg')")

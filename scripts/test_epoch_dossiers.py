@@ -37,7 +37,7 @@ def run():
                     source=(ROOT/"epoch/dossiers"/path/"index.html").read_text(encoding="utf-8")
                     href=[html.unescape(x) for x in re.findall(r'<a\b[^>]*\bhref="([^"]+)"',source)]
                     assert page.locator("a[href]").evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==href
-                    if width in (390,820,1440) and name in ("index","meiji-land-tax","haiti-sovereignty","zollverein","postal-union","fiscal-power"):
+                    if width in (390,820,1440) and name in ("index","meiji-land-tax","haiti-sovereignty","zollverein","postal-union","fiscal-power","labor-and-insurance"):
                         page.screenshot(path=str(OUT/f"dossier-{name}-{lang}-{width}.png"),animations="disabled")
                     assert page.locator("[data-en]").evaluate_all("(es,lang)=>es.every(e=>e.textContent===(lang==='en'?e.dataset.en:e.dataset.zh))",lang)
                     if name=="index":
@@ -53,7 +53,7 @@ def run():
                         assert page.locator(".dossier-body").is_visible()
                         assert page.locator(".dossier-body>p").count()>=2
                         assert page.locator(".dossier-refs a").count()>=2
-                        if width in (390,820,1440) and name in ("meiji-land-tax","haiti-sovereignty","zollverein","postal-union"):
+                        if width in (390,820,1440) and name in ("meiji-land-tax","haiti-sovereignty","zollverein","postal-union","labor-and-insurance"):
                             page.locator(".dossier-body").first.scroll_into_view_if_needed()
                             page.screenshot(path=str(OUT/f"dossier-{name}-reading-{lang}-{width}.png"),animations="disabled")
                         if name=="meiji-land-tax":
@@ -112,6 +112,28 @@ def run():
                             assert page.locator('.postal-card').evaluate_all("es=>es.every(e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)')")
                             assert page.locator('.postal-card[data-units]').evaluate_all("es=>es.every(e=>parseFloat(getComputedStyle(e.querySelector('p'),'::after').width)===17*Number(e.dataset.units)&&e.getBoundingClientRect().right<=innerWidth+1)")
                             target=page.locator(".postal-ledger")
+                        elif name=="labor-and-insurance":
+                            # The dates are the existing source-backed milestones; this
+                            # is explicitly a chronological register, not a scaled chart.
+                            assert page.locator('.labor-chronology li>strong').all_text_contents()==["1833","1880s" if lang=="en" else "1880年代","1935"]
+                            assert page.locator('.labor-chronology figcaption small').text_content()==("Chronological order · not to scale" if lang=="en" else "按时间排序 · 非等比例时间轴")
+                            assert page.locator('.labor-chronology li').evaluate_all("es=>es.length===3&&es.every(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth+1)&&es[0].getBoundingClientRect().right<=es[1].getBoundingClientRect().left+1&&es[1].getBoundingClientRect().right<=es[2].getBoundingClientRect().left+1")
+                            assert page.locator('.dossier-refs a').count()==3 and page.locator('.related a').count()==3
+                            assert page.locator('.labor-art-credit').is_visible()
+                            portrait=page.evaluate("matchMedia('(orientation: portrait)').matches")
+                            art='labor-dawn-portrait.webp' if portrait else 'labor-dawn-landscape.webp'
+                            other='labor-dawn-landscape.webp' if portrait else 'labor-dawn-portrait.webp'
+                            assert page.evaluate("a=>getComputedStyle(document.querySelector('.epoch-atmosphere'),'::before').backgroundImage.includes(a)",art)
+                            assert page.evaluate("a=>!performance.getEntriesByType('resource').some(e=>e.name.includes(a))",other)
+                            assert page.evaluate("""async (a)=>{const u=[...document.querySelectorAll('link[rel=preload][as=image]')].find(e=>e.href.includes(a));if(!u||!matchMedia(u.media).matches)return false;const i=new Image();i.src=u.href;await i.decode();return i.naturalWidth=== (a.includes('portrait')?1024:1672)&&i.naturalHeight===(a.includes('portrait')?1536:941)}""",art)
+                            title=page.locator('.dossier-title')
+                            assert title.text_content()==('Institutionalizing uncertainty: factories, insurance and the emerging welfare state' if lang=='en' else '把不确定性纳入制度：工厂、保险与福利国家萌芽')
+                            family='Epoch Labor Brush' if lang=='zh-CN' else 'Light Year Navigation Tangerine'
+                            assert title.locator('.labor-title-main').evaluate("""async (h,f)=>{const s=getComputedStyle(h),faces=await document.fonts.load(s.fontWeight+' '+s.fontSize+' "'+f+'"',h.textContent);const r=document.createRange();r.selectNodeContents(h);const t=r.getBoundingClientRect();return s.fontFamily.includes(f)&&faces.length>0&&faces.every(x=>x.status==='loaded')&&t.left>=-1&&t.right<=innerWidth+1&&t.height>0}""",family)
+                            assert page.evaluate("getComputedStyle(document.querySelector('.epoch-atmosphere'),'::after').animationName==='none'")
+                            assert page.locator('.dossier-lens').evaluate("e=>{const c=getComputedStyle(e);return c.borderLeftWidth==='3px'&&c.backgroundImage.includes('170, 185, 163')}")
+                            assert page.locator('.mast').evaluate("e=>getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'")
+                            target=page.locator(".labor-chronology")
                         else: target=None
                         if target is not None:
                             assert target.evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
