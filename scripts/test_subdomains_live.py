@@ -98,9 +98,9 @@ def main():
     print("learn: four course paths, four-week roadmap, exact assets and Excel CSV downloads OK")
     fetch("career","/career/career.css")
     fetch("career","/career/career.js")
-    for route in ("paths/project","paths/management","paths/bi","paths/finance","cases/rollout","cases/margin","evidence"):
+    for route in ("paths/project","paths/management","paths/bi","paths/finance","paths/market-development","cases/rollout","cases/margin","evidence"):
         fetch("career","/"+route+"/",marker='id="language"',expected_type="text/html")
-    for file,marker in (("channel-ledger.csv","unit_procurement_cny"),("rollout-tasks.csv","baseline_workdays"),("reconcile.sql","WITH lines AS"),("decision-note.md","Decision requested"),("analysis-brief.md","Contribution bridge"),("evidence-brief.md","portfolio brief")):
+    for file,marker in (("channel-ledger.csv","unit_procurement_cny"),("rollout-tasks.csv","baseline_workdays"),("reconcile.sql","WITH lines AS"),("decision-note.md","Decision requested"),("analysis-brief.md","Contribution bridge"),("evidence-brief.md","portfolio brief"),("market-discovery-brief.md","Overseas market discovery brief")):
         fetch("career","/files/"+file,marker=marker)
     from urllib.error import HTTPError
     for route in ("/cases/unknown/","/files/resume.md","/career/private.json","/home/type/private.woff","/files/"):

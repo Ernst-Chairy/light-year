@@ -121,6 +121,17 @@ const tracks={
  ['写出销量和单价的两种情景，核对利润公式。','Create two volume and price scenarios and verify your profit formula.'],
  ['改变销量或成本，比较对现金流与利润的作用。','Vary volume or costs and compare the effect on cash flow and profit.'],
  ['总结哪个假设最影响结论，以及哪些数据仍缺失。','Summarise which assumption most affects the result and what evidence is missing.']
+ ]},
+ 'market-development':{title:['海外市场开拓','International market development'],checks:[
+ ['一份有来源日期及局限的市场筛选表','A market screening table with source dates and limitations'],
+ ['一份区分已证实需求与待核线索的客户/渠道清单','A customer and channel list distinguishing verified demand from leads'],
+ ['一页包含范围、验收与待授权商务条款的方案','A one-page proposal with scope, acceptance and commercial terms to verify'],
+ ['一套有责任人、下一证据和停止条件的受控试点关口','Bounded pilot gates with owners, next evidence and stop conditions']
+ ],next:[
+ ['从真实市场筛选案例出发，选择值得继续验证的一个场景。','Start with the real market-screen case and choose one use case worth investigating.'],
+ ['为一个未证实的需求写出如何核实及由谁核实。','State how and by whom an unverified need could be checked.'],
+ ['写清交付物与验收，报价和付款条件保留待核。','Specify deliverables and acceptance; mark pricing and payment terms for verification.'],
+ ['提出一个继续／暂缓／停止的明确判断及复核条件。','Propose a go, defer or stop decision and its review criteria.']
  ]}
 };
 const track=document.getElementById('track'),checks=document.getElementById('checks'),count=document.getElementById('count'),progress=document.getElementById('progress'),next=document.getElementById('next'),language=document.getElementById('language');
