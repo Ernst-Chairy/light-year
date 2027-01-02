@@ -127,6 +127,109 @@ def run():
                         page.locator("#language").click()
                         page.wait_for_function("document.documentElement.lang === "+repr(lang))
                     elif name=="energy":
+                        # This one room has independently painted dawns, explicitly
+                        # not observations of named worlds or physical measurements.
+                        paint=page.locator(".energy-exhibit-paint")
+                        assert paint.count()==1 and paint.get_attribute("aria-hidden")=="true"
+                        assert paint.evaluate("e=>getComputedStyle(e).position==='fixed'&&getComputedStyle(e).pointerEvents==='none'")
+                        mode="portrait" if page.evaluate("matchMedia('(orientation: portrait)').matches") else "landscape"
+                        art=f"sunlight-ledger-{mode}.webp"
+                        assert art in paint.evaluate("e=>getComputedStyle(e).backgroundImage")
+                        assert page.locator('link[rel="preload"][as="image"][href*="sunlight-ledger-"]').count()==2
+                        page.wait_for_function("a=>performance.getEntriesByType('resource').some(r=>r.name.includes(a))",arg=art)
+                        assert page.evaluate("a=>performance.getEntriesByType('resource').filter(r=>r.name.includes('sunlight-ledger-')).every(r=>r.name.includes(a))",art)
+                        assert page.locator(".solar-sky").evaluate("e=>getComputedStyle(e).backgroundImage==='none'")
+                        note=page.locator(".energy-visual-note")
+                        assert note.is_visible() and "AI" in note.inner_text()
+                        assert ("Not an observation" if lang=="en" else "非任何命名天体") in note.inner_text()
+                        assert page.locator(".energy-title-phrase:visible").count()==2
+                        assert page.locator(".energy-title-phrase:visible").evaluate_all("""els=>els.every(e=>{
+                            const r=document.createRange();r.selectNodeContents(e);
+                            const rects=[...r.getClientRects()].filter(b=>b.width>0);
+                            return rects.every(b=>b.left>=-1&&b.right<=innerWidth+1)
+                              && rects.every(b=>Math.abs(b.top-rects[0].top)<1);
+                        })"""),(lang,width,"title geometry")
+                        assert page.evaluate("""()=>{
+                          const es=[...document.querySelectorAll('header .brand,header #language,header .solar-motion,header .site-nav a')];
+                          const boxes=es.map(e=>e.getBoundingClientRect());
+                          return ['header[data-poetic-navigation]','.site-header','.site-nav'].every(s=>getComputedStyle(document.querySelector(s)).backgroundColor==='rgba(0, 0, 0, 0)')
+                            && boxes.every((a,i)=>boxes.slice(i+1).every(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)<=1||Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)<=1));
+                        }"""),(lang,width,"transparent and nonoverlapping nav")
+                        assert page.locator("#energy-exhibit-index-label").inner_text()==("Exhibit guide" if lang=="en" else "观测手记")
+                        index=page.locator(".energy-exhibit-index a")
+                        assert index.evaluate_all("es=>es.map(e=>e.getAttribute('href'))")==["#energy-ledger","#energy-derivation","#energy-comparison","#energy-references"]
+                        assert index.evaluate_all("es=>es.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+1)")
+                        assert page.locator(".solar-motion").is_disabled()
+                        assert paint.evaluate("e=>getComputedStyle(e,'::before').animationName==='none'&&getComputedStyle(e,'::after').animationName==='none'")
+                        # Both tracks for every world still measure from the same zero
+                        # and use the original percentages on a shared 0–800 K axis.
+                        assert page.locator(".energy-axis span").all_text_contents()==["0 K","400 K","800 K"]
+                        pairs=page.locator(".energy-track>span")
+                        assert pairs.count()==8
+                        assert pairs.evaluate_all("""els=>els.every(e=>{
+                            const w=e.parentElement.getBoundingClientRect().width, v=e.getBoundingClientRect().width, f=parseFloat(e.style.getPropertyValue('--width'))/100;
+                            return w>0&&Math.abs(v/w-f)<.012&&e.scrollWidth<=e.clientWidth+1;
+                        })"""),(lang,width,"quantitative bars")
+                        assert page.locator(".energy-track").evaluate_all("""els=>els.every(e=>{
+                            const first=els[0].getBoundingClientRect(),r=e.getBoundingClientRect();
+                            return Math.abs(first.left-r.left)<1&&Math.abs(first.width-r.width)<1;
+                        })""")
+                        if width in (390,1440):
+                            bounds=paint.bounding_box()
+                            for id in ("energy-ledger","energy-derivation","energy-comparison","energy-references"):
+                                page.locator(f'.energy-exhibit-index a[href="#{id}"]').click()
+                                page.wait_for_url("**/#"+id)
+                                page.wait_for_function("id=>{const b=document.getElementById(id).getBoundingClientRect();return b.top>=-2&&b.top<innerHeight}",arg=id)
+                                assert paint.bounding_box()==bounds
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+                            assert page.url.endswith("#energy-references")
+                            page.locator("#language").click()
+                            page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                            page.emulate_media(reduced_motion="no-preference")
+                            page.wait_for_function("!document.querySelector('.solar-motion').disabled")
+                            toggle=page.locator(".solar-motion")
+                            if toggle.get_attribute("aria-pressed")=="true":toggle.click()
+                            page.wait_for_function("""()=>{
+                                const e=document.querySelector('.energy-exhibit-paint');
+                                return document.body.dataset.solarMotion==='running'&&getComputedStyle(e,'::before').animationPlayState==='running'
+                                  && getComputedStyle(e,'::after').animationPlayState==='running';
+                            }""")
+                            page.evaluate("""async()=>{
+                                const effects=document.getAnimations().filter(a=>['sunlight-breath','sunlight-scattering'].includes(a.animationName));
+                                if(effects.length!==2)throw Error('Both artistic animations required');
+                                await Promise.all(effects.map(a=>a.ready));
+                                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                            }""")
+                            frame="e=>['::before','::after'].map(p=>[getComputedStyle(e,p).transform,getComputedStyle(e,p).opacity])"
+                            initial=paint.evaluate(frame)
+                            page.wait_for_function("""initial=>{
+                                const e=document.querySelector('.energy-exhibit-paint');
+                                return ['::before','::after'].every((p,i)=>{
+                                    const s=getComputedStyle(e,p);return s.transform!==initial[i][0]||s.opacity!==initial[i][1];
+                                });
+                            }""",arg=initial,timeout=8000)
+                            toggle.click()
+                            page.wait_for_function("""()=>{
+                                const e=document.querySelector('.energy-exhibit-paint');
+                                return document.body.dataset.solarMotion==='paused'
+                                  && getComputedStyle(e,'::before').animationPlayState==='paused'
+                                  && getComputedStyle(e,'::after').animationPlayState==='paused';
+                            }""")
+                            page.evaluate("""async()=>{
+                                const effects=document.getAnimations().filter(a=>['sunlight-breath','sunlight-scattering'].includes(a.animationName));
+                                await Promise.all(effects.map(a=>a.ready));
+                                await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                            }""")
+                            page.wait_for_function("""()=>{const effects=document.getAnimations().filter(a=>['sunlight-breath','sunlight-scattering'].includes(a.animationName));return effects.length===2&&effects.every(a=>a.playState==='paused'&&!a.pending)}""")
+                            frozen=paint.evaluate(frame)
+                            page.evaluate("async()=>{for(let i=0;i<12;i++)await new Promise(requestAnimationFrame)}")
+                            assert toggle.get_attribute("aria-pressed")=="true" and paint.evaluate(frame)==frozen
+                            toggle.click()
+                            page.emulate_media(reduced_motion="reduce")
+                            page.wait_for_function("document.querySelector('.solar-motion').disabled")
+                            assert paint.evaluate("e=>getComputedStyle(e,'::before').animationName==='none'&&getComputedStyle(e,'::after').animationName==='none'")
+                        print(f"Energy exhibit {lang} {width}: exact {mode} art, title, transparent nav, shared 0–800 K axis, real indexed ambient pause",flush=True)
                         assert page.locator("#energy-data tbody tr").count()==4
                         assert page.locator(".energy-pair").count()==4
                         assert page.locator(".energy-geometry").is_visible()
@@ -145,6 +248,25 @@ def run():
                         assert page.locator("#energy-albedo").input_value()=="0.77"
                         page.locator("#energy-planet").select_option("earth")
                         assert page.locator("#energy-temp").inner_text()=="255.1 K"
+                        if width in (390,1440):
+                            # Every reference and albedo endpoint uses the same model,
+                            # including zero reflected flux and 95% reflectivity.
+                            for world,S,A in (("mercury",9082.7,.068),("venus",2601.3,.77),("earth",1361.,.294),("mars",586.2,.25)):
+                                page.locator("#energy-planet").select_option(world)
+                                slider=page.locator("#energy-albedo")
+                                for v in (0,.5,.95):
+                                    slider.fill(str(v))
+                                    actual=lambda id:float(page.locator(id).inner_text().split()[0].replace(",","").replace("−","-"))
+                                    f=S/4; refl=f*v; absorption=f*(1-v); t=(absorption/5.670374419e-8)**.25
+                                    for selector,value in (("#energy-in",f),("#energy-ref",refl),("#energy-abs",absorption),("#energy-temp",t),("#energy-celsius",t-273.15)):
+                                        assert abs(actual(selector)-value)<.052,(lang,width,world,v,selector)
+                                    assert page.locator("#energy-reflected-bar").evaluate("e=>parseFloat(e.style.width)")==v*100
+                                    assert abs(page.locator("#energy-absorbed-bar").evaluate("e=>parseFloat(e.style.width)")-(1-v)*100)<.001
+                                    assert page.locator(".energy-flux strong").evaluate_all("es=>es.every(e=>e.scrollWidth<=e.clientWidth+1)")
+                                page.locator("#energy-reset").click()
+                                assert abs(float(slider.input_value())-A)<.0001
+                            page.locator("#energy-planet").select_option("earth")
+                            assert page.locator("#energy-temp").inner_text()=="255.1 K"
                         if width in (390,820,1440):
                             page.locator(".energy-lab").scroll_into_view_if_needed()
                             page.screenshot(path=str(OUT/f"planet-energy-lab-{lang}-{width}.png"),animations="disabled")
