@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=Path("/tmp/world-views"); OUT.mkdir(exist_ok=True)
 HOST="https://universe.light-year.space"
-PAGES={"directory":"","moons":"moons/","ocean":"ocean-worlds/","sun":"sun-weather/"}
+PAGES={"directory":"","moons":"moons/","ocean":"ocean-worlds/","sun":"sun-weather/","resonance":"moons/resonance/"}
 def route(r):
     url=urlparse(r.request.url)
     if url.hostname not in ("universe.light-year.space","light-year.space","www.light-year.space"):return r.abort()
@@ -18,7 +18,7 @@ def route(r):
     if f.is_file():return r.fulfill(status=200,path=str(f),content_type=mimetypes.guess_type(str(f))[0] or "application/octet-stream")
     return r.fulfill(status=404,body="Not found")
 def run():
-    assert len(list((ROOT/"universe/worlds").rglob("index.html")))==4
+    assert len(list((ROOT/"universe/worlds").rglob("index.html")))==5
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
         for lang in ("en","zh-CN"):
@@ -118,12 +118,52 @@ def run():
                             page.screenshot(path=str(OUT/f"world-sun-lab-{lang}-{width}.png"),animations="disabled")
                             page.locator(".sun-log-chart").scroll_into_view_if_needed()
                             page.screenshot(path=str(OUT/f"world-sun-log-{lang}-{width}.png"),animations="disabled")
+                    elif name=="resonance":
+                        assert page.locator("[data-res-moon]").count()==4
+                        assert page.locator("#res-play").is_disabled()
+                        assert page.locator(".res-orbit-counts output").all_inner_texts()==["0.000","0.000","0.000","0.000"]
+                        initial=page.locator("#res-io").get_attribute("transform")
+                        page.locator("#res-time").fill("25")
+                        assert page.locator(".res-orbit-counts output").all_inner_texts()==["1.000","0.500","0.250","0.107"]
+                        assert page.locator("#res-europa").get_attribute("transform")!= "translate(176.57 250)"
+                        page.locator("#res-one").click()
+                        assert page.locator("#res-days").inner_text()=="7.15"
+                        assert page.locator(".res-orbit-counts output").all_inner_texts()==["4.000","2.000","1.000","0.429"]
+                        assert page.locator("#res-io").get_attribute("transform")==initial
+                        page.locator("#res-model").select_option("periods")
+                        assert page.locator(".res-orbit-counts output").all_inner_texts()==["4.044","2.015","1.000","0.429"]
+                        assert page.locator("#res-io").get_attribute("transform")!=initial
+                        page.locator("#language").click()
+                        page.wait_for_function("document.documentElement.lang === "+repr("zh-CN" if lang=="en" else "en"))
+                        assert page.locator("#res-days").inner_text()=="7.15" and page.locator("#res-model").input_value()=="periods"
+                        page.locator("#language").click();page.wait_for_function("document.documentElement.lang === "+repr(lang))
+                        page.locator("#res-reset").click();assert page.locator("#res-time").input_value()=="0"
+                        if width in (390,1440):
+                            page.emulate_media(reduced_motion="no-preference")
+                            btn=page.locator("#res-play");btn.wait_for(state="visible")
+                            btn.click();page.wait_for_function("Number(document.getElementById('res-time').value)>0")
+                            assert btn.get_attribute("aria-pressed")=="true"
+                            btn.click();frozen=page.locator("#res-time").input_value();page.wait_for_timeout(400)
+                            assert page.locator("#res-time").input_value()==frozen and btn.get_attribute("aria-pressed")=="false"
+                            page.emulate_media(reduced_motion="reduce");page.wait_for_function("document.getElementById('res-play').disabled");assert btn.is_disabled()
+                            page.locator("#res-one").click()
+                            page.locator(".res-stage").scroll_into_view_if_needed()
+                            page.screenshot(path=str(OUT/f"world-resonance-lab-{lang}-{width}.png"),animations="disabled")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(name,lang,width)
                 if width==390:
                     for excluded in ("","planets/","spaceflight/","settlement/"):
                         page.goto(HOST+"/"+excluded,wait_until="domcontentloaded")
                         assert not page.evaluate("getComputedStyle(document.body).getPropertyValue('--world-paper').trim()")
                 ctx.close()
+        # Static fallback retains the observed table and schematic without JS.
+        for width in (390,1440):
+            ctx=browser.new_context(viewport={"width":width,"height":900},java_script_enabled=False)
+            ctx.route("**/*",route)
+            page=ctx.new_page();page.goto(HOST+"/worlds/moons/resonance/")
+            assert page.locator("[data-res-moon]").count()==4
+            assert page.locator("#res-time").is_disabled() and page.locator("#res-play").is_disabled()
+            assert page.locator("#res-map").is_visible()
+            ctx.close()
         browser.close()
-    print("Other Worlds: 48 bilingual page/viewport combinations; 13 source moons, four conceptual oceans, exact solar-wind and logarithmic comparison controls preserved.")
+    print("Other Worlds: 60 bilingual page/viewport combinations; 13 source moons, four conceptual oceans, exact solar-wind and logarithmic comparison controls preserved, and four moons with real/ideal period controls.")
 if __name__=="__main__":run()

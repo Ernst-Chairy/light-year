@@ -1,0 +1,26 @@
+.resonance-study{--res-ink:#dce5f6;--res-line:#8eb8e34a;--res-gold:#ead3ad;--res-muted:#b6c9e2}
+.resonance-study .res-reading{border-top:1px solid var(--res-line);padding:clamp(14px,2.5vw,30px) 0}
+.resonance-study .res-reading h2{font:400 clamp(1.5rem,2.8vw,2.2rem)/1.25 var(--world-serif,Georgia,serif);color:var(--res-ink);margin:0 0 12px}
+.resonance-study .res-stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,36px);border-top:1px solid var(--res-line);padding:1rem 0 2rem}
+.resonance-study .res-figure{margin:0;min-width:0}
+.resonance-study .res-figure svg{width:100%;height:auto;display:block;max-height:560px}
+.resonance-study .res-figure figcaption,.resonance-study .res-muted,.resonance-study #res-motion-note{font-size:.88rem;color:var(--res-muted);line-height:1.6}
+.resonance-study .res-controls{min-width:0}
+.resonance-study .res-controls h3{font:400 clamp(1.4rem,2.4vw,1.9rem)/1.4 var(--world-serif,Georgia,serif);color:var(--res-gold)}
+.resonance-study .res-controls label{display:block;margin:.9rem 0 .35rem;color:var(--res-ink)}
+.resonance-study select{width:100%;max-width:100%;background:#122a43;color:var(--res-ink);font:inherit;min-height:44px;border:1px solid #a0b8d46b;padding:.45rem}
+.resonance-study input[type=range]{width:100%;min-height:44px;accent-color:#dfc49a}
+.resonance-study .res-readout{font-variant-numeric:tabular-nums;font-size:1rem;color:var(--res-gold)}
+.resonance-study .res-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.resonance-study button{border:1px solid #a0b8d480;background:#21365391;color:var(--res-ink);font:inherit;padding:.55rem .8rem;min-height:44px;cursor:pointer}
+.resonance-study :is(button,input,select):focus-visible{outline:2px solid #f4d7a5;outline-offset:3px}
+.resonance-study button:disabled{opacity:.55;cursor:default}
+.resonance-study .res-orbit-counts{list-style:none;padding:0;margin:1rem 0}
+.resonance-study .res-orbit-counts li{display:flex;align-items:center;gap:.55rem;padding:.65rem 0;border-bottom:1px solid var(--res-line)}
+.resonance-study .res-orbit-counts i{width:.65rem;height:.65rem;border-radius:50%;background:var(--moon);flex:none}
+.resonance-study .res-orbit-counts output{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--res-gold);font-size:1.15rem}
+.resonance-study .res-table{max-width:100%;min-width:0;overflow-x:auto}
+.resonance-study table{border-collapse:collapse;min-width:500px;width:100%;font-variant-numeric:tabular-nums}
+.resonance-study :is(td,th){text-align:right;padding:.75rem .5rem;border-bottom:1px solid var(--res-line);white-space:nowrap}
+.resonance-study th:first-child{text-align:left}
+@media(max-width:720px){.resonance-study .res-stage{grid-template-columns:1fr}.resonance-study .res-figure svg{max-height:400px}}
